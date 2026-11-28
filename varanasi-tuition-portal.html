@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>Varanasi Tuition Portal | 150+ Areas, NEET, IIT-JEE, Boards, UPSC &amp; French Home Tutors — Alenn Tuition Bureau</title>
-  <meta name="description" content="Interactive Varanasi Tuition Portal by Alenn Tuition Bureau (mytuitiontutor.com). Explore 150+ Varanasi localities, systematic subjects &amp; exams (Nursery–12 CBSE/ICSE/ISC/IB/UP Board, NEET UG, IIT-JEE, UPSC, 1D/2D Exams, French), monthly fee estimator, study blogs, verified tutor onboarding &amp; 100% Free First Demo." />
+  <meta name="description" content="Interactive Varanasi Tuition Portal by Alenn Tuition Bureau (mytuitiontutor.com). Explore 150+ Varanasi localities, systematic subjects &amp; exams (Nursery–12 CBSE/ICSE/ISC/IB/UP Board, NEET UG, IIT-JEE, UPSC, 1D/2D Exams, French), monthly fee estimator, parent reviews, study blogs, verified tutor onboarding &amp; 100% Free First Demo." />
   <meta name="keywords" content="Varanasi tuition portal, home tutor in Varanasi, best NEET home tutor Varanasi, IIT JEE home tutor Varanasi, CBSE ICSE ISC UP Board home tuition Varanasi, Class 1 to 5 tutor Varanasi, Class 6 to 8 home tutor Varanasi, Class 9 10 11 12 tutor Varanasi, French home tutor Varanasi, Psychology History tutor Varanasi, UPSC UPPCS mentor Varanasi, SSC Banking Railway 1D 2D exam tutor Varanasi, female home tutor Varanasi, Lanka BHU Sigra Mahmoorganj Shivpur Sarnath DLW Ramnagar Lohta Rohania Babatpur tutor, Alenn Tuition Bureau, mytuitiontutor.com" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
   <meta name="apple-mobile-web-app-title" content="Alenn Varanasi Portal" />
@@ -417,6 +417,12 @@
         {
           "@type": "ListItem",
           "position": 5,
+          "name": "Varanasi Parent & Student Stories",
+          "item": "https://mytuitiontutor.com/varanasi-tuition-portal.html#testimonialsSection"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
           "name": "Varanasi Study Blogs & Guides",
           "item": "https://mytuitiontutor.com/varanasi-tuition-portal.html#blogsSection"
         }
@@ -513,463 +519,1132 @@
   </script>
 
   <style>
+    /* ==================== UNIFIED BRAND COLOR SYSTEM ==================== */
     :root {
       --primary: #1d4ed8;
+      --primary-hover: #1e40af;
       --primary-dark: #1e3a8a;
-      --navy: #0b1530;
-      --accent: #f59e0b;
-      --green: #16a34a;
-      --green-dark: #15803d;
-      --red: #dc2626;
-      --red-dark: #b91c1c;
-      --purple: #7c3aed;
-      --bg: #f1f5f9;
+      --primary-soft: #eff6ff;
+      --primary-border: #bfdbfe;
+      --navy: #0f172a;
+      --navy-soft: #1e293b;
+      --accent: #d97706;
+      --accent-bright: #f59e0b;
+      --accent-soft: #fffbeb;
+      --accent-border: #fde68a;
+      --green: #15803d;
+      --green-bright: #16a34a;
+      --green-soft: #f0fdf4;
+      --green-border: #bbf7d0;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --bg: #f4f7fb;
       --card: #ffffff;
       --text: #0f172a;
       --muted: #475569;
       --border: #e2e8f0;
-      --radius: 16px;
+      --radius: 18px;
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.08);
+      --shadow-highlight: 0 14px 36px rgba(29, 78, 216, 0.12);
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
     body {
       font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+      background: linear-gradient(180deg, #f8fafc 0%, var(--bg) 100%);
       color: var(--text);
-      padding-bottom: 84px;
-      line-height: 1.55;
+      padding-bottom: 92px;
+      line-height: 1.6;
+      font-size: 15px;
       overflow-x: hidden;
     }
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; }
 
-    /* Header */
+    /* ==================== UNIFIED STICKY HEADER + GLOBAL SEARCH ==================== */
     .topbar {
-      position: sticky; top: 0; z-index: 100;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 3px solid var(--primary);
       border-bottom: 1px solid var(--border);
-      padding: 10px 14px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
     }
     .brand {
-      display: flex; align-items: center; gap: 10px; cursor: pointer; min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      min-width: 0;
+      flex-shrink: 0;
     }
     .brand-logo {
-      width: 38px; height: 38px; border-radius: 10px;
-      background: linear-gradient(135deg, #2563eb, #1e3a8a);
-      color: #fff; font-weight: 900; font-size: 20px;
-      display: grid; place-items: center; flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--primary), var(--navy));
+      color: #fff;
+      font-weight: 900;
+      font-size: 20px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(29, 78, 216, 0.25);
     }
     .brand-txt { min-width: 0; }
     .brand-txt h1 {
-      font-size: 15px; font-weight: 800; color: var(--navy);
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2;
+      font-size: 15.5px;
+      font-weight: 900;
+      color: var(--navy);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.2;
     }
     .brand-txt p {
-      font-size: 10px; color: var(--primary); font-weight: 800; letter-spacing: 0.35px;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      font-size: 10.5px;
+      color: var(--primary);
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Header Search Bar */
+    .header-search {
+      position: relative;
+      flex: 1 1 250px;
+      max-width: 360px;
+      min-width: 190px;
+    }
+    .header-search-wrap {
+      display: flex;
+      align-items: center;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 0 10px;
+      min-height: 42px;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+    }
+    .header-search-wrap:focus-within {
+      background: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+    }
+    .header-search-icon {
+      font-size: 14px;
+      color: var(--muted);
+      margin-right: 7px;
+      flex-shrink: 0;
+    }
+    .header-search-input {
+      border: none;
+      background: transparent;
+      outline: none;
+      width: 100%;
+      font-size: 13.5px;
+      color: var(--text);
+      padding: 8px 0;
+    }
+    .header-search-clear {
+      border: none;
+      background: #e2e8f0;
+      color: var(--navy);
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: none;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .header-search-clear.show { display: grid; }
+    .header-search-drop {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background: #fff;
+      border: 1.5px solid var(--primary-border);
+      border-radius: 14px;
+      max-height: 360px;
+      overflow-y: auto;
+      z-index: 220;
+      display: none;
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.18);
+      padding: 6px;
+    }
+    .header-search-drop.open { display: block; }
+    .hs-group {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 7px 10px 4px;
+    }
+    .hs-item {
+      width: 100%;
+      text-align: left;
+      border: none;
+      background: transparent;
+      padding: 10px 10px;
+      min-height: 42px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--navy);
+      font-weight: 600;
+    }
+    .hs-item:hover { background: var(--primary-soft); color: var(--primary-dark); }
+    .hs-meta {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+      flex-shrink: 0;
     }
 
     .desktop-nav {
-      display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; overflow-x: auto;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      flex-wrap: nowrap;
     }
     .dnav-btn {
-      background: transparent; border: 1px solid transparent; color: var(--navy);
-      font-size: 12.5px; font-weight: 700; padding: 7px 10px; border-radius: 9px;
-      cursor: pointer; white-space: nowrap; transition: all 0.16s ease; display: inline-flex; align-items: center; gap: 4px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--navy-soft);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 9px;
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
-    .dnav-btn:hover { background: #eff6ff; color: var(--primary); border-color: #bfdbfe; }
-    .dnav-btn.dnav-crm { background: #fef9c3; color: #854d0e; border-color: #fde047; }
-    .dnav-btn.dnav-crm:hover { background: #fef08a; }
+    .dnav-btn:hover { background: var(--primary-soft); color: var(--primary); border-color: var(--primary-border); }
+    .dnav-btn.dnav-crm {
+      background: var(--accent-soft);
+      color: #92400e;
+      border-color: var(--accent-border);
+    }
+    .dnav-btn.dnav-crm:hover { background: #fef3c7; }
 
-    .top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
     .btn-demo-sm {
-      background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; border: none;
-      border-radius: 10px; padding: 8px 13px; font-weight: 800; font-size: 13px; cursor: pointer;
-      white-space: nowrap; box-shadow: 0 4px 10px rgba(29, 78, 216, 0.25);
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      border: none;
+      border-radius: 11px;
+      padding: 0 15px;
+      min-height: 42px;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
+      transition: transform 0.12s ease, opacity 0.15s ease;
     }
     .btn-demo-sm:hover { opacity: 0.94; }
     .btn-menu {
-      width: 38px; height: 38px; border-radius: 10px; border: 1.5px solid var(--border);
-      background: #fff; font-size: 20px; display: grid; place-items: center; cursor: pointer; color: var(--navy);
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-size: 20px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      color: var(--navy);
+      flex-shrink: 0;
     }
-    .btn-menu:hover { border-color: var(--primary); background: #eff6ff; }
+    .btn-menu:hover { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
 
-    @media (max-width: 1020px) {
+    @media (max-width: 1080px) {
       .desktop-nav { display: none; }
     }
+    @media (max-width: 720px) {
+      .topbar-inner { padding: 10px 12px; gap: 10px; }
+      .header-search {
+        order: 3;
+        flex: 1 1 100%;
+        max-width: 100%;
+      }
+      .header-search-wrap { min-height: 44px; }
+      .header-search-input { font-size: 15px; }
+    }
 
-    /* Slide-out Drawer */
+    /* ==================== SLIDE-OUT DRAWER ==================== */
     .drawer-overlay {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); z-index: 200;
-      display: none; justify-content: flex-end;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      z-index: 250;
+      display: none;
+      justify-content: flex-end;
     }
     .drawer-overlay.open { display: flex; }
     .drawer {
-      width: min(340px, 90vw); background: #fff; height: 100%; padding: 18px;
-      overflow-y: auto; display: flex; flex-direction: column; gap: 9px;
-      box-shadow: -8px 0 30px rgba(15, 23, 42, 0.22);
+      width: min(350px, 90vw);
+      background: #fff;
+      height: 100%;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: -8px 0 32px rgba(15, 23, 42, 0.22);
     }
     .drawer-item {
-      padding: 12px 14px; border-radius: 12px; background: #f8fafc; border: 1px solid var(--border);
-      font-weight: 700; font-size: 13.5px; text-align: left; cursor: pointer; color: var(--text);
-      display: flex; align-items: center; gap: 10px; width: 100%;
+      padding: 13px 14px;
+      min-height: 46px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      font-weight: 700;
+      font-size: 14px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
     }
-    .drawer-item:hover { border-color: var(--primary); background: #eff6ff; color: var(--primary-dark); }
-    .drawer-item.crm-item { background: #fefce8; border-color: #fde047; color: #854d0e; }
+    .drawer-item:hover { border-color: var(--primary); background: var(--primary-soft); color: var(--primary-dark); }
+    .drawer-item.crm-item { background: var(--accent-soft); border-color: var(--accent-border); color: #92400e; }
 
-    /* Layout Container */
-    .wrap { max-width: 1060px; margin: 0 auto; padding: 14px; }
-    .section-anchor { scroll-margin-top: 76px; }
+    /* ==================== LAYOUT & GENEROUS SECTION WHITESPACE ==================== */
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 18px 16px 24px;
+    }
+    .section-anchor { scroll-margin-top: 108px; }
+    .portal-section { margin-top: 42px; }
 
     /* Breadcrumb / Cross-Site Strip */
     .portal-strip {
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
-      background: #fff; border: 1px solid var(--border); border-radius: 12px;
-      padding: 8px 14px; margin-bottom: 14px; font-size: 12.5px; color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 16px;
+      margin-bottom: 20px;
+      font-size: 13px;
+      color: var(--muted);
+      box-shadow: var(--shadow-sm);
     }
     .portal-strip-links { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .strip-pill {
-      background: #eff6ff; color: var(--primary-dark); border: 1px solid #bfdbfe;
-      padding: 4px 10px; border-radius: 999px; font-weight: 700; font-size: 12px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1px solid var(--primary-border);
+      padding: 6px 12px;
+      min-height: 34px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12.5px;
+      display: inline-flex;
+      align-items: center;
     }
     .strip-pill:hover { background: #dbeafe; }
 
-    /* Hero */
+    /* ==================== HERO ==================== */
     .hero {
-      background: linear-gradient(155deg, #0b1530 0%, #172554 58%, #1d4ed8 100%);
-      color: #fff; border-radius: 22px; padding: 26px 20px; text-align: center;
-      margin-bottom: 18px; box-shadow: 0 18px 38px rgba(15, 23, 42, 0.2);
-      position: relative; overflow: hidden;
+      background: linear-gradient(150deg, var(--navy) 0%, #172554 55%, var(--primary) 100%);
+      color: #fff;
+      border-radius: 24px;
+      padding: 34px 24px;
+      text-align: center;
+      margin-bottom: 24px;
+      box-shadow: 0 20px 44px rgba(15, 23, 42, 0.22);
+      position: relative;
+      overflow: hidden;
     }
     .pill {
-      display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px;
-      font-size: 11px; font-weight: 800; letter-spacing: 0.3px; margin: 3px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      margin: 4px;
     }
-    .pill-dark { background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.24); color: #fde68a; }
-    .pill-green { background: rgba(22, 163, 74, 0.22); border: 1px solid rgba(74, 222, 128, 0.45); color: #bbf7d0; }
-    .hero h2 { font-size: clamp(22px, 4vw, 31px); line-height: 1.22; font-weight: 900; margin: 12px 0 10px; }
-    .hero p { font-size: 14.5px; color: #e2e8f0; max-width: 740px; margin: 0 auto 18px; }
+    .pill-dark { background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.25); color: #fde68a; }
+    .pill-green { background: rgba(22, 163, 74, 0.24); border: 1px solid rgba(134, 239, 172, 0.48); color: #dcfce7; }
+    .hero h2 { font-size: clamp(24px, 4vw, 34px); line-height: 1.24; font-weight: 900; margin: 14px 0 12px; }
+    .hero p { font-size: 15px; color: #e2e8f0; max-width: 760px; margin: 0 auto 22px; }
 
-    /* Buttons */
+    /* ==================== CONSISTENT BUTTON SYSTEM ==================== */
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      border: none; border-radius: 13px; padding: 12px 16px; font-weight: 800; font-size: 13.5px;
-      cursor: pointer; width: 100%; transition: transform 0.12s ease, opacity 0.15s ease, box-shadow 0.15s ease;
-      text-align: center; line-height: 1.3;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 13px;
+      padding: 13px 18px;
+      min-height: 46px;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      width: 100%;
+      transition: transform 0.12s ease, opacity 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      text-align: center;
+      line-height: 1.3;
     }
     .btn:active { transform: scale(0.98); }
-    .btn-primary { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; box-shadow: 0 4px 12px rgba(29, 78, 216, 0.22); }
-    .btn-red { background: linear-gradient(135deg, #dc2626, #b91c1c); color: #fff; box-shadow: 0 4px 12px rgba(220, 38, 38, 0.22); }
-    .btn-green { background: linear-gradient(135deg, #16a34a, #15803d); color: #fff; box-shadow: 0 4px 12px rgba(22, 163, 74, 0.22); }
-    .btn-navy { background: var(--navy); color: #fff; }
-    .btn-amber { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; }
-    .btn-outline { background: #fff; color: var(--primary); border: 1.5px solid #bfdbfe; }
-    .btn-outline:hover { background: #eff6ff; border-color: var(--primary); }
-    .btn-ghost { background: rgba(255, 255, 255, 0.13); color: #fff; border: 1px solid rgba(255, 255, 255, 0.28); }
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, var(--primary));
+      color: #fff;
+      box-shadow: 0 5px 14px rgba(29, 78, 216, 0.24);
+    }
+    .btn-primary:hover { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); }
+    .btn-accent {
+      background: linear-gradient(135deg, var(--accent-bright), var(--accent));
+      color: #fff;
+      box-shadow: 0 5px 14px rgba(217, 119, 6, 0.26);
+    }
+    .btn-accent:hover { opacity: 0.94; }
+    .btn-green {
+      background: linear-gradient(135deg, var(--green-bright), var(--green));
+      color: #fff;
+      box-shadow: 0 5px 14px rgba(21, 128, 61, 0.24);
+    }
+    .btn-green:hover { opacity: 0.94; }
+    .btn-navy {
+      background: var(--navy);
+      color: #fff;
+      box-shadow: 0 5px 14px rgba(15, 23, 42, 0.2);
+    }
+    .btn-navy:hover { background: var(--navy-soft); }
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary-border);
+    }
+    .btn-outline:hover { background: var(--primary-soft); border-color: var(--primary); }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
     .btn-ghost:hover { background: rgba(255, 255, 255, 0.22); }
-    .btn-sm { padding: 8px 13px; font-size: 12.5px; border-radius: 10px; width: auto; }
+    .btn-sm {
+      padding: 10px 15px;
+      min-height: 42px;
+      font-size: 13px;
+      border-radius: 11px;
+      width: auto;
+    }
 
     /* Grids */
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     @media (min-width: 720px) { .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-    @media (max-width: 540px) { .grid-2-stack { grid-template-columns: 1fr; } }
+    @media (max-width: 580px) { .grid-2-stack { grid-template-columns: 1fr; } }
 
-    /* Hero Stats — Interactive Buttons */
+    /* Hero Stats */
     .stat-box {
-      background: rgba(255, 255, 255, 0.11); border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 14px; padding: 12px; text-align: left; cursor: pointer;
-      transition: background 0.16s ease, transform 0.14s ease; color: #fff; width: 100%;
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 15px;
+      padding: 14px;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.16s ease, transform 0.14s ease;
+      color: #fff;
+      width: 100%;
     }
     .stat-box:hover { background: rgba(255, 255, 255, 0.2); transform: translateY(-1px); }
-    .stat-box b { display: block; font-size: 15px; color: #fff; }
-    .stat-box span { font-size: 11.5px; color: #dbeafe; }
+    .stat-box b { display: block; font-size: 15.5px; color: #fff; }
+    .stat-box span { font-size: 12px; color: #dbeafe; }
 
-    /* Cards & Section Headers */
+    /* ==================== CARDS & SECTION HEADERS ==================== */
     .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 18px; margin-bottom: 16px; box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
     }
-    .card-hover:hover {
-      border-color: #93c5fd; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+    .sec-head {
+      text-align: center;
+      margin: 0 0 22px;
     }
-    .sec-head { text-align: center; margin: 26px 0 16px; }
     .sec-tag {
-      display: inline-block; background: #eff6ff; color: var(--primary); font-size: 11px;
-      font-weight: 800; padding: 5px 12px; border-radius: 999px; letter-spacing: 0.5px; text-transform: uppercase;
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1px solid var(--primary-border);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      letter-spacing: 0.45px;
+      text-transform: uppercase;
     }
-    .sec-head h3 { font-size: clamp(19px, 3vw, 24px); font-weight: 900; margin-top: 8px; color: var(--navy); line-height: 1.25; }
-    .sec-head p { font-size: 13.5px; color: var(--muted); margin-top: 5px; max-width: 700px; margin-inline: auto; }
+    .sec-head h3 {
+      font-size: clamp(21px, 3vw, 27px);
+      font-weight: 900;
+      margin-top: 10px;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+    .sec-head p {
+      font-size: 14.5px;
+      color: var(--muted);
+      margin-top: 8px;
+      max-width: 720px;
+      margin-inline: auto;
+    }
+
+    /* Highlighted Form Container */
+    .form-highlight-card {
+      background: #ffffff;
+      border: 2px solid var(--primary-border);
+      border-top: 5px solid var(--primary);
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: var(--shadow-highlight);
+    }
+    .form-banner {
+      background: linear-gradient(135deg, var(--primary-soft), #f8fafc);
+      border: 1.5px solid var(--primary-border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .form-surface {
+      background: #f8fafc;
+      border: 1.5px solid #dbeafe;
+      border-radius: 16px;
+      padding: 20px;
+    }
 
     /* Badges */
     .badge {
-      display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px;
-      font-size: 11px; font-weight: 800; line-height: 1.2;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      line-height: 1.2;
     }
     .b-blue { background: #dbeafe; color: #1e40af; }
     .b-green { background: #dcfce7; color: #166534; }
     .b-amber { background: #fef3c7; color: #92400e; }
-    .b-red { background: #fee2e2; color: #991b1b; }
-    .b-purple { background: #f3e8ff; color: #6b21a8; }
     .b-navy { background: #e2e8f0; color: #0f172a; }
+    .b-rose { background: #ffe4e6; color: #9f1239; }
 
     /* Speakable GEO Fact Box */
     .speakable-summary {
-      background: linear-gradient(135deg, #eff6ff, #f0fdf4);
-      border: 1.5px solid #bfdbfe; border-radius: 14px;
-      padding: 14px 16px; font-size: 13.5px; color: #1e293b; margin-bottom: 16px;
+      background: linear-gradient(135deg, var(--primary-soft), var(--green-soft));
+      border: 1.5px solid var(--primary-border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      font-size: 14px;
+      color: var(--navy-soft);
+      margin-bottom: 12px;
+      line-height: 1.65;
     }
 
     /* Filter Tabs */
     .filter-tabs {
-      display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 16px; justify-content: center;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 20px;
+      justify-content: center;
     }
     .ftab {
-      padding: 8px 13px; border-radius: 999px; border: 1.5px solid var(--border);
-      background: #fff; color: var(--navy); font-size: 12.5px; font-weight: 700;
-      cursor: pointer; transition: all 0.15s ease;
+      padding: 10px 15px;
+      min-height: 44px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
     }
-    .ftab:hover { border-color: var(--primary); color: var(--primary); }
+    .ftab:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
     .ftab.active {
-      background: var(--primary); color: #fff; border-color: var(--primary);
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
       box-shadow: 0 4px 12px rgba(29, 78, 216, 0.24);
     }
 
     /* Subject Cards */
     .subject-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
     }
     .subject-card {
-      background: #fff; border: 1.5px solid var(--border); border-radius: 16px;
-      padding: 17px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
       transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
     }
     .subject-card:hover {
-      transform: translateY(-2px); border-color: #93c5fd;
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+      transform: translateY(-2px);
+      border-color: #93c5fd;
+      box-shadow: var(--shadow-md);
     }
-    .subject-card h4 { font-size: 17px; color: var(--navy); margin: 8px 0 5px; line-height: 1.3; }
-    .subject-card p { font-size: 13px; color: var(--muted); }
-    .subject-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .subject-card h4 { font-size: 17.5px; color: var(--navy); margin: 10px 0 6px; line-height: 1.3; }
+    .subject-card p { font-size: 13.5px; color: var(--muted); }
+    .subject-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
     .stag {
-      font-size: 11.5px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
-      background: #f1f5f9; color: #334155; border: 1px solid #e2e8f0;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
     }
 
-    /* Checklist & Table */
-    .checklist { list-style: none; display: flex; flex-direction: column; gap: 8px; margin: 10px 0 14px; }
-    .checklist li { font-size: 13.5px; color: #1e293b; display: flex; gap: 8px; align-items: flex-start; }
-    .cmp-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
-    .cmp-table th, .cmp-table td { border: 1px solid var(--border); padding: 9px 10px; text-align: left; }
-    .cmp-table th { background: #f1f5f9; color: var(--navy); font-weight: 800; }
+    /* Comparison Table */
+    .cmp-table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 12px; }
+    .cmp-table th, .cmp-table td { border: 1px solid var(--border); padding: 11px 12px; text-align: left; }
+    .cmp-table th { background: var(--primary-soft); color: var(--navy); font-weight: 800; }
     .table-scroll { overflow-x: auto; }
 
     /* Fee Estimator Widget */
     .estimator-box {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
-      color: #fff; border-radius: 20px; padding: 20px; margin-bottom: 18px;
-      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.16);
+      background: linear-gradient(145deg, var(--navy) 0%, var(--primary-dark) 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 28px 24px;
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.18);
+      border: 1px solid rgba(191, 219, 254, 0.2);
     }
     .est-result {
-      background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.24);
-      border-radius: 14px; padding: 14px; margin-top: 14px;
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 16px;
+      padding: 18px;
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
     }
 
     /* Area Directory */
     .zone-box {
-      background: #fff; border: 1.5px solid var(--border); border-radius: 16px;
-      padding: 16px; margin-bottom: 14px;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
     }
     .zone-head {
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
-      gap: 8px; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
     }
-    .area-chip-grid { display: flex; flex-wrap: wrap; gap: 7px; }
+    .area-chip-grid { display: flex; flex-wrap: wrap; gap: 8px; }
     .area-chip {
-      background: #f8fafc; border: 1px solid #cbd5e1; color: #1e293b;
-      border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-weight: 700;
-      cursor: pointer; transition: all 0.14s ease;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      color: var(--navy-soft);
+      border-radius: 999px;
+      padding: 8px 14px;
+      min-height: 40px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
     }
     .area-chip:hover {
-      background: #eff6ff; border-color: var(--primary); color: var(--primary-dark);
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-dark);
       transform: translateY(-1px);
     }
 
-    /* Blogs */
-    .blog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
-    .blog-card {
-      background: #fff; border: 1.5px solid var(--border); border-radius: 16px;
-      padding: 17px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    /* ==================== TESTIMONIALS & SUCCESS STORIES ==================== */
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
     }
-    .blog-card h4 { font-size: 16.5px; color: var(--navy); line-height: 1.35; margin: 6px 0 4px; }
-    .blog-card p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+    .trust-metric {
+      background: #fff;
+      border: 1.5px solid var(--primary-border);
+      border-radius: 15px;
+      padding: 14px 16px;
+      text-align: center;
+    }
+    .trust-metric b { display: block; font-size: 18px; color: var(--primary-dark); }
+    .trust-metric span { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
+      gap: 18px;
+    }
+    .testimonial-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .testimonial-card:hover {
+      border-color: var(--primary-border);
+      box-shadow: var(--shadow-md);
+    }
+    .t-stars {
+      color: var(--accent-bright);
+      font-size: 15px;
+      letter-spacing: 1px;
+      font-weight: 900;
+    }
+    .t-quote {
+      font-size: 14px;
+      color: var(--navy-soft);
+      line-height: 1.65;
+    }
+    .t-author {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .t-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--primary), var(--navy));
+      color: #fff;
+      font-weight: 900;
+      font-size: 15px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .t-author strong { display: block; font-size: 14px; color: var(--navy); }
+    .t-author span { font-size: 12px; color: var(--muted); }
+
+    /* Blogs */
+    .blog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .blog-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .blog-card h4 { font-size: 17px; color: var(--navy); line-height: 1.35; margin: 8px 0 5px; }
+    .blog-card p { font-size: 13.5px; color: var(--muted); line-height: 1.65; }
     .blog-body {
-      display: none; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border);
-      font-size: 13.5px; color: #1e293b; line-height: 1.65;
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--navy-soft);
+      line-height: 1.68;
     }
     .blog-body.open { display: block; }
-    .blog-body ul { margin: 8px 0 10px 18px; }
-    .blog-body li { margin-bottom: 5px; }
+    .blog-body ul { margin: 8px 0 12px 18px; }
+    .blog-body li { margin-bottom: 6px; }
 
     /* Payment Hub */
-    .pay-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 14px 0; }
+    .pay-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 16px 0; }
     @media (min-width: 600px) { .pay-tabs { grid-template-columns: repeat(4, 1fr); } }
     .pay-tab {
-      padding: 11px; border-radius: 12px; border: 1.5px solid var(--border); background: #fff;
-      font-weight: 800; font-size: 13px; cursor: pointer; text-align: center; color: var(--navy);
+      padding: 12px;
+      min-height: 46px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-weight: 800;
+      font-size: 13.5px;
+      cursor: pointer;
+      text-align: center;
+      color: var(--navy);
       transition: all 0.15s ease;
     }
-    .pay-tab:hover { border-color: var(--primary); }
+    .pay-tab:hover { border-color: var(--primary); background: var(--primary-soft); }
     .pay-tab.active {
-      border-color: var(--primary); background: #eff6ff; color: var(--primary);
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary-dark);
       box-shadow: 0 4px 10px rgba(29, 78, 216, 0.14);
     }
-    .chip-wrap { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0; }
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
     .chip {
-      background: #f8fafc; border: 1px solid #cbd5e1; color: #1e293b; border-radius: 999px;
-      padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      color: var(--navy-soft);
+      border-radius: 999px;
+      padding: 8px 13px;
+      min-height: 38px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
     }
-    .chip:hover { background: #eff6ff; border-color: var(--primary); color: var(--primary); }
+    .chip:hover { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-dark); }
 
     /* Forms & Inputs */
-    .field { margin-bottom: 13px; }
-    .field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; color: #1e293b; }
-    .req { color: var(--red); }
+    .field { margin-bottom: 15px; }
+    .field label { display: block; font-size: 13.5px; font-weight: 700; margin-bottom: 6px; color: var(--navy); }
+    .req { color: var(--danger); }
     .input, select.input, textarea.input {
-      width: 100%; padding: 11px 13px; border: 1.5px solid #cbd5e1; border-radius: 12px;
-      font-size: 14px; background: #fff; color: var(--text); outline: none;
+      width: 100%;
+      padding: 12px 14px;
+      min-height: 46px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 14.5px;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    .input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14); }
+    .input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+    }
 
     /* Locality Search Dropdown */
     .loc-box { position: relative; }
     .loc-drop {
-      position: absolute; top: 100%; left: 0; right: 0; background: #fff; border: 1.5px solid var(--primary);
-      border-radius: 12px; max-height: 230px; overflow-y: auto; z-index: 80; display: none;
-      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.16); margin-top: 4px;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border: 1.5px solid var(--primary);
+      border-radius: 12px;
+      max-height: 240px;
+      overflow-y: auto;
+      z-index: 80;
+      display: none;
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.16);
+      margin-top: 4px;
     }
     .loc-drop.open { display: block; }
     .loc-opt {
-      padding: 10px 12px; font-size: 13.5px; cursor: pointer; border-bottom: 1px solid #f1f5f9;
-      display: flex; align-items: center; justify-content: space-between;
+      padding: 11px 13px;
+      min-height: 42px;
+      font-size: 14px;
+      cursor: pointer;
+      border-bottom: 1px solid #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
-    .loc-opt:hover { background: #eff6ff; color: var(--primary-dark); }
-    .loc-opt.manual { background: #fffbeb; font-weight: 800; color: #92400e; position: sticky; top: 0; }
+    .loc-opt:hover { background: var(--primary-soft); color: var(--primary-dark); }
+    .loc-opt.manual { background: var(--accent-soft); font-weight: 800; color: #92400e; position: sticky; top: 0; }
 
     /* Tutor Terms Grid */
     .policy-box {
-      background: linear-gradient(135deg, #eff6ff, #f8fafc); border: 1.5px solid #93c5fd;
-      border-radius: 16px; padding: 16px; margin-bottom: 16px;
+      background: linear-gradient(135deg, var(--primary-soft), #f8fafc);
+      border: 1.5px solid var(--primary-border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 20px;
     }
-    .policy-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 10px; }
+    .policy-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
     .policy-pill {
-      background: #fff; border: 1px solid #bfdbfe; border-radius: 12px; padding: 11px;
-      font-size: 12.5px; color: #1e293b; line-height: 1.45;
+      background: #fff;
+      border: 1px solid var(--primary-border);
+      border-radius: 13px;
+      padding: 13px;
+      font-size: 13px;
+      color: var(--navy-soft);
+      line-height: 1.5;
     }
-    .policy-pill b { display: block; color: var(--primary-dark); font-size: 13.5px; margin-bottom: 3px; }
+    .policy-pill b { display: block; color: var(--primary-dark); font-size: 13.5px; margin-bottom: 4px; }
     .agree-row {
-      display: flex; align-items: flex-start; gap: 10px; background: #f8fafc;
-      border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 12px; margin-bottom: 14px;
-      font-size: 13px; color: #0f172a; cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: #fff;
+      border: 1.5px solid var(--primary-border);
+      border-radius: 13px;
+      padding: 14px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      color: var(--navy);
+      cursor: pointer;
     }
-    .agree-row input { width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; accent-color: var(--primary); }
+    .agree-row input { width: 20px; height: 20px; margin-top: 2px; flex-shrink: 0; accent-color: var(--primary); }
 
     /* FAQs */
     .faq-item {
-      border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
-      margin-bottom: 9px; background: #f8fafc; transition: border-color 0.15s ease;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      background: #f8fafc;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
-    .faq-item[open] { border-color: #93c5fd; background: #fff; }
-    .faq-item summary { font-weight: 800; font-size: 14px; cursor: pointer; color: var(--navy); list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .faq-item[open] { border-color: var(--primary-border); background: #fff; }
+    .faq-item summary {
+      font-weight: 800;
+      font-size: 14.5px;
+      cursor: pointer;
+      color: var(--navy);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      min-height: 36px;
+    }
     .faq-item summary::-webkit-details-marker { display: none; }
-    .faq-item summary::after { content: '+'; font-size: 18px; font-weight: 900; color: var(--primary); flex-shrink: 0; }
+    .faq-item summary::after { content: '+'; font-size: 20px; font-weight: 900; color: var(--primary); flex-shrink: 0; }
     .faq-item[open] summary::after { content: '−'; }
-    .faq-ans { font-size: 13.5px; color: #334155; margin-top: 8px; line-height: 1.65; }
+    .faq-ans { font-size: 14px; color: #334155; margin-top: 10px; line-height: 1.68; }
 
     /* Modals */
     .modal-bg {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); z-index: 250;
-      display: none; align-items: center; justify-content: center; padding: 12px;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.68);
+      z-index: 300;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
     }
     .modal-bg.open { display: flex; }
     .modal {
-      background: #fff; border-radius: 20px; width: min(560px, 100%); max-height: 92vh;
-      overflow-y: auto; padding: 20px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      background: #fff;
+      border-top: 5px solid var(--primary);
+      border-radius: 22px;
+      width: min(580px, 100%);
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.36);
       position: relative;
     }
     .modal-head {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
     }
 
     /* Footer */
     footer {
-      background: var(--navy); color: #cbd5e1; border-radius: 22px 22px 0 0;
-      padding: 28px 18px 26px; margin-top: 28px; text-align: center; font-size: 13px;
+      background: var(--navy);
+      color: #cbd5e1;
+      border-radius: 24px 24px 0 0;
+      padding: 34px 20px 30px;
+      margin-top: 46px;
+      text-align: center;
+      font-size: 13.5px;
     }
     footer a { color: #93c5fd; font-weight: 700; }
     footer a:hover { text-decoration: underline; }
-    .foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 18px; margin: 14px 0; }
+    .foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 20px; margin: 16px 0; }
 
-    /* Sticky Bottom Bar */
+    /* Sticky Bottom Bar (Consistent Brand Palette & Touch Targets) */
     .bottom-bar {
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 110; background: #fff;
-      border-top: 1px solid var(--border); padding: 9px 12px; display: grid;
-      grid-template-columns: 1fr 1.15fr 1.15fr; gap: 8px;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 115;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 10px 12px;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr 1.2fr;
+      gap: 8px;
       box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.1);
     }
     .bb-btn {
-      padding: 11px 8px; border-radius: 12px; font-weight: 800; font-size: 13px;
-      display: flex; align-items: center; justify-content: center; gap: 6px; border: none; cursor: pointer;
+      padding: 12px 10px;
+      min-height: 46px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 13.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      cursor: pointer;
     }
     .bb-call { background: #f8fafc; border: 1.5px solid #cbd5e1; color: var(--navy); }
-    .bb-wa { background: #16a34a; color: #fff; }
-    .bb-demo { background: #dc2626; color: #fff; }
+    .bb-wa { background: var(--green-bright); color: #fff; }
+    .bb-demo { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #fff; }
 
     /* Toast */
     .toast {
-      position: fixed; top: 72px; left: 50%; transform: translateX(-50%); z-index: 350;
-      background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 999px;
-      font-size: 13px; font-weight: 700; display: none; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
-      max-width: 92vw; text-align: center;
+      position: fixed;
+      top: 84px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 360;
+      background: var(--navy);
+      color: #fff;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: none;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32);
+      max-width: 92vw;
+      text-align: center;
     }
     .hidden { display: none !important; }
+
+    /* ==================== MOBILE VIEW REFINEMENTS ==================== */
+    @media (max-width: 640px) {
+      body { font-size: 15px; padding-bottom: 96px; }
+      .wrap { padding: 14px 14px 20px; }
+      .portal-section { margin-top: 34px; }
+      .hero { padding: 26px 18px; border-radius: 20px; }
+      .hero p { font-size: 14.5px; }
+      .card { padding: 18px; }
+      .form-highlight-card { padding: 18px; }
+      .form-surface { padding: 16px; }
+      .estimator-box { padding: 22px 16px; }
+      .sec-head { margin-bottom: 18px; }
+      .sec-head p { font-size: 14px; }
+      .input, select.input, textarea.input { font-size: 16px; padding: 12px 13px; min-height: 48px; }
+      .btn { min-height: 48px; font-size: 14.5px; }
+      .ftab { min-height: 44px; padding: 10px 14px; font-size: 13.5px; }
+      .area-chip { min-height: 42px; padding: 9px 14px; font-size: 13.5px; }
+      .chip { min-height: 40px; padding: 8px 13px; font-size: 13px; }
+      .modal { padding: 18px; }
+    }
   </style>
 </head>
 <body>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-<!-- ==================== TOP STICKY HEADER ==================== -->
+<!-- ==================== TOP STICKY HEADER WITH GLOBAL SEARCH BAR ==================== -->
 <header class="topbar">
-  <a class="brand" href="#top" onclick="scrollToId('top'); return false;">
-    <div class="brand-logo">A</div>
-    <div class="brand-txt">
-      <h1>Alenn Tuition Bureau</h1>
-      <p>VARANASI TUITION PORTAL • 150+ AREAS</p>
+  <div class="topbar-inner">
+    <a class="brand" href="#top" onclick="scrollToId('top'); return false;">
+      <div class="brand-logo">A</div>
+      <div class="brand-txt">
+        <h1>Alenn Tuition Bureau</h1>
+        <p>VARANASI TUITION PORTAL • 150+ AREAS</p>
+      </div>
+    </a>
+
+    <!-- Clear Header Global Search Bar -->
+    <div class="header-search" role="search">
+      <div class="header-search-wrap">
+        <span class="header-search-icon" aria-hidden="true">🔍</span>
+        <input
+          id="headerSearchInput"
+          type="search"
+          class="header-search-input"
+          autocomplete="off"
+          aria-label="Search Varanasi areas, subjects, exams, fees, or reviews"
+          placeholder="Search 150+ areas, NEET, JEE, French..."
+          onfocus="handleHeaderSearch(this.value)"
+          oninput="handleHeaderSearch(this.value)"
+        />
+        <button type="button" id="headerSearchClear" class="header-search-clear" onclick="clearHeaderSearch()" aria-label="Clear search">✕</button>
+      </div>
+      <div id="headerSearchDrop" class="header-search-drop" role="listbox" aria-label="Quick search results"></div>
     </div>
-  </a>
 
-  <nav class="desktop-nav" aria-label="Primary Navigation">
-    <a class="dnav-btn" href="#top" onclick="scrollToId('top'); return false;">Home</a>
-    <a class="dnav-btn" href="#subjectsSection" onclick="scrollToId('subjectsSection'); return false;">Subjects &amp; Exams</a>
-    <a class="dnav-btn" href="#areasSection" onclick="scrollToId('areasSection'); return false;">150+ Areas</a>
-    <a class="dnav-btn" href="#feeEstimator" onclick="scrollToId('feeEstimator'); return false;">Fee Estimator</a>
-    <a class="dnav-btn" href="#blogsSection" onclick="scrollToId('blogsSection'); return false;">Blogs</a>
-    <a class="dnav-btn" href="#tutorSection" onclick="scrollToId('tutorSection'); return false;">Tutor Reg</a>
-    <a class="dnav-btn" href="#paymentHub" onclick="scrollToId('paymentHub'); return false;">Payments</a>
-    <button type="button" class="dnav-btn dnav-crm" onclick="openCrmModal()">🔐 CRM</button>
-  </nav>
+    <nav class="desktop-nav" aria-label="Primary Navigation">
+      <a class="dnav-btn" href="#subjectsSection" onclick="scrollToId('subjectsSection'); return false;">Subjects</a>
+      <a class="dnav-btn" href="#areasSection" onclick="scrollToId('areasSection'); return false;">150+ Areas</a>
+      <a class="dnav-btn" href="#feeEstimator" onclick="scrollToId('feeEstimator'); return false;">Fees</a>
+      <a class="dnav-btn" href="#testimonialsSection" onclick="scrollToId('testimonialsSection'); return false;">Reviews</a>
+      <a class="dnav-btn" href="#blogsSection" onclick="scrollToId('blogsSection'); return false;">Blogs</a>
+      <a class="dnav-btn" href="#tutorSection" onclick="scrollToId('tutorSection'); return false;">Tutor Reg</a>
+      <a class="dnav-btn" href="#paymentHub" onclick="scrollToId('paymentHub'); return false;">Pay</a>
+      <button type="button" class="dnav-btn dnav-crm" onclick="openCrmModal()">🔐 CRM</button>
+    </nav>
 
-  <div class="top-actions">
-    <button type="button" class="btn-demo-sm" onclick="openInquiryModal('Header Free Demo')">Free Demo</button>
-    <button type="button" class="btn-menu" onclick="toggleDrawer(true)" aria-label="Open Navigation Menu">☰</button>
+    <div class="top-actions">
+      <button type="button" class="btn-demo-sm" onclick="openInquiryModal('Header Free Demo')">Free Demo</button>
+      <button type="button" class="btn-menu" onclick="toggleDrawer(true)" aria-label="Open Navigation Menu">☰</button>
+    </div>
   </div>
 </header>
 
@@ -979,7 +1654,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
       <div>
         <strong style="font-size:16px;color:var(--navy);display:block;">Alenn Tuition Portal</strong>
-        <span style="font-size:11px;color:var(--muted);">Varanasi's 150+ Area Verified Network</span>
+        <span style="font-size:11.5px;color:var(--muted);">Varanasi's 150+ Area Verified Network</span>
       </div>
       <button type="button" class="btn-menu" onclick="toggleDrawer(false)" aria-label="Close Menu">✕</button>
     </div>
@@ -990,6 +1665,7 @@
     <button type="button" class="drawer-item" onclick="jumpFromDrawer('subjectsSection')">🎯 Subjects &amp; Exams (Nur–12, UPSC, 1D/2D, French)</button>
     <button type="button" class="drawer-item" onclick="jumpFromDrawer('feeEstimator')">🧮 Monthly Tuition Fee Estimator</button>
     <button type="button" class="drawer-item" onclick="jumpFromDrawer('areasSection')">🗺️ All 150+ Varanasi Areas Directory</button>
+    <button type="button" class="drawer-item" onclick="jumpFromDrawer('testimonialsSection')">⭐ Varanasi Parent &amp; Student Stories</button>
     <button type="button" class="drawer-item" onclick="jumpFromDrawer('blogsSection')">📝 Varanasi Study Blogs &amp; Guides</button>
     <button type="button" class="drawer-item" onclick="toggleDrawer(false); openInquiryModal('Mobile Menu Free Demo')">👨‍👩‍👧 Book 100% Free Demo Class</button>
     <button type="button" class="drawer-item" onclick="jumpFromDrawer('tutorSection')">🎓 Register as Verified Home Tutor</button>
@@ -999,7 +1675,7 @@
     <button type="button" class="drawer-item crm-item" onclick="toggleDrawer(false); openCrmModal()">🔐 Staff CRM &amp; Main Site Portals</button>
     <a class="drawer-item" href="index.html">🌐 Go to Main Website (mytuitiontutor.com)</a>
     <a class="drawer-item" href="varanasi-tuition-bureau.html">🏛️ Open Varanasi Tuition Bureau Page</a>
-    <a class="drawer-item" href="tel:+919919666650" style="background:#eff6ff;color:var(--primary-dark);border-color:#93c5fd;">📞 Call Now: +91 99196 66650</a>
+    <a class="drawer-item" href="tel:+919919666650" style="background:var(--primary-soft);color:var(--primary-dark);border-color:var(--primary-border);">📞 Call Now: +91 99196 66650</a>
   </aside>
 </div>
 
@@ -1024,25 +1700,25 @@
     <h2>Best Verified 1-on-1 NEET, IIT-JEE, Board, UPSC &amp; Home Tutors Across 150+ Varanasi Areas</h2>
     <p>Search your exact Varanasi locality, explore cleanly organized subjects (Nursery–12, NEET UG, IIT-JEE, UPSC, 1D/2D Competitive Exams &amp; French), calculate monthly tuition fees instantly, and book a <b>100% Free First Demo</b> with a verified Male or Female tutor.</p>
 
-    <div class="grid-2 grid-2-stack" style="margin-bottom:14px;">
-      <button type="button" class="btn btn-red" onclick="scrollToId('neetSection')">🩺 Explore NEET UG (1-on-1 PCB)</button>
-      <button type="button" class="btn btn-primary" onclick="scrollToId('jeeSection')">⚡ Explore IIT-JEE (Mains &amp; Adv)</button>
-      <button type="button" class="btn btn-ghost" onclick="filterSubjects('school'); scrollToId('subjectsSection')">📚 School Tutors (Nursery–Class 12)</button>
+    <div class="grid-2 grid-2-stack" style="margin-bottom:16px;">
+      <button type="button" class="btn btn-accent" onclick="openInquiryModal('Hero 100% Free Demo')">🚀 Book 100% Free First Demo</button>
+      <button type="button" class="btn btn-primary" onclick="scrollToId('subjectsSection')">🎯 Explore All Subjects &amp; Exams</button>
+      <button type="button" class="btn btn-ghost" onclick="scrollToId('neetSection')">🩺 NEET UG &amp; IIT-JEE 1-on-1 Tracks</button>
       <button type="button" class="btn btn-ghost" onclick="scrollToId('tutorSection')">🎓 Register as Verified Tutor</button>
     </div>
 
     <div class="grid-4">
       <button type="button" class="stat-box" onclick="scrollToId('subjectsSection')"><b>9 Dedicated Tracks</b><span>School, NEET, JEE, UPSC, French</span></button>
-      <button type="button" class="stat-box" onclick="openInquiryModal('Hero 100% Free Demo')"><b>100% Free Demo</b><span>Zero-Obligation First Class</span></button>
-      <button type="button" class="stat-box" onclick="scrollToId('faqSection')"><b>4-Doc Verified</b><span>Aadhaar, Degree &amp; Local ID</span></button>
+      <button type="button" class="stat-box" onclick="openInquiryModal('Hero Stat Free Demo')"><b>100% Free Demo</b><span>Zero-Obligation First Class</span></button>
+      <button type="button" class="stat-box" onclick="scrollToId('testimonialsSection')"><b>Trusted Locally</b><span>Varanasi Parent &amp; Student Stories</span></button>
       <button type="button" class="stat-box" onclick="scrollToId('areasSection')"><b>150+ Areas</b><span>City + All Outer Varanasi Belts</span></button>
     </div>
 
-    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px;">
-      <button type="button" class="btn btn-sm btn-ghost" onclick="scrollToId('subjectsSection')">🎯 Explore All Subjects &amp; Exams →</button>
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px;">
       <button type="button" class="btn btn-sm btn-ghost" onclick="scrollToId('areasSection')">🗺️ Browse 150+ Varanasi Localities →</button>
       <button type="button" class="btn btn-sm btn-ghost" onclick="scrollToId('feeEstimator')">🧮 Check Monthly Fee Estimate →</button>
-      <button type="button" class="btn btn-sm btn-ghost" onclick="scrollToId('blogsSection')">📝 Read Varanasi Study Guides →</button>
+      <button type="button" class="btn btn-sm btn-ghost" onclick="scrollToId('testimonialsSection')">⭐ Read Parent Stories →</button>
+      <button type="button" class="btn btn-sm btn-ghost" onclick="scrollToId('blogsSection')">📝 Read Study Guides →</button>
     </div>
   </section>
 
@@ -1052,7 +1728,7 @@
   </div>
 
   <!-- ==================== SYSTEMATIC SUBJECTS & EXAMS HUB ==================== -->
-  <section id="subjectsSection" class="section-anchor">
+  <section id="subjectsSection" class="section-anchor portal-section">
     <div class="sec-head">
       <span class="sec-tag">🎯 Cleanly Organized Academic &amp; Exam Directory</span>
       <h3>Subjects, School Boards &amp; Competitive Exams in Varanasi</h3>
@@ -1111,7 +1787,7 @@
       <!-- 4. Class 11-12 Science, Commerce & Humanities -->
       <article class="subject-card" data-cat="school">
         <div>
-          <span class="badge b-purple">🎓 STAGE 4 • CLASS 11 &amp; 12 ALL STREAMS</span>
+          <span class="badge b-blue">🎓 STAGE 4 • CLASS 11 &amp; 12 ALL STREAMS</span>
           <h4>Senior Secondary: Science, Commerce &amp; Humanities</h4>
           <p>Separate subject-expert tutors for <b>Science</b> (Physics, Chemistry, Maths, Biology, CS), <b>Commerce</b> (Accountancy, Economics, BST, Applied Maths), and <b>Humanities</b> (Psychology, History, Political Science, Geography, Sociology).</p>
           <div class="subject-tags">
@@ -1122,9 +1798,9 @@
       </article>
 
       <!-- 5. NEET UG -->
-      <article class="subject-card" data-cat="medical-eng" style="border-color:#fecaca;">
+      <article class="subject-card" data-cat="medical-eng" style="border-color:var(--primary-border);">
         <div>
-          <span class="badge b-red">🩺 MEDICAL ENTRANCE • DEDICATED TRACK</span>
+          <span class="badge b-rose">🩺 MEDICAL ENTRANCE • DEDICATED TRACK</span>
           <h4>NEET UG 1-on-1 Specialist Coaching (PCB)</h4>
           <p>Line-by-line NCERT Biology (360/360 target), zero-fear Physics numericals with daily DPPs, Organic/Inorganic/Physical Chemistry drills &amp; weekly NTA OMR mock tests.</p>
           <div class="subject-tags">
@@ -1132,13 +1808,13 @@
           </div>
         </div>
         <div class="grid-2">
-          <button type="button" class="btn btn-red" onclick="openInquiryModal('NEET UG (Class 11 / 12 / Dropper)')">Free NEET Demo</button>
+          <button type="button" class="btn btn-primary" onclick="openInquiryModal('NEET UG (Class 11 / 12 / Dropper)')">Free NEET Demo</button>
           <button type="button" class="btn btn-outline" onclick="scrollToId('neetSection')">Full Syllabus →</button>
         </div>
       </article>
 
       <!-- 6. IIT-JEE -->
-      <article class="subject-card" data-cat="medical-eng" style="border-color:#bfdbfe;">
+      <article class="subject-card" data-cat="medical-eng" style="border-color:var(--primary-border);">
         <div>
           <span class="badge b-blue">⚡ ENGINEERING ENTRANCE • DEDICATED TRACK</span>
           <h4>IIT-JEE (Mains &amp; Advanced) 1-on-1 Mentors</h4>
@@ -1153,7 +1829,7 @@
         </div>
       </article>
 
-      <!-- 7. UPSC CSE & UPPCS (Dedicated, Separate Track!) -->
+      <!-- 7. UPSC CSE & UPPCS -->
       <article class="subject-card" data-cat="upsc">
         <div>
           <span class="badge b-navy">🏛️ CIVIL SERVICES • SEPARATE MENTORSHIP</span>
@@ -1176,7 +1852,7 @@
             <span class="stag">SSC / Bank / Railway</span><span class="stag">CUET UG</span><span class="stag">NDA &amp; CLAT</span><span class="stag">TET / CTET / Police</span><span class="stag">BHU CHS</span>
           </div>
         </div>
-        <button type="button" class="btn btn-amber" onclick="openInquiryModal('1D/2D Competitive / CUET / NDA / CHS')">Book Free Exam Tutor Demo →</button>
+        <button type="button" class="btn btn-accent" onclick="openInquiryModal('1D/2D Competitive / CUET / NDA / CHS')">Book Free Exam Tutor Demo →</button>
       </article>
 
       <!-- 9. French & Foreign Languages -->
@@ -1189,22 +1865,22 @@
             <span class="stag">School French (6–12)</span><span class="stag">DELF A1–B2</span><span class="stag">Spoken English</span><span class="stag">German &amp; Sanskrit</span>
           </div>
         </div>
-        <button type="button" class="btn btn-green" onclick="openInquiryModal('French / Foreign Language / Spoken English')">Book Free Language Demo →</button>
+        <button type="button" class="btn btn-primary" onclick="openInquiryModal('French / Foreign Language / Spoken English')">Book Free Language Demo →</button>
       </article>
     </div>
   </section>
 
-  <!-- ==================== INTERACTIVE MONTHLY FEE ESTIMATOR (PORTAL EXCLUSIVE) ==================== -->
-  <section id="feeEstimator" class="section-anchor" style="margin-top:24px;">
+  <!-- ==================== INTERACTIVE MONTHLY FEE ESTIMATOR ==================== -->
+  <section id="feeEstimator" class="section-anchor portal-section">
     <div class="estimator-box">
-      <div style="text-align:center;margin-bottom:14px;">
+      <div style="text-align:center;margin-bottom:18px;">
         <span class="pill pill-dark">🧮 EXCLUSIVE PORTAL TOOL • TRANSPARENT VARANASI PRICING</span>
-        <h3 style="font-size:22px;font-weight:900;margin-top:6px;">Instant Varanasi Home Tuition Fee Estimator</h3>
-        <p style="font-size:13px;color:#dbeafe;margin-top:4px;">Select your class/exam, learning mode, and frequency to see typical Varanasi monthly tuition ranges before booking your free demo.</p>
+        <h3 style="font-size:24px;font-weight:900;margin-top:8px;">Instant Varanasi Home Tuition Fee Estimator</h3>
+        <p style="font-size:14px;color:#dbeafe;margin-top:6px;">Select your class/exam, learning mode, and frequency to see typical Varanasi monthly tuition ranges before booking your free demo.</p>
       </div>
       <div class="grid-3">
         <div>
-          <label for="estLevel" style="display:block;font-size:12.5px;font-weight:700;color:#e2e8f0;margin-bottom:5px;">Class / Target Exam</label>
+          <label for="estLevel" style="display:block;font-size:13px;font-weight:700;color:#e2e8f0;margin-bottom:6px;">Class / Target Exam</label>
           <select id="estLevel" class="input" onchange="updateFeeEstimate()">
             <option value="primary">Nursery – Class 5 (All Subjects)</option>
             <option value="middle">Class 6 – Class 8 (Foundation)</option>
@@ -1218,7 +1894,7 @@
           </select>
         </div>
         <div>
-          <label for="estMode" style="display:block;font-size:12.5px;font-weight:700;color:#e2e8f0;margin-bottom:5px;">Tuition Mode</label>
+          <label for="estMode" style="display:block;font-size:13px;font-weight:700;color:#e2e8f0;margin-bottom:6px;">Tuition Mode</label>
           <select id="estMode" class="input" onchange="updateFeeEstimate()">
             <option value="home" selected>1-on-1 Home Tuition (At Student's Home)</option>
             <option value="group">Small Focused Group Batch</option>
@@ -1226,7 +1902,7 @@
           </select>
         </div>
         <div>
-          <label for="estDays" style="display:block;font-size:12.5px;font-weight:700;color:#e2e8f0;margin-bottom:5px;">Weekly Schedule</label>
+          <label for="estDays" style="display:block;font-size:13px;font-weight:700;color:#e2e8f0;margin-bottom:6px;">Weekly Schedule</label>
           <select id="estDays" class="input" onchange="updateFeeEstimate()">
             <option value="6" selected>6 Days / Week (Mon–Sat)</option>
             <option value="5">5 Days / Week</option>
@@ -1237,68 +1913,68 @@
 
       <div class="est-result">
         <div>
-          <span style="font-size:12px;color:#fde68a;font-weight:800;display:block;">ESTIMATED MONTHLY FEE IN VARANASI</span>
-          <strong id="estRangeText" style="font-size:24px;display:block;margin:2px 0;">₹4,500 – ₹7,000 / month</strong>
-          <span id="estNoteText" style="font-size:12px;color:#e2e8f0;">Includes 100% Free First Demo • Exact fee confirmed after tutor match based on exact locality &amp; experience.</span>
+          <span style="font-size:12px;color:#fde68a;font-weight:800;display:block;letter-spacing:0.4px;">ESTIMATED MONTHLY FEE IN VARANASI</span>
+          <strong id="estRangeText" style="font-size:26px;display:block;margin:3px 0;">₹4,500 – ₹7,200 / month</strong>
+          <span id="estNoteText" style="font-size:12.5px;color:#e2e8f0;">Includes 100% Free First Demo • Exact fee confirmed after tutor match based on exact locality &amp; experience.</span>
         </div>
-        <button type="button" class="btn btn-green btn-sm" style="padding:12px 18px;font-size:13.5px;" onclick="bookFromEstimator()">🚀 Lock This &amp; Book Free Demo</button>
+        <button type="button" class="btn btn-accent btn-sm" style="padding:12px 20px;font-size:14px;" onclick="bookFromEstimator()">🚀 Lock This &amp; Book Free Demo</button>
       </div>
     </div>
   </section>
 
   <!-- ==================== DEDICATED DEEP-DIVE: NEET UG & IIT-JEE ==================== -->
-  <section id="neetSection" class="section-anchor">
+  <section id="neetSection" class="section-anchor portal-section">
     <div class="sec-head">
       <span class="sec-tag">🔥 Flagship Entrance Programs • Varanasi</span>
       <h3>Dedicated 1-on-1 NEET UG &amp; IIT-JEE Rank Booster Tracks</h3>
       <p>Skip overcrowded 120-student batches. Get daily doubt clearing, NCERT mastery, and weekly mock analysis at home.</p>
     </div>
 
-    <div class="card" style="border-left:5px solid var(--red);">
-      <span class="badge b-red">🩺 MEDICAL ENTRANCE PRIORITY • TARGET 650+</span>
-      <h4 style="margin:8px 0 6px;font-size:20px;color:var(--navy);">NEET UG 1-on-1 Specialist Tutors in Varanasi</h4>
-      <p style="font-size:13.5px;color:var(--muted);">Hire a complete PCB team or a dedicated single-subject specialist (Physics, Organic/Inorganic Chemistry, or NCERT Biology) for Class 11, Class 12, and Droppers across Varanasi.</p>
-      <div class="grid-3" style="margin:12px 0;">
-        <div style="background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:12px;">
-          <b style="color:#166534;font-size:13.5px;">🧬 Biology (360 Marks)</b>
-          <p style="font-size:12.5px;color:var(--muted);margin-top:4px;">Word-by-word NCERT Botany &amp; Zoology, Assertion-Reason, Statement I/II &amp; high-yield diagram drills.</p>
+    <div class="card" style="border-left:5px solid var(--primary);">
+      <span class="badge b-rose">🩺 MEDICAL ENTRANCE PRIORITY • TARGET 650+</span>
+      <h4 style="margin:10px 0 6px;font-size:21px;color:var(--navy);">NEET UG 1-on-1 Specialist Tutors in Varanasi</h4>
+      <p style="font-size:14px;color:var(--muted);">Hire a complete PCB team or a dedicated single-subject specialist (Physics, Organic/Inorganic Chemistry, or NCERT Biology) for Class 11, Class 12, and Droppers across Varanasi.</p>
+      <div class="grid-3" style="margin:16px 0;">
+        <div style="background:#f8fafc;border:1px solid var(--border);border-radius:14px;padding:14px;">
+          <b style="color:var(--green);font-size:14px;">🧬 Biology (360 Marks)</b>
+          <p style="font-size:13px;color:var(--muted);margin-top:5px;">Word-by-word NCERT Botany &amp; Zoology, Assertion-Reason, Statement I/II &amp; high-yield diagram drills.</p>
         </div>
-        <div style="background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:12px;">
-          <b style="color:#991b1b;font-size:13.5px;">⚛️ Physics (180 Marks)</b>
-          <p style="font-size:12.5px;color:var(--muted);margin-top:4px;">Zero-fear numericals, daily 30-Q DPPs, Optics/Electrostatics/Mechanics speed tricks &amp; negative-marking fixes.</p>
+        <div style="background:#f8fafc;border:1px solid var(--border);border-radius:14px;padding:14px;">
+          <b style="color:var(--primary-dark);font-size:14px;">⚛️ Physics (180 Marks)</b>
+          <p style="font-size:13px;color:var(--muted);margin-top:5px;">Zero-fear numericals, daily 30-Q DPPs, Optics/Electrostatics/Mechanics speed tricks &amp; negative-marking fixes.</p>
         </div>
-        <div style="background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:12px;">
-          <b style="color:#1e40af;font-size:13.5px;">🧪 Chemistry (180 Marks)</b>
-          <p style="font-size:12.5px;color:var(--muted);margin-top:4px;">NCERT Inorganic exceptions, Organic named reactions/reagent maps, Physical numericals &amp; 15-year PYQs.</p>
+        <div style="background:#f8fafc;border:1px solid var(--border);border-radius:14px;padding:14px;">
+          <b style="color:var(--navy);font-size:14px;">🧪 Chemistry (180 Marks)</b>
+          <p style="font-size:13px;color:var(--muted);margin-top:5px;">NCERT Inorganic exceptions, Organic named reactions/reagent maps, Physical numericals &amp; 15-year PYQs.</p>
         </div>
       </div>
       <div class="grid-2 grid-2-stack">
-        <button type="button" class="btn btn-red" onclick="openInquiryModal('NEET UG (Class 11 / 12 / Dropper)')">🩺 Book 100% Free NEET UG Demo</button>
+        <button type="button" class="btn btn-primary" onclick="openInquiryModal('NEET UG (Class 11 / 12 / Dropper)')">🩺 Book 100% Free NEET UG Demo</button>
         <a class="btn btn-green" href="https://wa.me/919919991185?text=Hello%20Alenn%20Tuition%20Bureau,%20I%20need%20a%201-on-1%20NEET%20UG%20home%20tutor%20in%20Varanasi." target="_blank" rel="noopener">💬 WhatsApp NEET Coordinator</a>
       </div>
     </div>
   </section>
 
-  <section id="jeeSection" class="section-anchor">
-    <div class="card" style="border-left:5px solid var(--primary);">
+  <section id="jeeSection" class="section-anchor" style="margin-top:22px;">
+    <div class="card" style="border-left:5px solid var(--navy);">
       <span class="badge b-blue">⚡ ENGINEERING ENTRANCE PRIORITY • 99+ PERCENTILE &amp; ADV</span>
-      <h4 style="margin:8px 0 6px;font-size:20px;color:var(--navy);">IIT-JEE (Mains &amp; Advanced) 1-on-1 Home Tutors in Varanasi</h4>
-      <p style="font-size:13.5px;color:var(--muted);">Concept-first Physics, Chemistry &amp; Mathematics coaching by experienced subject experts (including IIT-BHU mentors &amp; senior PCM faculty) with board + entrance alignment and Class 11 backlog rescue.</p>
-      <div class="grid-3" style="margin:12px 0;">
-        <div style="background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:12px;">
-          <b style="color:#1e40af;font-size:13.5px;">📐 JEE Mathematics</b>
-          <p style="font-size:12.5px;color:var(--muted);margin-top:4px;">Calculus, Coordinate Geometry, Vectors &amp; 3D, Algebra &amp; timed JEE Mains integer/MCQ shortcuts.</p>
+      <h4 style="margin:10px 0 6px;font-size:21px;color:var(--navy);">IIT-JEE (Mains &amp; Advanced) 1-on-1 Home Tutors in Varanasi</h4>
+      <p style="font-size:14px;color:var(--muted);">Concept-first Physics, Chemistry &amp; Mathematics coaching by experienced subject experts (including IIT-BHU mentors &amp; senior PCM faculty) with board + entrance alignment and Class 11 backlog rescue.</p>
+      <div class="grid-3" style="margin:16px 0;">
+        <div style="background:#f8fafc;border:1px solid var(--border);border-radius:14px;padding:14px;">
+          <b style="color:var(--primary-dark);font-size:14px;">📐 JEE Mathematics</b>
+          <p style="font-size:13px;color:var(--muted);margin-top:5px;">Calculus, Coordinate Geometry, Vectors &amp; 3D, Algebra &amp; timed JEE Mains integer/MCQ shortcuts.</p>
         </div>
-        <div style="background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:12px;">
-          <b style="color:#991b1b;font-size:13.5px;">⚡ JEE Physics</b>
-          <p style="font-size:12.5px;color:var(--muted);margin-top:4px;">Rotational Mechanics, Electrodynamics, Modern Physics &amp; structured HC Verma / Cengage / PYQ drills.</p>
+        <div style="background:#f8fafc;border:1px solid var(--border);border-radius:14px;padding:14px;">
+          <b style="color:var(--navy);font-size:14px;">⚡ JEE Physics</b>
+          <p style="font-size:13px;color:var(--muted);margin-top:5px;">Rotational Mechanics, Electrodynamics, Modern Physics &amp; structured HC Verma / Cengage / PYQ drills.</p>
         </div>
-        <div style="background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:12px;">
-          <b style="color:#166534;font-size:13.5px;">🧪 JEE Chemistry</b>
-          <p style="font-size:12.5px;color:var(--muted);margin-top:4px;">High-ROI scoring blueprint across Physical, Organic Conversions &amp; NCERT Inorganic trends.</p>
+        <div style="background:#f8fafc;border:1px solid var(--border);border-radius:14px;padding:14px;">
+          <b style="color:var(--green);font-size:14px;">🧪 JEE Chemistry</b>
+          <p style="font-size:13px;color:var(--muted);margin-top:5px;">High-ROI scoring blueprint across Physical, Organic Conversions &amp; NCERT Inorganic trends.</p>
         </div>
       </div>
-      <div class="table-scroll" style="margin-bottom:14px;">
+      <div class="table-scroll" style="margin-bottom:16px;">
         <table class="cmp-table">
           <thead>
             <tr><th>Why Parents Switch</th><th>Alenn 1-on-1 Home Mentor</th><th>Crowded Coaching Batch</th></tr>
@@ -1317,8 +1993,8 @@
     </div>
   </section>
 
-  <!-- ==================== 150+ VARANASI LOCALITIES DIRECTORY (STATIC + INTERACTIVE) ==================== -->
-  <section id="areasSection" class="section-anchor">
+  <!-- ==================== 150+ VARANASI LOCALITIES DIRECTORY ==================== -->
+  <section id="areasSection" class="section-anchor portal-section">
     <div class="sec-head">
       <span class="sec-tag">🗺️ Complete Varanasi District Coverage • 150+ Localities</span>
       <h3>Verified Home Tutors in Every Varanasi Locality (City + Outer Belts)</h3>
@@ -1326,24 +2002,24 @@
     </div>
 
     <div class="card">
-      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px;">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px;">
         <input id="areaSearchInput" type="search" class="input" style="flex:1;min-width:230px;" placeholder="🔍 Type any Varanasi area (e.g., Lanka, Shivpur, Lohta, Babatpur, Chetganj, Ramnagar, Sarnath)..." oninput="filterAreasByText(this.value)" />
         <button type="button" class="btn btn-outline btn-sm" onclick="resetAreaFilters()">Reset Filter</button>
         <button type="button" class="btn btn-primary btn-sm" onclick="openInquiryModal('Custom Varanasi Area Inquiry')">Area Not Listed? Request →</button>
       </div>
 
-      <div id="areaCountLine" style="font-size:12.5px;font-weight:700;color:var(--primary-dark);margin-bottom:10px;">
+      <div id="areaCountLine" style="font-size:13px;font-weight:700;color:var(--primary-dark);margin-bottom:12px;">
         Showing all 150 verified Varanasi localities across 6 zones.
       </div>
 
       <div class="filter-tabs" style="justify-content:flex-start;margin-top:4px;">
-          <button type="button" class="ftab active" data-zone="all" onclick="filterAreaZone('all', this)">🗺️ All 150 Areas</button>
-          <button type="button" class="ftab" data-zone="south-bhu" onclick="filterAreaZone('south-bhu', this)">South / BHU / Lanka (28)</button>
-          <button type="button" class="ftab" data-zone="central-sigra" onclick="filterAreaZone('central-sigra', this)">Central / Sigra / Cantt (26)</button>
-          <button type="button" class="ftab" data-zone="old-city" onclick="filterAreaZone('old-city', this)">Old City / Ghats (20)</button>
-          <button type="button" class="ftab" data-zone="north-shivpur" onclick="filterAreaZone('north-shivpur', this)">North / Shivpur / Sarnath (28)</button>
-          <button type="button" class="ftab" data-zone="west-dlw" onclick="filterAreaZone('west-dlw', this)">West / DLW / Rohania (24)</button>
-          <button type="button" class="ftab" data-zone="east-outer" onclick="filterAreaZone('east-outer', this)">East / Ramnagar / Outer (24)</button>
+        <button type="button" class="ftab active" data-zone="all" onclick="filterAreaZone('all', this)">🗺️ All 150 Areas</button>
+        <button type="button" class="ftab" data-zone="south-bhu" onclick="filterAreaZone('south-bhu', this)">South / BHU / Lanka (28)</button>
+        <button type="button" class="ftab" data-zone="central-sigra" onclick="filterAreaZone('central-sigra', this)">Central / Sigra / Cantt (26)</button>
+        <button type="button" class="ftab" data-zone="old-city" onclick="filterAreaZone('old-city', this)">Old City / Ghats (20)</button>
+        <button type="button" class="ftab" data-zone="north-shivpur" onclick="filterAreaZone('north-shivpur', this)">North / Shivpur / Sarnath (28)</button>
+        <button type="button" class="ftab" data-zone="west-dlw" onclick="filterAreaZone('west-dlw', this)">West / DLW / Rohania (24)</button>
+        <button type="button" class="ftab" data-zone="east-outer" onclick="filterAreaZone('east-outer', this)">East / Ramnagar / Outer (24)</button>
       </div>
 
       <div id="zonesContainer">
@@ -1351,10 +2027,10 @@
         <div class="zone-box" data-zone-box="south-bhu">
           <div class="zone-head">
             <div>
-              <h4 style="font-size:16px;color:var(--navy);margin-bottom:3px;">📍 South Varanasi & BHU / Lanka Education Belt</h4>
-              <span style="font-size:12px;color:var(--muted);">28 Verified Tutor Localities • Tap any area to book a 100% Free Demo</span>
+              <h4 style="font-size:16.5px;color:var(--navy);margin-bottom:3px;">📍 South Varanasi &amp; BHU / Lanka Education Belt</h4>
+              <span style="font-size:12.5px;color:var(--muted);">28 Verified Tutor Localities • Tap any area to book a 100% Free Demo</span>
             </div>
-            <span class="badge b-red">🔥 Highest Demand • Coaching & University Hub</span>
+            <span class="badge b-amber">🔥 Highest Demand • Coaching &amp; University Hub</span>
           </div>
           <div class="area-chip-grid">
             <button type="button" class="area-chip" data-area="lanka" onclick="bookForArea('Lanka')">Lanka</button>
@@ -1391,10 +2067,10 @@
         <div class="zone-box" data-zone-box="central-sigra">
           <div class="zone-head">
             <div>
-              <h4 style="font-size:16px;color:var(--navy);margin-bottom:3px;">📍 Central Varanasi, Sigra, Mahmoorganj & Cantt Belt</h4>
-              <span style="font-size:12px;color:var(--muted);">26 Verified Tutor Localities • Tap any area to book a 100% Free Demo</span>
+              <h4 style="font-size:16.5px;color:var(--navy);margin-bottom:3px;">📍 Central Varanasi, Sigra, Mahmoorganj &amp; Cantt Belt</h4>
+              <span style="font-size:12.5px;color:var(--muted);">26 Verified Tutor Localities • Tap any area to book a 100% Free Demo</span>
             </div>
-            <span class="badge b-blue">⭐ Prime Residential & School Belt</span>
+            <span class="badge b-blue">⭐ Prime Residential &amp; School Belt</span>
           </div>
           <div class="area-chip-grid">
             <button type="button" class="area-chip" data-area="sigra" onclick="bookForArea('Sigra')">Sigra</button>
@@ -1429,10 +2105,10 @@
         <div class="zone-box" data-zone-box="old-city">
           <div class="zone-head">
             <div>
-              <h4 style="font-size:16px;color:var(--navy);margin-bottom:3px;">📍 Old City, Maidagin, Kashi & Heritage Ghat Belt</h4>
-              <span style="font-size:12px;color:var(--muted);">20 Verified Tutor Localities • Tap any area to book a 100% Free Demo</span>
+              <h4 style="font-size:16.5px;color:var(--navy);margin-bottom:3px;">📍 Old City, Maidagin, Kashi &amp; Heritage Ghat Belt</h4>
+              <span style="font-size:12.5px;color:var(--muted);">20 Verified Tutor Localities • Tap any area to book a 100% Free Demo</span>
             </div>
-            <span class="badge b-amber">🏛️ Core City Localities</span>
+            <span class="badge b-navy">🏛️ Core City Localities</span>
           </div>
           <div class="area-chip-grid">
             <button type="button" class="area-chip" data-area="maidagin" onclick="bookForArea('Maidagin')">Maidagin</button>
@@ -1461,8 +2137,8 @@
         <div class="zone-box" data-zone-box="north-shivpur">
           <div class="zone-head">
             <div>
-              <h4 style="font-size:16px;color:var(--navy);margin-bottom:3px;">📍 North Varanasi — Shivpur, Pandeypur, Bhojubeer & Sarnath</h4>
-              <span style="font-size:12px;color:var(--muted);">28 Verified Tutor Localities • Tap any area to book a 100% Free Demo</span>
+              <h4 style="font-size:16.5px;color:var(--navy);margin-bottom:3px;">📍 North Varanasi — Shivpur, Pandeypur, Bhojubeer &amp; Sarnath</h4>
+              <span style="font-size:12.5px;color:var(--muted);">28 Verified Tutor Localities • Tap any area to book a 100% Free Demo</span>
             </div>
             <span class="badge b-green">🚀 Fast-Growing Residential Zone</span>
           </div>
@@ -1501,10 +2177,10 @@
         <div class="zone-box" data-zone-box="west-dlw">
           <div class="zone-head">
             <div>
-              <h4 style="font-size:16px;color:var(--navy);margin-bottom:3px;">📍 West Varanasi — DLW/BLW, Manduadih, Rohania & Lohta</h4>
-              <span style="font-size:12px;color:var(--muted);">24 Verified Tutor Localities • Tap any area to book a 100% Free Demo</span>
+              <h4 style="font-size:16.5px;color:var(--navy);margin-bottom:3px;">📍 West Varanasi — DLW/BLW, Manduadih, Rohania &amp; Lohta</h4>
+              <span style="font-size:12.5px;color:var(--muted);">24 Verified Tutor Localities • Tap any area to book a 100% Free Demo</span>
             </div>
-            <span class="badge b-purple">🏫 DPS, Sunbeam & St. John's Belt</span>
+            <span class="badge b-blue">🏫 DPS, Sunbeam &amp; St. John's Belt</span>
           </div>
           <div class="area-chip-grid">
             <button type="button" class="area-chip" data-area="dlw / blw colony" onclick="bookForArea('DLW / BLW Colony')">DLW / BLW Colony</button>
@@ -1537,10 +2213,10 @@
         <div class="zone-box" data-zone-box="east-outer">
           <div class="zone-head">
             <div>
-              <h4 style="font-size:16px;color:var(--navy);margin-bottom:3px;">📍 East & Outer Varanasi — Ramnagar, Babatpur, Harhua & District Belts</h4>
-              <span style="font-size:12px;color:var(--muted);">24 Verified Tutor Localities • Tap any area to book a 100% Free Demo</span>
+              <h4 style="font-size:16.5px;color:var(--navy);margin-bottom:3px;">📍 East &amp; Outer Varanasi — Ramnagar, Babatpur, Harhua &amp; District Belts</h4>
+              <span style="font-size:12.5px;color:var(--muted);">24 Verified Tutor Localities • Tap any area to book a 100% Free Demo</span>
             </div>
-            <span class="badge b-blue">🌐 Complete Outer & Highway Coverage</span>
+            <span class="badge b-blue">🌐 Complete Outer &amp; Highway Coverage</span>
           </div>
           <div class="area-chip-grid">
             <button type="button" class="area-chip" data-area="ramnagar" onclick="bookForArea('Ramnagar')">Ramnagar</button>
@@ -1563,7 +2239,7 @@
             <button type="button" class="area-chip" data-area="cholapur" onclick="bookForArea('Cholapur')">Cholapur</button>
             <button type="button" class="area-chip" data-area="umaraha (swarved mandir road)" onclick="bookForArea('Umaraha (Swarved Mandir Road)')">Umaraha (Swarved Mandir Road)</button>
             <button type="button" class="area-chip" data-area="sandaha" onclick="bookForArea('Sandaha')">Sandaha</button>
-            <button type="button" class="area-chip" data-area="ring road phase 1 & 2" onclick="bookForArea('Ring Road Phase 1 & 2')">Ring Road Phase 1 & 2</button>
+            <button type="button" class="area-chip" data-area="ring road phase 1 & 2" onclick="bookForArea('Ring Road Phase 1 & 2')">Ring Road Phase 1 &amp; 2</button>
             <button type="button" class="area-chip" data-area="kachhwa road" onclick="bookForArea('Kachhwa Road')">Kachhwa Road</button>
             <button type="button" class="area-chip" data-area="baragaon" onclick="bookForArea('Baragaon')">Baragaon</button>
             <button type="button" class="area-chip" data-area="sewapuri" onclick="bookForArea('Sewapuri')">Sewapuri</button>
@@ -1571,16 +2247,161 @@
         </div>
       </div>
 
-      <div id="areaNoMatch" class="hidden" style="text-align:center;padding:20px;background:#fffbeb;border:1.5px solid #fde68a;border-radius:14px;">
-        <p style="font-size:14px;font-weight:800;color:#92400e;margin-bottom:8px;">Looking for a smaller mohalla or nearby Varanasi village?</p>
-        <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">We cover all urban, suburban &amp; outer Varanasi belts! Enter your exact landmark in our Free Demo form and our coordinator will assign the nearest verified tutor.</p>
+      <div id="areaNoMatch" class="hidden" style="text-align:center;padding:22px;background:var(--accent-soft);border:1.5px solid var(--accent-border);border-radius:14px;">
+        <p style="font-size:14.5px;font-weight:800;color:#92400e;margin-bottom:8px;">Looking for a smaller mohalla or nearby Varanasi village?</p>
+        <p style="font-size:13.5px;color:var(--muted);margin-bottom:14px;">We cover all urban, suburban &amp; outer Varanasi belts! Enter your exact landmark in our Free Demo form and our coordinator will assign the nearest verified tutor.</p>
         <button type="button" class="btn btn-primary btn-sm" onclick="bookCustomTypedArea()">📍 Book Tutor for "<span id="customAreaSpan"></span>" →</button>
       </div>
     </div>
   </section>
 
+  <!-- ==================== TESTIMONIALS & VARANASI SUCCESS STORIES ==================== -->
+  <section id="testimonialsSection" class="section-anchor portal-section">
+    <div class="sec-head">
+      <span class="sec-tag">⭐ Verified Varanasi Families &amp; Student Outcomes</span>
+      <h3>Parent Reviews &amp; Academic Success Stories Across Varanasi</h3>
+      <p>Real reasons why parents from Lanka, Sigra, Mahmoorganj, DLW, Shivpur, and Ravindrapuri trust Alenn Tuition Bureau for 1-on-1 home mentorship.</p>
+    </div>
+
+    <div class="trust-strip">
+      <div class="trust-metric">
+        <b>24–48 Hours</b>
+        <span>Typical Verified Demo Match</span>
+      </div>
+      <div class="trust-metric">
+        <b>100% Free</b>
+        <span>Zero-Obligation First Trial Class</span>
+      </div>
+      <div class="trust-metric">
+        <b>4-Doc Verified</b>
+        <span>Aadhaar, Selfie, Degree &amp; Local ID</span>
+      </div>
+      <div class="trust-metric">
+        <b>150+ Localities</b>
+        <span>City + All Outer Varanasi Belts</span>
+      </div>
+    </div>
+
+    <div class="testimonial-grid">
+      <article class="testimonial-card">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+            <span class="t-stars" aria-label="5 out of 5 stars">★★★★★</span>
+            <span class="badge b-blue">Class 12 CBSE • PCM</span>
+          </div>
+          <p class="t-quote">"My son at Sunbeam Bhagwanpur was struggling with Physics numericals and Organic Chemistry before pre-boards. Alenn arranged a BHU postgraduate home tutor within 36 hours. Weekly chapter tests lifted his pre-board score from 68% to 92% in Boards."</p>
+        </div>
+        <div class="t-author">
+          <div class="t-avatar">SM</div>
+          <div>
+            <strong>Mrs. Sunita Mishra</strong>
+            <span>Parent • Lanka / Bhagwanpur, Varanasi</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="testimonial-card">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+            <span class="t-stars" aria-label="5 out of 5 stars">★★★★★</span>
+            <span class="badge b-rose">NEET UG • 1-on-1 Physics</span>
+          </div>
+          <p class="t-quote">"Even after attending big coaching classes, my Physics mock scores stayed stuck around 85/180. Having a dedicated 1-on-1 NEET Physics mentor at home cleared my Mechanics and Electrostatics doubts daily and cut my negative marking sharply."</p>
+        </div>
+        <div class="t-author">
+          <div class="t-avatar">AP</div>
+          <div>
+            <strong>Ananya Pandey</strong>
+            <span>NEET UG Aspirant • Sigra, Varanasi</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="testimonial-card">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+            <span class="t-stars" aria-label="5 out of 5 stars">★★★★★</span>
+            <span class="badge b-green">Class 10 ICSE • Female Tutor</span>
+          </div>
+          <p class="t-quote">"Safety and punctuality were our top priorities for our daughter in St. John's DLW. The coordinator shared verified details before the free demo, and we got a patient female tutor who aligned every lesson with ICSE marking schemes."</p>
+        </div>
+        <div class="t-author">
+          <div class="t-avatar">RS</div>
+          <div>
+            <strong>Mr. Rajesh Srivastava</strong>
+            <span>Parent • DLW / BLW Colony, Varanasi</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="testimonial-card">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+            <span class="t-stars" aria-label="5 out of 5 stars">★★★★★</span>
+            <span class="badge b-blue">IIT-JEE • Backlog Rescue</span>
+          </div>
+          <p class="t-quote">"My Class 11 Calculus and Rotational Motion backlogs were stressing me out in Class 12. My 1-on-1 mentor built a realistic weekly plan that covered Class 12 Boards and cleared my backlogs without wasting two hours commuting in traffic."</p>
+        </div>
+        <div class="t-author">
+          <div class="t-avatar">VT</div>
+          <div>
+            <strong>Utkarsh Tiwari</strong>
+            <span>IIT-JEE Student • Shivpur, Varanasi</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="testimonial-card">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+            <span class="t-stars" aria-label="5 out of 5 stars">★★★★★</span>
+            <span class="badge b-amber">Class 5 &amp; 7 • All Subjects</span>
+          </div>
+          <p class="t-quote">"Finding one dependable home tutor for both kids in Mahmoorganj used to be a headache every session. Through Alenn's portal we got a disciplined tutor who handles daily homework, handwriting, and monthly school tests smoothly."</p>
+        </div>
+        <div class="t-author">
+          <div class="t-avatar">KG</div>
+          <div>
+            <strong>Mrs. Kavita Gupta</strong>
+            <span>Parent • Mahmoorganj, Varanasi</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="testimonial-card">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+            <span class="t-stars" aria-label="5 out of 5 stars">★★★★★</span>
+            <span class="badge b-navy">French &amp; Humanities</span>
+          </div>
+          <p class="t-quote">"Very few bureaus in Varanasi have genuine specialists for Class 10 CBSE French and Class 12 Psychology. Alenn arranged a free trial demo quickly and the improvement in grammar and answer structuring showed up in the very next unit test."</p>
+        </div>
+        <div class="t-author">
+          <div class="t-avatar">DS</div>
+          <div>
+            <strong>Dr. Deepak Singh</strong>
+            <span>Parent • Ravindrapuri, Varanasi</span>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="card" style="margin-top:18px;margin-bottom:0;background:linear-gradient(135deg,var(--primary-soft),#ffffff);border-color:var(--primary-border);">
+      <div class="grid-2 grid-2-stack" style="align-items:center;">
+        <div>
+          <strong style="font-size:16.5px;color:var(--navy);display:block;margin-bottom:4px;">Want to check more verified reviews before booking?</strong>
+          <p style="font-size:13.5px;color:var(--muted);">View our official Google Business Profile in Varanasi or book a 100% Free First Demo to judge the teaching quality yourself.</p>
+        </div>
+        <div class="grid-2 grid-2-stack">
+          <a class="btn btn-navy" href="https://share.google/z2l7px6tb2f9FLRxZ" target="_blank" rel="noopener">⭐ Google Reviews</a>
+          <button type="button" class="btn btn-primary" onclick="openInquiryModal('Testimonials Free Demo')">🚀 Book Free Demo</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ==================== VARANASI TUITION BLOGS & STUDY GUIDES ==================== -->
-  <section id="blogsSection" class="section-anchor">
+  <section id="blogsSection" class="section-anchor portal-section">
     <div class="sec-head">
       <span class="sec-tag">📝 In-Depth Local Guides • Parents &amp; Students</span>
       <h3>Varanasi Home Tuition Blogs, Exam Blueprints &amp; Safety Checklists</h3>
@@ -1611,7 +2432,7 @@
       <!-- Blog 2 -->
       <article class="blog-card">
         <div>
-          <span class="badge b-red">🩺 NEET UG STRATEGY • 5 MIN READ</span>
+          <span class="badge b-rose">🩺 NEET UG STRATEGY • 5 MIN READ</span>
           <h4>NEET UG 650+ Blueprint in Varanasi: Why 1-on-1 NCERT Mentorship Beats Big Batches</h4>
           <p>Why top Varanasi medical aspirants combine coaching test series with a dedicated 1-on-1 Physics or Chemistry home mentor to eliminate negative marking.</p>
           <div id="blog-2" class="blog-body">
@@ -1621,7 +2442,7 @@
               <li><b>Physics Error Log:</b> Solving 30 timed numericals daily with an expert who spots conceptual gaps immediately cuts negative marking in half.</li>
               <li><b>Chemistry Speed:</b> Mastering NCERT Inorganic tables and Organic reagent roadmaps lets students finish Chemistry in under 40 minutes on exam day.</li>
             </ul>
-            <button type="button" class="btn btn-red btn-sm" onclick="openInquiryModal('Blog: NEET UG 650+ 1-on-1 Mentor')">Book Free NEET UG Demo →</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="openInquiryModal('Blog: NEET UG 650+ 1-on-1 Mentor')">Book Free NEET UG Demo →</button>
           </div>
         </div>
         <button type="button" class="btn btn-outline btn-sm" onclick="toggleBlog('blog-2', this)">Read Full Guide ↓</button>
@@ -1630,7 +2451,7 @@
       <!-- Blog 3 -->
       <article class="blog-card">
         <div>
-          <span class="badge b-purple">⚡ IIT-JEE BACKLOG RESCUE • 5 MIN READ</span>
+          <span class="badge b-blue">⚡ IIT-JEE BACKLOG RESCUE • 5 MIN READ</span>
           <h4>Clearing Class 11 IIT-JEE Backlogs Without Sacrificing Class 12 Board Percentage</h4>
           <p>A realistic 90-day rescue plan used by IIT-BHU &amp; senior PCM home tutors in Varanasi to balance 75%+ Board criteria with JEE Mains 99+ percentile.</p>
           <div id="blog-3" class="blog-body">
@@ -1659,7 +2480,7 @@
               <li><b>Competency &amp; Case-Based Drills:</b> Weekly timed writing practice builds speed so students finish 3-hour papers with 15 minutes left for revision.</li>
               <li><b>Humanities &amp; French Edge:</b> Subject specialists in Psychology, History, Political Science, and French lift overall board percentage dramatically.</li>
             </ul>
-            <button type="button" class="btn btn-green btn-sm" onclick="openInquiryModal('Blog: Board Exam 95%+ Plan')">Book Free Board Tutor Demo →</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="openInquiryModal('Blog: Board Exam 95%+ Plan')">Book Free Board Tutor Demo →</button>
           </div>
         </div>
         <button type="button" class="btn btn-outline btn-sm" onclick="toggleBlog('blog-4', this)">Read Full Guide ↓</button>
@@ -1686,18 +2507,26 @@
     </div>
   </section>
 
-  <!-- ==================== TUTOR REGISTRATION & TRANSPARENT TERMS PORTAL ==================== -->
-  <section id="tutorSection" class="section-anchor">
+  <!-- ==================== HIGHLIGHTED TUTOR REGISTRATION PORTAL ==================== -->
+  <section id="tutorSection" class="section-anchor portal-section">
     <div class="sec-head">
       <span class="sec-tag">🎓 Join Varanasi's Trusted Educator Network</span>
       <h3>Register as a Verified Home, Group or Online Tutor</h3>
       <p>Transparent rules, fast local tuition assignments across 150+ Varanasi areas, and 100% monthly fee directly yours from Month 2 onwards.</p>
     </div>
 
-    <div class="card">
+    <div class="form-highlight-card">
+      <div class="form-banner">
+        <div>
+          <span class="badge b-blue" style="margin-bottom:5px;">⚡ FAST-TRACK EDUCATOR ONBOARDING</span>
+          <h4 style="font-size:18px;color:var(--navy);">Complete Your Verified Tutor Profile in 2 Minutes</h4>
+        </div>
+        <span class="badge b-green">✅ 100% Fee Yours From Month 2</span>
+      </div>
+
       <div class="policy-box">
         <h4 style="font-size:16px;color:var(--primary-dark);margin-bottom:4px;">📋 Clear Teacher Onboarding Terms (100% Transparent)</h4>
-        <p style="font-size:12.5px;color:#334155;">Please review all 6 terms before submitting your profile:</p>
+        <p style="font-size:13px;color:#334155;">Please review all 6 terms before submitting your profile:</p>
         <div class="policy-grid">
           <div class="policy-pill">
             <b>1. ₹400 Registration (Non-Refundable)</b>
@@ -1711,109 +2540,111 @@
             <b>3. 50% First-Month Commission Only</b>
             Applicable <b>only on confirmed tuitions</b> (50% of 1st month's fee). From the <b>2nd month onwards, 100% of the fee belongs to you</b>.
           </div>
-          <div class="policy-pill" style="border-color:#fca5a5;background:#fef2f2;">
-            <b style="color:#991b1b;">4. ⛔ 3-Rejection Termination Rule</b>
+          <div class="policy-pill" style="border-color:#fecaca;background:var(--danger-soft);">
+            <b style="color:var(--danger);">4. ⛔ 3-Rejection Termination Rule</b>
             If parents reject or do not confirm <b>3 consecutive demo classes</b>, services are terminated immediately without refund.
           </div>
-          <div class="policy-pill" style="border-color:#bbf7d0;background:#f0fdf4;">
-            <b style="color:#166534;">5. 📄 4 Mandatory Verification Docs</b>
+          <div class="policy-pill" style="border-color:var(--green-border);background:var(--green-soft);">
+            <b style="color:var(--green);">5. 📄 4 Mandatory Verification Docs</b>
             Email Aadhaar (Front &amp; Back), Clear Selfie, Marksheets (10th/12th/Grad/PG), and Varanasi Address Proof to <b>hometuition34@gmail.com</b>.
           </div>
-          <div class="policy-pill" style="border-color:#fde68a;background:#fffbeb;">
+          <div class="policy-pill" style="border-color:var(--accent-border);background:var(--accent-soft);">
             <b style="color:#92400e;">6. 🤝 Professional &amp; Anti-Bypass Policy</b>
             Maintain punctuality and honest qualifications. Directly bypassing the bureau with an introduced parent results in permanent blacklisting.
           </div>
         </div>
       </div>
 
-      <form id="tutorRegForm" onsubmit="submitTutorForm(event)">
-        <div class="grid-2 grid-2-stack">
-          <div class="field">
-            <label for="tutName">Full Name (as per Aadhaar) <span class="req">*</span></label>
-            <input id="tutName" class="input" required placeholder="Enter your full name" />
+      <div class="form-surface">
+        <form id="tutorRegForm" onsubmit="submitTutorForm(event)">
+          <div class="grid-2 grid-2-stack">
+            <div class="field">
+              <label for="tutName">Full Name (as per Aadhaar) <span class="req">*</span></label>
+              <input id="tutName" class="input" required placeholder="Enter your full name" />
+            </div>
+            <div class="field">
+              <label for="tutPhone">WhatsApp / Mobile Number <span class="req">*</span></label>
+              <input id="tutPhone" type="tel" class="input" required pattern="[0-9+\-\s]{10,15}" placeholder="e.g., 9876543210" />
+            </div>
           </div>
-          <div class="field">
-            <label for="tutPhone">WhatsApp / Mobile Number <span class="req">*</span></label>
-            <input id="tutPhone" type="tel" class="input" required pattern="[0-9+\-\s]{10,15}" placeholder="e.g., 9876543210" />
-          </div>
-        </div>
 
-        <div class="grid-2 grid-2-stack">
-          <div class="field">
-            <label for="tutEmail">Email ID (for Document Verification) <span class="req">*</span></label>
-            <input id="tutEmail" type="email" class="input" required placeholder="yourname@gmail.com" />
+          <div class="grid-2 grid-2-stack">
+            <div class="field">
+              <label for="tutEmail">Email ID (for Document Verification) <span class="req">*</span></label>
+              <input id="tutEmail" type="email" class="input" required placeholder="yourname@gmail.com" />
+            </div>
+            <div class="field">
+              <label for="tutGender">Gender <span class="req">*</span></label>
+              <select id="tutGender" class="input" required>
+                <option value="">Select gender...</option>
+                <option>Male</option>
+                <option>Female</option>
+              </select>
+            </div>
           </div>
-          <div class="field">
-            <label for="tutGender">Gender <span class="req">*</span></label>
-            <select id="tutGender" class="input" required>
-              <option value="">Select gender...</option>
-              <option>Male</option>
-              <option>Female</option>
-            </select>
-          </div>
-        </div>
 
-        <div class="grid-2 grid-2-stack">
-          <div class="field">
-            <label for="tutQual">Highest Qualification &amp; College <span class="req">*</span></label>
-            <input id="tutQual" class="input" required placeholder="e.g., M.Sc. Physics (BHU), B.Tech (IIT-BHU), B.Ed." />
+          <div class="grid-2 grid-2-stack">
+            <div class="field">
+              <label for="tutQual">Highest Qualification &amp; College <span class="req">*</span></label>
+              <input id="tutQual" class="input" required placeholder="e.g., M.Sc. Physics (BHU), B.Tech (IIT-BHU), B.Ed." />
+            </div>
+            <div class="field">
+              <label for="tutExp">Teaching Experience <span class="req">*</span></label>
+              <select id="tutExp" class="input" required>
+                <option value="">Select experience...</option>
+                <option>Fresher / 0–1 Year</option>
+                <option>1–3 Years</option>
+                <option>3–5 Years</option>
+                <option>5–10 Years</option>
+                <option>10+ Years (Senior Faculty)</option>
+              </select>
+            </div>
           </div>
-          <div class="field">
-            <label for="tutExp">Teaching Experience <span class="req">*</span></label>
-            <select id="tutExp" class="input" required>
-              <option value="">Select experience...</option>
-              <option>Fresher / 0–1 Year</option>
-              <option>1–3 Years</option>
-              <option>3–5 Years</option>
-              <option>5–10 Years</option>
-              <option>10+ Years (Senior Faculty)</option>
-            </select>
-          </div>
-        </div>
 
-        <div class="grid-2 grid-2-stack">
-          <div class="field">
-            <label for="tutClasses">Classes / Exams You Can Teach <span class="req">*</span></label>
-            <input id="tutClasses" class="input" required placeholder="e.g., Class 9–12 CBSE/ICSE, NEET UG, IIT-JEE, UPSC, French" />
+          <div class="grid-2 grid-2-stack">
+            <div class="field">
+              <label for="tutClasses">Classes / Exams You Can Teach <span class="req">*</span></label>
+              <input id="tutClasses" class="input" required placeholder="e.g., Class 9–12 CBSE/ICSE, NEET UG, IIT-JEE, UPSC, French" />
+            </div>
+            <div class="field">
+              <label for="tutSubjects">Core Subjects <span class="req">*</span></label>
+              <input id="tutSubjects" class="input" required placeholder="e.g., Physics, Chemistry, Maths, Biology, Accountancy" />
+            </div>
           </div>
-          <div class="field">
-            <label for="tutSubjects">Core Subjects <span class="req">*</span></label>
-            <input id="tutSubjects" class="input" required placeholder="e.g., Physics, Chemistry, Maths, Biology, Accountancy" />
-          </div>
-        </div>
 
-        <div class="grid-2 grid-2-stack">
-          <div class="field loc-box">
-            <label for="tutArea">Your Base Locality in Varanasi <span class="req">*</span></label>
-            <input id="tutArea" class="input" required autocomplete="off" placeholder="🔍 Search Varanasi locality (e.g., Lanka, Shivpur, Sigra)..." onfocus="openLocDrop('tutArea','tutLocDrop')" oninput="filterLocDrop('tutArea','tutLocDrop')" />
-            <div id="tutLocDrop" class="loc-drop"></div>
+          <div class="grid-2 grid-2-stack">
+            <div class="field loc-box">
+              <label for="tutArea">Your Base Locality in Varanasi <span class="req">*</span></label>
+              <input id="tutArea" class="input" required autocomplete="off" placeholder="🔍 Search Varanasi locality (e.g., Lanka, Shivpur, Sigra)..." onfocus="openLocDrop('tutArea','tutLocDrop')" oninput="filterLocDrop('tutArea','tutLocDrop')" />
+              <div id="tutLocDrop" class="loc-drop"></div>
+            </div>
+            <div class="field">
+              <label for="tutVehicle">Conveyance &amp; Preferred Mode <span class="req">*</span></label>
+              <select id="tutVehicle" class="input" required>
+                <option>Two-Wheeler — Home Tuition + Online</option>
+                <option>Four-Wheeler — Home Tuition + Online</option>
+                <option>Local Walking / Public Transport (Nearby Areas)</option>
+                <option>Online 1-on-1 Only</option>
+              </select>
+            </div>
           </div>
-          <div class="field">
-            <label for="tutVehicle">Conveyance &amp; Preferred Mode <span class="req">*</span></label>
-            <select id="tutVehicle" class="input" required>
-              <option>Two-Wheeler — Home Tuition + Online</option>
-              <option>Four-Wheeler — Home Tuition + Online</option>
-              <option>Local Walking / Public Transport (Nearby Areas)</option>
-              <option>Online 1-on-1 Only</option>
-            </select>
+
+          <label class="agree-row">
+            <input type="checkbox" id="tutAgree" required />
+            <span>I agree to Alenn Tuition Bureau's transparent terms: <b>₹400 non-refundable registration</b> (365-day validity from payment date), <b>₹400 annual renewal</b>, <b>50% 1st-month commission on confirmed tuitions</b>, <b>3-consecutive-rejection termination rule</b>, and submitting 4 verification documents to <b>hometuition34@gmail.com</b>.</span>
+          </label>
+
+          <div class="grid-2 grid-2-stack">
+            <button type="submit" class="btn btn-primary">🚀 Submit Tutor Application &amp; Open Next Steps</button>
+            <a class="btn btn-outline" href="index.html#tutor">Open Full Main-Site Tutor Portal →</a>
           </div>
-        </div>
-
-        <label class="agree-row">
-          <input type="checkbox" id="tutAgree" required />
-          <span>I agree to Alenn Tuition Bureau's transparent terms: <b>₹400 non-refundable registration</b> (365-day validity from payment date), <b>₹400 annual renewal</b>, <b>50% 1st-month commission on confirmed tuitions</b>, <b>3-consecutive-rejection termination rule</b>, and submitting 4 verification documents to <b>hometuition34@gmail.com</b>.</span>
-        </label>
-
-        <div class="grid-2 grid-2-stack">
-          <button type="submit" class="btn btn-green">🚀 Submit Tutor Application &amp; Open Next Steps</button>
-          <a class="btn btn-outline" href="index.html#tutor">Open Full Main-Site Tutor Portal →</a>
-        </div>
-      </form>
+        </form>
+      </div>
 
       <!-- Tutor Confirmation Next-Steps Box -->
-      <div id="tutorSuccessBox" class="hidden" style="margin-top:16px;background:#f0fdf4;border:2px solid #86efac;border-radius:16px;padding:18px;">
-        <h4 style="color:#166534;font-size:18px;margin-bottom:6px;">✅ Tutor Application Prepared! Complete These 2 Final Steps:</h4>
-        <p id="tutorSuccessText" style="font-size:13.5px;color:#1e293b;margin-bottom:12px;"></p>
+      <div id="tutorSuccessBox" class="hidden" style="margin-top:18px;background:var(--green-soft);border:2px solid var(--green-border);border-radius:16px;padding:20px;">
+        <h4 style="color:var(--green);font-size:18px;margin-bottom:6px;">✅ Tutor Application Prepared! Complete These Final Steps:</h4>
+        <p id="tutorSuccessText" style="font-size:14px;color:var(--navy-soft);margin-bottom:14px;"></p>
         <div class="grid-3">
           <a id="tutWaConfirmBtn" class="btn btn-green" href="#" target="_blank" rel="noopener">1️⃣ Send Profile on WhatsApp</a>
           <a class="btn btn-primary" href="https://rzp.io/rzp/p2sxIIE" target="_blank" rel="noopener">2️⃣ Pay ₹400 Reg Fee (Razorpay)</a>
@@ -1824,12 +2655,12 @@
   </section>
 
   <!-- ==================== PAYMENT HUB (RAZORPAY + PHONEPE + PAYTM + GPAY) ==================== -->
-  <section id="paymentHub" class="section-anchor">
-    <div class="card" style="border:2px solid #bfdbfe;">
+  <section id="paymentHub" class="section-anchor portal-section">
+    <div class="form-highlight-card">
       <div style="text-align:center;">
         <span class="badge b-amber">🔒 100% SECURE PAYMENTS • RAZORPAY • PHONEPE • PAYTM • GPAY</span>
-        <h3 style="margin:8px 0 6px;font-size:21px;color:var(--navy);">Pay Registration, Renewal, Commission or Tuition Fee Online</h3>
-        <p style="font-size:13px;color:var(--muted);">Switch between <b>Razorpay</b> (Cards, NetBanking, UPI) or <b>0% Fee Direct UPI QR</b> (PhonePe, Paytm, GPay). Send payment screenshot on WhatsApp <b>+91 99199 91185</b> for instant official digital receipt.</p>
+        <h3 style="margin:10px 0 6px;font-size:23px;color:var(--navy);">Pay Registration, Renewal, Commission or Tuition Fee Online</h3>
+        <p style="font-size:14px;color:var(--muted);max-width:720px;margin:0 auto;">Switch between <b>Razorpay</b> (Cards, NetBanking, UPI) or <b>0% Fee Direct UPI QR</b> (PhonePe, Paytm, GPay). Send payment screenshot on WhatsApp <b>+91 99199 91185</b> for instant official digital receipt.</p>
       </div>
 
       <div class="pay-tabs" role="tablist">
@@ -1847,7 +2678,7 @@
               <strong>🎓 Tutor Registration / Renewal</strong>
               <span class="badge b-blue">₹400 / Year</span>
             </div>
-            <p style="font-size:12.5px;color:var(--muted);margin:8px 0 12px;">₹400 registration fee (valid 1 year / 365 days from confirmation) or ₹400 annual renewal via Razorpay (UPI, Cards, NetBanking).</p>
+            <p style="font-size:13px;color:var(--muted);margin:10px 0 14px;">₹400 registration fee (valid 1 year / 365 days from confirmation) or ₹400 annual renewal via Razorpay (UPI, Cards, NetBanking).</p>
             <a class="btn btn-primary" href="https://rzp.io/rzp/p2sxIIE" target="_blank" rel="noopener">⚡ Pay ₹400 Now via Razorpay</a>
           </div>
           <div class="card" style="margin:0;background:#f8fafc;">
@@ -1855,13 +2686,13 @@
               <strong>📘 Tuition Fee / 50% Commission</strong>
               <span class="badge b-green">Any Amount</span>
             </div>
-            <p style="font-size:12.5px;color:var(--muted);margin:8px 0 12px;">Pay agreed monthly tuition fee or 50% first-month tutor placement commission securely on our official Razorpay.me page.</p>
+            <p style="font-size:13px;color:var(--muted);margin:10px 0 14px;">Pay agreed monthly tuition fee or 50% first-month tutor placement commission securely on our official Razorpay.me page.</p>
             <a class="btn btn-navy" href="https://razorpay.me/@rajnishdhardwivedi" target="_blank" rel="noopener">💳 Pay Fee / Commission via Razorpay</a>
           </div>
         </div>
       </div>
 
-      <!-- Direct UPI QR Panel (PhonePe / Paytm / GPay) -->
+      <!-- Direct UPI QR Panel -->
       <div id="pay-upi" class="hidden">
         <div class="grid-2 grid-2-stack">
           <div class="field">
@@ -1878,7 +2709,7 @@
             <input id="upiAmount" type="number" class="input" value="400" min="1" oninput="renderUpiQr()" />
           </div>
         </div>
-        <div class="chip-wrap" style="margin-top:-4px;margin-bottom:12px;">
+        <div class="chip-wrap" style="margin-top:-2px;margin-bottom:14px;">
           <button type="button" class="chip" onclick="setUpiAmt(400)">₹400 (Reg/Renewal)</button>
           <button type="button" class="chip" onclick="setUpiAmt(2500)">₹2,500</button>
           <button type="button" class="chip" onclick="setUpiAmt(3500)">₹3,500</button>
@@ -1886,38 +2717,38 @@
           <button type="button" class="chip" onclick="setUpiAmt(7000)">₹7,000</button>
         </div>
 
-        <div style="text-align:center;background:#f8fafc;border:1px solid var(--border);border-radius:16px;padding:18px;">
-          <span id="upiAppLabel" class="badge b-purple" style="margin-bottom:10px;">PhonePe UPI • 0% Convenience Fee</span>
+        <div style="text-align:center;background:#f8fafc;border:1px solid var(--border);border-radius:16px;padding:20px;">
+          <span id="upiAppLabel" class="badge b-blue" style="margin-bottom:12px;">PhonePe UPI • 0% Convenience Fee</span>
           <div>
-            <img id="upiQrImg" alt="Alenn Tuition Bureau UPI QR Code" style="width:210px;height:210px;border-radius:12px;border:1px solid var(--border);background:#fff;padding:6px;" />
+            <img id="upiQrImg" alt="Alenn Tuition Bureau UPI QR Code" style="width:215px;height:215px;border-radius:14px;border:1px solid var(--border);background:#fff;padding:6px;" />
           </div>
-          <h4 id="upiPayTitle" style="font-size:20px;margin:10px 0 2px;color:var(--navy);">Pay ₹400</h4>
-          <p style="font-size:12.5px;color:var(--muted);">Verified Account: <b>RAJNISH DHAR DWIVEDI</b></p>
-          <div style="margin:10px auto;max-width:340px;background:#fff;border:1px solid var(--border);border-radius:10px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <code id="upiIdText" style="font-size:13.5px;font-weight:800;color:var(--navy);">8953969739-2@ybl</code>
+          <h4 id="upiPayTitle" style="font-size:21px;margin:12px 0 3px;color:var(--navy);">Pay ₹400</h4>
+          <p style="font-size:13px;color:var(--muted);">Verified Account: <b>RAJNISH DHAR DWIVEDI</b></p>
+          <div style="margin:12px auto;max-width:350px;background:#fff;border:1px solid var(--border);border-radius:11px;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <code id="upiIdText" style="font-size:14px;font-weight:800;color:var(--navy);">8953969739-2@ybl</code>
             <button type="button" class="btn btn-outline btn-sm" onclick="copyUpiId()">Copy UPI ID</button>
           </div>
-          <a id="upiDeepLink" class="btn btn-primary" style="max-width:340px;margin:6px auto 0;" href="#">⚡ Open UPI App &amp; Pay Now</a>
+          <a id="upiDeepLink" class="btn btn-primary" style="max-width:350px;margin:8px auto 0;" href="#">⚡ Open UPI App &amp; Pay Now</a>
         </div>
       </div>
 
-      <div style="margin-top:14px;">
+      <div style="margin-top:16px;">
         <a class="btn btn-green" href="https://wa.me/919919991185?text=Hello%20Alenn%20Tuition%20Bureau,%20I%20am%20sharing%20my%20payment%20screenshot%20for%20official%20digital%20receipt." target="_blank" rel="noopener">💬 Send Payment Screenshot on WhatsApp (+91 99199 91185)</a>
       </div>
     </div>
   </section>
 
   <!-- ==================== OFFICE & VERIFIED GOOGLE BUSINESS PROFILE ==================== -->
-  <section id="officeSection" class="section-anchor">
+  <section id="officeSection" class="section-anchor portal-section">
     <div class="card">
-      <div style="text-align:center;margin-bottom:12px;">
+      <div style="text-align:center;margin-bottom:16px;">
         <span class="badge b-green">✔ VERIFIED GOOGLE BUSINESS PROFILE • VARANASI</span>
-        <h3 style="margin-top:6px;color:var(--navy);">Visit Our Office &amp; Read Verified Google Reviews</h3>
+        <h3 style="margin-top:8px;font-size:23px;color:var(--navy);">Visit Our Office &amp; Read Verified Google Reviews</h3>
       </div>
-      <iframe title="Alenn Tuition Bureau Varanasi Office Location Map" style="width:100%;height:220px;border:0;border-radius:14px;margin-bottom:14px;" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Chhittupur%20Road%20Near%20BHU%20Bhagwanpur%20Varanasi%20221005&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=&amp;output=embed"></iframe>
-      <p style="font-size:13.5px;margin-bottom:6px;"><b>📍 Address:</b> Chhittupur Road, Near BHU / Bhagwanpur, Varanasi, Uttar Pradesh 221005</p>
-      <p style="font-size:13.5px;margin-bottom:6px;"><b>🕒 Support Hours:</b> Monday – Sunday, 7:00 AM – 9:30 PM (IST)</p>
-      <p style="font-size:13.5px;margin-bottom:12px;"><b>📞 Helpline / WhatsApp:</b> <a href="tel:+919919666650" style="color:var(--primary);font-weight:700;">+91 99196 66650</a> / <a href="https://wa.me/919919991185" target="_blank" rel="noopener" style="color:var(--green-dark);font-weight:700;">+91 99199 91185</a></p>
+      <iframe title="Alenn Tuition Bureau Varanasi Office Location Map" style="width:100%;height:240px;border:0;border-radius:14px;margin-bottom:16px;" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Chhittupur%20Road%20Near%20BHU%20Bhagwanpur%20Varanasi%20221005&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=&amp;output=embed"></iframe>
+      <p style="font-size:14px;margin-bottom:7px;"><b>📍 Address:</b> Chhittupur Road, Near BHU / Bhagwanpur, Varanasi, Uttar Pradesh 221005</p>
+      <p style="font-size:14px;margin-bottom:7px;"><b>🕒 Support Hours:</b> Monday – Sunday, 7:00 AM – 9:30 PM (IST)</p>
+      <p style="font-size:14px;margin-bottom:16px;"><b>📞 Helpline / WhatsApp:</b> <a href="tel:+919919666650" style="color:var(--primary);font-weight:700;">+91 99196 66650</a> / <a href="https://wa.me/919919991185" target="_blank" rel="noopener" style="color:var(--green);font-weight:700;">+91 99199 91185</a></p>
       <div class="grid-2 grid-2-stack">
         <a class="btn btn-navy" href="https://share.google/z2l7px6tb2f9FLRxZ" target="_blank" rel="noopener">⭐ View Google Profile &amp; Reviews</a>
         <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&amp;query=Chhittupur+Road+Near+BHU+Bhagwanpur+Varanasi+221005" target="_blank" rel="noopener">🗺️ Get Directions on Google Maps</a>
@@ -1926,14 +2757,14 @@
   </section>
 
   <!-- ==================== SCHOOLS & COMPREHENSIVE FAQs ==================== -->
-  <section id="faqSection" class="section-anchor">
+  <section id="faqSection" class="section-anchor portal-section">
     <div class="card">
-      <h4 style="margin-bottom:6px;color:var(--navy);font-size:16.5px;">🏫 Varanasi Schools &amp; Curricula Supported</h4>
-      <p style="font-size:13.5px;color:var(--muted);line-height:1.65;">DPS Varanasi (Kashi / Mohan Sarai), Sunbeam School (Bhagwanpur, Lahartara, Annapurna, Varuna, Suncity, Indiranagar), St. John's School (DLW/BLW, Marhauli, Ledhupur), Central Hindu School (CHS BHU Boys &amp; Girls), Aryan International School, Little Flower House (Kakarmatta / Nagwa), W.H. Smith Memorial School, St. Mary's Convent, Kendriya Vidyalaya (BHU / DLW / 39 GTC), St. Xavier's, Sant Atulanand Convent, and complete <b>CBSE, ICSE, ISC, IB/IGCSE &amp; UP Board</b> alignment.</p>
+      <h4 style="margin-bottom:8px;color:var(--navy);font-size:17.5px;">🏫 Varanasi Schools &amp; Curricula Supported</h4>
+      <p style="font-size:14px;color:var(--muted);line-height:1.7;">DPS Varanasi (Kashi / Mohan Sarai), Sunbeam School (Bhagwanpur, Lahartara, Annapurna, Varuna, Suncity, Indiranagar), St. John's School (DLW/BLW, Marhauli, Ledhupur), Central Hindu School (CHS BHU Boys &amp; Girls), Aryan International School, Little Flower House (Kakarmatta / Nagwa), W.H. Smith Memorial School, St. Mary's Convent, Kendriya Vidyalaya (BHU / DLW / 39 GTC), St. Xavier's, Sant Atulanand Convent, and complete <b>CBSE, ICSE, ISC, IB/IGCSE &amp; UP Board</b> alignment.</p>
 
-      <hr style="border:none;border-top:1px solid var(--border);margin:18px 0;">
+      <hr style="border:none;border-top:1px solid var(--border);margin:22px 0;">
 
-      <h3 style="margin-bottom:12px;color:var(--navy);font-size:20px;">❓ Detailed Frequently Asked Questions — Varanasi Home Tuition</h3>
+      <h3 style="margin-bottom:14px;color:var(--navy);font-size:22px;">❓ Detailed Frequently Asked Questions — Varanasi Home Tuition</h3>
 
       <details class="faq-item" open>
         <summary>Is the first trial demo class really 100% free with zero obligation?</summary>
@@ -1980,7 +2811,7 @@
         <p class="faq-ans">Tutors pay a strictly non-refundable <b>₹400 registration fee</b> for 1-year (365-day) active membership starting from payment confirmation, and ₹400 (non-refundable) for annual renewal. On each confirmed tuition, 50% of the first month's fee is bureau commission; from Month 2 onwards, 100% belongs to the tutor. Three consecutive demo rejections result in service termination without refund.</p>
       </details>
 
-      <div class="grid-2 grid-2-stack" style="margin-top:16px;">
+      <div class="grid-2 grid-2-stack" style="margin-top:18px;">
         <button type="button" class="btn btn-primary" onclick="openInquiryModal('FAQ CTA Free Demo')">🚀 Book Your 100% Free Demo Class</button>
         <a class="btn btn-green" href="https://wa.me/919919991185?text=Hello%20Alenn%20Tuition%20Bureau,%20I%20have%20a%20question%20about%20home%20tuition%20in%20Varanasi." target="_blank" rel="noopener">💬 Ask a Coordinator on WhatsApp</a>
       </div>
@@ -1991,8 +2822,8 @@
 
 <!-- ==================== FOOTER ==================== -->
 <footer>
-  <strong style="font-size:17px;color:#fff;">Alenn Tuition Bureau — Varanasi Tuition Portal</strong>
-  <p style="margin-top:4px;font-size:12.5px;color:#94a3b8;">Chhittupur Road, Near BHU / Bhagwanpur, Varanasi, Uttar Pradesh 221005 • Open Daily 7:00 AM – 9:30 PM</p>
+  <strong style="font-size:18px;color:#fff;">Alenn Tuition Bureau — Varanasi Tuition Portal</strong>
+  <p style="margin-top:6px;font-size:13px;color:#94a3b8;">Chhittupur Road, Near BHU / Bhagwanpur, Varanasi, Uttar Pradesh 221005 • Open Daily 7:00 AM – 9:30 PM</p>
 
   <div class="foot-links">
     <a href="index.html">Main Website</a>
@@ -2000,6 +2831,7 @@
     <a href="#subjectsSection" onclick="scrollToId('subjectsSection'); return false;">Subjects &amp; Exams</a>
     <a href="#areasSection" onclick="scrollToId('areasSection'); return false;">150+ Varanasi Areas</a>
     <a href="#feeEstimator" onclick="scrollToId('feeEstimator'); return false;">Fee Estimator</a>
+    <a href="#testimonialsSection" onclick="scrollToId('testimonialsSection'); return false;">Parent Stories</a>
     <a href="#blogsSection" onclick="scrollToId('blogsSection'); return false;">Study Blogs</a>
     <a href="#tutorSection" onclick="scrollToId('tutorSection'); return false;">Tutor Registration</a>
     <a href="#paymentHub" onclick="scrollToId('paymentHub'); return false;">Payments</a>
@@ -2007,16 +2839,16 @@
     <a href="javascript:void(0)" onclick="openCrmModal()">Staff CRM</a>
   </div>
 
-  <p style="font-size:12.5px;margin-top:8px;">
+  <p style="font-size:13px;margin-top:10px;">
     📞 Call: <a href="tel:+919919666650">+91 99196 66650</a> •
     💬 WhatsApp: <a href="https://wa.me/919919991185" target="_blank" rel="noopener">+91 99199 91185</a> •
     ⭐ <a href="https://share.google/z2l7px6tb2f9FLRxZ" target="_blank" rel="noopener">Google Business Profile</a>
   </p>
-  <p style="font-size:12px;color:#94a3b8;margin-top:6px;">
+  <p style="font-size:12.5px;color:#94a3b8;margin-top:8px;">
     Inquiries: <a href="mailto:arrpteacher@gmail.com">arrpteacher@gmail.com</a> •
     Tutor Verification: <a href="mailto:hometuition34@gmail.com">hometuition34@gmail.com</a>
   </p>
-  <p style="font-size:11.5px;color:#64748b;margin-top:10px;">© 2026 Alenn Tuition Bureau (mytuitiontutor.com). Best Verified NEET, IIT-JEE, Board, UPSC &amp; Home Tutors Across 150+ Varanasi Localities.</p>
+  <p style="font-size:12px;color:#64748b;margin-top:12px;">© 2026 Alenn Tuition Bureau (mytuitiontutor.com). Best Verified NEET, IIT-JEE, Board, UPSC &amp; Home Tutors Across 150+ Varanasi Localities.</p>
 </footer>
 
 <!-- ==================== STICKY BOTTOM ACTION BAR ==================== -->
@@ -2026,120 +2858,122 @@
   <button type="button" class="bb-btn bb-demo" onclick="openInquiryModal('Sticky Bottom Free Demo')">🚀 Free Demo</button>
 </div>
 
-<!-- ==================== MODAL: FREE DEMO INQUIRY FORM ==================== -->
+<!-- ==================== MODAL: HIGHLIGHTED FREE DEMO INQUIRY FORM ==================== -->
 <div id="inquiryModal" class="modal-bg" onclick="if(event.target===this)closeInquiryModal()">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="inqModalTitle">
     <div class="modal-head">
       <div>
         <span class="badge b-green">100% FREE FIRST DEMO • VARANASI</span>
-        <h3 id="inqModalTitle" style="font-size:18px;color:var(--navy);margin-top:4px;">Book a Verified Home / Online Tutor</h3>
+        <h3 id="inqModalTitle" style="font-size:19px;color:var(--navy);margin-top:5px;">Book a Verified Home / Online Tutor</h3>
       </div>
       <button type="button" class="btn-menu" onclick="closeInquiryModal()" aria-label="Close Form">✕</button>
     </div>
 
     <div id="inqFormContainer">
-      <div id="inqSourceBanner" style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:8px 11px;font-size:12px;font-weight:700;color:var(--primary-dark);margin-bottom:12px;">
+      <div id="inqSourceBanner" style="background:var(--primary-soft);border:1.5px solid var(--primary-border);border-radius:12px;padding:10px 13px;font-size:12.5px;font-weight:700;color:var(--primary-dark);margin-bottom:14px;">
         📌 Selected Track: Varanasi Free Demo
       </div>
 
-      <form id="portalInquiryForm" onsubmit="submitPortalInquiry(event)">
-        <input type="hidden" id="inqSource" value="Varanasi Tuition Portal" />
-        <div class="grid-2 grid-2-stack">
-          <div class="field">
-            <label for="inqName">Parent / Student Name <span class="req">*</span></label>
-            <input id="inqName" class="input" required placeholder="Enter full name" />
+      <div class="form-surface" style="padding:16px;">
+        <form id="portalInquiryForm" onsubmit="submitPortalInquiry(event)">
+          <input type="hidden" id="inqSource" value="Varanasi Tuition Portal" />
+          <div class="grid-2 grid-2-stack">
+            <div class="field">
+              <label for="inqName">Parent / Student Name <span class="req">*</span></label>
+              <input id="inqName" class="input" required placeholder="Enter full name" />
+            </div>
+            <div class="field">
+              <label for="inqPhone">Phone / WhatsApp <span class="req">*</span></label>
+              <input id="inqPhone" type="tel" class="input" required pattern="[0-9+\-\s]{10,15}" placeholder="e.g., 9876543210" />
+            </div>
           </div>
-          <div class="field">
-            <label for="inqPhone">Phone / WhatsApp <span class="req">*</span></label>
-            <input id="inqPhone" type="tel" class="input" required pattern="[0-9+\-\s]{10,15}" placeholder="e.g., 9876543210" />
-          </div>
-        </div>
 
-        <div class="grid-2 grid-2-stack">
+          <div class="grid-2 grid-2-stack">
+            <div class="field">
+              <label for="inqClass">Class / Target Exam <span class="req">*</span></label>
+              <select id="inqClass" class="input" required>
+                <option value="">Select class or exam...</option>
+                <option>Pre-Primary / Primary (Nursery to Class 5)</option>
+                <option>Class 6 to 8 (Middle School)</option>
+                <option>Class 9 &amp; 10 (Board Prep)</option>
+                <option>Class 11–12 (Science / Commerce / Humanities)</option>
+                <option>NEET UG (Class 11 / 12 / Dropper)</option>
+                <option>IIT-JEE Mains &amp; Adv (11 / 12 / Dropper)</option>
+                <option>UPSC CSE / UPPCS Personal Mentorship</option>
+                <option>1D/2D Competitive / CUET / NDA / CHS</option>
+                <option>French / Foreign Language / Spoken English</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="inqBoard">Board / Medium <span class="req">*</span></label>
+              <select id="inqBoard" class="input" required>
+                <option>CBSE</option>
+                <option>ICSE / ISC</option>
+                <option>UP Board (English / Hindi)</option>
+                <option>IB / IGCSE</option>
+                <option>NEET UG (Medical)</option>
+                <option>IIT-JEE (Engineering)</option>
+                <option>UPSC / UPPCS / 1D-2D Competitive</option>
+                <option>French / Language / Skill</option>
+              </select>
+            </div>
+          </div>
+
           <div class="field">
-            <label for="inqClass">Class / Target Exam <span class="req">*</span></label>
-            <select id="inqClass" class="input" required>
-              <option value="">Select class or exam...</option>
-              <option>Pre-Primary / Primary (Nursery to Class 5)</option>
-              <option>Class 6 to 8 (Middle School)</option>
-              <option>Class 9 &amp; 10 (Board Prep)</option>
-              <option>Class 11–12 (Science / Commerce / Humanities)</option>
-              <option>NEET UG (Class 11 / 12 / Dropper)</option>
-              <option>IIT-JEE Mains &amp; Adv (11 / 12 / Dropper)</option>
-              <option>UPSC CSE / UPPCS Personal Mentorship</option>
-              <option>1D/2D Competitive / CUET / NDA / CHS</option>
-              <option>French / Foreign Language / Spoken English</option>
-            </select>
+            <label for="inqSubjects">Subjects Required <span class="req">*</span></label>
+            <input id="inqSubjects" class="input" required placeholder="e.g., Physics, Chemistry, Maths / All Subjects / French" />
+            <div class="chip-wrap" style="margin:8px 0 0;">
+              <button type="button" class="chip" onclick="appendInqSubject('Physics')">+ Physics</button>
+              <button type="button" class="chip" onclick="appendInqSubject('Chemistry')">+ Chemistry</button>
+              <button type="button" class="chip" onclick="appendInqSubject('Maths')">+ Maths</button>
+              <button type="button" class="chip" onclick="appendInqSubject('Biology')">+ Biology</button>
+              <button type="button" class="chip" onclick="appendInqSubject('All Subjects')">+ All Subjects</button>
+              <button type="button" class="chip" onclick="appendInqSubject('French')">+ French</button>
+            </div>
           </div>
+
+          <div class="field loc-box">
+            <label for="inqArea">Locality / Area in Varanasi <span class="req">*</span></label>
+            <input id="inqArea" class="input" required autocomplete="off" placeholder="🔍 Search any of 150+ Varanasi areas (e.g., Lanka, Shivpur, Lohta)..." onfocus="openLocDrop('inqArea','inqLocDrop')" oninput="filterLocDrop('inqArea','inqLocDrop')" />
+            <div id="inqLocDrop" class="loc-drop"></div>
+          </div>
+
+          <div class="grid-2 grid-2-stack">
+            <div class="field">
+              <label for="inqMode">Tuition Mode</label>
+              <select id="inqMode" class="input">
+                <option>1-on-1 Home Tuition</option>
+                <option>Small Group Batch</option>
+                <option>Live 1-on-1 Online</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="inqGender">Tutor Preference</label>
+              <select id="inqGender" class="input">
+                <option>Any Verified Tutor (Male / Female)</option>
+                <option>Female Tutor Preferred</option>
+                <option>Male Tutor Preferred</option>
+              </select>
+            </div>
+          </div>
+
           <div class="field">
-            <label for="inqBoard">Board / Medium <span class="req">*</span></label>
-            <select id="inqBoard" class="input" required>
-              <option>CBSE</option>
-              <option>ICSE / ISC</option>
-              <option>UP Board (English / Hindi)</option>
-              <option>IB / IGCSE</option>
-              <option>NEET UG (Medical)</option>
-              <option>IIT-JEE (Engineering)</option>
-              <option>UPSC / UPPCS / 1D-2D Competitive</option>
-              <option>French / Language / Skill</option>
-            </select>
+            <label for="inqNotes">School Name, Timing &amp; Notes (Optional)</label>
+            <textarea id="inqNotes" class="input" rows="2" placeholder="e.g., Sunbeam Bhagwanpur, Evening 5–7 PM, focus on weak chapters..."></textarea>
           </div>
-        </div>
 
-        <div class="field">
-          <label for="inqSubjects">Subjects Required <span class="req">*</span></label>
-          <input id="inqSubjects" class="input" required placeholder="e.g., Physics, Chemistry, Maths / All Subjects / French" />
-          <div class="chip-wrap" style="margin:6px 0 0;">
-            <button type="button" class="chip" onclick="appendInqSubject('Physics')">+ Physics</button>
-            <button type="button" class="chip" onclick="appendInqSubject('Chemistry')">+ Chemistry</button>
-            <button type="button" class="chip" onclick="appendInqSubject('Maths')">+ Maths</button>
-            <button type="button" class="chip" onclick="appendInqSubject('Biology')">+ Biology</button>
-            <button type="button" class="chip" onclick="appendInqSubject('All Subjects')">+ All Subjects</button>
-            <button type="button" class="chip" onclick="appendInqSubject('French')">+ French</button>
-          </div>
-        </div>
-
-        <div class="field loc-box">
-          <label for="inqArea">Locality / Area in Varanasi <span class="req">*</span></label>
-          <input id="inqArea" class="input" required autocomplete="off" placeholder="🔍 Search any of 150+ Varanasi areas (e.g., Lanka, Shivpur, Lohta)..." onfocus="openLocDrop('inqArea','inqLocDrop')" oninput="filterLocDrop('inqArea','inqLocDrop')" />
-          <div id="inqLocDrop" class="loc-drop"></div>
-        </div>
-
-        <div class="grid-2 grid-2-stack">
-          <div class="field">
-            <label for="inqMode">Tuition Mode</label>
-            <select id="inqMode" class="input">
-              <option>1-on-1 Home Tuition</option>
-              <option>Small Group Batch</option>
-              <option>Live 1-on-1 Online</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="inqGender">Tutor Preference</label>
-            <select id="inqGender" class="input">
-              <option>Any Verified Tutor (Male / Female)</option>
-              <option>Female Tutor Preferred</option>
-              <option>Male Tutor Preferred</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="field">
-          <label for="inqNotes">School Name, Timing &amp; Notes (Optional)</label>
-          <textarea id="inqNotes" class="input" rows="2" placeholder="e.g., Sunbeam Bhagwanpur, Evening 5–7 PM, focus on weak chapters..."></textarea>
-        </div>
-
-        <button type="submit" class="btn btn-red">🚀 Confirm 100% Free Demo Request</button>
-        <p style="font-size:11.5px;color:var(--muted);text-align:center;margin-top:8px;">Instant WhatsApp dispatch to our Varanasi Coordinator (+91 99199 91185) • Zero spam.</p>
-      </form>
+          <button type="submit" class="btn btn-primary">🚀 Confirm 100% Free Demo Request</button>
+          <p style="font-size:12px;color:var(--muted);text-align:center;margin-top:10px;">Instant WhatsApp dispatch to our Varanasi Coordinator (+91 99199 91185) • Zero spam.</p>
+        </form>
+      </div>
     </div>
 
     <div id="inqSuccessContainer" class="hidden" style="text-align:center;">
       <div style="font-size:44px;margin-bottom:6px;">✅</div>
-      <h4 style="font-size:20px;color:#166534;margin-bottom:6px;">Free Demo Request Ready!</h4>
-      <p style="font-size:13.5px;color:var(--muted);margin-bottom:14px;">Tap WhatsApp below to send your pre-filled inquiry directly to our Varanasi Coordinator for fastest 24–48 hr verified tutor matching.</p>
-      <div id="inqSummaryCard" style="text-align:left;background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:12px;font-size:13px;margin-bottom:14px;"></div>
-      <div class="grid-2 grid-2-stack" style="margin-bottom:10px;">
+      <h4 style="font-size:20px;color:var(--green);margin-bottom:6px;">Free Demo Request Ready!</h4>
+      <p style="font-size:14px;color:var(--muted);margin-bottom:14px;">Tap WhatsApp below to send your pre-filled inquiry directly to our Varanasi Coordinator for fastest 24–48 hr verified tutor matching.</p>
+      <div id="inqSummaryCard" style="text-align:left;background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:14px;font-size:13.5px;margin-bottom:14px;line-height:1.65;"></div>
+      <div class="grid-2 grid-2-stack" style="margin-bottom:12px;">
         <a id="inqWaFinalBtn" class="btn btn-green" href="#" target="_blank" rel="noopener">💬 Send on WhatsApp Now</a>
         <a class="btn btn-primary" href="tel:+919919666650">📞 Call +91 99196 66650</a>
       </div>
@@ -2154,11 +2988,11 @@
     <div class="modal-head">
       <div>
         <span class="badge b-amber">🔐 ALENN TUITION BUREAU • PORTALS</span>
-        <h3 id="crmModalTitle" style="font-size:18px;color:var(--navy);margin-top:4px;">Staff CRM &amp; Quick Portal Access</h3>
+        <h3 id="crmModalTitle" style="font-size:19px;color:var(--navy);margin-top:5px;">Staff CRM &amp; Quick Portal Access</h3>
       </div>
       <button type="button" class="btn-menu" onclick="closeCrmModal()" aria-label="Close">✕</button>
     </div>
-    <p style="font-size:13.5px;color:var(--muted);margin-bottom:14px;">Access the live Coordinator / Director CRM, Parent Portal, or Tutor Portal directly on the main Alenn Tuition Bureau platform:</p>
+    <p style="font-size:14px;color:var(--muted);margin-bottom:16px;">Access the live Coordinator / Director CRM, Parent Portal, or Tutor Portal directly on the main Alenn Tuition Bureau platform:</p>
     <div style="display:flex;flex-direction:column;gap:10px;">
       <a class="btn btn-navy" href="index.html#crm">🔐 Open Staff &amp; Director CRM Portal (Main Site)</a>
       <a class="btn btn-primary" href="index.html">🏠 Open Main Website (mytuitiontutor.com)</a>
@@ -2168,9 +3002,27 @@
   </div>
 </div>
 
-<!-- ==================== JAVASCRIPT (100% SELF-CONTAINED & BULLETPROOF) ==================== -->
+<!-- ==================== JAVASCRIPT (100% SELF-CONTAINED) ==================== -->
 <script>
   const VARANASI_AREAS = ["Lanka", "BHU Gate", "Chhittupur", "Bhagwanpur", "Durgakund", "Ravindrapuri", "Ravindrapuri Extension", "Sankat Mochan", "Saket Nagar", "Kabir Nagar", "Sundarpur", "Nagwa", "Assi", "Assi Ghat", "Bhadaini", "Shivala", "Tulsi Manas Mandir Road", "Samne Ghat", "Susuwahi", "Awleshpur", "Karaundi", "Mahamana Puri Colony", "Brij Enclave Colony", "Naria", "Hyderabad Gate", "Seer Govardhanpur", "Dafi", "Bypass Road (Lanka–Dafi)", "Sigra", "Mahmoorganj", "Rathyatra", "Kamachha", "Bhelupur", "Gurubagh", "Luxa", "Jahumandi", "Chetganj", "Lahurabir", "Maldahiya", "Vidyapeeth Road", "Fatman Road", "Englishiya Line", "Cantonment (Cantt)", "Nadesar", "Mint House", "Teliabagh", "Jagatganj", "Chaukaghat", "Godowlia", "Dashashwamedh", "Sonarpura", "Madanpura", "Chowk", "Bansphatak", "Maidagin", "Kabir Chaura", "Nichibagh", "Daranagar", "Bisheshwarganj", "Machhodari", "Kashi Station Road", "Prahlad Ghat", "Rajghat", "Adampura", "Jaitpura", "Alaipura", "Kazzakpura", "Konia Ghat", "Vishwanath Gali / Corridor", "Harishchandra Ghat", "Kedar Ghat", "Pandey Haveli", "Khojwa", "Kirahiya", "Shivpur", "Pandeypur", "Paharia", "Sarnath", "Ashapur", "Bhojubeer", "Gilat Bazar", "Orderly Bazar", "Taktakpur", "Kachahari", "Sikraul", "Chhataripur", "Ashok Nagar Colony", "Ashok Vihar Colony", "Tagore Town", "Hukulganj", "Naibasti", "Suddhipur", "Central Jail Road", "Chota Lalpur", "Bada Lalpur", "Lamhi", "Ledhupur", "Mavaiya", "Hiramanpur", "Salarpur", "Panchkoshi Road", "Soyepur", "DLW / BLW Colony", "Manduadih", "Bhikharipur", "Kakarmatta", "Marhauli", "Lahartara", "Chandpur", "Maheshpur", "Shivdaspur", "Shivpurawa", "Tulsipur", "Nirala Nagar", "Chitaipur", "Kandwa", "Kerakatpur", "Lohta", "Rohania", "Gangapur", "Mohan Sarai", "Raja Talab", "Bachchhaon", "Mirzamurad", "Kashi Vidyapeeth Block", "Akhari Bypass", "Ramnagar", "Ramnagar Industrial Area", "Tengra Mod", "Parao", "Sujabad", "Domri", "Mughalsarai (DDU Nagar)", "Chandauli Road", "Babatpur", "Babatpur Airport Road", "Harhua", "Tarna", "Pindra", "Phulpur", "Sindhora", "Chiraigaon", "Chaubepur", "Cholapur", "Umaraha (Swarved Mandir Road)", "Sandaha", "Ring Road Phase 1 & 2", "Kachhwa Road", "Baragaon", "Sewapuri"];
+
+  const QUICK_SEARCH_INDEX = [
+    { label: 'NEET UG 1-on-1 Specialist Tutors', keywords: 'neet medical pcb biology physics chemistry dropper', meta: 'Entrance Track', action: () => scrollToId('neetSection') },
+    { label: 'IIT-JEE Mains & Advanced Mentors', keywords: 'jee iit engineering pcm maths physics chemistry backlog', meta: 'Entrance Track', action: () => scrollToId('jeeSection') },
+    { label: 'Pre-Primary & Primary (Nursery – Class 5)', keywords: 'nursery kg primary class 1 2 3 4 5 phonics homework', meta: 'School Track', action: () => { filterSubjects('school'); scrollToId('subjectsSection'); } },
+    { label: 'Middle School (Class 6 – Class 8 & CHS)', keywords: 'class 6 7 8 middle school olympiad chs foundation', meta: 'School Track', action: () => { filterSubjects('school'); scrollToId('subjectsSection'); } },
+    { label: 'Board Exams (Class 9, 10, 11, 12 CBSE/ICSE/UP)', keywords: 'class 9 10 11 12 board cbse icse isc ib up commerce accountancy psychology history', meta: 'Board Track', action: () => { filterSubjects('school'); scrollToId('subjectsSection'); } },
+    { label: 'UPSC CSE & UPPCS Personal Mentors', keywords: 'upsc uppcs ias pcs civil services csat mains optional', meta: 'Civil Services', action: () => { filterSubjects('upsc'); scrollToId('subjectsSection'); } },
+    { label: '1D/2D Competitive, SSC, Banking, CUET & NDA', keywords: 'ssc banking railway cuet nda clat police tet ctet 1d 2d', meta: 'Competitive', action: () => { filterSubjects('competitive'); scrollToId('subjectsSection'); } },
+    { label: 'French, German, Sanskrit & Spoken English', keywords: 'french delf german sanskrit spoken english ielts language', meta: 'Languages', action: () => { filterSubjects('languages'); scrollToId('subjectsSection'); } },
+    { label: 'Monthly Varanasi Tuition Fee Estimator', keywords: 'fee fees cost price calculator monthly budget estimator', meta: 'Portal Tool', action: () => scrollToId('feeEstimator') },
+    { label: 'Parent Reviews & Success Stories', keywords: 'review reviews testimonial testimonials feedback rating success story', meta: 'Trust & Proof', action: () => scrollToId('testimonialsSection') },
+    { label: 'Register as Verified Home Tutor (₹400/Yr)', keywords: 'tutor teacher register job vacancy apply registration onboarding', meta: 'Tutor Form', action: () => scrollToId('tutorSection') },
+    { label: 'Pay Fee Online (Razorpay / PhonePe / Paytm / GPay)', keywords: 'pay payment upi qr razorpay phonepe paytm gpay commission renewal', meta: 'Payment Hub', action: () => scrollToId('paymentHub') },
+    { label: 'Varanasi Study Blogs & Safety Checklists', keywords: 'blog blogs guide guides checklist tips blueprint', meta: 'Study Guides', action: () => scrollToId('blogsSection') },
+    { label: 'Frequently Asked Questions (FAQs)', keywords: 'faq questions female tutor safety demo replacement refund', meta: 'Help & FAQs', action: () => scrollToId('faqSection') },
+    { label: 'Office Address & Google Maps Directions', keywords: 'office address location map chhittupur bhu contact phone', meta: 'Office Info', action: () => scrollToId('officeSection') }
+  ];
 
   const UPI_ID = '8953969739-2@ybl';
   const UPI_NAME = 'RAJNISH DHAR DWIVEDI';
@@ -2205,6 +3057,82 @@
   function jumpFromDrawer(id) {
     toggleDrawer(false);
     setTimeout(() => scrollToId(id), 80);
+  }
+
+  /* ---------- Header Global Search ---------- */
+  function handleHeaderSearch(rawVal) {
+    const q = (rawVal || '').trim().toLowerCase();
+    const drop = document.getElementById('headerSearchDrop');
+    const clearBtn = document.getElementById('headerSearchClear');
+    if (!drop) return;
+
+    if (clearBtn) clearBtn.classList.toggle('show', q.length > 0);
+
+    let html = '';
+    if (!q) {
+      html += '<div class="hs-group">Popular Quick Jumps</div>';
+      QUICK_SEARCH_INDEX.slice(0, 6).forEach((item, idx) => {
+        html += '<button type="button" class="hs-item" onmousedown="runHeaderQuickAction(' + idx + ')"><span>' + escapeHtml(item.label) + '</span><span class="hs-meta">' + escapeHtml(item.meta) + '</span></button>';
+      });
+      html += '<div class="hs-group">Popular Varanasi Localities</div>';
+      ['Lanka', 'Sigra', 'Mahmoorganj', 'Shivpur', 'DLW / BLW Colony', 'Sarnath'].forEach(area => {
+        const safe = area.replace(/'/g, "\\'");
+        html += '<button type="button" class="hs-item" onmousedown="selectHeaderArea(\'' + safe + '\')"><span>📍 ' + escapeHtml(area) + '</span><span class="hs-meta">Book Free Demo</span></button>';
+      });
+    } else {
+      const quickMatches = QUICK_SEARCH_INDEX
+        .map((item, idx) => ({ item, idx }))
+        .filter(({ item }) => item.label.toLowerCase().includes(q) || item.keywords.includes(q))
+        .slice(0, 6);
+
+      const areaMatches = VARANASI_AREAS.filter(a => a.toLowerCase().includes(q)).slice(0, 8);
+
+      if (quickMatches.length) {
+        html += '<div class="hs-group">Subjects, Tools &amp; Sections</div>';
+        quickMatches.forEach(({ item, idx }) => {
+          html += '<button type="button" class="hs-item" onmousedown="runHeaderQuickAction(' + idx + ')"><span>' + escapeHtml(item.label) + '</span><span class="hs-meta">' + escapeHtml(item.meta) + '</span></button>';
+        });
+      }
+
+      if (areaMatches.length) {
+        html += '<div class="hs-group">Varanasi Localities (' + areaMatches.length + ' shown)</div>';
+        areaMatches.forEach(area => {
+          const safe = area.replace(/'/g, "\\'");
+          html += '<button type="button" class="hs-item" onmousedown="selectHeaderArea(\'' + safe + '\')"><span>📍 ' + escapeHtml(area) + '</span><span class="hs-meta">Book Free Demo</span></button>';
+        });
+      }
+
+      if (!quickMatches.length && !areaMatches.length) {
+        const safeTyped = rawVal.trim().replace(/'/g, "\\'");
+        html += '<div class="hs-group">Custom Varanasi Request</div>';
+        html += '<button type="button" class="hs-item" onmousedown="selectHeaderArea(\'' + safeTyped + '\')"><span>🚀 Request Tutor for "' + escapeHtml(rawVal.trim()) + '"</span><span class="hs-meta">Free Demo</span></button>';
+      }
+    }
+
+    drop.innerHTML = html;
+    drop.classList.add('open');
+  }
+
+  function runHeaderQuickAction(idx) {
+    closeHeaderSearch();
+    const item = QUICK_SEARCH_INDEX[idx];
+    if (item && typeof item.action === 'function') item.action();
+  }
+
+  function selectHeaderArea(areaName) {
+    closeHeaderSearch();
+    bookForArea(areaName);
+  }
+
+  function clearHeaderSearch() {
+    const inp = document.getElementById('headerSearchInput');
+    if (inp) { inp.value = ''; inp.focus(); }
+    handleHeaderSearch('');
+  }
+
+  function closeHeaderSearch() {
+    const drop = document.getElementById('headerSearchDrop');
+    if (drop) drop.classList.remove('open');
   }
 
   /* ---------- Subject Category Filter ---------- */
@@ -2360,13 +3288,16 @@
     if (!e.target.closest('.loc-box')) {
       document.querySelectorAll('.loc-drop.open').forEach(d => d.classList.remove('open'));
     }
+    if (!e.target.closest('.header-search')) {
+      closeHeaderSearch();
+    }
   });
 
   function escapeHtml(str) {
     return String(str).replace(/[&<>"']/g, s => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[s]));
   }
 
-  /* ---------- Payment Hub (Razorpay + PhonePe + Paytm + GPay) ---------- */
+  /* ---------- Payment Hub ---------- */
   function switchPayTab(tab) {
     currentPayApp = tab;
     ['razorpay', 'phonepe', 'paytm', 'gpay'].forEach(t => {
@@ -2435,7 +3366,6 @@
     document.getElementById('inqSource').value = srcText;
     document.getElementById('inqSourceBanner').textContent = '📌 Selected: ' + srcText + (prefillArea ? ' • Area: ' + prefillArea : '');
 
-    // Pre-select matching class/exam option if applicable
     const clsSelect = document.getElementById('inqClass');
     for (let i = 0; i < clsSelect.options.length; i++) {
       if (clsSelect.options[i].text.toLowerCase().includes(srcText.toLowerCase()) || srcText.toLowerCase().includes(clsSelect.options[i].text.toLowerCase())) {
@@ -2562,12 +3492,13 @@
     document.body.style.overflow = '';
   }
 
-  /* ---------- Escape key closes any open modal/drawer ---------- */
+  /* ---------- Escape key closes any open modal/drawer/search ---------- */
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       toggleDrawer(false);
       closeInquiryModal();
       closeCrmModal();
+      closeHeaderSearch();
     }
   });
 
