@@ -1856,26 +1856,38 @@ footer a{color: #93c5fd;font-weight: 600}
   <section id="view-crm" class="view">
     <button class="btn btn-outline btn-sm" onclick="navigateTo('home')" style="margin-bottom:10px;">← Back to Website</button>
 
-    <!-- LOGIN SCREEN -->
+    <!-- LOGIN SCREEN (2-STEP PIN PROTECTED — STAFF LIST HIDDEN FROM PUBLIC) -->
     <div id="crmLoginBox" class="card" style="max-width:460px;margin:10px auto;">
-      <span class="badge b-blue">🔐 AUTHORIZED STAFF & DIRECTOR ONLY</span>
+      <span class="badge b-blue">🔐 AUTHORIZED STAFF &amp; DIRECTOR ONLY</span>
       <h2 style="margin:8px 0 4px;">Alenn Tuition Bureau — Staff CRM Login</h2>
-      <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">Role-based workspace for Director & Coordinators. Regular tutors cannot access this portal.</p>
-      <form onsubmit="handleCrmLogin(event)">
+      <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">Protected workspace for authorized team members only. Enter your Portal Access PIN to proceed.</p>
+
+      <!-- STEP 1: PORTAL ACCESS PIN GATE -->
+      <form id="crmGateForm" onsubmit="unlockStaffPortal(event)">
+        <div class="field">
+          <label for="portalAccessPin">Portal Access PIN <span class="req">*</span></label>
+          <input id="portalAccessPin" type="password" class="input pin-input-lg" required autocomplete="off" placeholder="Enter Portal PIN" aria-label="Staff Portal Access PIN">
+        </div>
+        <button id="portalUnlockBtn" type="submit" class="btn btn-navy">🔑 Verify PIN &amp; Continue</button>
+      </form>
+
+      <!-- STEP 2: STAFF LOGIN (LOADS DYNAMICALLY FROM SERVER AFTER PIN VERIFICATION) -->
+      <form id="crmStaffLoginForm" style="display:none;" onsubmit="handleCrmLogin(event)">
+        <div style="background:#ecfdf5;border:1px solid #86efac;color:#166534;border-radius:10px;padding:8px 10px;font-size:12px;font-weight:700;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span>✅ Portal Unlocked</span>
+          <button type="button" class="btn btn-outline btn-sm" style="padding:3px 8px;font-size:11px;" onclick="lockStaffPortal()">🔒 Lock</button>
+        </div>
         <div class="field">
           <label for="loginUser">Select Staff Member</label>
           <select id="loginUser" class="input" required aria-label="Select Staff Member">
-            <option value="rahul">👑 Rahul Sir (Director — Master Access)</option>
-            <option value="vaibhav">👤 Vaibhav Mishra (Coordinator)</option>
-            <option value="amar">👤 Amar Srivastava (Coordinator)</option>
-            <option value="rishikesh">👤 Rishikesh Pandey (Coordinator)</option>
+            <option value="">-- Locked --</option>
           </select>
         </div>
         <div class="field">
-          <label for="loginPass">Password / PIN</label>
+          <label for="loginPass">Staff Password / PIN</label>
           <input id="loginPass" type="password" class="input" required placeholder="Enter staff password" aria-label="Staff Password or PIN">
         </div>
-        <button type="submit" class="btn btn-primary">🔓 Login to Workspace</button>
+        <button id="crmLoginSubmitBtn" type="submit" class="btn btn-primary">🔓 Login to Workspace</button>
       </form>
     </div>
 
@@ -2192,6 +2204,16 @@ footer a{color: #93c5fd;font-weight: 600}
             <button type="button" class="btn btn-primary" onclick="saveStaffPhones()">💾 Save & Sync Numbers</button>
             <button type="button" class="btn btn-outline" onclick="resetStaffPhonesToDefault()">🔄 Reset to Default</button>
           </div>
+        </div>
+
+        <div class="card" style="border:1.5px solid #93c5fd;background:#f8fafc;">
+          <h3 style="margin-bottom:8px;">🔑 Staff Portal Access PIN (Step-1 Login Gate)</h3>
+          <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">Secret PIN required on the Staff CRM Login screen before the staff member list is revealed. Changes sync across all devices via Google Apps Script.</p>
+          <div class="field">
+            <label for="cfgPortalPin">New Portal Access PIN (Default: ALENN2026)</label>
+            <input id="cfgPortalPin" type="password" class="input" placeholder="Enter NEW Portal PIN (min 4 chars) — syncs to all devices" aria-label="Staff Portal Access PIN">
+          </div>
+          <button type="button" class="btn btn-navy" onclick="savePortalPin()">🔑 Update Portal Access PIN</button>
         </div>
 
         <div class="card" style="border:1.5px solid #fca5a5;background:#fffbfb;">
@@ -2789,10 +2811,10 @@ const OLD_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzptxssoN7rQFFfx
 const DEFAULT_SECRET = "ALENN_VNS_2026_SECURE";
 const DEFAULT_ACTION_PIN = "2026";
 const DEFAULT_STAFF = {
-rahul: { id: "rahul", name: "Rahul Sir", role: "director", pass: "Rahul@2026" },
-vaibhav: { id: "vaibhav", name: "Vaibhav Mishra", role: "staff", pass: "Vaibhav@123" },
-amar: { id: "amar", name: "Amar Srivastava", role: "staff", pass: "Amar@123" },
-rishikesh: { id: "rishikesh", name: "Rishikesh Pandey", role: "staff", pass: "Rishikesh@123" }
+rahul: { id: "rahul", name: "Rahul Sir", role: "director", pass: "" },
+vaibhav: { id: "vaibhav", name: "Vaibhav Mishra", role: "staff", pass: "" },
+amar: { id: "amar", name: "Amar Srivastava", role: "staff", pass: "" },
+rishikesh: { id: "rishikesh", name: "Rishikesh Pandey", role: "staff", pass: "" }
 };
 const UPI_MAP = {
 phonepe: { id: "8953969739-2@ybl", label: "PhonePe UPI • 0% Fee" },
@@ -3292,7 +3314,14 @@ if (pinOk) localStorage.setItem("alenn_action_pin", entered);
 }
 } catch {}
 if (pinOk === null) pinOk = Boolean(entered) && entered === actionPin;
-if (!entered || (!pinOk && entered !== dirPass)) {
+let dirPassOk = Boolean(entered && dirPass && entered === dirPass);
+if (entered && !pinOk && !dirPassOk) {
+try {
+const rPass = await postToBackend({ action: "verifyStaffLogin", uid: "rahul", pass: entered });
+if (rPass && rPass.status === "ok" && rPass.valid) dirPassOk = true;
+} catch {}
+}
+if (!entered || (!pinOk && !dirPassOk)) {
 err.textContent = "❌ Incorrect Director Security PIN / Password. Action cancelled.";
 err.style.display = "block";
 document.getElementById("spInput").select();
@@ -4657,36 +4686,98 @@ crmData.tutorHistoryMap = (cached.tutorHistoryMap && typeof cached.tutorHistoryM
 }
 } catch {}
 }
+let unlockedStaffCache = [];
+
+async function unlockStaffPortal(e) {
+e.preventDefault();
+const pinInput = document.getElementById("portalAccessPin");
+const btn = document.getElementById("portalUnlockBtn");
+const pin = (pinInput?.value || "").trim();
+if (!pin) {
+toast("⚠ Please enter Portal Access PIN.");
+return;
+}
+btn.disabled = true;
+btn.textContent = "⏳ Verifying PIN...";
+try {
+const r = await postToBackend({ action: "unlockStaffPortal", portalPin: pin });
+if (r && r.status === "ok" && r.valid && Array.isArray(r.staffList) && r.staffList.length) {
+unlockedStaffCache = r.staffList;
+const sel = document.getElementById("loginUser");
+sel.innerHTML = r.staffList
+.map(s => `<option value="${esc(s.id)}">${esc(s.label || s.name)}</option>`)
+.join("");
+pinInput.value = "";
+document.getElementById("crmGateForm").style.display = "none";
+document.getElementById("crmStaffLoginForm").style.display = "block";
+document.getElementById("loginPass")?.focus();
+toast("✅ Portal unlocked. Select your profile & enter password.");
+} else if (r && r.status === "offline_queued") {
+toast("⚠ Server se connect nahi ho paya. Internet ya Apps Script URL check karein.");
+} else {
+toast("❌ Invalid Portal Access PIN.");
+pinInput.select();
+}
+} catch {
+toast("⚠ Verification failed. Please try again.");
+} finally {
+btn.disabled = false;
+btn.textContent = "🔑 Verify PIN & Continue";
+}
+}
+
+function lockStaffPortal() {
+unlockedStaffCache = [];
+const sel = document.getElementById("loginUser");
+if (sel) sel.innerHTML = `<option value="">-- Locked --</option>`;
+const passEl = document.getElementById("loginPass");
+if (passEl) passEl.value = "";
+const pinEl = document.getElementById("portalAccessPin");
+if (pinEl) pinEl.value = "";
+const gateForm = document.getElementById("crmGateForm");
+const staffForm = document.getElementById("crmStaffLoginForm");
+if (gateForm) gateForm.style.display = "block";
+if (staffForm) staffForm.style.display = "none";
+}
+
 async function handleCrmLogin(e) {
 e.preventDefault();
 const uid = document.getElementById("loginUser").value;
 const pass = document.getElementById("loginPass").value;
-const accounts = getStaffAccounts();
-let valid = Boolean(accounts[uid] && accounts[uid].pass === pass);
+const btn = document.getElementById("crmLoginSubmitBtn");
+if (!uid) {
+toast("⚠ Please unlock portal & select staff member first.");
+lockStaffPortal();
+return;
+}
+if (btn) { btn.disabled = true; btn.textContent = "⏳ Verifying..."; }
 try {
 const r = await postToBackend({ action: "verifyStaffLogin", uid: uid, pass: pass });
-if (r && r.status === "ok" && r.hasOverride) {
-valid = Boolean(r.valid);
-if (valid && accounts[uid]) {
-accounts[uid].pass = pass;
-localStorage.setItem("alenn_staff_accounts", JSON.stringify(accounts));
-}
-}
-} catch {}
-if (valid && accounts[uid]) {
-currentUser = accounts[uid];
+if (r && r.status === "ok" && r.valid && r.user) {
+currentUser = { id: r.user.id, name: r.user.name, role: r.user.role };
 sessionStorage.setItem("alenn_active_staff", JSON.stringify(currentUser));
 document.getElementById("loginPass").value = "";
+lockStaffPortal();
 checkCrmSession();
 syncFromSheet();
 toast("Welcome, " + currentUser.name + "!");
+} else if (r && r.status === "offline_queued") {
+toast("⚠ Backend server reachable nahi hai. Internet check karein.");
 } else {
-toast("❌ Invalid password for " + (accounts[uid]?.name || uid));
+const matched = unlockedStaffCache.find(x => x.id === uid);
+toast("❌ Invalid password for " + (matched?.name || uid));
+}
+} catch {
+toast("⚠ Login error. Please try again.");
+} finally {
+if (btn) { btn.disabled = false; btn.textContent = "🔓 Login to Workspace"; }
 }
 }
+
 function logoutCrm() {
 currentUser = null;
 sessionStorage.removeItem("alenn_active_staff");
+lockStaffPortal();
 checkCrmSession();
 toast("Logged out safely");
 }
@@ -4697,6 +4788,7 @@ try { currentUser = JSON.parse(sessionStorage.getItem("alenn_active_staff")); } 
 const loginBox = document.getElementById("crmLoginBox");
 const dash = document.getElementById("crmDashboard");
 if (!currentUser) {
+lockStaffPortal();
 loginBox.style.display = "block"; dash.style.display = "none";
 return;
 }
@@ -6211,15 +6303,46 @@ document.getElementById("cfgScriptUrl").value = getScriptUrl();
 document.getElementById("cfgSecret").value = getWebhookSecret();
 const bridgeEl = document.getElementById("cfgDocBridgeUrl");
 if (bridgeEl) bridgeEl.value = getDocBridgeUrl();
+const portalPinEl = document.getElementById("cfgPortalPin");
+if (portalPinEl) { portalPinEl.value = ""; portalPinEl.placeholder = "Enter NEW Portal PIN (min 4 chars) — syncs to all devices"; }
 const pinEl = document.getElementById("cfgActionPin");
 if (pinEl) { pinEl.value = ""; pinEl.placeholder = "Enter NEW PIN (min 4 chars) — syncs to all devices"; }
 const accs = getStaffAccounts();
 document.getElementById("staffPassEditor").innerHTML = Object.values(accs).map(a => `
     <div class="field">
       <label>${esc(a.name)} (${a.role.toUpperCase()})</label>
-      <input class="input" id="pass-${a.id}" value="${esc(a.pass)}" />
+      <input class="input" type="password" id="pass-${a.id}" value="" placeholder="Enter NEW password (leave blank to keep current)" />
     </div>
   `).join("");
+}
+async function savePortalPin() {
+const nextPortalPin = (document.getElementById("cfgPortalPin")?.value || "").trim();
+if (nextPortalPin.length < 4) {
+toast("⚠ Please enter at least 4 characters for the Portal Access PIN.");
+return;
+}
+requestDirectorPin({
+title: "🔑 Confirm Portal Access PIN Change",
+desc: "Enter your <b>CURRENT</b> Director Security PIN (or Master Password) to confirm. The new Staff Portal Access PIN will sync to all devices.",
+confirmLabel: "✅ Confirm & Sync Portal PIN",
+onVerified: async () => {
+const res = await postToBackend({
+action: "savePortalPin",
+secret: getWebhookSecret(),
+currentPin: window._lastVerifiedPin || "",
+newPortalPin: nextPortalPin
+});
+if (res && res.status === "ok") {
+const el = document.getElementById("cfgPortalPin");
+if (el) el.value = "";
+toast("🔑 Staff Portal Access PIN updated & synced to ALL devices!");
+} else if (res && res.status === "unauthorized") {
+toast("❌ Current Director PIN was not accepted by the server. Portal PIN NOT changed.");
+} else {
+toast("⚠ Could not reach backend server. Make sure updated Code.gs is deployed.");
+}
+}
+});
 }
 async function saveBackendConfig() {
 localStorage.setItem("alenn_script_url", document.getElementById("cfgScriptUrl").value.trim());
@@ -6234,7 +6357,7 @@ const accs = getStaffAccounts();
 const changed = {};
 Object.keys(accs).forEach(k => {
 const v = (document.getElementById("pass-" + k)?.value || "").trim();
-if (v && v !== accs[k].pass) changed[k] = v;
+if (v && v.length >= 4) changed[k] = v;
 });
 if (!Object.keys(changed).length) {
 toast("ℹ No password was changed.");
@@ -6254,6 +6377,7 @@ currentPin: window._lastVerifiedPin || "",
 passwords: changed
 });
 if (res && res.status === "ok") {
+Object.keys(changed).forEach(k => { const inp = document.getElementById("pass-" + k); if (inp) inp.value = ""; });
 toast("🔑 Staff passwords updated & synced to ALL devices!");
 } else {
 toast("⚠ Passwords saved on THIS device only (backend not updated/reachable or PIN not accepted).");
