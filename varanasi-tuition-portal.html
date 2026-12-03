@@ -1519,6 +1519,7 @@ html{scroll-behavior:smooth}
     <a href="index.html">Main Website</a>
     <a href="varanasi-tuition-bureau.html">Varanasi Tuition Bureau</a>
     <a href="home-tutor-lanka-varanasi.html">Home Tutors in Lanka</a>
+    <a href="free-demo-policy.html">Free Demo Policy</a>
     <a href="#subjectsSection" onclick="scrollToId('subjectsSection'); return false;">Subjects &amp; Exams</a>
     <a href="#areasSection" onclick="scrollToId('areasSection'); return false;">150+ Varanasi Areas</a>
     <a href="#feeEstimator" onclick="scrollToId('feeEstimator'); return false;">Fee Estimator</a>
@@ -1577,6 +1578,10 @@ html{scroll-behavior:smooth}
             <div class="field">
               <label for="inqPhone">Phone / WhatsApp <span class="req">*</span></label>
               <input id="inqPhone" type="tel" class="input" required pattern="[0-9+\-\s]{10,15}" placeholder="e.g., 9876543210" />
+            </div>
+            <div class="field">
+              <label for="inqEmail">Parent Email <span style="font-weight:500;color:#64748b;">(Recommended — secures your Parent Portal login)</span></label>
+              <input id="inqEmail" type="email" class="input" autocomplete="email" placeholder="e.g., yourname@gmail.com" />
             </div>
           </div>
 
@@ -1672,6 +1677,7 @@ html{scroll-behavior:smooth}
             <textarea id="inqNotes" class="input" rows="2" placeholder="e.g., Sunbeam Bhagwanpur, Evening 5–7 PM, focus on weak chapters..."></textarea>
           </div>
 
+<label style="display:flex;align-items:flex-start;gap:10px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:10px 12px;margin:10px 0;font-size:13px;line-height:1.5;color:#14532d;cursor:pointer;text-align:left;"><input id="demoPolicyAgree" type="checkbox" required style="width:18px;height:18px;margin-top:2px;flex-shrink:0;accent-color:#16a34a;"><span>🎯 मैंने समझ लिया: पहली <b>1 क्लास फ्री</b> है; आगे जारी रखें तो वही क्लास पहली <b>पेड क्लास</b> मानी जाएगी। <a href="/free-demo-policy.html" target="_blank" rel="noopener" style="color:#15803d;text-decoration:underline;white-space:nowrap;">पूरी जानकारी देखें</a><br><span style="color:#4b6b57;font-size:12px;">I understand: 1 free class only; if I continue with the tutor, that class becomes a paid class.</span></span></label>
           <button type="submit" class="btn btn-primary">🚀 Confirm 100% Free Demo Request</button>
           <p style="font-size:12px;color:var(--muted);text-align:center;margin-top:10px;">Instant WhatsApp dispatch to our Varanasi Coordinator (+91 99199 91185) • Zero spam.</p>
         </form>
@@ -2194,13 +2200,14 @@ const data = {
 source: document.getElementById('inqSource').value,
 name: document.getElementById('inqName').value.trim(),
 phone: document.getElementById('inqPhone').value.trim(),
+email: (document.getElementById('inqEmail') ? document.getElementById('inqEmail').value.trim().toLowerCase() : ''),
 cls: document.getElementById('inqClass').value,
 board: document.getElementById('inqBoard').value,
 subjects: document.getElementById('inqSubjects').value.trim(),
 area: document.getElementById('inqArea').value.trim(),
 mode: document.getElementById('inqMode').value,
 gender: document.getElementById('inqGender').value,
-notes: document.getElementById('inqNotes').value.trim()
+notes: (document.getElementById('inqNotes').value.trim() ? document.getElementById('inqNotes').value.trim() + ' | ' : '') + 'Free Demo Policy accepted on ' + new Date().toISOString().slice(0, 10)
 };
 const waMsg = [
 '🔔 *New 100% Free Demo Request — Varanasi Portal*',
@@ -2221,11 +2228,12 @@ document.getElementById('inqSummaryCard').innerHTML =
 '<b>Subjects:</b> ' + escapeHtml(data.subjects) + '<br>' +
 '<b>Varanasi Locality:</b> ' + escapeHtml(data.area) + '<br>' +
 '<b>Mode &amp; Preference:</b> ' + escapeHtml(data.mode) + ' • ' + escapeHtml(data.gender) + '<br>' +
-'<b>Lead ID:</b> ' + escapeHtml(leadId) + '<br><span id="inqSyncStatus" style="color:#475569;font-size:12.5px;">Sending to our Varanasi desk…</span>';
+'<b>Lead ID:</b> ' + escapeHtml(leadId) + '<br><span id="inqSyncStatus" style="color:#475569;font-size:12.5px;">Sending to our Varanasi desk…</span><br><a href="https://mytuitiontutor.com/#parent-portal" style="display:inline-block;margin-top:8px;font-weight:700;color:#1d4ed8;text-decoration:underline;">🏡 Track your request status in the Parent Portal →</a>';
 crmPost('addLead', {
 id: leadId,
 name: data.name,
 phone: crmDigits10(data.phone),
+parentEmail: data.email || '',
 classExam: data.cls,
 board: data.board,
 subjects: data.subjects,

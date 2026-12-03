@@ -255,6 +255,23 @@ footer a{color: #93c5fd;font-weight: 600}
 .bb-demo{background: #dc2626;color: #fff}
 .toast{position: fixed;top: 70px;left: 50%;transform: translateX(-50%);z-index: 300;background: #0f172a;color: #fff;padding: 10px 18px;border-radius: 999px;font-size: 13px;font-weight: 700;display: none;box-shadow: 0 8px 20px rgba(0,0,0,.25);max-width: 92vw;text-align: center}
 .drawer-item.parent-item{background: #eff6ff;border-color: #93c5fd;color: #1e40af}
+.pp-track{display:flex;align-items:flex-start;margin:12px 0 4px;padding:10px 6px 4px;background:#f8fafc;border:1px solid var(--border);border-radius:14px}
+.pp-step{flex:1 1 0;min-width:0;text-align:center;position:relative;padding:0 2px}
+.pp-step:not(:last-child)::after{content:"";position:absolute;top:13px;left:calc(50% + 15px);right:calc(-50% + 15px);height:3px;background:#cbd5e1;border-radius:2px}
+.pp-step.done:not(:last-child)::after{background:#16a34a}
+.pp-dot{width:28px;height:28px;border-radius:50%;margin:0 auto 4px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;background:#e2e8f0;color:#64748b;border:2px solid #cbd5e1;position:relative;z-index:1}
+.pp-step.done .pp-dot{background:#16a34a;border-color:#16a34a;color:#fff}
+.pp-step.now .pp-dot{background:#fff;border-color:#2563eb;color:#2563eb;box-shadow:0 0 0 4px #dbeafe}
+.pp-step-l{font-size:10.5px;font-weight:800;color:#334155;line-height:1.25}
+.pp-step-h{font-size:9.5px;color:#64748b;line-height:1.2;margin-top:1px}
+.pp-step.now .pp-step-l{color:#1d4ed8}
+.pp-track-msg{margin-top:8px;border-radius:11px;padding:8px 11px;font-size:12.5px;line-height:1.5}
+.tp-strength{background:#fff;border:1.5px solid #bbf7d0;border-radius:14px;padding:12px 14px;margin-top:10px}
+.tp-bar{height:10px;border-radius:99px;background:#e2e8f0;overflow:hidden;margin:6px 0 8px}
+.tp-bar>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#f59e0b,#16a34a);transition:width .4s}
+.tp-chk{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12.5px;padding:5px 0;border-top:1px dashed #e2e8f0}
+.tp-chk.ok{color:#166534}
+.tp-chk.no{color:#92400e}
 .pp-card{background: #fff;border: 1.5px solid #bfdbfe;border-radius: 16px;padding: 16px;margin-bottom: 14px;box-shadow: 0 4px 14px rgba(15,23,42,.05)}
 .pp-section{background: #f8fafc;border: 1px solid var(--border);border-radius: 12px;padding: 12px;margin-top: 10px}
 .pp-tutor-box{background: #f0fdf4;border: 1.5px solid #86efac;border-radius: 12px;padding: 12px;margin-top: 10px}
@@ -1387,13 +1404,14 @@ footer a{color: #93c5fd;font-weight: 600}
         </div>
       </div>
       <div class="field">
-        <label for="inqEmail">Parent Email (Optional — for 1-tap Google login to Parent Portal)</label>
-        <input id="inqEmail" type="email" class="input" autocomplete="email" placeholder="e.g., yourname@gmail.com" aria-label="Parent Email (Optional)">
+        <label for="inqEmail">Parent Email (Recommended — secures your Parent Portal login &amp; lets you update details online)</label>
+        <input id="inqEmail" type="email" class="input" autocomplete="email" placeholder="e.g., yourname@gmail.com" aria-label="Parent Email (Recommended)">
       </div>
       <div class="field">
         <label for="inqNotes">School Name & Additional Notes (Optional)</label>
         <textarea id="inqNotes" class="input" rows="3" placeholder="Mention student's school (e.g., DPS, Sunbeam, CHS), target exam year, weak topics..." aria-label="School Name and Additional Notes"></textarea>
       </div>
+<label style="display:flex;align-items:flex-start;gap:10px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:10px 12px;margin:10px 0;font-size:13px;line-height:1.5;color:#14532d;cursor:pointer;text-align:left;"><input id="demoPolicyAgree" type="checkbox" required style="width:18px;height:18px;margin-top:2px;flex-shrink:0;accent-color:#16a34a;"><span>🎯 मैंने समझ लिया: पहली <b>1 क्लास फ्री</b> है; आगे जारी रखें तो वही क्लास पहली <b>पेड क्लास</b> मानी जाएगी। <a href="/free-demo-policy.html" target="_blank" rel="noopener" style="color:#15803d;text-decoration:underline;white-space:nowrap;">पूरी जानकारी देखें</a><br><span style="color:#4b6b57;font-size:12px;">I understand: 1 free class only; if I continue with the tutor, that class becomes a paid class.</span></span></label>
       <button id="inqSubmitBtn" type="submit" class="btn btn-primary">🚀 Submit Tutor Inquiry (Free Demo)</button>
       <p style="font-size:12px;color:var(--muted);text-align:center;margin-top:8px;">Synced to Coordinator CRM & delivered to <b>arrpteacher@gmail.com</b>.</p>
     </form>
@@ -1417,7 +1435,7 @@ footer a{color: #93c5fd;font-weight: 600}
       <ul class="checklist" style="margin:6px 0 12px;">
         <li>1️⃣ <b>Coordinator Call:</b> Our Varanasi coordinator will verify your timing & tutor preference.</li>
         <li>2️⃣ <b>Verified Tutor Match:</b> We assign an Aadhaar & degree verified specialist near your area.</li>
-        <li>3️⃣ <b>100% Free First Demo:</b> Take the trial class first—confirm only when completely satisfied.</li>
+        <li>3️⃣ <b>100% Free First Demo (one class):</b> Take the trial class first—confirm only when completely satisfied. If you continue, the demo class is counted as a regular class. <a href="#policy-demo" onclick="openPolicy('demo'); return false;" style="color:inherit;text-decoration:underline;">Read Free Demo Policy</a></li>
       </ul>
       <div class="grid-2" style="margin-bottom:10px;">
         <a id="inqSuccessWaBtn" class="btn btn-green" href="https://wa.me/919919991185" target="_blank" rel="noopener">💬 Fast-Track on WhatsApp</a>
@@ -1721,6 +1739,7 @@ footer a{color: #93c5fd;font-weight: 600}
         <div id="tpStatusBadges" style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;"></div>
         <div id="tpCurrentSummary" class="tp-readonly-grid"></div>
 
+        <div id="tpStrengthBox"></div>
         <div id="tpPendingActions" style="display:none;margin-top:8px;"></div>
       </div>
 
@@ -1870,6 +1889,17 @@ footer a{color: #93c5fd;font-weight: 600}
         <div id="ppGoogleBtn" style="display:flex;justify-content:center;"></div>
       </div>
 
+      <div id="ppOtpBox" style="display:none;margin-top:14px;background:#eff6ff;border:1.5px solid #93c5fd;border-radius:14px;padding:12px 14px;">
+        <div style="font-weight:800;color:#1e3a8a;font-size:14px;">📧 Enter the 6-digit code</div>
+        <div id="ppOtpHint" style="font-size:12.5px;color:#334155;margin:4px 0 8px;"></div>
+        <input id="ppOtpInput" class="input" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="6-digit code" style="letter-spacing:6px;font-size:20px;text-align:center;font-weight:800;" aria-label="6-digit verification code">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+          <button type="button" id="ppOtpBtn" class="btn btn-primary btn-sm" onclick="submitParentOtp()">✅ Verify &amp; Open</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="resendParentOtp()">🔁 Send a new code</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="hideParentOtpBox()">Cancel</button>
+        </div>
+        <div id="ppOtpMsg" style="display:none;margin-top:8px;font-size:12.5px;font-weight:700;"></div>
+      </div>
       <div id="ppLookupMsg" style="display:none;margin-top:12px;background:#fef2f2;border:1px solid #fca5a5;border-radius:12px;padding:10px 12px;font-size:12.5px;color:#991b1b;"></div>
 
       <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);">
@@ -1894,6 +1924,9 @@ footer a{color: #93c5fd;font-weight: 600}
         </div>
       </div>
 
+      <div id="ppReadOnlyNote" style="display:none;margin-bottom:10px;background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.55;">
+        🔒 <b>View-only access.</b> You can see your request status, tutor and fee details. To update details or choose a tutor, please log in using your <b>Lead ID</b> (sent to you after booking), or ask your coordinator on WhatsApp <b>+91 99199 91185</b>. Adding your email when booking enables full secure access.
+      </div>
       <div id="ppInquiriesList"></div>
     </div>
   </section>
@@ -2856,6 +2889,7 @@ footer a{color: #93c5fd;font-weight: 600}
     <a href="#policy-refund" onclick="openPolicy('refund'); return false;">Refund & Cancellation</a>
     <a href="#policy-service" onclick="openPolicy('service'); return false;">Service Delivery Policy</a>
     <a href="#policy-disclaimer" onclick="openPolicy('disclaimer'); return false;">Disclaimer</a>
+    <a href="#policy-demo" onclick="openPolicy('demo'); return false;">Free Demo Policy</a>
   </div>
   <p>Call: <a href="tel:+919919666650">+91 99196 66650</a> • WhatsApp: <a href="https://wa.me/919919991185">+91 99199 91185</a> • <a href="https://share.google/z2l7px6tb2f9FLRxZ" target="_blank" rel="noopener noreferrer">Google Business Profile & Reviews ↗</a></p>
   <p style="margin-top:6px;">Form Inquiries: <a href="mailto:arrpteacher@gmail.com">arrpteacher@gmail.com</a> • Tutor Document Verification: <a href="mailto:hometuition34@gmail.com">hometuition34@gmail.com</a></p>
@@ -3533,13 +3567,14 @@ if (area) document.getElementById("inqArea").value = area;
 if (subjects && document.getElementById("inqSubjects")) document.getElementById("inqSubjects").value = subjects;
 }
 function openPolicy(type) {
-const activeKey = ["privacy", "terms", "refund", "service", "disclaimer"].includes(type) ? type : "privacy";
+const activeKey = ["privacy", "terms", "refund", "service", "disclaimer", "demo"].includes(type) ? type : "privacy";
 const navBar = `
     <div class="policy-nav">
       <button type="button" class="chip ${activeKey === "privacy" ? "active" : ""}" onclick="openPolicy('privacy')">🔒 Privacy Policy</button>
       <button type="button" class="chip ${activeKey === "terms" ? "active" : ""}" onclick="openPolicy('terms')">📜 Terms & Conditions</button>
       <button type="button" class="chip ${activeKey === "refund" ? "active" : ""}" onclick="openPolicy('refund')">💳 Refund & Cancellation</button>
       <button type="button" class="chip ${activeKey === "service" ? "active" : ""}" onclick="openPolicy('service')">🚀 Service Delivery</button>
+      <button type="button" class="chip ${activeKey === "demo" ? "active" : ""}" onclick="openPolicy('demo')">🎯 Free Demo Policy</button>
       <button type="button" class="chip ${activeKey === "disclaimer" ? "active" : ""}" onclick="openPolicy('disclaimer')">⚠️ Legal Disclaimer</button>
     </div>
   `;
@@ -3548,9 +3583,49 @@ privacy: "Privacy Policy — Alenn Tuition Bureau Varanasi",
 terms: "Terms & Conditions — Alenn Tuition Bureau Varanasi",
 refund: "Refund & Cancellation Policy — Alenn Tuition Bureau Varanasi",
 service: "Service Delivery Policy — Alenn Tuition Bureau Varanasi",
-disclaimer: "Legal Disclaimer — Alenn Tuition Bureau Varanasi"
+disclaimer: "Legal Disclaimer — Alenn Tuition Bureau Varanasi",
+demo: "Free Demo Policy — Alenn Tuition Bureau Varanasi"
 };
 const map = {
+demo: `
+      ${navBar}
+      <h3>🎯 Free Demo Policy — Alenn Tuition Bureau</h3>
+      <div class="policy-meta">Effective Date: December 2026 • Applies to all parents and students booking through mytuitiontutor.com</div>
+      <div class="policy-callout" style="margin-bottom:12px;">
+        <b>फ्री डेमो पॉलिसी (हिंदी):</b>
+        <ul style="margin:8px 0 0 18px;padding:0;">
+          <li>फ्री डेमो सिर्फ़ <b>एक क्लास</b> है, 2-3 दिन का डेमो नहीं होता।</li>
+          <li>आगे नहीं पढ़ना हो तो उसी दिन कोऑर्डिनेटर को बता दें। उस क्लास की कोई फीस नहीं लगेगी।</li>
+          <li>उसी टीचर से आगे पढ़ाई जारी रखने पर वह डेमो क्लास भी <b>पहली नियमित क्लास गिनी जाएगी</b> और बाकी क्लासों जितनी ही फीस देनी होगी।</li>
+          <li>दूसरी क्लास से सब क्लास नियमित (paid) हैं। टीचर से और "डेमो" दिन न माँगें।</li>
+          <li>टीचर पसंद न आए तो कोऑर्डिनेटर को बताएँ, हम उपलब्धता के हिसाब से दूसरा टीचर देंगे।</li>
+        </ul>
+      </div>
+      <p><b>English version:</b> Our first demo helps you decide whether a tutor is the right fit. To avoid confusion later, please read how it works.</p>
+
+      <div class="policy-section-title">1. What "Free Demo" means</div>
+      <ul class="checklist">
+        <li>✅ <b>One class only:</b> The free demo is <b>one single trial class</b> with one assigned tutor. It is not a trial of two or three days.</li>
+        <li>✅ <b>No obligation:</b> If you do not wish to continue after that one class, you owe no fee for it. Please inform our coordinator on the same day by call or WhatsApp.</li>
+      </ul>
+
+      <div class="policy-section-title">2. If you continue with the tutor</div>
+      <ul class="checklist">
+        <li>💳 <b>The demo class is then counted and payable:</b> If you continue with the same tutor after the demo (including asking the tutor to come for the next class), the demo class is counted as your <b>first regular class</b> and is payable at the same fee as every other class of your tuition, as confirmed with our coordinator.</li>
+        <li>📅 <b>Second class onwards is a regular class:</b> Any class after the one free demo is a normal paid class. Please do not request additional "demo" days from the tutor.</li>
+        <li>🔁 <b>Tutor fees are for the teaching given:</b> A tutor asking for the fee of classes already taken is not a violation of the demo policy.</li>
+      </ul>
+
+      <div class="policy-section-title">3. If the tutor is not suitable</div>
+      <ul class="checklist">
+        <li>🔄 Tell our coordinator after the demo class, and we will try to arrange another suitable tutor as per availability.</li>
+        <li>🚫 Please do not continue classes with a tutor you have decided not to keep, and then treat them as a free demo.</li>
+      </ul>
+
+      <div class="policy-section-title">4. Need help?</div>
+      <p>For any doubt or dispute about a demo or fee, contact our Varanasi office before further classes: <b>+91 99196 66650</b> or WhatsApp <b>+91 99199 91185</b>.</p>
+      <p style="font-size:12px;color:#64748b;margin-top:8px;">By booking a demo class through Alenn Tuition Bureau, parents and students agree to this Free Demo Policy.</p>
+    `,
 privacy: `
       ${navBar}
       <h3>🔒 Privacy Policy — Alenn Tuition Bureau</h3>
@@ -3944,6 +4019,7 @@ body: JSON.stringify(body)
 });
 const json = await res.json();
 if (json && json.status === "auth_required" && staffTok) handleStaffSessionExpired();
+if (json && json.viewOnly) { try { toast("🔒 " + json.message); } catch (_) {} }
 return json;
 } catch (err) {
 return { status: "offline_queued", error: err.message };
@@ -3974,7 +4050,7 @@ mode: document.getElementById("inqMode").value,
 genderPref: document.getElementById("inqGender").value,
 timing: document.getElementById("inqTiming").value,
 budget: document.getElementById("inqBudget").value,
-notes: document.getElementById("inqNotes").value.trim(),
+notes: (document.getElementById("inqNotes").value.trim() ? document.getElementById("inqNotes").value.trim() + " | " : "") + "Free Demo Policy accepted on " + new Date().toISOString().slice(0, 10),
 parentEmail: (document.getElementById("inqEmail")?.value || "").trim().toLowerCase(),
 assignedStaff: "Unassigned",
 assignedTutor: "",
@@ -4599,6 +4675,111 @@ const runSel = document.getElementById("tpRepRun-" + domKey);
 if (runSel) runSel.value = "Continuing / Active";
 await submitSelfTuitionReport(leadId, "Continuing / Active");
 }
+/* ===== Tutor profile strength meter (display only; reads existing fields) ===== */
+function computeTutorStrength(t, ctx) {
+  const has = v => String(v === undefined || v === null ? "" : v).trim() !== "" && !/^(not set|n\/a|none)$/i.test(String(v).trim());
+  const docsOk = String(t.docStatus || "").includes("Verified");
+  const docCnt = Number(t.docCount) || 0;
+  const items = [
+    { k: "basic", w: 10, ok: has(t.name) && has(t.phone) && has(t.email), label: "Name, phone & email", hint: "Add your name, phone and email", act: "edit" },
+    { k: "qual", w: 10, ok: has(t.qualification), label: "Qualification", hint: "Add your highest qualification", act: "edit" },
+    { k: "exp", w: 5, ok: has(t.experience), label: "Teaching experience", hint: "Add your teaching experience", act: "edit" },
+    { k: "cls", w: 10, ok: has(t.classes), label: "Classes you teach", hint: "Select the classes you teach", act: "edit" },
+    { k: "sub", w: 10, ok: has(t.subjects), label: "Subjects", hint: "Select your subjects", act: "edit" },
+    { k: "area", w: 10, ok: has(t.area), label: "Base area in Varanasi", hint: "Add your area in Varanasi", act: "edit" },
+    { k: "time", w: 5, ok: has(t.preferredTiming) || has(t.slots), label: "Preferred timing", hint: "Add your available timing", act: "edit" },
+    { k: "fee", w: 5, ok: has(t.feesRange), label: "Expected fees", hint: "Add your expected fees", act: "edit" },
+    { k: "veh", w: 5, ok: has(t.vehicle), label: "Conveyance (vehicle)", hint: "Add your mode of conveyance", act: "edit" },
+    { k: "pay", w: 10, ok: !!ctx.paid && ctx.vm && ctx.vm.state !== "Expired", label: "₹400 registration active", hint: "Pay or renew your registration", act: "pay" },
+    { k: "docs", w: 15, ok: docsOk || docCnt >= 4, label: "Documents verified (Aadhaar, photo, marksheet, address)", hint: docCnt > 0 && !docsOk ? `${docCnt} of 4 received` : "Email all 4 documents", act: "docs" },
+    { k: "ver", w: 5, ok: !!ctx.verified, label: "Verified by Director", hint: "Done by the Director after documents are verified", act: "none" }
+  ];
+  const total = items.reduce((a, x) => a + x.w, 0);
+  const got = items.reduce((a, x) => a + (x.ok ? x.w : 0), 0);
+  return { items, pct: Math.round(got * 100 / total) };
+}
+function renderTutorStrength(t, ctx) {
+  const box = document.getElementById("tpStrengthBox");
+  if (!box) return;
+  if (!t || ctx.isLocked) { box.innerHTML = ""; return; }
+  const r = computeTutorStrength(t, ctx);
+  const left = r.items.filter(x => !x.ok);
+  const tone = r.pct >= 90 ? "🌟 Excellent" : r.pct >= 70 ? "👍 Good" : r.pct >= 40 ? "📈 Getting there" : "🚀 Just started";
+  const btn = x => x.act === "edit" ? `<button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('tpForm')?.scrollIntoView({behavior:'smooth'})">✏️ Fill</button>`
+    : x.act === "pay" ? `<button type="button" class="btn btn-primary btn-sm" onclick="scrollToSection('paymentHub')">💳 Pay / Renew</button>`
+    : x.act === "docs" ? `<button type="button" class="btn btn-red btn-sm" onclick="openSelfDocEmail()">📧 Email Docs</button>` : "";
+  box.innerHTML = `
+    <div class="tp-strength">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <b style="font-size:14px;color:#14532d;">📊 Profile Strength: ${r.pct}% <span style="font-weight:600;color:#475569;font-size:12px;">${tone}</span></b>
+        <span style="font-size:11.5px;color:#64748b;">${left.length ? left.length + " item(s) left" : "All done ✔"}</span>
+      </div>
+      <div class="tp-bar"><i style="width:${r.pct}%"></i></div>
+      <div style="font-size:12px;color:#475569;margin-bottom:4px;">${left.length ? "A complete profile builds trust with parents and coordinators and helps you get tuitions faster." : "Your profile is complete. Keep it up to date."}</div>
+      ${r.items.map(x => `<div class="tp-chk ${x.ok ? "ok" : "no"}"><span>${x.ok ? "✅" : "⬜"} ${esc(x.label)}${x.ok ? "" : ` <i style="color:#78716c;">— ${esc(x.hint)}</i>`}</span>${x.ok ? "" : btn(x)}</div>`).join("")}
+    </div>`;
+}
+
+/* ===== Parent inquiry progress tracker (display only; derived from existing lead fields) ===== */
+function ppStageInfo(l, hasTutor) {
+  const st = String(l.status || "New Lead");
+  const demoRep = String(l.tutorDemoReport || "");
+  const tuit = String(l.tutorTuitionStatus || "");
+  const closed = /closed|cancel/i.test(st) || /closed|discontinued/i.test(tuit);
+  const rejected = /declin|reject/i.test(st) || /reject/i.test(demoRep);
+  const hold = /hold/i.test(st);
+  const started = /Tuition Confirmed|Payment Pending/i.test(st) || /Classes Started/i.test(demoRep) || (tuit && !/closed|discontinued/i.test(tuit));
+  const demoDone = started || /Demo Completed/i.test(st) || /Visited & Demo Given/i.test(demoRep);
+  const scheduled = demoDone || /Demo Scheduled/i.test(st) || !!(l.demoDate && hasTutor);
+  const matched = !rejected && (hasTutor || scheduled);
+  const done = [true, matched, matched && scheduled, matched && demoDone, matched && started];
+  let now = done.findIndex(x => !x);
+  if (now < 0) now = done.length;
+  return { done, now, closed, rejected, hold, payDue: /Payment Pending/i.test(st), started };
+}
+function ppTrackerHtml(l, hasTutor, coordName) {
+  const info = ppStageInfo(l, hasTutor);
+  const steps = [
+    ["Inquiry Received"],
+    ["Tutor Matched"],
+    ["Demo Scheduled"],
+    ["Demo Done"],
+    ["Tuition Started"]
+  ];
+  const dots = steps.map((s, i) => {
+    const cls = info.closed ? (info.done[i] ? "done" : "") : (info.done[i] ? "done" : (i === info.now ? "now" : ""));
+    return `<div class="pp-step ${cls}"><div class="pp-dot">${info.done[i] ? "✓" : (i + 1)}</div><div class="pp-step-l">${s[0]}</div></div>`;
+  }).join("");
+  const c = esc(coordName || "your coordinator");
+  let msg = "", bg = "#eff6ff", bd = "#bfdbfe", fg = "#1e3a8a";
+  if (info.closed) {
+    msg = `ℹ️ <b>This inquiry is closed.</b> If you still need a tutor, you can book a fresh free demo anytime.`;
+    bg = "#f1f5f9"; bd = "#cbd5e1"; fg = "#334155";
+  } else if (info.rejected) {
+    msg = `🔄 <b>We are arranging another tutor for you.</b> ${c} will contact you shortly.`;
+    bg = "#fffbeb"; bd = "#fde68a"; fg = "#92400e";
+  } else if (info.hold) {
+    msg = `⏸️ <b>Your demo is on hold.</b> Tell ${c} when you are ready to continue.`;
+    bg = "#fffbeb"; bd = "#fde68a"; fg = "#92400e";
+  } else if (info.payDue) {
+    msg = `💳 <b>Tuition is confirmed — fee payment is pending.</b> You can pay securely in the Fees section below.`;
+    bg = "#fef2f2"; bd = "#fecaca"; fg = "#991b1b";
+  } else if (info.started) {
+    msg = `🎉 <b>Tuition has started.</b> Please share feedback below so we can keep quality high.`;
+    bg = "#ecfdf5"; bd = "#86efac"; fg = "#166534";
+  } else if (info.now === 1) {
+    msg = `🔎 <b>We are shortlisting a verified tutor near ${esc(l.area || "you")}.</b> ${c} will share the details here and on WhatsApp.`;
+  } else if (info.now === 2) {
+    msg = `📅 <b>Tutor matched.</b> ${c} will confirm your demo date and time.`;
+  } else if (info.now === 3) {
+    msg = `✅ <b>Demo is scheduled${l.demoDate ? " for " + esc(l.demoDate) + (l.demoTime ? " at " + esc(l.demoTime) : "") : ""}.</b> After the demo, tell us whether you liked it.`;
+  } else if (info.now === 4) {
+    msg = `👍 <b>Demo completed.</b> If you are happy, confirm with ${c} to start regular classes.`;
+  }
+  return `<div class="pp-track" role="list" aria-label="Inquiry progress">${dots}</div>` +
+    (msg ? `<div class="pp-track-msg" style="background:${bg};border:1px solid ${bd};color:${fg};">${msg}</div>` : "");
+}
+
 function renderSelfTutorPortal() {
 const t = activeSelfTutor;
 if (!t) return;
@@ -4634,6 +4815,7 @@ document.getElementById("tpCurrentSummary").innerHTML = `
   `;
 renderSelfStrikeTracker(t);
 renderSelfAssignedTuitions();
+try { renderTutorStrength(t, { paid, verified, vm, isLocked }); } catch (e) { /* never block the portal */ }
 const pendingBox = document.getElementById("tpPendingActions");
 const docsVerified = String(t.docStatus || "").includes("Verified");
 const needPay = !paid || vm.state === "Expired" || vm.state === "RenewSoon";
@@ -4867,7 +5049,7 @@ box = document.createElement("div");
 box.id = "crmOtpBox";
 box.style.cssText = "margin-top:14px;padding:14px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;";
 box.innerHTML = '<div style="font-weight:700;margin-bottom:4px;">🔐 Verification code</div>' +
-'<div style="font-size:12.5px;color:#475569;margin-bottom:8px;">A 6-digit code was emailed to the Director. Enter it below to finish login.</div>' +
+'<div style="font-size:12.5px;color:#475569;margin-bottom:8px;">A 6-digit code was emailed to your registered email. Enter it below to finish login.</div>' +
 '<input id="crmOtpInput" class="input" type="tel" inputmode="numeric" maxlength="6" placeholder="6-digit code" autocomplete="one-time-code" style="margin-bottom:8px;">' +
 '<button type="button" id="crmOtpBtn" class="btn btn-primary">Verify & Login</button>';
 document.getElementById("crmLoginSubmitBtn").closest("form").appendChild(box);
@@ -6986,17 +7168,22 @@ coordinatorPhone: cleanWaPhone(l.coordinatorPhone || l.assignedStaffPhone || "")
 assignmentHistory: parseAssignmentHistory(l.assignmentHistory)
 }));
 }
-async function fetchParentPortalDirect({ phone, leadId, key }) {
+async function fetchParentPortalDirect({ phone, leadId, key, otp }) {
 const qs = ["action=getParentPortalData"];
 if (portalAuthToken) qs.push("portalToken=" + encodeURIComponent(portalAuthToken));
 if (phone) qs.push("phone=" + encodeURIComponent(phone));
 if (leadId) qs.push("leadId=" + encodeURIComponent(leadId));
 if (key) qs.push("key=" + encodeURIComponent(key));
+if (otp) qs.push("otp=" + encodeURIComponent(otp));
 try {
 const res = await fetch(`${getScriptUrl()}?${qs.join("&")}`);
 const json = await res.json();
+if (json && json.status === "ok" && json.otpRequired) {
+return { ok: false, otpRequired: true, maskedEmail: json.maskedEmail || "", message: json.message || "" };
+}
 if (json && json.status === "ok" && Array.isArray(json.leads) && json.leads.length) {
 if (json.portalToken) portalAuthToken = json.portalToken;
+activeParentReadOnly = !!json.readOnly;
 if (json.staffPhones) syncStaffPhonesFromBackend(json.staffPhones);
 if (json.paymentConfig) syncPaymentConfigFromBackend(json.paymentConfig);
 return {
@@ -7005,11 +7192,12 @@ primaryLeadId: json.primaryLeadId || json.leads[0].id,
 leads: normalizeServerParentLeads(json.leads)
 };
 }
-return { ok: false, message: json?.message || "" };
+return { ok: false, message: json?.message || "", otpInvalid: !!json?.otpInvalid };
 } catch (err) {
 return { ok: false, offline: true };
 }
 }
+let activeParentReadOnly = false;
 function onParentPhoneInput(immediate) { setParentSyncBanner("", ""); }
 function _disabledPhoneOnlyAutoSync(immediate) {
 clearTimeout(ppPhoneSyncTimer);
@@ -7065,6 +7253,50 @@ if (chipsEl) { chipsEl.style.display = "none"; chipsEl.innerHTML = ""; }
 if (immediate) runSync();
 else ppPhoneSyncTimer = setTimeout(runSync, 280);
 }
+/* ===== Parent Portal: email verification code ===== */
+let ppOtpPending = null;
+function setParentOtpMsg(text, isErr) {
+  const el = document.getElementById("ppOtpMsg");
+  if (!el) return;
+  el.style.display = text ? "block" : "none";
+  el.style.color = isErr ? "#b91c1c" : "#166534";
+  el.textContent = text || "";
+}
+function showParentOtpBox(phone, key, maskedEmail, message) {
+  ppOtpPending = { phone, key };
+  const box = document.getElementById("ppOtpBox");
+  if (!box) return;
+  box.style.display = "block";
+  const hint = document.getElementById("ppOtpHint");
+  if (hint) hint.textContent = message || ("We emailed a 6-digit code to " + (maskedEmail || "your registered email") + ". It is valid for 10 minutes.");
+  setParentOtpMsg("", false);
+  const inp = document.getElementById("ppOtpInput");
+  if (inp) { inp.value = ""; inp.focus(); }
+}
+function hideParentOtpBox() {
+  ppOtpPending = null;
+  const box = document.getElementById("ppOtpBox");
+  if (box) box.style.display = "none";
+}
+async function submitParentOtp() {
+  if (!ppOtpPending) return;
+  const code = String(document.getElementById("ppOtpInput")?.value || "").replace(/\D/g, "");
+  if (code.length !== 6) { setParentOtpMsg("Please enter the 6-digit code from your email.", true); return; }
+  const btn = document.getElementById("ppOtpBtn");
+  if (btn) { btn.disabled = true; btn.textContent = "⏳ Verifying..."; }
+  const pend = ppOtpPending;
+  await lookupParentPortal(null, { phone: pend.phone, key: pend.key, otp: code });
+  if (btn) { btn.disabled = false; btn.textContent = "✅ Verify & Open"; }
+}
+async function resendParentOtp() {
+  if (!ppOtpPending) return;
+  setParentOtpMsg("Sending a new code...", false);
+  const pend = ppOtpPending;
+  const isId = /^ld-/i.test(pend.key);
+  const r = await fetchParentPortalDirect({ phone: pend.phone, key: isId ? "" : pend.key, leadId: isId ? pend.key : "" });
+  if (r.otpRequired) setParentOtpMsg("A new code has been emailed to " + (r.maskedEmail || "you") + ".", false);
+  else setParentOtpMsg(r.message || "Could not send a new code. Please try again shortly.", true);
+}
 async function lookupParentPortal(e, autoOpts) {
 if (e && typeof e.preventDefault === "function") e.preventDefault();
 const phoneInput = autoOpts?.phone !== undefined ? autoOpts.phone : (document.getElementById("ppPhone")?.value || "");
@@ -7087,8 +7319,20 @@ if (btn) { btn.disabled = true; btn.textContent = "⏳ Loading Your Dashboard...
 const direct = await fetchParentPortalDirect({
 phone: phoneClean,
 leadId: isLeadIdInput ? keyTrimmed : "",
-key: !isLeadIdInput ? keyTrimmed : ""
+key: !isLeadIdInput ? keyTrimmed : "",
+otp: autoOpts?.otp || ""
 });
+if (direct.otpRequired) {
+if (btn) { btn.disabled = false; btn.textContent = "🔍 Open My Parent Dashboard"; }
+showParentOtpBox(phoneClean, keyTrimmed, direct.maskedEmail, direct.message);
+return;
+}
+if (!direct.ok && direct.message && (autoOpts?.otp || /Too many|wait/i.test(direct.message))) {
+if (btn) { btn.disabled = false; btn.textContent = "🔍 Open My Parent Dashboard"; }
+if (autoOpts?.otp) { setParentOtpMsg(direct.message, true); }
+else if (msgEl) { msgEl.style.display = "block"; msgEl.textContent = direct.message; }
+return;
+}
 let matched = direct.ok ? direct.leads : [];
 if (!matched.length) {
 const { tutors, leads } = await fetchPortalData();
@@ -7185,6 +7429,8 @@ function renderParentPortalDashboard() {
 if (!activeParentSession) return;
 document.getElementById("ppLookupBox").style.display = "none";
 document.getElementById("ppDashboardBox").style.display = "block";
+const roNote = document.getElementById("ppReadOnlyNote");
+if (roNote) roNote.style.display = activeParentReadOnly ? "block" : "none";
 const myLeads = portalLeadsPool.filter(l => {
 if (!l || isHiddenRecord(l)) return false;
 if (activeParentSession.phone) return cleanWaPhone(l.phone) === activeParentSession.phone;
@@ -7304,6 +7550,8 @@ return `
             <div style="font-size:12.5px;color:var(--muted);">📍 ${esc(l.area)} • ${esc(l.board)} • ${esc(l.mode)} • Submitted: ${esc(l.createdAt)}</div>
           </div>
         </div>
+
+        ${ppTrackerHtml(l, hasTutor, coord.name)}
 
         <!-- ASSIGNED COORDINATOR STRIP -->
         <div class="pp-coord-box">
