@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.mytuitiontutor.com/sitemap.xml
+Sitemap:https://mytuitiontutor.com/sitemap.xml
