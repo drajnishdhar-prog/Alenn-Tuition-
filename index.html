@@ -1734,6 +1734,18 @@ footer a{color: #93c5fd;font-weight: 600}
         <div id="tpGoogleBtn" style="display:flex;justify-content:center;"></div>
       </div>
 
+      <div id="tpOtpBox" style="display:none;margin-top:14px;background:#eff6ff;border:1.5px solid #93c5fd;border-radius:14px;padding:12px 14px;">
+        <div style="font-weight:800;color:#1e3a8a;font-size:14px;">📧 Enter the 6-digit code</div>
+        <div id="tpOtpHint" style="font-size:12.5px;color:#334155;margin:4px 0 8px;"></div>
+        <input id="tpOtpInput" class="input" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="6-digit code" style="letter-spacing:6px;font-size:20px;text-align:center;font-weight:800;" aria-label="6-digit verification code">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+          <button type="button" id="tpOtpBtn" class="btn btn-primary btn-sm" onclick="submitTutorOtp()">✅ Verify &amp; Open</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="resendTutorOtp()">🔁 Send a new code</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="hideTutorOtpBox()">Cancel</button>
+        </div>
+        <div id="tpOtpMsg" style="display:none;margin-top:8px;font-size:12.5px;font-weight:700;"></div>
+      </div>
+
       <div id="tpLookupMsg" style="display:none;margin-top:12px;background:#fef2f2;border:1px solid #fca5a5;border-radius:12px;padding:10px 12px;font-size:12.5px;color:#991b1b;"></div>
 
       <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);">
@@ -2347,7 +2359,7 @@ footer a{color: #93c5fd;font-weight: 600}
 <div id="tutorModal" class="modal-bg" onclick="if(event.target===this)closeModal('tutorModal')">
   <div class="modal">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-      <h3 id="tmTitle">Manage Tutor</h3>
+      <div><h3 id="tmTitle" style="margin:0;">Manage Tutor</h3><div id="tmIdLine" style="font-size:12.5px;color:var(--muted);margin-top:3px;word-break:break-all;"></div></div>
       <button class="btn-menu" onclick="closeModal('tutorModal')">✕</button>
     </div>
     <input type="hidden" id="tmId" />
@@ -4037,6 +4049,73 @@ const cur = el.value.trim();
 if (!cur) el.value = sub;
 else if (!cur.toLowerCase().includes(sub.toLowerCase())) el.value = cur + ", " + sub;
 }
+/* ===== Parent Portal: email code before making a change ===== */
+function openParentStepUp(message) {
+  let ov = document.getElementById("ppStepUpOverlay");
+  if (!ov) {
+    ov = document.createElement("div");
+    ov.id = "ppStepUpOverlay";
+    ov.style.cssText = "position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;";
+    ov.innerHTML = '<div style="background:#fff;border-radius:16px;max-width:380px;width:100%;padding:16px;box-shadow:0 20px 50px rgba(0,0,0,.3);">' +
+      '<div style="font-weight:800;color:#1e3a8a;font-size:16px;">🔐 Confirm it is you</div>' +
+      '<div id="ppSuHint" style="font-size:13px;color:#334155;margin:6px 0 10px;"></div>' +
+      '<input id="ppSuInput" class="input" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="6-digit code" style="letter-spacing:6px;font-size:20px;text-align:center;font-weight:800;display:none;" aria-label="6-digit verification code">' +
+      '<div id="ppSuMsg" style="display:none;margin-top:8px;font-size:12.5px;font-weight:700;"></div>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">' +
+      '<button type="button" id="ppSuSend" class="btn btn-primary btn-sm" onclick="parentStepUpSend()">📧 Email me a code</button>' +
+      '<button type="button" id="ppSuVerify" class="btn btn-primary btn-sm" style="display:none;" onclick="parentStepUpVerify()">✅ Verify</button>' +
+      '<button type="button" class="btn btn-outline btn-sm" onclick="closeParentStepUp()">Cancel</button></div></div>';
+    document.body.appendChild(ov);
+  }
+  document.getElementById("ppSuHint").textContent = message || "Please confirm the 6-digit code we email you before making this change.";
+  document.getElementById("ppSuInput").style.display = "none";
+  document.getElementById("ppSuVerify").style.display = "none";
+  document.getElementById("ppSuSend").style.display = "";
+  document.getElementById("ppSuMsg").style.display = "none";
+  ov.style.display = "flex";
+}
+function closeParentStepUp() {
+  const ov = document.getElementById("ppStepUpOverlay");
+  if (ov) ov.style.display = "none";
+}
+function setStepUpMsg(t, err) {
+  const el = document.getElementById("ppSuMsg");
+  if (!el) return;
+  el.style.display = t ? "block" : "none";
+  el.style.color = err ? "#b91c1c" : "#166534";
+  el.textContent = t || "";
+}
+async function parentStepUpSend() {
+  setStepUpMsg("Sending code...", false);
+  try {
+    const res = await fetch(`${getScriptUrl()}?action=getParentPortalData&portalToken=${encodeURIComponent(portalAuthToken)}&stepup=1`);
+    const j = await res.json();
+    if (j && j.otpRequired) {
+      document.getElementById("ppSuHint").textContent = j.message || "A 6-digit code was emailed to you.";
+      document.getElementById("ppSuInput").style.display = "";
+      document.getElementById("ppSuVerify").style.display = "";
+      document.getElementById("ppSuSend").textContent = "🔁 Send a new code";
+      setStepUpMsg("", false);
+      document.getElementById("ppSuInput").focus();
+    } else {
+      setStepUpMsg((j && j.message) || "Could not send the code.", true);
+    }
+  } catch (_) { setStepUpMsg("Could not reach the server. Please try again.", true); }
+}
+async function parentStepUpVerify() {
+  const code = String(document.getElementById("ppSuInput").value || "").replace(/\D/g, "");
+  if (code.length !== 6) { setStepUpMsg("Please enter the 6-digit code from your email.", true); return; }
+  try {
+    const res = await fetch(`${getScriptUrl()}?action=getParentPortalData&portalToken=${encodeURIComponent(portalAuthToken)}&stepup=2&otp=${encodeURIComponent(code)}`);
+    const j = await res.json();
+    if (j && j.stepupDone) {
+      closeParentStepUp();
+      try { toast("✅ Verified. Please tap the button again to save your change."); } catch (_) {}
+    } else {
+      setStepUpMsg((j && j.message) || "That code did not work.", true);
+    }
+  } catch (_) { setStepUpMsg("Could not reach the server. Please try again.", true); }
+}
 async function postToBackend(payload) {
 try {
 const body = { ...payload };
@@ -4051,6 +4130,7 @@ body: JSON.stringify(body)
 const json = await res.json();
 if (json && json.status === "auth_required" && staffTok) handleStaffSessionExpired();
 if (json && json.viewOnly) { try { toast("🔒 " + json.message); } catch (_) {} }
+if (json && json.status === "stepup") { try { openParentStepUp(json.message); } catch (_) {} }
 return json;
 } catch (err) {
 return { status: "offline_queued", error: err.message };
@@ -6001,6 +6081,8 @@ const rej = Math.min(3, getRejectionCount(t));
 const dirVer = isDirVerifiedFlag(t);
 document.getElementById("tmId").value = t.id;
 document.getElementById("tmTitle").textContent = "Manage: " + (t.name || "Tutor");
+const tmIdLineEl = document.getElementById("tmIdLine");
+if (tmIdLineEl) tmIdLineEl.innerHTML = "🆔 Tutor ID: <b style=\"user-select:all;color:#0f172a;\">" + esc(String(t.id || "")) + "</b>";
 document.getElementById("tmDocInfo").innerHTML =
 `<b>Validity:</b> ${esc(vm.label)}${t.paidDate ? ` (Paid on ${esc(t.paidDate)})` : ""}<br>` +
 `<b>Director Verification:</b> ${dirVer ? `🛡️ Verified${t.directorVerifiedBy ? " by " + esc(t.directorVerifiedBy) : ""}` : (isPendingApprovalTutor(t) ? "📋 Pending Approval (Paid / Docs Submitted)" : "⏳ Unverified")}<br>` +
@@ -7308,6 +7390,52 @@ function hideParentOtpBox() {
   ppOtpPending = null;
   const box = document.getElementById("ppOtpBox");
   if (box) box.style.display = "none";
+}
+/* ===== Tutor Portal: email verification code ===== */
+let tpOtpPending = null;
+function setTutorOtpMsg(text, isErr) {
+  const el = document.getElementById("tpOtpMsg");
+  if (!el) return;
+  el.style.display = text ? "block" : "none";
+  el.style.color = isErr ? "#b91c1c" : "#166534";
+  el.textContent = text || "";
+}
+function showTutorOtpBox(phone, key, maskedEmail, message) {
+  tpOtpPending = { phone, key };
+  const box = document.getElementById("tpOtpBox");
+  if (!box) return;
+  box.style.display = "block";
+  const hint = document.getElementById("tpOtpHint");
+  if (hint) hint.textContent = message || ("We emailed a 6-digit code to " + (maskedEmail || "your registered email") + ". It is valid for 10 minutes.");
+  setTutorOtpMsg("", false);
+  const inp = document.getElementById("tpOtpInput");
+  if (inp) { inp.value = ""; inp.focus(); }
+}
+function hideTutorOtpBox() {
+  tpOtpPending = null;
+  const box = document.getElementById("tpOtpBox");
+  if (box) box.style.display = "none";
+}
+async function submitTutorOtp() {
+  if (!tpOtpPending) return;
+  const code = String(document.getElementById("tpOtpInput")?.value || "").replace(/\D/g, "");
+  if (code.length !== 6) { setTutorOtpMsg("Please enter the 6-digit code from your email.", true); return; }
+  const btn = document.getElementById("tpOtpBtn");
+  if (btn) { btn.disabled = true; btn.textContent = "⏳ Verifying..."; }
+  const pend = tpOtpPending;
+  const ph = document.getElementById("tpPhone"), ky = document.getElementById("tpVerifyKey");
+  if (ph) ph.value = pend.phone;
+  if (ky) ky.value = pend.key;
+  await lookupTutorProfile({ preventDefault() {}, __otp: code });
+  if (btn) { btn.disabled = false; btn.textContent = "✅ Verify & Open"; }
+}
+async function resendTutorOtp() {
+  if (!tpOtpPending) return;
+  setTutorOtpMsg("Sending a new code...", false);
+  const pend = tpOtpPending;
+  const r = await fetchTutorPortalDirect(pend.phone, pend.key, "");
+  if (r && r.otpRequired) setTutorOtpMsg("A new code has been emailed to " + (r.maskedEmail || "you") + ".", false);
+  else setTutorOtpMsg((r && r.message) || "Could not send a new code. Please try again shortly.", true);
 }
 async function submitParentOtp() {
   if (!ppOtpPending) return;
@@ -9145,14 +9273,17 @@ data: prepareLeadPayload(l)
 }
 };
  
-async function fetchTutorPortalDirect(phoneClean, keyRaw) {
+let tpSessionToken = "";
+async function fetchTutorPortalDirect(phoneClean, keyRaw, otp) {
 try {
 const qs = [`action=getTutorPortalData`, `phone=${encodeURIComponent(phoneClean)}`];
 if (keyRaw) qs.push(`key=${encodeURIComponent(keyRaw)}`);
+if (otp) qs.push(`otp=${encodeURIComponent(otp)}`);
+if (tpSessionToken) qs.push(`portalToken=${encodeURIComponent(tpSessionToken)}`);
 const res = await fetch(`${getScriptUrl()}?${qs.join("&")}`);
 const json = await res.json();
 if (json && json.status === "ok" && json.tutor) {
-if (json.portalToken) portalAuthToken = json.portalToken;
+if (json.portalToken) { portalAuthToken = json.portalToken; tpSessionToken = json.portalToken; }
 if (json.staffPhones) syncStaffPhonesFromBackend(json.staffPhones);
 if (json.paymentConfig) syncPaymentConfigFromBackend(json.paymentConfig);
 return json;
@@ -9182,8 +9313,29 @@ return;
 msgEl.style.display = "none";
 btn.disabled = true;
 btn.textContent = "⏳ Verifying Profile & Loading Tuition History...";
-const direct = await fetchTutorPortalDirect(phoneClean, keyRaw);
+tpSessionToken = "";
+const direct = await fetchTutorPortalDirect(phoneClean, keyRaw, (e && e.__otp) || "");
+if (direct && direct.status === "ok" && direct.otpRequired) {
+btn.disabled = false;
+btn.textContent = "🔍 Verify & Open My Profile";
+showTutorOtpBox(phoneClean, keyRaw, direct.maskedEmail, direct.message);
+return;
+}
+if (direct && direct.status === "error" && (e && e.__otp)) {
+btn.disabled = false;
+btn.textContent = "🔍 Verify & Open My Profile";
+setTutorOtpMsg(direct.message || "Could not verify the code.", true);
+return;
+}
+if (direct && direct.status === "error" && /Too many|Could not send/i.test(direct.message || "")) {
+btn.disabled = false;
+btn.textContent = "🔍 Verify & Open My Profile";
+msgEl.style.display = "block";
+msgEl.textContent = direct.message;
+return;
+}
 if (direct && direct.status === "ok" && direct.tutor) {
+hideTutorOtpBox();
 btn.disabled = false;
 btn.textContent = "🔍 Verify & Open My Profile";
 if (isHiddenRecord(direct.tutor)) {
@@ -9213,6 +9365,10 @@ refreshSelfTutorTuitions = async function() {
 if (!activeSelfTutor) return;
 toast("⏳ Syncing your live profile & tuition history...");
 const direct = await fetchTutorPortalDirect(cleanWaPhone(activeSelfTutor.phone), activeSelfTutor.email || activeSelfTutor.id);
+if (direct && direct.status === "ok" && direct.otpRequired) {
+toast("⚠ Your session has ended. Please close the profile and log in again with the email code.");
+return;
+}
 if (direct && direct.status === "ok" && direct.tutor) {
 activeSelfTutor = { ...direct.tutor };
 portalLeadsPool = (direct.assignedLeads || []).map(l => ({
@@ -9229,6 +9385,8 @@ await _origRefreshSelfTutorTuitions();
 };
 const _origTpLogout = tpLogout;
 tpLogout = function() {
+tpSessionToken = "";
+hideTutorOtpBox();
 activeSelfPastTuitions = [];
 activeSelfTuitionStats = null;
 const strip = document.getElementById("tpStatsStrip");
@@ -9751,6 +9909,7 @@ async function onGoogleCredential(resp) {
   }
   portalAuthToken = r.portalToken;
   if (r.portal === "tutor") {
+    tpSessionToken = portalAuthToken;
     const direct = await nfApiGet(`action=getTutorPortalData&portalToken=${encodeURIComponent(portalAuthToken)}`);
     if (direct.status !== "ok" || !direct.tutor) { nfShowMsg("tpLookupMsg", "⚠ Could not open your profile. Please try again."); return; }
     activeSelfTutor = { ...direct.tutor };
