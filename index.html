@@ -5204,15 +5204,27 @@ document.getElementById("crmOtpBtn").onclick = go;
 inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); go(); } });
 }
 
-/* Auto logout after 20 minutes without any activity */
+/* Auto logout after 20 minutes without any activity (also checked when the phone wakes up or the tab comes back) */
 let idleTimer = null;
+let lastActivityAt = Date.now();
 const IDLE_LIMIT_MS = 20 * 60 * 1000;
+function idleLogoutNow() {
+if (currentUser) { logoutCrm(); toast("🔒 Logged out automatically after 20 minutes of inactivity."); }
+}
+function checkIdleExpired() {
+if (currentUser && Date.now() - lastActivityAt >= IDLE_LIMIT_MS) { idleLogoutNow(); return true; }
+return false;
+}
 function resetIdleTimer() {
 if (!currentUser) return;
+if (checkIdleExpired()) return;
+lastActivityAt = Date.now();
 clearTimeout(idleTimer);
-idleTimer = setTimeout(function () {
-if (currentUser) { logoutCrm(); toast("🔒 Logged out automatically after 20 minutes of inactivity."); }
-}, IDLE_LIMIT_MS);
+idleTimer = setTimeout(function () { if (!checkIdleExpired() && currentUser) resetIdleTimerCheckLater_(); }, IDLE_LIMIT_MS);
+}
+function resetIdleTimerCheckLater_() {
+clearTimeout(idleTimer);
+idleTimer = setTimeout(checkIdleExpired, Math.max(1000, IDLE_LIMIT_MS - (Date.now() - lastActivityAt)));
 }
 function startIdleLogout() {
 if (!window.__idleBound) {
@@ -5220,7 +5232,12 @@ window.__idleBound = true;
 ["click", "keydown", "mousemove", "touchstart", "scroll"].forEach(function (ev) {
 document.addEventListener(ev, resetIdleTimer, { passive: true });
 });
+document.addEventListener("visibilitychange", function () { if (!document.hidden) checkIdleExpired(); });
+window.addEventListener("focus", checkIdleExpired);
+window.addEventListener("pageshow", checkIdleExpired);
+setInterval(checkIdleExpired, 30000);
 }
+lastActivityAt = Date.now();
 resetIdleTimer();
 }
 
