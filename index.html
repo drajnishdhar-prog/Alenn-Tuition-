@@ -5017,6 +5017,19 @@ const newVehicle = document.getElementById("tpVehicle").value;
 const newExp = document.getElementById("tpExp").value.trim();
 const newQual = document.getElementById("tpQual").value.trim();
 const updateNote = document.getElementById("tpUpdateNote").value.trim();
+const sameVal = function (a, b) { return String(a == null ? "" : a).trim() === String(b == null ? "" : b).trim(); };
+const nothingChanged = !updateNote &&
+sameVal(activeSelfTutor.feesRange, newFees) && sameVal(activeSelfTutor.preferredTiming, newTiming) &&
+sameVal(activeSelfTutor.area, newArea) && sameVal(activeSelfTutor.classes, newClasses) &&
+sameVal(activeSelfTutor.subjects, newSubjects) && sameVal(activeSelfTutor.slots, newSlots) &&
+sameVal(activeSelfTutor.vehicle, newVehicle) && sameVal(activeSelfTutor.experience, newExp) &&
+sameVal(activeSelfTutor.qualification, newQual);
+if (nothingChanged) {
+btn.disabled = false;
+btn.textContent = "💾 Save & Update My Profile";
+toast("ℹ️ No changes to save. Edit something first, or add a short note.");
+return;
+}
 const updated = {
 ...activeSelfTutor,
 feesRange: newFees,
