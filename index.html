@@ -2231,8 +2231,8 @@ footer a{color: #93c5fd;font-weight: 600}
         <div id="crmWaDispatchBanner" style="display:none;background:#f0fdf4;border:2px solid #16a34a;border-radius:14px;padding:12px 14px;margin-bottom:10px;"></div>
         <div id="leadsCountBar" class="crm-count-bar"></div>
         <div id="leadViewToggle" style="display:flex;gap:6px;margin-bottom:10px;">
-          <button type="button" id="lvBtn-list" class="btn btn-primary btn-sm" onclick="setLeadView('list')">☰ सूची</button>
-          <button type="button" id="lvBtn-board" class="btn btn-outline btn-sm" onclick="setLeadView('board')">▥ कॉलम</button>
+          <button type="button" id="lvBtn-list" class="btn btn-primary btn-sm" onclick="setLeadView('list')">☰ List</button>
+          <button type="button" id="lvBtn-board" class="btn btn-outline btn-sm" onclick="setLeadView('board')">▥ Columns</button>
         </div>
         <div id="leadsList"></div>
       </div>
@@ -5108,7 +5108,7 @@ document.getElementById("crmStaffLoginForm").style.display = "block";
 document.getElementById("loginPass")?.focus();
 toast("✅ Portal unlocked. Select your profile & enter password.");
 } else if (r && r.status === "offline_queued") {
-toast("⚠ Server se connect nahi ho paya. Internet ya Apps Script URL check karein.");
+toast("⚠ Could not connect to the server. Please check your internet connection or the Apps Script URL.");
 } else {
 toast(r && r.message ? "❌ " + r.message : "❌ Invalid Portal Access PIN.");
 pinInput.select();
@@ -5154,7 +5154,7 @@ showCrmOtpBox(r.uid || uid);
 } else if (r && r.status === "ok" && r.valid && r.user) {
 finishCrmLogin(r);
 } else if (r && r.status === "offline_queued") {
-toast("⚠ Backend server reachable nahi hai. Internet check karein.");
+toast("⚠ The backend server is not reachable. Please check your internet connection.");
 } else {
 const matched = unlockedStaffCache.find(x => x.id === uid);
 toast(r && r.locked ? "🔒 " + r.message : "❌ Invalid password for " + (matched?.name || uid));
@@ -5595,11 +5595,11 @@ return `
 }
 let tdTab = "all";
 const TD_TABS = [
-  ["all", "सब"],
-  ["ready", "✅ पूरा तैयार"],
-  ["payDue", "💰 पेमेंट ड्यू"],
-  ["docDue", "📄 डॉक्यूमेंट ड्यू"],
-  ["both", "⏳ दोनों बाकी"]
+  ["all", "All"],
+  ["ready", "✅ Fully Ready"],
+  ["payDue", "💰 Payment Due"],
+  ["docDue", "📄 Documents Due"],
+  ["both", "⏳ Both Pending"]
 ];
 function tutorBucket(t) {
   const paid = isPaidTutor(t);
@@ -5744,7 +5744,7 @@ return `
       </div>
       <div style="margin-top:5px;color:#1e293b;line-height:1.5;">
         ${h.tutorName ? `<div><b>🎓 Tutor:</b> ${esc(h.tutorName)}${h.tutorPhone ? ` (${esc(h.tutorPhone)})` : ""}</div>` : ""}
-        <div><b>👤 Coordinator:</b> ${esc(h.coordinator || "Unassigned")}${h.newCoordinator && h.newCoordinator !== h.coordinator ? ` → ${esc(h.newCoordinator)}` : ""}${h.coordAssignedDate ? ` <span style="color:#475569;">(लीड मिली: ${esc(h.coordAssignedDate)}${h.endedDate ? " → " + esc(h.endedDate) : ""})</span>` : ""}</div>
+        <div><b>👤 Coordinator:</b> ${esc(h.coordinator || "Unassigned")}${h.newCoordinator && h.newCoordinator !== h.coordinator ? ` → ${esc(h.newCoordinator)}` : ""}${h.coordAssignedDate ? ` <span style="color:#475569;">(lead received: ${esc(h.coordAssignedDate)}${h.endedDate ? " → " + esc(h.endedDate) : ""})</span>` : ""}</div>
         <div>
           ${h.assignedDate ? `<b>📅 Allotted:</b> ${esc(h.assignedDate)} ` : ""}
           ${h.endedDate ? `| <b>Till:</b> ${esc(h.endedDate)} ` : ""}
@@ -5929,9 +5929,9 @@ function leadBoardCardHtml(l) {
   if (l.assignedStaff && l.assignedStaff !== "Unassigned") {
     if (l.staffAssignedDate) {
       const days = Math.floor((Date.now() - new Date(l.staffAssignedDate + "T00:00:00").getTime()) / 86400000);
-      coordLine = `<div style="font-size:11.5px;color:#334155;margin-top:2px;">👤 कोऑर्डिनेटर को दी: <b>${esc(l.staffAssignedDate)}</b>${isNaN(days) ? "" : " (" + (days <= 0 ? "आज" : days + " दिन पहले") + ")"}</div>`;
+      coordLine = `<div style="font-size:11.5px;color:#334155;margin-top:2px;">👤 Given to coordinator: <b>${esc(l.staffAssignedDate)}</b>${isNaN(days) ? "" : " (" + (days <= 0 ? "today" : days + " days ago") + ")"}</div>`;
     } else {
-      coordLine = `<div style="font-size:11.5px;color:#94a3b8;margin-top:2px;">👤 कोऑर्डिनेटर को दी: तारीख़ दर्ज नहीं (पुरानी लीड)</div>`;
+      coordLine = `<div style="font-size:11.5px;color:#94a3b8;margin-top:2px;">👤 Given to coordinator: date not recorded (older lead)</div>`;
     }
   }
   const allotted = l.assignedDate ? ` • 🎓 Allotted: ${esc(l.assignedDate)}` : "";
@@ -5940,7 +5940,7 @@ function leadBoardCardHtml(l) {
     <div style="font-size:12px;color:#334155;">${esc(l.classExam || "")}${l.subjects ? " • " + esc(l.subjects) : ""}</div>
     <div style="font-size:12px;color:#334155;">📍 ${esc(l.area || "-")}</div>
     <div style="font-size:12px;margin-top:2px;">🎓 ${tName} • <b>${esc(l.status || "New Lead")}</b></div>
-    ${leadDemoRejected(l) ? `<div style="font-size:11.5px;font-weight:800;color:#b91c1c;margin-top:3px;">🔁 डेमो रिजेक्ट — नया टीचर लगाना है</div>` : ""}
+    ${leadDemoRejected(l) ? `<div style="font-size:11.5px;font-weight:800;color:#b91c1c;margin-top:3px;">🔁 Demo rejected — assign a new tutor</div>` : ""}
     ${coordLine}
     <div style="font-size:11px;color:#64748b;margin-top:2px;">${created}${allotted}</div>
   </div>`;
@@ -5951,13 +5951,13 @@ function leadBoardHtml(list, isDir) {
   if (isDir) {
     const order = ["Unassigned", "Rahul Sir", "Vaibhav Mishra", "Amar Srivastava", "Rishikesh Pandey"];
     sorted.forEach(l => { const o = l.assignedStaff || "Unassigned"; if (order.indexOf(o) === -1) order.push(o); });
-    cols = order.map(o => ({ title: o === "Unassigned" ? "🕳 बिना असाइन" : "👤 " + o, items: sorted.filter(l => (l.assignedStaff || "Unassigned") === o), warn: o === "Unassigned" }));
+    cols = order.map(o => ({ title: o === "Unassigned" ? "🕳 Unassigned" : "👤 " + o, items: sorted.filter(l => (l.assignedStaff || "Unassigned") === o), warn: o === "Unassigned" }));
   } else {
     cols = [
-      { title: "🔁 डेमो रिजेक्ट — नया टीचर", items: sorted.filter(leadDemoRejected), warn: true },
-      { title: "⏳ कन्फर्म नहीं", items: sorted.filter(l => !leadIsConfirmed(l) && l.status !== "Closed / Cancelled" && !leadDemoRejected(l)), warn: true },
-      { title: "✅ कन्फर्म", items: sorted.filter(leadIsConfirmed) },
-      { title: "❌ बंद / Cancelled", items: sorted.filter(l => l.status === "Closed / Cancelled") }
+      { title: "🔁 Demo Rejected — New Tutor", items: sorted.filter(leadDemoRejected), warn: true },
+      { title: "⏳ Not Confirmed", items: sorted.filter(l => !leadIsConfirmed(l) && l.status !== "Closed / Cancelled" && !leadDemoRejected(l)), warn: true },
+      { title: "✅ Confirmed", items: sorted.filter(leadIsConfirmed) },
+      { title: "❌ Closed / Cancelled", items: sorted.filter(l => l.status === "Closed / Cancelled") }
     ];
   }
   return `<div style="display:flex;gap:10px;overflow-x:auto;align-items:flex-start;padding-bottom:8px;">` + cols.map(c => {
@@ -6354,7 +6354,7 @@ const tutSel = document.getElementById("lmTutor");
 if (!tutSel || !tutSel.value) return;
 if (!confirm("Remove this tutor from the lead?\n\nThe tuition will go live again for other matching tutors (this tutor will not be offered it again). The old assignment is saved in History.")) return;
 leadTutorReleased = true;
-try { leadReleaseReason = (prompt("कारण लिखें (optional) — जैसे: parent ने मना किया / timing नहीं जमी / tutor ने छोड़ा\n\nखाली छोड़ सकते हैं।", "") || "").trim(); } catch (e) { leadReleaseReason = ""; }
+try { leadReleaseReason = (prompt("Reason for releasing this tutor (optional) — e.g. parent declined / timing did not match / tutor dropped out\n\nYou may leave this blank.", "") || "").trim(); } catch (e) { leadReleaseReason = ""; }
 const search = document.getElementById("lmTutorSearch");
 if (search) search.value = "";
 populateLeadTutorDropdown("", "");
@@ -6477,7 +6477,7 @@ const summary = `<div style="display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 6p
   <span class="badge b-gray">🧑‍💼 ${coNames.size} coordinator${coNames.size === 1 ? "" : "s"}</span>
   ${nRej ? `<span class="badge b-amber">❌ ${nRej} declined/rejected</span>` : ""}
   ${nFb ? `<span class="badge b-green">📝 ${nFb} with feedback/note</span>` : ""}
-  <span class="badge b-gray">🔒 पुराने tutor दोबारा offer नहीं होंगे</span></div>`;
+  <span class="badge b-gray">🔒 Previously released tutors will not be offered again</span></div>`;
 listEl.innerHTML = summary + hist.map(h => historyEntryHtml(l.id, h, isDir)).join("");
 }
 function openHistoryEditorModal(entryId, overrideLeadId) {
@@ -9558,9 +9558,17 @@ renderSelfTutorPortal();
 toast("✅ Profile verified! Current & past tuition history loaded.");
 return;
 }
-activeSelfPastTuitions = [];
-activeSelfTuitionStats = null;
-await _origLookupTutorProfile(e);
+btn.disabled = false;
+btn.textContent = "🔍 Verify & Open My Profile";
+if (!direct) {
+  // Server slow / no answer. The code may already have been emailed, so let the tutor enter it instead of showing a wrong "not matched" error.
+  showTutorOtpBox(phoneClean, keyRaw, "", "Our server is slow right now. If a 6-digit code has reached your email, type it below. If not, wait one minute and press Verify again.");
+  return;
+}
+msgEl.style.display = "block";
+msgEl.innerHTML = direct.status === "error" && /No matching/i.test(direct.message || "")
+  ? `❌ No registered tutor profile matched this <b>Phone + Email / Tutor ID</b> combination.<br>Please double-check your registered details, or message our Varanasi coordinator on WhatsApp <b>+91 99199 91185</b> for help.`
+  : `⚠ ${esc(direct.message || "Could not open your profile right now. Please try again shortly.")}`;
 };
 const _origRefreshSelfTutorTuitions = refreshSelfTutorTuitions;
 refreshSelfTutorTuitions = async function() {
