@@ -1762,6 +1762,7 @@ footer a{color: #93c5fd;font-weight: 600}
             <span class="badge b-blue">👤 LIVE TUTOR PROFILE</span>
             <h2 id="tpProfileName" style="margin:6px 0 2px;font-size:20px;">Tutor Name</h2>
             <p id="tpProfileSub" style="font-size:12.5px;color:var(--muted);"></p>
+            <div id="tpIdBox" style="display:inline-block;margin-top:6px;background:#eff6ff;border:1.5px solid #93c5fd;border-radius:10px;padding:6px 10px;font-size:13px;color:#1e3a8a;word-break:break-all;"></div>
           </div>
           <button type="button" class="btn btn-outline btn-sm" onclick="tpLogout()">🔄 Switch / Close Profile</button>
         </div>
@@ -2065,6 +2066,7 @@ footer a{color: #93c5fd;font-weight: 600}
       <!-- TAB: TUTORS DIRECTORY -->
       <div id="panel-tutors">
         <div class="card">
+          <div id="tdTabs" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;"></div>
           <div class="grid-2" style="margin-bottom:8px;">
             <input id="fSearch" class="input" placeholder="🔍 Search name, subject, class, phone, email, ID..." oninput="renderTutors()" aria-label="Search Tutors by Name, Subject, Class, Phone, Email or ID">
             <input id="fArea" class="input" placeholder="📍 Filter Varanasi Area (Lanka, Sigra...)" oninput="renderTutors()" aria-label="Filter Tutors by Varanasi Area">
@@ -2228,6 +2230,10 @@ footer a{color: #93c5fd;font-weight: 600}
         </div>
         <div id="crmWaDispatchBanner" style="display:none;background:#f0fdf4;border:2px solid #16a34a;border-radius:14px;padding:12px 14px;margin-bottom:10px;"></div>
         <div id="leadsCountBar" class="crm-count-bar"></div>
+        <div id="leadViewToggle" style="display:flex;gap:6px;margin-bottom:10px;">
+          <button type="button" id="lvBtn-list" class="btn btn-primary btn-sm" onclick="setLeadView('list')">☰ सूची</button>
+          <button type="button" id="lvBtn-board" class="btn btn-outline btn-sm" onclick="setLeadView('board')">▥ कॉलम</button>
+        </div>
         <div id="leadsList"></div>
       </div>
 
@@ -2535,6 +2541,23 @@ footer a{color: #93c5fd;font-weight: 600}
 </div>
 
 <!-- MANAGE / ASSIGN LEAD MODAL -->
+<div id="staffLoadModal" class="modal-bg" onclick="if(event.target===this)closeModal('staffLoadModal')">
+  <div class="modal" style="max-width:640px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h3 id="slmTitle" style="margin:0;">Staff Tuitions</h3>
+      <button class="btn-menu" onclick="closeModal('staffLoadModal')">✕</button>
+    </div>
+    <div id="slmCounts" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px;"></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+      <button type="button" class="btn btn-outline btn-sm" id="slmF-all" onclick="setStaffLoadFilter('all')">All</button>
+      <button type="button" class="btn btn-outline btn-sm" id="slmF-confirmed" onclick="setStaffLoadFilter('confirmed')">✅ Confirmed only</button>
+      <button type="button" class="btn btn-outline btn-sm" id="slmF-rest" onclick="setStaffLoadFilter('rest')">⏳ Not confirmed yet</button>
+    </div>
+    <div id="slmRemindAllWrap" style="margin-bottom:10px;"></div>
+    <div id="slmList" style="max-height:55vh;overflow:auto;display:flex;flex-direction:column;gap:8px;"></div>
+  </div>
+</div>
+
 <div id="leadModal" class="modal-bg" onclick="if(event.target===this)closeModal('leadModal')">
   <div class="modal">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
@@ -4440,6 +4463,7 @@ specificClass: l.specificClass || prev?.specificClass || "",
 assignedTutorId: l.assignedTutorId || prev?.assignedTutorId || "",
 assignedTutorPhone: l.assignedTutorPhone || prev?.assignedTutorPhone || "",
 assignedDate: l.assignedDate || prev?.assignedDate || "",
+staffAssignedDate: l.staffAssignedDate || prev?.staffAssignedDate || "",
 demoDate: l.demoDate || prev?.demoDate || "",
 demoTime: l.demoTime || prev?.demoTime || "",
 classTiming: l.classTiming || prev?.classTiming || "",
@@ -4905,6 +4929,8 @@ const isLocked = terminated || isFraud;
 document.getElementById("tpProfileName").textContent = (verified ? "🛡️ " : "") + (t.name || "Registered Tutor");
 document.getElementById("tpProfileSub").textContent =
 `Tutor ID: ${t.id || "N/A"} • Phone: ${t.phone || "N/A"} • Email: ${t.email || "N/A"}`;
+const idBoxEl = document.getElementById("tpIdBox");
+if (idBoxEl) idBoxEl.innerHTML = `🆔 <b>Your Tutor ID:</b> <b style="user-select:all;color:#0f172a;">${esc(String(t.id || "N/A"))}</b>`;
 const payBadge = paid
 ? `<span class="badge b-green">✔ ₹400 Fee Paid</span>`
 : `<span class="badge b-red">⏳ Registration Fee Unpaid</span>`;
@@ -5320,6 +5346,7 @@ specificClass: l.specificClass || prev?.specificClass || "",
 assignedTutorId: l.assignedTutorId || prev?.assignedTutorId || "",
 assignedTutorPhone: l.assignedTutorPhone || prev?.assignedTutorPhone || "",
 assignedDate: l.assignedDate || prev?.assignedDate || "",
+staffAssignedDate: l.staffAssignedDate || prev?.staffAssignedDate || "",
 demoDate: l.demoDate || prev?.demoDate || "",
 demoTime: l.demoTime || prev?.demoTime || "",
 classTiming: l.classTiming || prev?.classTiming || "",
@@ -5444,7 +5471,7 @@ const names = ["Rahul Sir","Vaibhav Mishra","Amar Srivastava","Rishikesh Pandey"
 document.getElementById("staffSummaryGrid").innerHTML = names.map(n => {
 const cnt = activeLeads.filter(l => l.assignedStaff === n).length;
 const confirmed = activeLeads.filter(l => l.assignedStaff === n && (l.status === "Tuition Confirmed" || l.status === "Payment Pending")).length;
-return `<div class="kpi-card" style="padding:10px;"><div style="font-weight:800;font-size:13px;">${esc(n)}</div><div style="font-size:12px;color:var(--muted);">${cnt} Leads • <b style="color:var(--green)">${confirmed} Confirmed</b></div></div>`;
+return `<div class="kpi-card" role="button" tabindex="0" style="padding:10px;cursor:pointer;" title="Tap to see ${esc(n)}'s tuitions" onclick="openStaffWorkload(this.dataset.n)" onkeydown="if(event.key==='Enter')openStaffWorkload(this.dataset.n)" data-n="${esc(n)}"><div style="font-weight:800;font-size:13px;">${esc(n)}</div><div style="font-size:12px;color:var(--muted);">${cnt} Leads • <b style="color:var(--green)">${confirmed} Confirmed</b></div><div style="font-size:11px;color:#2563eb;margin-top:3px;">👁 Tap to view list</div></div>`;
 }).join("");
 }
 renderTutors();
@@ -5566,6 +5593,23 @@ return `
       </div>
     </div>`;
 }
+let tdTab = "all";
+const TD_TABS = [
+  ["all", "सब"],
+  ["ready", "✅ पूरा तैयार"],
+  ["payDue", "💰 पेमेंट ड्यू"],
+  ["docDue", "📄 डॉक्यूमेंट ड्यू"],
+  ["both", "⏳ दोनों बाकी"]
+];
+function tutorBucket(t) {
+  const paid = isPaidTutor(t);
+  const docs = String(t.docStatus || "").includes("Verified");
+  if (paid && docs) return "ready";
+  if (!paid && docs) return "payDue";
+  if (paid && !docs) return "docDue";
+  return "both";
+}
+function setTutorDirTab(k) { tdTab = k; renderTutors(); }
 function renderTutors() {
 const isDir = currentUser?.role === "director";
 const showHidden = isDir && document.getElementById("fShowHidden")?.checked;
@@ -5583,7 +5627,15 @@ const feesF = document.getElementById("fFeesRange")?.value || "";
 const timingF = document.getElementById("fTiming")?.value || "";
 const sortF = document.getElementById("fSort")?.value || "verifiedTrusted";
 const visiblePool = crmData.tutors.filter(t => !(isHiddenRecord(t) && !showHidden));
+const tabBox = document.getElementById("tdTabs");
+if (tabBox) {
+  const cnt = { all: visiblePool.length, ready: 0, payDue: 0, docDue: 0, both: 0 };
+  visiblePool.forEach(t => { cnt[tutorBucket(t)]++; });
+  tabBox.innerHTML = TD_TABS.map(([k, label]) =>
+    `<button type="button" class="btn ${tdTab === k ? "btn-primary" : "btn-outline"} btn-sm" onclick="setTutorDirTab('${k}')">${label} (${cnt[k]})</button>`).join("");
+}
 const list = visiblePool.filter(t => {
+if (tdTab !== "all" && tutorBucket(t) !== tdTab) return false;
 const vm = getValidityMeta(t);
 const verified = isTutorVerified(t);
 const pendingApproval = isPendingApprovalTutor(t);
@@ -5692,7 +5744,7 @@ return `
       </div>
       <div style="margin-top:5px;color:#1e293b;line-height:1.5;">
         ${h.tutorName ? `<div><b>🎓 Tutor:</b> ${esc(h.tutorName)}${h.tutorPhone ? ` (${esc(h.tutorPhone)})` : ""}</div>` : ""}
-        <div><b>👤 Coordinator:</b> ${esc(h.coordinator || "Unassigned")}${h.newCoordinator && h.newCoordinator !== h.coordinator ? ` → ${esc(h.newCoordinator)}` : ""}</div>
+        <div><b>👤 Coordinator:</b> ${esc(h.coordinator || "Unassigned")}${h.newCoordinator && h.newCoordinator !== h.coordinator ? ` → ${esc(h.newCoordinator)}` : ""}${h.coordAssignedDate ? ` <span style="color:#475569;">(लीड मिली: ${esc(h.coordAssignedDate)}${h.endedDate ? " → " + esc(h.endedDate) : ""})</span>` : ""}</div>
         <div>
           ${h.assignedDate ? `<b>📅 Allotted:</b> ${esc(h.assignedDate)} ` : ""}
           ${h.endedDate ? `| <b>Till:</b> ${esc(h.endedDate)} ` : ""}
@@ -5851,7 +5903,71 @@ if (!list.length) {
 el.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);">No tuition leads match current filters.</div>`;
 return;
 }
+if (leadView === "board") { el.innerHTML = leadBoardHtml(list, isDir); return; }
 el.innerHTML = list.map(leadCardHtml).join("");
+}
+let leadView = "list";
+function setLeadView(v) {
+  leadView = v;
+  const a = document.getElementById("lvBtn-list"), b = document.getElementById("lvBtn-board");
+  if (a) a.className = "btn btn-sm " + (v === "list" ? "btn-primary" : "btn-outline");
+  if (b) b.className = "btn btn-sm " + (v === "board" ? "btn-primary" : "btn-outline");
+  renderLeads();
+}
+function leadDemoRejected(l) {
+  if (leadIsConfirmed(l) || l.status === "Closed / Cancelled") return false;
+  return l.status === "Demo Declined / Rejected" ||
+    l.tutorDemoReport === "Demo Rejected / Not Confirmed" ||
+    l.parentDemoVerdict === "Demo Declined / Rejected";
+}
+function leadIsConfirmed(l) { return l.status === "Tuition Confirmed" || l.status === "Payment Pending"; }
+function leadBoardCardHtml(l) {
+  const tut = resolveAssignedTutor(l);
+  const tName = tut && (tut.name || tut.label) ? esc(tut.name || tut.label) : `<span style="color:#b91c1c;font-weight:700;">No tutor yet</span>`;
+  const created = l.createdAt ? `📅 Lead: ${esc(String(l.createdAt).slice(0, 10))}` : "";
+  let coordLine = "";
+  if (l.assignedStaff && l.assignedStaff !== "Unassigned") {
+    if (l.staffAssignedDate) {
+      const days = Math.floor((Date.now() - new Date(l.staffAssignedDate + "T00:00:00").getTime()) / 86400000);
+      coordLine = `<div style="font-size:11.5px;color:#334155;margin-top:2px;">👤 कोऑर्डिनेटर को दी: <b>${esc(l.staffAssignedDate)}</b>${isNaN(days) ? "" : " (" + (days <= 0 ? "आज" : days + " दिन पहले") + ")"}</div>`;
+    } else {
+      coordLine = `<div style="font-size:11.5px;color:#94a3b8;margin-top:2px;">👤 कोऑर्डिनेटर को दी: तारीख़ दर्ज नहीं (पुरानी लीड)</div>`;
+    }
+  }
+  const allotted = l.assignedDate ? ` • 🎓 Allotted: ${esc(l.assignedDate)}` : "";
+  return `<div class="card" style="margin:0 0 8px;padding:10px;cursor:pointer;" onclick="openLeadModal('${esc(l.id)}')">
+    <div style="font-weight:800;font-size:13.5px;">${esc(l.name || "Parent")}</div>
+    <div style="font-size:12px;color:#334155;">${esc(l.classExam || "")}${l.subjects ? " • " + esc(l.subjects) : ""}</div>
+    <div style="font-size:12px;color:#334155;">📍 ${esc(l.area || "-")}</div>
+    <div style="font-size:12px;margin-top:2px;">🎓 ${tName} • <b>${esc(l.status || "New Lead")}</b></div>
+    ${leadDemoRejected(l) ? `<div style="font-size:11.5px;font-weight:800;color:#b91c1c;margin-top:3px;">🔁 डेमो रिजेक्ट — नया टीचर लगाना है</div>` : ""}
+    ${coordLine}
+    <div style="font-size:11px;color:#64748b;margin-top:2px;">${created}${allotted}</div>
+  </div>`;
+}
+function leadBoardHtml(list, isDir) {
+  const sorted = list.slice().sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
+  let cols;
+  if (isDir) {
+    const order = ["Unassigned", "Rahul Sir", "Vaibhav Mishra", "Amar Srivastava", "Rishikesh Pandey"];
+    sorted.forEach(l => { const o = l.assignedStaff || "Unassigned"; if (order.indexOf(o) === -1) order.push(o); });
+    cols = order.map(o => ({ title: o === "Unassigned" ? "🕳 बिना असाइन" : "👤 " + o, items: sorted.filter(l => (l.assignedStaff || "Unassigned") === o), warn: o === "Unassigned" }));
+  } else {
+    cols = [
+      { title: "🔁 डेमो रिजेक्ट — नया टीचर", items: sorted.filter(leadDemoRejected), warn: true },
+      { title: "⏳ कन्फर्म नहीं", items: sorted.filter(l => !leadIsConfirmed(l) && l.status !== "Closed / Cancelled" && !leadDemoRejected(l)), warn: true },
+      { title: "✅ कन्फर्म", items: sorted.filter(leadIsConfirmed) },
+      { title: "❌ बंद / Cancelled", items: sorted.filter(l => l.status === "Closed / Cancelled") }
+    ];
+  }
+  return `<div style="display:flex;gap:10px;overflow-x:auto;align-items:flex-start;padding-bottom:8px;">` + cols.map(c => {
+    const conf = c.items.filter(leadIsConfirmed).length;
+    const sub = isDir ? `<div style="font-size:11px;color:#64748b;">${conf} confirmed • ${c.items.length - conf} pending</div>` : "";
+    return `<div style="flex:0 0 260px;min-width:260px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:8px;">
+      <div style="font-weight:800;font-size:13.5px;margin-bottom:6px;${c.warn ? "color:#b45309;" : ""}">${c.title} (${c.items.length})${sub}</div>
+      ${c.items.length ? c.items.map(leadBoardCardHtml).join("") : `<div style="font-size:12px;color:#94a3b8;text-align:center;padding:10px;">—</div>`}
+    </div>`;
+  }).join("") + `</div>`;
 }
 function renderFlaggedSection() {
 const isDir = currentUser?.role === "director";
@@ -6490,6 +6606,91 @@ toast("🗑️ History entry permanently deleted!");
 }
 });
 }
+/* ===== Director: tap a coordinator to see their tuitions ===== */
+let slmStaff = "";
+let slmFilter = "all";
+function isConfirmedForWorkload(l) {
+  return l.status === "Tuition Confirmed" || l.status === "Payment Pending";
+}
+function openStaffWorkload(name) {
+  slmStaff = String(name || "");
+  slmFilter = "all";
+  const m = document.getElementById("staffLoadModal");
+  if (!m) return;
+  document.getElementById("slmTitle").textContent = "👤 " + slmStaff + " — Tuitions";
+  renderStaffWorkload();
+  m.classList.add("open");
+}
+function setStaffLoadFilter(f) {
+  slmFilter = f;
+  renderStaffWorkload();
+}
+function renderStaffWorkload() {
+  const mine = crmData.leads.filter(l => !isHiddenRecord(l) && l.assignedStaff === slmStaff);
+  const conf = mine.filter(isConfirmedForWorkload);
+  const rest = mine.filter(l => !isConfirmedForWorkload(l));
+  document.getElementById("slmCounts").innerHTML = [
+    ["Total allotted", mine.length, "#0f172a"],
+    ["Confirmed", conf.length, "#15803d"],
+    ["Not confirmed yet", rest.length, "#b45309"]
+  ].map(c => `<div style="background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:8px;text-align:center;"><div style="font-size:20px;font-weight:800;color:${c[2]};">${c[1]}</div><div style="font-size:11.5px;color:var(--muted);">${c[0]}</div></div>`).join("");
+  ["all", "confirmed", "rest"].forEach(k => {
+    const b = document.getElementById("slmF-" + k);
+    if (b) b.style.background = (slmFilter === k) ? "#dbeafe" : "";
+  });
+  const rows = (slmFilter === "confirmed" ? conf : slmFilter === "rest" ? rest : mine)
+    .slice().sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
+  const wrap = document.getElementById("slmRemindAllWrap");
+  if (wrap) {
+    wrap.innerHTML = rest.length
+      ? `<button type="button" class="btn btn-primary btn-sm" style="width:100%;" onclick="remindStaffAll()">🔔 Remind ${esc(slmStaff.split(" ")[0])} about all ${rest.length} pending on WhatsApp</button>`
+      : "";
+  }
+  const list = document.getElementById("slmList");
+  if (!rows.length) {
+    list.innerHTML = `<div style="text-align:center;color:var(--muted);padding:18px;font-size:13px;">No tuitions in this list.</div>`;
+    return;
+  }
+  list.innerHTML = rows.map(l => {
+    const ok = isConfirmedForWorkload(l);
+    const tut = l.assignedTutor ? esc(l.assignedTutor) : `<span style="color:#b91c1c;">No tutor yet</span>`;
+    const cd = l.confirmedDate ? ` • Confirmed: ${esc(String(l.confirmedDate).slice(0, 10))}` : "";
+    return `<div role="button" tabindex="0" onclick="closeModal('staffLoadModal');openLeadModal(this.dataset.id)" data-id="${esc(String(l.id))}" style="border:1px solid var(--border);border-left:4px solid ${ok ? "#16a34a" : "#f59e0b"};border-radius:10px;padding:8px 10px;cursor:pointer;background:#fff;">
+      <div style="font-weight:800;font-size:13.5px;">${esc(l.name || "Parent")} <span style="font-weight:600;font-size:12px;color:var(--muted);">${esc(l.classExam || "")}${l.subjects ? " • " + esc(l.subjects) : ""}</span></div>
+      <div style="font-size:12px;color:#334155;margin-top:2px;">🎓 ${tut} • <b>${esc(l.status || "New Lead")}</b>${cd}</div>
+      ${ok ? "" : `<button type="button" class="btn btn-outline btn-sm" style="margin-top:6px;" onclick="event.stopPropagation();remindStaffAbout(this.closest('[data-id]').dataset.id)">🔔 Remind ${esc(slmStaff.split(" ")[0])} on WhatsApp</button>`}
+    </div>`;
+  }).join("");
+}
+
+function slmLeadLine(l) {
+  const bits = [l.name || "Parent", l.classExam || "", l.subjects || ""].filter(Boolean).join(", ");
+  return bits + " — " + (l.assignedTutor ? "Tutor: " + l.assignedTutor : "no tutor yet") + " — Status: " + (l.status || "New Lead");
+}
+function slmStaffPhone() {
+  const phones = getStaffPhones();
+  return phones[slmStaff] || "";
+}
+function remindStaffAbout(leadId) {
+  const l = crmData.leads.find(x => String(x.id) === String(leadId));
+  if (!l) { toast("Lead record not found"); return; }
+  const first = slmStaff.split(" ")[0];
+  const msg = "Hello " + first + ", reminder from Rahul Sir: this tuition is not confirmed yet.\n\n" + slmLeadLine(l) +
+    "\n\nPlease follow up with the parent and tutor today and update the status in the CRM. Thank you.";
+  openWaChat(slmStaffPhone(), msg);
+}
+function remindStaffAll() {
+  const rest = crmData.leads.filter(l => !isHiddenRecord(l) && l.assignedStaff === slmStaff && !isConfirmedForWorkload(l));
+  if (!rest.length) { toast("Nothing pending."); return; }
+  const first = slmStaff.split(" ")[0];
+  const shown = rest.slice(0, 12);
+  const msg = "Hello " + first + ", reminder from Rahul Sir: these " + rest.length + " tuition(s) are not confirmed yet.\n\n" +
+    shown.map((l, i) => (i + 1) + ". " + slmLeadLine(l)).join("\n") +
+    (rest.length > shown.length ? "\n...and " + (rest.length - shown.length) + " more in the CRM." : "") +
+    "\n\nPlease follow up today and update the status in the CRM. Thank you.";
+  openWaChat(slmStaffPhone(), msg);
+}
+
 function openLeadModal(id) {
 const l = crmData.leads.find(x => String(x.id) === String(id));
 if (!l) { toast("Lead record not found"); return; }
@@ -6598,6 +6799,7 @@ tutorName: prevTutorLabel,
 tutorId: prevTutorId,
 tutorPhone: prevTutorPhone,
 coordinator: prevStaff,
+coordAssignedDate: l.staffAssignedDate || "",
 newTutorName: nextTutorLabel,
 newCoordinator: nextStaff,
 assignedDate: prevAssignedDate || l.createdAt || "",
