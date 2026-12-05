@@ -308,6 +308,36 @@ footer a{color: #93c5fd;font-weight: 600}
 .th-rec-card.past{border-color: #cbd5e1;background: #f8fafc}
 .th-rec-card.masked{border-style: dashed;border-color: #93c5fd;background: #f8fafc}
 .tp-stats-strip{display: grid;grid-template-columns: repeat(auto-fit,minmax(105px,1fr));gap: 7px;margin-bottom: 11px}
+
+/* ===== Form clean-up (Parent inquiry + Tutor registration) ===== */
+.policy-pill b{display:inline;font-size:inherit;color:inherit;margin:0}
+.policy-pill>b:first-child{display:block;color:var(--primary-dark);font-size:14px;margin-bottom:2px}
+.fm-hero{background:linear-gradient(135deg,#eff6ff 0%,#ffffff 70%);border:1px solid #dbeafe;border-radius:18px;padding:20px 16px 16px;margin-bottom:14px;text-align:center;box-shadow:0 3px 12px rgba(15,23,42,.05)}
+.fm-hero h2{font-size:22px;line-height:1.25;margin:10px 0 6px;color:var(--navy)}
+.fm-hero>p{font-size:13.5px;color:#475569;line-height:1.55;max-width:480px;margin:0 auto}
+.fm-switch{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#e2e8f0;border-radius:14px;padding:4px;margin-top:14px}
+.fm-switch button{border:0;border-radius:11px;padding:11px 6px;font-size:13px;font-weight:800;background:transparent;color:#334155;cursor:pointer;line-height:1.25}
+.fm-switch button.on{background:#fff;color:#1d4ed8;box-shadow:0 1px 5px rgba(15,23,42,.18)}
+.fm-steps{display:grid;gap:9px;margin-top:14px;text-align:left;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:12px}
+.fm-step{display:flex;gap:10px;align-items:flex-start;font-size:12.8px;color:#334155;line-height:1.45}
+.fm-step i{flex:0 0 24px;height:24px;border-radius:50%;background:#1d4ed8;color:#fff;font-style:normal;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center}
+.fm-sec{display:flex;align-items:center;gap:10px;margin:22px 0 12px;padding-top:16px;border-top:1px solid #e2e8f0}
+.fm-sec.first{margin-top:6px;padding-top:0;border-top:0}
+.fm-sec .n{flex:0 0 28px;height:28px;border-radius:50%;background:#1d4ed8;color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.fm-sec b{display:block;font-size:15px;color:var(--navy);line-height:1.25}
+.fm-sec small{display:block;font-size:12px;color:#64748b;margin-top:1px}
+.fm-hint{display:block;font-size:12px;color:#64748b;margin:-2px 0 6px;font-weight:500;line-height:1.4}
+.fm-note{font-size:12px;color:var(--muted);text-align:center;margin:8px 0 4px;line-height:1.5}
+#inquiryForm .input,#tutorForm .input{font-size:15px;padding:12px 13px}
+@media(max-width:640px){#inquiryForm .grid-2,#tutorForm .grid-2{grid-template-columns:1fr;gap:0}}
+
+.zone-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.zone-chip{border:1.5px solid #cbd5e1;background:#fff;border-radius:12px;padding:9px 8px;text-align:left;cursor:pointer;line-height:1.25;color:#1e293b}
+.zone-chip b{display:block;font-size:13px}
+.zone-chip small{display:block;font-size:11px;color:#64748b;font-weight:600;margin-top:1px}
+.zone-chip.on{border-color:#1d4ed8;background:#eff6ff;color:#1d4ed8}
+.zone-chip.on small{color:#1d4ed8}
+.area-quick-list{max-height:210px}
 </style>
 </head>
 <body>
@@ -694,24 +724,12 @@ footer a{color: #93c5fd;font-weight: 600}
       </div>
 
       <div class="area-finder-box">
-        <div style="font-size:12px;font-weight:800;color:var(--navy);margin-bottom:8px;">🗺️ All Other Nearby & Surrounding Varanasi Areas (Dropdown & Search)</div>
-        <div class="grid-2" style="margin-bottom:10px;">
-          <select id="homeZoneSelect" class="input" onchange="renderHomeAreaCluster()" aria-label="Filter Varanasi Zone">
-            <option value="ALL">🗺️ All Varanasi Zones (All Localities)</option>
-            <option value="SOUTH">📍 South — BHU, Lanka, Durgakund & Samne Ghat</option>
-            <option value="CENTRAL">📍 Central — Sigra, Mahmoorganj, DLW & Bhelupur</option>
-            <option value="NORTH">📍 North — Cantt, Shivpur, Pandeypur, Paharia & Kajjakpura</option>
-            <option value="WEST">📍 West / Outer — Rohania, Lohta & Babatpur</option>
-          </select>
-          <input id="homeAreaSearch" class="input" placeholder="🔍 Type area (e.g., Assi, Susuwahi, Nadesar)..." oninput="renderHomeAreaCluster()" aria-label="Search Varanasi Locality">
-        </div>
-
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-          <select id="homeAreaSelect" class="input" style="flex:1;min-width:200px;" aria-label="Choose Varanasi Locality"></select>
-          <button type="button" class="btn btn-primary btn-sm" style="padding:11px 16px;" onclick="bookFromAreaDropdown()">🎯 Book Free Demo in Area →</button>
-        </div>
-
+        <div style="font-size:13px;font-weight:800;color:var(--navy);margin-bottom:8px;">🗺️ Find Your Area</div>
+        <input id="homeAreaSearch" class="input" placeholder="🔍 Type your area (e.g., Assi, Susuwahi, Nadesar)..." oninput="renderHomeAreaCluster()" aria-label="Search Varanasi Locality" autocomplete="off" style="margin-bottom:10px;">
+        <input type="hidden" id="homeZoneSelect" value="ALL">
+        <div class="zone-row"><button type="button" class="zone-chip on" data-zone="ALL" onclick="setHomeZone('ALL')"><b>🗺️ All Areas</b></button><button type="button" class="zone-chip" data-zone="SOUTH" onclick="setHomeZone('SOUTH')"><b>South</b><small>Lanka · Assi · Durgakund</small></button><button type="button" class="zone-chip" data-zone="CENTRAL" onclick="setHomeZone('CENTRAL')"><b>Central</b><small>Sigra · Bhelupur · DLW</small></button><button type="button" class="zone-chip" data-zone="OLD" onclick="setHomeZone('OLD')"><b>Old City</b><small>Godowlia · Chowk · Maidagin</small></button><button type="button" class="zone-chip" data-zone="NORTH" onclick="setHomeZone('NORTH')"><b>North</b><small>Cantt · Pandeypur · Shivpur</small></button><button type="button" class="zone-chip" data-zone="OUTER" onclick="setHomeZone('OUTER')"><b>Outer</b><small>Ramnagar · Rohania · Babatpur</small></button></div>
         <div id="homeAreaMatches" class="area-quick-list" style="display:none;"></div>
+        <button type="button" class="btn btn-primary" style="width:100%;margin-top:12px;" onclick="bookFromAreaDropdown()">🎯 Book Free Demo in Area →</button>
       </div>
     </div>
 
@@ -1279,13 +1297,18 @@ footer a{color: #93c5fd;font-weight: 600}
   <!-- ==================== VIEW: PARENT / STUDENT INQUIRY ==================== -->
   <section id="view-inquiry" class="view">
     <button class="btn btn-outline btn-sm" onclick="navigateTo('home')" style="margin-bottom:10px;">← Back to Home</button>
-    <div class="card" style="text-align:center;">
-      <span class="badge b-blue">100% FREE FIRST DEMO • VARANASI</span>
-      <h2 style="margin:8px 0 4px;">Request a Verified Home, Group or Online Tutor</h2>
-      <p style="font-size:13px;color:var(--muted);">Syncs instantly to our Varanasi Coordinator CRM & <b>arrpteacher@gmail.com</b>.</p>
-      <div class="grid-2" style="margin-top:12px;">
-        <button class="btn btn-primary" onclick="navigateTo('inquiry')">👨‍👩‍👧 Parent / Student Inquiry</button>
-        <button class="btn btn-outline" onclick="navigateTo('tutor')">🎓 Switch to Tutor Registration</button>
+    <div class="fm-hero">
+      <span class="badge b-blue">FREE TRIAL CLASS • VARANASI</span>
+      <h2>Request a Verified Home, Group or Online Tutor</h2>
+      <p>Tell us what you need. Our Varanasi coordinator will call you shortly and arrange an Aadhaar- and degree-verified tutor near you.</p>
+      <div class="fm-switch">
+        <button type="button" class="on" onclick="navigateTo('inquiry')">👨‍👩‍👧 Parent / Student</button>
+        <button type="button" onclick="navigateTo('tutor')">🎓 Tutor Registration</button>
+      </div>
+      <div class="fm-steps">
+        <div class="fm-step"><i>1</i><span><b>Share your requirement</b> using the short form below.</span></div>
+        <div class="fm-step"><i>2</i><span><b>Coordinator call &amp; tutor match:</b> we verify your timing and assign a verified tutor near your area.</span></div>
+        <div class="fm-step"><i>3</i><span><b>One free trial class:</b> continue only if you are satisfied. If you continue, the trial class counts as your first regular class.</span></div>
       </div>
     </div>
 
@@ -1299,11 +1322,12 @@ footer a{color: #93c5fd;font-weight: 600}
     </div>
 
     <form id="inquiryForm" class="card" onsubmit="submitInquiry(event)">
-      <div id="inqSourceBanner" style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:10px 12px;font-size:12.5px;font-weight:700;color:var(--primary-dark);margin-bottom:14px;">
+      <div id="inqSourceBanner" style="display:inline-block;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:700;color:#475569;margin-bottom:6px;">
         📌 Inquiry Source: Website Free Demo
       </div>
       <input type="hidden" id="inqSource" value="Website Free Demo" />
 
+<div class="fm-sec first"><span class="n">1</span><div><b>Your Details</b><small>How should our coordinator reach you?</small></div></div>
       <div class="field">
         <label for="inqName">Parent / Student Name <span class="req">*</span></label>
         <input id="inqName" class="input" required placeholder="Enter full name" aria-label="Parent or Student Full Name">
@@ -1312,10 +1336,18 @@ footer a{color: #93c5fd;font-weight: 600}
         <label for="inqPhone">Phone / WhatsApp Number <span class="req">*</span></label>
         <input id="inqPhone" type="tel" class="input" required placeholder="e.g., 9876543210" aria-label="Parent or Student Phone or WhatsApp Number">
       </div>
+      <div class="field">
+        <label for="inqEmail">Parent Email (Recommended)</label>
+        <span class="fm-hint">Secures your Parent Portal login &amp; lets you update details online.</span>
+        <input id="inqEmail" type="email" class="input" autocomplete="email" placeholder="e.g., yourname@gmail.com" aria-label="Parent Email (Recommended)">
+      </div>
+<div class="fm-sec"><span class="n">2</span><div><b>Class &amp; Subjects</b><small>What does the student need to study?</small></div></div>
       <div class="grid-2">
-        <div class="field">
-          <label for="inqClass">Class / Target Exam <span class="req">*</span></label>
-          <select id="inqClass" class="input" required aria-label="Class or Target Exam">
+        <div class="field loc-box">
+          <label for="inqClassSearch">Class / Target Exam <span class="req">*</span></label>
+          <input id="inqClassSearch" class="input" required autocomplete="off" placeholder="🔍 Search class or exam (e.g., NEET, 12, JEE, Dance)..." aria-label="Class or Target Exam" onfocus="openClassDrop()" oninput="filterClassDrop(true)" onkeydown="handleClassKey(event)" onblur="commitClassSearch()">
+          <div id="inqClassDrop" class="loc-drop"></div>
+          <select id="inqClass" style="display:none" tabindex="-1" aria-hidden="true">
             <option value="">Select class or exam...</option>
             <option>NEET UG (Class 11 / 12 / Dropper)</option>
             <option>IIT-JEE Mains & Adv (11 / 12 / Dropper)</option>
@@ -1371,6 +1403,7 @@ footer a{color: #93c5fd;font-weight: 600}
           <button type="button" class="chip" onclick="appendSubject('All Subjects')">+ All Subjects</button>
         </div>
       </div>
+<div class="fm-sec"><span class="n">3</span><div><b>Tuition Preferences</b><small>Where, when and how would you like the classes?</small></div></div>
       <div class="field loc-box">
         <label for="inqArea">Locality / Area in Varanasi <span class="req">*</span></label>
         <input id="inqArea" class="input" required autocomplete="off" placeholder="🔍 Search area (e.g., Lanka, Sigra, Pandeypur, Shivpur)..."
@@ -1425,17 +1458,14 @@ footer a{color: #93c5fd;font-weight: 600}
           </select>
         </div>
       </div>
-      <div class="field">
-        <label for="inqEmail">Parent Email (Recommended — secures your Parent Portal login &amp; lets you update details online)</label>
-        <input id="inqEmail" type="email" class="input" autocomplete="email" placeholder="e.g., yourname@gmail.com" aria-label="Parent Email (Recommended)">
-      </div>
+<div class="fm-sec"><span class="n">4</span><div><b>Notes &amp; Confirmation</b><small>Anything else we should know, then confirm and submit.</small></div></div>
       <div class="field">
         <label for="inqNotes">School Name & Additional Notes (Optional)</label>
         <textarea id="inqNotes" class="input" rows="3" placeholder="Mention student's school (e.g., DPS, Sunbeam, CHS), target exam year, weak topics..." aria-label="School Name and Additional Notes"></textarea>
       </div>
 <label style="display:flex;align-items:flex-start;gap:10px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:10px 12px;margin:10px 0;font-size:13px;line-height:1.5;color:#14532d;cursor:pointer;text-align:left;"><input id="demoPolicyAgree" type="checkbox" required style="width:18px;height:18px;margin-top:2px;flex-shrink:0;accent-color:#16a34a;"><span>🎯 मैंने समझ लिया: पहली <b>1 क्लास फ्री</b> है; आगे जारी रखें तो वही क्लास पहली <b>पेड क्लास</b> मानी जाएगी। <a href="/free-demo-policy.html" target="_blank" rel="noopener" style="color:#15803d;text-decoration:underline;white-space:nowrap;">पूरी जानकारी देखें</a><br><span style="color:#4b6b57;font-size:12px;">I understand: 1 free class only; if I continue with the tutor, that class becomes a paid class.</span></span></label>
       <button id="inqSubmitBtn" type="submit" class="btn btn-primary">🚀 Submit Tutor Inquiry (Free Demo)</button>
-      <p style="font-size:12px;color:var(--muted);text-align:center;margin-top:8px;">Synced to Coordinator CRM & delivered to <b>arrpteacher@gmail.com</b>.</p>
+      <p class="fm-note">🔒 Your details are shared only with our Varanasi coordinator and your matched tutor.</p>
     </form>
   </section>
 
@@ -1444,7 +1474,7 @@ footer a{color: #93c5fd;font-weight: 600}
     <div class="success-banner">
       <div style="font-size:40px;margin-bottom:6px;">✅</div>
       <h2 style="font-size:23px;margin-bottom:6px;">Free Demo Request Submitted!</h2>
-      <p style="font-size:13.5px;color:#dcfce7;">Thank you! Your inquiry has been synced to our Varanasi Coordinator CRM. Our coordinator will call you shortly to schedule your 100% Free Demo Class.</p>
+      <p style="font-size:13.5px;color:#dcfce7;">Thank you! Your inquiry has been synced to our Varanasi Coordinator CRM. Our coordinator will call you shortly to schedule your Free Trial Class.</p>
     </div>
 
     <div class="card">
@@ -1457,7 +1487,7 @@ footer a{color: #93c5fd;font-weight: 600}
       <ul class="checklist" style="margin:6px 0 12px;">
         <li>1️⃣ <b>Coordinator Call:</b> Our Varanasi coordinator will verify your timing & tutor preference.</li>
         <li>2️⃣ <b>Verified Tutor Match:</b> We assign an Aadhaar & degree verified specialist near your area.</li>
-        <li>3️⃣ <b>100% Free First Demo (one class):</b> Take the trial class first—confirm only when completely satisfied. If you continue, the demo class is counted as a regular class. <a href="#policy-demo" onclick="openPolicy('demo'); return false;" style="color:inherit;text-decoration:underline;">Read Free Demo Policy</a></li>
+        <li>3️⃣ <b>Free Trial Class (one class):</b> Take the trial class first—confirm only when completely satisfied. If you continue, the demo class is counted as a regular class. <a href="#policy-demo" onclick="openPolicy('demo'); return false;" style="color:inherit;text-decoration:underline;">Read Free Demo Policy</a></li>
       </ul>
       <div class="grid-2" style="margin-bottom:10px;">
         <a id="inqSuccessWaBtn" class="btn btn-green" href="https://wa.me/919919991185" target="_blank" rel="noopener">💬 Fast-Track on WhatsApp</a>
@@ -1474,13 +1504,18 @@ footer a{color: #93c5fd;font-weight: 600}
   <!-- ==================== VIEW: TUTOR REGISTRATION ==================== -->
   <section id="view-tutor" class="view">
     <button class="btn btn-outline btn-sm" onclick="navigateTo('home')" style="margin-bottom:10px;">← Back to Home</button>
-    <div class="card" style="text-align:center;">
+    <div class="fm-hero" style="background:linear-gradient(135deg,#f0fdf4 0%,#ffffff 70%);border-color:#bbf7d0;">
       <span class="badge b-green">JOIN VARANASI'S VERIFIED TUTOR NETWORK</span>
-      <h2 style="margin:8px 0 4px;">Register as a Home, Group or Online Tutor</h2>
-      <p style="font-size:13px;color:var(--muted);">Your profile syncs automatically into our Teacher CRM. Your <b>1-Year (365 Days) validity activates once your ₹400 registration payment is confirmed</b>. After submitting, a dedicated next-steps page will open with payment & document upload links.</p>
-      <div class="grid-2" style="margin-top:12px;">
-        <button class="btn btn-outline" onclick="navigateTo('inquiry')">👨‍👩‍👧 Parent / Student Inquiry</button>
-        <button class="btn btn-primary" onclick="navigateTo('tutor')">🎓 Tutor Registration</button>
+      <h2>Register as a Home, Group or Online Tutor</h2>
+      <p>Create your verified tutor profile. Your <b>1-Year (365 Days) validity activates once your ₹400 registration payment is confirmed</b>. After submitting, a dedicated next-steps page will open with payment &amp; document upload links.</p>
+      <div class="fm-switch">
+        <button type="button" onclick="navigateTo('inquiry')">👨‍👩‍👧 Parent / Student</button>
+        <button type="button" class="on" onclick="navigateTo('tutor')">🎓 Tutor Registration</button>
+      </div>
+      <div class="fm-steps">
+        <div class="fm-step"><i style="background:#15803d">1</i><span><b>Fill your profile</b> using the short form below.</span></div>
+        <div class="fm-step"><i style="background:#15803d">2</i><span><b>Pay the ₹400 registration fee</b> and email your 4 verification documents.</span></div>
+        <div class="fm-step"><i style="background:#15803d">3</i><span><b>Get verified</b> and start receiving matching Varanasi tuition leads.</span></div>
       </div>
     </div>
 
@@ -1518,12 +1553,12 @@ footer a{color: #93c5fd;font-weight: 600}
         <p style="font-size:12px;color:#1e3a8a;">All terms are 100% transparent with official digital receipts. Direct bypassing of the bureau or fake documents leads to immediate blacklisting without refund.</p>
       </div>
 
-      <h3 style="margin-bottom:12px;">Tutor Profile Application</h3>
+      <h3 style="margin-bottom:4px;">Tutor Profile Application</h3>
+<div class="fm-sec first"><span class="n">1</span><div><b>Personal Details</b><small>As per your Aadhaar and active phone / email</small></div></div>
       <div class="field">
         <label for="tutName">Full Name (as per Aadhaar) <span class="req">*</span></label>
         <input id="tutName" class="input" required placeholder="Enter your full name" oninput="updateTutorMailSync()" aria-label="Tutor Full Name as per Aadhaar">
       </div>
-      <div class="grid-2">
         <div class="field">
           <label for="tutPhone">WhatsApp / Mobile Number <span class="req">*</span></label>
           <input id="tutPhone" type="tel" class="input" required placeholder="e.g., 9876543210" oninput="updateTutorMailSync()" aria-label="Tutor WhatsApp or Mobile Number">
@@ -1532,8 +1567,6 @@ footer a{color: #93c5fd;font-weight: 600}
           <label for="tutEmail">Email ID (for Auto Doc Verification) <span class="req">*</span></label>
           <input id="tutEmail" type="email" class="input" required placeholder="yourname@gmail.com" oninput="updateTutorMailSync()" aria-label="Tutor Email ID for Document Verification">
         </div>
-      </div>
-      <div class="grid-2">
         <div class="field">
           <label for="tutGender">Gender <span class="req">*</span></label>
           <select id="tutGender" class="input" required onchange="updateTutorMailSync()" aria-label="Tutor Gender">
@@ -1542,16 +1575,7 @@ footer a{color: #93c5fd;font-weight: 600}
             <option>Female</option>
           </select>
         </div>
-        <div class="field">
-          <label for="tutVehicle">Conveyance / Vehicle <span class="req">*</span></label>
-          <select id="tutVehicle" class="input" onchange="updateTutorMailSync()" aria-label="Conveyance or Vehicle">
-            <option>Yes, I have a Two-Wheeler</option>
-            <option>Yes, I have a Four-Wheeler</option>
-            <option>Public Transport / Local Walking</option>
-          </select>
-        </div>
-      </div>
-      <div class="grid-2">
+<div class="fm-sec"><span class="n">2</span><div><b>Qualification &amp; Teaching</b><small>What you teach and your experience</small></div></div>
         <div class="field">
           <label for="tutQual">Highest Qualification <span class="req">*</span></label>
           <input id="tutQual" class="input" required placeholder="e.g., B.Tech IIT BHU, M.Sc. Physics" oninput="updateTutorMailSync()" aria-label="Highest Qualification">
@@ -1560,7 +1584,6 @@ footer a{color: #93c5fd;font-weight: 600}
           <label for="tutExp">Teaching Experience <span class="req">*</span></label>
           <input id="tutExp" class="input" required placeholder="e.g., 4 years in NEET/JEE/CBSE" oninput="updateTutorMailSync()" aria-label="Teaching Experience">
         </div>
-      </div>
       <div class="field">
         <label for="tutClasses">Classes / Levels You Teach <span class="req">*</span></label>
         <input id="tutClasses" class="input" required placeholder="e.g., NEET UG, IIT-JEE, Class 11–12, 9–10, Humanities, Dance" oninput="updateTutorMailSync()" aria-label="Classes or Levels You Teach">
@@ -1569,13 +1592,21 @@ footer a{color: #93c5fd;font-weight: 600}
         <label for="tutSubjects">Subjects / Skills You Teach <span class="req">*</span></label>
         <input id="tutSubjects" class="input" required placeholder="e.g., Physics, Chemistry, Maths, Biology, Psychology, Dance" oninput="updateTutorMailSync()" aria-label="Subjects or Skills You Teach">
       </div>
+<div class="fm-sec"><span class="n">3</span><div><b>Area &amp; Availability</b><small>Where and when you can teach</small></div></div>
       <div class="field loc-box">
         <label for="tutArea">Your Base Area in Varanasi <span class="req">*</span></label>
         <input id="tutArea" class="input" required autocomplete="off" placeholder="🔍 Search your base locality (e.g., Lanka, Sigra, Pandeypur)..."
           onfocus="openLocDrop('tutArea','tutLocDrop')" oninput="filterLocDrop('tutArea','tutLocDrop');updateTutorMailSync();" onkeydown="handleLocKey(event,'tutArea','tutLocDrop')" aria-label="Tutor Base Area in Varanasi">
         <div id="tutLocDrop" class="loc-drop"></div>
       </div>
-      <div class="grid-2">
+        <div class="field">
+          <label for="tutVehicle">Conveyance / Vehicle <span class="req">*</span></label>
+          <select id="tutVehicle" class="input" onchange="updateTutorMailSync()" aria-label="Conveyance or Vehicle">
+            <option>Yes, I have a Two-Wheeler</option>
+            <option>Yes, I have a Four-Wheeler</option>
+            <option>Public Transport / Local Walking</option>
+          </select>
+        </div>
         <div class="field">
           <label for="tutFeesRange">Expected Fees Range (Monthly / Per-Class)</label>
           <select id="tutFeesRange" class="input" onchange="updateTutorMailSync()" aria-label="Expected Fees Range">
@@ -1598,12 +1629,12 @@ footer a{color: #93c5fd;font-weight: 600}
             <option value="Evening">Evening (4 PM – 9 PM)</option>
           </select>
         </div>
-      </div>
       <div class="field">
         <label for="tutSlots">Preferred Areas, Mode (1-on-1 / Group / Online) & Time Slots <span class="req">*</span></label>
         <textarea id="tutSlots" class="input" rows="3" required placeholder="Mention Home 1-on-1 / Group / Online, preferred teaching areas in Varanasi, and available morning/evening slots..." oninput="updateTutorMailSync()" aria-label="Preferred Areas, Mode and Time Slots"></textarea>
       </div>
 
+<div class="fm-sec"><span class="n">4</span><div><b>Terms &amp; Submit</b><small>Read the terms, then submit your application</small></div></div>
       <details class="faq-item" style="margin-bottom:12px;background:#fff;border-color:#cbd5e1;">
         <summary>📜 Read Full Tutor Terms, Non-Refundable Policy & 3-Rejection Clause</summary>
         <ul class="checklist" style="margin:8px 0 2px;font-size:12.5px;">
@@ -1622,7 +1653,7 @@ footer a{color: #93c5fd;font-weight: 600}
       </label>
 
       <button id="tutSubmitBtn" type="submit" class="btn btn-green">✅ Submit Application & Proceed to Payment / Docs →</button>
-      <p style="font-size:12px;color:var(--muted);text-align:center;margin:8px 0 16px;">Synced directly to Tutor CRM & sent to <b>arrpteacher@gmail.com</b>.</p>
+      <p class="fm-note" style="margin-bottom:16px;">🔒 Your details are used only for verification and tutor matching.</p>
 
       <div style="background:#fffbeb;border:1.5px solid #fcd34d;border-radius:16px;padding:14px;">
         <span class="badge b-amber">⚠ NEXT STEPS AFTER SUBMIT</span>
@@ -2070,6 +2101,8 @@ footer a{color: #93c5fd;font-weight: 600}
       <!-- TAB: TUTORS DIRECTORY -->
       <div id="panel-tutors">
         <div class="card">
+          <div id="tdRange" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;"></div>
+          <div id="tdRangeInfo" style="display:none;font-size:12.5px;color:#1e3a8a;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:7px 10px;margin-bottom:8px;"></div>
           <div id="tdTabs" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;"></div>
           <div class="grid-2" style="margin-bottom:8px;">
             <input id="fSearch" class="input" placeholder="🔍 Search name, subject, class, phone, email, ID..." oninput="renderTutors()" aria-label="Search Tutors by Name, Subject, Class, Phone, Email or ID">
@@ -2234,6 +2267,7 @@ footer a{color: #93c5fd;font-weight: 600}
         </div>
         <div id="crmWaDispatchBanner" style="display:none;background:#f0fdf4;border:2px solid #16a34a;border-radius:14px;padding:12px 14px;margin-bottom:10px;"></div>
         <div id="leadsCountBar" class="crm-count-bar"></div>
+        <div id="leadRange" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;"></div>
         <div id="leadViewToggle" style="display:flex;gap:6px;margin-bottom:10px;">
           <button type="button" id="lvBtn-list" class="btn btn-primary btn-sm" onclick="setLeadView('list')">☰ List</button>
           <button type="button" id="lvBtn-board" class="btn btn-outline btn-sm" onclick="setLeadView('board')">▥ Columns</button>
@@ -3047,32 +3081,18 @@ hash: "#demo-confirmed"
 }
 };
 const LOCALITY_CLUSTERS = {
-SOUTH: [
-"Akhari / Bypass","Assi / Nagwa","Awleshpur","Bhadaini","Bhagwanpur","Chhittupur",
-"Dafi","Durgakund","Kandwa","Karaundi","Lanka / BHU Gate","Mahamana Puri Colony",
-"Naria","Ramnagar","Ravindrapuri","Samne Ghat","Sundarpur","Susuwahi"
-],
-CENTRAL: [
-"Annapurna Nagar","Bhelupur","Brij Enclave Colony","DLW / BLW","Gandhi Nagar (Sigra)",
-"Godowlia","Gurubagh","Hydel Colony","Indira Nagar Colony","Kakarmatta","Kamachha",
-"Khojwa","Lahartara","Luxa","Mahmoorganj","Manduadih / Banaras Station","Marhauli",
-"Rathyatra","Shivala","Sigra","Sonarpura","Tulsipur"
-],
-NORTH: [
-"Ardali Bazar / Orderly Bazar","Ashapur","Benia Bagh","Bhojubeer","Cantonment / Cantt",
-"Chaukaghat","Gilat Bazar","Kabir Chaura","Kajjakpura","Kashi Station Area","Lahurabir",
-"Ledhupur","Maidagin","Maldahiya","Nadesar","Paharia","Panchkoshi Road","Pandeypur",
-"Phulwaria","Sarnath","Shivpur","Taktakpur","Visheshwarganj"
-],
-WEST: [
-"Babatpur","Harhua","Lohta","Mohan Sarai","Parao","Rohania"
-]
+  SOUTH: ["Akhari & Mohan Sarai South", "Akhari / Bypass", "Akhari Bypass", "Ashokpuram & Dafi", "Assi", "Assi / Nagwa", "Assi Ghat", "Assi, Nagwa & Dumraon Bagh", "Awaleshpur & Gangapur", "Awleshpur", "Bhadaini", "Bhagwanpur", "BHU Gate", "Brij Enclave Colony", "Bypass Road (Lanka–Dafi)", "Chhittupur", "Dafi", "Durgakund", "Durgakund, Kabir Nagar & Sankat Mochan", "Hyderabad Gate", "Kabir Nagar", "Kandwa", "Karaundi", "Karaundi & ITI Road", "Lanka", "Lanka / BHU Gate", "Lanka, BHU Campus & Malviya Chauraha", "Mahamana Puri Colony", "Mahamanapuri & Sunderpur South", "Nagwa", "Naria", "Naria, Bhagwanpur & Brij Enclave", "Ramna, Kandwa & Narottampur", "Ravindrapuri", "Ravindrapuri Extension", "Ravindrapuri, Saket Nagar & Bhadaini", "Saket Nagar", "Samne Ghat", "Samne Ghat, Chhitupur & Patel Nagar", "Sankat Mochan", "Seer Govardhanpur", "Sundarpur", "Sunderpur", "Susuwahi", "Susuwahi & Hyderabad Gate", "Tulsi Manas Mandir Road", "Vivek Nagar & Amra Khaira"],
+  CENTRAL: ["Annapurna Nagar", "Bhelupur", "Bhelupur, Kasturba Nagar & Jawahar Nagar", "BLW / DLW Campus & Manduadih", "Chandpur", "Chandpur, Maheshpur & Chaukhandi", "DLW / BLW", "DLW / BLW Colony", "Englishiya Line", "Fatman Road", "Gandhi Nagar (Sigra)", "Gurubagh", "Gurubagh, Kamachha & Bhelupur Rd", "Hydel Colony", "Indira Nagar Colony", "Jai Prakash Nagar & Giri Nagar", "Kakarmatta", "Kakarmatta, Sunderpur & Newada", "Kamachha", "Khojwa", "Khojwa, Bajardiha & Kashmiri Ganj", "Kirahiya", "Lahartara", "Maheshpur", "Mahmoorganj", "Mahmoorganj & Nirala Nagar", "Manduadih", "Manduadih / Banaras Station", "Marhauli", "Nirala Nagar", "Rathyatra", "Sigra", "Sigra, Rathyatra & Shastri Nagar", "Sonarpura", "Tulsipur", "Vidyapeeth Road"],
+  OLD: ["Adampura", "Alaipura", "Bansphatak", "Bisheshwarganj", "Chetganj", "Chetganj, Lahurabir & Maldahiya", "Chowk", "Chowk, Kashi & Rajghat", "Daranagar", "Daranagar, Kabir Chaura & Maidagin", "Dashashwamedh", "Godowlia", "Godowlia, Shivala & Luxa", "Harishchandra Ghat", "Jagatganj", "Jahumandi", "Jaitpura", "Kabir Chaura", "Kedar Ghat", "Konia Ghat", "Lahurabir", "Luxa", "Machhodari", "Madanpura", "Maidagin", "Maldahiya", "Nichibagh", "Pandey Haveli", "Prahlad Ghat", "Rajghat", "Shivala", "Teliabagh", "Visheshwarganj", "Vishwanath Gali / Corridor"],
+  NORTH: ["Ardali Bazar / Orderly Bazar", "Ashapur", "Ashapur & Faridpur", "Ashok Nagar Colony", "Ashok Vihar Colony", "Bada Lalpur", "Benia Bagh", "Bhojubeer", "Cantonment (Cantt)", "Cantonment / Cantt", "Cantt", "Central Jail Road", "Chaukaghat", "Chaukaghat, Pandeypur & Hukulganj", "Chhataripur", "Chhataripur, Suddhipur & Nawalpur", "Chota Lalpur", "Gilat Bazar", "Gilat Bazar, Bheem Nagar & Sikraul", "Hiramanpur", "Hukulganj", "Kachahari", "Kajjakpura", "Kashi Station Area", "Kashi Station Road", "Kazzakpura", "Lalpur, Panchkoshi & Daulatpur", "Lamhi", "Ledhupur", "Mavaiya", "Mint House", "Nadesar", "Naibasti", "Orderly Bazar", "Orderly Bazar, Bhojubeer & Taktakpur", "Paharia", "Paharia, Mandi & Ganpat Nagar", "Pahariya", "Panchkoshi Road", "Pandav Dham", "Pandeypur", "Phulwaria", "Phulwaria, Lahartara & Maruadih", "Salarpur", "Salarpur, Ledhupur & Baraipur", "Sarnath", "Sarnath & Museum Road", "Shivdaspur", "Shivpur", "Shivpur, VSI & Parmanandpur", "Shivpurawa", "Sikraul", "Soyepur", "Suddhipur", "Tagore Town", "Taktakpur", "Varanasi Cantt, Nadesar & Civil Lines", "Varuna Bridge"],
+  OUTER: ["Aktha & Tilmapur", "Babatpur", "Babatpur & Airport Road", "Babatpur Airport Road", "Bachchaon & Tikari", "Bachchhaon", "Baragaon", "Bhikharipur", "Chandauli Road", "Chaubepur", "Chaubepur, Sandaha & Jalhupur", "Chiraigaon", "Chiraigaon & Umraha", "Chitaipur", "Chitaipur & Indira Nagar", "Cholapur", "Domri", "Gangapur", "Harahua & Vazidpur", "Harhua", "Kachhwa Road", "Kashi Vidyapeeth Block", "Kerakatpur", "Lohta", "Lohta & Bhullanpur PAC", "Mirzamurad", "Mohan Sarai", "Mughalsarai (DDU Nagar)", "Parao", "Phulpur", "Pindra", "Pindra & Cholapur", "Raja Talab", "Ramnagar", "Ramnagar & Industrial Area", "Ramnagar Industrial Area", "Ring Road Phase 1 & 2", "Rohania", "Rohaniya & Mohan Sarai", "Sandaha", "Sewapuri", "Sindhora", "Sujabad", "Sujabad, Domri & Katehar", "Tarna", "Tarna, Ganeshpur & Koiyrajpur", "Tengra Mod", "Tengra Mod, Padao & Ralhupur", "Umaraha (Swarved Mandir Road)"]
 };
 const LOCALITIES = [
 ...LOCALITY_CLUSTERS.SOUTH,
 ...LOCALITY_CLUSTERS.CENTRAL,
+...LOCALITY_CLUSTERS.OLD,
 ...LOCALITY_CLUSTERS.NORTH,
-...LOCALITY_CLUSTERS.WEST
+...LOCALITY_CLUSTERS.OUTER
 ].sort((a, b) => a.localeCompare(b));
 let activePayTab = "razorpay";
 let activeSuccessPayTab = "razorpay";
@@ -3622,6 +3642,7 @@ document.getElementById("inqSourceBanner").textContent = "📌 Inquiry Source: "
 if (source && document.getElementById("inqClass")) {
 const sel = document.getElementById("inqClass");
 for (let o of sel.options) { if (o.text === source) { sel.value = o.value; break; } }
+if (typeof syncClassSearch === "function") syncClassSearch();
 }
 if (source && document.getElementById("inqBoard")) {
 const bSel = document.getElementById("inqBoard");
@@ -3915,24 +3936,21 @@ const found = Object.keys(VIEW_SEO).find(k => VIEW_SEO[k].hash === h);
 navigateTo(found || "home", true);
 });
  
-function renderHomeAreaCluster() {
+function homeAreaFiltered() {
 const zone = document.getElementById("homeZoneSelect")?.value || "ALL";
 const q = (document.getElementById("homeAreaSearch")?.value || "").trim().toLowerCase();
 const baseList = zone === "ALL" ? LOCALITIES : (LOCALITY_CLUSTERS[zone] || LOCALITIES);
-const filtered = q ? baseList.filter(loc => loc.toLowerCase().includes(q)) : baseList;
-const sel = document.getElementById("homeAreaSelect");
-if (sel) {
-if (filtered.length) {
-sel.innerHTML = `<option value="">📍 Choose Locality (${filtered.length} matching)...</option>` +
-filtered.map(loc => `<option value="${esc(loc)}">${esc(loc)}</option>`).join("");
-if (filtered.length === 1) sel.value = filtered[0];
-} else {
-const typed = document.getElementById("homeAreaSearch").value.trim();
-sel.innerHTML = `<option value="${esc(typed)}">✏️ Use "${esc(typed)}"</option>`;
+return { zone, q, filtered: q ? baseList.filter(loc => loc.toLowerCase().includes(q)) : baseList };
 }
+function setHomeZone(z) {
+const h = document.getElementById("homeZoneSelect"); if (h) h.value = z;
+document.querySelectorAll(".zone-chip").forEach(b => b.classList.toggle("on", b.dataset.zone === z));
+renderHomeAreaCluster();
 }
+function renderHomeAreaCluster() {
+const { zone, q, filtered } = homeAreaFiltered();
 const quickBox = document.getElementById("homeAreaMatches");
-if (quickBox) {
+if (!quickBox) return;
 if (q || zone !== "ALL") {
 quickBox.style.display = "flex";
 quickBox.innerHTML = filtered.length
@@ -3943,13 +3961,13 @@ quickBox.style.display = "none";
 quickBox.innerHTML = "";
 }
 }
-}
 function populatePageAreaDropdowns() {
 const zoneGroups = [
 { label: "📍 South Varanasi (BHU, Lanka, Samne Ghat & Nearby)", list: LOCALITY_CLUSTERS.SOUTH },
-{ label: "📍 Central Varanasi (Sigra, Mahmoorganj, DLW & Nearby)", list: LOCALITY_CLUSTERS.CENTRAL },
-{ label: "📍 North Varanasi (Pandeypur, Paharia, Shivpur, Kajjakpura & Nearby)", list: LOCALITY_CLUSTERS.NORTH },
-{ label: "📍 West / Outer Varanasi (Rohania, Lohta, Babatpur & Nearby)", list: LOCALITY_CLUSTERS.WEST }
+{ label: "📍 Central Varanasi (Sigra, Mahmoorganj, Bhelupur, DLW & Nearby)", list: LOCALITY_CLUSTERS.CENTRAL },
+{ label: "📍 Old City (Godowlia, Chowk, Maidagin, Kabir Chaura & Nearby)", list: LOCALITY_CLUSTERS.OLD },
+{ label: "📍 North Varanasi (Cantt, Pandeypur, Paharia, Shivpur & Nearby)", list: LOCALITY_CLUSTERS.NORTH },
+{ label: "📍 Outer / Surrounding (Ramnagar, Rohania, Lohta, Babatpur & Nearby)", list: LOCALITY_CLUSTERS.OUTER }
 ];
 const optsHtml = `<option value="">📍 Select any Varanasi locality (150+ areas)...</option>` +
 zoneGroups.map(g => `<optgroup label="${esc(g.label)}">${g.list.map(loc => `<option value="${esc(loc)}">${esc(loc)}</option>`).join("")}</optgroup>`).join("");
@@ -3969,16 +3987,66 @@ return;
 openInquiry(defaultSource, chosen);
 }
 function bookFromAreaDropdown() {
-const selVal = document.getElementById("homeAreaSelect")?.value || "";
 const searchVal = (document.getElementById("homeAreaSearch")?.value || "").trim();
-const chosen = selVal || searchVal;
+const hits = searchVal ? LOCALITIES.filter(loc => loc.toLowerCase().includes(searchVal.toLowerCase())) : [];
+const exact = hits.find(loc => loc.toLowerCase() === searchVal.toLowerCase());
+const chosen = exact || (hits.length === 1 ? hits[0] : searchVal);
 if (!chosen) {
-toast("📍 Please select or type your Varanasi locality first.");
-document.getElementById("homeAreaSelect")?.focus();
+toast("📍 Please type your area or tap a zone and choose your locality first.");
+document.getElementById("homeAreaSearch")?.focus();
 return;
 }
 openInquiry("Locality: " + chosen, chosen);
 }
+/* ---- Searchable Class / Target Exam picker (the hidden #inqClass select still holds the real value) ---- */
+function classOptionList() { return Array.from(document.getElementById("inqClass").options).filter(o => o.value !== ""); }
+function syncClassSearch() {
+  const sel = document.getElementById("inqClass"), inp = document.getElementById("inqClassSearch");
+  if (sel && inp) inp.value = sel.value || "";
+}
+function filterClassDrop(typing) {
+  const sel = document.getElementById("inqClass"), inp = document.getElementById("inqClassSearch"), drop = document.getElementById("inqClassDrop");
+  if (typing) sel.value = "";
+  const toks = inp.value.trim().toLowerCase().split(/\s+/).filter(Boolean).map(t => t.replace(/^(\d+)(th|st|nd|rd)$/, "$1"));
+  const list = classOptionList().filter(o => { const t = o.text.toLowerCase(); return toks.every(k => t.includes(k)); });
+  drop.innerHTML = list.length
+    ? list.map(o => `<div class="loc-opt" onmousedown="event.preventDefault()" onclick="pickClass('${esc(o.text).replace(/'/g, "&#39;")}')"><span>🎓 ${esc(o.text)}</span></div>`).join("")
+    : `<div class="loc-opt"><span>No match. Try “NEET”, “JEE”, “10”, “12”, “Dance”…</span></div>`;
+  drop.classList.add("open");
+}
+function openClassDrop() { filterClassDrop(false); }
+function pickClass(val) {
+  const sel = document.getElementById("inqClass");
+  for (const o of sel.options) { if (o.text === val) { sel.value = o.value || o.text; break; } }
+  syncClassSearch();
+  document.getElementById("inqClassDrop").classList.remove("open");
+}
+function handleClassKey(e) {
+  const drop = document.getElementById("inqClassDrop");
+  if (e.key === "Escape") drop.classList.remove("open");
+  if (e.key === "Enter" && drop.classList.contains("open")) {
+    e.preventDefault();
+    const first = drop.querySelector(".loc-opt[onclick]");
+    if (first) first.click(); else drop.classList.remove("open");
+  }
+}
+function commitClassSearch() {
+  setTimeout(() => {
+    const sel = document.getElementById("inqClass"), inp = document.getElementById("inqClassSearch");
+    if (!sel || !inp) return;
+    if (!sel.value) {
+      const v = inp.value.trim().toLowerCase();
+      const hits = classOptionList().filter(o => o.text.toLowerCase() === v);
+      const toks = v.split(/\s+/).filter(Boolean).map(t => t.replace(/^(\d+)(th|st|nd|rd)$/, "$1"));
+      const part = toks.length ? classOptionList().filter(o => toks.every(k => o.text.toLowerCase().includes(k))) : [];
+      const one = hits[0] || (part.length === 1 ? part[0] : null);
+      if (one) sel.value = one.value || one.text; else inp.value = "";
+    }
+    syncClassSearch();
+    document.getElementById("inqClassDrop").classList.remove("open");
+  }, 150);
+}
+document.getElementById("inquiryForm").addEventListener("reset", () => setTimeout(syncClassSearch, 0));
 function openLocDrop(inputId, dropId) { filterLocDrop(inputId, dropId); document.getElementById(dropId).classList.add("open"); }
 function filterLocDrop(inputId, dropId) {
 const q = document.getElementById(inputId).value.trim().toLowerCase();
@@ -5634,6 +5702,27 @@ return `
       </div>
     </div>`;
 }
+const TIME_RANGES = [["all", "All"], ["1d", "24 Hours"], ["7d", "7 Days"], ["30d", "30 Days"]];
+const TIME_RANGE_LABEL = { "1d": "the last 24 hours (today & yesterday)", "7d": "the last 7 days", "30d": "the last 30 days" };
+function rangeCutoffISO(k) {
+  const n = { "1d": 1, "7d": 7, "30d": 30 }[k];
+  if (!n) return "";
+  return addDaysISO(new Date().toISOString().slice(0, 10), -n);
+}
+function inTimeRange(dateStr, k) {
+  const cut = rangeCutoffISO(k);
+  if (!cut) return true;
+  const d = String(dateStr || "").trim().slice(0, 10);
+  return !!d && d >= cut;
+}
+function timeRangeBarHtml(cur, fnName) {
+  return TIME_RANGES.map(([k, label]) =>
+    `<button type="button" class="btn ${cur === k ? "btn-primary" : "btn-outline"} btn-sm" onclick="${fnName}('${k}')">${k === "all" ? "🗓 " : ""}${label}</button>`).join("");
+}
+let tdRange = "all";
+function setTutorDirRange(k) { tdRange = k; renderTutors(); }
+let leadRange = "all";
+function setLeadRange(k) { leadRange = k; renderLeads(); }
 let tdTab = "all";
 const TD_TABS = [
   ["all", "All"],
@@ -5667,7 +5756,21 @@ const flagF = document.getElementById("fFlag")?.value || "";
 const feesF = document.getElementById("fFeesRange")?.value || "";
 const timingF = document.getElementById("fTiming")?.value || "";
 const sortF = document.getElementById("fSort")?.value || "verifiedTrusted";
-const visiblePool = crmData.tutors.filter(t => !(isHiddenRecord(t) && !showHidden));
+const basePool = crmData.tutors.filter(t => !(isHiddenRecord(t) && !showHidden));
+const visiblePool = tdRange === "all" ? basePool : basePool.filter(t => inTimeRange(t.createdAt, tdRange) || inTimeRange(t.paidDate, tdRange) || inTimeRange(t.docSubmittedDate, tdRange));
+const rangeBox = document.getElementById("tdRange");
+if (rangeBox) rangeBox.innerHTML = timeRangeBarHtml(tdRange, "setTutorDirRange");
+const rangeInfo = document.getElementById("tdRangeInfo");
+if (rangeInfo) {
+  if (tdRange === "all") { rangeInfo.style.display = "none"; rangeInfo.innerHTML = ""; }
+  else {
+    const nReg = basePool.filter(t => inTimeRange(t.createdAt, tdRange)).length;
+    const nPaid = basePool.filter(t => inTimeRange(t.paidDate, tdRange)).length;
+    const nDocs = basePool.filter(t => inTimeRange(t.docSubmittedDate, tdRange)).length;
+    rangeInfo.style.display = "block";
+    rangeInfo.innerHTML = `🗓 In ${TIME_RANGE_LABEL[tdRange]}: <b>${nReg}</b> registered • <b>${nPaid}</b> paid ₹400 • <b>${nDocs}</b> sent documents<br><span style="color:#475569;">Below: every tutor who registered, paid or sent documents in this period.</span>`;
+  }
+}
 const tabBox = document.getElementById("tdTabs");
 if (tabBox) {
   const cnt = { all: visiblePool.length, ready: 0, payDue: 0, docDue: 0, both: 0 };
@@ -5923,8 +6026,11 @@ const owner = l.assignedStaff || "Unassigned";
 if (!isDir && owner !== currentUser.name && owner !== "Unassigned") return false;
 return true;
 });
+const leadRangeBox = document.getElementById("leadRange");
+if (leadRangeBox) leadRangeBox.innerHTML = timeRangeBarHtml(leadRange, "setLeadRange");
 const list = visiblePool.filter(l => {
 const owner = l.assignedStaff || "Unassigned";
+if (leadRange !== "all" && !inTimeRange(l.createdAt, leadRange)) return false;
 if (isDir && sf && owner !== sf) return false;
 if (areaF && !String(l.area || "").toLowerCase().includes(areaF)) return false;
 if (statusF && (l.status || "New Lead") !== statusF) return false;
@@ -7412,7 +7518,7 @@ if (!document.getElementById("tmDocSelfie")?.checked) missing.push("Recent Clear
 if (!document.getElementById("tmDocMarksheet")?.checked) missing.push("10th/12th/Degree Marksheets");
 if (!document.getElementById("tmDocAddress")?.checked) missing.push("Local Varanasi Address Proof");
 const msg = missing.length
-? `Hello ${t.name}, this is ${currentUser?.name || "Alenn Tuition Bureau"}. Your document verification is currently *Partial/Pending*. Please email the remaining document(s) to hometuition34@gmail.com with your registered phone (${t.phone}) in the subject:\n• ${missing.join("\n• ")}`
+? `Hello ${t.name}, this is ${currentUser?.name || "Alenn Tuition Bureau"}. Your document verification is currently *Partial/Pending*. Please email the remaining document(s) to hometuition34@gmail.com with your registered phone (${t.phone}) in the subject:\n• ${missing.join("\n• ")}\n\nYou can also open your tutor profile here to email documents or pay the registration fee (verify with your registered phone and email/Tutor ID):\n${(OFFICIAL_PAYMENT_CONFIG.websiteUrl || "https://mytuitiontutor.com").replace(/\/+$/, "")}/#update-tutor-profile`
 : `Hello ${t.name}, all 4 verification documents are received for your Alenn Tuition Bureau profile!`;
 openWaChat(t.phone, msg);
 }
