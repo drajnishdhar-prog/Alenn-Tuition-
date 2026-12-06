@@ -690,6 +690,7 @@
     .sb-wa { background: var(--green-bright); }
     .sb-demo { background: var(--red); }
   </style>
+<script>window.__pgT0=Date.now();function __botSig(){var e=document.getElementById("xq_ref_9");return {xq_ref_9:e?e.value:"",elapsedMs:Date.now()-window.__pgT0};}</script>
 </head>
 <body>
 
@@ -862,6 +863,7 @@
       <p>Share your requirements below. Our Varanasi coordinator will call you shortly to arrange a verified home tutor. The first demo is 1 risk-free trial class; if you continue, it counts as the first regular class.</p>
 
       <form id="localityDemoForm" onsubmit="submitDemoForm(event)">
+<div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;"><input type="text" id="xq_ref_9" name="xq_ref_9" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore="true" value=""></div>
         <div class="form-group">
           <label class="form-label" for="parentName">Parent / Student Name *</label>
           <input type="text" id="parentName" class="form-control" placeholder="e.g. Rajesh Verma" required />
@@ -1074,7 +1076,7 @@
       };
       btn.disabled = true; btn.textContent = "Submitting..."; msg.textContent = "";
       var portal = "<br><a href='/#parent-portal' style='font-weight:700;color:#1d4ed8;text-decoration:underline;'>Track your request in the Parent Portal &rarr;</a>";
-      fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "addLead", pageUrl: location.href, data: lead }) })
+      fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "addLead", pageUrl: location.href, data: lead, ...__botSig() }) })
         .then(function (r) { return r.json(); })
         .then(function (r) {
           btn.disabled = false; btn.textContent = BTN_LABEL;

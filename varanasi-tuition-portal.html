@@ -40,6 +40,7 @@
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
+<script>window.__pgT0=Date.now();function __botSig(){var v="",l=document.getElementsByName("xq_ref_9");for(var i=0;i<l.length;i++){if(l[i].value){v=l[i].value;break;}}return {xq_ref_9:v,elapsedMs:Date.now()-window.__pgT0};}</script>
 </head>
 <body>
 
@@ -1217,6 +1218,7 @@ html{scroll-behavior:smooth}
 
       <div class="form-surface">
         <form id="tutorRegForm" onsubmit="submitTutorForm(event)">
+<div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;"><input type="text" name="xq_ref_9" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore="true" value=""></div>
           <div class="grid-2 grid-2-stack">
             <div class="field">
               <label for="tutName">Full Name (as per Aadhaar) <span class="req">*</span></label>
@@ -1571,6 +1573,7 @@ html{scroll-behavior:smooth}
 
       <div class="form-surface" style="padding:16px;">
         <form id="portalInquiryForm" onsubmit="submitPortalInquiry(event)">
+<div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;"><input type="text" id="xq_ref_9" name="xq_ref_9" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore="true" value=""></div>
           <input type="hidden" id="inqSource" value="Varanasi Tuition Portal" />
           <div class="grid-2 grid-2-stack">
             <div class="field">
@@ -1762,7 +1765,7 @@ try {
 const res = await fetch(CRM_API_URL, {
 method: 'POST',
 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-body: JSON.stringify({ action: action, pageUrl: window.location.href, data: data })
+body: JSON.stringify({ action: action, pageUrl: window.location.href, data: data, ...__botSig() })
 });
 return await res.json();
 } catch (err) {

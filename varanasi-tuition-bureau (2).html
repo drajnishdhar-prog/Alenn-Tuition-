@@ -1517,6 +1517,7 @@
     @media (max-width: 767px) { body { padding-bottom: 72px; } #toast { bottom: 84px !important; } }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
   </style>
+<script>window.__pgT0=Date.now();function __botSig(){var v="",l=document.getElementsByName("xq_ref_9");for(var i=0;i<l.length;i++){if(l[i].value){v=l[i].value;break;}}return {xq_ref_9:v,elapsedMs:Date.now()-window.__pgT0};}</script>
 </head>
 <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-100 selection:text-blue-950">
 
@@ -2556,7 +2557,9 @@
                   Open Full Portal →
                 </a>
               </div>
-            </form>
+            
+<div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;"><input type="text" name="xq_ref_9" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore="true" value=""></div>
+</form>
           </div>
         </div>
       </div>
@@ -2804,7 +2807,9 @@
             Copy Details
           </button>
         </div>
-      </form>
+      
+<div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;"><input type="text" id="xq_ref_9" name="xq_ref_9" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore="true" value=""></div>
+</form>
     </div>
   </div>
 
@@ -2939,7 +2944,9 @@
               Open Full Portal
             </a>
           </div>
-        </form>
+        
+<div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;"><input type="text" name="xq_ref_9" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore="true" value=""></div>
+</form>
       </div>
     </div>
   </div>
@@ -4912,7 +4919,7 @@
         const res = await fetch(CRM_API_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action, pageUrl: window.location.href, data })
+          body: JSON.stringify({ action, pageUrl: window.location.href, data, ...__botSig() })
         });
         return await res.json();
       } catch (err) {

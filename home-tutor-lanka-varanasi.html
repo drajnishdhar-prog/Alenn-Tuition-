@@ -537,6 +537,7 @@ footer a:hover { text-decoration: underline; }
   .form-section { padding: 18px 14px; }
 }
 </style>
+<script>window.__pgT0=Date.now();function __botSig(){var e=document.getElementById("xq_ref_9");return {xq_ref_9:e?e.value:"",elapsedMs:Date.now()-window.__pgT0};}</script>
 </head>
 <body>
 <header>
@@ -807,6 +808,7 @@ footer a:hover { text-decoration: underline; }
     <p class="form-intro">Share a few details and our Varanasi coordinator will call you shortly to arrange a verified tutor. The free demo is 1 class; if you continue with the tutor, it is counted as the first regular class. <a href="./free-demo-policy.html">Read Free Demo Policy</a></p>
 
     <form id="areaLeadForm" novalidate>
+<div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;"><input type="text" id="xq_ref_9" name="xq_ref_9" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore="true" value=""></div>
       <input id="alName" required placeholder="Parent / Student name" autocomplete="name" />
       <input id="alPhone" required type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile / WhatsApp number" autocomplete="tel" />
       <input id="alEmail" type="email" autocomplete="email" placeholder="Parent email (recommended, secures portal login)" />
@@ -934,7 +936,7 @@ footer a:hover { text-decoration: underline; }
       notes:"Submitted from Lanka area page" + (locality ? " | Colony: " + locality : "") + " | Free Demo Policy accepted on " + new Date().toISOString().slice(0,10)
     };
 
-    fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"addLead",pageUrl:location.href,data:lead})})
+    fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"addLead",pageUrl:location.href,data:lead,...__botSig()})})
     .then(function(r){return r.json();})
     .then(function(r){
       btn.disabled=false;

@@ -339,6 +339,7 @@ footer a{color: #93c5fd;font-weight: 600}
 .zone-chip.on small{color:#1d4ed8}
 .area-quick-list{max-height:210px}
 </style>
+<script>window.__pgT0=Date.now();function __botSig(){var v="",l=document.getElementsByName("xq_ref_9");for(var i=0;i<l.length;i++){if(l[i].value){v=l[i].value;break;}}return {xq_ref_9:v,elapsedMs:Date.now()-window.__pgT0};}</script>
 </head>
 <body>
 
@@ -1322,6 +1323,7 @@ footer a{color: #93c5fd;font-weight: 600}
     </div>
 
     <form id="inquiryForm" class="card" onsubmit="submitInquiry(event)">
+<div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;"><input type="text" id="xq_ref_9" name="xq_ref_9" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore="true" value=""></div>
       <div id="inqSourceBanner" style="display:inline-block;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:700;color:#475569;margin-bottom:6px;">
         📌 Inquiry Source: Website Free Demo
       </div>
@@ -1529,6 +1531,7 @@ footer a{color: #93c5fd;font-weight: 600}
     </div>
 
     <form id="tutorForm" class="card" onsubmit="submitTutor(event)">
+<div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;"><input type="text" name="xq_ref_9" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore="true" value=""></div>
       <!-- TRANSPARENT TUTOR FEE, REFUND & TERMINATION POLICY BOX -->
       <div class="policy-box">
         <h3>📌 Mandatory Tutor Fee, Non-Refundable & Service Policy</h3>
@@ -4300,7 +4303,7 @@ flagReason: "",
 flaggedBy: "",
 hidden: false
 };
-const inqRes = await postToBackend({ action: "addLead", pageUrl: window.location.href, data: prepareLeadPayload(lead) });
+const inqRes = await postToBackend({ action: "addLead", pageUrl: window.location.href, data: prepareLeadPayload(lead), ...__botSig() });
 if (inqRes && inqRes.status === "duplicate" && inqRes.existingLead) {
 btn.disabled = false; btn.textContent = "🚀 Submit Tutor Inquiry (Free Demo)";
 const ex = inqRes.existingLead;
@@ -4428,7 +4431,7 @@ flagReason: "",
 flaggedBy: "",
 hidden: false
 };
-const tutRes = await postToBackend({ action: "addTutor", pageUrl: window.location.href, data: tutor });
+const tutRes = await postToBackend({ action: "addTutor", pageUrl: window.location.href, data: tutor, ...__botSig() });
 if (tutRes && tutRes.status === "duplicate" && tutRes.existingTutor) {
 btn.disabled = false; btn.textContent = "✅ Submit Application & Proceed to Payment / Docs →";
 const ex = tutRes.existingTutor;
