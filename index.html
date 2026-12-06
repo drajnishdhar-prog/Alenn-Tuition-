@@ -380,6 +380,7 @@ footer a{color: #93c5fd;font-weight: 600}
     <div class="drawer-sep">Dedicated Varanasi Pages</div>
     <a class="drawer-item bureau-item" href="https://mytuitiontutor.com/varanasi-tuition-bureau.html">🏛️ Varanasi Tuition Bureau</a>
     <a class="drawer-item vportal-item" href="https://mytuitiontutor.com/varanasi-tuition-portal.html">🌐 Varanasi Tuition Portal</a>
+    <a class="drawer-item" href="https://mytuitiontutor.com/online-global-tuition.html">🌍 Online &amp; Global (NRI) Tuition</a>
     <button class="drawer-item" onclick="openInquiry('Menu Free Demo')">👨‍👩‍👧 Parent / Student Inquiry (Free Demo)</button>
     <button class="drawer-item parent-item" onclick="navigateTo('parent-portal')">🏡 Parent Portal (Track Demo, Feedback & Fees)</button>
     <button class="drawer-item" onclick="navigateTo('tutor')">🎓 Register as Home Tutor</button>
@@ -2180,6 +2181,12 @@ footer a{color: #93c5fd;font-weight: 600}
               <option value="Evening">🌆 Evening (4 PM – 9 PM)</option>
               <option value="Flexible / All Time">🔄 Flexible / All Time</option>
             </select>
+            <select id="fTutorMarket" class="input" onchange="renderTutors()" aria-label="Filter Tutors by Online / Global">
+              <option value="">🗺️ All Tutors (Varanasi + Online)</option>
+              <option value="OnlineGlobal">🌍 Online &amp; Global Page Tutors</option>
+              <option value="Foreign">✈️ Foreign Number Tutors (+ country code)</option>
+              <option value="Local">🏠 Varanasi / Regular Tutors</option>
+            </select>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             <select id="fSort" class="input" style="width:auto;" onchange="renderTutors()" aria-label="Sort Tutors List">
@@ -2247,6 +2254,11 @@ footer a{color: #93c5fd;font-weight: 600}
               <option value="Fraud">🚫 Fraud / Blacklisted</option>
               <option value="Unresponsive">📵 Unresponsive</option>
               <option value="None">✅ Clean (No Flag)</option>
+            </select>
+            <select id="leadMarketFilter" class="input" style="width:auto;" onchange="renderLeads()" aria-label="Filter Parent Leads by Market">
+              <option value="">🗺️ All Markets</option>
+              <option value="India">🇮🇳 India</option>
+              <option value="Global / NRI">🌍 Global / NRI</option>
             </select>
             <select id="leadStaffFilter" class="input" style="width:auto;display:none;" onchange="renderLeads()" aria-label="Filter Parent Leads by Coordinator">
               <option value="">All Coordinators</option>
@@ -2985,6 +2997,7 @@ footer a{color: #93c5fd;font-weight: 600}
     <a href="#class-9-10-boards-varanasi" onclick="navigateTo('board10'); return false;">Class 9–10 Boards</a>
     <a href="#school-tutors-varanasi" onclick="navigateTo('school'); return false;">Nur–8, Humanities & Dance</a>
     <a href="#book-free-demo" onclick="openInquiry('Footer Free Demo'); return false;">Book Free Demo</a>
+    <a href="https://mytuitiontutor.com/online-global-tuition.html">🌍 Online &amp; Global (NRI) Tuition</a>
     <a href="#tutor-registration" onclick="navigateTo('tutor'); return false;">Tutor Registration</a>
     <a href="#update-tutor-profile" onclick="navigateTo('tutor-portal'); return false;" style="color:#86efac;">✏️ Update Tutor Profile</a>
     <a href="#parent-portal" onclick="navigateTo('parent-portal'); return false;" style="color:#93c5fd;">🏡 Parent Portal</a>
@@ -3153,6 +3166,8 @@ const digits = String(phone || "").replace(/\D/g, "");
 return digits.length >= 10 ? digits.slice(-10) : "";
 }
 function buildWaUrl(phone, prefillMsg) {
+const intlD = (typeof intlPhoneDigits === "function") ? intlPhoneDigits(phone) : "";
+if (intlD) return `https://wa.me/${intlD}` + (prefillMsg ? `?text=${encodeURIComponent(prefillMsg)}` : "");
 const clean = cleanWaPhone(phone);
 if (!clean) return "";
 return `https://wa.me/91${clean}` + (prefillMsg ? `?text=${encodeURIComponent(prefillMsg)}` : "");
@@ -3686,18 +3701,19 @@ demo: `
       <div class="policy-callout" style="margin-bottom:12px;">
         <b>फ्री डेमो पॉलिसी (हिंदी):</b>
         <ul style="margin:8px 0 0 18px;padding:0;">
-          <li>फ्री डेमो सिर्फ़ <b>एक क्लास</b> है, 2-3 दिन का डेमो नहीं होता।</li>
+          <li>फ्री डेमो सिर्फ़ <b>एक क्लास</b> (45–60 मिनट) है, 2-3 दिन का डेमो नहीं होता।</li>
           <li>आगे नहीं पढ़ना हो तो उसी दिन कोऑर्डिनेटर को बता दें। उस क्लास की कोई फीस नहीं लगेगी।</li>
           <li>उसी टीचर से आगे पढ़ाई जारी रखने पर वह डेमो क्लास भी <b>पहली नियमित क्लास गिनी जाएगी</b> और बाकी क्लासों जितनी ही फीस देनी होगी।</li>
           <li>दूसरी क्लास से सब क्लास नियमित (paid) हैं। टीचर से और "डेमो" दिन न माँगें।</li>
           <li>टीचर पसंद न आए तो कोऑर्डिनेटर को बताएँ, हम उपलब्धता के हिसाब से दूसरा टीचर देंगे।</li>
+          <li><b>ऑनलाइन क्लास:</b> ट्रायल के बाद पढ़ाई जारी रखने पर, दूसरी क्लास से पहले पूरे महीने की फीस एडवांस में Razorpay से भरनी होगी।</li>
         </ul>
       </div>
       <p><b>English version:</b> Our first demo helps you decide whether a tutor is the right fit. To avoid confusion later, please read how it works.</p>
 
       <div class="policy-section-title">1. What "Free Demo" means</div>
       <ul class="checklist">
-        <li>✅ <b>One class only:</b> The free demo is <b>one single trial class</b> with one assigned tutor. It is not a trial of two or three days.</li>
+        <li>✅ <b>One class only:</b> The free demo is <b>one single trial class</b> (45–60 minutes) with one assigned tutor. It is not a trial of two or three days.</li>
         <li>✅ <b>No obligation:</b> If you do not wish to continue after that one class, you owe no fee for it. Please inform our coordinator on the same day by call or WhatsApp.</li>
       </ul>
 
@@ -3706,6 +3722,7 @@ demo: `
         <li>💳 <b>The demo class is then counted and payable:</b> If you continue with the same tutor after the demo (including asking the tutor to come for the next class), the demo class is counted as your <b>first regular class</b> and is payable at the same fee as every other class of your tuition, as confirmed with our coordinator.</li>
         <li>📅 <b>Second class onwards is a regular class:</b> Any class after the one free demo is a normal paid class. Please do not request additional "demo" days from the tutor.</li>
         <li>🔁 <b>Tutor fees are for the teaching given:</b> A tutor asking for the fee of classes already taken is not a violation of the demo policy.</li>
+        <li>💻 <b>Online classes:</b> If you continue after the trial, the full monthly fee is paid in advance through Razorpay, before the second class.</li>
       </ul>
 
       <div class="policy-section-title">3. If the tutor is not suitable</div>
@@ -5698,7 +5715,7 @@ return `
         ${t.notes ? `<div style="font-size:12px;color:#475569;margin-top:3px;">📝 ${esc(t.notes)}</div>` : ""}
       </div>
       <div class="grid-4">
-        <a class="btn btn-outline btn-sm" href="${safePhone ? 'tel:+91' + safePhone : 'javascript:toast(\"No phone number\")'}" style="width:100%">📞 Call</a>
+        <a class="btn btn-outline btn-sm" href="${safePhone ? telHref(t.phone, safePhone) : 'javascript:toast(\"No phone number\")'}" style="width:100%">📞 Call</a>
         <button type="button" class="btn btn-outline btn-sm" onclick="openWaChat('${esc(t.phone)}')" style="width:100%;color:var(--green)">💬 WhatsApp</button>
         <button type="button" class="btn btn-outline btn-sm" style="width:100%" onclick="copyTutorCardInfo('${esc(t.id)}')">📋 Copy</button>
         <button type="button" class="btn btn-navy btn-sm" style="width:100%" onclick="openTutorModal('${esc(t.id)}')">⚙ Manage</button>
@@ -5758,6 +5775,7 @@ const statusF = document.getElementById("fStatus")?.value || "";
 const flagF = document.getElementById("fFlag")?.value || "";
 const feesF = document.getElementById("fFeesRange")?.value || "";
 const timingF = document.getElementById("fTiming")?.value || "";
+const tMarketF = document.getElementById("fTutorMarket")?.value || "";
 const sortF = document.getElementById("fSort")?.value || "verifiedTrusted";
 const basePool = crmData.tutors.filter(t => !(isHiddenRecord(t) && !showHidden));
 const visiblePool = tdRange === "all" ? basePool : basePool.filter(t => inTimeRange(t.createdAt, tdRange) || inTimeRange(t.paidDate, tdRange) || inTimeRange(t.docSubmittedDate, tdRange));
@@ -5791,6 +5809,13 @@ const terminated = isTerminatedTutor(t);
 const hay = `${t.id} ${t.name} ${t.subjects} ${t.classes} ${t.area} ${t.phone} ${t.email} ${t.qualification} ${t.slots} ${t.feesRange || ""} ${t.preferredTiming || ""} ${t.notes} ${t.flag} ${t.flagReason} ${verified ? "verified" : "unverified"} ${pendingApproval ? "pending approval" : ""} ${trusted ? "trusted" : ""} ${terminated ? "terminated rejected" : ""}`.toLowerCase();
 if (q && !hay.includes(q)) return false;
 if (area && !String(t.area || "").toLowerCase().includes(area)) return false;
+if (tMarketF) {
+const tForeign = !!intlPhoneDigits(t.phone);
+const tOnline = tForeign || String(t.area || "").toLowerCase().includes("online (india & global)");
+if (tMarketF === "OnlineGlobal" && !tOnline) return false;
+if (tMarketF === "Foreign" && !tForeign) return false;
+if (tMarketF === "Local" && tOnline) return false;
+}
 if (gender && t.gender !== gender) return false;
 if (pay && (isPaidTutor(t) ? "Paid" : "Unpaid") !== pay) return false;
 if (doc && !String(t.docStatus || "Pending").includes(doc)) return false;
@@ -5944,7 +5969,7 @@ const tutorStripHtml = hasTutor ? `
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;">
         ${tutPhone
-? `<a class="btn btn-outline btn-sm" href="tel:+91${tutPhone}" style="color:#166534;border-color:#86efac;">📞 Call Tutor</a>`
+? `<a class="btn btn-outline btn-sm" href="${telHref(tut.phone, tutPhone)}" style="color:#166534;border-color:#86efac;">📞 Call Tutor</a>`
 : `<button type="button" class="btn btn-outline btn-sm" onclick="toast('⚠ No phone number linked for assigned tutor')" style="color:#475569;">📞 Call Tutor</button>`}
         <button type="button" class="btn btn-green btn-sm" onclick="openAssignedTutorWa('${esc(l.id)}')">💬 WA Tutor</button>
       </div>
@@ -5986,6 +6011,7 @@ return `
           <div style="display:flex;flex-wrap:wrap;gap:5px;margin:5px 0;">
             ${flagBadgeHtml(l)}
             <span class="badge ${l.status === 'Payment Pending' ? 'b-amber' : 'b-blue'}">${esc(l.status || "New Lead")}</span>
+            ${leadMarketOf(l) === "Global / NRI" ? `<span class="badge b-green">🌍 Global / NRI</span>` : ""}
             <span class="badge b-purple">👤 Coordinator: ${esc(l.assignedStaff || "Unassigned")}</span>
             ${hasTutor
 ? `<span class="badge b-green">🎓 Tutor Assigned</span>`
@@ -6007,12 +6033,33 @@ return `
       </div>
       <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);gap:8px;">
         ${safePhone
-? `<a class="btn btn-outline btn-sm" href="tel:+91${safePhone}" style="width:100%">📞 Call Parent</a>`
+? `<a class="btn btn-outline btn-sm" href="${intlPhoneDigits(l.phone) ? 'tel:+' + intlPhoneDigits(l.phone) : 'tel:+91' + safePhone}" style="width:100%">📞 Call Parent</a>`
 : `<button type="button" class="btn btn-outline btn-sm" onclick="toast('No phone number')" style="width:100%">📞 Call Parent</button>`}
         <button type="button" class="btn btn-outline btn-sm" onclick="openWaChat('${esc(l.phone)}')" style="width:100%;color:var(--green)">💬 WA Parent</button>
         <button type="button" class="btn btn-primary btn-sm" style="width:100%" onclick="openLeadModal('${esc(l.id)}')">🎯 Assign / Update</button>
       </div>
     </div>`;
+}
+// Market of a lead: "Global / NRI" or "India" (old rows without the column count as India unless clearly global)
+function leadMarketOf(l) {
+const m = String((l && l.market) || "").trim();
+if (m === "India" || m === "Global / NRI") return m;
+if (String((l && l.area) || "").toLowerCase().includes("global / nri")) return "Global / NRI";
+const ph = String((l && l.phone) || "").trim();
+if (ph.charAt(0) === "+" && ph.replace(/\D/g, "").indexOf("91") !== 0) return "Global / NRI";
+return "India";
+}
+// Foreign number saved with its country code (e.g. +971...) → its digits; Indian numbers → ""
+function intlPhoneDigits(phone) {
+const ph = String(phone || "").trim();
+if (ph.charAt(0) !== "+") return "";
+const d = ph.replace(/\D/g, "");
+return (d.indexOf("91") === 0 || d.length < 8) ? "" : d;
+}
+// Call link: foreign number saved with country code → tel:+<code><number>; Indian → tel:+91XXXXXXXXXX (as before)
+function telHref(rawPhone, clean10) {
+const intlD = intlPhoneDigits(rawPhone);
+return intlD ? "tel:+" + intlD : "tel:+91" + clean10;
 }
 function renderLeads() {
 const isDir = currentUser?.role === "director";
@@ -6023,6 +6070,7 @@ const areaF = (document.getElementById("leadAreaFilter")?.value || "").trim().to
 const statusF = document.getElementById("leadStatusFilter")?.value || "";
 const sf = document.getElementById("leadStaffFilter").value;
 const flagF = document.getElementById("leadFlagFilter")?.value || "";
+const marketF = document.getElementById("leadMarketFilter")?.value || "";
 const visiblePool = crmData.leads.filter(l => {
 if (isHiddenRecord(l) && !showHidden) return false;
 const owner = l.assignedStaff || "Unassigned";
@@ -6037,6 +6085,7 @@ if (leadRange !== "all" && !inTimeRange(l.createdAt, leadRange)) return false;
 if (isDir && sf && owner !== sf) return false;
 if (areaF && !String(l.area || "").toLowerCase().includes(areaF)) return false;
 if (statusF && (l.status || "New Lead") !== statusF) return false;
+if (marketF && leadMarketOf(l) !== marketF) return false;
 if (onlyPendingReports && !isPendingTutorReport(l)) return false;
 if (flagF === "ANY_FLAG" && !hasActiveFlag(l)) return false;
 else if (flagF && flagF !== "ANY_FLAG" && getNormalizedFlag(l) !== flagF) return false;
@@ -6217,7 +6266,7 @@ return `
           ${cm.commAmt ? `<span class="badge b-green">50% Comm: ₹${cm.commAmt}</span>` : ""}
         </div>
         <div style="font-size:12.5px;color:#334155;margin:6px 0 10px;">
-          <div><b>Tutor:</b> ${esc(l.assignedTutor || "Not selected")} ${tutPhone ? `(<a href="tel:+91${tutPhone}" style="color:var(--primary);font-weight:700;">📞 ${esc(tutPhone)}</a>)` : ""}</div>
+          <div><b>Tutor:</b> ${esc(l.assignedTutor || "Not selected")} ${tutPhone ? `(<a href="${telHref(tut && tut.phone, tutPhone)}" style="color:var(--primary);font-weight:700;">📞 ${esc(tutPhone)}</a>)` : ""}</div>
           <div><b>Confirmed On:</b> ${esc(l.confirmedDate || l.createdAt)} | <b>Subjects:</b> ${esc(l.subjects)}</div>
         </div>
         <div class="grid-2">
@@ -7978,8 +8027,8 @@ const currentTutorHtml = hasTutor ? `
             </div>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            ${tutPhone ? `<a class="btn btn-outline btn-sm" href="tel:+91${tutPhone}" style="color:#166534;border-color:#86efac;">📞 Call Tutor</a>` : ""}
-            ${tutPhone ? `<button type="button" class="btn btn-green btn-sm" onclick="openWaChat('${esc(tutPhone)}','Hello ${esc(tut.name)}, I am ${esc(l.name)} (Alenn Tuition Bureau parent) regarding ${esc(l.subjects)} tuition.')">💬 WA Tutor</button>` : ""}
+            ${tutPhone ? `<a class="btn btn-outline btn-sm" href="${telHref(tut.phone, tutPhone)}" style="color:#166534;border-color:#86efac;">📞 Call Tutor</a>` : ""}
+            ${tutPhone ? `<button type="button" class="btn btn-green btn-sm" onclick="openWaChat('${esc(intlPhoneDigits(tut.phone) ? tut.phone : tutPhone)}','Hello ${esc(tut.name)}, I am ${esc(l.name)} (Alenn Tuition Bureau parent) regarding ${esc(l.subjects)} tuition.')">💬 WA Tutor</button>` : ""}
           </div>
         </div>
       </div>` : `
@@ -9327,7 +9376,7 @@ return `
 
         ${isFull && (safePPhone || r.leadId) ? `
           <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
-            ${safePPhone ? `<a class="btn btn-outline btn-sm" style="padding:5px 9px;font-size:11.5px;" href="tel:+91${safePPhone}">📞 Call Parent</a>` : ""}
+            ${safePPhone ? `<a class="btn btn-outline btn-sm" style="padding:5px 9px;font-size:11.5px;" href="${telHref(r.parentPhone, safePPhone)}">📞 Call Parent</a>` : ""}
             ${safePPhone ? `<button type="button" class="btn btn-green btn-sm" style="padding:5px 9px;font-size:11.5px;" onclick="openWaChat('${esc(safePPhone)}')">💬 WA Parent</button>` : ""}
             ${r.leadId ? `<button type="button" class="btn btn-primary btn-sm" style="padding:5px 9px;font-size:11.5px;" onclick="jumpToLeadFromTutorHistory('${esc(r.leadId)}')">🎯 Open Lead</button>` : ""}
           </div>` : ""}
