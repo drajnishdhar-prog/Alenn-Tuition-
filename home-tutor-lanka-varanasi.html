@@ -863,7 +863,7 @@ footer a:hover { text-decoration: underline; }
         <span>🎯 मैंने समझ लिया: पहली <b>1 क्लास फ्री</b> है; आगे जारी रखें तो वही क्लास पहली <b>पेड क्लास</b> मानी जाएगी। <a href="./free-demo-policy.html" target="_blank" rel="noopener" style="color:#15803d;text-decoration:underline;white-space:nowrap;">पूरी जानकारी देखें</a><br /><span style="color:#4b6b57;font-size:12px;">I understand: 1 free class only; if I continue with the tutor, that class becomes a paid class.</span></span>
       </label>
 
-      <button type="submit" id="alBtn" class="submit-btn">Request Free Demo in Lanka</button>
+      <button type="submit" id="alBtn" class="submit-btn">Request Free Trial Class</button>
       <div id="alMsg" role="status" aria-live="polite"></div>
     </form>
   </section>
@@ -904,7 +904,7 @@ footer a:hover { text-decoration: underline; }
   if(!f) return;
   f.addEventListener("submit",function(e){
     e.preventDefault();
-    var msg=document.getElementById("alMsg"), btn=document.getElementById("alBtn");
+    var msg=document.getElementById("alMsg"), btn=document.getElementById("alBtn"); msg.removeAttribute("style");
     var name=String(document.getElementById("alName").value||"").trim();
     var phone=String(document.getElementById("alPhone").value||"").replace(/\D/g,"");
     var classExam=String(document.getElementById("alClass").value||"").trim();
@@ -940,11 +940,11 @@ footer a:hover { text-decoration: underline; }
     .then(function(r){return r.json();})
     .then(function(r){
       btn.disabled=false;
-      btn.textContent="Request Free Demo in Lanka";
+      btn.textContent="Request Free Trial Class";
       if(r&&r.status==="ok"){
         msg.style.color="#16a34a";
         msg.innerHTML="Thank you! Your request is received. Our coordinator will contact you shortly.<br><a href='https://mytuitiontutor.com/#parent-portal' style='font-weight:700;color:#1d4ed8;text-decoration:underline;'>Track your request status in the Parent Portal →</a>";
-        f.reset();
+        f.reset(); msg.style.cssText="margin-top:14px;padding:16px;border-radius:12px;background:#f0fdf4;border:2px solid #16a34a;color:#166534;font-size:1rem;font-weight:700;text-align:center;line-height:1.5;"; msg.innerHTML="&#9989; "+msg.innerHTML; try{msg.scrollIntoView({behavior:"smooth",block:"center"});}catch(_){}
       } else if(r&&r.status==="duplicate"){
         msg.style.color="#b45309";
         msg.innerHTML="We already have an active request for this class on your number. Our team will reach out soon.<br><a href='https://mytuitiontutor.com/#parent-portal' style='font-weight:700;color:#1d4ed8;text-decoration:underline;'>Track your request status in the Parent Portal →</a>";
@@ -955,7 +955,7 @@ footer a:hover { text-decoration: underline; }
     })
     .catch(function(){
       btn.disabled=false;
-      btn.textContent="Request Free Demo in Lanka";
+      btn.textContent="Request Free Trial Class";
       msg.style.color="#dc2626";
       msg.textContent="Network issue. Please WhatsApp us on +91 99199 91185.";
     });

@@ -927,7 +927,7 @@
             I understand: 1 free demo class only; if I continue with the tutor, that class counts as the first regular paid class. <a href="/free-demo-policy.html" target="_blank" rel="noopener" style="color:#15803d;text-decoration:underline;font-weight:700;">Read Free Demo Policy</a>
           </span>
         </label>
-        <button type="submit" id="demoBtn" class="btn btn-gold">Request Free Demo in Shivpur, Bhojubir &amp; Cantt</button>
+        <button type="submit" id="demoBtn" class="btn btn-gold">Request Free Trial Class</button>
         <div id="demoMsg" role="status" aria-live="polite" style="margin-top:10px;font-size:0.9rem;font-weight:600;"></div>
       </form>
     </section>
@@ -1054,10 +1054,10 @@
     // Demo Form Submission → Staff CRM (same backend as the Lanka page)
     var API = "https://script.google.com/macros/s/AKfycbw7WY8EktIWrZ4Hsb0EutM7wx_f4JCFqHIO0dETa3yAoA3oi3Ec6wSxOOXJK6aNnMLA0A/exec";
     var AREA_NAME = "Shivpur / Cantt";
-    var BTN_LABEL = "Request Free Demo in Shivpur, Bhojubir & Cantt";
+    var BTN_LABEL = "Request Free Trial Class";
     function submitDemoForm(e) {
       e.preventDefault();
-      var msg = document.getElementById("demoMsg"), btn = document.getElementById("demoBtn");
+      var msg = document.getElementById("demoMsg"), btn = document.getElementById("demoBtn"); msg.style.cssText="margin-top:10px;font-size:0.9rem;font-weight:600;";
       var name = String(document.getElementById("parentName").value || "").trim();
       var phone = String(document.getElementById("parentPhone").value || "").replace(/\D/g, "");
       var classExam = String(document.getElementById("studentClass").value || "").trim();
@@ -1090,7 +1090,7 @@
           btn.disabled = false; btn.textContent = BTN_LABEL;
           if (r && r.status === "ok") {
             msg.style.color = "#15803d"; msg.innerHTML = "Thank you! Your request is received. Our coordinator will contact you shortly." + portal;
-            document.getElementById("localityDemoForm").reset();
+            document.getElementById("localityDemoForm").reset(); msg.style.cssText="margin-top:14px;padding:16px;border-radius:12px;background:#f0fdf4;border:2px solid #16a34a;color:#166534;font-size:1rem;font-weight:700;text-align:center;line-height:1.5;"; msg.innerHTML="&#9989; "+msg.innerHTML; try{msg.scrollIntoView({behavior:"smooth",block:"center"});}catch(_){}
           } else if (r && r.status === "duplicate") {
             msg.style.color = "#b45309"; msg.innerHTML = "We already have an active request for this class on your number. Our team will reach out soon." + portal;
           } else {
