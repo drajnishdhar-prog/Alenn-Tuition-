@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+<script>if(/[?&]ppo=[A-Za-z0-9_-]{6,63}/.test(location.search))document.documentElement.classList.add("pp-return");</script>
+<style>html.pp-return body>*:not(#ppReturnPage){visibility:hidden!important}html.pp-return body{background:#f5f3ff}html.pp-return body::before{content:"⏳ Confirming your payment…";position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font:700 16px system-ui,sans-serif;color:#5f259f;visibility:visible;z-index:99999}html.pp-return body:has(#ppReturnPage)::before{display:none}@keyframes ppPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}</style>
   <meta name="google-site-verification" content="0QGVYAzVi-IcmPHjmkZ0Y3zDK20Ap9U7NnrG14r6isU" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>Best Home Tutors in Varanasi | NEET, JEE &amp; Boards – Alenn Tuition Bureau</title>
@@ -178,6 +180,20 @@ a{color: inherit;text-decoration: none}
 .faq-item{border: 1px solid var(--border);border-radius: 12px;padding: 11px 13px;margin-bottom: 8px;background: #f8fafc}
 .faq-item summary{font-weight: 700;font-size: 13.5px;cursor: pointer;color: var(--navy)}
 .faq-item p{font-size: 13px;color: var(--muted);margin-top: 6px}
+.faq-item{background:#fff;box-shadow:0 1px 3px rgba(15,23,42,.05);transition:border-color .2s,box-shadow .2s}
+.faq-item[open]{border-color:#93c5fd;box-shadow:0 4px 14px rgba(29,78,216,.10)}
+.faq-item summary{list-style:none;display:flex;align-items:flex-start;gap:8px;line-height:1.45}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::before{content:"❓";flex:0 0 auto;font-size:13px}
+.faq-item summary::after{content:"＋";margin-left:auto;flex:0 0 auto;color:#1d4ed8;font-weight:900;padding-left:8px}
+.faq-item[open] summary::after{content:"－"}
+.faq-tools{margin:0 0 10px}
+.faq-tools .input{margin-bottom:8px}
+.faq-chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.faq-chips::-webkit-scrollbar{display:none}
+.faq-chip{flex:0 0 auto;border:1px solid #cbd5e1;background:#fff;color:#334155;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.faq-chip.active{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+#homeFaqList.collapsed .faq-item.faq-extra{display:none}
 .cmp-table{width: 100%;border-collapse: collapse;font-size: 13px;margin-top: 10px;table-layout: auto}
 .cmp-table th,.cmp-table td{border: 1px solid var(--border);padding: 9px 10px;text-align: left;overflow-wrap: break-word;word-wrap: break-word}
 .cmp-table th{background: #f1f5f9;color: var(--navy);font-weight: 800}
@@ -323,6 +339,22 @@ footer a{color: #93c5fd;font-weight: 600}
 .fm-step i{flex:0 0 24px;height:24px;border-radius:50%;background:#1d4ed8;color:#fff;font-style:normal;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center}
 .fm-sec{display:flex;align-items:center;gap:10px;margin:22px 0 12px;padding-top:16px;border-top:1px solid #e2e8f0}
 .fm-sec.first{margin-top:6px;padding-top:0;border-top:0}
+.fm-progress{position:sticky;top:64px;z-index:5;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:8px 12px;margin:0 0 12px;box-shadow:0 4px 14px rgba(15,23,42,.06)}
+.fm-progress .fm-bar{height:8px;background:#e2e8f0;border-radius:999px;overflow:hidden}
+.fm-progress .fm-bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#1d4ed8,#16a34a);border-radius:999px;transition:width .3s}
+.fm-progress small{display:block;font-size:12px;font-weight:700;color:#334155;margin-top:5px}
+#inquiryForm .touched:valid:not([type=checkbox]),#tutorForm .touched:valid:not([type=checkbox]){border-color:#16a34a;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316a34a' stroke-width='3'%3E%3Cpath d='M5 13l4 4L19 7'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-size:16px;padding-right:34px}
+#inquiryForm select.touched:valid,#tutorForm select.touched:valid{background-image:none;padding-right:10px}
+#inquiryForm .touched:invalid,#tutorForm .touched:invalid{border-color:#dc2626}
+.fm-err{font-size:12px;color:#dc2626;font-weight:600;margin-top:4px}
+details.fm-more{border:1px dashed #cbd5e1;border-radius:12px;padding:8px 12px;margin:4px 0 12px;background:#f8fafc}
+details.fm-more>summary{cursor:pointer;font-weight:700;font-size:13.5px;color:#1d4ed8;list-style:none}
+details.fm-more>summary::-webkit-details-marker{display:none}
+details.fm-more[open]>summary{margin-bottom:10px}
+.pp-hero{background:linear-gradient(135deg,#5f259f,#7e3fd1);color:#fff;border-radius:14px;padding:14px;margin-bottom:12px}
+.pp-hero .pp-trust{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.pp-hero .pp-trust span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
+.pp-hero ol{margin:6px 0 0 18px;padding:0;font-size:12.5px;line-height:1.6}
 .fm-sec .n{flex:0 0 28px;height:28px;border-radius:50%;background:#1d4ed8;color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
 .fm-sec b{display:block;font-size:15px;color:var(--navy);line-height:1.25}
 .fm-sec small{display:block;font-size:12px;color:#64748b;margin-top:1px}
@@ -769,7 +801,7 @@ footer{padding-bottom:28px}
     <!-- ==================== PAYMENT HUB ==================== -->
     <div id="paymentHub" class="card pay-compact" style="border:2px solid #bfdbfe;">
       <div style="text-align:center;">
-        <span class="badge b-amber">🔒 100% SECURE PAYMENTS • RAZORPAY • PHONEPE • PAYTM • GPAY</span>
+        <span class="badge b-amber">🔒 100% SECURE PAYMENTS • PHONEPE • RAZORPAY • PAYTM • GPAY</span>
         <h3 style="margin:8px 0 6px;font-size:21px;">Pay Tuition, Registration or Renewal Fee Online</h3>
         <p style="font-size:13px;color:var(--muted);">Pay securely with PhonePe (UPI apps, Cards, NetBanking), Razorpay (Cards, NetBanking, UPI), or 0% fee UPI QR via Paytm or Google Pay. Share screenshot on WhatsApp <b>+91 99199 91185</b> for instant digital receipt.</p>
       </div>
@@ -783,6 +815,15 @@ footer{padding-bottom:28px}
 
       <!-- PhonePe Payment Gateway Panel (UPI apps, Cards, NetBanking on PhonePe's secure page) -->
       <div id="pay-phonepe">
+        <div class="pp-hero">
+          <b style="font-size:15px;">🟣 Recommended: PhonePe Secure Checkout</b>
+          <div class="pp-trust"><span>🔒 Secure</span><span>⚡ Auto-confirmed</span><span>🧾 Instant receipt</span><span>💳 UPI • Cards • NetBanking</span></div>
+          <ol>
+            <li>Tap the purple <b>Pay</b> button below.</li>
+            <li>Pay on PhonePe's secure page with any UPI app, card or net banking.</li>
+            <li>You return here and your payment is confirmed automatically — no screenshot needed.</li>
+          </ol>
+        </div>
         <div class="grid-2" style="grid-template-columns:repeat(auto-fit,minmax(250px,1fr));">
           <div class="card" style="margin:0;background:#f8fafc;">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -790,17 +831,18 @@ footer{padding-bottom:28px}
               <span class="badge b-blue">₹400 / Year</span>
             </div>
             <p class="clamp2" style="font-size:12.5px;color:var(--muted);margin:8px 0 12px;">₹400 registration fee (valid 1 year / 365 days) or ₹400 annual renewal charge on PhonePe's secure page (any UPI app, Cards, NetBanking).</p>
-            <a class="btn btn-primary" href="#" onclick="return tutorPhonePePay(event)">🟣 Pay ₹400 Now via PhonePe</a>
+            <a class="btn" style="background:#5f259f;color:#fff;" href="#" onclick="return tutorPhonePePay(event)">🟣 Pay ₹400 Now via PhonePe</a>
           </div>
           <div class="card" style="margin:0;background:#f8fafc;">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
               <strong>📘 Tuition Fee / 50% Commission</strong>
               <span class="badge b-green">Any Amount</span>
             </div>
-            <p class="clamp2" style="font-size:12.5px;color:var(--muted);margin:8px 0 12px;">Pay agreed monthly tuition fee or first-month 50% tutor placement commission using the Razorpay option.</p>
-            <a class="btn btn-navy" href="#" onclick="switchPayTab('razorpay');return false;">💳 Pay Fee / Commission via Razorpay</a>
+            <p class="clamp2" style="font-size:12.5px;color:var(--muted);margin:8px 0 12px;">Pay agreed monthly tuition fee, first-month 50% tutor placement commission or any other amount on PhonePe's secure page — confirmed automatically.</p>
+            <a class="btn" style="background:#5f259f;color:#fff;" href="#" onclick="return customPhonePePay(event)">🟣 Pay Fee / Commission via PhonePe</a>
           </div>
         </div>
+        <p style="font-size:12.5px;color:var(--muted);text-align:center;margin:10px 0 0;">👨‍👩‍👧 <b>Parents:</b> once your coordinator confirms the fee, a <b>Pay via PhonePe</b> button with the exact amount appears in your <a href="#parent-portal" onclick="navigateTo('parent-portal');return false;" style="font-weight:700;">Parent Portal</a>. Prefer another method? Use the Razorpay, Paytm or GPay tabs above.</p>
       </div>
 
       <!-- Razorpay Panel -->
@@ -953,24 +995,39 @@ footer{padding-bottom:28px}
       </details>
       <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;">
       <h4 style="margin-bottom:10px;">❓ Frequently Asked Questions</h4>
-      <details class="faq-item"><summary>Is the first demo class really free?</summary><p>Yes. You get 1 free trial demo class (45–60 minutes). If you do not continue and tell our coordinator the same day, you pay nothing; if you continue with the same tutor, that demo class counts as the first regular paid class, as per our Free Demo Policy.</p></details>
-      <details class="faq-item"><summary>How can I book a verified NEET UG, IIT-JEE or Board home tutor in Varanasi?</summary><p>Submit your requirement on Alenn Tuition Bureau (mytuitiontutor.com) or call +91 99196 66650. We arrange a free first trial demo class within 24–48 hours with an Aadhaar and degree-verified tutor across all 150+ Varanasi localities including Lanka, BHU, Durgakund, Sigra, Mahmoorganj, Pandeypur, Paharia, Shivpur, and Kajjakpura.</p></details>
-      <details class="faq-item"><summary>How soon will I get a free demo class?</summary><p>In most Varanasi localities, we arrange your free trial demo class within 24 to 48 hours.</p></details>
-      <details class="faq-item"><summary>How do you verify home tutors in Varanasi?</summary><p>Every tutor submits Aadhaar (Front & Back), a clear selfie photo, academic marksheets (10th/12th/Graduation/PG), and local Varanasi address proof, renewed every 365 days.</p></details>
-      <details class="faq-item"><summary>What happens if I don't like the tutor after the demo?</summary><p>Tell your coordinator. A replacement tutor is arranged, subject to availability, as per our Free Demo Policy. Regular classes start only after you confirm.</p></details>
-      <details class="faq-item"><summary>Do you offer both monthly and per-class rates for NEET, IIT-JEE & Board classes?</summary><p>Yes. Parents can choose monthly class-wise packages or per-class specialist sessions (₹400–₹500/class, ₹500–₹800/class, up to ₹800–₹900+/class for senior NEET/IIT-JEE faculty).</p></details>
-      <details class="faq-item"><summary>What are the per-class and monthly home tuition fees for NEET, IIT-JEE and Class 11–12 in Varanasi?</summary><p>Alenn Tuition Bureau offers flexible monthly packages starting from ₹2,000–₹3,500/month for junior classes, ₹4,000–₹6,500/month for Class 9–10 boards, ₹5,000–₹8,000/month for Class 11–12 boards, and ₹8,000–₹12,000+/month or per-class specialist rates of ₹400–₹500/class, ₹500–₹800/class, and ₹800–₹900+/class for NEET UG, IIT-JEE Mains & Advanced, and dropper mentorship.</p></details>
-      <details class="faq-item"><summary>How do I pay the tuition fee?</summary><p>Pay online through Razorpay (Cards, NetBanking, UPI) or 0% fee UPI QR via PhonePe, Paytm or Google Pay, and share the payment screenshot on WhatsApp +91 99199 91185 for an instant digital receipt. For online classes, the full monthly fee is paid in advance through Razorpay, before the second class.</p></details>
-      <details class="faq-item"><summary>Do you also offer online classes?</summary><p>Yes. Alongside home tuition in Varanasi, we offer live 1-on-1 online tuition for students across India and NRI families abroad. Details are on our <a href="https://mytuitiontutor.com/online-global-tuition.html" style="color:var(--primary);font-weight:700;text-decoration:underline;">Online &amp; Global Tuition</a> page.</p></details>
-      <details class="faq-item"><summary>Do you provide female home tutors in Varanasi?</summary><p>Yes, we have verified female and male tutors available across all 150+ Varanasi areas including Lanka, BHU, Sigra, Durgakund, Mahmoorganj, Ravindrapuri, Shivpur, Pandeypur, Paharia, Kajjakpura, and Sarnath.</p></details>
-      <details class="faq-item"><summary>Do you provide separate home tutors for Science, Commerce, Arts, Humanities, Psychology and Dance in Varanasi?</summary><p>Yes. We provide dedicated subject-wise tutors for Science (PCM/PCB), Commerce (Accountancy, Business Studies, Economics), Arts & Humanities (Psychology, Political Science, History, Geography, Sociology, English), as well as extracurricular home trainers for Dance, Music, Art, and Spoken English across Varanasi.</p></details>
-      <details class="faq-item"><summary>Can I hire a single-subject NEET Physics, Organic Chemistry, NCERT Biology, or IIT-JEE Maths home tutor in Varanasi?</summary><p>Yes. You can hire a dedicated 1-on-1 home or online tutor for a single weak subject like NEET Physics, Organic Chemistry, NCERT Biology, or JEE Calculus/Maths, or a complete PCB/PCM team.</p></details>
-      <details class="faq-item"><summary>Do you provide 1-on-1 home tutors for NEET and IIT-JEE droppers in Varanasi?</summary><p>Yes. Our dropper rank-booster program includes daily problem-solving drills (DPPs), fast backlog clearance, last 15-year PYQ mastery, and weekly NTA-pattern mock test analysis.</p></details>
-      <details class="faq-item"><summary>Which tuition bureau in Varanasi provides the best home tutor for Physics, Chemistry, Biology, NEET UG and IIT-JEE?</summary><p>Alenn Tuition Bureau (mytuitiontutor.com), located at Nirala Nagar, Shivpurawa, Mahmoorganj, Varanasi, provides Aadhaar and degree-verified 1-on-1 home tutors for Physics, Chemistry, Biology, Mathematics, NEET UG, and IIT-JEE (Mains & Advanced) across 150+ Varanasi localities with a free first demo class. Call +91 99196 66650 or WhatsApp +91 99199 91185.</p></details>
-      <details class="faq-item"><summary>Which tuition bureau in Varanasi provides the best Physics, Chemistry &amp; Biology home tutors for NEET UG?</summary><p>Alenn Tuition Bureau (Nirala Nagar, Shivpurawa, Mahmoorganj, Varanasi) provides verified 1-on-1 NEET UG Physics, Chemistry, and line-by-line NCERT Biology home tutors across all 150+ Varanasi localities with daily DPPs, last 15-year PYQs, weekly NTA mock tests, and a free first demo class.</p></details>
-      <details class="faq-item"><summary>Can I get an experienced IIT-JEE Mains &amp; Advanced Physics, Chemistry, or Maths home tutor near BHU, Lanka, Sigra, or Pandeypur?</summary><p>Yes. We match senior PCM mentors and IIT-BHU experienced tutors for 1-on-1 IIT-JEE Mains &amp; Advanced home tuition across Lanka, BHU, Durgakund, Sigra, Mahmoorganj, Ravindrapuri, Pandeypur, Paharia, Shivpur, Kajjakpura, DLW/BLW, and Sarnath within 24–48 hours.</p></details>
-      <details class="faq-item"><summary>What are the tutor registration, refund, renewal & commission terms?</summary><p>The tutor registration fee is ₹400 (strictly non-refundable; 1-year / 365-day validity starts from the payment confirmation date), annual renewal charge is ₹400 (non-refundable), and Alenn Tuition Bureau charges 50% of the first month's tuition fee as commission on each confirmed tuition. Services are terminated without refund after 3 consecutive demo rejections.</p></details>
-      <details class="faq-item"><summary>Where can I access the dedicated Varanasi Tuition Bureau and Varanasi Tuition Portal pages?</summary><p>You can visit our dedicated <a href="https://mytuitiontutor.com/varanasi-tuition-bureau.html" style="color:var(--primary);font-weight:700;text-decoration:underline;">Varanasi Tuition Bureau</a> page for city-wide verified home tuition details across 150+ localities, and our <a href="https://mytuitiontutor.com/varanasi-tuition-portal.html" style="color:var(--primary);font-weight:700;text-decoration:underline;">Varanasi Tuition Portal</a> for streamlined parent, student, and tutor resources.</p></details>
+      <div class="faq-tools">
+        <input id="faqSearch" class="input" type="search" placeholder="🔍 Search questions (fee, demo, female tutor, NEET…)" aria-label="Search frequently asked questions" oninput="filterHomeFaq()">
+        <div class="faq-chips" role="tablist" aria-label="FAQ topics">
+          <button type="button" class="faq-chip active" data-cat="all" onclick="setFaqCat(this)">All</button>
+          <button type="button" class="faq-chip" data-cat="demo" onclick="setFaqCat(this)">🎯 Demo &amp; Booking</button>
+          <button type="button" class="faq-chip" data-cat="fees" onclick="setFaqCat(this)">💰 Fees &amp; Payment</button>
+          <button type="button" class="faq-chip" data-cat="tutors" onclick="setFaqCat(this)">👩‍🏫 Tutors &amp; Subjects</button>
+          <button type="button" class="faq-chip" data-cat="neet" onclick="setFaqCat(this)">🩺 NEET / JEE</button>
+          <button type="button" class="faq-chip" data-cat="fortutors" onclick="setFaqCat(this)">🎓 For Tutors &amp; Links</button>
+        </div>
+      </div>
+      <div id="homeFaqList">
+      <details class="faq-item" data-faq-cat="demo"><summary>Is the first demo class really free?</summary><p>Yes. You get 1 free trial demo class (45–60 minutes). If you do not continue and tell our coordinator the same day, you pay nothing; if you continue with the same tutor, that demo class counts as the first regular paid class, as per our Free Demo Policy.</p></details>
+      <details class="faq-item" data-faq-cat="demo"><summary>How can I book a verified NEET UG, IIT-JEE or Board home tutor in Varanasi?</summary><p>Submit your requirement on Alenn Tuition Bureau (mytuitiontutor.com) or call +91 99196 66650. We arrange a free first trial demo class within 24–48 hours with an Aadhaar and degree-verified tutor across all 150+ Varanasi localities including Lanka, BHU, Durgakund, Sigra, Mahmoorganj, Pandeypur, Paharia, Shivpur, and Kajjakpura.</p></details>
+      <details class="faq-item" data-faq-cat="demo"><summary>How soon will I get a free demo class?</summary><p>In most Varanasi localities, we arrange your free trial demo class within 24 to 48 hours.</p></details>
+      <details class="faq-item" data-faq-cat="tutors"><summary>How do you verify home tutors in Varanasi?</summary><p>Every tutor submits Aadhaar (Front & Back), a clear selfie photo, academic marksheets (10th/12th/Graduation/PG), and local Varanasi address proof, renewed every 365 days.</p></details>
+      <details class="faq-item" data-faq-cat="demo"><summary>What happens if I don't like the tutor after the demo?</summary><p>Tell your coordinator. A replacement tutor is arranged, subject to availability, as per our Free Demo Policy. Regular classes start only after you confirm.</p></details>
+      <details class="faq-item" data-faq-cat="fees"><summary>Do you offer both monthly and per-class rates for NEET, IIT-JEE & Board classes?</summary><p>Yes. Parents can choose monthly class-wise packages or per-class specialist sessions (₹400–₹500/class, ₹500–₹800/class, up to ₹800–₹900+/class for senior NEET/IIT-JEE faculty).</p></details>
+      <details class="faq-item" data-faq-cat="fees"><summary>What are the per-class and monthly home tuition fees for NEET, IIT-JEE and Class 11–12 in Varanasi?</summary><p>Alenn Tuition Bureau offers flexible monthly packages starting from ₹2,000–₹3,500/month for junior classes, ₹4,000–₹6,500/month for Class 9–10 boards, ₹5,000–₹8,000/month for Class 11–12 boards, and ₹8,000–₹12,000+/month or per-class specialist rates of ₹400–₹500/class, ₹500–₹800/class, and ₹800–₹900+/class for NEET UG, IIT-JEE Mains & Advanced, and dropper mentorship.</p></details>
+      <details class="faq-item" data-faq-cat="fees"><summary>How do I pay the tuition fee?</summary><p>Pay online through Razorpay (Cards, NetBanking, UPI) or 0% fee UPI QR via PhonePe, Paytm or Google Pay, and share the payment screenshot on WhatsApp +91 99199 91185 for an instant digital receipt. For online classes, the full monthly fee is paid in advance through Razorpay, before the second class.</p></details>
+      <details class="faq-item" data-faq-cat="tutors"><summary>Do you also offer online classes?</summary><p>Yes. Alongside home tuition in Varanasi, we offer live 1-on-1 online tuition for students across India and NRI families abroad. Details are on our <a href="https://mytuitiontutor.com/online-global-tuition.html" style="color:var(--primary);font-weight:700;text-decoration:underline;">Online &amp; Global Tuition</a> page.</p></details>
+      <details class="faq-item" data-faq-cat="tutors"><summary>Do you provide female home tutors in Varanasi?</summary><p>Yes, we have verified female and male tutors available across all 150+ Varanasi areas including Lanka, BHU, Sigra, Durgakund, Mahmoorganj, Ravindrapuri, Shivpur, Pandeypur, Paharia, Kajjakpura, and Sarnath.</p></details>
+      <details class="faq-item" data-faq-cat="tutors"><summary>Do you provide separate home tutors for Science, Commerce, Arts, Humanities, Psychology and Dance in Varanasi?</summary><p>Yes. We provide dedicated subject-wise tutors for Science (PCM/PCB), Commerce (Accountancy, Business Studies, Economics), Arts & Humanities (Psychology, Political Science, History, Geography, Sociology, English), as well as extracurricular home trainers for Dance, Music, Art, and Spoken English across Varanasi.</p></details>
+      <details class="faq-item" data-faq-cat="neet"><summary>Can I hire a single-subject NEET Physics, Organic Chemistry, NCERT Biology, or IIT-JEE Maths home tutor in Varanasi?</summary><p>Yes. You can hire a dedicated 1-on-1 home or online tutor for a single weak subject like NEET Physics, Organic Chemistry, NCERT Biology, or JEE Calculus/Maths, or a complete PCB/PCM team.</p></details>
+      <details class="faq-item" data-faq-cat="neet"><summary>Do you provide 1-on-1 home tutors for NEET and IIT-JEE droppers in Varanasi?</summary><p>Yes. Our dropper rank-booster program includes daily problem-solving drills (DPPs), fast backlog clearance, last 15-year PYQ mastery, and weekly NTA-pattern mock test analysis.</p></details>
+      <details class="faq-item" data-faq-cat="neet"><summary>Which tuition bureau in Varanasi provides the best home tutor for Physics, Chemistry, Biology, NEET UG and IIT-JEE?</summary><p>Alenn Tuition Bureau (mytuitiontutor.com), located at Nirala Nagar, Shivpurawa, Mahmoorganj, Varanasi, provides Aadhaar and degree-verified 1-on-1 home tutors for Physics, Chemistry, Biology, Mathematics, NEET UG, and IIT-JEE (Mains & Advanced) across 150+ Varanasi localities with a free first demo class. Call +91 99196 66650 or WhatsApp +91 99199 91185.</p></details>
+      <details class="faq-item" data-faq-cat="neet"><summary>Which tuition bureau in Varanasi provides the best Physics, Chemistry &amp; Biology home tutors for NEET UG?</summary><p>Alenn Tuition Bureau (Nirala Nagar, Shivpurawa, Mahmoorganj, Varanasi) provides verified 1-on-1 NEET UG Physics, Chemistry, and line-by-line NCERT Biology home tutors across all 150+ Varanasi localities with daily DPPs, last 15-year PYQs, weekly NTA mock tests, and a free first demo class.</p></details>
+      <details class="faq-item" data-faq-cat="neet"><summary>Can I get an experienced IIT-JEE Mains &amp; Advanced Physics, Chemistry, or Maths home tutor near BHU, Lanka, Sigra, or Pandeypur?</summary><p>Yes. We match senior PCM mentors and IIT-BHU experienced tutors for 1-on-1 IIT-JEE Mains &amp; Advanced home tuition across Lanka, BHU, Durgakund, Sigra, Mahmoorganj, Ravindrapuri, Pandeypur, Paharia, Shivpur, Kajjakpura, DLW/BLW, and Sarnath within 24–48 hours.</p></details>
+      <details class="faq-item" data-faq-cat="fortutors"><summary>What are the tutor registration, refund, renewal & commission terms?</summary><p>The tutor registration fee is ₹400 (strictly non-refundable; 1-year / 365-day validity starts from the payment confirmation date), annual renewal charge is ₹400 (non-refundable), and Alenn Tuition Bureau charges 50% of the first month's tuition fee as commission on each confirmed tuition. Services are terminated without refund after 3 consecutive demo rejections.</p></details>
+      <details class="faq-item" data-faq-cat="fortutors"><summary>Where can I access the dedicated Varanasi Tuition Bureau and Varanasi Tuition Portal pages?</summary><p>You can visit our dedicated <a href="https://mytuitiontutor.com/varanasi-tuition-bureau.html" style="color:var(--primary);font-weight:700;text-decoration:underline;">Varanasi Tuition Bureau</a> page for city-wide verified home tuition details across 150+ localities, and our <a href="https://mytuitiontutor.com/varanasi-tuition-portal.html" style="color:var(--primary);font-weight:700;text-decoration:underline;">Varanasi Tuition Portal</a> for streamlined parent, student, and tutor resources.</p></details>
+      </div>
+      <div id="faqNoMatch" style="display:none;font-size:13px;color:var(--muted);text-align:center;padding:10px;">No matching question. Try another word, or <a href="https://wa.me/919919991185" target="_blank" rel="noopener" style="font-weight:700;">ask us on WhatsApp</a>.</div>
+      <button type="button" id="faqMoreBtn" class="btn btn-outline btn-sm" style="width:100%;margin-top:4px;" onclick="toggleAllFaq()">➕ Show all 18 FAQs</button>
     </div>
   </section>
 
@@ -1551,6 +1608,7 @@ footer{padding-bottom:28px}
         📌 Inquiry Source: Website Free Demo
       </div>
       <input type="hidden" id="inqSource" value="Website Free Demo" />
+      <div class="fm-progress" data-form="inquiryForm" aria-live="polite"><div class="fm-bar"><span></span></div><small>Fill the required (*) details to request your free demo</small></div>
 
 <div class="fm-sec first"><span class="n">1</span><div><b>Your Details</b><small>How should our coordinator reach you?</small></div></div>
       <div class="field">
@@ -1593,8 +1651,9 @@ footer{padding-bottom:28px}
           </select>
         </div>
         <div class="field">
-          <label for="inqSpecificClass">Specific Class / Batch (Optional)</label>
-          <input id="inqSpecificClass" class="input" placeholder="e.g., Class 7, Dropper, BA Psych, Dance" aria-label="Specific Class or Batch">
+          <label for="inqSpecificClass">Exact Class / Batch <span class="req">*</span></label>
+          <input id="inqSpecificClass" class="input" required placeholder="e.g., Class 3, Class 7, Dropper, BA Psych" aria-label="Exact Class or Batch">
+          <div id="inqExactChips" class="chip-wrap" style="margin-top:6px;"></div>
         </div>
       </div>
       <div class="field">
@@ -1635,7 +1694,12 @@ footer{padding-bottom:28px}
           onfocus="openLocDrop('inqArea','inqLocDrop')" oninput="filterLocDrop('inqArea','inqLocDrop')" onkeydown="handleLocKey(event,'inqArea','inqLocDrop')" aria-label="Locality or Area in Varanasi">
         <div id="inqLocDrop" class="loc-drop"></div>
       </div>
-      <div class="grid-2">
+      <div class="field">
+        <label for="inqAddress">Full Home Address <span class="req">*</span></label>
+        <textarea id="inqAddress" class="input" rows="2" required minlength="10" maxlength="300" placeholder="House No., Street / Gali, Colony, nearby Landmark (e.g., H.No. 12, Gali 3, Nirala Nagar, near Shiv Mandir)" aria-label="Full Home Address"></textarea>
+        <small style="display:block;font-size:12px;color:var(--muted);margin-top:4px;">🔒 Shared only with your coordinator and the matched tutor, so the tutor can reach your home easily.</small>
+      </div>
+      <div>
         <div class="field">
           <label for="inqMode">Tuition Mode <span class="req">*</span></label>
           <select id="inqMode" class="input" aria-label="Tuition Mode">
@@ -1644,6 +1708,10 @@ footer{padding-bottom:28px}
             <option>Online 1-on-1 Live</option>
           </select>
         </div>
+      </div>
+      <details class="fm-more">
+        <summary>➕ More preferences (optional) — tutor gender, timing &amp; budget</summary>
+      <div class="grid-2">
         <div class="field">
           <label for="inqGender">Tutor Gender Preference</label>
           <select id="inqGender" class="input" aria-label="Tutor Gender Preference">
@@ -1652,8 +1720,6 @@ footer{padding-bottom:28px}
             <option>Male Tutor Preferred</option>
           </select>
         </div>
-      </div>
-      <div class="grid-2">
         <div class="field">
           <label for="inqTiming">Preferred Timing</label>
           <select id="inqTiming" class="input" aria-label="Preferred Timing">
@@ -1683,6 +1749,7 @@ footer{padding-bottom:28px}
           </select>
         </div>
       </div>
+      </details>
 <div class="fm-sec"><span class="n">4</span><div><b>Notes &amp; Confirmation</b><small>Anything else we should know, then confirm and submit.</small></div></div>
       <div class="field">
         <label for="inqNotes">School Name & Additional Notes (Optional)</label>
@@ -1754,6 +1821,7 @@ footer{padding-bottom:28px}
     </div>
 
     <form id="tutorForm" class="card" onsubmit="submitTutor(event)">
+      <div class="fm-progress" data-form="tutorForm" aria-live="polite"><div class="fm-bar"><span></span></div><small>Fill the required (*) details to register</small></div>
 <div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;"><input type="text" name="xq_ref_9" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore="true" value=""></div>
       <!-- TRANSPARENT TUTOR FEE, REFUND & TERMINATION POLICY BOX -->
       <div class="policy-box">
@@ -1824,6 +1892,11 @@ footer{padding-bottom:28px}
         <input id="tutArea" class="input" required autocomplete="off" placeholder="🔍 Search your base locality (e.g., Lanka, Sigra, Pandeypur)..."
           onfocus="openLocDrop('tutArea','tutLocDrop')" oninput="filterLocDrop('tutArea','tutLocDrop');updateTutorMailSync();" onkeydown="handleLocKey(event,'tutArea','tutLocDrop')" aria-label="Tutor Base Area in Varanasi">
         <div id="tutLocDrop" class="loc-drop"></div>
+      </div>
+      <div class="field">
+        <label for="tutAddress">Your Full Home Address <span class="req">*</span></label>
+        <textarea id="tutAddress" class="input" rows="2" required minlength="10" maxlength="300" placeholder="House No., Street / Gali, Colony, nearby Landmark (e.g., H.No. 45, Gali 2, Sigra, near Bank of Baroda)" aria-label="Tutor Full Home Address"></textarea>
+        <small style="display:block;font-size:12px;color:var(--muted);margin-top:4px;">🔒 Kept private with Alenn Tuition Bureau — used only to match nearby tuitions and for verification.</small>
       </div>
         <div class="field">
           <label for="tutVehicle">Conveyance / Vehicle <span class="req">*</span></label>
@@ -2119,6 +2192,10 @@ footer{padding-bottom:28px}
           <input id="tpArea" class="input" required autocomplete="off" placeholder="🔍 Search your base locality (e.g., Lanka, Sigra, Pandeypur)..."
             onfocus="openLocDrop('tpArea','tpLocDrop')" oninput="filterLocDrop('tpArea','tpLocDrop')" onkeydown="handleLocKey(event,'tpArea','tpLocDrop')" aria-label="Tutor Base Area in Varanasi">
           <div id="tpLocDrop" class="loc-drop"></div>
+        </div>
+        <div class="field">
+          <label for="tpAddress">Your Full Home Address</label>
+          <textarea id="tpAddress" class="input" rows="2" maxlength="300" placeholder="House No., Gali, Colony, Landmark" aria-label="Tutor Full Home Address"></textarea>
         </div>
 
         <div class="field">
@@ -2541,11 +2618,22 @@ footer{padding-bottom:28px}
           </div>
         </div>
 
+        <div class="card" style="border:1.5px solid #fecaca;background:#fff7f7;">
+          <b style="font-size:14px;">🚩 Report a Suspicious Parent</b>
+          <p style="font-size:12px;color:var(--muted);margin:4px 0 8px;">Any coordinator can mark any parent as Suspicious by mobile number or Lead ID. The Director is alerted, then confirms or removes the flag.</p>
+          <div class="grid-2" style="margin-bottom:8px;">
+            <input id="qfQuery" class="input" placeholder="Parent mobile (10 digits) or Lead ID" aria-label="Parent mobile number or Lead ID">
+            <input id="qfReason" class="input" placeholder="Reason (required)" aria-label="Reason for flagging">
+          </div>
+          <button type="button" id="qfBtn" class="btn btn-red btn-sm" style="width:100%" onclick="reportSuspiciousParent()">⚠️ Mark Suspicious</button>
+        </div>
+
         <h3 style="margin:12px 0 8px;color:var(--navy);font-size:16px;">🎓 Flagged Tutors</h3>
         <div id="flaggedTutorsList"></div>
 
         <h3 style="margin:16px 0 8px;color:var(--navy);font-size:16px;">👨‍👩‍👧 Flagged Parent Leads</h3>
         <div id="flaggedLeadsList"></div>
+        <div id="flaggedOthersBox"></div>
 
         <div id="directorHiddenSection" style="display:none;margin-top:18px;">
           <div class="card" style="background:#f8fafc;border:1.5px dashed #64748b;">
@@ -2562,6 +2650,7 @@ footer{padding-bottom:28px}
           <h3 style="font-size:16px;">💰 50% First-Month Commission Tracker (5-Day Advance Coordinator Reminders)</h3>
           <p style="font-size:13px;color:#854d0e;">Confirmed tuitions automatically trigger a reminder <b>5 days before the 30-day cycle ends</b> (Day 25+) so the assigned coordinator can coordinate with the parent & tutor and collect the 50% commission smoothly.</p>
         </div>
+        <div id="tutorPayoutBox"></div>
         <div id="commissionsList"></div>
       </div>
 
@@ -2915,6 +3004,10 @@ footer{padding-bottom:28px}
       <label for="lmClassTiming">⏰ Confirmed Regular Tutor Timing (Visible to Parent & Tutor)</label>
       <input id="lmClassTiming" class="input" placeholder="e.g., Mon–Sat, 6:00 PM – 7:30 PM" aria-label="Confirmed Regular Tutor Timing">
     </div>
+    <div class="field">
+      <label for="lmAddress">🏠 Parent Full Address (shared with assigned tutor)</label>
+      <textarea id="lmAddress" class="input" rows="2" maxlength="300" placeholder="House No., Gali, Colony, Landmark" aria-label="Parent Full Address"></textarea>
+    </div>
     <div class="grid-2 modal-field-row">
       <div class="field">
         <label for="lmConfirmedDate">Tuition Confirmed Date</label>
@@ -2924,6 +3017,10 @@ footer{padding-bottom:28px}
         <label for="lmMonthlyFee">Agreed Monthly Fee (₹)</label>
         <input id="lmMonthlyFee" type="number" class="input" placeholder="e.g., 5000" min="0" aria-label="Agreed Monthly Fee in Rupees">
       </div>
+    </div>
+    <div id="lmFeeBox" style="background:#f5f3ff;border:1.5px solid #c4b5fd;border-radius:12px;padding:10px 12px;margin-bottom:12px;">
+      <button type="button" id="lmFeeConfirmBtn" class="btn btn-sm" style="width:100%;background:#15803d;color:#fff;" onclick="confirmLeadFee()">✅ Fee Confirmed — Enable Parent's Online Payment</button>
+      <div id="lmFeeInfo" style="font-size:12.5px;color:#4c1d95;margin-top:8px;line-height:1.5;"></div>
     </div>
     <div class="field">
       <label for="lmCommStatus">50% First-Month Commission Status</label>
@@ -3442,6 +3539,7 @@ try {
 function handleStaffSessionExpired() {
 try { sessionStorage.removeItem("alenn_staff_token"); sessionStorage.removeItem("alenn_active_staff"); sessionStorage.removeItem("alenn_crm_cache"); } catch {}
 if (!currentUser) return;
+clearCrmUiTraces_();
 currentUser = null;
 crmData = { tutors: [], leads: [], tutorHistoryMap: {} };
 toast("🔒 Session expired — please log in again.");
@@ -3745,6 +3843,136 @@ function hasActiveFlag(rec) {
 const f = getNormalizedFlag(rec);
 return f !== "None" && f !== "";
 }
+function isLeadFeePaid(l) { return /^\s*paid\b/i.test(String((l && l.parentPaymentStatus) || "")); }
+function canEditLeadFee(l) {
+if (!currentUser || !l) return false;
+if (currentUser.role === "director") return true;
+const owner = resolveStaffName(l.assignedStaff || "Unassigned");
+return owner === currentUser.name && !isLeadFeePaid(l);
+}
+function renderLeadFeeBox_(l) {
+const btn = document.getElementById("lmFeeConfirmBtn");
+const info = document.getElementById("lmFeeInfo");
+const feeInp = document.getElementById("lmMonthlyFee");
+if (!btn || !info || !l) return;
+const allowed = canEditLeadFee(l);
+btn.disabled = !allowed;
+btn.style.opacity = allowed ? "1" : "0.55";
+if (feeInp) feeInp.readOnly = !allowed;
+const fee = Number(l.monthlyFee) || 0;
+const lines = [];
+if (l.feeConfirmed && fee) lines.push(`✅ <b>Fee confirmed: ₹${fee.toLocaleString("en-IN")}</b> by ${esc(l.feeConfirmedBy || "-")}${l.feeConfirmedAt ? " on " + esc(String(l.feeConfirmedAt).slice(0, 16)) : ""} — parent can now pay online.`);
+else lines.push("⏳ Fee not confirmed yet — the parent cannot pay online until you tap the green button.");
+lines.push(`💳 Parent payment: <b>${esc(l.parentPaymentStatus || "Not paid yet")}</b>${l.parentPaymentNote ? " <span style='color:#6b7280'>(" + esc(l.parentPaymentNote) + ")</span>" : ""}`);
+if (fee) lines.push(`👨‍🏫 Tutor share (50%): <b>₹${Math.round(fee * 0.5).toLocaleString("en-IN")}</b> — paid by the Director within 24 hours of the parent's payment.`);
+if (!allowed) lines.push(isLeadFeePaid(l) ? "🔒 Payment done — only the Director can change the fee now." : "🔒 Only the Director or this lead's coordinator can change / confirm the fee.");
+let hist = [];
+try { hist = JSON.parse(l.feeHistory || "[]"); } catch (e) { hist = []; }
+if (Array.isArray(hist) && hist.length) {
+lines.push("<details style='margin-top:4px;'><summary style='cursor:pointer;'>📜 Fee change history (" + hist.length + ")</summary>" +
+hist.slice().reverse().map(h => `<div>• ${esc(String(h.at || ""))} — ${esc(h.by || "-")}: ₹${esc(String(h.from || "0"))} → ₹${esc(String(h.to || ""))} (${esc(h.note || "")})</div>`).join("") + "</details>");
+}
+info.innerHTML = lines.join("<br>");
+}
+async function confirmLeadFee() {
+const id = (typeof activeLeadModalData !== "undefined" && activeLeadModalData && activeLeadModalData.id) || document.getElementById("lmId")?.value || "";
+const l = crmData.leads.find(x => String(x.id) === String(id));
+if (!l) { toast("⚠ Please reopen the lead."); return; }
+if (!canEditLeadFee(l)) { toast("🔒 Only the Director or this lead's coordinator can confirm the fee."); return; }
+const fee = Math.round(Number(document.getElementById("lmMonthlyFee").value));
+if (!(fee >= 100)) { toast("⚠ Please enter the agreed monthly fee first (₹100 or more)."); return; }
+if (!confirm(`Confirm ₹${fee.toLocaleString("en-IN")} as this parent's first-month fee?\nThe parent will see a "Pay ₹${fee}" PhonePe button with this exact amount.`)) return;
+const btn = document.getElementById("lmFeeConfirmBtn");
+if (btn) { btn.disabled = true; btn.textContent = "⏳ Confirming..."; }
+const r = await postToBackend({ action: "confirmLeadFee", data: { id: l.id, fee: fee } });
+if (btn) btn.textContent = "✅ Fee Confirmed — Enable Parent's Online Payment";
+if (r && r.status === "ok") {
+l.monthlyFee = String(r.monthlyFee); l.feeConfirmed = true; l.feeConfirmedBy = r.feeConfirmedBy || currentUser.name; l.feeConfirmedAt = r.feeConfirmedAt || ""; l.feeHistory = r.feeHistory || l.feeHistory;
+try { saveLocalCrm(); } catch (e) {}
+renderLeadFeeBox_(l);
+toast(`✅ Fee ₹${fee} confirmed. Parent can now pay online.`);
+} else {
+renderLeadFeeBox_(l);
+toast("⚠ " + ((r && r.message) || "Could not confirm the fee. Please try again."));
+}
+}
+function renderTutorPayouts_() {
+const box = document.getElementById("tutorPayoutBox");
+if (!box) return;
+const isDir = currentUser?.role === "director";
+const list = isDir ? (crmData.tutorPayouts || []).filter(x => x.payoutStatus !== "Paid") : [];
+if (!isDir) { box.innerHTML = ""; return; }
+const now = Date.now();
+box.innerHTML = `<div class="card" style="border:1.5px solid #c4b5fd;background:#faf5ff;">
+<h3 style="font-size:16px;color:#5b21b6;">👨‍🏫 Tutor Payout Due (50%) — Director Only</h3>
+<p style="font-size:12.5px;color:#6b21a8;margin:4px 0 8px;">Parents who paid online via PhonePe. Pay each tutor their 50% within 24 hours, then tap "Payout Done". Turns <b style="color:#dc2626">red</b> after 20 hours (you also get one WhatsApp + email reminder).</p>
+${list.length ? list.map(x => {
+const t = new Date(String(x.paidAt || "").replace(" ", "T") + "+05:30").getTime();
+const hrs = isNaN(t) ? 0 : Math.floor((now - t) / 3600000);
+const late = hrs >= 20;
+return `<div style="background:#fff;border:1.5px solid ${late ? "#dc2626" : "#e9d5ff"};${late ? "background:#fef2f2;" : ""}border-radius:10px;padding:10px;margin-bottom:8px;">
+<div style="display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;"><b>${esc(x.tutorName || "Tutor")} ${x.tutorPhone ? "(" + esc(x.tutorPhone) + ")" : ""}</b><b style="color:${late ? "#dc2626" : "#15803d"};">देना है: ₹${Number(x.tutorShareINR || 0).toLocaleString("en-IN")}</b></div>
+<div style="font-size:12.5px;color:#475569;margin:4px 0 8px;">Parent: ${esc(x.parentName || "-")} | Fee paid ₹${Number(x.amountINR || 0).toLocaleString("en-IN")} | Coordinator: ${esc(x.assignedStaff || "-")}<br>Paid: ${esc(String(x.paidAt || "").slice(0, 16))} — <b style="color:${late ? "#dc2626" : "#475569"}">${hrs} hours ago</b></div>
+<div class="grid-2">${x.tutorPhone ? `<a class="btn btn-green btn-sm" href="https://wa.me/91${esc(x.tutorPhone)}" target="_blank" rel="noopener">📲 WhatsApp Tutor</a>` : "<span></span>"}<button type="button" class="btn btn-primary btn-sm" onclick="markTutorPayoutDone('${esc(x.id)}')">✅ Payout Done</button></div>
+</div>`;
+}).join("") : `<div style="font-size:13px;color:#6b7280;">No tutor payout pending. 🎉</div>`}
+</div>`;
+}
+async function markTutorPayoutDone(orderId) {
+const x = (crmData.tutorPayouts || []).find(p => p.id === orderId);
+if (!x) return;
+if (!confirm(`Have you paid ₹${x.tutorShareINR} to ${x.tutorName || "the tutor"}?`)) return;
+const r = await postToBackend({ action: "markTutorPayoutDone", data: { orderId: orderId } });
+if (r && r.status === "ok") { x.payoutStatus = "Paid"; x.payoutPaidAt = r.payoutPaidAt || ""; renderTutorPayouts_(); toast("✅ Payout marked as done."); }
+else toast("⚠ " + ((r && r.message) || "Could not update. Please try again."));
+}
+function applyFlagPermissionUi_(prefix, rec) {
+const isDir = currentUser?.role === "director";
+const sel = document.getElementById(prefix + "Flag");
+const reasonEl = document.getElementById(prefix + "FlagReason");
+if (!sel || !reasonEl) return;
+const fraudOpt = Array.from(sel.options).find(o => o.value === "Fraud");
+if (fraudOpt) fraudOpt.disabled = !isDir;
+const locked = !isDir && ["Suspicious", "Fraud"].includes(getNormalizedFlag(rec));
+sel.disabled = locked;
+reasonEl.readOnly = locked;
+let note = document.getElementById(prefix + "FlagLockNote");
+if (!note) {
+note = document.createElement("div");
+note.id = prefix + "FlagLockNote";
+note.style.cssText = "font-size:12px;color:#991b1b;margin-top:6px;";
+reasonEl.parentNode.appendChild(note);
+}
+if (locked) note.textContent = "🔒 Only the Director can change or remove a Suspicious / Fraud flag.";
+else if (!isDir) note.textContent = "ℹ️ You can mark Suspicious (reason required). The Director reviews and confirms.";
+else note.textContent = "";
+}
+function flagReasonOk_(prefix, rec, newFlag) {
+const isDir = currentUser?.role === "director";
+if (isDir) return true;
+if (["Suspicious", "Fraud"].includes(newFlag) && getNormalizedFlag(rec) !== newFlag) {
+const reason = (document.getElementById(prefix + "FlagReason")?.value || "").trim();
+if (reason.length < 3) { toast("⚠ Please write a short reason for the Suspicious flag."); return false; }
+}
+return true;
+}
+async function reportSuspiciousParent() {
+const q = (document.getElementById("qfQuery")?.value || "").trim();
+const reason = (document.getElementById("qfReason")?.value || "").trim();
+if (!q) { toast("⚠ Enter the parent's 10-digit mobile number or Lead ID."); return; }
+if (reason.length < 3) { toast("⚠ Please write a short reason."); return; }
+const btn = document.getElementById("qfBtn");
+if (btn) { btn.disabled = true; btn.textContent = "⏳ Marking..."; }
+const r = await postToBackend({ action: "flagLeadQuick", data: { query: q, reason: reason } });
+if (btn) { btn.disabled = false; btn.textContent = "⚠️ Mark Suspicious"; }
+if (r && r.status === "ok") {
+toast("✅ Marked Suspicious (" + (r.flagged || 0) + "). Director has been alerted.");
+document.getElementById("qfQuery").value = ""; document.getElementById("qfReason").value = "";
+try { await syncFromSheet(); } catch (e) {}
+} else {
+toast("⚠ " + ((r && r.message) || "Could not mark. Please try again."));
+}
+}
 function flagBadgeHtml(rec) {
 const f = getNormalizedFlag(rec);
 let out = "";
@@ -3760,7 +3988,7 @@ return out;
 }
 function flagNoteHtml(rec) {
 if (!hasActiveFlag(rec)) return "";
-const by = rec.flaggedBy ? ` by ${esc(rec.flaggedBy)}` : "";
+const by = rec.flaggedBy ? ` by ${esc(rec.flaggedBy)}${rec.flaggedAt ? " on " + esc(String(rec.flaggedAt).slice(0, 16)) : ""}` : "";
 const reason = rec.flagReason ? `: ${esc(rec.flagReason)}` : "";
 return `<div style="font-size:12px;color:#991b1b;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:5px 8px;margin-top:5px;"><b>🚩 Flagged (${esc(getNormalizedFlag(rec))}${by})</b>${reason}</div>`;
 }
@@ -4320,6 +4548,49 @@ function classOptionList() { return Array.from(document.getElementById("inqClass
 function syncClassSearch() {
   const sel = document.getElementById("inqClass"), inp = document.getElementById("inqClassSearch");
   if (sel && inp) inp.value = sel.value || "";
+  try { renderExactClassChips(); } catch (e) {}
+}
+const EXACT_CLASS_MAP = [
+  [/Class 1 to 5/i, ["Class 1", "Class 2", "Class 3", "Class 4", "Class 5"]],
+  [/Class 6 to 8/i, ["Class 6", "Class 7", "Class 8"]],
+  [/Pre-Primary/i, ["Nursery", "LKG", "UKG"]],
+  [/^Class 12/i, ["Class 12"]], [/^Class 11/i, ["Class 11"]], [/^Class 10/i, ["Class 10"]], [/^Class 9/i, ["Class 9"]],
+  [/NEET|IIT-JEE/i, ["Class 11", "Class 12", "Dropper"]],
+  [/NIOS/i, ["Class 10", "Class 12"]],
+  [/Arts \/ Humanities/i, ["Class 11", "Class 12"]],
+  [/CUET|NDA|BHU/i, ["Class 12", "Dropper", "Class 9 (BHU CHS)", "Class 6 (BHU CHS)"]],
+  [/Commerce|B\.Com|B\.Sc/i, ["Class 11", "Class 12", "B.Com", "B.Sc.", "Graduate / Other"]],
+  [/Olympiad|NTSE/i, ["Class 3", "Class 5", "Class 6", "Class 8", "Class 10"]],
+  [/Extracurricular|Dance|Hobby/i, ["Kids (below 10)", "Teen (10–18)", "Adult"]]
+];
+function exactClassOptions(cls) {
+  const hit = EXACT_CLASS_MAP.find(([rx]) => rx.test(String(cls || "")));
+  return hit ? hit[1] : [];
+}
+function pickExactClass(v) {
+  const inp = document.getElementById("inqSpecificClass");
+  if (!inp) return;
+  inp.value = v;
+  renderExactClassChips();
+}
+function renderExactClassChips() {
+  const box = document.getElementById("inqExactChips");
+  const inp = document.getElementById("inqSpecificClass");
+  const sel = document.getElementById("inqClass");
+  if (!box || !inp || !sel) return;
+  const opts = exactClassOptions(sel.value);
+  if (opts.length === 1 && !inp.value.trim()) inp.value = opts[0];
+  box.innerHTML = opts.length > 1
+    ? `<span style="font-size:12px;color:var(--muted);width:100%;">Tap the exact class:</span>` + opts.map(o => `<button type="button" class="chip" style="${inp.value.trim() === o ? "background:var(--primary);color:#fff;border-color:var(--primary);" : ""}" onclick="pickExactClass('${esc(o).replace(/'/g, "&#39;")}')">${esc(o)}</button>`).join("")
+    : "";
+}
+function exactClassProblem() {
+  const cls = document.getElementById("inqClass")?.value || "";
+  const v = (document.getElementById("inqSpecificClass")?.value || "").trim();
+  if (!v) return "Please select or write the exact class (for example Class 3).";
+  if (/Class 1 to 5/i.test(cls) && !/\b[1-5]\b/.test(v)) return "Please choose the exact class: 1, 2, 3, 4 or 5.";
+  if (/Class 6 to 8/i.test(cls) && !/\b[6-8]\b/.test(v)) return "Please choose the exact class: 6, 7 or 8.";
+  return "";
 }
 function filterClassDrop(typing) {
   const sel = document.getElementById("inqClass"), inp = document.getElementById("inqClassSearch"), drop = document.getElementById("inqClassDrop");
@@ -4557,6 +4828,10 @@ return { status: "offline_queued", error: err.message };
 }
 async function submitInquiry(e) {
 e.preventDefault();
+const _ecp = exactClassProblem();
+if (_ecp) { toast("⚠ " + _ecp); document.getElementById("inqSpecificClass").focus(); return; }
+const _addr = (document.getElementById("inqAddress")?.value || "").trim();
+if (_addr.length < 10) { toast("⚠ Please write your full home address (house no., colony, landmark)."); document.getElementById("inqAddress")?.focus(); return; }
 const rawPhone = document.getElementById("inqPhone").value.trim();
 if (!cleanWaPhone(rawPhone)) {
 toast("⚠ Please enter a valid 10-digit Phone / WhatsApp number.");
@@ -4576,6 +4851,7 @@ specificClass: document.getElementById("inqSpecificClass").value.trim(),
 board: document.getElementById("inqBoard").value,
 subjects: document.getElementById("inqSubjects").value.trim(),
 area: document.getElementById("inqArea").value.trim(),
+address: (document.getElementById("inqAddress")?.value || "").replace(/\s+/g, " ").trim(),
 mode: document.getElementById("inqMode").value,
 genderPref: document.getElementById("inqGender").value,
 timing: document.getElementById("inqTiming").value,
@@ -4667,6 +4943,7 @@ experience: document.getElementById("tutExp").value.trim(),
 classes: document.getElementById("tutClasses").value.trim(),
 subjects: document.getElementById("tutSubjects").value.trim(),
 area: document.getElementById("tutArea").value.trim(),
+address: (document.getElementById("tutAddress")?.value || "").replace(/\s+/g, " ").trim(),
 feesRange: document.getElementById("tutFeesRange")?.value || "",
 preferredTiming: document.getElementById("tutPrefTiming")?.value || "",
 slots: document.getElementById("tutSlots").value.trim()
@@ -4710,6 +4987,11 @@ function copyTutorBackupText(useSubmitted) { copyText(buildDocEmailText(useSubmi
 async function submitTutor(e) {
 e.preventDefault();
 const v = getTutorFormValues();
+if (String(v.address || "").length < 10) {
+toast("⚠ Please write your full home address (house no., colony, landmark).");
+document.getElementById("tutAddress")?.focus();
+return;
+}
 if (!cleanWaPhone(v.phone)) {
 toast("⚠ Please enter a valid 10-digit WhatsApp / Mobile number.");
 document.getElementById("tutPhone").focus();
@@ -4830,6 +5112,8 @@ unconfirmedCount: getRejectionCount(t),
 flag: t.flag || "None",
 flagReason: t.flagReason || "",
 flaggedBy: t.flaggedBy || "",
+flaggedAt: t.flaggedAt || "",
+address: t.address || "",
 docAadhaar: t.docAadhaar !== undefined && t.docAadhaar !== "" ? (t.docAadhaar === true || String(t.docAadhaar).toLowerCase() === "true") : prev?.docAadhaar,
 docSelfie: t.docSelfie !== undefined && t.docSelfie !== "" ? (t.docSelfie === true || String(t.docSelfie).toLowerCase() === "true") : prev?.docSelfie,
 docMarksheet: t.docMarksheet !== undefined && t.docMarksheet !== "" ? (t.docMarksheet === true || String(t.docMarksheet).toLowerCase() === "true") : prev?.docMarksheet,
@@ -4885,6 +5169,12 @@ tutorReportVerifiedBy: l.tutorReportVerifiedBy || prev?.tutorReportVerifiedBy ||
 flag: l.flag || "None",
 flagReason: l.flagReason || "",
 flaggedBy: l.flaggedBy || "",
+flaggedAt: l.flaggedAt || "",
+feeConfirmed: l.feeConfirmed === true || String(l.feeConfirmed).toLowerCase() === "true",
+feeConfirmedBy: l.feeConfirmedBy || "",
+feeConfirmedAt: l.feeConfirmedAt || "",
+feeHistory: l.feeHistory || "",
+address: l.address || "",
 hidden: isHiddenRecord(l)
 };
 });
@@ -5381,6 +5671,7 @@ formEl.style.display = "block";
 setSelectValueWithFallback("tpFeesRange", t.feesRange || "");
 setSelectValueWithFallback("tpPrefTiming", t.preferredTiming || "Flexible / All Time");
 document.getElementById("tpArea").value = t.area || "";
+if (document.getElementById("tpAddress")) document.getElementById("tpAddress").value = t.address || "";
 document.getElementById("tpClasses").value = t.classes || "";
 document.getElementById("tpSubjects").value = t.subjects || "";
 document.getElementById("tpSlots").value = t.slots || "";
@@ -5431,6 +5722,7 @@ const updated = {
 feesRange: newFees,
 preferredTiming: newTiming,
 area: newArea,
+address: (document.getElementById("tpAddress")?.value || activeSelfTutor.address || "").replace(/\s+/g, " ").trim(),
 classes: newClasses,
 subjects: newSubjects,
 slots: newSlots,
@@ -5576,6 +5868,7 @@ if (btn) { btn.disabled = false; btn.textContent = "🔓 Login to Workspace"; }
 }
 
 function finishCrmLogin(r) {
+clearCrmUiTraces_();
 currentUser = { id: r.user.id, name: r.user.name, role: r.user.role };
 sessionStorage.setItem("alenn_staff_token", r.token || "");
 sessionStorage.setItem("alenn_active_staff", JSON.stringify(currentUser));
@@ -5662,7 +5955,20 @@ box.innerHTML = '<table style="width:100%;border-collapse:collapse;font-size:12p
 r.rows.map(function (x) { return '<tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:4px;white-space:nowrap;">' + esc(x.time) + '</td><td style="padding:4px;">' + esc(x.user) + '</td><td style="padding:4px;">' + esc(x.action) + '</td><td style="padding:4px;">' + esc(x.detail) + '</td></tr>'; }).join("") + '</tbody></table>';
 }
 
+function clearCrmUiTraces_() {
+// Clears one user's pending WhatsApp alerts / open pop-ups so the next login on the same phone never sees them
+try {
+const b = document.getElementById("crmWaDispatchBanner");
+if (b) { b.style.display = "none"; b.innerHTML = ""; }
+const m = document.getElementById("waDispatchModal");
+if (m) { m.classList.remove("open"); m.innerHTML = ""; }
+document.querySelectorAll(".modal-bg.open").forEach(x => x.classList.remove("open"));
+const o = document.getElementById("flaggedOthersBox");
+if (o) o.innerHTML = "";
+} catch (e) {}
+}
 function logoutCrm() {
+clearCrmUiTraces_();
 clearTimeout(idleTimer);
 const tok = getStaffToken();
 if (tok) postToBackend({ action: "logout", token: tok });
@@ -5747,6 +6053,8 @@ unconfirmedCount: hasSheetRej ? getRejectionCount(t) : (prev ? getRejectionCount
 flag: t.flag || "None",
 flagReason: t.flagReason || "",
 flaggedBy: t.flaggedBy || "",
+flaggedAt: t.flaggedAt || "",
+address: t.address || "",
 hidden: isHiddenRecord(t),
 totalTuitionsAllotted: Number(t.totalTuitionsAllotted) || Number(prev?.totalTuitionsAllotted) || 0,
 activeTuitionsCount: Number(t.activeTuitionsCount) || Number(prev?.activeTuitionsCount) || 0,
@@ -5754,6 +6062,8 @@ lastAllottedDate: t.lastAllottedDate || prev?.lastAllottedDate || "",
 tuitionHistorySummary: t.tuitionHistorySummary || prev?.tuitionHistorySummary || ""
 };
 });
+crmData.flaggedLeadsOthers = Array.isArray(json.flaggedLeadsOthers) ? json.flaggedLeadsOthers : [];
+crmData.tutorPayouts = Array.isArray(json.tutorPayouts) ? json.tutorPayouts : [];
 crmData.leads = (json.leads || [])
 .filter(l => l && (String(l.name || "").trim() || String(l.phone || "").trim()))
 .map((l, idx) => {
@@ -5798,6 +6108,12 @@ tutorReportVerifiedBy: l.tutorReportVerifiedBy || prev?.tutorReportVerifiedBy ||
 flag: l.flag || "None",
 flagReason: l.flagReason || "",
 flaggedBy: l.flaggedBy || "",
+flaggedAt: l.flaggedAt || "",
+feeConfirmed: l.feeConfirmed === true || String(l.feeConfirmed).toLowerCase() === "true",
+feeConfirmedBy: l.feeConfirmedBy || "",
+feeConfirmedAt: l.feeConfirmedAt || "",
+feeHistory: l.feeHistory || "",
+address: l.address || "",
 hidden: isHiddenRecord(l)
 };
 });
@@ -5846,7 +6162,7 @@ return cm && (cm.state === "DueSoon" || cm.state === "Overdue" || cm.state === "
 });
 const pendingReportLeads = myLeads.filter(isPendingTutorReport);
 const flaggedTutorsCount = activeTutors.filter(t => hasActiveFlag(t)).length;
-const flaggedLeadsCount = myLeads.filter(l => hasActiveFlag(l)).length;
+const flaggedLeadsCount = myLeads.filter(l => hasActiveFlag(l)).length + (isDir ? 0 : (crmData.flaggedLeadsOthers || []).length);
 const totalFlagged = flaggedTutorsCount + flaggedLeadsCount;
 document.getElementById("kpiTutors").textContent = activeTutors.length;
 document.getElementById("kpiTrusted").textContent = trustedCount;
@@ -6007,6 +6323,7 @@ return `
         <div><b>Qualification:</b> ${esc(t.qualification)} (${esc(t.experience)})</div>
         <div><b>Conveyance:</b> ${esc(t.vehicle)} | <b>Slots:</b> ${esc(t.slots)}</div>
         <div><b>Phone:</b> ${esc(t.phone)} ${t.email ? `| <b>Email:</b> ${esc(t.email)}` : ""}</div>
+        ${t.address ? `<div><b>🏠 Address:</b> ${esc(t.address)}</div>` : ""}
         ${t.docFiles ? `<div style="font-size:12px;color:#15803d;margin-top:3px;">📎 Auto-Scanned Attachments: ${esc(t.docFiles)}</div>` : ""}
         ${flagNoteHtml(t)}
         ${t.notes ? `<div style="font-size:12px;color:#475569;margin-top:3px;">📝 ${esc(t.notes)}</div>` : ""}
@@ -6321,6 +6638,7 @@ return `
       <div style="font-size:13px;color:#334155;margin:6px 0 10px;">
         <div><b>Exam/Class:</b> ${esc(l.classExam)}${l.specificClass ? ` — ${esc(l.specificClass)}` : ""} (${esc(l.board)})</div>
         <div><b>Subjects:</b> ${esc(l.subjects)} | <b>Mode:</b> ${esc(l.mode)} | <b>Pref:</b> ${esc(l.genderPref)}</div>
+        ${l.address ? `<div><b>🏠 Address:</b> ${esc(l.address)}</div>` : ""}
         <div><b>Phone:</b> ${esc(l.phone)} | <b>Timing:</b> ${esc(l.timing)} ${l.budget && l.budget !== 'Discuss on Call' ? `| <b>Budget:</b> ${esc(l.budget)}` : ""} ${l.monthlyFee ? `| <b>Fee:</b> ₹${esc(l.monthlyFee)}/mo (50% Comm: ₹${Math.round(Number(l.monthlyFee)*0.5)})` : ""}</div>
         ${tutorStripHtml}
         ${tutorReportBoxHtml}
@@ -6490,6 +6808,21 @@ const leadBox = document.getElementById("flaggedLeadsList");
 leadBox.innerHTML = flaggedLeads.length
 ? flaggedLeads.map(leadCardHtml).join("")
 : `<div class="card" style="text-align:center;color:var(--green);font-weight:700;">✔ No flagged parent leads right now.</div>`;
+const othersBox = document.getElementById("flaggedOthersBox");
+if (othersBox) {
+const others = isDir ? [] : (crmData.flaggedLeadsOthers || []).filter(x => !fType || getNormalizedFlag(x) === fType);
+othersBox.innerHTML = others.length
+? `<h3 style="margin:16px 0 8px;color:var(--navy);font-size:16px;">👀 Other Coordinators' Flagged Parents (view only)</h3>` + others.map(x => `
+        <div class="card" style="border-left:4px solid #dc2626;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div><b>${esc(x.name || "-")}</b> <span style="font-size:12px;color:var(--muted);">(${esc(x.area || "-")})</span></div>
+            <div>${flagBadgeHtml(x)}</div>
+          </div>
+          <p style="font-size:12.5px;color:var(--muted);margin:6px 0 4px;">Phone: ${esc(x.phone || "-")} | Class: ${esc(x.classExam || "-")} | Coordinator: ${esc(x.assignedStaff || "-")}</p>
+          ${flagNoteHtml(x)}
+        </div>`).join("")
+: "";
+}
 if (isDir) {
 const hiddenTutors = crmData.tutors.filter(isHiddenRecord);
 const hiddenLeads = crmData.leads.filter(isHiddenRecord);
@@ -6529,6 +6862,7 @@ hiddenBox.innerHTML = tCards + lCards;
 }
 function renderCommissions() {
 const isDir = currentUser?.role === "director";
+try { renderTutorPayouts_(); } catch (e) {}
 const confirmedLeads = crmData.leads.filter(l => {
 if (isHiddenRecord(l)) return false;
 const owner = l.assignedStaff || "Unassigned";
@@ -6712,6 +7046,7 @@ document.getElementById("tmTrusted").checked = isTrustedRecord(t);
 document.getElementById("tmRejections").value = String(rej);
 document.getElementById("tmFlag").value = getNormalizedFlag(t);
 document.getElementById("tmFlagReason").value = t.flagReason || "";
+applyFlagPermissionUi_("tm", t);
 document.getElementById("tmNotes").value = t.notes || "";
 const dirVerEl = getDirVerifyCheckbox();
 if (dirVerEl) {
@@ -6753,6 +7088,7 @@ if (!t) return;
 const isDir = currentUser?.role === "director";
 const today = new Date().toISOString().slice(0, 10);
 const newFlag = document.getElementById("tmFlag").value;
+if (!flagReasonOk_("tm", t, newFlag)) return;
 const newPay = document.getElementById("tmPay").value;
 const rejCount = parseInt(document.getElementById("tmRejections").value, 10) || 0;
 t.payment = newPay;
@@ -6785,6 +7121,7 @@ t.directorVerifiedBy = "";
 t.directorVerifiedAt = "";
 }
 }
+if (newFlag === "None") t.flaggedAt = ""; else if (getNormalizedFlag(t) !== newFlag) t.flaggedAt = new Date().toISOString().slice(0, 16).replace("T", " ");
 t.flag = newFlag;
 t.flagReason = newFlag === "None" ? "" : document.getElementById("tmFlagReason").value.trim();
 t.flaggedBy = newFlag === "None" ? "" : (currentUser?.name || "");
@@ -7213,6 +7550,8 @@ const assignDateEl = document.getElementById("lmAssignedDate");
 if (assignDateEl) assignDateEl.value = l.assignedDate || (l.assignedTutor ? (l.confirmedDate || l.createdAt || "") : "");
 document.getElementById("lmConfirmedDate").value = l.confirmedDate || ((l.status === "Tuition Confirmed" || l.status === "Payment Pending") ? (l.createdAt || new Date().toISOString().slice(0, 10)) : "");
 document.getElementById("lmMonthlyFee").value = l.monthlyFee || "";
+renderLeadFeeBox_(l);
+if (document.getElementById("lmAddress")) document.getElementById("lmAddress").value = l.address || "";
 const normComm = normalizeCommStatus(l.commissionStatus);
 const commSel = document.getElementById("lmCommStatus");
 if (commSel) {
@@ -7240,6 +7579,7 @@ if (showHidChk) showHidChk.checked = false;
 renderLeadModalHistory();
 document.getElementById("lmFlag").value = getNormalizedFlag(l);
 document.getElementById("lmFlagReason").value = l.flagReason || "";
+applyFlagPermissionUi_("lm", l);
 document.getElementById("lmNotes").value = l.notes || "";
 const dirBox = document.getElementById("lmDirectorControls");
 dirBox.style.display = isDir ? "block" : "none";
@@ -7254,6 +7594,7 @@ const l = crmData.leads.find(x => String(x.id) === String(id));
 if (!l) return;
 const isDir = currentUser.role === "director";
 const newFlag = document.getElementById("lmFlag").value;
+if (!flagReasonOk_("lm", l, newFlag)) return;
 const tutSel = document.getElementById("lmTutor");
 const selOpt = tutSel.options[tutSel.selectedIndex];
 const today = new Date().toISOString().slice(0, 10);
@@ -7336,7 +7677,8 @@ l.assignedDate = "";
 }
 l.status = document.getElementById("lmStatus").value;
 l.confirmedDate = document.getElementById("lmConfirmedDate").value || ((l.status === "Tuition Confirmed" || l.status === "Payment Pending") ? today : "");
-l.monthlyFee = document.getElementById("lmMonthlyFee").value.trim();
+if (document.getElementById("lmAddress")) l.address = document.getElementById("lmAddress").value.replace(/\s+/g, " ").trim();
+{ const _nf = document.getElementById("lmMonthlyFee").value.trim(); if (String(_nf) !== String(l.monthlyFee || "")) { l.feeConfirmed = false; } l.monthlyFee = _nf; }
 l.commissionStatus = normalizeCommStatus(document.getElementById("lmCommStatus").value);
 const formDemo = document.getElementById("lmTutorDemoReport")?.value || "";
 const formRun = document.getElementById("lmTutorTuitionStatus")?.value || "";
@@ -7362,6 +7704,7 @@ if (l.tutorReportVerified === "Verified with Parent" || l.tutorReportVerified ==
 l.tutorReportVerifiedBy = currentUser?.name || "Staff";
 }
 }
+if (newFlag === "None") l.flaggedAt = ""; else if (getNormalizedFlag(l) !== newFlag) l.flaggedAt = new Date().toISOString().slice(0, 16).replace("T", " ");
 l.flag = newFlag;
 l.flagReason = newFlag === "None" ? "" : document.getElementById("lmFlagReason").value.trim();
 l.flaggedBy = newFlag === "None" ? "" : (currentUser?.name || "");
@@ -7615,7 +7958,7 @@ tuitionBureauUrl: "https://mytuitiontutor.com/varanasi-tuition-bureau.html",
 tuitionPortalUrl: "https://mytuitiontutor.com/varanasi-tuition-portal.html",
 tutorRegUrl: "https://rzp.io/rzp/p2sxIIE",
 tuitionFeeUrl: "https://razorpay.me/@rajnishdhardwivedi",
-upiId: "8953969739-2@ybl",
+upiId: "8953969739@ptsbi",
 upiAccountName: "RAJNISH DHAR DWIVEDI"
 };
 const DEFAULT_STAFF_PHONES = {
@@ -8307,8 +8650,10 @@ const tut = resolveAssignedTutor(l);
 const tutPhone = tut ? cleanWaPhone(tut.phone) : "";
 const hasTutor = !!(tut && (tut.name || tut.label));
 const hist = parseAssignmentHistory(l.assignmentHistory).filter(h => !h.hidden);
+const feeOk = (l.feeConfirmed === true || String(l.feeConfirmed).toLowerCase() === "true") && Number(l.monthlyFee) >= 100;
+const feePaid = /^\s*paid\b/i.test(String(l.parentPaymentStatus || ""));
 const defaultAmt = Number(l.monthlyFee) || 3000;
-const activeTab = parentPortalPayTab[l.id] || "razorpay";
+const activeTab = parentPortalPayTab[l.id] || "phonepe";
 const officialPayUrl = getOfficialTuitionPaymentUrl(l);
 const currentTutorHtml = hasTutor ? `
       <div class="pp-tutor-box">
@@ -8484,7 +8829,7 @@ return `
           <div class="grid-2" style="margin-bottom:8px;">
             <div class="field" style="margin-bottom:0;">
               <label style="font-size:12px;">First-Month Fee Amount (₹)</label>
-              <input id="ppPayAmt-${domKey}" type="number" class="input" style="padding:8px 10px;font-size:13px;" value="${defaultAmt}" min="100" oninput="renderParentPortalQr('${esc(l.id)}')" />
+              <input id="ppPayAmt-${domKey}" type="number" class="input" style="padding:8px 10px;font-size:13px;" value="${defaultAmt}" min="100" ${feeOk ? "readonly title=\"Fee confirmed by your coordinator\"" : ""} oninput="renderParentPortalQr('${esc(l.id)}')" />
             </div>
             <div class="field" style="margin-bottom:0;">
               <label style="font-size:12px;">UTR / Month Note (Optional)</label>
@@ -8492,37 +8837,69 @@ return `
             </div>
           </div>
           <div class="pay-tabs" style="margin:8px 0;">
-            <button type="button" class="pay-tab ${activeTab === "razorpay" ? "active" : ""}" onclick="switchParentPayTab('${esc(l.id)}','razorpay')">💳 Razorpay</button>
             <button type="button" class="pay-tab ${activeTab === "phonepe" ? "active" : ""}" onclick="switchParentPayTab('${esc(l.id)}','phonepe')">🟣 PhonePe</button>
+            <button type="button" class="pay-tab ${activeTab === "razorpay" ? "active" : ""}" onclick="switchParentPayTab('${esc(l.id)}','razorpay')">💳 Razorpay</button>
             <button type="button" class="pay-tab ${activeTab === "paytm" ? "active" : ""}" onclick="switchParentPayTab('${esc(l.id)}','paytm')">🔵 Paytm</button>
             <button type="button" class="pay-tab ${activeTab === "gpay" ? "active" : ""}" onclick="switchParentPayTab('${esc(l.id)}','gpay')">🟢 GPay</button>
           </div>
           <div id="ppPayRzp-${domKey}" style="display:${activeTab === "razorpay" ? "block" : "none"};margin-bottom:8px;">
             <a class="btn btn-navy btn-sm" style="width:100%;" href="${esc(officialPayUrl)}" target="_blank" rel="noopener">⚡ Pay Tuition Fee via Official Razorpay Checkout</a>
           </div>
-          <div id="ppPayUpi-${domKey}" style="display:${activeTab === "razorpay" ? "none" : "block"};text-align:center;background:#fff;border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:8px;">
+          <div id="ppPayPp-${domKey}" style="display:${activeTab === "phonepe" ? "block" : "none"};margin-bottom:8px;">
+            ${feePaid
+? `<div style="background:#f0fdf4;border:1.5px solid #86efac;border-radius:12px;padding:12px;text-align:center;font-size:13.5px;color:#166534;font-weight:700;">✅ Fee received — thank you! (${esc(l.parentPaymentStatus)})</div>`
+: (feeOk
+? `<button type="button" id="ppPpBtn-${domKey}" class="btn btn-sm" style="width:100%;background:#5f259f;color:#fff;font-size:15px;padding:12px;" onclick="parentPhonePePay('${esc(l.id)}')">🟣 Pay ₹${Number(l.monthlyFee).toLocaleString("en-IN")} via PhonePe</button>
+            <div style="font-size:12px;color:#475569;margin-top:6px;text-align:center;">Secure PhonePe checkout (UPI / Card / Net Banking). Amount is fixed as confirmed by your coordinator. Payment is confirmed automatically — no screenshot needed.</div>`
+: `<div style="background:#fffbeb;border:1.5px solid #fcd34d;border-radius:12px;padding:12px;font-size:13px;color:#92400e;">⏳ Your coordinator will confirm the first-month fee shortly. After that, a <b>Pay via PhonePe</b> button will appear here. You can also use Razorpay, Paytm or GPay below.</div>`)}
+          </div>
+          <div id="ppPayUpi-${domKey}" style="display:${activeTab === "paytm" || activeTab === "gpay" ? "block" : "none"};text-align:center;background:#fff;border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:8px;">
             <img id="ppQrImg-${domKey}" alt="Tuition Fee UPI QR" style="width:170px;height:170px;border-radius:10px;border:1px solid var(--border);padding:4px;" />
             <div id="ppUpiLabel-${domKey}" style="font-size:12px;font-weight:800;color:var(--primary);margin-top:4px;"></div>
             <a id="ppUpiLink-${domKey}" class="btn btn-primary btn-sm" style="width:100%;margin-top:6px;" href="#">⚡ Open UPI App & Pay</a>
           </div>
-          <button type="button" class="btn btn-green btn-sm" style="width:100%;" onclick="reportParentFeePaid('${esc(l.id)}')">✅ Confirm Fee Paid & Notify Coordinator + Director on WhatsApp</button>
+          <button type="button" class="btn btn-green btn-sm" style="width:100%;${activeTab === "phonepe" ? "display:none;" : ""}" onclick="reportParentFeePaid('${esc(l.id)}')">✅ Confirm Fee Paid & Notify Coordinator + Director on WhatsApp</button>
         </div>
       </div>`;
 }).join("");
 myLeads.forEach(l => {
-if ((parentPortalPayTab[l.id] || "razorpay") !== "razorpay") renderParentPortalQr(l.id);
+const _pt = parentPortalPayTab[l.id] || "phonepe"; if (_pt === "paytm" || _pt === "gpay") renderParentPortalQr(l.id);
 });
+}
+function parentPhonePePay(leadId) {
+const domKey = safeDomId(leadId);
+const btn = document.getElementById("ppPpBtn-" + domKey);
+const label = btn ? btn.textContent : "";
+const w = window.open("", "_blank");
+const fail = function (m) {
+if (w) { try { w.close(); } catch (e) {} }
+if (btn) { btn.disabled = false; btn.textContent = label; }
+toast(m);
+};
+if (btn) { btn.disabled = true; btn.textContent = "⏳ Opening PhonePe secure checkout..."; }
+postToBackend({ action: "createPhonePeOrder", kind: "parentFee", data: { kind: "parentFee", leadId: leadId } }).then(function (r) {
+if (r && r.status === "ok" && r.dynamic && /^https:\/\//.test(r.url || "")) {
+if (w) w.location.href = r.url; else window.location.href = r.url;
+if (btn) { btn.disabled = false; btn.textContent = label; }
+return;
+}
+if (r && r.code === "ALREADY_PAID") { fail("✅ This fee is already paid. Thank you!"); return; }
+if (r && r.code === "FEE_NOT_CONFIRMED") { fail("⏳ Your coordinator will confirm the fee first."); return; }
+if (r && r.code === "RATE_LIMIT") { fail("⚠ Too many tries. Please wait a little and try again."); return; }
+if (r && (r.status === "auth_required" || r.status === "forbidden")) { fail("⚠ " + (r.message || "Please open your Parent Portal again.")); return; }
+fail("⚠ PhonePe is not available right now. Please use Razorpay, Paytm or GPay below.");
+}).catch(function () { fail("⚠ PhonePe is not available right now. Please use Razorpay, Paytm or GPay below."); });
 }
 function switchParentPayTab(leadId, tab) {
 parentPortalPayTab[leadId] = tab;
 renderParentPortalDashboard();
-if (tab !== "razorpay") renderParentPortalQr(leadId);
+if (tab === "paytm" || tab === "gpay") renderParentPortalQr(leadId);
 }
 function renderParentPortalQr(leadId) {
 const domKey = safeDomId(leadId);
 const tab = parentPortalPayTab[leadId] || "phonepe";
-if (tab === "razorpay") return;
-const cfg = UPI_MAP[tab] || UPI_MAP.phonepe;
+if (tab !== "paytm" && tab !== "gpay") return;
+const cfg = UPI_MAP[tab] || UPI_MAP.paytm;
 const amt = Math.max(1, Number(document.getElementById("ppPayAmt-" + domKey)?.value) || 3000);
 const note = encodeURIComponent(`Tuition Fee (${leadId}) - Alenn Tuition Bureau`);
 const upiUri = `upi://pay?pa=${encodeURIComponent(cfg.id)}&pn=${encodeURIComponent(OFFICIAL_PAYMENT_CONFIG.upiAccountName || "RAJNISH DHAR DWIVEDI")}&am=${amt}&cu=INR&tn=${note}`;
@@ -8763,7 +9140,7 @@ const liveLeadView = { ...l, assignedStaff: resolveStaffName(liveStaff || curren
 const coord = getCoordinatorContact(liveLeadView.assignedStaff, liveLeadView);
 const payUrl = getOfficialTuitionPaymentUrl(liveLeadView);
 const portalPayUrl = buildParentPortalDeepLink(liveLeadView, true);
-const upiId = OFFICIAL_PAYMENT_CONFIG.upiId || "8953969739-2@ybl";
+const upiId = OFFICIAL_PAYMENT_CONFIG.upiId || "8953969739@ptsbi";
 const upiAcc = OFFICIAL_PAYMENT_CONFIG.upiAccountName || "RAJNISH DHAR DWIVEDI";
 const msg = `Hello ${l.name} ji,\n\n💳 *Official Tuition Fee Payment — Alenn Tuition Bureau*\n• *Lead ID:* ${l.id}\n• *Tutor:* ${liveLeadView.assignedTutor || "Assigned Tutor"}\n• *Subjects:* ${l.subjects}\n${fee ? `• *Agreed Monthly Fee:* ₹${fee}\n` : ""}• *Assigned Coordinator:* ${coord.name} (+91 ${coord.phone})\n\n⚡ *Pay Online via Official Razorpay Checkout (GPay / PhonePe / Paytm / Cards):*\n${payUrl}\n\n📱 *Direct 0% Fee UPI ID:* ${upiId} (${upiAcc})\n\n🏡 *Or Pay & Track Receipts Inside Your Auto-Synced Parent Portal:*\n${portalPayUrl}\n\nPlease share the payment screenshot on WhatsApp for your official digital receipt.`;
 openWaChat(l.phone, msg);
@@ -8784,7 +9161,7 @@ const liveDemoDate = isFromModal ? (document.getElementById("lmDemoDate")?.value
 const liveDemoTime = isFromModal ? (document.getElementById("lmDemoTime")?.value || l.demoTime) : l.demoTime;
 const coord = getCoordinatorContact(staffName, { ...l, assignedStaff: staffName });
 const payUrl = getOfficialTuitionPaymentUrl(l);
-const msg = `🔔 *Coordinator Lead Alert — Alenn Tuition Bureau*\nHi ${coord.name}, a parent lead is assigned to you:\n• *Lead ID:* ${l.id}\n• *Parent:* ${l.name} (+91 ${cleanWaPhone(l.phone)})\n• *Class/Exam:* ${l.classExam} (${l.subjects})\n• *Area:* ${l.area}\n• *Status:* ${liveStatus}\n• *Assigned Tutor:* ${liveTutor || "Pending"}\n${liveDemoDate || liveDemoTime ? `• *Demo:* ${liveDemoDate || "TBD"} ${liveDemoTime || ""}\n` : ""}${l.parentDemoVerdict || l.parentFeedback ? `• *Parent Feedback:* ${l.parentDemoVerdict || ""} ${l.parentFeedback || ""}\n` : ""}• *Official Fee Link:* ${payUrl}\nPlease coordinate with the parent & update CRM.`;
+const msg = `🔔 *Coordinator Lead Alert — Alenn Tuition Bureau*\nHi ${coord.name}, a parent lead is assigned to you:\n• *Lead ID:* ${l.id}\n• *Parent:* ${l.name} (+91 ${cleanWaPhone(l.phone)})\n• *Class/Exam:* ${l.classExam} (${l.subjects})\n• *Area:* ${l.area}${l.address ? `\n• *Address:* ${l.address}` : ""}\n• *Status:* ${liveStatus}\n• *Assigned Tutor:* ${liveTutor || "Pending"}\n${liveDemoDate || liveDemoTime ? `• *Demo:* ${liveDemoDate || "TBD"} ${liveDemoTime || ""}\n` : ""}${l.parentDemoVerdict || l.parentFeedback ? `• *Parent Feedback:* ${l.parentDemoVerdict || ""} ${l.parentFeedback || ""}\n` : ""}• *Official Fee Link:* ${payUrl}\nPlease coordinate with the parent & update CRM.`;
 return {
 phone: coord.phone,
 msg,
@@ -8812,7 +9189,7 @@ const liveStatus = isFromModal ? (document.getElementById("lmStatus")?.value || 
 const liveDemoDate = isFromModal ? (document.getElementById("lmDemoDate")?.value || l.demoDate) : l.demoDate;
 const liveDemoTime = isFromModal ? (document.getElementById("lmDemoTime")?.value || l.demoTime) : l.demoTime;
 const dir = getCoordinatorContact("Rahul Sir");
-const msg = `👑 *Director Lead Update — Alenn Tuition Bureau*\n• *Lead ID:* ${l.id}\n• *Parent:* ${l.name} (+91 ${cleanWaPhone(l.phone)})\n• *Class/Exam:* ${l.classExam} (${l.subjects})\n• *Area:* ${l.area}\n• *Coordinator:* ${staffName}\n• *Assigned Tutor:* ${liveTutor || "Pending"}\n• *Status:* ${liveStatus}\n${liveDemoDate || liveDemoTime ? `• *Demo:* ${liveDemoDate || "TBD"} ${liveDemoTime || ""}\n` : ""}• *Updated By:* ${currentUser?.name || "Staff"}`;
+const msg = `👑 *Director Lead Update — Alenn Tuition Bureau*\n• *Lead ID:* ${l.id}\n• *Parent:* ${l.name} (+91 ${cleanWaPhone(l.phone)})\n• *Class/Exam:* ${l.classExam} (${l.subjects})\n• *Area:* ${l.area}${l.address ? `\n• *Address:* ${l.address}` : ""}\n• *Coordinator:* ${staffName}\n• *Assigned Tutor:* ${liveTutor || "Pending"}\n• *Status:* ${liveStatus}\n${liveDemoDate || liveDemoTime ? `• *Demo:* ${liveDemoDate || "TBD"} ${liveDemoTime || ""}\n` : ""}• *Updated By:* ${currentUser?.name || "Staff"}`;
 return {
 phone: dir.phone,
 msg,
@@ -9772,6 +10149,7 @@ const msg =
 `• *Class / Exam:* ${classLabel}${l.board ? ` (${l.board})` : ""}\n` +
 `• *Subjects:* ${l.subjects || "-"}\n` +
 `• *Area / Mode:* ${l.area || "-"} (${l.mode || "Home Tuition"})\n` +
+`${l.address ? `• *Address:* ${l.address}\n` : ""}` +
 `• *Demo Schedule:* ${demoLine}\n` +
 `${classTiming ? `• *Regular Timing:* ${classTiming}\n` : ""}` +
 `• *Fee / Budget:* ${feeLine}\n` +
@@ -10817,6 +11195,54 @@ function tutorPhonePePay(ev) {
   return false;
 }
 
+function customPhonePePay(ev) {
+  if (ev && ev.preventDefault) ev.preventDefault();
+  var old = document.getElementById("ppCustomOv"); if (old) old.remove();
+  var ov = document.createElement("div"); ov.id = "ppCustomOv";
+  ov.style.cssText = "position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:100000;display:flex;align-items:center;justify-content:center;padding:16px;font-family:inherit;";
+  var inp = "width:100%;box-sizing:border-box;padding:12px;font-size:16px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;";
+  ov.innerHTML = '<div style="background:#fff;color:#0f172a;border-radius:16px;max-width:390px;width:100%;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.35);">' +
+    '<div style="font-size:18px;font-weight:800;margin-bottom:2px;">🟣 Pay via PhonePe</div>' +
+    '<div style="font-size:12.5px;color:#475569;margin-bottom:14px;">Secure checkout (UPI, Cards, NetBanking) — confirmed automatically, no screenshot needed.</div>' +
+    '<label for="ppcPurpose" style="font-size:12.5px;font-weight:700;">Payment for *</label>' +
+    '<select id="ppcPurpose" style="' + inp + 'margin:4px 0 10px;"><option value="">Choose…</option><option value="fee">📘 Tuition Fee (Parent)</option><option value="commission">🎓 50% First-Month Commission (Tutor)</option><option value="other">💳 Other Payment</option></select>' +
+    '<label for="ppcAmount" style="font-size:12.5px;font-weight:700;">Amount (₹) *</label>' +
+    '<input id="ppcAmount" type="number" inputmode="numeric" min="100" max="50000" placeholder="e.g., 2000" style="' + inp + 'margin:4px 0 10px;">' +
+    '<label for="ppcPhone" style="font-size:12.5px;font-weight:700;">Your registered mobile number *</label>' +
+    '<input id="ppcPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" autocomplete="tel" style="' + inp + 'margin:4px 0 4px;">' +
+    '<div style="font-size:11.5px;color:#64748b;">We match the payment to your profile / inquiry using this number.</div>' +
+    '<div id="ppcErr" style="color:#dc2626;font-size:12.5px;font-weight:600;min-height:18px;margin:8px 0;"></div>' +
+    '<div style="display:flex;gap:8px;"><button type="button" id="ppcCancel" style="flex:1;padding:12px;border:1px solid #cbd5e1;background:#fff;border-radius:10px;font-size:14px;cursor:pointer;">Cancel</button>' +
+    '<button type="button" id="ppcGo" style="flex:2;padding:12px;border:0;background:#5f259f;color:#fff;border-radius:10px;font-size:14.5px;font-weight:800;cursor:pointer;">Continue to PhonePe</button></div></div>';
+  document.body.appendChild(ov);
+  var $c = function (id) { return document.getElementById(id); };
+  var known = "";
+  try { known = cleanWaPhone((typeof activeSelfTutor !== "undefined" && activeSelfTutor && activeSelfTutor.phone) || (typeof activeParentSession !== "undefined" && activeParentSession && activeParentSession.phone) || ""); } catch (e) {}
+  if (known) $c("ppcPhone").value = known;
+  $c("ppcPurpose").focus();
+  var close = function () { ov.remove(); };
+  $c("ppcCancel").onclick = close;
+  ["ppcPurpose", "ppcAmount", "ppcPhone"].forEach(function (id) { $c(id).addEventListener("input", function () { $c("ppcErr").textContent = ""; }); $c(id).addEventListener("change", function () { $c("ppcErr").textContent = ""; }); });
+  ov.addEventListener("click", function (e) { if (e.target === ov) close(); });
+  $c("ppcAmount").addEventListener("input", function () { var a = Math.round(Number($c("ppcAmount").value) || 0); $c("ppcGo").textContent = a >= 100 ? "Pay ₹" + a.toLocaleString("en-IN") + " on PhonePe" : "Continue to PhonePe"; });
+  $c("ppcGo").onclick = function () {
+    var purpose = $c("ppcPurpose").value;
+    var amt = Math.round(Number($c("ppcAmount").value) || 0);
+    var ph = String($c("ppcPhone").value || "").replace(/\D/g, ""); if (ph.length > 10) ph = ph.slice(-10);
+    var err = !purpose ? "Please choose what the payment is for." : (!(amt >= 100 && amt <= 50000) ? "Please enter an amount between ₹100 and ₹50,000." : (!/^[6-9]\d{9}$/.test(ph) ? "Please enter a valid 10-digit mobile number." : ""));
+    if (err) { $c("ppcErr").textContent = "⚠ " + err; return; }
+    var btn = $c("ppcGo"); btn.disabled = true; btn.textContent = "⏳ Opening PhonePe…";
+    var w = window.open("", "_blank");
+    var fail = function (m) { if (w) { try { w.close(); } catch (e) {} } btn.disabled = false; btn.textContent = "Pay ₹" + amt.toLocaleString("en-IN") + " on PhonePe"; $c("ppcErr").textContent = m; };
+    postToBackend({ action: "createPhonePeOrder", kind: "custom", data: { kind: "custom", purpose: purpose, amount: amt, phone: ph } }).then(function (r) {
+      if (r && r.status === "ok" && r.dynamic && /^https:\/\//.test(r.url || "")) { close(); if (w) w.location.href = r.url; else window.location.href = r.url; return; }
+      if (r && r.message && r.code !== "CREATE_FAILED" && r.code !== "ERROR" && r.code !== "NOT_ENABLED") { fail("⚠ " + r.message); return; }
+      fail("⚠ PhonePe is not available right now. Please use the Razorpay, Paytm or GPay tab.");
+    }).catch(function () { fail("⚠ PhonePe is not available right now. Please use the Razorpay, Paytm or GPay tab."); });
+  };
+  return false;
+}
+
 function askPayPhone_(onDone) {
   var old = document.getElementById("payPhoneOv"); if (old) old.remove();
   var ov = document.createElement("div"); ov.id = "payPhoneOv";
@@ -10844,39 +11270,92 @@ function askPayPhone_(onDone) {
 
 initGoogleSignIn();
 
-/* ---------- 🟣 After PhonePe sends the tutor back: confirm the payment with our server ---------- */
+/* ---------- 🟣 After PhonePe sends the payer back: a dedicated "Payment Status" page (no home-page flash) ---------- */
 (function () {
   var m = /[?&]ppo=([A-Za-z0-9_-]{6,63})/.exec(location.search);
   if (!m) return;
   var order = m[1];
+  var isFee = /^PFEE-/.test(order);
+  var isCustom = /^PCUS-/.test(order);
   try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {}
-  var ov = document.createElement("div");
-  ov.style.cssText = "position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:100000;display:flex;align-items:center;justify-content:center;padding:16px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;";
-  document.body.appendChild(ov);
-  function card(icon, title, msg, btns) {
-    ov.innerHTML = '<div style="background:#fff;color:#0f172a;border-radius:14px;max-width:380px;width:100%;padding:22px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35);">' +
-      '<div style="font-size:38px;line-height:1;margin-bottom:8px;">' + icon + '</div>' +
-      '<div style="font-size:18px;font-weight:800;margin-bottom:6px;">' + title + '</div>' +
-      '<div style="font-size:13.5px;color:#475569;margin-bottom:14px;">' + msg + '</div>' + (btns || "") + '</div>';
-    var c = ov.querySelector("[data-ppx]"); if (c) c.onclick = function () { ov.remove(); };
-    var a = ov.querySelector("[data-ppagain]"); if (a) a.onclick = function () { ov.remove(); tutorPhonePePay(); };
+  var pg = document.createElement("div");
+  pg.id = "ppReturnPage";
+  pg.setAttribute("role", "dialog");
+  pg.setAttribute("aria-live", "polite");
+  pg.style.cssText = "position:fixed;inset:0;background:linear-gradient(180deg,#f5f3ff,#f8fafc 45%);z-index:100000;overflow:auto;font-family:inherit;";
+  document.body.appendChild(pg);
+  var started = new Date();
+  function fmtDate(d) { var p = function (n) { return (n < 10 ? "0" : "") + n; }; return p(d.getDate()) + "-" + p(d.getMonth() + 1) + "-" + d.getFullYear() + ", " + p(d.getHours()) + ":" + p(d.getMinutes()); }
+  function esc2(v) { return String(v == null ? "" : v).replace(/[<>&"]/g, function (c) { return { "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" }[c]; }); }
+  function closePage(goParent) {
+    pg.remove();
+    document.documentElement.classList.remove("pp-return");
+    try { navigateTo(goParent ? "parent-portal" : "home"); } catch (e) {}
+    window.scrollTo(0, 0);
   }
-  var closeBtn = '<button type="button" data-ppx style="width:100%;padding:11px;border:0;background:#16a34a;color:#fff;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;">OK</button>';
-  card("⏳", "Confirming your payment...", "Please wait a few seconds. Do not close this page.", "");
+  function steps(state) {
+    var s2 = state === "COMPLETED" ? "done" : (state === "FAILED" ? "fail" : "active");
+    var dot = function (st, label) {
+      var c = st === "done" ? "#16a34a" : (st === "fail" ? "#dc2626" : (st === "active" ? "#7e22ce" : "#cbd5e1"));
+      var ic = st === "done" ? "✓" : (st === "fail" ? "✕" : (st === "active" ? "…" : ""));
+      return '<div style="display:flex;align-items:center;gap:10px;margin:8px 0;"><span style="flex:0 0 26px;height:26px;border-radius:50%;background:' + c + ';color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:13px;">' + ic + '</span><span style="font-size:13.5px;font-weight:600;color:#334155;">' + label + "</span></div>";
+    };
+    return dot("done", "Returned from PhonePe secure checkout") +
+      dot(s2, state === "FAILED" ? "Payment not completed" : (state === "COMPLETED" ? "Payment confirmed with our office" : "Confirming payment with our office…")) +
+      dot(state === "COMPLETED" ? "done" : "wait", isFee || isCustom ? "Our team informed automatically" : "Profile marked Paid (1-year validity)");
+  }
+  function render(state, r) {
+    var icon = state === "COMPLETED" ? "✅" : (state === "FAILED" ? "❌" : (state === "SLOW" ? "🕒" : "⏳"));
+    var title = state === "COMPLETED" ? (isCustom ? "Payment Successful" : (isFee ? "Fee Payment Successful" : "Registration Payment Successful"))
+      : (state === "FAILED" ? "Payment Not Completed" : (state === "SLOW" ? "Still Confirming" : "Confirming Your Payment"));
+    var color = state === "COMPLETED" ? "#15803d" : (state === "FAILED" ? "#dc2626" : "#5f259f");
+    var amt = r && r.amountINR ? "₹" + Number(r.amountINR).toLocaleString("en-IN") : (isFee || isCustom ? "" : "₹400");
+    var msg = state === "COMPLETED"
+      ? (isCustom ? "Thank you! Your payment" + (amt ? " of <b>" + amt + "</b>" : "") + " is received. Our team has been informed automatically and will update your record." : isFee ? "Thank you! Your tuition fee is received. Your coordinator and the Director have been informed automatically."
+               : "Thank you! Your ₹400 tutor registration is paid" + (r && r.validUntil ? " and valid till <b>" + esc2(r.validUntil) + "</b>" : "") + ". Next step: email your 4 verification documents to <b>hometuition34@gmail.com</b>.")
+      : (state === "FAILED" ? "The payment did not go through and no money was taken by us. You can try again whenever you are ready."
+      : (state === "SLOW" ? "PhonePe is taking a little longer. If money was deducted, your " + (isFee || isCustom ? "payment record" : "profile") + " updates automatically within a few minutes. You can also WhatsApp your screenshot to <b>+91 99199 91185</b>."
+      : "Please wait a few seconds and keep this page open."));
+    var rows = '<div style="display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px dashed #e2e8f0;"><span style="color:#64748b;">Payment for</span><b>' + (isCustom ? esc2((r && r.purpose) || "PhonePe Payment") : (isFee ? "Tuition Fee (1st month)" : "Tutor Registration / Renewal")) + "</b></div>" +
+      (amt ? '<div style="display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px dashed #e2e8f0;"><span style="color:#64748b;">Amount</span><b>' + amt + "</b></div>" : "") +
+      '<div style="display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px dashed #e2e8f0;"><span style="color:#64748b;">Paid via</span><b>PhonePe Secure Checkout</b></div>' +
+      '<div style="display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px dashed #e2e8f0;"><span style="color:#64748b;">Reference</span><b style="font-size:12px;word-break:break-all;text-align:right;">' + esc2(order) + "</b></div>" +
+      '<div style="display:flex;justify-content:space-between;gap:8px;padding:7px 0;"><span style="color:#64748b;">Date</span><b>' + fmtDate(started) + "</b></div>";
+    var btn = function (attr, bg, fg, label, border) { return '<button type="button" ' + attr + ' style="width:100%;padding:12px;border:' + (border || "0") + ';background:' + bg + ';color:' + fg + ';border-radius:10px;font-size:14.5px;font-weight:800;cursor:pointer;margin-top:8px;">' + label + "</button>"; };
+    var actions = "";
+    if (state === "COMPLETED") {
+      actions = (isCustom ? "" : isFee ? btn("data-pp-parent", "#5f259f", "#fff", "🏡 Open Parent Portal") : btn("data-pp-docs", "#5f259f", "#fff", "📧 Email My 4 Documents")) + btn("data-pp-home", "#fff", "#0f172a", "Go to Home Page", "1px solid #cbd5e1");
+    } else if (state === "FAILED") {
+      actions = btn("data-pp-again", "#5f259f", "#fff", "🔁 Try Again") + btn("data-pp-home", "#fff", "#0f172a", "Go to Home Page", "1px solid #cbd5e1");
+    } else if (state === "SLOW") {
+      actions = '<a href="https://wa.me/919919991185" target="_blank" rel="noopener" style="display:block;text-align:center;padding:12px;background:#15803d;color:#fff;border-radius:10px;font-weight:800;text-decoration:none;margin-top:8px;">💬 WhatsApp Us</a>' + btn("data-pp-home", "#fff", "#0f172a", "Go to Home Page", "1px solid #cbd5e1");
+    }
+    pg.innerHTML = '<div style="max-width:440px;margin:0 auto;padding:22px 16px 40px;">' +
+      '<div style="display:flex;align-items:center;gap:10px;margin-bottom:18px;"><span style="width:38px;height:38px;border-radius:10px;background:#1d4ed8;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:18px;">A</span><div><b style="font-size:15.5px;color:#0f172a;">Alenn Tuition Bureau</b><div style="font-size:11.5px;color:#64748b;font-weight:700;">Payment Status</div></div></div>' +
+      '<div style="background:#fff;border-radius:18px;box-shadow:0 12px 34px rgba(15,23,42,.10);padding:22px 18px;text-align:center;">' +
+      '<div style="font-size:46px;line-height:1;margin-bottom:8px;' + (state === "PENDING" ? "animation:ppPulse 1.2s ease-in-out infinite;" : "") + '">' + icon + "</div>" +
+      '<div style="font-size:20px;font-weight:900;color:' + color + ';margin-bottom:6px;">' + title + "</div>" +
+      '<div style="font-size:13.5px;color:#475569;line-height:1.55;">' + msg + "</div>" +
+      '<div style="text-align:left;margin:16px 0 4px;padding:12px 14px;background:#f8fafc;border-radius:12px;">' + steps(state === "SLOW" ? "PENDING" : state) + "</div>" +
+      '<div style="text-align:left;font-size:13px;margin-top:10px;">' + rows + "</div>" +
+      actions + "</div>" +
+      '<p style="text-align:center;font-size:11.5px;color:#94a3b8;margin-top:14px;">🔒 Payments are processed securely by PhonePe. Need help? Call / WhatsApp +91 99199 91185</p></div>';
+    var q = function (sel, fn) { var el = pg.querySelector(sel); if (el) el.onclick = fn; };
+    q("[data-pp-home]", function () { closePage(false); });
+    q("[data-pp-parent]", function () { closePage(true); });
+    q("[data-pp-docs]", function () { location.href = "mailto:hometuition34@gmail.com?subject=" + encodeURIComponent("Tutor Verification Documents"); });
+    q("[data-pp-again]", function () { if (isFee) { closePage(true); } else if (isCustom) { closePage(false); try { customPhonePePay(); } catch (e) {} } else { closePage(false); try { tutorPhonePePay(); } catch (e) {} } });
+  }
+  render("PENDING", null);
   var tries = 0;
   function poll() {
     tries++;
     postToBackend({ action: "phonepeOrderStatus", order: order }).then(function (r) {
-      if (r && r.status === "ok" && r.state === "COMPLETED") {
-        card("✅", "Payment received!", "Your ₹400 tutor registration is paid" + (r.validUntil ? " and valid till <b>" + String(r.validUntil).replace(/[<>&]/g, "") + "</b>" : "") + ". Next step: email your 4 verification documents to <b>hometuition34@gmail.com</b>.", closeBtn);
-      } else if (r && r.status === "ok" && r.state === "FAILED") {
-        card("❌", "Payment not completed", "The payment did not go through. You can try again whenever you are ready.", '<button type="button" data-ppagain style="width:100%;padding:11px;border:0;background:#7e22ce;color:#fff;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;margin-bottom:8px;">Try again</button><button type="button" data-ppx style="width:100%;padding:10px;border:1px solid #cbd5e1;background:#fff;border-radius:8px;font-size:13.5px;cursor:pointer;">Close</button>');
-      } else if (tries < 10) {
-        setTimeout(poll, 3000);
-      } else {
-        card("🕒", "Still confirming", "If money was deducted, your profile will be updated automatically within a few minutes. You can also WhatsApp your payment screenshot to <b>+91 99199 91185</b>.", closeBtn);
-      }
-    });
+      if (r && r.status === "ok" && r.state === "COMPLETED") render("COMPLETED", r);
+      else if (r && r.status === "ok" && r.state === "FAILED") render("FAILED", r);
+      else if (tries < 10) setTimeout(poll, 3000);
+      else render("SLOW", r);
+    }).catch(function () { if (tries < 10) setTimeout(poll, 3000); else render("SLOW", null); });
   }
   poll();
 })();
@@ -10887,6 +11366,121 @@ initGoogleSignIn();
 if(!f||!("IntersectionObserver" in window))return;
 new IntersectionObserver(function(es){es.forEach(function(e){if(bar)bar.classList.toggle("bb-hide",e.isIntersecting);});},{threshold:0.05}).observe(f);
 if(tt){var chk=function(){var end=document.documentElement.scrollHeight-(window.scrollY+window.innerHeight);tt.classList.toggle("at-foot",end<70);};window.addEventListener("scroll",chk,{passive:true});chk();}})();
+</script>
+<script>
+/* ===== Display-only date order: shows 2026-12-10 as 10-12-2026 on screen. Stored data, forms and messages are NOT changed. ===== */
+(function () {
+  var RX = /(^|[^\w\-\/.:])(20\d{2})-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])(?![\d\-\/])/g;
+  var SKIP = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, INPUT: 1, SELECT: 1, OPTION: 1, NOSCRIPT: 1, CODE: 0 };
+  var busy = false;
+  function fixText(node) {
+    var v = node.nodeValue;
+    if (!v || v.length < 10 || v.indexOf("-") === -1) return;
+    var out = v.replace(RX, function (m, pre, y, mo, d) { return pre + d + "-" + mo + "-" + y; });
+    if (out !== v) node.nodeValue = out;
+  }
+  function walk(root) {
+    if (!root) return;
+    if (root.nodeType === 3) { var pe = root.parentNode; if (pe && !SKIP[pe.nodeName]) fixText(root); return; }
+    if (root.nodeType !== 1 || SKIP[root.nodeName]) return;
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        var p = n.parentNode;
+        while (p && p !== root.parentNode) { if (SKIP[p.nodeName]) return NodeFilter.FILTER_REJECT; p = p.parentNode; }
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var n; while ((n = w.nextNode())) fixText(n);
+  }
+  var queue = [], scheduled = false;
+  function flush() {
+    scheduled = false; busy = true;
+    try { var q = queue; queue = []; for (var i = 0; i < q.length; i++) { if (q[i].isConnected !== false) walk(q[i]); } } catch (e) {}
+    busy = false;
+  }
+  function enqueue(n) { queue.push(n); if (!scheduled) { scheduled = true; (window.requestAnimationFrame || setTimeout)(flush); } }
+  try {
+    walk(document.body);
+    new MutationObserver(function (muts) {
+      if (busy) return;
+      for (var i = 0; i < muts.length; i++) {
+        var m = muts[i];
+        if (m.type === "characterData") enqueue(m.target);
+        else for (var j = 0; j < m.addedNodes.length; j++) enqueue(m.addedNodes[j]);
+      }
+    }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  } catch (e) {}
+})();
+</script>
+
+<script>
+/* ===== Form helper: progress bar + green tick / inline error (display only; form logic unchanged) ===== */
+(function () {
+  function reqFields(f) { return Array.prototype.filter.call(f.querySelectorAll("input[required],select[required],textarea[required]"), function (x) { return x.type !== "hidden" && !x.disabled; }); }
+  function update(f) {
+    var box = document.querySelector('.fm-progress[data-form="' + f.id + '"]'); if (!box) return;
+    var all = reqFields(f), ok = all.filter(function (x) { return x.type === "checkbox" ? x.checked : (String(x.value || "").trim() !== "" && x.validity.valid); });
+    var pct = all.length ? Math.round(ok.length * 100 / all.length) : 0;
+    box.querySelector(".fm-bar span").style.width = pct + "%";
+    box.querySelector("small").textContent = pct >= 100 ? "✅ All required details filled — ready to submit!" : (ok.length + " of " + all.length + " required details filled");
+  }
+  function showErr(x) {
+    var holder = x.closest(".field") || x.parentNode; if (!holder) return;
+    var e = holder.querySelector(":scope > .fm-err");
+    var bad = x.classList.contains("touched") && !x.validity.valid && x.type !== "checkbox";
+    if (bad) { if (!e) { e = document.createElement("div"); e.className = "fm-err"; holder.appendChild(e); } e.textContent = "⚠ " + (String(x.value || "").trim() ? (x.validationMessage || "Please check this field.") : "This field is required."); }
+    else if (e) e.remove();
+  }
+  ["inquiryForm", "tutorForm"].forEach(function (id) {
+    var f = document.getElementById(id); if (!f) return;
+    f.addEventListener("input", function (ev) { var x = ev.target; if (x.classList && x.classList.contains("touched")) showErr(x); update(f); });
+    f.addEventListener("change", function (ev) { var x = ev.target; if (x.matches && x.matches("input,select,textarea")) { x.classList.add("touched"); showErr(x); } update(f); });
+    f.addEventListener("focusout", function (ev) { var x = ev.target; if (x.matches && x.matches("input:not([type=hidden]),select,textarea") && String(x.value || "").trim() !== "") { x.classList.add("touched"); showErr(x); } update(f); });
+    f.addEventListener("invalid", function (ev) { var x = ev.target; x.classList.add("touched"); showErr(x); var d = x.closest("details"); if (d) d.open = true; }, true);
+    setInterval(function () { if (f.offsetParent !== null) update(f); }, 1500);
+    update(f);
+  });
+})();
+</script>
+
+<script>
+/* ===== Home FAQ: topics, search, show-all & one-open-at-a-time (all Q&A text stays in the page for SEO) ===== */
+(function () {
+  var list = document.getElementById("homeFaqList"); if (!list) return;
+  var items = Array.prototype.slice.call(list.querySelectorAll(".faq-item"));
+  var cat = "all", expanded = false;
+  items.forEach(function (d, i) { if (i >= 6) d.classList.add("faq-extra"); });
+  function apply() {
+    var q = String((document.getElementById("faqSearch") || {}).value || "").trim().toLowerCase();
+    var filtering = q !== "" || cat !== "all";
+    list.classList.toggle("collapsed", !filtering && !expanded);
+    var shown = 0;
+    items.forEach(function (d) {
+      var okCat = cat === "all" || d.getAttribute("data-faq-cat") === cat;
+      var okQ = !q || d.textContent.toLowerCase().indexOf(q) !== -1;
+      d.style.display = okCat && okQ ? "" : "none";
+      if (okCat && okQ) shown++;
+    });
+    var none = document.getElementById("faqNoMatch"); if (none) none.style.display = shown ? "none" : "block";
+    var more = document.getElementById("faqMoreBtn");
+    if (more) { more.style.display = filtering ? "none" : ""; more.textContent = expanded ? "➖ Show fewer FAQs" : "➕ Show all " + items.length + " FAQs"; }
+  }
+  window.setFaqCat = function (btn) {
+    cat = btn.getAttribute("data-cat") || "all";
+    Array.prototype.forEach.call(document.querySelectorAll(".faq-chip"), function (b) { b.classList.toggle("active", b === btn); b.setAttribute("aria-selected", String(b === btn)); });
+    apply();
+  };
+  window.filterHomeFaq = apply;
+  window.toggleAllFaq = function () { expanded = !expanded; apply(); if (!expanded) list.scrollIntoView({ behavior: "smooth", block: "start" }); };
+  apply();
+})();
+/* One answer open at a time inside each FAQ group */
+document.addEventListener("toggle", function (e) {
+  var d = e.target;
+  if (!d || !d.classList || !d.classList.contains("faq-item") || !d.open) return;
+  var parent = d.parentNode; if (!parent) return;
+  Array.prototype.forEach.call(parent.querySelectorAll(":scope > .faq-item[open]"), function (o) { if (o !== d) o.open = false; });
+}, true);
 </script>
 </body>
 </html>

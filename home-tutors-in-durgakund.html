@@ -884,6 +884,10 @@
           </datalist>
         </div>
         <div class="form-group">
+          <label class="form-label" for="homeAddress">Full Home Address (House No., Gali, Colony, Landmark) *</label>
+          <textarea id="homeAddress" class="form-control" rows="2" style="font-family:inherit;resize:vertical;" maxlength="300" placeholder="e.g. H.No. 12, Gali 3, near Shiv Mandir" required></textarea>
+        </div>
+        <div class="form-group">
           <label class="form-label" for="studentClass">Class, Board or Exam *</label>
           <select id="studentClass" class="form-control" required>
             <option value="">Select class, board, or exam</option>
@@ -899,6 +903,10 @@
             <option>BHU / CUET (UG &amp; PG) / CHS Entrance</option>
             <option>UPSC / UPPSC / 1D-2D Govt Exams / French</option>
           </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="exactClass">Exact Class *</label>
+          <input type="text" id="exactClass" class="form-control" maxlength="60" placeholder="e.g. Class 3, Class 7, Class 11, Dropper" required />
         </div>
         <div class="form-group">
           <label class="form-label" for="subjectsNeeded">Subjects &amp; Tutor Preference *</label>
@@ -1058,6 +1066,12 @@
       if (!name) { msg.style.color = "#dc2626"; msg.textContent = "Please enter parent or student name."; return; }
       if (phone.length !== 10) { msg.style.color = "#dc2626"; msg.textContent = "Please enter a valid 10-digit mobile number."; return; }
       if (!classExam) { msg.style.color = "#dc2626"; msg.textContent = "Please select a class, board, or exam."; return; }
+      var exactCls = String((document.getElementById("exactClass") || {}).value || "").trim();
+      var homeAddr = String((document.getElementById("homeAddress") || {}).value || "").replace(/\s+/g, " ").trim();
+      if (!exactCls) { msg.style.color = "#dc2626"; msg.textContent = "Please write the exact class (e.g. Class 3, Class 7, Dropper)."; return; }
+      if (/Class 1 to 5/i.test(classExam) && !/\b[1-5]\b/.test(exactCls)) { msg.style.color = "#dc2626"; msg.textContent = "Please write the exact class: 1, 2, 3, 4 or 5."; return; }
+      if (/Class 6 to 8/i.test(classExam) && !/\b[6-8]\b/.test(exactCls)) { msg.style.color = "#dc2626"; msg.textContent = "Please write the exact class: 6, 7 or 8."; return; }
+      if (homeAddr.length < 10) { msg.style.color = "#dc2626"; msg.textContent = "Please write your full home address (house no., colony, landmark)."; return; }
       if (consent && !consent.checked) { msg.style.color = "#dc2626"; msg.textContent = "Please accept the Free Demo Policy checkbox to proceed."; return; }
       var colony = String(document.getElementById("parentColony").value || "").trim();
       var today = new Date().toISOString().slice(0, 10);
@@ -1069,6 +1083,8 @@
         phone: phone,
         parentEmail: String(document.getElementById("parentEmail").value || "").trim().toLowerCase(),
         classExam: classExam,
+        specificClass: exactCls,
+        address: homeAddr,
         subjects: String(document.getElementById("subjectsNeeded").value || "").trim(),
         area: colony ? (AREA_NAME + ", " + colony) : AREA_NAME,
         mode: String(document.getElementById("studyMode").value || "").trim(),

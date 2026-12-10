@@ -1279,6 +1279,8 @@ html{scroll-behavior:smooth}
               <label for="tutArea">Your Base Locality in Varanasi <span class="req">*</span></label>
               <input id="tutArea" class="input" required autocomplete="off" placeholder="🔍 Search Varanasi locality (e.g., Lanka, Shivpur, Sigra)..." onfocus="openLocDrop('tutArea','tutLocDrop')" oninput="filterLocDrop('tutArea','tutLocDrop')" />
               <div id="tutLocDrop" class="loc-drop"></div>
+              <label for="tutAddress" style="margin-top:8px;">Full Home Address <span class="req">*</span></label>
+              <input id="tutAddress" class="input" required maxlength="300" autocomplete="street-address" placeholder="House No., Gali, Colony, Landmark" />
             </div>
             <div class="field">
               <label for="tutVehicle">Conveyance &amp; Preferred Mode <span class="req">*</span></label>
@@ -1320,20 +1322,45 @@ html{scroll-behavior:smooth}
   <section id="paymentHub" class="section-anchor portal-section">
     <div class="form-highlight-card">
       <div style="text-align:center;">
-        <span class="badge b-amber">🔒 100% SECURE PAYMENTS • RAZORPAY • PHONEPE • PAYTM • GPAY</span>
+        <span class="badge b-amber">🔒 100% SECURE PAYMENTS • PHONEPE • RAZORPAY • PAYTM • GPAY</span>
         <h3 style="margin:10px 0 6px;font-size:23px;color:var(--navy);">Pay Registration, Renewal, Commission or Tuition Fee Online</h3>
-        <p style="font-size:14px;color:var(--muted);max-width:720px;margin:0 auto;">Switch between <b>Razorpay</b> (Cards, NetBanking, UPI) or <b>0% Fee Direct UPI QR</b> (PhonePe, Paytm, GPay). Send payment screenshot on WhatsApp <b>+91 99199 91185</b> for instant official digital receipt.</p>
+        <p style="font-size:14px;color:var(--muted);max-width:720px;margin:0 auto;">Pay first with <b>PhonePe Secure Checkout</b> (UPI, Cards, NetBanking — confirmed automatically). Backups: <b>Razorpay</b> or <b>0% Fee Direct UPI QR</b> (Paytm, GPay). Send payment screenshot on WhatsApp <b>+91 99199 91185</b> for instant official digital receipt.</p>
       </div>
 
       <div class="pay-tabs" role="tablist">
-        <button type="button" role="tab" aria-selected="true" class="pay-tab active" id="ptab-razorpay" onclick="switchPayTab('razorpay')">💳 Razorpay</button>
-        <button type="button" role="tab" aria-selected="false" class="pay-tab" id="ptab-phonepe" onclick="switchPayTab('phonepe')">🟣 PhonePe UPI</button>
+        <button type="button" role="tab" aria-selected="true" class="pay-tab active" id="ptab-phonepe" onclick="switchPayTab('phonepe')">🟣 PhonePe</button>
+        <button type="button" role="tab" aria-selected="false" class="pay-tab" id="ptab-razorpay" onclick="switchPayTab('razorpay')">💳 Razorpay</button>
         <button type="button" role="tab" aria-selected="false" class="pay-tab" id="ptab-paytm" onclick="switchPayTab('paytm')">🔵 Paytm UPI</button>
         <button type="button" role="tab" aria-selected="false" class="pay-tab" id="ptab-gpay" onclick="switchPayTab('gpay')">🟢 Google Pay</button>
       </div>
 
+      <!-- PhonePe Secure Checkout Panel (priority) -->
+      <div id="pay-phonepe">
+        <div class="grid-2 grid-2-stack">
+          <div class="card" style="margin:0;background:#faf5ff;border-color:#d8b4fe;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <strong>🎓 Tutor Registration / Renewal</strong>
+              <span class="badge b-blue">₹400 / Year</span>
+            </div>
+            <p style="font-size:13px;color:var(--muted);margin:10px 0 14px;">Pay ₹400 on PhonePe's secure checkout (UPI, Cards, NetBanking). Your profile is marked <b>Paid</b> automatically with 1-year validity — no screenshot needed.</p>
+            <a class="btn" style="background:#5f259f;color:#fff;" href="https://rzp.io/rzp/p2sxIIE" target="_blank" rel="noopener" onclick="return payTutorRegPhonePe(event,this)">🟣 Pay ₹400 Now via PhonePe</a>
+          </div>
+          <div class="card" style="margin:0;background:#f8fafc;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <strong>📘 Parents: First-Month Tuition Fee</strong>
+              <span class="badge b-green">Confirmed Fee</span>
+            </div>
+            <p style="font-size:13px;color:var(--muted);margin:10px 0 14px;">Once your coordinator confirms the fee, open your Parent Portal — a <b>Pay via PhonePe</b> button with the exact amount appears there. For 50% commission or any other amount, use Razorpay.</p>
+            <div style="display:grid;gap:8px;">
+              <a class="btn" style="background:#5f259f;color:#fff;" href="https://mytuitiontutor.com/#parent-portal" target="_blank" rel="noopener">🏡 Open Parent Portal &amp; Pay</a>
+              <button type="button" class="btn btn-navy" onclick="switchPayTab('razorpay')">💳 Commission / Other Amount (Razorpay)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- Razorpay Panel -->
-      <div id="pay-razorpay">
+      <div id="pay-razorpay" class="hidden">
         <div class="grid-2 grid-2-stack">
           <div class="card" style="margin:0;background:#f8fafc;">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
@@ -1380,14 +1407,14 @@ html{scroll-behavior:smooth}
         </div>
 
         <div style="text-align:center;background:#f8fafc;border:1px solid var(--border);border-radius:16px;padding:20px;">
-          <span id="upiAppLabel" class="badge b-blue" style="margin-bottom:12px;">PhonePe UPI • 0% Convenience Fee</span>
+          <span id="upiAppLabel" class="badge b-blue" style="margin-bottom:12px;">🔵 Paytm UPI • 0% Convenience Fee</span>
           <div>
             <img id="upiQrImg" alt="Alenn Tuition Bureau UPI QR Code" style="width:215px;height:215px;border-radius:14px;border:1px solid var(--border);background:#fff;padding:6px;" />
           </div>
           <h4 id="upiPayTitle" style="font-size:21px;margin:12px 0 3px;color:var(--navy);">Pay ₹400</h4>
           <p style="font-size:13px;color:var(--muted);">Verified Account: <b>RAJNISH DHAR DWIVEDI</b></p>
           <div style="margin:12px auto;max-width:350px;background:#fff;border:1px solid var(--border);border-radius:11px;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <code id="upiIdText" style="font-size:14px;font-weight:800;color:var(--navy);">8953969739-2@ybl</code>
+            <code id="upiIdText" style="font-size:14px;font-weight:800;color:var(--navy);">8953969739@ptsbi</code>
             <button type="button" class="btn btn-outline btn-sm" onclick="copyUpiId()">Copy UPI ID</button>
           </div>
           <a id="upiDeepLink" class="btn btn-primary" style="max-width:350px;margin:8px auto 0;" href="#">⚡ Open UPI App &amp; Pay Now</a>
@@ -1628,6 +1655,8 @@ html{scroll-behavior:smooth}
                 <option>Drawing, Art &amp; Craft</option>
                 <option>Yoga, Chess &amp; Public Speaking</option>
               </select>
+              <label for="inqExactClass" style="margin-top:8px;">Exact Class <span class="req">*</span></label>
+              <input id="inqExactClass" class="input" required maxlength="60" placeholder="e.g. Class 3, Class 7, Class 11, Dropper" />
             </div>
             <div class="field">
               <label for="inqBoard">Board / Medium <span class="req">*</span></label>
@@ -1662,6 +1691,10 @@ html{scroll-behavior:smooth}
             <label for="inqArea">Locality / Area in Varanasi <span class="req">*</span></label>
             <input id="inqArea" class="input" required autocomplete="off" placeholder="🔍 Search any of 150+ Varanasi areas (e.g., Lanka, Shivpur, Lohta)..." onfocus="openLocDrop('inqArea','inqLocDrop')" oninput="filterLocDrop('inqArea','inqLocDrop')" />
             <div id="inqLocDrop" class="loc-drop"></div>
+          </div>
+          <div class="field">
+            <label for="inqAddress">Full Home Address <span class="req">*</span></label>
+            <input id="inqAddress" class="input" required maxlength="300" autocomplete="street-address" placeholder="House No., Gali, Colony, Landmark" />
           </div>
 
           <div class="grid-2 grid-2-stack">
@@ -1756,7 +1789,8 @@ QUICK_SEARCH_INDEX.push(
 { label: 'Dance, Music, Art, Yoga & Chess Teachers', keywords: 'dance music singing guitar keyboard tabla drawing art craft yoga chess activities hobby', meta: 'Activities', action: () => { filterSubjects('activities'); scrollToId('subjectsSection'); } },
 { label: 'Tutor Fee for Class, Subject and Mode', keywords: 'fee fees price class subject maths physics home online group estimate', meta: 'Fee Estimator', action: () => scrollToId('feeEstimator') }
 );
-const UPI_ID = '8953969739-2@ybl';
+const UPI_IDS = { paytm: '8953969739@ptsbi', gpay: 'drajnishdhar-2@okhdfcbank' };
+let UPI_ID = UPI_IDS.paytm;
 const UPI_NAME = 'RAJNISH DHAR DWIVEDI';
 const WHATSAPP_NUM = '919919991185';
 // ---- Secure CRM sync (only the 2 public backend actions: addLead / addTutor; no secrets in this page) ----
@@ -1794,6 +1828,32 @@ function payTutorRegFresh(ev, anchor) {
   return false;
 }
 
+function payTutorRegPhonePe(ev, anchor) {
+  ev.preventDefault();
+  const run = function (phone) {
+    const w = window.open('', '_blank');
+    const go = function (u) { if (w) { w.location.href = u; } else { window.location.href = u; } };
+    const fail = function (m) {
+      if (w) { try { w.close(); } catch (e) {} }
+      try { showToast(m); } catch (e) {}
+      try { switchPayTab('razorpay'); } catch (e) {}
+    };
+    try { showToast('⏳ Opening PhonePe secure checkout...'); } catch (e) {}
+    const attempt = function (n) {
+      crmPost('createPhonePeOrder', { phone: phone, kind: 'tutorReg' }).then(function (r) {
+        if (r && r.status === 'ok' && r.dynamic && /^https:\/\//.test(r.url || '')) { go(r.url); return; }
+        if (r && r.code === 'TUTOR_NOT_FOUND' && n < 3) { setTimeout(function () { attempt(n + 1); }, 3000); return; }
+        if (r && r.code === 'TUTOR_NOT_FOUND') { fail('⚠ No registration found for this number. Please register first, or use Razorpay.'); return; }
+        fail('⚠ PhonePe is not available right now. Please use the Razorpay option.');
+      }).catch(function () { fail('⚠ PhonePe is not available right now. Please use the Razorpay option.'); });
+    };
+    attempt(1);
+  };
+  const typed = crmDigits10((document.getElementById('tutPhone') || {}).value || '');
+  if (typed.length === 10) run(typed); else askPayPhone_(run);
+  return false;
+}
+
 function askPayPhone_(onDone) {
   var old = document.getElementById("payPhoneOv"); if (old) old.remove();
   var ov = document.createElement("div"); ov.id = "payPhoneOv";
@@ -1819,7 +1879,7 @@ function askPayPhone_(onDone) {
   ov.addEventListener("click", function (e) { if (e.target === ov) close(); });
 }
 
-let currentPayApp = 'razorpay';
+let currentPayApp = 'phonepe';
 let currentZoneFilter = 'all';
  
 function showToast(msg) {
@@ -2112,20 +2172,27 @@ return String(str).replace(/[&<>"']/g, s => ({ '&':'&amp;','<':'&lt;','>':'&gt;'
  
 function switchPayTab(tab) {
 currentPayApp = tab;
-['razorpay', 'phonepe', 'paytm', 'gpay'].forEach(t => {
+['phonepe', 'razorpay', 'paytm', 'gpay'].forEach(t => {
 const btn = document.getElementById('ptab-' + t);
 if (btn) { btn.classList.toggle('active', t === tab); btn.setAttribute('aria-selected', String(t === tab)); }
 });
+const ppPanel = document.getElementById('pay-phonepe');
 const rzpPanel = document.getElementById('pay-razorpay');
 const upiPanel = document.getElementById('pay-upi');
-if (tab === 'razorpay') {
+if (ppPanel) ppPanel.classList.toggle('hidden', tab !== 'phonepe');
+if (tab === 'phonepe') {
+rzpPanel.classList.add('hidden');
+upiPanel.classList.add('hidden');
+} else if (tab === 'razorpay') {
 rzpPanel.classList.remove('hidden');
 upiPanel.classList.add('hidden');
 } else {
 rzpPanel.classList.add('hidden');
 upiPanel.classList.remove('hidden');
+UPI_ID = UPI_IDS[tab] || UPI_IDS.paytm;
+const idEl = document.getElementById('upiIdText');
+if (idEl) idEl.textContent = UPI_ID;
 const labels = {
-phonepe: '🟣 PhonePe UPI • 0% Convenience Fee',
 paytm: '🔵 Paytm UPI • 0% Convenience Fee',
 gpay: '🟢 Google Pay (GPay) UPI • 0% Convenience Fee'
 };
@@ -2206,6 +2273,13 @@ showToast('⚠ Please enter a valid 10-digit mobile / WhatsApp number.');
 document.getElementById('inqPhone').focus();
 return;
 }
+const exactCls = (document.getElementById('inqExactClass') || {}).value ? document.getElementById('inqExactClass').value.trim() : '';
+const homeAddr = (document.getElementById('inqAddress') || {}).value ? document.getElementById('inqAddress').value.replace(/\s+/g, ' ').trim() : '';
+const clsSel = document.getElementById('inqClass').value;
+if (!exactCls) { showToast('⚠ Please write the exact class (e.g. Class 3, Class 7, Dropper).'); document.getElementById('inqExactClass').focus(); return; }
+if (/Nursery to Class 5/i.test(clsSel) && !/\b[1-5]\b|nursery|lkg|ukg/i.test(exactCls)) { showToast('⚠ Please write the exact class: Nursery, LKG, UKG or 1–5.'); document.getElementById('inqExactClass').focus(); return; }
+if (/Class 6 to 8/i.test(clsSel) && !/\b[6-8]\b/.test(exactCls)) { showToast('⚠ Please write the exact class: 6, 7 or 8.'); document.getElementById('inqExactClass').focus(); return; }
+if (homeAddr.length < 10) { showToast('⚠ Please write your full home address (house no., colony, landmark).'); document.getElementById('inqAddress').focus(); return; }
 const leadId = 'LD-' + String(Date.now());
 const data = {
 source: document.getElementById('inqSource').value,
@@ -2246,6 +2320,8 @@ name: data.name,
 phone: crmDigits10(data.phone),
 parentEmail: data.email || '',
 classExam: data.cls,
+specificClass: exactCls,
+address: homeAddr,
 board: data.board,
 subjects: data.subjects,
 area: data.area,
@@ -2272,6 +2348,8 @@ showToast('⚠ Please enter a valid 10-digit mobile number.');
 document.getElementById('tutPhone').focus();
 return;
 }
+const tutAddr = (document.getElementById('tutAddress') || {}).value ? document.getElementById('tutAddress').value.replace(/\s+/g, ' ').trim() : '';
+if (tutAddr.length < 10) { showToast('⚠ Please write your full home address (house no., colony, landmark).'); document.getElementById('tutAddress').focus(); return; }
 const tutorId = 'TUT-' + String(Date.now());
 const t = {
 name: document.getElementById('tutName').value.trim(),
@@ -2311,6 +2389,7 @@ experience: t.exp,
 classes: t.classes,
 subjects: t.subjects,
 area: t.area,
+address: tutAddr,
 vehicle: t.vehicle,
 policyAccepted: 'Yes (₹400 Non-Refundable Reg/Renew + 50% 1st Month Comm + 3-Rejection Termination)'
 }).then(res => {

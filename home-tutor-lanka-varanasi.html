@@ -833,6 +833,7 @@ footer a:hover { text-decoration: underline; }
         <option value="Karaundi / Mahamanapuri"></option>
       </datalist>
       <span class="field-hint">Select from the dropdown or type your exact street, apartment, or colony name.</span>
+      <input id="alAddress" required maxlength="300" placeholder="Full home address * (House No., Gali, Colony, Landmark)" autocomplete="street-address" />
 
       <select id="alClass" required>
         <option value="">Select class, board, or exam</option>
@@ -848,6 +849,8 @@ footer a:hover { text-decoration: underline; }
         <option>BHU / CUET (UG &amp; PG) / CHS Entrance</option>
         <option>UPSC / UPPSC Civil Services Mentoring</option>
       </select>
+
+      <input id="alExactClass" required maxlength="60" placeholder="Exact class * (e.g. Class 3, Class 7, Class 11, Dropper)" />
 
       <input id="alSubjects" placeholder="Subjects needed (e.g. Physics, Maths, Accountancy, All Subjects)" />
 
@@ -913,6 +916,12 @@ footer a:hover { text-decoration: underline; }
     if(phone.length>10) phone=phone.slice(-10);
     if(phone.length!==10){msg.style.color="#dc2626";msg.textContent="Please enter a valid 10-digit mobile number.";return;}
     if(!classExam){msg.style.color="#dc2626";msg.textContent="Please select a class, board, or exam.";return;}
+    var exactCls=String((document.getElementById("alExactClass")||{}).value||"").trim();
+    var homeAddr=String((document.getElementById("alAddress")||{}).value||"").replace(/\s+/g," ").trim();
+    if(!exactCls){msg.style.color="#dc2626";msg.textContent="Please write the exact class (e.g. Class 3, Class 7, Dropper).";return;}
+    if(/Class 1 to 5/i.test(classExam) && !/\b[1-5]\b/.test(exactCls)){msg.style.color="#dc2626";msg.textContent="Please write the exact class: 1, 2, 3, 4 or 5.";return;}
+    if(/Class 6 to 8/i.test(classExam) && !/\b[6-8]\b/.test(exactCls)){msg.style.color="#dc2626";msg.textContent="Please write the exact class: 6, 7 or 8.";return;}
+    if(homeAddr.length<10){msg.style.color="#dc2626";msg.textContent="Please write your full home address (house no., colony, landmark).";return;}
     if(policy && !policy.checked){msg.style.color="#dc2626";msg.textContent="Please accept the Free Demo Policy checkbox to proceed.";return;}
 
     var locality=String((document.getElementById("alLocality")||{}).value||"").trim();
@@ -930,6 +939,8 @@ footer a:hover { text-decoration: underline; }
       phone:phone,
       parentEmail:String((document.getElementById("alEmail")||{}).value||"").trim().toLowerCase(),
       classExam:classExam,
+      specificClass:exactCls,
+      address:homeAddr,
       subjects:String((document.getElementById("alSubjects")||{}).value||"").trim(),
       area:areaValue,
       mode:String((document.getElementById("alMode")||{}).value||"").trim(),

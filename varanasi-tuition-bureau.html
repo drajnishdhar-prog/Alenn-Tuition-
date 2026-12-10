@@ -2754,6 +2754,8 @@
                 <div>
                   <label for="inTutCity" class="block text-xs font-bold text-slate-700 mb-1">City, State &amp; Locality *</label>
                   <input id="inTutCity" type="text" required placeholder="e.g. Varanasi (Lanka) / Delhi / Pune" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-700">
+                  <label for="inTutAddress" class="block text-xs font-bold text-slate-700 mb-1 mt-2">Full Home Address *</label>
+                  <input id="inTutAddress" type="text" required maxlength="300" placeholder="House No., Gali, Colony, Landmark" autocomplete="street-address" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-700">
                 </div>
                 <div>
                   <label for="inTutMode" class="block text-xs font-bold text-slate-700 mb-1">Preferred Teaching Mode *</label>
@@ -2811,7 +2813,7 @@
           </div>
           <p class="mt-2 text-sm text-slate-600 leading-relaxed">Once our coordinator confirms your tutor and demo, pay the agreed fee or the first-month placement commission here. Write your <b>Lead ID</b> in the payment note.</p>
           <a href="https://razorpay.me/@rajnishdhardwivedi" target="_blank" rel="noopener" class="mt-4 inline-flex w-full justify-center rounded-xl bg-slate-900 px-4 py-3 text-sm font-bold text-white hover:bg-slate-800">💳 Pay Tuition Fee via Razorpay</a>
-          <p class="mt-3 text-xs text-slate-500">UPI: <b>8953969739-2@ybl</b> (RAJNISH DHAR DWIVEDI)</p>
+          <p class="mt-3 text-xs text-slate-500">UPI (Paytm): <b>8953969739@ptsbi</b> (RAJNISH DHAR DWIVEDI)</p>
         </div>
         <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
           <div class="flex items-center justify-between gap-2 flex-wrap">
@@ -3073,6 +3075,8 @@
             <label for="inqArea" class="block text-xs font-bold text-slate-700 mb-1">Varanasi Colony / PIN *</label>
             <input id="inqArea" type="text" required autocomplete="off" placeholder="Type area or PIN (e.g. Susuwahi / 221011)" aria-controls="inqAreaList" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-700">
             <div id="inqAreaList" class="hidden mt-1 max-h-56 overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-lg text-sm" role="listbox"></div>
+            <label for="inqAddress" class="block text-xs font-bold text-slate-700 mb-1 mt-2">Full Home Address *</label>
+            <input id="inqAddress" type="text" required maxlength="300" placeholder="House No., Gali, Colony, Landmark" autocomplete="street-address" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-700">
           </div>
           <div>
             <label for="inqMode" class="block text-xs font-bold text-slate-700 mb-1">Preferred Learning Mode *</label>
@@ -3101,6 +3105,8 @@
               <option>Spoken English &amp; Personality</option>
               <option>Dance, Music, Art &amp; Activities</option>
             </select>
+            <label for="inqExactClass" class="block text-xs font-bold text-slate-700 mb-1 mt-2">Exact Class *</label>
+            <input id="inqExactClass" type="text" required maxlength="60" placeholder="e.g. Class 3, Class 7, Class 11, Dropper" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-700">
           </div>
           <div>
             <label for="inqBoard" class="block text-xs font-bold text-slate-700 mb-1">Board / Medium</label>
@@ -3233,6 +3239,8 @@
             <div>
               <label for="tutCity" class="block text-xs font-bold text-slate-700 mb-1">City, State &amp; Locality *</label>
               <input id="tutCity" type="text" required placeholder="e.g. Varanasi (Lanka) / Delhi / Pune" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-700">
+              <label for="tutAddress" class="block text-xs font-bold text-slate-700 mb-1 mt-2">Full Home Address *</label>
+              <input id="tutAddress" type="text" required maxlength="300" placeholder="House No., Gali, Colony, Landmark" autocomplete="street-address" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-700">
             </div>
             <div>
               <label for="tutMode" class="block text-xs font-bold text-slate-700 mb-1">Preferred Teaching Mode *</label>
@@ -5230,6 +5238,8 @@
             phone: crmDigits10(payload.phone),
             parentEmail: String(payload.email || "").trim().toLowerCase(),
             classExam: payload.grade || "",
+            specificClass: payload.exactClass || "",
+            address: payload.address || "",
             board: payload.board || "",
             subjects: payload.subject || "",
             area: payload.area || "",
@@ -5247,6 +5257,7 @@
             subjects: payload.subjects || "",
             classes: payload.selectedLead && payload.selectedLead !== "Direct Registration" ? payload.selectedLead : "",
             area: payload.city || payload.location || "",
+            address: payload.address || "",
             slots: payload.mode || "",
             feesRange: payload.rate || ""
           };
@@ -5876,6 +5887,12 @@
           $("inqPhone").focus();
           return;
         }
+        const exactCls = ($("inqExactClass") ? $("inqExactClass").value.trim() : "");
+        const homeAddr = ($("inqAddress") ? $("inqAddress").value.replace(/\s+/g, " ").trim() : "");
+        if (!exactCls) { showToast("Please write the exact class (e.g. Class 3, Class 7, Dropper)."); $("inqExactClass").focus(); return; }
+        if (/Classes 1–5/.test($("inqGrade").value) && !/\b[1-5]\b/.test(exactCls)) { showToast("Please write the exact class: 1, 2, 3, 4 or 5."); $("inqExactClass").focus(); return; }
+        if (/Classes 6–8/.test($("inqGrade").value) && !/\b[6-8]\b/.test(exactCls)) { showToast("Please write the exact class: 6, 7 or 8."); $("inqExactClass").focus(); return; }
+        if (homeAddr.length < 10) { showToast("Please write your full home address (house no., colony, landmark)."); $("inqAddress").focus(); return; }
         const leadId = "LD-" + String(Date.now());
         const lead = {
           leadId,
@@ -5885,6 +5902,8 @@
           area: $("inqArea").value.trim(),
           mode: $("inqMode").value,
           grade: $("inqGrade").value,
+          exactClass: exactCls,
+          address: homeAddr,
           board: $("inqBoard").value,
           subject: $("inqSubject").value.trim() || "General Inquiry",
           source: "varanasi-tuition-bureau.html",
@@ -6070,6 +6089,8 @@
           $(prefix + "Phone").focus();
           return;
         }
+        const tutAddr = ($(prefix + "Address") ? $(prefix + "Address").value.replace(/\s+/g, " ").trim() : "");
+        if (tutAddr.length < 10) { showToast("Please write your full home address (house no., colony, landmark)."); if ($(prefix + "Address")) $(prefix + "Address").focus(); return; }
         const tutId = "TUT-" + String(Date.now());
         const profile = {
           tutorId: tutId,
@@ -6078,6 +6099,7 @@
           phone: $(prefix + "Phone").value.trim(),
           city: $(prefix + "City").value.trim(),
           location: $(prefix + "City").value.trim(),
+          address: tutAddr,
           mode: $(prefix + "Mode").value,
           qualification: $(prefix + "Qual").value.trim(),
           rate: $(prefix + "Rate").value.trim() || "Negotiable",
