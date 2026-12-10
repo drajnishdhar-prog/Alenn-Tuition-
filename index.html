@@ -771,18 +771,40 @@ footer{padding-bottom:28px}
       <div style="text-align:center;">
         <span class="badge b-amber">🔒 100% SECURE PAYMENTS • RAZORPAY • PHONEPE • PAYTM • GPAY</span>
         <h3 style="margin:8px 0 6px;font-size:21px;">Pay Tuition, Registration or Renewal Fee Online</h3>
-        <p style="font-size:13px;color:var(--muted);">Choose Razorpay (Cards, NetBanking, UPI) or 0% fee UPI QR via PhonePe, Paytm, or Google Pay. Share screenshot on WhatsApp <b>+91 99199 91185</b> for instant digital receipt.</p>
+        <p style="font-size:13px;color:var(--muted);">Pay securely with PhonePe (UPI apps, Cards, NetBanking), Razorpay (Cards, NetBanking, UPI), or 0% fee UPI QR via Paytm or Google Pay. Share screenshot on WhatsApp <b>+91 99199 91185</b> for instant digital receipt.</p>
       </div>
 
       <div class="pay-tabs">
-        <button class="pay-tab active" id="ptab-razorpay" onclick="switchPayTab('razorpay')">💳 Razorpay</button>
-        <button class="pay-tab" id="ptab-phonepe" onclick="switchPayTab('phonepe')">🟣 PhonePe</button>
+        <button class="pay-tab active" id="ptab-phonepe" onclick="switchPayTab('phonepe')">🟣 PhonePe</button>
+        <button class="pay-tab" id="ptab-razorpay" onclick="switchPayTab('razorpay')">💳 Razorpay</button>
         <button class="pay-tab" id="ptab-paytm" onclick="switchPayTab('paytm')">🔵 Paytm</button>
         <button class="pay-tab" id="ptab-gpay" onclick="switchPayTab('gpay')">🟢 GPay</button>
       </div>
 
+      <!-- PhonePe Payment Gateway Panel (UPI apps, Cards, NetBanking on PhonePe's secure page) -->
+      <div id="pay-phonepe">
+        <div class="grid-2" style="grid-template-columns:repeat(auto-fit,minmax(250px,1fr));">
+          <div class="card" style="margin:0;background:#f8fafc;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <strong>🎓 Tutor Registration / Renewal</strong>
+              <span class="badge b-blue">₹400 / Year</span>
+            </div>
+            <p class="clamp2" style="font-size:12.5px;color:var(--muted);margin:8px 0 12px;">₹400 registration fee (valid 1 year / 365 days) or ₹400 annual renewal charge on PhonePe's secure page (any UPI app, Cards, NetBanking).</p>
+            <a class="btn btn-primary" href="#" onclick="return tutorPhonePePay(event)">🟣 Pay ₹400 Now via PhonePe</a>
+          </div>
+          <div class="card" style="margin:0;background:#f8fafc;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <strong>📘 Tuition Fee / 50% Commission</strong>
+              <span class="badge b-green">Any Amount</span>
+            </div>
+            <p class="clamp2" style="font-size:12.5px;color:var(--muted);margin:8px 0 12px;">Pay agreed monthly tuition fee or first-month 50% tutor placement commission using the Razorpay option.</p>
+            <a class="btn btn-navy" href="#" onclick="switchPayTab('razorpay');return false;">💳 Pay Fee / Commission via Razorpay</a>
+          </div>
+        </div>
+      </div>
+
       <!-- Razorpay Panel -->
-      <div id="pay-razorpay">
+      <div id="pay-razorpay" style="display:none;">
         <div class="grid-2" style="grid-template-columns:repeat(auto-fit,minmax(250px,1fr));">
           <div class="card" style="margin:0;background:#f8fafc;">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -803,7 +825,7 @@ footer{padding-bottom:28px}
         </div>
       </div>
 
-      <!-- Direct UPI QR Panel (PhonePe / Paytm / GPay) -->
+      <!-- Direct UPI QR Panel (Paytm / GPay — personal UPI backup) -->
       <div id="pay-upi" style="display:none;">
         <div class="field">
           <label for="upiPurpose">Payment Purpose</label>
@@ -825,12 +847,12 @@ footer{padding-bottom:28px}
           </div>
         </div>
         <div style="text-align:center;background:#f8fafc;border:1px solid var(--border);border-radius:16px;padding:16px;">
-          <span id="upiAppLabel" class="badge b-purple" style="margin-bottom:10px;">PhonePe UPI • 0% Fee</span>
+          <span id="upiAppLabel" class="badge b-purple" style="margin-bottom:10px;">Paytm UPI • 0% Fee</span>
           <div><img id="upiQrImg" alt="UPI QR Code" style="width:210px;height:210px;border-radius:12px;border:1px solid var(--border);background:#fff;padding:6px;" /></div>
           <h3 id="upiPayTitle" style="margin:10px 0 2px;">Pay ₹400</h3>
           <p style="font-size:12px;color:var(--muted);">Account: RAJNISH DHAR DWIVEDI</p>
           <div style="margin:10px auto;max-width:320px;background:#fff;border:1px solid var(--border);border-radius:10px;padding:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-            <code id="upiIdText" style="font-size:13px;font-weight:700;">8953969739-2@ybl</code>
+            <code id="upiIdText" style="font-size:13px;font-weight:700;">8953969739@ptsbi</code>
             <button type="button" class="btn btn-outline btn-sm" onclick="copyUpiId()">Copy UPI ID</button>
           </div>
           <a id="upiDeepLink" class="btn btn-primary" href="#">⚡ Pay Now via UPI App</a>
@@ -1862,7 +1884,7 @@ footer{padding-bottom:28px}
       <div style="background:#fffbeb;border:1.5px solid #fcd34d;border-radius:16px;padding:14px;">
         <span class="badge b-amber">⚠ NEXT STEPS AFTER SUBMIT</span>
         <span id="mailSyncBadge" class="badge b-blue" style="margin-left:6px;">⚡ 2/13 fields ready</span>
-        <p style="font-size:12.5px;color:#78350f;margin-top:8px;">Right after clicking Submit, a dedicated completion page will open with your <b>₹400 Payment Link (Razorpay / UPI QR)</b> and <b>Pre-Filled Document Verification Email</b> (Aadhaar, Selfie, Marksheets & Varanasi Address Proof to <b>hometuition34@gmail.com</b>).</p>
+        <p style="font-size:12.5px;color:#78350f;margin-top:8px;">Right after clicking Submit, a dedicated completion page will open with your <b>₹400 Payment Link (PhonePe / Razorpay / UPI QR)</b> and <b>Pre-Filled Document Verification Email</b> (Aadhaar, Selfie, Marksheets & Varanasi Address Proof to <b>hometuition34@gmail.com</b>).</p>
       </div>
     </form>
   </section>
@@ -1884,16 +1906,27 @@ footer{padding-bottom:28px}
     <div class="card" style="border:2px solid #93c5fd;">
       <span class="badge b-blue">STEP 1 OF 2 • MANDATORY ACTIVATION FEE</span>
       <h3 style="margin:8px 0 4px;">Pay ₹400 Non-Refundable Registration Fee (Activates 365-Day Validity)</h3>
-      <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">Your <b>1-year (365 days) validity starts strictly from the date this ₹400 non-refundable fee is paid & confirmed</b>. Pay securely via Razorpay or 0% fee UPI QR (PhonePe / Paytm / GPay).</p>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">Your <b>1-year (365 days) validity starts strictly from the date this ₹400 non-refundable fee is paid & confirmed</b>. Pay securely via PhonePe, Razorpay or 0% fee UPI QR (Paytm / GPay).</p>
 
       <div class="pay-tabs">
-        <button type="button" class="pay-tab active" id="sptab-razorpay" onclick="switchSuccessPayTab('razorpay')">💳 Razorpay</button>
-        <button type="button" class="pay-tab" id="sptab-phonepe" onclick="switchSuccessPayTab('phonepe')">🟣 PhonePe</button>
+        <button type="button" class="pay-tab active" id="sptab-phonepe" onclick="switchSuccessPayTab('phonepe')">🟣 PhonePe</button>
+        <button type="button" class="pay-tab" id="sptab-razorpay" onclick="switchSuccessPayTab('razorpay')">💳 Razorpay</button>
         <button type="button" class="pay-tab" id="sptab-paytm" onclick="switchSuccessPayTab('paytm')">🔵 Paytm</button>
         <button type="button" class="pay-tab" id="sptab-gpay" onclick="switchSuccessPayTab('gpay')">🟢 GPay</button>
       </div>
 
-      <div id="spay-razorpay">
+      <div id="spay-phonepe">
+        <div style="background:#f8fafc;border:1px solid var(--border);border-radius:14px;padding:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <strong>🟣 PhonePe Secure Checkout</strong>
+            <span class="badge b-green">₹400 • 365 Days</span>
+          </div>
+          <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;">Pay with any UPI app, Card or Net Banking on PhonePe's secure page. Your CRM status marks as <b>Paid</b> automatically once the payment is confirmed.</p>
+          <a class="btn btn-primary" href="#" onclick="return tutorPhonePePay(event)">🟣 Pay ₹400 Now via PhonePe</a>
+        </div>
+      </div>
+
+      <div id="spay-razorpay" style="display:none;">
         <div style="background:#f8fafc;border:1px solid var(--border);border-radius:14px;padding:14px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
             <strong>🎓 Official Razorpay Checkout</strong>
@@ -1906,12 +1939,12 @@ footer{padding-bottom:28px}
 
       <div id="spay-upi" style="display:none;">
         <div style="text-align:center;background:#f8fafc;border:1px solid var(--border);border-radius:16px;padding:16px;">
-          <span id="supiAppLabel" class="badge b-purple" style="margin-bottom:10px;">PhonePe UPI • 0% Fee</span>
+          <span id="supiAppLabel" class="badge b-purple" style="margin-bottom:10px;">Paytm UPI • 0% Fee</span>
           <div><img id="supiQrImg" alt="Tutor Registration ₹400 UPI QR" style="width:205px;height:205px;border-radius:12px;border:1px solid var(--border);background:#fff;padding:6px;" /></div>
           <h3 style="margin:10px 0 2px;">Pay ₹400 (1-Year Registration)</h3>
           <p style="font-size:12px;color:var(--muted);">Account: RAJNISH DHAR DWIVEDI</p>
           <div style="margin:10px auto;max-width:320px;background:#fff;border:1px solid var(--border);border-radius:10px;padding:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-            <code id="supiIdText" style="font-size:13px;font-weight:700;">8953969739-2@ybl</code>
+            <code id="supiIdText" style="font-size:13px;font-weight:700;">8953969739@ptsbi</code>
             <button type="button" class="btn btn-outline btn-sm" onclick="copyText(document.getElementById('supiIdText').textContent,'UPI ID copied!')">Copy UPI ID</button>
           </div>
           <a id="supiDeepLink" class="btn btn-primary" href="#">⚡ Open UPI App & Pay ₹400</a>
@@ -3295,7 +3328,6 @@ amar: { id: "amar", name: "Amar Srivastava", role: "staff", pass: "" },
 rishikesh: { id: "rishikesh", name: "Rishikesh Pandey", role: "staff", pass: "" }
 };
 const UPI_MAP = {
-phonepe: { id: "8953969739-2@ybl", label: "PhonePe UPI • 0% Fee" },
 paytm: { id: "8953969739@ptsbi", label: "Paytm UPI • 0% Fee" },
 gpay: { id: "drajnishdhar-2@okhdfcbank", label: "Google Pay (GPay) • 0% Fee" }
 };
@@ -3375,8 +3407,8 @@ const LOCALITIES = [
 ...LOCALITY_CLUSTERS.NORTH,
 ...LOCALITY_CLUSTERS.OUTER
 ].sort((a, b) => a.localeCompare(b));
-let activePayTab = "razorpay";
-let activeSuccessPayTab = "razorpay";
+let activePayTab = "phonepe";
+let activeSuccessPayTab = "phonepe";
 let currentUser = null;
 let crmData = { tutors: [], leads: [], tutorHistoryMap: {} };
 let lastSubmittedTutor = null;
@@ -4379,11 +4411,11 @@ function switchPayTab(tab) {
 activePayTab = tab;
 document.querySelectorAll("#paymentHub .pay-tab").forEach(b => b.classList.remove("active"));
 document.getElementById("ptab-" + tab).classList.add("active");
-if (tab === "razorpay") {
-document.getElementById("pay-razorpay").style.display = "block";
+document.getElementById("pay-phonepe").style.display = (tab === "phonepe") ? "block" : "none";
+document.getElementById("pay-razorpay").style.display = (tab === "razorpay") ? "block" : "none";
+if (tab === "phonepe" || tab === "razorpay") {
 document.getElementById("pay-upi").style.display = "none";
 } else {
-document.getElementById("pay-razorpay").style.display = "none";
 document.getElementById("pay-upi").style.display = "block";
 renderUpiQr();
 }
@@ -4395,7 +4427,7 @@ renderUpiQr();
 }
 function setUpiAmt(amt) { document.getElementById("upiAmount").value = amt; renderUpiQr(); }
 function renderUpiQr() {
-const cfg = UPI_MAP[activePayTab] || UPI_MAP.phonepe;
+const cfg = UPI_MAP[activePayTab] || UPI_MAP.paytm;
 const amt = Math.max(1, Number(document.getElementById("upiAmount").value) || 400);
 const note = encodeURIComponent(document.getElementById("upiPurpose").value + " - Alenn Tuition Bureau");
 const upiUri = `upi://pay?pa=${encodeURIComponent(cfg.id)}&pn=${encodeURIComponent("RAJNISH DHAR DWIVEDI")}&am=${amt}&cu=INR&tn=${note}`;
@@ -4410,17 +4442,17 @@ function switchSuccessPayTab(tab) {
 activeSuccessPayTab = tab;
 document.querySelectorAll("#view-tutor-success .pay-tab").forEach(b => b.classList.remove("active"));
 document.getElementById("sptab-" + tab).classList.add("active");
-if (tab === "razorpay") {
-document.getElementById("spay-razorpay").style.display = "block";
+document.getElementById("spay-phonepe").style.display = (tab === "phonepe") ? "block" : "none";
+document.getElementById("spay-razorpay").style.display = (tab === "razorpay") ? "block" : "none";
+if (tab === "phonepe" || tab === "razorpay") {
 document.getElementById("spay-upi").style.display = "none";
 } else {
-document.getElementById("spay-razorpay").style.display = "none";
 document.getElementById("spay-upi").style.display = "block";
 renderSuccessUpiQr();
 }
 }
 function renderSuccessUpiQr() {
-const cfg = UPI_MAP[activeSuccessPayTab] || UPI_MAP.phonepe;
+const cfg = UPI_MAP[activeSuccessPayTab] || UPI_MAP.paytm;
 const tName = lastSubmittedTutor ? lastSubmittedTutor.name : "Tutor";
 const note = encodeURIComponent(`Tutor Registration Fee (1 Year) - ${tName} - Alenn Tuition Bureau`);
 const upiUri = `upi://pay?pa=${encodeURIComponent(cfg.id)}&pn=${encodeURIComponent("RAJNISH DHAR DWIVEDI")}&am=400&cu=INR&tn=${note}`;
@@ -4747,7 +4779,7 @@ document.getElementById("tutSuccessSummary").innerHTML = `
   `;
 const waMsg = `Hello Alenn Tuition Bureau, I have registered as a Tutor (${tutor.id}).\nName: ${tutor.name}\nPhone: ${tutor.phone}\nArea: ${tutor.area}\nI am sharing my ₹400 registration fee payment screenshot for profile activation.`;
 document.getElementById("tutSuccessWaBtn").href = "https://wa.me/919919991185?text=" + encodeURIComponent(waMsg);
-switchSuccessPayTab("razorpay");
+switchSuccessPayTab("phonepe");
 navigateTo("tutor-success");
 toast("✅ Profile Registered! Complete Payment & Docs below.");
 }
@@ -10757,6 +10789,34 @@ function tutorDynamicPay(ev, anchor) {
   return false;
 }
 
+/* ---------- 🟣 PhonePe checkout for the ₹400 tutor fee (amount is fixed on the server) ---------- */
+function tutorPhonePePay(ev) {
+  if (ev && ev.preventDefault) ev.preventDefault();
+  let phone = "";
+  try { phone = cleanWaPhone((typeof activeSelfTutor !== "undefined" && activeSelfTutor && activeSelfTutor.phone) || (typeof lastSubmittedTutor !== "undefined" && lastSubmittedTutor && lastSubmittedTutor.phone) || ""); } catch (e) {}
+  const run = function (ph) {
+    const w = window.open("", "_blank");
+    const go = function (u) { if (w) { w.location.href = u; } else { window.location.href = u; } };
+    const fail = function (m) {
+      if (w) { try { w.close(); } catch (e) {} }
+      try { toast(m); } catch (e) {}
+      try { if (document.getElementById("view-tutor-success").classList.contains("active")) switchSuccessPayTab("razorpay"); else switchPayTab("razorpay"); } catch (e) {}
+    };
+    try { toast("⏳ Opening PhonePe secure checkout..."); } catch (e) {}
+    const attempt = function (n) {
+      postToBackend({ action: "createPhonePeOrder", kind: "tutorReg", phone: ph }).then(function (r) {
+        if (r && r.status === "ok" && r.dynamic && /^https:\/\//.test(r.url || "")) { go(r.url); return; }
+        if (r && r.code === "TUTOR_NOT_FOUND" && n < 3) { setTimeout(function () { attempt(n + 1); }, 3000); return; }
+        if (r && r.code === "TUTOR_NOT_FOUND") { fail("⚠ We could not find a registration for this mobile number. Please check the number, or use Razorpay."); return; }
+        fail("⚠ PhonePe is not available right now. Please use the Razorpay option.");
+      }).catch(function () { fail("⚠ PhonePe is not available right now. Please use the Razorpay option."); });
+    };
+    attempt(1);
+  };
+  if (phone) run(phone); else askPayPhone_(run);
+  return false;
+}
+
 function askPayPhone_(onDone) {
   var old = document.getElementById("payPhoneOv"); if (old) old.remove();
   var ov = document.createElement("div"); ov.id = "payPhoneOv";
@@ -10783,6 +10843,43 @@ function askPayPhone_(onDone) {
 }
 
 initGoogleSignIn();
+
+/* ---------- 🟣 After PhonePe sends the tutor back: confirm the payment with our server ---------- */
+(function () {
+  var m = /[?&]ppo=([A-Za-z0-9_-]{6,63})/.exec(location.search);
+  if (!m) return;
+  var order = m[1];
+  try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {}
+  var ov = document.createElement("div");
+  ov.style.cssText = "position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:100000;display:flex;align-items:center;justify-content:center;padding:16px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;";
+  document.body.appendChild(ov);
+  function card(icon, title, msg, btns) {
+    ov.innerHTML = '<div style="background:#fff;color:#0f172a;border-radius:14px;max-width:380px;width:100%;padding:22px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35);">' +
+      '<div style="font-size:38px;line-height:1;margin-bottom:8px;">' + icon + '</div>' +
+      '<div style="font-size:18px;font-weight:800;margin-bottom:6px;">' + title + '</div>' +
+      '<div style="font-size:13.5px;color:#475569;margin-bottom:14px;">' + msg + '</div>' + (btns || "") + '</div>';
+    var c = ov.querySelector("[data-ppx]"); if (c) c.onclick = function () { ov.remove(); };
+    var a = ov.querySelector("[data-ppagain]"); if (a) a.onclick = function () { ov.remove(); tutorPhonePePay(); };
+  }
+  var closeBtn = '<button type="button" data-ppx style="width:100%;padding:11px;border:0;background:#16a34a;color:#fff;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;">OK</button>';
+  card("⏳", "Confirming your payment...", "Please wait a few seconds. Do not close this page.", "");
+  var tries = 0;
+  function poll() {
+    tries++;
+    postToBackend({ action: "phonepeOrderStatus", order: order }).then(function (r) {
+      if (r && r.status === "ok" && r.state === "COMPLETED") {
+        card("✅", "Payment received!", "Your ₹400 tutor registration is paid" + (r.validUntil ? " and valid till <b>" + String(r.validUntil).replace(/[<>&]/g, "") + "</b>" : "") + ". Next step: email your 4 verification documents to <b>hometuition34@gmail.com</b>.", closeBtn);
+      } else if (r && r.status === "ok" && r.state === "FAILED") {
+        card("❌", "Payment not completed", "The payment did not go through. You can try again whenever you are ready.", '<button type="button" data-ppagain style="width:100%;padding:11px;border:0;background:#7e22ce;color:#fff;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;margin-bottom:8px;">Try again</button><button type="button" data-ppx style="width:100%;padding:10px;border:1px solid #cbd5e1;background:#fff;border-radius:8px;font-size:13.5px;cursor:pointer;">Close</button>');
+      } else if (tries < 10) {
+        setTimeout(poll, 3000);
+      } else {
+        card("🕒", "Still confirming", "If money was deducted, your profile will be updated automatically within a few minutes. You can also WhatsApp your payment screenshot to <b>+91 99199 91185</b>.", closeBtn);
+      }
+    });
+  }
+  poll();
+})();
 
 </script>
 <script>
