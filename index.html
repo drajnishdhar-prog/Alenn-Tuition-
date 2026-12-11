@@ -269,7 +269,59 @@ footer a{color: #93c5fd;font-weight: 600}
 .bb-call{background: #1d4ed8;border: 1.5px solid #1d4ed8;color: #fff}
 .bb-wa{background: #15803d;color: #fff}
 .bb-demo{background: #dc2626;color: #fff}
-.toast{position: fixed;top: 70px;left: 50%;transform: translateX(-50%);z-index: 300;background: #0f172a;color: #fff;padding: 10px 18px;border-radius: 999px;font-size: 13px;font-weight: 700;display: none;box-shadow: 0 8px 20px rgba(0,0,0,.25);max-width: 92vw;text-align: center}
+.toast{position: fixed;top: 70px;left: 50%;transform: translateX(-50%);z-index: 300;background: #0f172a;color: #fff;padding: 10px 18px;border-radius: 999px;font-size: 13px;font-weight: 700;display: none;box-shadow: 0 8px 20px rgba(0,0,0,.25);max-width: 92vw;text-align: center;animation: toastIn .16s ease-out}
+/* 11 Dec 2026 (smooth staff policies page): quick fade-in for messages and a small "Saving…" pill */
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,-6px)}to{opacity:1;transform:translate(-50%,0)}}
+.policy-busy{position:fixed;bottom:18px;left:50%;transform:translate(-50%,10px);z-index:299;background:#1e40af;color:#fff;padding:8px 16px;border-radius:999px;font-size:13px;font-weight:700;box-shadow:0 6px 16px rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:opacity .15s ease,transform .15s ease}
+.policy-busy.on{opacity:1;transform:translate(-50%,0)}
+/* 11 Dec 2026: Add-an-expense form, clean layout that never overlaps (one column on phones) */
+.exp-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;margin-top:10px;padding:12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px}
+.exp-form>*{min-width:0}
+.exp-form .exp-row{position:relative}
+.exp-form .exp-full{grid-column:1/-1}
+.exp-form label{display:block;font-size:12.5px;font-weight:700;color:#334155;margin-bottom:5px}
+.exp-form .input{padding:10px 12px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.exp-form .exp-file{position:absolute;left:0;bottom:0;width:1px;height:1px;opacity:0;overflow:hidden}
+.exp-form .exp-bill{display:flex;align-items:center;justify-content:center;gap:6px;margin:0;padding:12px;border:1.5px dashed #93c5fd;border-radius:12px;background:#eff6ff;color:#1e40af;font-size:13px;font-weight:700;cursor:pointer;transition:background .15s}
+.exp-form .exp-bill:hover{background:#dbeafe}
+.exp-save{width:100%;margin-top:10px;padding:12px;font-size:14.5px}
+@media (max-width:480px){.exp-form{grid-template-columns:1fr;padding:10px}}
+/* 11 Dec 2026: staff policies page layout: tabs, readable rules, nothing spills over on phones */
+#policyBox{overflow-wrap:anywhere}
+#policyBox .card{padding:16px}
+#policyBox h3{line-height:1.35}
+#policyBox .pol-tabs{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 0 10px;margin-bottom:4px}
+#policyBox .pol-tabs::-webkit-scrollbar{display:none}
+#policyBox .pol-tab{flex:0 0 auto;border:1.5px solid #cbd5e1;background:#fff;color:#334155;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
+#policyBox .pol-tab.on{background:#1e40af;border-color:#1e40af;color:#fff}
+#policyBox .pol-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ef4444;margin-left:4px;vertical-align:middle}
+#policyBox .pol-sec[hidden]{display:none}
+#policyBox .pol-group{margin-bottom:14px}
+#policyBox .pol-group-title{display:block;color:var(--navy);font-size:14px;padding:6px 0;border-bottom:2px solid #e2e8f0;margin-bottom:8px}
+#policyBox .pol-rules{list-style:none;margin:0;padding:0;font-size:13.5px;line-height:1.6}
+#policyBox .pol-rule{background:#fff;border:1px solid #e2e8f0;border-left:4px solid #22c55e;border-radius:10px;padding:10px 12px;margin:0 0 8px}
+#policyBox .pol-rule.pol-discuss{border-left-color:#f59e0b;background:#fffdf5}
+#policyBox .pol-rule .btn{margin-top:6px}
+#policyBox .btn{white-space:normal;max-width:100%}
+#policyBox table{min-width:0}
+#policyBox td,#policyBox th{vertical-align:top}
+#policyBox .kpi-card{min-width:0;padding:12px}
+#policyBox .kpi-card .num{font-size:clamp(17px,5.2vw,24px);overflow-wrap:anywhere;line-height:1.2}
+#policyBox .kpi-card .lbl{line-height:1.35;margin-top:3px}
+#policyBox select.input{text-overflow:ellipsis}
+#policyBox .fund-box{background:#fff;border:1px solid #dbeafe;border-radius:12px;padding:10px 12px;margin:0 0 10px}
+#policyBox .fund-title{font-size:13px;font-weight:800;color:#1e3a8a;margin-bottom:4px}
+#policyBox .fund-line{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:7px 0;border-top:1px dashed #e2e8f0;font-size:13.5px}
+#policyBox .fund-line:first-of-type{border-top:0}
+#policyBox .fund-line>span:first-child{min-width:0}
+#policyBox .fund-line>b,#policyBox .fund-line>span:last-child{flex:0 0 auto;text-align:right;white-space:nowrap}
+#policyBox .fund-line small{display:block;font-size:11.5px;color:var(--muted);font-weight:600;margin-top:2px}
+#policyBox .fund-sum{font-weight:800}
+#policyBox .fund-dir{background:#fefce8;margin:4px -12px 0;padding:8px 12px;border-radius:0 0 12px 12px}
+#policyBox .fund-pos{color:#15803d}#policyBox .fund-neg{color:#b91c1c}
+#policyBox .fund-tag{display:inline-block;font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;margin-left:4px}
+#policyBox .fund-tag.pos{background:#dcfce7;color:#166534}#policyBox .fund-tag.neg{background:#fee2e2;color:#991b1b}
+@media (max-width:560px){#policyBox .grid-2{grid-template-columns:1fr}#policyBox .card{padding:13px}#policyBox .pol-rule{padding:9px 10px}}
 .drawer-item.parent-item{background: #eff6ff;border-color: #93c5fd;color: #1e40af}
 .pp-track{display:flex;align-items:flex-start;margin:12px 0 4px;padding:10px 6px 4px;background:#f8fafc;border:1px solid var(--border);border-radius:14px}
 .pp-step{flex:1 1 0;min-width:0;text-align:center;position:relative;padding:0 2px}
@@ -6304,20 +6356,67 @@ function policyRupees_(n) { const v = Number(n || 0); return (v < 0 ? "−₹" :
 // Test mode (Director only): the page and the Director's actions use separate TEST sheets.
 function policyTestOn_() { try { return sessionStorage.getItem("alennPolicyTest") === "1"; } catch (e) { return false; } }
 function policyMonthName_(m) { try { const p = String(m).split("-"); return new Date(+p[0], +p[1] - 1, 1).toLocaleString("en-IN", { month: "long", year: "numeric" }); } catch (e) { return m; } }
-async function loadStaffPolicies(quiet) {
+// 11 Dec 2026 (smooth page): the page stays on screen while it refreshes; open sections, scroll position
+// and anything half-typed are kept; only the newest refresh draws (no flicker, no getting stuck).
+let policyLoadSeq_ = 0;
+function policyBusy_(msg) {
+let el = document.getElementById("policyBusy");
+if (!el) { el = document.createElement("div"); el.id = "policyBusy"; el.className = "policy-busy"; el.setAttribute("role", "status"); document.body.appendChild(el); }
+if (msg) el.textContent = msg;
+el.classList.toggle("on", !!msg);
+}
+function policyUiState_(box) {
+const st = { y: window.scrollY, open: {}, vals: {} }, seen = {};
+box.querySelectorAll("details").forEach(d => { const s = d.querySelector("summary"); const t = s ? s.textContent.trim().slice(0, 60) : ""; seen[t] = (seen[t] || 0) + 1; st.open[t + "#" + seen[t]] = d.open; });
+box.querySelectorAll("input,select,textarea").forEach(el => {
+if (el.type === "file") return;
+const k = el.id ? "i:" + el.id : (el.name ? "n:" + el.name + "|" + el.value : "");
+if (!k) return;
+st.vals[k] = (el.type === "checkbox" || el.type === "radio") ? { c: el.checked } : { v: el.value };
+});
+return st;
+}
+function policyRestoreUi_(box, st, keepForms) {
+const seen = {};
+box.querySelectorAll("details").forEach(d => { const s = d.querySelector("summary"); const t = s ? s.textContent.trim().slice(0, 60) : ""; seen[t] = (seen[t] || 0) + 1; const k = t + "#" + seen[t]; if (k in st.open) d.open = st.open[k]; });
+if (keepForms) box.querySelectorAll("input,select,textarea").forEach(el => {
+if (el.type === "file") return;
+const k = el.id ? "i:" + el.id : (el.name ? "n:" + el.name + "|" + el.value : "");
+const x = k && st.vals[k]; if (!x) return;
+if ("c" in x) el.checked = x.c; else el.value = x.v;
+// re-apply show/hide only; never re-run a handler that saves something
+const oc = el.getAttribute("onchange") || "";
+if (el.tagName === "SELECT" && oc && !/policySet/.test(oc) && typeof el.onchange === "function") { try { el.onchange.call(el); } catch (e) {} }
+});
+if (!keepForms) window.policyExpBillFile_ = null;
+policyShowBillName_();
+const panel = document.getElementById("panel-policies");
+if (panel && panel.style.display !== "none") window.scrollTo(0, st.y);
+}
+async function loadStaffPolicies(quiet, resetForms) {
 const box = document.getElementById("policyBox");
-if (box) box.innerHTML = quiet ? "" : `<div class="card" style="text-align:center;color:var(--muted);">⏳ Loading staff policies…</div>`;
+const seq = ++policyLoadSeq_;
+const hasPage = !!(box && staffPolicyCache && box.childElementCount);
+if (box && !quiet && !hasPage) box.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);">⏳ Loading staff policies…</div>`;
+if (!quiet && hasPage) policyBusy_("⏳ Updating…");
 let r = policyTestOn_() ? await postToBackend({ action: "staffPolicyAdmin", data: { op: "testPage", test: true } }) : null;
 if (!r || r.status !== "ok") { if (policyTestOn_()) { try { sessionStorage.removeItem("alennPolicyTest"); } catch (e) {} } r = await postToBackend({ action: "getStaffPolicies" }); }
+if (seq !== policyLoadSeq_) return (r && r.status === "ok") ? r : null; // a newer refresh is on its way and will draw
+if (!quiet && hasPage) policyBusy_("");
 if (!r || r.status !== "ok") {
-if (!quiet && box) box.innerHTML = `<div class="card" style="color:#991b1b;">⚠ ${esc((r && r.message) || "Could not load staff policies. Please try again.")}</div>`;
+if (!quiet && box && !hasPage) box.innerHTML = `<div class="card" style="color:#991b1b;">⚠ ${esc((r && r.message) || "Could not load staff policies. Please try again.")}</div>`;
+else if (!quiet) toast("⚠ " + ((r && r.message) || "Could not refresh staff policies. Please try again."));
 return null;
 }
 staffPolicyCache = r;
 const banner = document.getElementById("policyConsentBanner");
 const st = (r.myConsent && r.myConsent.state) || "Pending";
 if (banner) banner.style.display = (st === "Agreed" || st === "Disagreed" || !r.roundOpen) ? "none" : "block";
-if (box) renderStaffPolicies_(r);
+if (box) {
+const ui = box.childElementCount ? policyUiState_(box) : null;
+renderStaffPolicies_(r);
+if (ui) policyRestoreUi_(box, ui, !resetForms); else policyShowBillName_();
+}
 return r;
 }
 function checkPolicyConsentQuietly_() { loadStaffPolicies(true); }
@@ -6331,7 +6430,7 @@ if (!g) { g = { section: x.section, items: [] }; groups.push(g); }
 g.items.push(x);
 });
 const rulesHtml = groups.length
-? groups.map(g => `<div style="margin-bottom:10px;"><b style="color:var(--navy);font-size:13.5px;">${esc(g.section)}</b><ul style="margin:4px 0 0 18px;font-size:13px;line-height:1.55;">${g.items.map(t => `<li style="white-space:pre-line;">${t.status === "Under discussion" ? `<span class="badge b-amber" style="margin-right:4px;">🗣 Under discussion</span>` : ""}${esc(t.rule)}${t.example ? `<div style="font-size:12px;color:#065f46;background:#ecfdf5;border-radius:6px;padding:4px 6px;margin-top:4px;white-space:normal;">🧮 ${esc(t.example)}</div>` : ""}${t.decided ? `<div style="font-size:12px;color:#1e3a8a;background:#eff6ff;border-radius:6px;padding:4px 6px;margin-top:4px;white-space:normal;">📊 ${esc(t.decidedHi || "")}<br>${esc(t.decided)}</div>` : ""}${policyVoteLine(t)}${(t.views || []).length ? `<div style="font-size:12px;color:#92400e;margin-top:3px;">Answers so far: ${t.views.map(v => esc(v.name + ": " + v.view)).join(" · ")}</div>` : (t.viewTally || []).length ? `<div style="font-size:12px;color:#92400e;margin-top:3px;">Answers so far (count only): ${t.viewTally.map(v => esc(v.view + ": " + v.count)).join(" · ")}</div>` : ""}${r.isDirector ? `<div style="margin-top:3px;"><button type="button" class="btn btn-outline btn-sm" onclick="policyRuleStatus('${esc(t.no)}','${t.status === "Under discussion" ? "Agreed" : "Under discussion"}')">${t.status === "Under discussion" ? "✅ Mark as agreed (final)" : "🗣 Mark as under discussion"}</button></div>` : ""}${t.hindi ? `<details style="margin-top:3px;"><summary style="font-size:12px;color:#1d4ed8;cursor:pointer;">हिन्दी में पढ़ें</summary><div style="white-space:pre-line;font-size:12.5px;color:#334155;margin-top:3px;">${esc(t.hindi)}</div>${t.exampleHi ? `<div style="font-size:12px;color:#065f46;margin-top:3px;">🧮 ${esc(t.exampleHi)}</div>` : ""}</details>` : ""}</li>`).join("")}</ul></div>`).join("")
+? groups.map(g => `<div class="pol-group"><b class="pol-group-title">${esc(g.section)}</b><ul class="pol-rules">${g.items.map(t => `<li class="pol-rule${t.status === "Under discussion" ? " pol-discuss" : ""}" style="white-space:pre-line;">${t.status === "Under discussion" ? `<span class="badge b-amber" style="margin-right:4px;">🗣 Under discussion</span>` : ""}${esc(t.rule)}${t.example ? `<div style="font-size:12px;color:#065f46;background:#ecfdf5;border-radius:6px;padding:4px 6px;margin-top:4px;white-space:normal;">🧮 ${esc(t.example)}</div>` : ""}${t.decided ? `<div style="font-size:12px;color:#1e3a8a;background:#eff6ff;border-radius:6px;padding:4px 6px;margin-top:4px;white-space:normal;">📊 ${esc(t.decidedHi || "")}<br>${esc(t.decided)}</div>` : ""}${policyVoteLine(t)}${(t.views || []).length ? `<div style="font-size:12px;color:#92400e;margin-top:3px;">Answers so far: ${t.views.map(v => esc(v.name + ": " + v.view)).join(" · ")}</div>` : (t.viewTally || []).length ? `<div style="font-size:12px;color:#92400e;margin-top:3px;">Answers so far (count only): ${t.viewTally.map(v => esc(v.view + ": " + v.count)).join(" · ")}</div>` : ""}${r.isDirector ? `<div style="margin-top:3px;"><button type="button" class="btn btn-outline btn-sm" onclick="policyRuleStatus('${esc(t.no)}','${t.status === "Under discussion" ? "Agreed" : "Under discussion"}')">${t.status === "Under discussion" ? "✅ Mark as agreed (final)" : "🗣 Mark as under discussion"}</button></div>` : ""}${t.hindi ? `<details style="margin-top:3px;"><summary style="font-size:12px;color:#1d4ed8;cursor:pointer;">हिन्दी में पढ़ें</summary><div style="white-space:pre-line;font-size:12.5px;color:#334155;margin-top:3px;">${esc(t.hindi)}</div>${t.exampleHi ? `<div style="font-size:12px;color:#065f46;margin-top:3px;">🧮 ${esc(t.exampleHi)}</div>` : ""}</details>` : ""}</li>`).join("")}</ul></div>`).join("")
 : `<p style="font-size:13px;color:var(--muted);">No rules yet.${r.isDirector ? " Run setupStaffPolicySheets() once in Apps Script." : ""}</p>`;
 const stCls = s => s === "Agreed" ? "b-green" : s === "Disagreed" ? "b-red" : "b-amber";
 const consentRows = (r.consent || []).map(c => {
@@ -6441,29 +6540,50 @@ const payBackNow = (sm && dirB) ? Math.max(0, Math.min(sm.expenseFundBalance, di
 window.policyPayBackMax_ = payBackNow;
 const expToday = new Date(Date.now() + 5.5 * 3600 * 1000).toISOString().slice(0, 10);
 const expenseForm = r.isDirector ? `<details style="margin-top:10px;" ${expRows.length ? "" : "open"}><summary style="font-size:13.5px;font-weight:700;cursor:pointer;color:#1e40af;">➕ Add an expense (takes 30 seconds)</summary>
-<div class="grid-2" style="margin-top:8px;">
-<div class="form-group"><label>What was it for?</label><select id="expItem" onchange="document.getElementById('expItemOther').style.display=this.value==='Other'?'block':'none'"><option>Mobile recharges</option><option>Website hosting</option><option>Domain</option><option>Tools / subscriptions</option><option>Printing / posters</option><option>Travel</option><option>${esc("Paying back the Director's earlier spending")}</option><option>Other</option></select><input id="expItemOther" placeholder="Write what it was for" style="display:none;margin-top:6px;"></div>
-<div class="form-group"><label>Amount (₹)</label><input id="expAmount" type="number" inputmode="decimal" min="1" placeholder="e.g. 599"></div>
-<div class="form-group"><label>Date</label><input id="expDate" type="date" value="${expToday}"></div>
-<div class="form-group"><label>Paid from</label><select id="expFrom"><option>Expense Fund</option><option>Reserve</option><option>Director paid from own pocket</option></select></div>
-<div class="form-group"><label>Bill or receipt (photo or PDF)</label><input id="expBill" type="file" accept="image/*,application/pdf"></div>
-<div class="form-group"><label>Note (optional)</label><input id="expNote" maxlength="200" placeholder="e.g. 8 numbers, December"></div>
+<div class="exp-form">
+<div class="exp-row exp-full"><label for="expItem">What was it for?</label><select id="expItem" class="input" onchange="document.getElementById('expItemOther').style.display=this.value==='Other'?'block':'none';if(/^Paying back/.test(this.value)){const f=document.getElementById('expFrom');if(f)f.value='Expense Fund';}"><option>Mobile recharges</option><option>Website hosting</option><option>Domain</option><option>Tools / subscriptions</option><option>Printing / posters</option><option>Travel</option><option value="${esc("Paying back the Director's earlier spending")}">Paying back the Director (from the Expense Fund)</option><option>Other</option></select><input id="expItemOther" class="input" placeholder="Write what it was for" style="display:none;margin-top:6px;"></div>
+<div class="exp-row"><label for="expAmount">Amount (₹)</label><input id="expAmount" class="input" type="number" inputmode="decimal" min="1" placeholder="e.g. 599"></div>
+<div class="exp-row"><label for="expDate">Date</label><input id="expDate" class="input" type="date" value="${expToday}"></div>
+<div class="exp-row exp-full"><label for="expFrom">Paid from</label><select id="expFrom" class="input"><option>Expense Fund</option><option>Reserve</option><option>Director paid from own pocket</option></select></div>
+<div class="exp-row exp-full"><label for="expBill">Bill or receipt (optional)</label><label class="exp-bill" for="expBill">📷 Add a photo or PDF of the bill</label><input id="expBill" class="exp-file" type="file" accept="image/*,application/pdf" onchange="policyBillPicked_(this)"><div id="expBillName" style="font-size:12px;color:#15803d;font-weight:700;margin-top:5px;"></div></div>
+<div class="exp-row exp-full"><label for="expNote">Note (optional)</label><input id="expNote" class="input" maxlength="200" placeholder="e.g. 8 numbers, December"></div>
 </div>
-<button type="button" class="btn btn-primary btn-sm" id="expSaveBtn" onclick="policyAddExpense()">Save expense</button>
+<button type="button" class="btn btn-primary exp-save" id="expSaveBtn" onclick="policyAddExpense()">Save expense</button>
 <p style="font-size:11.5px;color:var(--muted);margin-top:6px;">The 10% and 5% are worked out automatically from what comes in. You only enter what was spent. Everyone in the team can see this list and open the bill. If you paid from your own pocket because the fund was short, choose "Director paid from own pocket"; it is added to what the fund owes you.</p>
 </details>` : "";
+// 11 Dec 2026 (clear fund view): same numbers as before, set out as "came in / went where / what is left".
+const fundMonthExp = expRows.filter(x => x.month === (sm && sm.month));
+const fundSpentFromFund = fundMonthExp.filter(x => x.from === "Expense Fund").reduce((a, x) => a + Number(x.amount || 0), 0);
+const fundSpentFromReserve = fundMonthExp.filter(x => x.from === "Reserve").reduce((a, x) => a + Number(x.amount || 0), 0);
+const fundNetMonth = sm ? Math.round(Number(sm.expenseFundIn || 0) - fundSpentFromFund) : 0;
+const reserveNetMonth = sm ? Math.round(Number(sm.reserveIn || 0) - fundSpentFromReserve) : 0;
+const dirTeamRow = r.isDirector && r.team ? r.team.find(x => x.name === "Rahul Sir") : null;
+const fundSign = (n, plus, minus) => `<b class="${n < 0 ? "fund-neg" : "fund-pos"}">${n < 0 ? "−" + policyRupees_(-n) : "+" + policyRupees_(n)}</b> <span class="fund-tag ${n < 0 ? "neg" : "pos"}">${n < 0 ? minus : plus}</span>`;
 const summaryHtml = sm ? `<div class="card" style="border:1.5px solid #93c5fd;background:#eff6ff;">
-<h3 style="font-size:15px;color:#1e40af;">📊 Bureau fund — ${esc(monthLabel)} (Rule 5)</h3>
-<div class="grid-4" style="margin:8px 0;">
-<div class="kpi-card"><div class="num">${policyRupees_(sm.totalCollection)}</div><div class="lbl">Total collection (tuition commission ${policyRupees_(sm.tuitionCommission)} + ₹400 registrations ${policyRupees_(sm.regAmount)})</div></div>
-<div class="kpi-card"><div class="num">${policyRupees_(sm.expenseFundIn)}</div><div class="lbl">Into the Expense Fund (10%)</div></div>
-<div class="kpi-card"><div class="num">${policyRupees_(sm.expensesOut)}</div><div class="lbl">Spent this month</div></div>
-<div class="kpi-card"><div class="num" style="color:${fundShort ? "#b91c1c" : "#15803d"};">${fundShort ? "−" + policyRupees_(-sm.expenseFundBalance) : policyRupees_(sm.expenseFundBalance)}</div><div class="lbl">${fundShort ? "Expense Fund is short by this much" : "Expense Fund balance"}</div></div>
+<h3 style="font-size:15px;color:#1e40af;">📊 Bureau fund — ${esc(monthLabel)}</h3>
+<p style="font-size:12.5px;color:#334155;margin:2px 0 10px;">नियम 5: जो भी पैसा आता है, उसका 10% खर्च फंड (Expense Fund) में, 5% रिज़र्व में जाता है, और बाकी 85% टीम में बँटता है।</p>
+<div class="fund-box">
+<div class="fund-title">1. इस महीने कितना आया और कहाँ गया</div>
+<div class="fund-line"><span>💵 कुल आया (Total collection)<small>ट्यूशन कमीशन ${policyRupees_(sm.tuitionCommission)} + ₹400 रजिस्ट्रेशन ${policyRupees_(sm.regAmount)}</small></span><b>${policyRupees_(sm.totalCollection)}</b></div>
+<div class="fund-line"><span>🧰 खर्च फंड में गया (10%)</span><b>${policyRupees_(sm.expenseFundIn)}</b></div>
+<div class="fund-line"><span>🛟 रिज़र्व में गया (5%)</span><b>${policyRupees_(sm.reserveIn)}</b></div>
+<div class="fund-line"><span>👥 टीम में बँटा (85%)<small>हर व्यक्ति का अपना हिस्सा "${r.isDirector ? "Team earnings" : "मेरा पैसा"}" में दिखता है</small></span><b>${policyRupees_(sm.toStaff)}</b></div>
+${dirTeamRow ? `<div class="fund-line fund-dir"><span>👑 इसमें आपका हिस्सा (Director, इस महीने)<small>पूरा हिसाब: "💰 पैसा और फंड" टैब में Team earnings टेबल, Rahul Sir वाली लाइन। यह सिर्फ़ आपको दिखता है।</small></span><b>${policyRupees_(dirTeamRow.month.earnedDue)}</b></div>` : ""}
 </div>
-<div style="font-size:13px;line-height:1.7;">
-• Reserve (5%): <b>${policyRupees_(sm.reserveIn)}</b> this month · balance <b>${policyRupees_(sm.reserveBalance)}</b><br>
-${dirB && (dirB.earlier || dirB.ownPocket || dirB.paidBack) ? `• Director's own-pocket spending: ${policyRupees_(dirB.earlier + dirB.ownPocket)} · paid back so far <b>${policyRupees_(dirB.paidBack)}</b> · still to pay back <b>${policyRupees_(dirB.remaining)}</b><br>` : ""}
-• Shared among the team this month: ${policyRupees_(sm.toStaff)}<br>
+<div class="fund-box">
+<div class="fund-title">2. खर्च फंड का हिसाब (हर खर्च जोड़ते ही बदलता है)</div>
+<div class="fund-line"><span>➕ इस महीने फंड में आया</span><b>${policyRupees_(sm.expenseFundIn)}</b></div>
+<div class="fund-line"><span>➖ इस महीने फंड से खर्च${fundMonthExp.some(x => x.payback && x.from === "Expense Fund") ? "<small>Director को वापसी भी शामिल</small>" : ""}</span><b>${policyRupees_(fundSpentFromFund)}</b></div>
+<div class="fund-line fund-sum"><span>इस महीने का नेट</span><span>${fundSign(fundNetMonth, "बचत", "कमी")}</span></div>
+<div class="fund-line fund-sum"><span>खर्च फंड में अब कुल (अब तक का)</span><span>${fundSign(sm.expenseFundBalance, "प्लस में", "माइनस में")}</span></div>
+</div>
+<div class="fund-box">
+<div class="fund-title">3. रिज़र्व (आपात के लिए)</div>
+<div class="fund-line"><span>इस महीने आया${fundSpentFromReserve ? ` · खर्च ${policyRupees_(fundSpentFromReserve)}` : ""}</span><span>${fundSign(reserveNetMonth, "बचत", "कमी")}</span></div>
+<div class="fund-line fund-sum"><span>रिज़र्व में अब कुल</span><span>${fundSign(sm.reserveBalance, "प्लस में", "माइनस में")}</span></div>
+</div>
+<div style="font-size:12.5px;line-height:1.7;color:#334155;">
+${dirB && (dirB.earlier || dirB.ownPocket || dirB.paidBack) ? `• Director ने अपनी जेब से लगाया: ${policyRupees_(dirB.earlier + dirB.ownPocket)} · वापस मिला <b>${policyRupees_(dirB.paidBack)}</b> · अभी बाकी <b>${policyRupees_(dirB.remaining)}</b><br>` : ""}
 • PhonePe charges this month: <b>${policyRupees_(sm.gatewayAll)}</b>${sm.gatewayCharges ? ` · taken out before the split: ${policyRupees_(sm.gatewayCharges)}` : ""}${sm.gatewayByDirector ? ` · borne by the Director: ${policyRupees_(sm.gatewayByDirector)}` : ""} (taken out before the split now: <b>${sm.deductGateway ? "Yes" : "No"}</b>)${sm.adjustments ? `<br>• Director adjustments this month (Rules 4, 5, 15): ${policyRupees_(sm.adjustments)}` : ""}
 </div>
 ${fundShort ? `<p style="font-size:12.5px;margin:8px 0 0;color:#b91c1c;">The Expense Fund has spent more than it received. Under Rule 5, a shortfall is shared by all four in proportion to their earnings that month, or carried until more comes in.</p>` : ""}
@@ -6501,6 +6621,7 @@ ${r.isDirector ? `<select id="mrBy" class="input">${staffOpts("Rahul Sir")}</sel
 </details></div>`;
 const payHtml = r.isDirector && r.ledgerTotals ? `<div class="card">
 <h3 style="font-size:15px;">💸 Earned, paid and pending (Director only)</h3>
+<p style="font-size:12px;color:var(--muted);margin:2px 0 6px;">Rahul Sir की लाइन में "Earned" आपका हिस्सा है। आपको कोई अलग से भुगतान नहीं करता, इसलिए Paid और Pending में "-" दिखता है।</p>
 <div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:13px;"><thead><tr style="background:#f8fafc;"><th style="padding:6px;text-align:left;">Staff</th><th style="padding:6px;text-align:right;">Earned</th><th style="padding:6px;text-align:right;">Paid</th><th style="padding:6px;text-align:right;">Pending</th></tr></thead><tbody>${r.ledgerTotals.map(x => `<tr><td style="padding:6px;">${esc(x.name)}</td><td style="padding:6px;text-align:right;">${policyRupees_(x.earned)}</td><td style="padding:6px;text-align:right;">${x.name === "Rahul Sir" ? "-" : policyRupees_(x.paid)}</td><td style="padding:6px;text-align:right;font-weight:700;color:#b45309;">${x.name === "Rahul Sir" ? "-" : policyRupees_(x.pending)}</td></tr>`).join("")}</tbody></table></div>
 <details style="margin-top:8px;"><summary style="font-size:13.5px;font-weight:700;cursor:pointer;">✅ Mark a payment as paid</summary>
 <div class="grid-2" style="margin-top:6px;">
@@ -6654,24 +6775,37 @@ const stalledHtml = stl.length ? `<div class="card" style="border:1.5px solid #f
 <p style="font-size:12px;color:var(--muted);margin:2px 0 6px;">पेरेंट या टीचर से बात करके लीड में स्टेटस, डेमो या नोट अपडेट करें। अपडेट के एक घंटे के अंदर यह लीड यहाँ से हट जाएगी।</p>
 <ul style="margin:0 0 0 18px;font-size:13px;line-height:1.6;">${stl.map(x => `<li><b>${esc(x.name || "Parent")}</b> (Lead ${esc(x.id)})${x.classExam ? " · " + esc(x.classExam) : ""}${x.area ? " · " + esc(x.area) : ""} · ${esc(x.status)} · <b>${x.days} दिन</b> से कोई बदलाव नहीं${r.isDirector ? ` · ${esc(x.coordinator)}` : ""}</li>`).join("")}</ul>
 </div>` : "";
+// 11 Dec 2026 (clean layout): the page is split into tabs, so the rules and your answer are easy to find.
+// Only the arrangement changed; every section, rule and button is the same as before.
+const polEntries = `${cashHtml}${regsHtml}${splitsHtml}${manualHtml}${heardHtml}`.trim();
+const polTabs = [
+{ k: "rules", t: "📜 नियम और सहमति", d: !answered && r.roundOpen },
+{ k: "money", t: r.isDirector ? "💰 पैसा और फंड" : "💰 मेरा पैसा" },
+...(polEntries ? [{ k: "entries", t: "🧾 एंट्री" }] : []),
+{ k: "more", t: r.isDirector ? "🔗 लिंक और सेटिंग्स" : "🔗 फ़ॉर्म लिंक" }
+];
+let polTab = window.policyTab_ || ""; try { polTab = sessionStorage.getItem("alennPolicyTab") || polTab; } catch (e) {}
+if (!polTabs.some(x => x.k === polTab)) polTab = (!answered && r.roundOpen) ? "rules" : "money";
+const polSec = k => `class="pol-sec" data-sec="${k}"${k === polTab ? "" : " hidden"}`;
 box.innerHTML = `
+<div class="pol-tabs" role="tablist">${polTabs.map(x => `<button type="button" role="tab" class="pol-tab${x.k === polTab ? " on" : ""}" data-tab="${x.k}" onclick="policyShowTab_('${x.k}')">${x.t}${x.d ? ' <span class="pol-dot" title="Your answer is pending"></span>' : ""}</button>`).join("")}</div>
 ${testBanner}
-${staffTopHtml}
 ${flagsHtml}
 ${fcHtml}
 ${stalledHtml}
+<div ${polSec("money")}>
+${staffTopHtml}
 ${perfHtml}
 ${boardHtml}
 ${monthHtml}
 ${teamHtml}
 ${payHtml}
 ${summaryHtml}
-${cashHtml}
-${regsHtml}
-${splitsHtml}
-${manualHtml}
-${heardHtml}
-${settingsHtml}
+</div>
+<div ${polSec("entries")}>
+${polEntries}
+</div>
+<div ${polSec("rules")}>
 <div class="card">
 <h3 style="font-size:16px;">📜 Policies for Staff — Income Distribution &amp; Rules</h3>
 <p style="font-size:12px;color:var(--muted);margin:2px 0 10px;">Agreement round <b>${esc(r.version)}</b> (started ${esc(r.versionSince || "-")}). Only logged-in staff can see this page.</p>
@@ -6694,11 +6828,23 @@ ${policyTotalsLine(r.voteTotals)}
 <h3 style="font-size:15px;">💡 Suggestions from the team (anonymous)</h3>
 ${sugHtml}
 </div>
+</div>
+<div ${polSec("more")}>
+${settingsHtml}
 <div class="card">
-<h4 style="font-size:13.5px;margin:12px 0 6px;">🔗 Staff form link${r.isDirector ? "s" : ""}</h4>
+<h4 style="font-size:13.5px;margin:0 0 6px;">🔗 Staff form link${r.isDirector ? "s" : ""}</h4>
 <p style="font-size:12px;color:var(--muted);margin-bottom:6px;">Send the parent link to a parent who called you: the lead's source is filled in automatically. Send the tutor link to a tutor you are registering: the form shows your name under "Who from our team helped you?".</p>
 ${linksHtml}
+</div>
 </div>`;
+}
+function policyShowTab_(k) {
+window.policyTab_ = k; try { sessionStorage.setItem("alennPolicyTab", k); } catch (e) {}
+const box = document.getElementById("policyBox"); if (!box) return;
+box.querySelectorAll(".pol-tab").forEach(b => b.classList.toggle("on", b.dataset.tab === k));
+box.querySelectorAll(".pol-sec").forEach(sec => { sec.hidden = sec.dataset.sec !== k; });
+const top = box.getBoundingClientRect().top + window.scrollY - 70;
+if (window.scrollY > top) window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
 }
 async function submitPolicyConsent(decision) {
 const cur = staffPolicyCache;
@@ -6719,13 +6865,17 @@ const msg = decision === "agree"
 : `I do not agree with Rule ${rules.join(", ")} (round ${cur.version}).`;
 if (!confirm(msg + "\nSigned: " + signature + "\n\nAfter saving, you cannot change or take back this answer. Save it?")) return;
 const r = await postToBackend({ action: "recordPolicyConsent", data: { decision: decision, suggestion: sug, version: cur.version, views: views, rules: decision === "disagree" ? rules : [], reason: decision === "disagree" ? reason : "", signature: signature } });
-if (r && r.status === "ok") { toast("✅ Your answer is saved."); loadStaffPolicies(); }
+if (r && r.status === "ok") { toast("✅ Your answer is saved."); loadStaffPolicies(false, true); }
 else toast("⚠ " + ((r && r.message) || "Could not save your answer. Please try again."));
 }
+let policySaving_ = false;
 async function policyAdmin_(data, okMsg) {
+if (policySaving_) { toast("⏳ Still saving the last change, one moment…"); return false; }
 if (policyTestOn_() && staffPolicyCache && staffPolicyCache.isDirector) data.test = true;
-const r = await postToBackend({ action: "staffPolicyAdmin", data: data });
-if (r && r.status === "ok") { if (okMsg) toast(okMsg); loadStaffPolicies(); return true; }
+policySaving_ = true; policyBusy_("⏳ Saving…");
+let r;
+try { r = await postToBackend({ action: "staffPolicyAdmin", data: data }); } finally { policySaving_ = false; policyBusy_(""); }
+if (r && r.status === "ok") { if (okMsg) toast(okMsg); loadStaffPolicies(false, true); return true; }
 toast("⚠ " + ((r && r.message) || "Could not save. Please try again."));
 return false;
 }
@@ -6786,12 +6936,16 @@ img.src = url;
 function policyReadFile_(file) {
 return new Promise(resolve => { const fr = new FileReader(); fr.onload = () => resolve({ type: file.type, data: String(fr.result).split(",")[1] }); fr.onerror = () => resolve(null); fr.readAsDataURL(file); });
 }
+// 11 Dec 2026: keep the picked bill even if the page refreshes, and show its name
+function policyBillPicked_(inp) { window.policyExpBillFile_ = (inp && inp.files && inp.files[0]) || null; policyShowBillName_(); }
+function policyShowBillName_() { const el = document.getElementById("expBillName"); if (el) el.textContent = window.policyExpBillFile_ ? "📎 " + window.policyExpBillFile_.name + " (attached)" : ""; }
 async function policyAddExpense() {
 const v = id => (document.getElementById(id)?.value || "").trim();
 let item = v("expItem"); if (item === "Other") item = v("expItemOther");
 const d = { op: "addExpense", item: item, amount: v("expAmount"), date: v("expDate"), paidFrom: v("expFrom"), note: v("expNote") };
 if (!d.item || !d.amount || !d.date) { toast("⚠ Fill what it was for, the amount and the date."); return; }
-const f = document.getElementById("expBill")?.files?.[0];
+if (/^Paying back/i.test(d.item) && d.paidFrom !== "Expense Fund") { const fe = document.getElementById("expFrom"); if (fe) fe.value = "Expense Fund"; d.paidFrom = "Expense Fund"; toast("ℹ A pay-back always comes from the Expense Fund, so \"Paid from\" is set to Expense Fund."); }
+const f = document.getElementById("expBill")?.files?.[0] || window.policyExpBillFile_ || null;
 if (f) {
 if (/^image\//.test(f.type)) d.bill = await policyCompressImage_(f);
 else if (f.type === "application/pdf") { if (f.size > 5 * 1024 * 1024) { toast("⚠ The PDF is too big (5 MB at most)."); return; } d.bill = await policyReadFile_(f); }
@@ -6822,7 +6976,8 @@ policyAdmin_(d, "✅ Payment recorded.");
 
 async function policyAdminRaw_(data) {
 if (policyTestOn_() && staffPolicyCache && staffPolicyCache.isDirector) data.test = true;
-return await postToBackend({ action: "staffPolicyAdmin", data: data });
+policyBusy_("⏳ Working…");
+try { return await postToBackend({ action: "staffPolicyAdmin", data: data }); } finally { policyBusy_(""); }
 }
 function policyMilestone(leadId, step) {
 if (!confirm(step === "call" ? `Mark that you have called the parent for lead ${leadId}? The time is saved now and cannot be changed.` : `Accept lead ${leadId}? The time is saved now and cannot be changed.`)) return;
@@ -6860,7 +7015,7 @@ const label = policyMonthName_(month);
 const note = prompt(`Close ${label}?\n\nIts figures are saved and shown to everyone. Entries dated in ${label} will be refused afterwards; corrections go into the current month.${staffPolicyCache && staffPolicyCache.settings && staffPolicyCache.settings.waMonthEnd && !policyTestOn_() ? "\n\nWhatsApp summaries will be sent to each coordinator." : ""}\n\nNote (optional):`, "");
 if (note === null) return;
 policyAdminRaw_({ op: "closeMonth", month: month, note: note }).then(r => {
-if (r && r.status === "ok") { const wa = (r.whatsapp || []); toast(`✅ ${label} closed.` + (wa.length ? " WhatsApp: " + wa.map(x => x.name.split(" ")[0] + (x.ok ? " sent" : " not sent")).join(", ") : "")); loadStaffPolicies(); }
+if (r && r.status === "ok") { const wa = (r.whatsapp || []); toast(`✅ ${label} closed.` + (wa.length ? " WhatsApp: " + wa.map(x => x.name.split(" ")[0] + (x.ok ? " sent" : " not sent")).join(", ") : "")); loadStaffPolicies(false, true); }
 else toast("⚠ " + ((r && r.message) || "Could not close the month."));
 });
 }
@@ -6881,7 +7036,7 @@ else { d.tutorName = v("cashTutorName"); d.tutorPhone = v("cashTutorPhone"); d.t
 if (!d.tutorName || d.tutorPhone.replace(/\D/g, "").length !== 10) { toast("⚠ Enter the tutor's name and 10-digit phone number."); return; } }
 if (!confirm(`Save ₹${d.amount} paid by ${d.paidHow} on ${d.paidOn} (${payer === "parent" ? "lead " + d.leadId : "tutor " + d.tutorName}), collected by ${d.collectedBy}?`)) return;
 policyAdminRaw_(d).then(r => {
-if (r && r.status === "ok") { toast(r.changed ? `✅ Saved. Lead commission status is now ${r.commissionStatus}.` : "✅ Payment saved."); loadStaffPolicies(); }
+if (r && r.status === "ok") { toast(r.changed ? `✅ Saved. Lead commission status is now ${r.commissionStatus}.` : "✅ Payment saved."); loadStaffPolicies(false, true); }
 else toast("⚠ " + ((r && r.message) || "Could not save."));
 });
 }
@@ -6908,12 +7063,12 @@ policyAdmin_(d, "✅ Adjustment saved.");
 function policyTestMode(on) {
 try { if (on) sessionStorage.setItem("alennPolicyTest", "1"); else sessionStorage.removeItem("alennPolicyTest"); } catch (e) {}
 toast(on ? "🧪 Test mode on. Press “Load sample data” to start." : "Test mode off. You are back on real data.");
-loadStaffPolicies();
+loadStaffPolicies(false, true);
 }
 function policyTestData(op) {
 if (op === "testClear" && !confirm("Remove ALL test data? Only sheets whose names start with TEST are deleted. Real data is not touched.")) return;
 policyAdminRaw_({ op: op, test: true }).then(r => {
-if (r && r.status === "ok") { toast(op === "testClear" ? `✅ Test data removed (${r.sheets} sheets).` : "✅ Sample data loaded."); loadStaffPolicies(); }
+if (r && r.status === "ok") { toast(op === "testClear" ? `✅ Test data removed (${r.sheets} sheets).` : "✅ Sample data loaded."); loadStaffPolicies(false, true); }
 else toast("⚠ " + ((r && r.message) || "Could not do it."));
 });
 }
@@ -12271,85 +12426,6 @@ if(tt){var chk=function(){var end=document.documentElement.scrollHeight-(window.
         else for (var j = 0; j < m.addedNodes.length; j++) enqueue(m.addedNodes[j]);
       }
     }).observe(document.body, { childList: true, subtree: true, characterData: true });
-  } catch (e) {}
-})();
-</script>
-
-<script>
-/* ===== Date boxes: show and type dates as DD-MM-YYYY (was the phone's own MM/DD/YYYY box). Saved value stays yyyy-mm-dd, so nothing else changes. ===== */
-(function () {
-  try {
-    var st = document.createElement("style");
-    st.textContent = ".dmy-wrap{position:relative;display:flex;align-items:center;width:100%;max-width:100%}" +
-      ".dmy-wrap>.dmy-txt{flex:1 1 auto;min-width:0;padding-right:46px!important}" +
-      ".dmy-wrap>.dmy-txt.dmy-bad{border-color:#dc2626!important;background:#fef2f2}" +
-      ".dmy-wrap>.dmy-cal{position:absolute;right:0;top:0;bottom:0;width:44px;display:flex;align-items:center;justify-content:center;font-size:18px;pointer-events:none}" +
-      ".dmy-wrap>input.dmy-native{position:absolute!important;right:0!important;top:0!important;bottom:0!important;width:44px!important;max-width:44px!important;min-width:0!important;height:100%!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;opacity:0;cursor:pointer;z-index:2}" +
-      ".dmy-wrap.dmy-off{opacity:.55}";
-    document.head.appendChild(st);
-  } catch (e) {}
-  var VAL = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value");
-  function toDmy(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || "")); return m ? m[3] + "-" + m[2] + "-" + m[1] : ""; }
-  function fmtDigits(d) { return d.length > 4 ? d.slice(0, 2) + "-" + d.slice(2, 4) + "-" + d.slice(4) : d.length > 2 ? d.slice(0, 2) + "-" + d.slice(2) : d; }
-  function parseDmy(t) {
-    var m = /^(\d{2})-(\d{2})-(\d{4})$/.exec(t); if (!m) return "";
-    var d = +m[1], mo = +m[2], y = +m[3];
-    if (y < 1900 || y > 2100 || mo < 1 || mo > 12 || d < 1) return "";
-    var dim = new Date(y, mo, 0).getDate(); if (d > dim) return "";
-    return m[3] + "-" + m[2] + "-" + m[1];
-  }
-  function enhance(n) {
-    if (!n || n.getAttribute("data-dmy") || n.type !== "date") return;
-    var par = n.parentNode; if (!par) return;
-    n.setAttribute("data-dmy", "1");
-    var id = n.id || "";
-    var wrap = document.createElement("div"); wrap.className = "dmy-wrap";
-    var txt = document.createElement("input");
-    txt.type = "text"; txt.className = (n.className || "input").replace(/\bdmy-native\b/g, "").trim() + " dmy-txt";
-    txt.setAttribute("inputmode", "numeric"); txt.setAttribute("autocomplete", "off"); txt.setAttribute("maxlength", "10");
-    txt.placeholder = "DD-MM-YYYY";
-    if (id) txt.id = id + "_dmy";
-    var al = n.getAttribute("aria-label"); if (al) txt.setAttribute("aria-label", al + " (DD-MM-YYYY)");
-    var st = n.getAttribute("style"); if (st) txt.setAttribute("style", st.replace(/max-width:[^;]+;?/i, ""));
-    var cal = document.createElement("span"); cal.className = "dmy-cal"; cal.setAttribute("aria-hidden", "true"); cal.textContent = "📅";
-    par.insertBefore(wrap, n); wrap.appendChild(txt); wrap.appendChild(cal); wrap.appendChild(n);
-    n.className = (n.className || "") + " dmy-native"; n.setAttribute("tabindex", "-1"); n.setAttribute("aria-hidden", "true"); n.removeAttribute("style");
-    if (st && /max-width/i.test(st)) { var mw = /max-width:\s*([^;]+)/i.exec(st); if (mw) wrap.style.maxWidth = mw[1]; }
-    if (id) { var lb = document.querySelectorAll('label[for="' + id + '"]'); for (var i = 0; i < lb.length; i++) lb[i].setAttribute("for", id + "_dmy"); }
-    function nat() { return VAL.get.call(n); }
-    function setNat(v) { VAL.set.call(n, v); }
-    function paint() {
-      var shown = toDmy(nat());
-      if (document.activeElement !== txt || shown) txt.value = shown;
-      txt.classList.remove("dmy-bad"); txt.disabled = n.disabled; txt.readOnly = n.readOnly;
-      wrap.classList.toggle("dmy-off", n.disabled);
-    }
-    Object.defineProperty(n, "value", { configurable: true, get: function () { return nat(); }, set: function (v) { setNat(v); paint(); } });
-    function inRange(iso) { var mn = n.getAttribute("min"), mx = n.getAttribute("max"); return !((mn && iso < mn) || (mx && iso > mx)); }
-    txt.addEventListener("input", function () {
-      var digits = txt.value.replace(/\D/g, "").slice(0, 8);
-      txt.value = fmtDigits(digits);
-      var iso = digits.length === 8 ? parseDmy(txt.value) : "";
-      if (iso && !inRange(iso)) iso = "";
-      var old = nat(); setNat(iso);
-      txt.classList.toggle("dmy-bad", digits.length === 8 && !iso);
-      if (old !== iso) { n.dispatchEvent(new Event("input", { bubbles: true })); n.dispatchEvent(new Event("change", { bubbles: true })); }
-    });
-    txt.addEventListener("blur", function () { txt.classList.toggle("dmy-bad", !!txt.value && !nat()); });
-    n.addEventListener("change", function () { paint(); });
-    new MutationObserver(function () { paint(); }).observe(n, { attributes: true, attributeFilter: ["disabled", "readonly", "min", "max"] });
-    paint();
-  }
-  function scan(root) {
-    if (!root || !root.querySelectorAll) return;
-    if (root.matches && root.matches('input[type="date"]')) enhance(root);
-    var l = root.querySelectorAll('input[type="date"]:not([data-dmy])'); for (var i = 0; i < l.length; i++) enhance(l[i]);
-  }
-  try {
-    scan(document.body);
-    new MutationObserver(function (muts) {
-      for (var i = 0; i < muts.length; i++) for (var j = 0; j < muts[i].addedNodes.length; j++) if (muts[i].addedNodes[j].nodeType === 1) scan(muts[i].addedNodes[j]);
-    }).observe(document.body, { childList: true, subtree: true });
   } catch (e) {}
 })();
 </script>
