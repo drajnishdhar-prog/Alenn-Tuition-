@@ -302,6 +302,96 @@ footer a{color: #93c5fd;font-weight: 600}
 #policyBox .pol-rule{background:#fff;border:1px solid #e2e8f0;border-left:4px solid #22c55e;border-radius:10px;padding:10px 12px;margin:0 0 8px}
 #policyBox .pol-rule.pol-discuss{border-left-color:#f59e0b;background:#fffdf5}
 #policyBox .pol-rule .btn{margin-top:6px}
+/* 12 Dec 2026: clearer rule cards (Rahul's picks 1, 2, 4, 5) */
+#policyBox .pol-set{border:1px solid #e2e8f0;border-radius:14px;padding:12px 13px;margin:0 0 10px;background:linear-gradient(180deg,#ffffff,#f8fafc);box-shadow:0 1px 3px rgba(15,23,42,.06)}
+#policyBox .pol-set-tip{font-size:12px;color:var(--muted);flex:1 1 180px}
+#policyBox .pol-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:8px 16px;border-radius:12px;font-size:13.5px;font-weight:700;cursor:pointer;border:1px solid transparent;transition:transform .08s,box-shadow .15s,background .15s}
+#policyBox .pol-btn:active{transform:scale(.97)}
+#policyBox .pol-btn.primary{background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;box-shadow:0 3px 10px rgba(29,78,216,.28)}
+#policyBox .pol-btn.soft{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8}
+#policyBox .pol-btn.violet{background:linear-gradient(135deg,#7c3aed,#6d28d9);color:#fff;box-shadow:0 3px 10px rgba(109,40,217,.25)}
+#policyBox .pol-lgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
+#policyBox .pol-lcard{border:1px solid #e2e8f0;border-radius:14px;padding:12px;background:linear-gradient(180deg,#ffffff,#f8fafc);box-shadow:0 1px 3px rgba(15,23,42,.06)}
+#policyBox .pol-lhead{display:flex;align-items:center;gap:9px;margin-bottom:8px;font-size:14.5px;color:var(--navy)}
+#policyBox .pol-avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#1d4ed8,#0b1530);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
+#policyBox .pol-lrow{border-top:1px dashed #e2e8f0;padding-top:8px;margin-top:8px}
+#policyBox .pol-lhead+.pol-lrow{border-top:0;margin-top:0;padding-top:0}
+#policyBox .pol-lmeta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;margin-bottom:5px}
+#policyBox .pol-lmeta small{font-size:11.5px;color:var(--muted)}
+#policyBox .pol-ltag{font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px}
+#policyBox .pol-ltag.parent{background:#dbeafe;color:#1e40af}
+#policyBox .pol-ltag.tutor{background:#dcfce7;color:#166534}
+#policyBox .pol-lurl{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;color:#334155;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:6px 8px;word-break:break-all;margin-bottom:7px}
+#policyBox .pol-copy{width:100%;min-height:40px;border:0;border-radius:10px;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;font-size:13.5px;font-weight:700;cursor:pointer;box-shadow:0 3px 10px rgba(29,78,216,.25);transition:transform .08s,background .2s}
+#policyBox .pol-copy:active{transform:scale(.98)}
+#policyBox .pol-copy.done{background:linear-gradient(135deg,#16a34a,#15803d);box-shadow:0 3px 10px rgba(22,163,74,.25)}
+#policyBox .pol-set-top{display:flex;align-items:flex-start;gap:10px}
+#policyBox .pol-set-txt{flex:1;min-width:0}
+#policyBox .pol-set-name{font-weight:700;color:var(--navy);font-size:14px;line-height:1.35}
+#policyBox .pol-set-help{font-size:12.5px;color:#475569;line-height:1.5;margin-top:3px}
+#policyBox .pol-set-hist{font-size:11.5px;color:var(--muted);margin-top:6px}
+#policyBox .pol-set-note{font-size:13px;color:#166534;background:#f0fdf4;border-radius:8px;padding:6px 9px;margin-top:7px}
+#policyBox .pol-set-act{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;margin-top:9px}
+#policyBox .pol-set-f{display:flex;flex-direction:column;gap:3px;font-size:11.5px;color:var(--muted);font-weight:600;flex:1 1 150px;max-width:240px}
+#policyBox .pol-set-f .input{width:100%}
+#policyBox .pol-set-foot{font-size:12px;color:#475569;background:#f8fafc;border-radius:8px;padding:7px 9px;margin-top:2px}
+#policyBox .pol-state{flex:0 0 auto;font-size:12px;font-weight:800;border-radius:999px;padding:4px 10px;white-space:nowrap}
+#policyBox .pol-state.on{background:#dcfce7;color:#166534}
+#policyBox .pol-state.off{background:#f1f5f9;color:#475569}
+#policyBox .pol-state.val{background:#eff6ff;color:#1e3a8a}
+#policyBox .pol-state.dec{background:#dcfce7;color:#166534}
+#policyBox .pol-state.test{background:#ede9fe;color:#5b21b6}
+#policyBox .pol-switch{flex:0 0 auto;position:relative;display:inline-flex;align-items:center;width:74px;height:32px;border-radius:999px;border:0;background:#cbd5e1;cursor:pointer;padding:0;transition:background .2s}
+#policyBox .pol-switch.on{background:#16a34a}
+#policyBox .pol-knob{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .2s}
+#policyBox .pol-switch.on .pol-knob{left:45px}
+#policyBox .pol-switch-t{position:absolute;right:11px;font-size:12px;font-weight:800;color:#334155}
+#policyBox .pol-switch.on .pol-switch-t{right:auto;left:11px;color:#fff}
+.pol-modal{position:fixed;inset:0;z-index:10000;background:rgba(11,21,48,.55);display:flex;align-items:center;justify-content:center;padding:16px;animation:polFade .15s ease-out}
+.pol-modal-box{background:#fff;border-radius:16px;max-width:420px;width:100%;box-shadow:0 20px 50px rgba(11,21,48,.35);overflow:hidden;animation:polPop .18s ease-out}
+.pol-modal-head{display:flex;align-items:center;gap:10px;background:var(--navy);color:#fff;padding:14px 16px;font-size:15.5px;line-height:1.35}
+.pol-modal-head.danger{background:#b91c1c}
+.pol-modal-ic{font-size:22px}
+.pol-modal-body{padding:14px 16px 4px;font-size:14px;color:#334155;line-height:1.55}
+.pol-modal-body p{margin:0 0 8px}
+.pol-modal-btns{display:flex;gap:8px;justify-content:flex-end;padding:10px 16px 16px;flex-wrap:wrap}
+.pol-modal-btns .btn{min-width:110px}
+#policyBox .pol-setgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin-bottom:10px}
+#policyBox .pol-setgrid .pol-set{margin:0}
+#policyBox .pol-set-edit{margin-top:8px}
+#policyBox .pol-set-edit>summary{display:inline-flex;align-items:center;gap:4px;cursor:pointer;list-style:none;font-size:12.5px;font-weight:700;color:#1d4ed8;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:6px 12px}
+#policyBox .pol-set-edit>summary::-webkit-details-marker{display:none}
+#policyBox .pol-set-edit[open]>summary{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
+#policyBox .pol-lrow{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 10px}
+#policyBox .pol-lrow .pol-lmeta{margin:0}
+#policyBox .pol-lrow .pol-copy{width:auto;min-height:36px;padding:0 14px;font-size:13px}
+#policyBox .pol-lrow .pol-lurl{grid-column:1 / -1;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:4px 8px;color:#64748b;background:#f8fafc}
+@media (max-width:560px){#policyBox .pol-lmeta small{display:none}#policyBox .pol-setgrid,#policyBox .pol-lgrid{grid-template-columns:1fr}}
+@keyframes polFade{from{opacity:0}to{opacity:1}}
+@keyframes polPop{from{transform:translateY(8px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+#policyBox .pol-rhead{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;padding:4px 0 8px;border-bottom:2px solid #e2e8f0;margin-bottom:8px}
+#policyBox .pol-rno{flex:0 0 auto;min-width:34px;height:34px;padding:0 6px;border-radius:999px;background:var(--navy);color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center}
+#policyBox .pol-rtitle{flex:1 1 180px;color:var(--navy);font-size:14.5px;font-weight:700;line-height:1.35}
+#policyBox .pol-chip{flex:0 0 auto;font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
+#policyBox .pol-chip.ok{background:#dcfce7;color:#166534}
+#policyBox .pol-chip.disc{background:#fef3c7;color:#92400e}
+#policyBox .pol-rbar{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:8px 10px;margin:0 0 12px}
+#policyBox .pol-filter{display:flex;flex-wrap:wrap;gap:6px}
+#policyBox .pol-fbtn{border:1px solid #cbd5e1;background:#fff;color:#334155;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:600;cursor:pointer}
+#policyBox .pol-fbtn.on{background:var(--navy);border-color:var(--navy);color:#fff}
+#policyBox .pol-jump{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:8px;font-size:12px;color:var(--muted)}
+#policyBox .pol-jbtn{min-width:30px;height:28px;border:1px solid #cbd5e1;background:#fff;color:var(--navy);border-radius:8px;font-size:12.5px;font-weight:700;cursor:pointer;padding:0 6px}
+#policyBox .pol-jbtn.disc{background:#fef3c7;border-color:#f59e0b;color:#92400e}
+#policyBox .pol-group.pol-flash .pol-rule{box-shadow:0 0 0 3px #93c5fd}
+#policyBox .pol-vbar{display:flex;height:9px;border-radius:999px;overflow:hidden;background:#e2e8f0;margin:2px 0 5px}
+#policyBox .pol-vbar span{display:block;height:100%}
+#policyBox .pol-vbar .va{background:#22c55e}
+#policyBox .pol-vbar .vd{background:#ef4444}
+#policyBox .pol-vbar .vp{background:#cbd5e1}
+#policyBox .pol-box{border-left:4px solid;border-radius:8px;padding:6px 9px;margin-top:6px;font-size:12.5px;line-height:1.5;white-space:normal}
+#policyBox .pol-box-h{display:block;font-weight:800;font-size:11.5px;letter-spacing:.3px;margin-bottom:2px}
+#policyBox .pol-ex{background:#ecfdf5;border-color:#10b981;color:#065f46}
+#policyBox .pol-dec{background:#eff6ff;border-color:#3b82f6;color:#1e3a8a}
 #policyBox .btn{white-space:normal;max-width:100%}
 #policyBox table{min-width:0}
 #policyBox td,#policyBox th{vertical-align:top}
@@ -595,8 +685,40 @@ footer .fc-txt b{font-size:15px}
 footer{padding-bottom:28px}
 }
 </style>
+<!-- ab:style -->
+<style id="ab-brand">
+/* Same brand colours for every Book Demo / Call / WhatsApp button on every page */
+.ab-demo{background:#dc2626!important;background-image:none!important;color:#fff!important;border-color:#dc2626!important}
+.ab-demo:hover,.ab-demo:focus-visible{background:#b91c1c!important;border-color:#b91c1c!important}
+.ab-call{background:#1d4ed8!important;background-image:none!important;color:#fff!important;border-color:#1d4ed8!important}
+.ab-call:hover,.ab-call:focus-visible{background:#1e40af!important;border-color:#1e40af!important}
+.ab-wa{background:#15803d!important;background-image:none!important;color:#fff!important;border-color:#15803d!important}
+.ab-wa:hover,.ab-wa:focus-visible{background:#166534!important;border-color:#166534!important}
+.ab-demo.ab-ol{background:#fff!important;color:#b91c1c!important;border:1.5px solid #dc2626!important}
+.ab-demo.ab-ol:hover{background:#fef2f2!important}
+.ab-call.ab-ol{background:#fff!important;color:#1d4ed8!important;border:1.5px solid #1d4ed8!important}
+.ab-call.ab-ol:hover{background:#eff6ff!important}
+.ab-wa.ab-ol{background:#fff!important;color:#15803d!important;border:1.5px solid #15803d!important}
+.ab-wa.ab-ol:hover{background:#f0fdf4!important}
+/* Links to every page */
+.ab-sitenav{background:#f8fafc;border-top:1px solid #e2e8f0;padding:22px 14px 26px;font-family:inherit;color:#0f172a}
+.ab-sn-in{max-width:1100px;margin:0 auto}
+.ab-sitenav .ab-sn-title{font-size:1.05rem;font-weight:800;margin:0 0 12px;color:#0b2253}
+.ab-sitenav .ab-sn-group{margin:0 0 12px}
+.ab-sitenav .ab-sn-h{font-size:.74rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#64748b;margin:0 0 6px}
+.ab-sitenav .ab-sn-row{display:flex;flex-wrap:wrap;gap:6px}
+.ab-sitenav .ab-sn-chip{display:inline-block;padding:6px 11px;border-radius:999px;background:#fff;border:1px solid #cbd5e1;color:#1d4ed8;font-size:.82rem;font-weight:600;line-height:1.3;text-decoration:none}
+.ab-sitenav a.ab-sn-chip:hover{background:#eff6ff;border-color:#93c5fd;text-decoration:none}
+.ab-sitenav .ab-sn-cur{background:#0b2253;border-color:#0b2253;color:#fff}
+.ab-sitenav.ab-sn-inline{background:transparent;border:0;padding:4px 0 0}
+/* Short lists first, "show all" on tap (all text stays on the page) */
+.ab-more-hide{display:none!important}
+.ab-more-btn{display:block;margin:10px auto 0;padding:9px 16px;border-radius:999px;border:1.5px solid #1d4ed8;background:#fff;color:#1d4ed8;font-weight:700;font-size:.88rem;cursor:pointer;font-family:inherit}
+.ab-more-btn:hover{background:#eff6ff}
+</style>
+<!-- /ab:style -->
 </head>
-<body>
+<body data-ab-faq="off">
 
 <div id="toast" class="toast"></div>
 
@@ -614,7 +736,7 @@ footer{padding-bottom:28px}
     <a class="top-nav-pill portal-pill" href="https://mytuitiontutor.com/varanasi-tuition-portal.html" title="Varanasi Tuition Portal — Parent, Student &amp; Tutor Hub">🌐 Tuition Portal</a>
   </nav>
   <div class="top-actions">
-    <button class="btn-demo-sm" onclick="openInquiry('Header Free Demo')">Free Demo</button>
+    <button class="btn-demo-sm ab-demo" onclick="openInquiry('Header Free Demo')">Free Demo</button>
     <button class="btn-menu" onclick="toggleDrawer(true)" aria-label="Menu">☰</button>
   </div>
 </header>
@@ -673,7 +795,7 @@ footer{padding-bottom:28px}
             <div id="homeAreaDrop" class="loc-drop" style="max-height:260px;color:#0f172a;"></div>
           </div>
         </div>
-        <button type="submit" class="btn btn-green" style="width:100%;">🚀 Search & Book Free Demo</button>
+        <button type="submit" class="btn btn-green ab-demo" style="width:100%;">🚀 Search & Book Free Demo</button>
       </form>
       <div class="chip-wrap home-chips" style="margin-bottom:14px;">
         <span class="hc-label" style="font-size:12px;font-weight:700;opacity:.85;margin-right:4px;">Popular:</span>
@@ -759,7 +881,7 @@ footer{padding-bottom:28px}
         </ul>
       </details>
       <div class="grid-2">
-        <button class="btn btn-red" onclick="openInquiry('NEET UG (Class 11 / 12 / Dropper)')">🩺 Book Free NEET Demo</button>
+        <button class="btn btn-red ab-demo" onclick="openInquiry('NEET UG (Class 11 / 12 / Dropper)')">🩺 Book Free NEET Demo</button>
         <button class="btn btn-outline" onclick="navigateTo('neet')">Open Full NEET UG Page →</button>
       </div>
     </div>
@@ -779,7 +901,7 @@ footer{padding-bottom:28px}
         </ul>
       </details>
       <div class="grid-2">
-        <button class="btn btn-red" onclick="openInquiry('IIT-JEE Mains & Adv (11 / 12 / Dropper)')">⚡ Book Free JEE Demo</button>
+        <button class="btn btn-red ab-demo" onclick="openInquiry('IIT-JEE Mains & Adv (11 / 12 / Dropper)')">⚡ Book Free JEE Demo</button>
         <button class="btn btn-outline" onclick="navigateTo('jee')">Open Full IIT-JEE Page →</button>
       </div>
     </div>
@@ -954,7 +1076,7 @@ footer{padding-bottom:28px}
       </div>
 
       <div style="margin-top:12px;">
-        <a class="btn btn-green" href="https://wa.me/919919991185?text=Hello%20Alenn%20Tuition%20Bureau,%20I%20am%20sharing%20my%20payment%20screenshot%20for%20digital%20receipt." target="_blank" rel="noopener">💬 Send Payment Screenshot (+91 99199 91185)</a>
+        <a class="btn btn-green ab-wa" href="https://wa.me/919919991185?text=Hello%20Alenn%20Tuition%20Bureau,%20I%20am%20sharing%20my%20payment%20screenshot%20for%20digital%20receipt." target="_blank" rel="noopener">💬 Send Payment Screenshot (+91 99199 91185)</a>
       </div>
     </div>
 
@@ -1017,7 +1139,7 @@ footer{padding-bottom:28px}
         <input type="hidden" id="homeZoneSelect" value="ALL">
         <div class="zone-row zone-scroll"><button type="button" class="zone-chip on" data-zone="ALL" onclick="setHomeZone('ALL')"><b>🗺️ All Areas</b></button><button type="button" class="zone-chip" data-zone="SOUTH" onclick="setHomeZone('SOUTH')"><b>South</b><small>Lanka · Assi · Durgakund</small></button><button type="button" class="zone-chip" data-zone="CENTRAL" onclick="setHomeZone('CENTRAL')"><b>Central</b><small>Sigra · Bhelupur · DLW</small></button><button type="button" class="zone-chip" data-zone="OLD" onclick="setHomeZone('OLD')"><b>Old City</b><small>Godowlia · Chowk · Maidagin</small></button><button type="button" class="zone-chip" data-zone="NORTH" onclick="setHomeZone('NORTH')"><b>North</b><small>Cantt · Pandeypur · Shivpur</small></button><button type="button" class="zone-chip" data-zone="OUTER" onclick="setHomeZone('OUTER')"><b>Outer</b><small>Ramnagar · Rohania · Babatpur</small></button></div>
         <div id="homeAreaMatches" class="area-quick-list" style="display:none;"></div>
-        <button type="button" class="btn btn-primary" style="width:100%;margin-top:12px;" onclick="bookFromAreaDropdown()">🎯 Book Free Demo in Area →</button>
+        <button type="button" class="btn btn-primary ab-demo" style="width:100%;margin-top:12px;" onclick="bookFromAreaDropdown()">🎯 Book Free Demo in Area →</button>
       </div>
       <div class="major-loc-grid loc-scroll">
         <button type="button" class="major-loc-btn" onclick="openInquiry('Locality: Lanka / BHU Gate','Lanka / BHU Gate')"><span>📍 Lanka / BHU</span><span>→</span></button>
@@ -1095,8 +1217,8 @@ footer{padding-bottom:28px}
       <h2>Best 1-on-1 NEET UG Home Tutors in Varanasi (Physics, Chemistry & Biology)</h2>
       <p>Score higher in NEET UG without getting lost in crowded 100-student coaching batches. Hire Aadhaar & degree-verified NEET Physics, Chemistry & Biology specialists for Class 11, Class 12 & Droppers across Lanka, BHU, Durgakund, Sigra, Mahmoorganj, Pandeypur, Paharia, Shivpur & all 150+ Varanasi localities.</p>
       <div class="grid-2" style="margin-bottom:14px;">
-        <button class="btn btn-red" onclick="openInquiry('NEET UG (Class 11 / 12 / Dropper)')">🩺 Book Free NEET Demo</button>
-        <a class="btn btn-green" href="https://wa.me/919919991185?text=Hello%20Alenn%20Tuition%20Bureau,%20I%20want%20a%201-on-1%20NEET%20UG%20home%20tutor%20in%20Varanasi." target="_blank" rel="noopener noreferrer">💬 WhatsApp NEET Expert</a>
+        <button class="btn btn-red ab-demo" onclick="openInquiry('NEET UG (Class 11 / 12 / Dropper)')">🩺 Book Free NEET Demo</button>
+        <a class="btn btn-green ab-wa" href="https://wa.me/919919991185?text=Hello%20Alenn%20Tuition%20Bureau,%20I%20want%20a%201-on-1%20NEET%20UG%20home%20tutor%20in%20Varanasi." target="_blank" rel="noopener noreferrer">💬 WhatsApp NEET Expert</a>
       </div>
       <div class="grid-4">
         <div class="stat-box"><b>360/360 Focus</b><span>Line-by-Line NCERT Bio</span></div>
@@ -1202,7 +1324,7 @@ footer{padding-bottom:28px}
         <div style="font-size:12px;font-weight:800;color:var(--navy);margin-bottom:8px;">🗺️ Other Nearby Varanasi Areas for NEET UG (150+ Localities)</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
           <select id="pageAreaSelect-neet" class="input" style="flex:1;min-width:200px;" aria-label="Select Varanasi Locality for NEET UG Home Tutor"></select>
-          <button type="button" class="btn btn-red btn-sm" style="padding:11px 16px;" onclick="bookFromPageArea('neet','NEET UG (Class 11 / 12 / Dropper)')">🩺 Book NEET Demo in Area →</button>
+          <button type="button" class="btn btn-red btn-sm ab-demo" style="padding:11px 16px;" onclick="bookFromPageArea('neet','NEET UG (Class 11 / 12 / Dropper)')">🩺 Book NEET Demo in Area →</button>
         </div>
       </div>
     </div>
@@ -1217,8 +1339,8 @@ footer{padding-bottom:28px}
       <details class="faq-item"><summary>How do I book a free NEET demo class?</summary><p>Click the red button below or call +91 99196 66650. Our coordinator will arrange a free trial class with a matched NEET specialist within 24–48 hours.</p></details>
 
       <div class="grid-2" style="margin-top:14px;">
-        <button class="btn btn-red" onclick="openInquiry('NEET UG (Class 11 / 12 / Dropper)')">🩺 Book Free NEET UG Demo</button>
-        <a class="btn btn-primary" href="tel:+919919666650">📞 Call +91 99196 66650</a>
+        <button class="btn btn-red ab-demo" onclick="openInquiry('NEET UG (Class 11 / 12 / Dropper)')">🩺 Book Free NEET UG Demo</button>
+        <a class="btn btn-primary ab-call" href="tel:+919919666650">📞 Call +91 99196 66650</a>
       </div>
     </div>
   </section>
@@ -1235,8 +1357,8 @@ footer{padding-bottom:28px}
       <h2>Best 1-on-1 IIT-JEE (Mains & Advanced) Home Tutors in Varanasi</h2>
       <p>Master JEE Physics, Chemistry & Mathematics with experienced subject specialists (including IIT-BHU alumni & senior PCM faculty). Concept-first teaching, multi-concept problem solving, Class 11 backlog recovery & weekly CBT tests across Lanka, BHU, Durgakund, Sigra, Mahmoorganj, Pandeypur, Paharia, Shivpur & all 150+ Varanasi areas.</p>
       <div class="grid-2" style="margin-bottom:14px;">
-        <button class="btn btn-red" onclick="openInquiry('IIT-JEE Mains & Adv (11 / 12 / Dropper)')">⚡ Book Free IIT-JEE Demo</button>
-        <a class="btn btn-green" href="https://wa.me/919919991185?text=Hello%20Alenn%20Tuition%20Bureau,%20I%20want%20a%201-on-1%20IIT-JEE%20home%20tutor%20in%20Varanasi." target="_blank" rel="noopener noreferrer">💬 WhatsApp JEE Coordinator</a>
+        <button class="btn btn-red ab-demo" onclick="openInquiry('IIT-JEE Mains & Adv (11 / 12 / Dropper)')">⚡ Book Free IIT-JEE Demo</button>
+        <a class="btn btn-green ab-wa" href="https://wa.me/919919991185?text=Hello%20Alenn%20Tuition%20Bureau,%20I%20want%20a%201-on-1%20IIT-JEE%20home%20tutor%20in%20Varanasi." target="_blank" rel="noopener noreferrer">💬 WhatsApp JEE Coordinator</a>
       </div>
       <div class="grid-4">
         <div class="stat-box"><b>IIT-BHU / Sr.</b><span>Expert PCM Mentors</span></div>
@@ -1326,7 +1448,7 @@ footer{padding-bottom:28px}
         <div style="font-size:12px;font-weight:800;color:var(--navy);margin-bottom:8px;">🗺️ Other Nearby Varanasi Areas for IIT-JEE (150+ Localities)</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
           <select id="pageAreaSelect-jee" class="input" style="flex:1;min-width:200px;" aria-label="Select Varanasi Locality for IIT-JEE Home Tutor"></select>
-          <button type="button" class="btn btn-primary btn-sm" style="padding:11px 16px;" onclick="bookFromPageArea('jee','IIT-JEE Mains & Adv (11 / 12 / Dropper)')">⚡ Book JEE Demo in Area →</button>
+          <button type="button" class="btn btn-primary btn-sm ab-demo" style="padding:11px 16px;" onclick="bookFromPageArea('jee','IIT-JEE Mains & Adv (11 / 12 / Dropper)')">⚡ Book JEE Demo in Area →</button>
         </div>
       </div>
     </div>
@@ -1341,8 +1463,8 @@ footer{padding-bottom:28px}
       <details class="faq-item"><summary>Can we choose Online 1-on-1 IIT-JEE classes too?</summary><p>Yes, live interactive 1-on-1 online classes and small-group batches are available alongside home tuition across Varanasi.</p></details>
 
       <div class="grid-2" style="margin-top:14px;">
-        <button class="btn btn-red" onclick="openInquiry('IIT-JEE Mains & Adv (11 / 12 / Dropper)')">⚡ Book Free IIT-JEE Demo</button>
-        <a class="btn btn-primary" href="tel:+919919666650">📞 Call +91 99196 66650</a>
+        <button class="btn btn-red ab-demo" onclick="openInquiry('IIT-JEE Mains & Adv (11 / 12 / Dropper)')">⚡ Book Free IIT-JEE Demo</button>
+        <a class="btn btn-primary ab-call" href="tel:+919919666650">📞 Call +91 99196 66650</a>
       </div>
     </div>
   </section>
@@ -1359,8 +1481,8 @@ footer{padding-bottom:28px}
       <h2>Best Class 11 & 12 Board Home Tutors in Varanasi (Science, Commerce, Arts & Psychology)</h2>
       <p>Score 95%+ in Class 12 Board exams with dedicated subject-wise home tutors across Science (PCM/PCB), Commerce (Accountancy, Business Studies, Economics), and Arts/Humanities (Psychology, Political Science, History, Geography, Sociology) in all 150+ Varanasi localities.</p>
       <div class="grid-2" style="margin-bottom:14px;">
-        <button class="btn btn-red" onclick="openInquiry('Class 12 (Board)')">🎓 Book Free Class 11–12 Demo</button>
-        <a class="btn btn-green" href="https://wa.me/919919991185?text=Hello%20Alenn%20Tuition%20Bureau,%20I%20need%20a%20Class%2011-12%20Board%20home%20tutor%20in%20Varanasi." target="_blank" rel="noopener noreferrer">💬 WhatsApp Board Coordinator</a>
+        <button class="btn btn-red ab-demo" onclick="openInquiry('Class 12 (Board)')">🎓 Book Free Class 11–12 Demo</button>
+        <a class="btn btn-green ab-wa" href="https://wa.me/919919991185?text=Hello%20Alenn%20Tuition%20Bureau,%20I%20need%20a%20Class%2011-12%20Board%20home%20tutor%20in%20Varanasi." target="_blank" rel="noopener noreferrer">💬 WhatsApp Board Coordinator</a>
       </div>
       <div class="grid-4">
         <div class="stat-box"><b>All 4 Boards</b><span>CBSE, ISC, IB & UP</span></div>
@@ -1429,7 +1551,7 @@ footer{padding-bottom:28px}
         <div style="font-size:12px;font-weight:800;color:var(--navy);margin-bottom:8px;">🗺️ All Other Varanasi Localities for Class 11–12 Boards (150+ Areas)</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
           <select id="pageAreaSelect-board12" class="input" style="flex:1;min-width:200px;" aria-label="Select Varanasi Locality for Class 11–12 Board Home Tutor"></select>
-          <button type="button" class="btn btn-primary btn-sm" style="padding:11px 16px;" onclick="bookFromPageArea('board12','Class 12 (Board)')">🎓 Book Class 11–12 Demo →</button>
+          <button type="button" class="btn btn-primary btn-sm ab-demo" style="padding:11px 16px;" onclick="bookFromPageArea('board12','Class 12 (Board)')">🎓 Book Class 11–12 Demo →</button>
         </div>
       </div>
     </div>
@@ -1440,8 +1562,8 @@ footer{padding-bottom:28px}
       <details class="faq-item"><summary>Can we choose per-class tuition instead of a monthly plan for Class 12 revision?</summary><p>Yes! You can select monthly board packages (₹5,000–₹8,000/month) or flexible per-class rates (₹400–₹700/class) for targeted chapter completion and pre-board practice.</p></details>
       <details class="faq-item"><summary>Do your tutors follow DPS, Sunbeam, St. John's & CHS school schedules?</summary><p>Yes, our tutors align lesson plans with your child's school unit tests, half-yearly exams, practicals, and CBSE/ISC/IB sample paper marking schemes.</p></details>
       <div class="grid-2" style="margin-top:14px;">
-        <button class="btn btn-primary" onclick="openInquiry('Class 12 (Board)')">🎓 Book Free Class 11–12 Demo</button>
-        <a class="btn btn-primary" href="tel:+919919666650">📞 Call +91 99196 66650</a>
+        <button class="btn btn-primary ab-demo" onclick="openInquiry('Class 12 (Board)')">🎓 Book Free Class 11–12 Demo</button>
+        <a class="btn btn-primary ab-call" href="tel:+919919666650">📞 Call +91 99196 66650</a>
       </div>
     </div>
   </section>
@@ -1458,8 +1580,8 @@ footer{padding-bottom:28px}
       <h2>Best Class 9 & 10 Board Home Tutors in Varanasi (CBSE, ICSE, IB, UP Board & NIOS)</h2>
       <p>Build unshakeable concepts in Mathematics, Science (Physics, Chemistry, Biology), Social Studies, English, Hindi & Computer with patient, verified 1-on-1 home tutors across all 150+ Varanasi localities.</p>
       <div class="grid-2" style="margin-bottom:14px;">
-        <button class="btn btn-navy" onclick="openInquiry('Class 10 (Board)')">📘 Book Free Class 9–10 Demo</button>
-        <a class="btn btn-green" href="https://wa.me/919919991185?text=Hello%20Alenn%20Tuition%20Bureau,%20I%20need%20a%20Class%209-10%20Board%20home%20tutor%20in%20Varanasi." target="_blank" rel="noopener noreferrer">💬 WhatsApp Coordinator</a>
+        <button class="btn btn-navy ab-demo" onclick="openInquiry('Class 10 (Board)')">📘 Book Free Class 9–10 Demo</button>
+        <a class="btn btn-green ab-wa" href="https://wa.me/919919991185?text=Hello%20Alenn%20Tuition%20Bureau,%20I%20need%20a%20Class%209-10%20Board%20home%20tutor%20in%20Varanasi." target="_blank" rel="noopener noreferrer">💬 WhatsApp Coordinator</a>
       </div>
       <div class="grid-4">
         <div class="stat-box"><b>Maths & Sci</b><span>NCERT + RD Sharma</span></div>
@@ -1515,7 +1637,7 @@ footer{padding-bottom:28px}
         <div style="font-size:12px;font-weight:800;color:var(--navy);margin-bottom:8px;">🗺️ All Other Varanasi Localities for Class 9–10 Boards (150+ Areas)</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
           <select id="pageAreaSelect-board10" class="input" style="flex:1;min-width:200px;" aria-label="Select Varanasi Locality for Class 9–10 Board Home Tutor"></select>
-          <button type="button" class="btn btn-primary btn-sm" style="padding:11px 16px;" onclick="bookFromPageArea('board10','Class 10 (Board)')">📘 Book Class 9–10 Demo →</button>
+          <button type="button" class="btn btn-primary btn-sm ab-demo" style="padding:11px 16px;" onclick="bookFromPageArea('board10','Class 10 (Board)')">📘 Book Class 9–10 Demo →</button>
         </div>
       </div>
     </div>
@@ -1525,7 +1647,7 @@ footer{padding-bottom:28px}
       <details class="faq-item"><summary>Can one tutor teach all subjects for Class 9 or Class 10?</summary><p>Yes, we can match either an experienced all-subject home tutor or separate specialist tutors for Maths & Science depending on your preference.</p></details>
       <details class="faq-item"><summary>Do you support ICSE (St. John's / W.H. Smith) and CBSE (DPS / Sunbeam) separately?</summary><p>Yes. We match tutors specifically experienced in your child's board (ICSE Selina/ML Aggarwal or CBSE NCERT/Exemplar/RD Sharma).</p></details>
       <div class="grid-2" style="margin-top:14px;">
-        <button class="btn btn-primary" onclick="openInquiry('Class 10 (Board)')">📘 Book Free Class 9–10 Demo</button>
+        <button class="btn btn-primary ab-demo" onclick="openInquiry('Class 10 (Board)')">📘 Book Free Class 9–10 Demo</button>
         <button class="btn btn-outline" onclick="navigateTo('board12')">Explore Class 11–12 Boards →</button>
       </div>
     </div>
@@ -1543,8 +1665,8 @@ footer{padding-bottom:28px}
       <h2>School, Commerce, Arts/Humanities, Psychology, CUET & Extracurricular (Dance) Tutors in Varanasi</h2>
       <p>Complete academic & co-curricular tutoring from Nursery to Class 12—including Science, Commerce, Humanities, Psychology, CUET/NDA/CHS entrance, and home Dance, Music & Spoken English trainers across all 150+ Varanasi areas.</p>
       <div class="grid-2">
-        <button class="btn btn-navy" onclick="openInquiry('Class 6 to 8 (Middle School)')">📚 Book Free Demo Class</button>
-        <a class="btn btn-primary" href="tel:+919919666650">📞 Call +91 99196 66650</a>
+        <button class="btn btn-navy ab-demo" onclick="openInquiry('Class 6 to 8 (Middle School)')">📚 Book Free Demo Class</button>
+        <a class="btn btn-primary ab-call" href="tel:+919919666650">📞 Call +91 99196 66650</a>
       </div>
     </div>
 
@@ -1608,7 +1730,7 @@ footer{padding-bottom:28px}
         <div style="font-size:12px;font-weight:800;color:var(--navy);margin-bottom:8px;">🗺️ All Other Varanasi Localities (150+ Areas)</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
           <select id="pageAreaSelect-school" class="input" style="flex:1;min-width:200px;" aria-label="Select Varanasi Locality for School, Arts, Psychology and Dance Home Tutor"></select>
-          <button type="button" class="btn btn-green btn-sm" style="padding:11px 16px;" onclick="bookFromPageArea('school','Class 6 to 8 (Middle School)')">📚 Book Demo in Area →</button>
+          <button type="button" class="btn btn-green btn-sm ab-demo" style="padding:11px 16px;" onclick="bookFromPageArea('school','Class 6 to 8 (Middle School)')">📚 Book Demo in Area →</button>
         </div>
       </div>
     </div>
@@ -1856,13 +1978,13 @@ footer{padding-bottom:28px}
         <li>3️⃣ <b>Free Trial Class (one class):</b> Take the trial class first—confirm only when completely satisfied. If you continue, the demo class is counted as a regular class. <a href="#policy-demo" onclick="openPolicy('demo'); return false;" style="color:inherit;text-decoration:underline;">Read Free Demo Policy</a></li>
       </ul>
       <div class="grid-2" style="margin-bottom:10px;">
-        <a id="inqSuccessWaBtn" class="btn btn-green" href="https://wa.me/919919991185" target="_blank" rel="noopener">💬 Fast-Track on WhatsApp</a>
-        <a class="btn btn-primary" href="tel:+919919666650">📞 Call +91 99196 66650</a>
+        <a id="inqSuccessWaBtn" class="btn btn-green ab-wa" href="https://wa.me/919919991185" target="_blank" rel="noopener">💬 Fast-Track on WhatsApp</a>
+        <a class="btn btn-primary ab-call" href="tel:+919919666650">📞 Call +91 99196 66650</a>
       </div>
       <button class="btn btn-navy" style="margin-bottom:10px;" onclick="openMyParentPortalFromSuccess()">🏡 Track Demo, Assigned Tutors & Fees in Parent Portal →</button>
       <div class="grid-2">
         <button class="btn btn-outline" onclick="navigateTo('home')">← Back to Home</button>
-        <button class="btn btn-outline" onclick="openInquiry('New Inquiry')">➕ Book Another Demo</button>
+        <button class="btn btn-outline ab-demo ab-ol" onclick="openInquiry('New Inquiry')">➕ Book Another Demo</button>
       </div>
     </div>
   </section>
@@ -2121,7 +2243,7 @@ footer{padding-bottom:28px}
       </div>
 
       <div style="margin-top:12px;">
-        <a id="tutSuccessWaBtn" class="btn btn-green" href="https://wa.me/919919991185" target="_blank" rel="noopener">💬 Send ₹400 Payment Screenshot on WhatsApp (+91 99199 91185)</a>
+        <a id="tutSuccessWaBtn" class="btn btn-green ab-wa" href="https://wa.me/919919991185" target="_blank" rel="noopener">💬 Send ₹400 Payment Screenshot on WhatsApp (+91 99199 91185)</a>
       </div>
     </div>
 
@@ -2244,7 +2366,7 @@ footer{padding-bottom:28px}
       <div id="tpLockedNotice" class="card card-terminated" style="display:none;">
         <h3 style="color:#991b1b;font-size:16px;margin-bottom:6px;">⛔ Profile Editing Locked</h3>
         <p id="tpLockedText" style="font-size:13px;color:#7f1d1d;margin-bottom:10px;"></p>
-        <a class="btn btn-green btn-sm" href="https://wa.me/919919991185?text=Hello%20Alenn%20Tuition%20Bureau,%20I%20need%20help%20with%20my%20tutor%20profile%20status." target="_blank" rel="noopener">💬 Contact Coordinator on WhatsApp</a>
+        <a class="btn btn-green btn-sm ab-wa" href="https://wa.me/919919991185?text=Hello%20Alenn%20Tuition%20Bureau,%20I%20need%20help%20with%20my%20tutor%20profile%20status." target="_blank" rel="noopener">💬 Contact Coordinator on WhatsApp</a>
       </div>
 
       <!-- SAVED CONFIRMATION BANNER -->
@@ -2383,7 +2505,7 @@ footer{padding-bottom:28px}
 
       <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);">
         <span>Need to book a new free demo?</span>
-        <button type="button" class="btn btn-outline btn-sm" onclick="openInquiry('Parent Portal New Demo')">➕ Book Free Demo →</button>
+        <button type="button" class="btn btn-outline btn-sm ab-demo ab-ol" onclick="openInquiry('Parent Portal New Demo')">➕ Book Free Demo →</button>
       </div>
     </div>
 
@@ -3434,6 +3556,9 @@ footer{padding-bottom:28px}
 </div>
 
 <!-- FOOTER -->
+<!-- ab:sitenav -->
+<nav class="ab-sitenav" aria-label="All Alenn Tuition Bureau pages"><div class="ab-sn-in"><p class="ab-sn-title">Explore Alenn Tuition Bureau</p><div class="ab-sn-group"><p class="ab-sn-h">Varanasi home tuition</p><div class="ab-sn-row"><span class="ab-sn-chip ab-sn-cur" aria-current="page">Home — Book Free Demo</span><a class="ab-sn-chip" href="/varanasi-tuition-bureau.html">Varanasi Tuition Bureau</a><a class="ab-sn-chip" href="/varanasi-tuition-portal.html">Varanasi Tuition Portal</a><a class="ab-sn-chip" href="/board-exam-tuition-varanasi.html">Class 10 &amp; 12 Board Exam Tuition</a><a class="ab-sn-chip" href="/free-demo-policy.html">Free Demo Policy</a></div></div><div class="ab-sn-group"><p class="ab-sn-h">Home tutors by area</p><div class="ab-sn-row"><a class="ab-sn-chip" href="/home-tutor-lanka-varanasi.html">Lanka &amp; BHU</a><a class="ab-sn-chip" href="/home-tutors-in-durgakund.html">Durgakund &amp; Kabir Nagar</a><a class="ab-sn-chip" href="/home-tutors-in-bhelupur.html">Bhelupur, Sonarpura &amp; Shivala</a><a class="ab-sn-chip" href="/home-tutors-in-sigra.html">Sigra &amp; Mahmoorganj</a><a class="ab-sn-chip" href="/home-tutors-in-dlw-chitaipur.html">DLW / BLW &amp; Chitaipur</a><a class="ab-sn-chip" href="/home-tutors-in-susuwahi-akhari.html">Susuwahi &amp; Akhari Bypass</a><a class="ab-sn-chip" href="/home-tutors-in-shivpur-cantt.html">Shivpur, Bhojubir &amp; Cantt</a><a class="ab-sn-chip" href="/home-tutors-in-pandeypur-sarnath.html">Pandeypur, Paharia &amp; Sarnath</a><a class="ab-sn-chip" href="/home-tutors-in-ramnagar-padao.html">Ramnagar, Padao &amp; Kazzakpura</a></div></div><div class="ab-sn-group"><p class="ab-sn-h">Online tuition</p><div class="ab-sn-row"><a class="ab-sn-chip" href="/online-global-tuition.html">Online &amp; Global Tuition</a><a class="ab-sn-chip" href="/pan-india-tuition.html">Online Tuition Across India</a><a class="ab-sn-chip" href="/international-nri-tuition.html">NRI &amp; International Tuition</a></div></div><div class="ab-sn-group"><p class="ab-sn-h">Parents &amp; tutors</p><div class="ab-sn-row"><a class="ab-sn-chip" href="/#parent-portal">Parent Portal (track your demo)</a><a class="ab-sn-chip" href="/#tutor-registration">Tutor Registration</a></div></div></div></nav>
+<!-- /ab:sitenav -->
 <footer>
   <div class="fc-brand">
   <h3 style="color:#fff;margin-bottom:4px;">Alenn Tuition Bureau — Varanasi</h3>
@@ -3540,9 +3665,9 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 </script>
 <!-- STICKY BOTTOM ACTION BAR -->
 <div class="bottom-bar">
-  <a class="bb-btn bb-call" href="tel:+919919666650">📞 Call</a>
-  <a class="bb-btn bb-wa" href="https://wa.me/919919991185?text=Hello%20Alenn%20Tuition%20Bureau,%20I%20need%20a%20verified%20home%20tutor%20in%20Varanasi." target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
-  <button class="bb-btn bb-demo" onclick="openInquiry('Sticky Bottom Demo')">🎯 Free Demo</button>
+  <a class="bb-btn bb-call ab-call" href="tel:+919919666650">📞 Call</a>
+  <a class="bb-btn bb-wa ab-wa" href="https://wa.me/919919991185?text=Hello%20Alenn%20Tuition%20Bureau,%20I%20need%20a%20verified%20home%20tutor%20in%20Varanasi." target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+  <button class="bb-btn bb-demo ab-demo" onclick="openInquiry('Sticky Bottom Demo')">🎯 Free Demo</button>
 </div>
 <script>
 const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw7WY8EktIWrZ4Hsb0EutM7wx_f4JCFqHIO0dETa3yAoA3oi3Ec6wSxOOXJK6aNnMLA0A/exec";
@@ -6430,7 +6555,7 @@ if (!g) { g = { section: x.section, items: [] }; groups.push(g); }
 g.items.push(x);
 });
 const rulesHtml = groups.length
-? groups.map(g => `<div class="pol-group"><b class="pol-group-title">${esc(g.section)}</b><ul class="pol-rules">${g.items.map(t => `<li class="pol-rule${t.status === "Under discussion" ? " pol-discuss" : ""}" style="white-space:pre-line;">${t.status === "Under discussion" ? `<span class="badge b-amber" style="margin-right:4px;">🗣 Under discussion</span>` : ""}${esc(t.rule)}${t.example ? `<div style="font-size:12px;color:#065f46;background:#ecfdf5;border-radius:6px;padding:4px 6px;margin-top:4px;white-space:normal;">🧮 ${esc(t.example)}</div>` : ""}${t.decided ? `<div style="font-size:12px;color:#1e3a8a;background:#eff6ff;border-radius:6px;padding:4px 6px;margin-top:4px;white-space:normal;">📊 ${esc(t.decidedHi || "")}<br>${esc(t.decided)}</div>` : ""}${policyVoteLine(t)}${(t.views || []).length ? `<div style="font-size:12px;color:#92400e;margin-top:3px;">Answers so far: ${t.views.map(v => esc(v.name + ": " + v.view)).join(" · ")}</div>` : (t.viewTally || []).length ? `<div style="font-size:12px;color:#92400e;margin-top:3px;">Answers so far (count only): ${t.viewTally.map(v => esc(v.view + ": " + v.count)).join(" · ")}</div>` : ""}${r.isDirector ? `<div style="margin-top:3px;"><button type="button" class="btn btn-outline btn-sm" onclick="policyRuleStatus('${esc(t.no)}','${t.status === "Under discussion" ? "Agreed" : "Under discussion"}')">${t.status === "Under discussion" ? "✅ Mark as agreed (final)" : "🗣 Mark as under discussion"}</button></div>` : ""}${t.hindi ? `<details style="margin-top:3px;"><summary style="font-size:12px;color:#1d4ed8;cursor:pointer;">हिन्दी में पढ़ें</summary><div style="white-space:pre-line;font-size:12.5px;color:#334155;margin-top:3px;">${esc(t.hindi)}</div>${t.exampleHi ? `<div style="font-size:12px;color:#065f46;margin-top:3px;">🧮 ${esc(t.exampleHi)}</div>` : ""}</details>` : ""}</li>`).join("")}</ul></div>`).join("")
+? policyRuleBar_(groups) + groups.map(g => `<div class="pol-group" id="polRule_${esc(policyGroupNo_(g))}" data-st="${esc(g.items.map(t => t.status || "").join("|"))}"${policyGroupHidden_(g) ? " hidden" : ""}>${policyGroupHead_(g)}<ul class="pol-rules">${g.items.map(t => `<li class="pol-rule${t.status === "Under discussion" ? " pol-discuss" : ""}" style="white-space:pre-line;">${t.status === "Under discussion" && !policyGroupStatus_(g) ? `<span class="badge b-amber" style="margin-right:4px;">🗣 Under discussion</span>` : ""}${esc(t.rule)}${t.example ? policyExampleBox_(t.example) : ""}${t.decided ? `<div class="pol-box pol-dec"><b class="pol-box-h">📊 Decision</b>${esc(t.decided)}</div>` : ""}${policyVoteLine(t)}${(t.views || []).length ? `<div style="font-size:12px;color:#92400e;margin-top:3px;">Answers so far: ${t.views.map(v => esc(v.name + ": " + v.view)).join(" · ")}</div>` : (t.viewTally || []).length ? `<div style="font-size:12px;color:#92400e;margin-top:3px;">Answers so far (count only): ${t.viewTally.map(v => esc(v.view + ": " + v.count)).join(" · ")}</div>` : ""}${r.isDirector ? `<div style="margin-top:3px;"><button type="button" class="btn btn-outline btn-sm" onclick="policyRuleStatus('${esc(t.no)}','${t.status === "Under discussion" ? "Agreed" : "Under discussion"}')">${t.status === "Under discussion" ? "✅ Mark as agreed (final)" : "🗣 Mark as under discussion"}</button></div>` : ""}${t.hindi ? `<details style="margin-top:3px;"><summary style="font-size:12px;color:#1d4ed8;cursor:pointer;">हिन्दी में पढ़ें</summary><div style="white-space:pre-line;font-size:12.5px;color:#334155;margin-top:3px;">${esc(t.hindi)}</div>${t.exampleHi ? `<div style="font-size:12px;color:#065f46;margin-top:3px;">🧮 ${esc(t.exampleHi)}</div>` : ""}${t.decidedHi ? `<div style="font-size:12px;color:#1e3a8a;margin-top:3px;">📊 ${esc(t.decidedHi)}</div>` : ""}</details>` : ""}</li>`).join("")}</ul></div>`).join("")
 : `<p style="font-size:13px;color:var(--muted);">No rules yet.${r.isDirector ? " Run setupStaffPolicySheets() once in Apps Script." : ""}</p>`;
 const stCls = s => s === "Agreed" ? "b-green" : s === "Disagreed" ? "b-red" : "b-amber";
 const consentRows = (r.consent || []).map(c => {
@@ -6451,7 +6576,7 @@ ${answered ? `<p style="font-size:13px;margin:4px 0 0;">You chose <b>${esc(me.st
 ${viewInputs}
 <label for="policySuggestion" style="font-size:12.5px;display:block;margin-top:8px;">Suggestion (optional). It is saved <b>without your name</b> and shown to the team as anonymous.</label>
 <textarea id="policySuggestion" class="input" rows="2" maxlength="1000" placeholder="Write your suggestion here (optional)"></textarea>
-<label for="policySignature" style="font-size:12.5px;display:block;margin-top:8px;"><b>✍️ डिजिटल साइन:</b> अपना पूरा नाम लिखें। Type your full name as your signature (saved with today's date; only the Director sees it).</label>
+<label for="policySignature" style="font-size:12.5px;display:block;margin-top:8px;"><b>✍️ Digital signature:</b> Type your full name as your signature (saved with today's date; only the Director sees it).</label>
 <input id="policySignature" class="input" maxlength="80" autocomplete="name" placeholder="Your full name">
 <div class="grid-2" style="margin-top:8px;">
 <button type="button" class="btn btn-green" onclick="submitPolicyConsent('agree')">✅ I agree</button>
@@ -6561,29 +6686,29 @@ const dirTeamRow = r.isDirector && r.team ? r.team.find(x => x.name === "Rahul S
 const fundSign = (n, plus, minus) => `<b class="${n < 0 ? "fund-neg" : "fund-pos"}">${n < 0 ? "−" + policyRupees_(-n) : "+" + policyRupees_(n)}</b> <span class="fund-tag ${n < 0 ? "neg" : "pos"}">${n < 0 ? minus : plus}</span>`;
 const summaryHtml = sm ? `<div class="card" style="border:1.5px solid #93c5fd;background:#eff6ff;">
 <h3 style="font-size:15px;color:#1e40af;">📊 Bureau fund — ${esc(monthLabel)}</h3>
-<p style="font-size:12.5px;color:#334155;margin:2px 0 10px;">नियम 5: जो भी पैसा आता है, उसका 10% खर्च फंड (Expense Fund) में, 5% रिज़र्व में जाता है, और बाकी 85% टीम में बँटता है।</p>
+<p style="font-size:12.5px;color:#334155;margin:2px 0 10px;">Rule 5: of all money that comes in, 10% goes to the Expense Fund, 5% to the Reserve, and the other 85% is shared by the team.</p>
 <div class="fund-box">
-<div class="fund-title">1. इस महीने कितना आया और कहाँ गया</div>
-<div class="fund-line"><span>💵 कुल आया (Total collection)<small>ट्यूशन कमीशन ${policyRupees_(sm.tuitionCommission)} + ₹400 रजिस्ट्रेशन ${policyRupees_(sm.regAmount)}</small></span><b>${policyRupees_(sm.totalCollection)}</b></div>
-<div class="fund-line"><span>🧰 खर्च फंड में गया (10%)</span><b>${policyRupees_(sm.expenseFundIn)}</b></div>
-<div class="fund-line"><span>🛟 रिज़र्व में गया (5%)</span><b>${policyRupees_(sm.reserveIn)}</b></div>
-<div class="fund-line"><span>👥 टीम में बँटा (85%)<small>हर व्यक्ति का अपना हिस्सा "${r.isDirector ? "Team earnings" : "मेरा पैसा"}" में दिखता है</small></span><b>${policyRupees_(sm.toStaff)}</b></div>
-${dirTeamRow ? `<div class="fund-line fund-dir"><span>👑 इसमें आपका हिस्सा (Director, इस महीने)<small>पूरा हिसाब: "💰 पैसा और फंड" टैब में Team earnings टेबल, Rahul Sir वाली लाइन। यह सिर्फ़ आपको दिखता है।</small></span><b>${policyRupees_(dirTeamRow.month.earnedDue)}</b></div>` : ""}
+<div class="fund-title">1. This month: money in and where it went</div>
+<div class="fund-line"><span>💵 Total collection<small>Tuition commission ${policyRupees_(sm.tuitionCommission)} + ₹400 registrations ${policyRupees_(sm.regAmount)}</small></span><b>${policyRupees_(sm.totalCollection)}</b></div>
+<div class="fund-line"><span>🧰 To the Expense Fund (10%)</span><b>${policyRupees_(sm.expenseFundIn)}</b></div>
+<div class="fund-line"><span>🛟 To the Reserve (5%)</span><b>${policyRupees_(sm.reserveIn)}</b></div>
+<div class="fund-line"><span>👥 Shared by the team (85%)<small>Each person's own share is shown in "${r.isDirector ? "Team earnings" : "My Money"}"</small></span><b>${policyRupees_(sm.toStaff)}</b></div>
+${dirTeamRow ? `<div class="fund-line fund-dir"><span>👑 Your share in this (Director, this month)<small>Full details: "💰 Money & Fund" tab, Team earnings table, Rahul Sir row. Only you see this.</small></span><b>${policyRupees_(dirTeamRow.month.earnedDue)}</b></div>` : ""}
 </div>
 <div class="fund-box">
-<div class="fund-title">2. खर्च फंड का हिसाब (हर खर्च जोड़ते ही बदलता है)</div>
-<div class="fund-line"><span>➕ इस महीने फंड में आया</span><b>${policyRupees_(sm.expenseFundIn)}</b></div>
-<div class="fund-line"><span>➖ इस महीने फंड से खर्च${fundMonthExp.some(x => x.payback && x.from === "Expense Fund") ? "<small>Director को वापसी भी शामिल</small>" : ""}</span><b>${policyRupees_(fundSpentFromFund)}</b></div>
-<div class="fund-line fund-sum"><span>इस महीने का नेट</span><span>${fundSign(fundNetMonth, "बचत", "कमी")}</span></div>
-<div class="fund-line fund-sum"><span>खर्च फंड में अब कुल (अब तक का)</span><span>${fundSign(sm.expenseFundBalance, "प्लस में", "माइनस में")}</span></div>
+<div class="fund-title">2. Expense Fund (updates as soon as an expense is added)</div>
+<div class="fund-line"><span>➕ Came into the fund this month</span><b>${policyRupees_(sm.expenseFundIn)}</b></div>
+<div class="fund-line"><span>➖ Spent from the fund this month${fundMonthExp.some(x => x.payback && x.from === "Expense Fund") ? "<small>Includes paying back the Director</small>" : ""}</span><b>${policyRupees_(fundSpentFromFund)}</b></div>
+<div class="fund-line fund-sum"><span>Net this month</span><span>${fundSign(fundNetMonth, "saved", "short")}</span></div>
+<div class="fund-line fund-sum"><span>Expense Fund balance now (all time)</span><span>${fundSign(sm.expenseFundBalance, "in plus", "in minus")}</span></div>
 </div>
 <div class="fund-box">
-<div class="fund-title">3. रिज़र्व (आपात के लिए)</div>
-<div class="fund-line"><span>इस महीने आया${fundSpentFromReserve ? ` · खर्च ${policyRupees_(fundSpentFromReserve)}` : ""}</span><span>${fundSign(reserveNetMonth, "बचत", "कमी")}</span></div>
-<div class="fund-line fund-sum"><span>रिज़र्व में अब कुल</span><span>${fundSign(sm.reserveBalance, "प्लस में", "माइनस में")}</span></div>
+<div class="fund-title">3. Reserve (for emergencies)</div>
+<div class="fund-line"><span>Came in this month${fundSpentFromReserve ? ` · spent ${policyRupees_(fundSpentFromReserve)}` : ""}</span><span>${fundSign(reserveNetMonth, "saved", "short")}</span></div>
+<div class="fund-line fund-sum"><span>Reserve balance now</span><span>${fundSign(sm.reserveBalance, "in plus", "in minus")}</span></div>
 </div>
 <div style="font-size:12.5px;line-height:1.7;color:#334155;">
-${dirB && (dirB.earlier || dirB.ownPocket || dirB.paidBack) ? `• Director ने अपनी जेब से लगाया: ${policyRupees_(dirB.earlier + dirB.ownPocket)} · वापस मिला <b>${policyRupees_(dirB.paidBack)}</b> · अभी बाकी <b>${policyRupees_(dirB.remaining)}</b><br>` : ""}
+${dirB && (dirB.earlier || dirB.ownPocket || dirB.paidBack) ? `• Director paid from own pocket: ${policyRupees_(dirB.earlier + dirB.ownPocket)} · paid back <b>${policyRupees_(dirB.paidBack)}</b> · still owed <b>${policyRupees_(dirB.remaining)}</b><br>` : ""}
 • PhonePe charges this month: <b>${policyRupees_(sm.gatewayAll)}</b>${sm.gatewayCharges ? ` · taken out before the split: ${policyRupees_(sm.gatewayCharges)}` : ""}${sm.gatewayByDirector ? ` · borne by the Director: ${policyRupees_(sm.gatewayByDirector)}` : ""} (taken out before the split now: <b>${sm.deductGateway ? "Yes" : "No"}</b>)${sm.adjustments ? `<br>• Director adjustments this month (Rules 4, 5, 15): ${policyRupees_(sm.adjustments)}` : ""}
 </div>
 ${fundShort ? `<p style="font-size:12.5px;margin:8px 0 0;color:#b91c1c;">The Expense Fund has spent more than it received. Under Rule 5, a shortfall is shared by all four in proportion to their earnings that month, or carried until more comes in.</p>` : ""}
@@ -6621,7 +6746,7 @@ ${r.isDirector ? `<select id="mrBy" class="input">${staffOpts("Rahul Sir")}</sel
 </details></div>`;
 const payHtml = r.isDirector && r.ledgerTotals ? `<div class="card">
 <h3 style="font-size:15px;">💸 Earned, paid and pending (Director only)</h3>
-<p style="font-size:12px;color:var(--muted);margin:2px 0 6px;">Rahul Sir की लाइन में "Earned" आपका हिस्सा है। आपको कोई अलग से भुगतान नहीं करता, इसलिए Paid और Pending में "-" दिखता है।</p>
+<p style="font-size:12px;color:var(--muted);margin:2px 0 6px;">In the Rahul Sir row, "Earned" is your share. Nobody pays it to you separately, so Paid and Pending show "-".</p>
 <div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:13px;"><thead><tr style="background:#f8fafc;"><th style="padding:6px;text-align:left;">Staff</th><th style="padding:6px;text-align:right;">Earned</th><th style="padding:6px;text-align:right;">Paid</th><th style="padding:6px;text-align:right;">Pending</th></tr></thead><tbody>${r.ledgerTotals.map(x => `<tr><td style="padding:6px;">${esc(x.name)}</td><td style="padding:6px;text-align:right;">${policyRupees_(x.earned)}</td><td style="padding:6px;text-align:right;">${x.name === "Rahul Sir" ? "-" : policyRupees_(x.paid)}</td><td style="padding:6px;text-align:right;font-weight:700;color:#b45309;">${x.name === "Rahul Sir" ? "-" : policyRupees_(x.pending)}</td></tr>`).join("")}</tbody></table></div>
 <details style="margin-top:8px;"><summary style="font-size:13.5px;font-weight:700;cursor:pointer;">✅ Mark a payment as paid</summary>
 <div class="grid-2" style="margin-top:6px;">
@@ -6657,19 +6782,41 @@ const testOn = r.isDirector && r.testMode;
 const testBanner = testOn ? `<div class="card" style="border:2px dashed #7c3aed;background:#f5f3ff;"><b style="color:#5b21b6;">🧪 TEST MODE.</b> <span style="font-size:13px;">You are looking at sample data in separate TEST sheets. Nothing here counts in real totals, the leaderboard or WhatsApp. Agree / disagree answers are always real.</span><div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;"><button type="button" class="btn btn-outline btn-sm" onclick="policyTestMode(false)">Leave test mode</button><button type="button" class="btn btn-outline btn-sm" onclick="policyTestData('testLoad')">Load sample data</button><button type="button" class="btn btn-red btn-sm" onclick="policyTestData('testClear')">Remove all test data</button></div></div>` : "";
 const st = r.settings || {};
 const histLine = k => ((st.hist && st.hist[k]) || []).slice(-4).map(h => `${esc(h.value)} from ${esc(h.from)}${h.by ? " (" + esc(h.by) + ")" : ""}`).join(" · ") || "never set";
+const setOnOff = v => /^(yes|true|on)$/i.test(String(v)) ? "On" : /^(no|false|off)$/i.test(String(v)) ? "Off" : String(v);
+const histLine2 = (k, fmt) => { const a = ((st.hist && st.hist[k]) || []).slice(-4); return a.length ? a.map(h => `${esc(fmt ? fmt(h.value) : h.value)} from ${esc(policyDmy_(h.from))}${h.by ? " (" + esc(h.by) + ")" : ""}`).join(" · ") : "No change saved yet"; };
+const setChip = on => `<span class="pol-state ${on ? "on" : "off"}">${on ? "● On" : "○ Off"}</span>`;
+const setSwitch = (key, on, label) => `<button type="button" class="pol-switch${on ? " on" : ""}" role="switch" aria-checked="${on ? "true" : "false"}" aria-label="${esc(label)}" onclick="policySetPlain('${key}', ${on ? "false" : "true"})"><span class="pol-knob"></span><span class="pol-switch-t">${on ? "On" : "Off"}</span></button>`;
 const settingsHtml = r.isDirector ? `<div class="card">
 <h3 style="font-size:15px;">⚙️ Settings (Director only)</h3>
-<div style="font-size:13px;line-height:1.6;">
-<div style="padding:6px 0;border-bottom:1px solid #e2e8f0;"><b>Take the PhonePe charge out before the split</b> — now: <b>${st.deductGateway ? "Yes" : "No"}</b><div style="font-size:11.5px;color:var(--muted);">History: ${histLine("deductGateway")}</div>
-<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;"><select id="setDeduct" class="input" style="max-width:110px;"><option>No</option><option>Yes</option></select><input id="setDeductFrom" class="input" type="date" value="${todayIso}" min="${todayIso}" style="max-width:170px;"><button type="button" class="btn btn-outline btn-sm" onclick="policySetDated('deductGateway','setDeduct','setDeductFrom')">Save from this date</button></div></div>
-<div style="padding:6px 0;border-bottom:1px solid #e2e8f0;"><b>Charge % when the exact charge is not entered</b> — now: <b>${esc(st.gatewayPct || 0)}%</b><div style="font-size:11.5px;color:var(--muted);">History: ${histLine("gatewayPct")}</div>
-<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;"><input id="setPct" class="input" inputmode="decimal" placeholder="e.g. 2" style="max-width:110px;"><input id="setPctFrom" class="input" type="date" value="${todayIso}" min="${todayIso}" style="max-width:170px;"><button type="button" class="btn btn-outline btn-sm" onclick="policySetDated('gatewayPct','setPct','setPctFrom')">Save from this date</button></div></div>
-<div style="padding:6px 0;border-bottom:1px solid #e2e8f0;"><b>PhonePe charge on the teacher's half of a parent's full-fee payment</b> — ✅ Decided: ${st.teacherHalf === "Teacher" ? "the teacher's half bears its own part" : "the bureau bears it"} (Rahul, 11 Dec 2026).</div>
-<div style="padding:6px 0;border-bottom:1px solid #e2e8f0;"><b>Show everyone's earnings on the leaderboard</b> — now: <b>${st.showAmounts ? "Yes" : "No"}</b> <button type="button" class="btn btn-outline btn-sm" onclick="policySetPlain('showAmounts', ${st.showAmounts ? "false" : "true"})">Turn ${st.showAmounts ? "off" : "on"}</button></div>
-<div style="padding:6px 0;border-bottom:1px solid #e2e8f0;"><b>Month-end WhatsApp summary</b> (each coordinator gets only their own figures when you close a month) — now: <b>${st.waMonthEnd ? "On" : "Off"}</b><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;"><button type="button" class="btn btn-outline btn-sm" onclick="policyPreviewWhatsApp()">👀 Preview the messages</button><button type="button" class="btn btn-outline btn-sm" onclick="policySetPlain('waMonthEnd', ${st.waMonthEnd ? "false" : "true"})">Turn ${st.waMonthEnd ? "off" : "on"}</button></div></div>
-<div style="padding:6px 0;"><b>Test mode</b> — try everything with sample data for a week; real data is not touched. <button type="button" class="btn btn-outline btn-sm" onclick="policyTestMode(${testOn ? "false" : "true"})">${testOn ? "Leave test mode" : "🧪 Open test mode"}</button></div>
+<p style="font-size:12px;color:var(--muted);margin:2px 0 10px;">Each change asks you to confirm before it is saved.</p>
+<div class="pol-setgrid">
+<div class="pol-set">
+<div class="pol-set-top"><div class="pol-set-txt"><div class="pol-set-name">💸 Take the PhonePe charge out before the split</div><div class="pol-set-help"><b>On:</b> the PhonePe charge is taken out of the commission first, then the rest is shared (Rule 20). <b>Off:</b> the full commission is shared.</div></div>${setChip(st.deductGateway)}</div>
+<details class="pol-set-edit"><summary>✏️ Change this setting</summary><div class="pol-set-hist">Earlier changes: ${histLine2("deductGateway", setOnOff)}</div>
+<div class="pol-set-act"><label class="pol-set-f"><span>Change to</span><select id="setDeduct" class="input"><option value="No"${st.deductGateway ? "" : " selected"}>Off: share the full commission</option><option value="Yes"${st.deductGateway ? " selected" : ""}>On: take the charge out first</option></select></label><label class="pol-set-f"><span>Starts on</span><input id="setDeductFrom" class="input" type="date" value="${todayIso}" min="${todayIso}"></label><button type="button" class="pol-btn primary" onclick="policySetDated('deductGateway','setDeduct','setDeductFrom')">💾 Save change</button></div></details>
 </div>
-<p style="font-size:11.5px;color:var(--muted);margin-top:4px;">A dated change starts on the date you choose (today or later) and never changes a past month (Rule 7).</p>
+<div class="pol-set">
+<div class="pol-set-top"><div class="pol-set-txt"><div class="pol-set-name">📊 Backup charge % (when the exact charge is missing)</div><div class="pol-set-help">Used only while the setting above is On, for a payment whose exact PhonePe charge is not filled in. Example: 2 means 2%.</div></div><span class="pol-state val">${esc(st.gatewayPct || 0)}%</span></div>
+<details class="pol-set-edit"><summary>✏️ Change this setting</summary><div class="pol-set-hist">Earlier changes: ${histLine2("gatewayPct", v => v + "%")}</div>
+<div class="pol-set-act"><label class="pol-set-f"><span>New %</span><input id="setPct" class="input" inputmode="decimal" placeholder="e.g. 2"></label><label class="pol-set-f"><span>Starts on</span><input id="setPctFrom" class="input" type="date" value="${todayIso}" min="${todayIso}"></label><button type="button" class="pol-btn primary" onclick="policySetDated('gatewayPct','setPct','setPctFrom')">💾 Save change</button></div></details>
+</div>
+<div class="pol-set">
+<div class="pol-set-top"><div class="pol-set-txt"><div class="pol-set-name">🧾 PhonePe charge when a parent pays the full fee online</div><div class="pol-set-help">When a parent pays the whole fee (the teacher's half too) through PhonePe, who bears the charge on the teacher's half?</div></div><span class="pol-state dec">✅ Decided</span></div>
+<div class="pol-set-note">${st.teacherHalf === "Teacher" ? "The teacher's half bears its own part of the charge." : "The bureau bears it. The teacher gets their full half."} <span style="color:var(--muted);">(Rahul, 11 Dec 2026)</span></div>
+</div>
+<div class="pol-set">
+<div class="pol-set-top"><div class="pol-set-txt"><div class="pol-set-name">🏆 Show everyone's earnings on the leaderboard</div><div class="pol-set-help"><b>On:</b> staff can see each other's earnings (₹). <b>Off:</b> staff see only their own; you always see all.</div></div>${setSwitch("showAmounts", st.showAmounts, "Show everyone's earnings on the leaderboard")}</div>
+</div>
+<div class="pol-set">
+<div class="pol-set-top"><div class="pol-set-txt"><div class="pol-set-name">💬 Month-end WhatsApp summary</div><div class="pol-set-help"><b>On:</b> when you close a month, each coordinator gets a WhatsApp message with only their own figures. <b>Off:</b> nothing is sent.</div></div>${setSwitch("waMonthEnd", st.waMonthEnd, "Month-end WhatsApp summary")}</div>
+<div class="pol-set-act"><button type="button" class="pol-btn soft" onclick="policyPreviewWhatsApp()">👀 Preview the messages</button><span class="pol-set-tip">Nothing is sent by preview.</span></div>
+</div>
+<div class="pol-set">
+<div class="pol-set-top"><div class="pol-set-txt"><div class="pol-set-name">🧪 Test mode</div><div class="pol-set-help">Try everything with sample data in separate TEST sheets for a week. Real data is not touched.</div></div>${testOn ? `<span class="pol-state test">Open now</span>` : ""}</div>
+<div class="pol-set-act"><button type="button" class="pol-btn ${testOn ? "soft" : "violet"}" onclick="policyTestMode(${testOn ? "false" : "true"})">${testOn ? "↩ Leave test mode" : "🧪 Open test mode"}</button></div>
+</div>
+</div>
+<p class="pol-set-foot">📅 A change with a start date begins on that date (today or later). Past dates and closed months never change (Rule 7).</p>
 </div>` : "";
 const closedList = r.closedMonths || [];
 const prevM = sm ? sm.prevMonth : "";
@@ -6747,42 +6894,42 @@ const linkNames = r.isDirector ? Object.values(LEAD_REF_CODES) : [r.viewer];
 const linksHtml = linkNames.map(n => {
 const code = codeOf(n);
 if (!code) return "";
-const row = (label, url) => `<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:6px;font-size:12.5px;"><b style="min-width:130px;">${label}</b><code style="background:#f1f5f9;padding:3px 6px;border-radius:6px;word-break:break-all;">${esc(url)}</code><button type="button" class="btn btn-outline btn-sm" onclick="navigator.clipboard && navigator.clipboard.writeText('${url}').then(()=>toast('✅ Link copied'))">📋 Copy</button></div>`;
-return row(esc(n) + " · parent", `https://mytuitiontutor.com/?ref=${code}#book-free-demo`) + row(esc(n) + " · tutor", `https://mytuitiontutor.com/?ref=${code}#tutor-registration`);
+const row = (kind, label, hint, url) => `<div class="pol-lrow"><div class="pol-lmeta"><span class="pol-ltag ${kind}">${label}</span><small>${hint}</small></div><button type="button" class="pol-copy" onclick="policyCopyLink_(this, '${url}')">📋 Copy link</button><div class="pol-lurl" title="${esc(url)}">${esc(url)}</div></div>`;
+return `<div class="pol-lcard"><div class="pol-lhead"><span class="pol-avatar">${esc(String(n).trim().charAt(0).toUpperCase())}</span><b>${esc(n)}</b></div>${row("parent", "👨‍👩‍👧 Parent link", "Send to a parent who called you", `https://mytuitiontutor.com/?ref=${code}#book-free-demo`)}${row("tutor", "🧑‍🏫 Tutor link", "Send to a tutor you are registering", `https://mytuitiontutor.com/?ref=${code}#tutor-registration`)}</div>`;
 }).join("");
 // 11 Dec 2026: Rule 24 two-hour first-contact timer and leads with no change for 3 days
 const fc = r.firstContact || null;
-const fcLeft = m => m >= 60 ? `${Math.floor(m / 60)} घंटा ${m % 60} मिनट` : `${m} मिनट`;
+const fcLeft = m => m >= 60 ? `${Math.floor(m / 60)} hr ${m % 60} min` : `${m} min`;
 const fcRows = (fc && fc.on ? fc.running || [] : []).map(x => `<div style="padding:8px 0;border-bottom:1px solid #e2e8f0;font-size:13px;">
 <b>${esc(x.name || "Parent")}</b> (Lead ${esc(x.id)})${x.classExam ? " · " + esc(x.classExam) : ""}${x.area ? " · " + esc(x.area) : ""}${r.isDirector ? ` · <b>${esc(x.coordinator)}</b>` : ""}<br>
-<span style="font-size:12px;color:var(--muted);">मिली: ${esc(x.assignedAt)} · आख़िरी समय: ${esc(x.dueAt)}</span><br>
-${x.late ? `<span class="badge b-red">⚠ 2 घंटे पूरे, बात दर्ज नहीं हुई</span>${r.isDirector ? ` <span style="font-size:12px;">लीड किसी और को देनी है या ख़ुद संभालनी है, यह आपका फ़ैसला है।</span>` : ""}` : `<span class="badge ${x.minutesLeft <= 30 ? "b-amber" : "b-green"}">⏱ ${fcLeft(x.minutesLeft)} बाकी</span>`}
-${!x.contacted ? `<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;"><input id="fcNote_${esc(x.id)}" class="input" maxlength="300" placeholder="छोटा नोट: किससे बात हुई, क्या तय हुआ" style="flex:1;min-width:180px;"><button type="button" class="btn btn-green btn-sm" onclick="policyFirstContact('${esc(x.id)}')">✅ बात हो गई</button></div>` : ""}
+<span style="font-size:12px;color:var(--muted);">Given: ${esc(x.assignedAt)} · Deadline: ${esc(x.dueAt)}</span><br>
+${x.late ? `<span class="badge b-red">⚠ 2 hours over, no contact recorded</span>${r.isDirector ? ` <span style="font-size:12px;">You decide whether to give this lead to someone else or handle it yourself.</span>` : ""}` : `<span class="badge ${x.minutesLeft <= 30 ? "b-amber" : "b-green"}">⏱ ${fcLeft(x.minutesLeft)} left</span>`}
+${!x.contacted ? `<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;"><input id="fcNote_${esc(x.id)}" class="input" maxlength="300" placeholder="Short note: who you spoke to, what was decided" style="flex:1;min-width:180px;"><button type="button" class="btn btn-green btn-sm" onclick="policyFirstContact('${esc(x.id)}')">✅ Contacted</button></div>` : ""}
 </div>`).join("");
 const fcMiss = fc && fc.on ? Object.keys(fc.misses || {}).map(n => {
 const c = fc.misses[n] || 0;
-return `<li>${esc(n)}: <b>${c}</b> चूक${c >= 5 ? " · 5 या ज़्यादा: अगले महीने कम लीड (Director का फ़ैसला)" : c >= 3 ? " · 3 या ज़्यादा: मासिक मीटिंग में चेतावनी" : ""}</li>`;
+return `<li>${esc(n)}: <b>${c}</b> missed${c >= 5 ? " · 5 or more: fewer leads next month (Director decides)" : c >= 3 ? " · 3 or more: warning in the monthly meeting" : ""}</li>`;
 }).join("") : "";
 const fcHtml = fc && fc.on ? `<div class="card" style="border:1.5px solid #93c5fd;background:#eff6ff;">
-<h3 style="font-size:15px;color:#1e40af;">⏱ नई लीड: 2 घंटे में पेरेंट या टीचर से बात (नियम 24)</h3>
-<p style="font-size:12px;color:var(--muted);margin:2px 0 6px;">सिर्फ़ सुबह 10 से रात 8 बजे तक का समय गिना जाता है। बात होने पर नोट लिखकर "बात हो गई" दबाएँ, टाइमर रुक जाएगा।</p>
-${fcRows || `<p style="font-size:13px;">अभी कोई टाइमर नहीं चल रहा। 👍</p>`}
-${fcMiss ? `<p style="font-size:12.5px;margin-top:8px;"><b>इस महीने की चूक:</b></p><ul style="margin:2px 0 0 18px;font-size:12.5px;">${fcMiss}</ul>` : ""}
+<h3 style="font-size:15px;color:#1e40af;">⏱ New leads: contact the parent or teacher within 2 hours (Rule 24)</h3>
+<p style="font-size:12px;color:var(--muted);margin:2px 0 6px;">Only time between 10 AM and 8 PM counts. After you speak to them, write a note and press "Contacted"; the timer stops.</p>
+${fcRows || `<p style="font-size:13px;">No timer is running right now. 👍</p>`}
+${fcMiss ? `<p style="font-size:12.5px;margin-top:8px;"><b>Missed this month:</b></p><ul style="margin:2px 0 0 18px;font-size:12.5px;">${fcMiss}</ul>` : ""}
 </div>` : "";
 const stl = r.stalledLeads || [];
 const stalledHtml = stl.length ? `<div class="card" style="border:1.5px solid #fcd34d;background:#fffbeb;">
-<h3 style="font-size:15px;color:#92400e;">⏳ 3 दिन से बिना बदलाव वाली लीड (${stl.length})</h3>
-<p style="font-size:12px;color:var(--muted);margin:2px 0 6px;">पेरेंट या टीचर से बात करके लीड में स्टेटस, डेमो या नोट अपडेट करें। अपडेट के एक घंटे के अंदर यह लीड यहाँ से हट जाएगी।</p>
-<ul style="margin:0 0 0 18px;font-size:13px;line-height:1.6;">${stl.map(x => `<li><b>${esc(x.name || "Parent")}</b> (Lead ${esc(x.id)})${x.classExam ? " · " + esc(x.classExam) : ""}${x.area ? " · " + esc(x.area) : ""} · ${esc(x.status)} · <b>${x.days} दिन</b> से कोई बदलाव नहीं${r.isDirector ? ` · ${esc(x.coordinator)}` : ""}</li>`).join("")}</ul>
+<h3 style="font-size:15px;color:#92400e;">⏳ Leads with no change for 3 days (${stl.length})</h3>
+<p style="font-size:12px;color:var(--muted);margin:2px 0 6px;">Speak to the parent or teacher, then update the lead's status, demo or note. The lead leaves this list within an hour of the update.</p>
+<ul style="margin:0 0 0 18px;font-size:13px;line-height:1.6;">${stl.map(x => `<li><b>${esc(x.name || "Parent")}</b> (Lead ${esc(x.id)})${x.classExam ? " · " + esc(x.classExam) : ""}${x.area ? " · " + esc(x.area) : ""} · ${esc(x.status)} · no change for <b>${x.days} days</b>${r.isDirector ? ` · ${esc(x.coordinator)}` : ""}</li>`).join("")}</ul>
 </div>` : "";
 // 11 Dec 2026 (clean layout): the page is split into tabs, so the rules and your answer are easy to find.
 // Only the arrangement changed; every section, rule and button is the same as before.
 const polEntries = `${cashHtml}${regsHtml}${splitsHtml}${manualHtml}${heardHtml}`.trim();
 const polTabs = [
-{ k: "rules", t: "📜 नियम और सहमति", d: !answered && r.roundOpen },
-{ k: "money", t: r.isDirector ? "💰 पैसा और फंड" : "💰 मेरा पैसा" },
-...(polEntries ? [{ k: "entries", t: "🧾 एंट्री" }] : []),
-{ k: "more", t: r.isDirector ? "🔗 लिंक और सेटिंग्स" : "🔗 फ़ॉर्म लिंक" }
+{ k: "rules", t: "📜 Rules & Consent", d: !answered && r.roundOpen },
+{ k: "money", t: r.isDirector ? "💰 Money & Fund" : "💰 My Money" },
+...(polEntries ? [{ k: "entries", t: "🧾 Entries" }] : []),
+{ k: "more", t: r.isDirector ? "🔗 Links & Settings" : "🔗 Form Links" }
 ];
 let polTab = window.policyTab_ || ""; try { polTab = sessionStorage.getItem("alennPolicyTab") || polTab; } catch (e) {}
 if (!polTabs.some(x => x.k === polTab)) polTab = (!answered && r.roundOpen) ? "rules" : "money";
@@ -6820,9 +6967,9 @@ ${r.isDirector ? `<div class="card">
 <thead><tr style="text-align:left;background:#f8fafc;"><th style="padding:6px;">Staff</th><th style="padding:6px;">Answer</th><th style="padding:6px;">Signature</th><th style="padding:6px;">Date</th><th style="padding:6px;">Earlier answers</th></tr></thead>
 <tbody>${consentRows}</tbody></table></div>
 </div>` : `<div class="card">
-<h3 style="font-size:15px;">👥 टीम के जवाब (इस राउंड में, सिर्फ़ गिनती)</h3>
+<h3 style="font-size:15px;">👥 Team answers (this round, counts only)</h3>
 ${policyTotalsLine(r.voteTotals)}
-<p style="font-size:12px;color:var(--muted);margin-top:4px;">किसने क्या चुना, यह नाम के साथ सिर्फ़ Director देखते हैं। हर नियम के नीचे उस नियम की गिनती है।</p>
+<p style="font-size:12px;color:var(--muted);margin-top:4px;">Only the Director sees who chose what. Each rule shows its own count below it.</p>
 </div>`}
 <div class="card">
 <h3 style="font-size:15px;">💡 Suggestions from the team (anonymous)</h3>
@@ -6832,9 +6979,9 @@ ${sugHtml}
 <div ${polSec("more")}>
 ${settingsHtml}
 <div class="card">
-<h4 style="font-size:13.5px;margin:0 0 6px;">🔗 Staff form link${r.isDirector ? "s" : ""}</h4>
-<p style="font-size:12px;color:var(--muted);margin-bottom:6px;">Send the parent link to a parent who called you: the lead's source is filled in automatically. Send the tutor link to a tutor you are registering: the form shows your name under "Who from our team helped you?".</p>
-${linksHtml}
+<h3 style="font-size:15px;">🔗 Staff form link${r.isDirector ? "s" : ""}</h3>
+<p style="font-size:12.5px;color:#475569;margin:2px 0 10px;line-height:1.5;">Send the parent link to a parent who called you: the lead's source is filled in automatically. Send the tutor link to a tutor you are registering: the form shows your name under "Who from our team helped you?".</p>
+<div class="pol-lgrid">${linksHtml}</div>
 </div>
 </div>`;
 }
@@ -6993,14 +7140,21 @@ function policySetDated(setting, valId, fromId) {
 const value = (document.getElementById(valId)?.value || "").trim();
 const from = (document.getElementById(fromId)?.value || "").trim();
 if (!value || !from) { toast("⚠ Fill the value and the start date."); return; }
-const name = setting === "deductGateway" ? "Take the PhonePe charge out before the split" : "PhonePe charge %";
-if (!confirm(`${name}: ${value}${setting === "gatewayPct" ? "%" : ""} from ${from}?\n\nPast dates are not changed.`)) return;
-policyAdmin_({ op: "setSetting", setting: setting, value: value, from: from }, "✅ Setting saved.");
+const name = setting === "deductGateway" ? "Take the PhonePe charge out before the split" : "Backup charge %";
+const shown = setting === "deductGateway" ? (/^yes$/i.test(value) ? "On: take the charge out first" : "Off: share the full commission") : value + "%";
+policyConfirm_({ icon: setting === "deductGateway" ? "💸" : "📊", title: "Save this change?", lines: [`<b>${policyEsc_(name)}</b>`, `New: <b>${policyEsc_(shown)}</b>`, `Starts on <b>${policyEsc_(policyDmy_(from))}</b>. Earlier dates stay as they are.`], ok: "Save change", cancel: "Cancel" }).then(yes => {
+if (yes) policyAdmin_({ op: "setSetting", setting: setting, value: value, from: from }, "✅ Setting saved.");
+});
 }
 function policySetPlain(setting, on) {
-const name = setting === "waMonthEnd" ? "Month-end WhatsApp summary to each coordinator" : "Show everyone's earnings on the leaderboard";
-if (!confirm(`${name}: turn ${on ? "ON" : "OFF"}?${setting === "waMonthEnd" && on ? "\n\nFrom now on, when you close a month, each coordinator gets a WhatsApp message with only their own figures. Use Preview first." : ""}`)) return;
-policyAdmin_({ op: "setSetting", setting: setting, value: on ? "Yes" : "No" }, "✅ Setting saved.");
+const wa = setting === "waMonthEnd";
+const name = wa ? "Month-end WhatsApp summary" : "Show everyone's earnings on the leaderboard";
+const what = wa
+? (on ? "From now on, when you close a month, each coordinator gets a WhatsApp message with only their own figures. Use Preview first." : "No WhatsApp summary will be sent when you close a month.")
+: (on ? "Staff will see each other's earnings (₹) on the leaderboard." : "Staff will see only their own earnings. You still see everyone's.");
+policyConfirm_({ icon: wa ? "💬" : "🏆", title: `Turn ${on ? "on" : "off"}: ${name}?`, lines: [policyEsc_(what)], ok: on ? "Turn on" : "Turn off", cancel: on ? "Keep off" : "Keep on" }).then(yes => {
+if (yes) policyAdmin_({ op: "setSetting", setting: setting, value: on ? "Yes" : "No" }, "✅ Setting saved.");
+});
 }
 async function policyPreviewWhatsApp() {
 const r = await policyAdminRaw_({ op: "previewWhatsApp" });
@@ -7066,7 +7220,10 @@ toast(on ? "🧪 Test mode on. Press “Load sample data” to start." : "Test m
 loadStaffPolicies(false, true);
 }
 function policyTestData(op) {
-if (op === "testClear" && !confirm("Remove ALL test data? Only sheets whose names start with TEST are deleted. Real data is not touched.")) return;
+if (op === "testClear") { policyConfirm_({ icon: "🧪", title: "Remove all test data?", lines: ["Only sheets whose names start with TEST are deleted. Real data is not touched."], ok: "Remove test data", cancel: "Cancel", danger: true }).then(yes => { if (yes) policyTestDataRun_(op); }); return; }
+policyTestDataRun_(op);
+}
+function policyTestDataRun_(op) {
 policyAdminRaw_({ op: op, test: true }).then(r => {
 if (r && r.status === "ok") { toast(op === "testClear" ? `✅ Test data removed (${r.sheets} sheets).` : "✅ Sample data loaded."); loadStaffPolicies(false, true); }
 else toast("⚠ " + ((r && r.message) || "Could not do it."));
@@ -7099,6 +7256,76 @@ ${(x.attention || []).length ? `<h3>Open points to discuss</h3><ul>${x.attention
 w.document.close();
 }
 
+/* 12 Dec 2026: settings in-page confirm box (in place of the browser's OK/Cancel popup) and DD-MM-YYYY dates */
+function policyCopyLink_(btn, url) {
+  if (!(navigator.clipboard && navigator.clipboard.writeText)) { toast("Copy failed"); return; }
+  navigator.clipboard.writeText(url).then(() => {
+    toast("✅ Link copied");
+    if (btn) { btn.classList.add("done"); btn.textContent = "✅ Copied"; clearTimeout(btn._t); btn._t = setTimeout(() => { btn.classList.remove("done"); btn.textContent = "📋 Copy link"; }, 1800); }
+  }).catch(() => toast("Copy failed"));
+}
+function policyDmy_(iso) { const m = String(iso || "").match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? `${m[3]}-${m[2]}-${m[1]}` : String(iso || ""); }
+function policyConfirm_(o) {
+  return new Promise(resolve => {
+    const old = document.getElementById("polModal"); if (old) old.remove();
+    const wrap = document.createElement("div");
+    wrap.id = "polModal"; wrap.className = "pol-modal";
+    wrap.innerHTML = `<div class="pol-modal-box" role="dialog" aria-modal="true" aria-labelledby="polModalT"><div class="pol-modal-head${o.danger ? " danger" : ""}">${o.icon ? `<span class="pol-modal-ic">${o.icon}</span>` : ""}<b id="polModalT">${policyEsc_(o.title || "Are you sure?")}</b></div><div class="pol-modal-body">${(o.lines || []).map(l => `<p>${l}</p>`).join("")}</div><div class="pol-modal-btns"><button type="button" class="btn btn-outline" data-a="no">${policyEsc_(o.cancel || "Cancel")}</button><button type="button" class="btn ${o.danger ? "btn-red" : "btn-primary"}" data-a="yes">${policyEsc_(o.ok || "OK")}</button></div></div>`;
+    let done = false;
+    const close = v => { if (done) return; done = true; document.removeEventListener("keydown", onKey); wrap.remove(); resolve(v); };
+    const onKey = e => { if (e.key === "Escape") close(false); };
+    wrap.addEventListener("click", e => { if (e.target === wrap) close(false); const b = e.target.closest && e.target.closest("[data-a]"); if (b) close(b.dataset.a === "yes"); });
+    document.addEventListener("keydown", onKey);
+    document.body.appendChild(wrap);
+    const ok = wrap.querySelector('[data-a="yes"]'); if (ok && ok.focus) ok.focus();
+  });
+}
+/* 12 Dec 2026: clearer rule cards (Rahul's picks 1, 2, 4, 5). Display only: rule text, votes and buttons are unchanged. */
+function policyEsc_(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function policyGroupStatus_(g) {
+  const s = (g.items || []).map(t => t.status || "");
+  return s.length && s.every(x => x === s[0]) && s[0] ? s[0] : "";
+}
+function policyGroupNo_(g) {
+  const m = String(g.section || "").match(/^\s*Rule\s*(\d+)/i);
+  return m ? m[1] : String(((g.items || [])[0] || {}).no || "");
+}
+function policyGroupHidden_(g) {
+  const f = window.policyRuleFilter_ || "all";
+  return f !== "all" && !(g.items || []).some(t => (t.status || "") === f);
+}
+function policyGroupHead_(g) {
+  const no = policyGroupNo_(g), st = policyGroupStatus_(g);
+  const title = String(g.section || "").replace(/^\s*Rule\s*\d+\s*[:.\-–]\s*/i, "") || String(g.section || "");
+  const chip = st ? `<span class="pol-chip ${st === "Under discussion" ? "disc" : "ok"}">${st === "Under discussion" ? "🗣 Under discussion" : st === "Agreed" ? "✅ Agreed" : policyEsc_(st)}</span>` : "";
+  return `<div class="pol-rhead">${no ? `<span class="pol-rno" aria-label="Rule ${policyEsc_(no)}">${policyEsc_(no)}</span>` : ""}<span class="pol-rtitle">${policyEsc_(title)}</span>${chip}</div>`;
+}
+function policyExampleBox_(ex) {
+  const s = String(ex || ""), isEx = /^\s*Example\s*:/i.test(s);
+  return `<div class="pol-box pol-ex"><b class="pol-box-h">🧮 ${isEx ? "Example" : "Live figures"}</b>${policyEsc_(isEx ? s.replace(/^\s*Example\s*:\s*/i, "") : s)}</div>`;
+}
+function policyRuleBar_(groups) {
+  const f = window.policyRuleFilter_ || "all";
+  const has = st => g => (g.items || []).some(t => (t.status || "") === st);
+  const nAg = groups.filter(has("Agreed")).length, nDi = groups.filter(has("Under discussion")).length;
+  const fb = (k, label) => `<button type="button" class="pol-fbtn${f === k ? " on" : ""}" data-f="${policyEsc_(k)}" onclick="policyRuleFilter_set('${k}')">${label}</button>`;
+  const jumps = groups.map(g => { const no = policyGroupNo_(g); return no ? `<button type="button" class="pol-jbtn${has("Under discussion")(g) ? " disc" : ""}" title="${policyEsc_(g.section)}" onclick="policyJumpRule_('${policyEsc_(no)}')">${policyEsc_(no)}</button>` : ""; }).join("");
+  return `<div class="pol-rbar"><div class="pol-filter">${fb("all", `All rules (${groups.length})`)}${fb("Agreed", `✅ Agreed (${nAg})`)}${fb("Under discussion", `🗣 Under discussion (${nDi})`)}</div>${jumps ? `<div class="pol-jump"><span>Go to rule:</span>${jumps}</div>` : ""}</div>`;
+}
+function policyRuleFilter_set(f) {
+  window.policyRuleFilter_ = f;
+  const box = document.getElementById("policyBox"); if (!box) return;
+  box.querySelectorAll(".pol-fbtn").forEach(b => b.classList.toggle("on", b.dataset.f === f));
+  box.querySelectorAll(".pol-group[data-st]").forEach(g => { g.hidden = f !== "all" && !String(g.dataset.st).split("|").includes(f); });
+}
+function policyJumpRule_(no) {
+  const el = document.getElementById("polRule_" + no); if (!el) return;
+  if (el.hidden) policyRuleFilter_set("all");
+  const top = el.getBoundingClientRect().top + window.scrollY - 80;
+  window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+  el.classList.add("pol-flash"); setTimeout(() => el.classList.remove("pol-flash"), 1600);
+}
+
 /* 11 Dec 2026: vote counts on the staff policies page (counts only, never names) */
 function policyVoteLine(t) {
   const v = t && t.votes;
@@ -7106,21 +7333,23 @@ function policyVoteLine(t) {
   const esc2 = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   let maj = "";
   if (v.majority === "agree") maj = t.status === "Under discussion"
-    ? `<br><b>बहुमत (${v.total} में से ${v.agree}) सहमत है।</b> Director के फ़ाइनल करने पर यह नियम लागू होगा। Majority agrees; it applies once the Director finalises it.`
-    : `<br><b>बहुमत (${v.total} में से ${v.agree}) ने सहमति दी, इसलिए यह नियम लागू है।</b> The majority agreed, so this rule applies.`;
-  else if (v.majority === "disagree") maj = `<br><b>बहुमत (${v.total} में से ${v.disagree}) असहमत है।</b> Director इस पर फिर से बात करेंगे। The majority disagrees; the Director will discuss it again.`;
-  return `<div style="font-size:12px;color:#334155;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:4px 6px;margin-top:4px;white-space:normal;">🗳 इस राउंड में: ✅ ${esc2(v.agree)} सहमत · ❌ ${esc2(v.disagree)} असहमत · ⏳ ${esc2(v.pending)} ने अभी जवाब नहीं दिया${maj}</div>`;
+    ? `<br><b>Majority agrees (${v.agree} of ${v.total}).</b> It applies once the Director finalises it.`
+    : `<br><b>Majority agreed (${v.agree} of ${v.total}), so this rule applies.</b>`;
+  else if (v.majority === "disagree") maj = `<br><b>Majority disagrees (${v.disagree} of ${v.total}).</b> The Director will discuss it again.`;
+  const pc = n => Math.max(0, Math.min(100, (Number(n) || 0) * 100 / v.total)).toFixed(1) + "%";
+  const bar = `<div class="pol-vbar" role="img" aria-label="${esc2(v.agree)} agree, ${esc2(v.disagree)} disagree, ${esc2(v.pending)} not answered yet">${v.agree ? `<span class="va" style="width:${pc(v.agree)}"></span>` : ""}${v.disagree ? `<span class="vd" style="width:${pc(v.disagree)}"></span>` : ""}${v.pending ? `<span class="vp" style="width:${pc(v.pending)}"></span>` : ""}</div>`;
+  return `<div style="font-size:12px;color:#334155;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:5px 7px;margin-top:6px;white-space:normal;">${bar}🗳 This round: ✅ ${esc2(v.agree)} agree · ❌ ${esc2(v.disagree)} disagree · ⏳ ${esc2(v.pending)} not answered yet${maj}</div>`;
 }
 function policyTotalsLine(t) {
   if (!t || !t.total) return "";
-  return `<p style="font-size:13px;margin:4px 0 0;">✅ ${Number(t.agree) || 0} ने पूरी पॉलिसी पर सहमति दी · ❌ ${Number(t.disagree) || 0} कुछ नियमों से असहमत · ⏳ ${Number(t.pending) || 0} ने अभी जवाब नहीं दिया (कुल ${Number(t.total) || 0})</p>`;
+  return `<p style="font-size:13px;margin:4px 0 0;">✅ ${Number(t.agree) || 0} agreed to the whole policy · ❌ ${Number(t.disagree) || 0} disagree with some rules · ⏳ ${Number(t.pending) || 0} not answered yet (total ${Number(t.total) || 0})</p>`;
 }
-// 11 Dec 2026: Rule 24 "बात हो गई / Contacted" with a short note
+// 11 Dec 2026: Rule 24 "Contacted" with a short note
 async function policyFirstContact(leadId) {
 const el = document.getElementById("fcNote_" + leadId);
 const note = (el?.value || "").replace(/\s+/g, " ").trim();
-if (note.length < 5) { toast("⚠ पहले छोटा नोट लिखें: किससे बात हुई, क्या तय हुआ।"); el?.focus(); return; }
-await policyAdmin_({ op: "firstContact", leadId: leadId, note: note }, "✅ बात दर्ज हो गई। टाइमर रुक गया।");
+if (note.length < 5) { toast("⚠ First write a short note: who you spoke to, what was decided."); el?.focus(); return; }
+await policyAdmin_({ op: "firstContact", leadId: leadId, note: note }, "✅ Contact recorded. Timer stopped.");
 }
 
 function switchCrmTab(tab) {
@@ -12431,6 +12660,85 @@ if(tt){var chk=function(){var end=document.documentElement.scrollHeight-(window.
 </script>
 
 <script>
+/* ===== Date boxes: show and type dates as DD-MM-YYYY (was the phone's own MM/DD/YYYY box). Saved value stays yyyy-mm-dd, so nothing else changes. ===== */
+(function () {
+  try {
+    var st = document.createElement("style");
+    st.textContent = ".dmy-wrap{position:relative;display:flex;align-items:center;width:100%;max-width:100%}" +
+      ".dmy-wrap>.dmy-txt{flex:1 1 auto;min-width:0;padding-right:46px!important}" +
+      ".dmy-wrap>.dmy-txt.dmy-bad{border-color:#dc2626!important;background:#fef2f2}" +
+      ".dmy-wrap>.dmy-cal{position:absolute;right:0;top:0;bottom:0;width:44px;display:flex;align-items:center;justify-content:center;font-size:18px;pointer-events:none}" +
+      ".dmy-wrap>input.dmy-native{position:absolute!important;right:0!important;top:0!important;bottom:0!important;width:44px!important;max-width:44px!important;min-width:0!important;height:100%!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;opacity:0;cursor:pointer;z-index:2}" +
+      ".dmy-wrap.dmy-off{opacity:.55}";
+    document.head.appendChild(st);
+  } catch (e) {}
+  var VAL = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value");
+  function toDmy(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || "")); return m ? m[3] + "-" + m[2] + "-" + m[1] : ""; }
+  function fmtDigits(d) { return d.length > 4 ? d.slice(0, 2) + "-" + d.slice(2, 4) + "-" + d.slice(4) : d.length > 2 ? d.slice(0, 2) + "-" + d.slice(2) : d; }
+  function parseDmy(t) {
+    var m = /^(\d{2})-(\d{2})-(\d{4})$/.exec(t); if (!m) return "";
+    var d = +m[1], mo = +m[2], y = +m[3];
+    if (y < 1900 || y > 2100 || mo < 1 || mo > 12 || d < 1) return "";
+    var dim = new Date(y, mo, 0).getDate(); if (d > dim) return "";
+    return m[3] + "-" + m[2] + "-" + m[1];
+  }
+  function enhance(n) {
+    if (!n || n.getAttribute("data-dmy") || n.type !== "date") return;
+    var par = n.parentNode; if (!par) return;
+    n.setAttribute("data-dmy", "1");
+    var id = n.id || "";
+    var wrap = document.createElement("div"); wrap.className = "dmy-wrap";
+    var txt = document.createElement("input");
+    txt.type = "text"; txt.className = (n.className || "input").replace(/\bdmy-native\b/g, "").trim() + " dmy-txt";
+    txt.setAttribute("inputmode", "numeric"); txt.setAttribute("autocomplete", "off"); txt.setAttribute("maxlength", "10");
+    txt.placeholder = "DD-MM-YYYY";
+    if (id) txt.id = id + "_dmy";
+    var al = n.getAttribute("aria-label"); if (al) txt.setAttribute("aria-label", al + " (DD-MM-YYYY)");
+    var st = n.getAttribute("style"); if (st) txt.setAttribute("style", st.replace(/max-width:[^;]+;?/i, ""));
+    var cal = document.createElement("span"); cal.className = "dmy-cal"; cal.setAttribute("aria-hidden", "true"); cal.textContent = "📅";
+    par.insertBefore(wrap, n); wrap.appendChild(txt); wrap.appendChild(cal); wrap.appendChild(n);
+    n.className = (n.className || "") + " dmy-native"; n.setAttribute("tabindex", "-1"); n.setAttribute("aria-hidden", "true"); n.removeAttribute("style");
+    if (st && /max-width/i.test(st)) { var mw = /max-width:\s*([^;]+)/i.exec(st); if (mw) wrap.style.maxWidth = mw[1]; }
+    if (id) { var lb = document.querySelectorAll('label[for="' + id + '"]'); for (var i = 0; i < lb.length; i++) lb[i].setAttribute("for", id + "_dmy"); }
+    function nat() { return VAL.get.call(n); }
+    function setNat(v) { VAL.set.call(n, v); }
+    function paint() {
+      var shown = toDmy(nat());
+      if (document.activeElement !== txt || shown) txt.value = shown;
+      txt.classList.remove("dmy-bad"); txt.disabled = n.disabled; txt.readOnly = n.readOnly;
+      wrap.classList.toggle("dmy-off", n.disabled);
+    }
+    Object.defineProperty(n, "value", { configurable: true, get: function () { return nat(); }, set: function (v) { setNat(v); paint(); } });
+    function inRange(iso) { var mn = n.getAttribute("min"), mx = n.getAttribute("max"); return !((mn && iso < mn) || (mx && iso > mx)); }
+    txt.addEventListener("input", function () {
+      var digits = txt.value.replace(/\D/g, "").slice(0, 8);
+      txt.value = fmtDigits(digits);
+      var iso = digits.length === 8 ? parseDmy(txt.value) : "";
+      if (iso && !inRange(iso)) iso = "";
+      var old = nat(); setNat(iso);
+      txt.classList.toggle("dmy-bad", digits.length === 8 && !iso);
+      if (old !== iso) { n.dispatchEvent(new Event("input", { bubbles: true })); n.dispatchEvent(new Event("change", { bubbles: true })); }
+    });
+    txt.addEventListener("blur", function () { txt.classList.toggle("dmy-bad", !!txt.value && !nat()); });
+    n.addEventListener("change", function () { paint(); });
+    new MutationObserver(function () { paint(); }).observe(n, { attributes: true, attributeFilter: ["disabled", "readonly", "min", "max"] });
+    paint();
+  }
+  function scan(root) {
+    if (!root || !root.querySelectorAll) return;
+    if (root.matches && root.matches('input[type="date"]')) enhance(root);
+    var l = root.querySelectorAll('input[type="date"]:not([data-dmy])'); for (var i = 0; i < l.length; i++) enhance(l[i]);
+  }
+  try {
+    scan(document.body);
+    new MutationObserver(function (muts) {
+      for (var i = 0; i < muts.length; i++) for (var j = 0; j < muts[i].addedNodes.length; j++) if (muts[i].addedNodes[j].nodeType === 1) scan(muts[i].addedNodes[j]);
+    }).observe(document.body, { childList: true, subtree: true });
+  } catch (e) {}
+})();
+</script>
+
+<script>
 /* ===== Form helper: progress bar + green tick / inline error (display only; form logic unchanged) ===== */
 (function () {
   function reqFields(f) { return Array.prototype.filter.call(f.querySelectorAll("input[required],select[required],textarea[required]"), function (x) { return x.type !== "hidden" && !x.disabled; }); }
@@ -12499,5 +12807,43 @@ document.addEventListener("toggle", function (e) {
   Array.prototype.forEach.call(parent.querySelectorAll(":scope > .faq-item[open]"), function (o) { if (o !== d) o.open = false; });
 }, true);
 </script>
+<!-- ab:script -->
+<script>
+/* Show the first questions / colonies and hide the rest behind one "Show all" button. Text stays in the page. */
+(function(){
+  function addMore(list,keep,label){
+    if(list.length<=keep+1)return;
+    var hidden=list.slice(keep);
+    hidden.forEach(function(el){el.classList.add("ab-more-hide");});
+    var b=document.createElement("button");b.type="button";b.className="ab-more-btn";
+    b.textContent=label.replace("{n}",list.length);
+    b.setAttribute("aria-expanded","false");
+    b.addEventListener("click",function(){hidden.forEach(function(el){el.classList.remove("ab-more-hide");});b.parentNode&&b.parentNode.removeChild(b);});
+    var last=list[keep-1];last.parentNode.insertBefore(b,list[list.length-1].nextSibling);
+  }
+  function run(){
+    try{
+      if(document.body.getAttribute("data-ab-faq")!=="off"){
+        var parents=[];
+        document.querySelectorAll("details.faq-item, section details, .faq-item").forEach(function(d){
+          if(d.closest("footer, nav, form, .ab-sitenav, [id^='view-crm'], [id^='view-policy']"))return;
+          var p=d.parentNode; if(parents.indexOf(p)<0)parents.push(p);
+        });
+        parents.forEach(function(p){
+          var items=[].filter.call(p.children,function(c){return c.tagName==="DETAILS"||(c.classList&&c.classList.contains("faq-item"));});
+          if(items.length>8)addMore(items,6,"Show all {n} questions / सभी सवाल देखें");
+        });
+      }
+      document.querySelectorAll(".chip-wrap").forEach(function(w){
+        var kids=[].slice.call(w.children);
+        if(kids.length>14&&kids.every(function(k){return /selectColony/.test(k.getAttribute("onclick")||"");}))addMore(kids,12,"Show all {n} colonies / सभी कॉलोनी देखें");
+      });
+      if(location.hash){var t=document.getElementById(location.hash.slice(1));if(t&&t.classList.contains("ab-more-hide")){document.querySelectorAll(".ab-more-btn").forEach(function(b){b.click();});}}
+    }catch(e){}
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
+})();
+</script>
+<!-- /ab:script -->
 </body>
 </html>
