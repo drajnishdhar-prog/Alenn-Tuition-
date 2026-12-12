@@ -1007,7 +1007,7 @@ body.pol-gated .pol-gate-bar span{display:block;font-size:12.5px;opacity:.9;marg
 .crm-tools{position:relative}
 .crm-tools>summary{list-style:none;cursor:pointer}
 .crm-tools>summary::-webkit-details-marker{display:none}
-.crm-tools-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:60;background:#0b1530;border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px;min-width:190px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.crm-tools-menu{position:absolute;left:0;right:auto;max-width:calc(100vw - 40px);top:calc(100% + 6px);z-index:60;background:#0b1530;border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px;min-width:190px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
 .crm-tools-menu .btn{justify-content:flex-start;width:100%}
 .crm-qnav{position:sticky;top:64px;z-index:50;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;background:rgba(255,255,255,.97);backdrop-filter:blur(6px);border:1px solid #e2e8f0;border-radius:14px;padding:5px;margin:10px 0;box-shadow:0 6px 16px -10px rgba(15,23,42,.35)}
 .crm-qnav>button,.crm-qn-more>summary{border:0;background:transparent;border-radius:10px;padding:5px 2px;font-size:11px;font-weight:700;color:#334155;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;font-family:inherit;list-style:none;min-height:44px;justify-content:center}
@@ -6613,7 +6613,7 @@ if (o) o.innerHTML = "";
 } catch (e) {}
 }
 function logoutCrm() {
-document.body.classList.remove("pol-gated");
+document.body.classList.remove("pol-gated"); window.__crmMoneyAsked = false;
 clearCrmUiTraces_();
 clearTimeout(idleTimer);
 const tok = getStaffToken();
@@ -8008,7 +8008,7 @@ function crmAlertsSync_() {
   const box = document.getElementById("crmAlertsBox"), chips = document.getElementById("crmAlertChips"); if (!box || !chips) return;
   const on = Object.keys(CRM_ALERT_NAMES_).map(id => document.getElementById(id)).filter(el => el && el.style.display !== "none" && el.textContent.trim());
   box.style.display = on.length ? "" : "none";
-  chips.innerHTML = on.map(el => { const n = (el.textContent.match(/\d+/) || [""])[0]; return `<button type="button" class="crm-al-chip" onclick="event.preventDefault();event.stopPropagation();document.getElementById('${el.id}').click();">${CRM_ALERT_NAMES_[el.id]}${n ? ` <b>${n}</b>` : ""}</button>`; }).join("");
+  chips.innerHTML = on.map(el => { const n = (el.textContent.match(/\d+/) || [""])[0]; return `<button type="button" class="crm-al-chip" onclick="event.preventDefault();event.stopPropagation();document.getElementById('${el.id}').click();">${CRM_ALERT_NAMES_[el.id]}${n && n !== "0" ? ` <b>${n}</b>` : ""}</button>`; }).join("");
   const qn = document.getElementById("crmQnavAlertN"); if (qn) { qn.textContent = on.length; qn.style.display = on.length ? "" : "none"; }
 }
 function crmTodayIso_() { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
@@ -8040,7 +8040,10 @@ function crmMyBar_() {
       const todayEarned = (lg.lines || []).filter(x => String(x.when || "").indexOf(lbl) === 0 && !/cancel/i.test(x.status || "")).reduce((a, x) => a + Number(x.amount || 0), 0);
       cards = `<div class="crm-mc today"><span>Earned today</span><b>${R(todayEarned)}</b></div><div class="crm-mc"><span>Earned this month</span><b>${R((m.month || {}).earnedDue)}</b></div><div class="crm-mc"><span>Coming (confirmed)</span><b>${R((m.all || {}).expected)}</b></div><div class="crm-mc ok"><span>Received</span><b>${R(lg.paid)}</b></div><div class="crm-mc warn"><span>Still to receive</span><b>${R(lg.pending)}</b></div>`;
     }
-  } else cards = `<div class="crm-mc"><span>Money</span><b>…</b></div>`;
+  } else {
+    cards = `<div class="crm-mc"><span>Money</span><b>Loading…</b></div>`;
+    if (!window.__crmMoneyAsked && typeof loadStaffPolicies === "function") { window.__crmMoneyAsked = true; try { loadStaffPolicies(true); } catch (e) {} }
+  }
   box.innerHTML = `${code ? `<div class="crm-links"><span class="crm-links-t">🔗 ${isDir ? "My" : "My"} form links</span><button type="button" class="crm-lk parent" onclick="policyCopyLink_(this,'https://mytuitiontutor.com/?ref=${code}#book-free-demo')">📋 Copy Parent link</button><button type="button" class="crm-lk tutor" onclick="policyCopyLink_(this,'https://mytuitiontutor.com/?ref=${code}#tutor-registration')">📋 Copy Tutor link</button></div>` : ""}
 <div class="crm-money" role="button" tabindex="0" onclick="crmGo_('policies');setTimeout(()=>{try{policyShowTab_('money')}catch(e){}},300);" title="Open the full money details">
 <div class="crm-mc today"><span>🆕 New leads today</span><b>${newToday}</b></div>${cards}
@@ -13591,11 +13594,7 @@ document.addEventListener("toggle", function (e) {
 function ppWaitPage_(w) {
   if (!w || !w.document) return;
   w.document.open();
-  w.document.write('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Opening secure payment…</title>' +
-    '<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f5f3ff;color:#1e1b4b;text-align:center;padding:20px;box-sizing:border-box}' +
-    '.b{background:#fff;border-radius:18px;padding:26px 22px;max-width:360px;box-shadow:0 12px 30px rgba(95,37,159,.18)}.s{width:46px;height:46px;border-radius:50%;border:5px solid #ede9fe;border-top-color:#5f259f;margin:0 auto 14px;animation:r .8s linear infinite}' +
-    '@keyframes r{to{transform:rotate(360deg)}}h1{font-size:18px;margin:0 0 6px}p{font-size:14px;color:#475569;margin:4px 0;line-height:1.5}</style></head><body><div class="b"><div class="s"></div>' +
-    '<h1>Opening secure payment…</h1><p>Please wait 5–10 seconds. Do not close this page.</p><p>पेमेंट पेज खुल रहा है, कृपया 5–10 सेकंड रुकें।</p><p style="font-size:12px;margin-top:10px;">Alenn Tuition Bureau</p></div></body></html>');
+  w.document.write('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Opening secure payment…</title><script>(function(){try{var w=window.innerWidth||document.documentElement.clientWidth||0,s=(screen&&screen.width)||w;var k=(s&&w>s*1.2)?w/s:1;document.documentElement.style.fontSize=(16*k)+"px";}catch(e){}})();<\/script><style>html,body{margin:0;height:100%}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(160deg,#5f259f 0%,#3b0764 100%);color:#fff}.w{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1.5rem;box-sizing:border-box}.lg{width:4.5rem;height:4.5rem;border-radius:1.2rem;background:#fff;color:#5f259f;font-weight:900;font-size:2.4rem;display:flex;align-items:center;justify-content:center;margin-bottom:1.6rem;box-shadow:0 .6rem 1.6rem rgba(0,0,0,.25)}.s{width:3.6rem;height:3.6rem;border-radius:50%;border:.4rem solid rgba(255,255,255,.25);border-top-color:#fff;margin:0 auto 1.6rem;animation:r .8s linear infinite}@keyframes r{to{transform:rotate(360deg)}}h1{font-size:1.6rem;margin:0 0 .7rem;font-weight:800}p{font-size:1.1rem;margin:.35rem 0;line-height:1.5;opacity:.92;max-width:26rem}.sm{font-size:.9rem;opacity:.75;margin-top:1.6rem}.bar{width:min(18rem,80%);height:.45rem;border-radius:1rem;background:rgba(255,255,255,.2);overflow:hidden;margin:1.4rem auto 0}.bar i{display:block;height:100%;width:40%;background:#fff;border-radius:1rem;animation:m 1.4s ease-in-out infinite}@keyframes m{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}</style></head><body><div class="w"><div class="lg">A</div><div class="s"></div><h1>Opening secure payment…</h1><p>Please wait 5–10 seconds. Do not close or go back.</p><p>पेमेंट पेज खुल रहा है, कृपया 5–10 सेकंड रुकें। यह पेज बंद न करें।</p><div class="bar"><i></i></div><p class="sm">🔒 Alenn Tuition Bureau · Secure checkout</p></div></body></html>');
   w.document.close();
 }
 </script>
