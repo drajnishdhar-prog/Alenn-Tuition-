@@ -717,6 +717,7 @@ details.fm-more[open]>summary{margin-bottom:10px}
 #view-home .office-btns .btn{padding: 11px 8px;font-size: 12.5px}
 }
 </style>
+<script>window.__payHash=String(location.hash||"").toLowerCase();</script>
 <script>window.__pgT0=Date.now();function __botSig(){var v="",l=document.getElementsByName("xq_ref_9");for(var i=0;i<l.length;i++){if(l[i].value){v=l[i].value;break;}}return {xq_ref_9:v,elapsedMs:Date.now()-window.__pgT0};}</script>
 
 <style id="foot-premium-css">
@@ -999,6 +1000,66 @@ body.pol-gated .pol-gate-bar{display:flex;align-items:center;gap:10px;flex-wrap:
 body.pol-gated .pol-gate-bar>div{flex:1 1 240px}
 body.pol-gated .pol-gate-bar b{display:block;font-size:15px}
 body.pol-gated .pol-gate-bar span{display:block;font-size:12.5px;opacity:.9;margin-top:3px}
+</style>
+<style id="crm-top-12dec">
+/* 12 Dec 2026: CRM top area — quick bar, my links & money, alerts in one line */
+.crm-hero-acts{display:flex;gap:6px;align-items:flex-start}
+.crm-tools{position:relative}
+.crm-tools>summary{list-style:none;cursor:pointer}
+.crm-tools>summary::-webkit-details-marker{display:none}
+.crm-tools-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:60;background:#0b1530;border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px;min-width:190px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.crm-tools-menu .btn{justify-content:flex-start;width:100%}
+.crm-qnav{position:sticky;top:64px;z-index:50;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;background:rgba(255,255,255,.97);backdrop-filter:blur(6px);border:1px solid #e2e8f0;border-radius:14px;padding:5px;margin:10px 0;box-shadow:0 6px 16px -10px rgba(15,23,42,.35)}
+.crm-qnav>button,.crm-qn-more>summary{border:0;background:transparent;border-radius:10px;padding:5px 2px;font-size:11px;font-weight:700;color:#334155;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;font-family:inherit;list-style:none;min-height:44px;justify-content:center}
+.crm-qn-more>summary::-webkit-details-marker{display:none}
+.crm-qnav>button>span,.crm-qn-more>summary>span{font-size:17px;line-height:1.1;position:relative}
+.crm-qnav>button.on,.crm-qn-more>summary.on{background:#eff6ff;color:#1d4ed8}
+.crm-qn-n{position:absolute;top:-4px;right:-10px;background:#dc2626;color:#fff;font-size:10px;border-radius:999px;padding:0 5px;line-height:15px}
+.crm-qn-more{position:relative}
+.crm-qn-menu{position:absolute;right:0;top:calc(100% + 6px);background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:6px;display:flex;flex-direction:column;gap:4px;min-width:230px;box-shadow:0 12px 30px rgba(15,23,42,.2);z-index:61}
+.crm-qn-menu button{border:0;background:#f8fafc;border-radius:9px;padding:10px 12px;text-align:left;font-size:13px;font-weight:700;color:#0f172a;cursor:pointer;font-family:inherit}
+.crm-qn-menu button.on{background:#eff6ff;color:#1d4ed8}
+.crm-mybar{margin:0 0 10px}
+.crm-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:7px 9px;margin-bottom:8px}
+.crm-links-t{font-size:12.5px;font-weight:800;color:#0b2253;margin-right:auto}
+.crm-lk{border:0;border-radius:10px;padding:9px 12px;font-size:13px;font-weight:700;color:#fff;cursor:pointer;font-family:inherit;min-height:40px}
+.crm-lk.parent{background:#1d4ed8}.crm-lk.tutor{background:#15803d}.crm-lk.done{background:#0f766e}
+.crm-money{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;cursor:pointer}
+.crm-mc{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:8px 9px;min-width:0}
+.crm-mc span{display:block;font-size:10.5px;font-weight:700;color:#64748b;line-height:1.25}
+.crm-mc b{font-size:16px;color:#0b1530}
+.crm-mc.today{background:#eff6ff;border-color:#bfdbfe}
+.crm-mc.ok b{color:#15803d}.crm-mc.warn b{color:#b45309}
+.crm-mc-more{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#1d4ed8;background:#f8fafc;border:1px dashed #bfdbfe;border-radius:12px}
+.crm-alerts{background:#fff7ed;border:1.5px solid #fdba74;border-radius:14px;padding:8px 10px;margin:0 0 10px}
+.crm-alerts>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13.5px;color:#9a3412}
+.crm-alerts>summary::-webkit-details-marker{display:none}
+.crm-al-chips{display:flex;gap:5px;flex-wrap:wrap}
+.crm-al-chip{border:1px solid #fdba74;background:#fff;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:700;color:#9a3412;cursor:pointer;font-family:inherit}
+.crm-al-chip b{background:#dc2626;color:#fff;border-radius:999px;padding:0 6px;font-size:11px}
+.crm-al-h{font-size:11px;color:#9a3412;opacity:.75;margin-left:auto}
+.crm-alerts[open] .crm-al-h{display:none}
+.crm-al-body{margin-top:8px}
+.crm-kpi{gap:6px!important;grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.crm-kpi .kpi-card{min-width:0}
+@media (max-width:600px){#crmWelcome{font-size:17px!important}.crm-hero{padding:14px!important}.crm-kpi .kpi-card .lbl{font-size:10px!important;line-height:1.25}.crm-links-t{width:100%}.crm-lk{flex:1}}
+.crm-kpi .kpi-card{padding:9px 8px!important}
+.crm-kpi .kpi-card .num{font-size:20px!important}
+.crm-kpi .kpi-card .lbl{font-size:11px!important}
+.crm-kpi-badges .badge{font-size:11px}
+#directorTeamCard.crm-collapsed #staffSummaryGrid{display:none}
+#directorTeamCard.crm-collapsed h3{margin-bottom:0!important}
+#directorTeamCard .crm-col-h{float:right;transition:transform .2s}
+#directorTeamCard:not(.crm-collapsed) .crm-col-h{transform:rotate(180deg)}
+.crm-lq{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+.crm-lq-c{border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:7px 11px;font-size:12.5px;font-weight:700;color:#334155;cursor:pointer;font-family:inherit}
+.crm-lq-c b{color:#1d4ed8}
+.crm-lq-c.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff}.crm-lq-c.on b{color:#fff}
+.crm-lq-c.red{border-color:#fca5a5;color:#991b1b;background:#fef2f2}.crm-lq-c.red b{color:#991b1b}
+.crm-parked{font-size:12px;color:#991b1b}
+@media (max-width:899px){#crmTabsOld{display:none!important}}
+@media (min-width:900px){.crm-money{grid-template-columns:repeat(7,minmax(0,1fr))}.crm-qnav{grid-template-columns:repeat(6,minmax(0,1fr));max-width:760px}}
+body.pol-gated .crm-qnav{display:none}
 </style>
 </head>
 <body data-ab-faq="off">
@@ -1369,7 +1430,7 @@ body.pol-gated .pol-gate-bar span{display:block;font-size:12.5px;opacity:.9;marg
         <span class="badge b-blue">ℹ️ ABOUT US</span>
         <h3 style="margin-top:6px;">About Alenn Tuition Bureau</h3>
       </div>
-      <p style="font-size:13.5px;margin-bottom:10px;">Alenn Tuition Bureau is an independent home-tutor placement service in Varanasi, operated by <b>Rajnish Dhar Dwivedi</b>. We connect parents and students with independent, Aadhaar- and degree-verified tutors for school boards, NEET, IIT-JEE and more. We are not affiliated with any coaching institute or educational brand.</p>
+      <p style="font-size:13.5px;margin-bottom:10px;">Alenn Tuition Bureau is an independent home-tutor placement service in Varanasi, operated by <b>R.D. Sir</b>. We connect parents and students with independent, Aadhaar- and degree-verified tutors for school boards, NEET, IIT-JEE and more. We are not affiliated with any coaching institute or educational brand.</p>
       <details class="more-box">
         <summary>🧭 How it works (3 steps)</summary>
         <div class="grid-2" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:10px 0 4px;">
@@ -2863,16 +2924,41 @@ body.pol-gated .pol-gate-bar span{display:block;font-size:12.5px;opacity:.9;marg
             <h2 id="crmWelcome" style="margin:6px 0 2px;font-size:21px;">Alenn Tuition Bureau — Varanasi CRM</h2>
             <p id="crmSyncStatus" style="font-size:12px;color:#bfdbfe;">Ready to sync with Google Sheets</p>
           </div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button class="btn btn-ghost btn-sm" onclick="syncFromSheet()">🔄 Sync Sheet</button>
-            <button id="btnScanDocs" class="btn btn-ghost btn-sm" onclick="scanVerificationDocsNow()">📧 Scan Gmail Docs</button>
-            <button id="btnCheckDuplicates" class="btn btn-ghost btn-sm" onclick="checkCrmDuplicates()">🔍 Check Duplicates</button>
-            <button id="btnExportCsv" class="btn btn-ghost btn-sm" onclick="exportCsv()">⬇ Export CSV</button>
+          <div class="crm-hero-acts">
+            <details class="crm-tools" id="crmTools"><summary class="btn btn-ghost btn-sm">⚙️ Tools ▾</summary>
+              <div class="crm-tools-menu" onclick="if(event.target.closest('button'))document.getElementById('crmTools').open=false;">
+                <button class="btn btn-ghost btn-sm" onclick="syncFromSheet()">🔄 Sync Sheet</button>
+                <button id="btnScanDocs" class="btn btn-ghost btn-sm" onclick="scanVerificationDocsNow()">📧 Scan Gmail Docs</button>
+                <button id="btnCheckDuplicates" class="btn btn-ghost btn-sm" onclick="checkCrmDuplicates()">🔍 Check Duplicates</button>
+                <button id="btnExportCsv" class="btn btn-ghost btn-sm" onclick="exportCsv()">⬇ Export CSV</button>
+              </div>
+            </details>
             <button class="btn btn-red btn-sm" onclick="logoutCrm()">Logout</button>
           </div>
         </div>
       </div>
 
+      <!-- 12 Dec 2026: quick bar (stays on top while scrolling), my links & money, all alerts in one line -->
+      <nav id="crmQnav" class="crm-qnav" aria-label="CRM sections">
+        <button type="button" data-t="leads" onclick="crmGo_('leads')"><span>👨‍👩‍👧</span>Parents</button>
+        <button type="button" data-t="tutors" onclick="crmGo_('tutors')"><span>🎓</span>Tutors</button>
+        <button type="button" data-t="flagged" onclick="crmGo_('flagged')"><span>🚩</span>Flagged</button>
+        <button type="button" data-t="policies" onclick="crmGo_('policies')"><span>📜</span>Policies</button>
+        <button type="button" data-t="alerts" onclick="crmGoAlerts_()"><span>🔔<b id="crmQnavAlertN" class="crm-qn-n" style="display:none;">0</b></span>Alerts</button>
+        <details class="crm-qn-more" id="crmQnMore"><summary><span>⋯</span>More</summary>
+          <div class="crm-qn-menu" onclick="if(event.target.closest('button'))document.getElementById('crmQnMore').open=false;">
+            <button type="button" data-t="trusted" onclick="crmGo_('trusted')">⭐ Trusted Tutors</button>
+            <button type="button" data-t="commissions" onclick="crmGo_('commissions')">💰 50% Commission Reminders</button>
+            <button type="button" data-t="renewals" onclick="crmGo_('renewals')">⏰ 365d Renewal Alerts</button>
+            <button type="button" data-t="settings" id="crmQnSettings" style="display:none;" onclick="crmGo_('settings')">⚙️ Director Settings</button>
+            <button type="button" onclick="document.getElementById('crmTools').open=true;window.scrollTo({top:0,behavior:'smooth'});">🛠 Tools (Sync, Gmail docs, CSV)</button>
+          </div>
+        </details>
+      </nav>
+      <div id="crmMyBar" class="crm-mybar"></div>
+      <details id="crmAlertsBox" class="crm-alerts" style="display:none;">
+        <summary><b>🔔 Alerts</b> <span id="crmAlertChips" class="crm-al-chips"></span><span class="crm-al-h">Tap a button to open it · ▾ all</span></summary>
+        <div class="crm-al-body">
       <!-- PARENT FEEDBACK & FEE CLAIM ALERT BANNER -->
       <div id="parentFeedbackAlertBanner" role="button" tabindex="0" style="display:none;background:#fefce8;border:1.5px solid #f59e0b;border-radius:14px;padding:12px 14px;margin-bottom:10px;color:#78350f;font-size:13px;font-weight:700;cursor:pointer;" onclick="filterParentFeedbackLeads()"></div>
 
@@ -2884,14 +2970,17 @@ body.pol-gated .pol-gate-bar span{display:block;font-size:12.5px;opacity:.9;marg
 
       <div id="policyConsentBanner" role="button" tabindex="0" style="display:none;background:#eef2ff;border:1.5px solid #818cf8;border-radius:14px;padding:12px 14px;margin-bottom:12px;color:#3730a3;font-size:13px;font-weight:700;cursor:pointer;" onclick="switchCrmTab('policies')">📜 The staff policy needs your answer. Please read the rules and tap I agree or I disagree. Tap here to open it.</div>
 
+        </div>
+      </details>
+
       <!-- KPI GRID -->
-      <div class="grid-4" style="margin-bottom:14px;">
+      <div class="grid-4 crm-kpi" style="margin-bottom:14px;">
         <div class="kpi-card" role="button" tabindex="0" style="cursor:pointer;" onclick="switchCrmTab('tutors')"><div id="kpiTutors" class="num">0</div><div class="lbl">Registered Tutors</div></div>
         <div class="kpi-card" role="button" tabindex="0" style="cursor:pointer;border-color:#fde68a;background:#fffdf5;" onclick="switchCrmTab('trusted')"><div id="kpiTrusted" class="num" style="color:#b45309">0</div><div class="lbl">⭐ Trusted Tutors</div></div>
         <div class="kpi-card" role="button" tabindex="0" style="cursor:pointer;" onclick="switchCrmTab('commissions')"><div id="kpiCommDue" class="num" style="color:var(--green)">0</div><div class="lbl">50% Comm Due (≤5d)</div></div>
         <div class="kpi-card" role="button" tabindex="0" style="cursor:pointer;" onclick="switchCrmTab('leads')"><div id="kpiLeads" class="num" style="color:#7c3aed">0</div><div class="lbl" id="kpiLeadsLbl">Parent Leads</div></div>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:-6px 0 12px;">
+      <div class="crm-kpi-badges" style="display:flex;gap:8px;flex-wrap:wrap;margin:-6px 0 12px;">
         <span class="badge b-verified" id="kpiDirVerifiedBadge" role="button" tabindex="0" style="cursor:pointer;" onclick="quickFilterTutors('dirVerified')">🛡️ Director Verified: 0</span>
         <span class="badge b-green" id="kpiVerifiedBadge">✔ Docs Verified: 0</span>
         <span class="badge b-blue" id="kpiPaidBadge">💳 Paid Active: 0</span>
@@ -2899,13 +2988,13 @@ body.pol-gated .pol-gate-bar span{display:block;font-size:12.5px;opacity:.9;marg
       </div>
 
       <!-- DIRECTOR TEAM OVERVIEW -->
-      <div id="directorTeamCard" class="card" style="display:none;background:#f8fafc;">
-        <h3 style="margin-bottom:8px;font-size:16px;">👑 Director Master Monitor — Staff Tuition Workload</h3>
+      <div id="directorTeamCard" class="card crm-collapsed" style="display:none;background:#f8fafc;">
+        <h3 style="margin-bottom:8px;font-size:16px;cursor:pointer;" role="button" tabindex="0" onclick="this.parentNode.classList.toggle('crm-collapsed')">👑 Director Master Monitor — Staff Tuition Workload <span class="crm-col-h">▾</span></h3>
         <div id="staffSummaryGrid" class="grid-4"></div>
       </div>
 
       <!-- CRM NAVIGATION TABS -->
-      <div class="crm-tabs">
+      <div class="crm-tabs" id="crmTabsOld">
         <button class="crm-tab active" id="ctab-tutors" onclick="switchCrmTab('tutors')">🎓 Tutors Directory</button>
         <button class="crm-tab" id="ctab-trusted" onclick="switchCrmTab('trusted')">⭐ Trusted Tutors</button>
         <button class="crm-tab" id="ctab-leads" onclick="switchCrmTab('leads')">👨‍👩‍👧 <span id="leadsTabText">My Assigned Tuitions</span></button>
@@ -3095,6 +3184,7 @@ body.pol-gated .pol-gate-bar span{display:block;font-size:12.5px;opacity:.9;marg
           </div>
         </div>
         <div id="crmWaDispatchBanner" style="display:none;background:#f0fdf4;border:2px solid #16a34a;border-radius:14px;padding:12px 14px;margin-bottom:10px;"></div>
+        <div id="leadsQuickChips" class="crm-lq"></div>
         <div id="leadsCountBar" class="crm-count-bar"></div>
         <div id="leadRange" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;"></div>
         <div id="leadViewToggle" style="display:flex;gap:6px;margin-bottom:10px;">
@@ -3844,7 +3934,7 @@ body.pol-gated .pol-gate-bar span{display:block;font-size:12.5px;opacity:.9;marg
   <div class="fc-brand">
   <h3 style="color:#fff;margin-bottom:4px;">Alenn Tuition Bureau — Varanasi</h3>
   <p>📍 Nirala Nagar, Shivpurawa, Mahmoorganj, Varanasi, Uttar Pradesh 221010</p>
-  <p style="margin-top:4px;">Business operated by <strong>Rajnish Dhar Dwivedi</strong> (Alenn Tuition Bureau)</p>
+  <p style="margin-top:4px;">Business operated by <strong>R.D. Sir</strong> (Alenn Tuition Bureau)</p>
   <p style="margin-top:4px;font-size:12px;">Independent home-tutor placement service. Not affiliated with any coaching institute.</p>
   </div>
   <div class="foot-links foot-groups">
@@ -6832,6 +6922,7 @@ const banner = document.getElementById("policyConsentBanner");
 const st = (r.myConsent && r.myConsent.state) || "Pending";
 if (banner) banner.style.display = (st === "Agreed" || st === "Disagreed" || !r.roundOpen) ? "none" : "block";
 try { policyApplyGate_(r); } catch (e) {}
+try { crmMyBar_(); } catch (e) {}
 if (box) {
 const ui = box.childElementCount ? policyUiState_(box) : null;
 renderStaffPolicies_(r);
@@ -7895,6 +7986,84 @@ if (note.length < 5) { toast("⚠ First write a short note: who you spoke to, wh
 await policyAdmin_({ op: "firstContact", leadId: leadId, note: note }, "✅ Contact recorded. Timer stopped.");
 }
 
+/* ===== 12 Dec 2026: CRM quick bar, my links & money, alerts in one line, lead count chips. Look only. ===== */
+function crmGo_(tab) {
+  switchCrmTab(tab);
+  const q = document.getElementById("crmQnav");
+  if (q) { const y = q.getBoundingClientRect().top + window.scrollY - 64; if (window.scrollY > y + 4 || window.scrollY < y - 400) window.scrollTo({ top: Math.max(0, y), behavior: "smooth" }); }
+}
+function crmGoAlerts_() {
+  const b = document.getElementById("crmAlertsBox"); if (!b || b.style.display === "none") { toast("✅ No alerts right now."); return; }
+  b.open = true; const y = b.getBoundingClientRect().top + window.scrollY - 130; window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+}
+function crmQnavSync_(tab) {
+  document.querySelectorAll("#crmQnav [data-t]").forEach(b => b.classList.toggle("on", b.getAttribute("data-t") === tab));
+  const more = document.querySelector("#crmQnav .crm-qn-more summary");
+  if (more) more.classList.toggle("on", ["trusted", "commissions", "renewals", "settings"].includes(tab));
+  const st = document.getElementById("crmQnSettings"); const old = document.getElementById("ctab-settings");
+  if (st) st.style.display = (old && old.style.display !== "none" && currentUser?.role === "director") ? "" : "none";
+}
+const CRM_ALERT_NAMES_ = { parentFeedbackAlertBanner: "👪 Parent portal", tutorReportAlertBanner: "📝 Tutor reports", flaggedAlertBanner: "🚩 Flagged", commissionAlertBanner: "💰 Commission", renewalAlertBanner: "⏰ Renewals", policyConsentBanner: "📜 Policy answer" };
+function crmAlertsSync_() {
+  const box = document.getElementById("crmAlertsBox"), chips = document.getElementById("crmAlertChips"); if (!box || !chips) return;
+  const on = Object.keys(CRM_ALERT_NAMES_).map(id => document.getElementById(id)).filter(el => el && el.style.display !== "none" && el.textContent.trim());
+  box.style.display = on.length ? "" : "none";
+  chips.innerHTML = on.map(el => { const n = (el.textContent.match(/\d+/) || [""])[0]; return `<button type="button" class="crm-al-chip" onclick="event.preventDefault();event.stopPropagation();document.getElementById('${el.id}').click();">${CRM_ALERT_NAMES_[el.id]}${n ? ` <b>${n}</b>` : ""}</button>`; }).join("");
+  const qn = document.getElementById("crmQnavAlertN"); if (qn) { qn.textContent = on.length; qn.style.display = on.length ? "" : "none"; }
+}
+function crmTodayIso_() { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function crmMyBar_() {
+  const box = document.getElementById("crmMyBar"); if (!box || !currentUser) return;
+  const isDir = currentUser.role === "director", me = currentUser.name;
+  const code = (typeof LEAD_REF_CODES !== "undefined") ? Object.keys(LEAD_REF_CODES).find(k => LEAD_REF_CODES[k] === me) : "";
+  const R = n => "₹" + Math.round(Number(n || 0)).toLocaleString("en-IN");
+  const today = crmTodayIso_();
+  const leads = (crmData.leads || []).filter(l => !isHiddenRecord(l));
+  const mine = isDir ? leads : leads.filter(l => l.assignedStaff === me || l.leadBy === me);
+  const newToday = mine.filter(l => String(l.createdAt || "").slice(0, 10) === today).length;
+  const r = (typeof staffPolicyCache !== "undefined") ? staffPolicyCache : null;
+  let cards = "";
+  if (r && r.status === "ok") {
+    if (isDir) {
+      const sm = r.summary || {};
+      const t = (r.team || []);
+      const earnedM = t.reduce((a, x) => a + Number((x.month || {}).earnedDue || 0), 0);
+      const coming = t.reduce((a, x) => a + Number((x.all || {}).expected || 0), 0);
+      const pend = (r.ledgerTotals || []).filter(x => x.name !== "Rahul Sir").reduce((a, x) => a + Number(x.pending || 0), 0);
+      const todayIn = (r.parentPays || []).filter(x => x.date === today).reduce((a, x) => a + Number(x.amount || 0), 0)
+        + (r.parentCash || []).filter(x => x.date === today && !x.cancelled && !x.pending && !x.rejected).reduce((a, x) => a + Number(x.amount || 0), 0)
+        + (r.regs || []).filter(x => x.date === today && !x.pending && !x.cancelled).reduce((a, x) => a + Number(x.amount || 0), 0);
+      cards = `<div class="crm-mc today"><span>Today in</span><b>${R(todayIn)}</b></div><div class="crm-mc"><span>Collected this month</span><b>${R(sm.totalCollection)}</b></div><div class="crm-mc"><span>Team earned (month)</span><b>${R(earnedM)}</b></div><div class="crm-mc"><span>Coming (confirmed)</span><b>${R(coming)}</b></div><div class="crm-mc warn"><span>Staff to be paid</span><b>${R(pend)}</b></div>`;
+    } else {
+      const m = r.me || {}, lg = r.myLedger || {};
+      const lbl = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+      const todayEarned = (lg.lines || []).filter(x => String(x.when || "").indexOf(lbl) === 0 && !/cancel/i.test(x.status || "")).reduce((a, x) => a + Number(x.amount || 0), 0);
+      cards = `<div class="crm-mc today"><span>Earned today</span><b>${R(todayEarned)}</b></div><div class="crm-mc"><span>Earned this month</span><b>${R((m.month || {}).earnedDue)}</b></div><div class="crm-mc"><span>Coming (confirmed)</span><b>${R((m.all || {}).expected)}</b></div><div class="crm-mc ok"><span>Received</span><b>${R(lg.paid)}</b></div><div class="crm-mc warn"><span>Still to receive</span><b>${R(lg.pending)}</b></div>`;
+    }
+  } else cards = `<div class="crm-mc"><span>Money</span><b>…</b></div>`;
+  box.innerHTML = `${code ? `<div class="crm-links"><span class="crm-links-t">🔗 ${isDir ? "My" : "My"} form links</span><button type="button" class="crm-lk parent" onclick="policyCopyLink_(this,'https://mytuitiontutor.com/?ref=${code}#book-free-demo')">📋 Copy Parent link</button><button type="button" class="crm-lk tutor" onclick="policyCopyLink_(this,'https://mytuitiontutor.com/?ref=${code}#tutor-registration')">📋 Copy Tutor link</button></div>` : ""}
+<div class="crm-money" role="button" tabindex="0" onclick="crmGo_('policies');setTimeout(()=>{try{policyShowTab_('money')}catch(e){}},300);" title="Open the full money details">
+<div class="crm-mc today"><span>🆕 New leads today</span><b>${newToday}</b></div>${cards}
+<div class="crm-mc-more">${isDir ? "Team money" : "My Money"} ›</div></div>`;
+}
+function leadQuickChips_(pool, parked, statusF) {
+  const box = document.getElementById("leadsQuickChips"); if (!box) return;
+  const c = st => pool.filter(l => (l.status || "New Lead") === st).length;
+  const demo = c("Demo Scheduled");
+  const conf = c("Tuition Confirmed");
+  const chip = (v, label, n) => `<button type="button" class="crm-lq-c${statusF === v ? " on" : ""}" onclick="const s=document.getElementById('leadStatusFilter');if(s){s.value=${JSON.stringify(v).replace(/"/g, "'")};renderLeads();}">${label} <b>${n}</b></button>`;
+  box.innerHTML = chip("", "📋 All", pool.length) + chip("New Lead", "🆕 New / to assign", c("New Lead")) + chip("Demo Scheduled", "📅 Demo scheduled", demo) + chip("Demo Completed", "✔️ Demo done", c("Demo Completed")) + chip("Tuition Confirmed", "✅ Confirmed", conf) + chip("Payment Pending", "💸 Payment pending", c("Payment Pending")) +
+    (parked ? `<button type="button" class="crm-lq-c red" onclick="crmGo_('flagged')">🚩 Flagged (kept aside) <b>${parked}</b></button>` : "");
+}
+(function () {
+  try {
+    const ids = Object.keys(CRM_ALERT_NAMES_);
+    const mo = new MutationObserver(() => { clearTimeout(window.__crmAlT); window.__crmAlT = setTimeout(crmAlertsSync_, 60); });
+    ids.forEach(id => { const el = document.getElementById(id); if (el) mo.observe(el, { attributes: true, attributeFilter: ["style"], childList: true, subtree: true, characterData: true }); });
+    const d = document.getElementById("crmDashboard");
+    if (d) new MutationObserver(() => { if (d.style.display !== "none") { crmAlertsSync_(); crmMyBar_(); crmQnavSync_((document.querySelector(".crm-tab.active") || {}).id ? document.querySelector(".crm-tab.active").id.replace("ctab-", "") : "tutors"); } }).observe(d, { attributes: true, attributeFilter: ["style"] });
+  } catch (e) {}
+})();
 function switchCrmTab(tab) {
 if (tab === "settings" && currentUser?.role !== "director") tab = "tutors";
 ["tutors","trusted","leads","flagged","commissions","renewals","policies","settings"].forEach(t => {
@@ -7903,6 +8072,7 @@ const panel = document.getElementById("panel-" + t);
 if (panel) panel.style.display = (t === tab) ? "block" : "none";
 });
 if (tab === "policies") loadStaffPolicies();
+try { crmQnavSync_(tab); } catch (e) {}
 }
 function filterPendingTutorReports() {
 switchCrmTab("leads");
@@ -7912,6 +8082,7 @@ if (chk) chk.checked = true;
 renderLeads();
 }
 function refreshCrmUI() {
+setTimeout(() => { try { crmMyBar_(); crmAlertsSync_(); } catch (e) {} }, 0);
 const isDir = currentUser?.role === "director";
 const activeTutors = crmData.tutors.filter(t => !isHiddenRecord(t));
 const activeLeads = crmData.leads.filter(l => !isHiddenRecord(l));
@@ -8461,8 +8632,15 @@ return true;
 });
 const leadRangeBox = document.getElementById("leadRange");
 if (leadRangeBox) leadRangeBox.innerHTML = timeRangeBarHtml(leadRange, "setLeadRange");
+// 12 Dec 2026: Suspicious / Fraud / Unresponsive leads leave the main list (they stay in Flagged). Nothing is deleted;
+// High Priority, Payment Due and Verification Pending stay here so no work or money is missed.
+const parkFlag = l => /suspicious|fraud|blacklist|unresponsive/i.test(getNormalizedFlag(l)) && !leadIsConfirmed(l); // confirmed / payment-pending leads always stay in view (money)
+const showParked = !!flagF || onlyPendingReports;
+const parkedCount = showParked ? 0 : visiblePool.filter(parkFlag).length;
+try { leadQuickChips_(visiblePool.filter(l => !parkFlag(l)), visiblePool.filter(parkFlag).length, statusF); } catch (e) {}
 const list = visiblePool.filter(l => {
 const owner = l.assignedStaff || "Unassigned";
+if (!showParked && parkFlag(l)) return false;
 if (leadRange !== "all" && !inTimeRange(l.createdAt, leadRange)) return false;
 if (isDir && sf && owner !== sf) return false;
 if (areaF && !String(l.area || "").toLowerCase().includes(areaF)) return false;
@@ -8478,14 +8656,17 @@ const hay = `${l.id} ${l.name} ${l.classExam} ${l.specificClass || ""} ${l.board
 return !q || hay.includes(q);
 });
 const bar = document.getElementById("leadsCountBar");
-if (bar) bar.innerHTML = `<span>Showing <b>${list.length}</b> of ${visiblePool.length} lead(s)</span>`;
+if (bar) bar.innerHTML = `<span>Showing <b>${list.length}</b> of ${visiblePool.length} lead(s)</span>${parkedCount ? ` <span class="crm-parked">· 🚩 ${parkedCount} Suspicious / Fraud / Unresponsive lead(s) (not confirmed) are kept in <a href="#" onclick="crmGo_('flagged');return false;">Flagged</a> (not deleted)</span>` : ""}`;
 const el = document.getElementById("leadsList");
 if (!list.length) {
 el.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);">No tuition leads match current filters.</div>`;
 return;
 }
 if (leadView === "board") { el.innerHTML = leadBoardHtml(list, isDir); return; }
-el.innerHTML = list.map(leadCardHtml).join("");
+// High Priority / Payment Due first so they are seen first
+const prio = l => /high priority/i.test(getNormalizedFlag(l)) ? 0 : /payment due/i.test(getNormalizedFlag(l)) ? 1 : 2;
+const sorted = list.slice().sort((x, y) => prio(x) - prio(y));
+el.innerHTML = sorted.map(leadCardHtml).join("");
 }
 let leadView = "list";
 function setLeadView(v) {
@@ -9914,6 +10095,14 @@ const phone = pathPhone || cleanWaPhone(searchParams.get("phone") || hashParams.
 const tab = (pathTab || searchParams.get("tab") || hashParams.get("tab") || "").trim().toLowerCase();
 return { leadId, phone, tab };
 }
+// 12 Dec 2026: PhonePe links are made fresh for each payment (30 minutes), so WhatsApp sends the Parent Portal link where the PhonePe button is.
+function waPhonePeLine_(l, portalLink) {
+const ok = l && (l.feeConfirmed === true || String(l.feeConfirmed).toLowerCase() === "true");
+const fee = Number(String((l && l.monthlyFee) || "").replace(/[^\d.]/g, "")) || 0;
+return ok && fee
+  ? `🟣 *Pay ₹${fee.toLocaleString("en-IN")} via PhonePe (recommended):*\nOpen your Parent Portal and tap "Pay via PhonePe":\n${portalLink}`
+  : `🟣 *Pay via PhonePe (recommended):*\nYour coordinator will confirm the monthly fee first. Then a "Pay via PhonePe" button appears in your Parent Portal:\n${portalLink}`;
+}
 function getOfficialTuitionPaymentUrl(leadObj) {
 const fromLead = String(leadObj?.directPaymentUrl || "").trim();
 if (fromLead && /^https:\/\/(?:razorpay\.me|rzp\.io)\//i.test(fromLead)) return fromLead;
@@ -10660,6 +10849,7 @@ const domKey = safeDomId(leadId);
 const btn = document.getElementById("ppPpBtn-" + domKey);
 const label = btn ? btn.textContent : "";
 const w = window.open("", "_blank");
+try { ppWaitPage_(w); } catch (e) {}
 const fail = function (m) {
 if (w) { try { w.close(); } catch (e) {} }
 if (btn) { btn.disabled = false; btn.textContent = label; }
@@ -10904,7 +11094,7 @@ const demoTime = (isFromModal ? (document.getElementById("lmDemoTime")?.value ||
 const classTiming = (isFromModal ? (document.getElementById("lmClassTiming")?.value || l.classTiming) : l.classTiming) || "";
 const portalUrl = buildParentPortalDeepLink(liveLeadView, false);
 const payUrl = getOfficialTuitionPaymentUrl(liveLeadView);
-const msg = `Hello ${l.name} ji,\n\n✅ *Tutor Assigned — Alenn Tuition Bureau (Varanasi)*\n• *Lead ID:* ${l.id}\n• *Assigned Tutor:* ${tut?.name || liveLeadView.assignedTutor || "Verified Specialist"}${tut?.verified ? " (🛡️ ID & Degree Verified)" : ""}\n${tut?.phone ? `• *Tutor Contact:* +91 ${cleanWaPhone(tut.phone)}\n` : ""}• *Subjects:* ${l.subjects}\n• *Demo Date & Time:* ${demoDate} (${demoTime})\n${classTiming ? `• *Regular Timing:* ${classTiming}\n` : ""}• *Your Coordinator:* ${coord.name} (+91 ${coord.phone})\n\n🏡 Track Demo, Teacher History & Feedback (Auto-Synced):\n${portalUrl}\n\n💳 Official Online Tuition Fee Payment (Razorpay):\n${payUrl}`;
+const msg = `Hello ${l.name} ji,\n\n✅ *Tutor Assigned — Alenn Tuition Bureau (Varanasi)*\n• *Lead ID:* ${l.id}\n• *Assigned Tutor:* ${tut?.name || liveLeadView.assignedTutor || "Verified Specialist"}${tut?.verified ? " (🛡️ ID & Degree Verified)" : ""}\n${tut?.phone ? `• *Tutor Contact:* +91 ${cleanWaPhone(tut.phone)}\n` : ""}• *Subjects:* ${l.subjects}\n• *Demo Date & Time:* ${demoDate} (${demoTime})\n${classTiming ? `• *Regular Timing:* ${classTiming}\n` : ""}• *Your Coordinator:* ${coord.name} (+91 ${coord.phone})\n\n🏡 Track Demo, Teacher History & Feedback (Auto-Synced):\n${portalUrl}\n\n${waPhonePeLine_(l, buildParentPortalDeepLink(liveLeadView, true))}\n\n💳 Other option (Razorpay, official):\n${payUrl}`;
 return {
 phone: l.phone,
 msg,
@@ -10931,7 +11121,7 @@ const payUrl = getOfficialTuitionPaymentUrl(liveLeadView);
 const portalPayUrl = buildParentPortalDeepLink(liveLeadView, true);
 const upiId = OFFICIAL_PAYMENT_CONFIG.upiId || "8953969739@ptsbi";
 const upiAcc = OFFICIAL_PAYMENT_CONFIG.upiAccountName || "RAJNISH DHAR DWIVEDI";
-const msg = `Hello ${l.name} ji,\n\n💳 *Official Tuition Fee Payment — Alenn Tuition Bureau*\n• *Lead ID:* ${l.id}\n• *Tutor:* ${liveLeadView.assignedTutor || "Assigned Tutor"}\n• *Subjects:* ${l.subjects}\n${fee ? `• *Agreed Monthly Fee:* ₹${fee}\n` : ""}• *Assigned Coordinator:* ${coord.name} (+91 ${coord.phone})\n\n⚡ *Pay Online via Official Razorpay Checkout (GPay / PhonePe / Paytm / Cards):*\n${payUrl}\n\n📱 *Direct 0% Fee UPI ID:* ${upiId} (${upiAcc})\n\n🏡 *Or Pay & Track Receipts Inside Your Auto-Synced Parent Portal:*\n${portalPayUrl}\n\nPlease share the payment screenshot on WhatsApp for your official digital receipt.`;
+const msg = `Hello ${l.name} ji,\n\n💳 *Official Tuition Fee Payment — Alenn Tuition Bureau*\n• *Lead ID:* ${l.id}\n• *Tutor:* ${liveLeadView.assignedTutor || "Assigned Tutor"}\n• *Subjects:* ${l.subjects}\n${fee ? `• *Agreed Monthly Fee:* ₹${fee}\n` : ""}• *Assigned Coordinator:* ${coord.name} (+91 ${coord.phone})\n\n${waPhonePeLine_(l, portalPayUrl)}\n\n⚡ *Other option — Official Razorpay Checkout (GPay / PhonePe / Paytm / Cards):*\n${payUrl}\n\n📱 *Direct 0% Fee UPI ID:* ${upiId} (${upiAcc})\n\n🏡 *Or Pay & Track Receipts Inside Your Auto-Synced Parent Portal:*\n${portalPayUrl}\n\nPlease share the payment screenshot on WhatsApp for your official digital receipt.`;
 openWaChat(l.phone, msg);
 }
 function buildCoordinatorLeadWaPayload(overrideLeadId) {
@@ -10950,7 +11140,7 @@ const liveDemoDate = isFromModal ? (document.getElementById("lmDemoDate")?.value
 const liveDemoTime = isFromModal ? (document.getElementById("lmDemoTime")?.value || l.demoTime) : l.demoTime;
 const coord = getCoordinatorContact(staffName, { ...l, assignedStaff: staffName });
 const payUrl = getOfficialTuitionPaymentUrl(l);
-const msg = `🔔 *Coordinator Lead Alert — Alenn Tuition Bureau*\nHi ${coord.name}, a parent lead is assigned to you:\n• *Lead ID:* ${l.id}\n• *Parent:* ${l.name} (+91 ${cleanWaPhone(l.phone)})\n• *Class/Exam:* ${l.classExam} (${l.subjects})\n• *Area:* ${l.area}${l.address ? `\n• *Address:* ${l.address}` : ""}\n• *Status:* ${liveStatus}\n• *Assigned Tutor:* ${liveTutor || "Pending"}\n${liveDemoDate || liveDemoTime ? `• *Demo:* ${liveDemoDate || "TBD"} ${liveDemoTime || ""}\n` : ""}${l.parentDemoVerdict || l.parentFeedback ? `• *Parent Feedback:* ${l.parentDemoVerdict || ""} ${l.parentFeedback || ""}\n` : ""}• *Official Fee Link:* ${payUrl}\nPlease coordinate with the parent & update CRM.`;
+const msg = `🔔 *Coordinator Lead Alert — Alenn Tuition Bureau*\nHi ${coord.name}, a parent lead is assigned to you:\n• *Lead ID:* ${l.id}\n• *Parent:* ${l.name} (+91 ${cleanWaPhone(l.phone)})\n• *Class/Exam:* ${l.classExam} (${l.subjects})\n• *Area:* ${l.area}${l.address ? `\n• *Address:* ${l.address}` : ""}\n• *Status:* ${liveStatus}\n• *Assigned Tutor:* ${liveTutor || "Pending"}\n${liveDemoDate || liveDemoTime ? `• *Demo:* ${liveDemoDate || "TBD"} ${liveDemoTime || ""}\n` : ""}${l.parentDemoVerdict || l.parentFeedback ? `• *Parent Feedback:* ${l.parentDemoVerdict || ""} ${l.parentFeedback || ""}\n` : ""}🔒 Fee is taken only through the parent's official PhonePe / Razorpay link or the Parent Portal — never in a personal account. To send it, use "Send Official Fee Payment Link to Parent" in the CRM.\nPlease coordinate with the parent & update CRM.`;
 return {
 phone: coord.phone,
 msg,
@@ -12944,6 +13134,7 @@ function tutorDynamicPay(ev, anchor) {
   try { phone = cleanWaPhone((typeof activeSelfTutor !== "undefined" && activeSelfTutor && activeSelfTutor.phone) || ""); } catch (e) {}
   const run = function (ph) {
     const w = window.open("", "_blank");
+    try { ppWaitPage_(w); } catch (e) {}
     const go = function (u) { if (w) { w.location.href = u; } else { window.location.href = u; } };
     postToBackend({ action: "createPaymentLink", kind: "tutorReg", phone: ph })
       .then(function (r) {
@@ -12963,6 +13154,7 @@ function tutorPhonePePay(ev) {
   try { phone = cleanWaPhone((typeof activeSelfTutor !== "undefined" && activeSelfTutor && activeSelfTutor.phone) || (typeof lastSubmittedTutor !== "undefined" && lastSubmittedTutor && lastSubmittedTutor.phone) || ""); } catch (e) {}
   const run = function (ph) {
     const w = window.open("", "_blank");
+    try { ppWaitPage_(w); } catch (e) {}
     const go = function (u) { if (w) { w.location.href = u; } else { window.location.href = u; } };
     const fail = function (m) {
       if (w) { try { w.close(); } catch (e) {} }
@@ -13022,6 +13214,7 @@ function customPhonePePay(ev) {
     if (err) { $c("ppcErr").textContent = "⚠ " + err; return; }
     var btn = $c("ppcGo"); btn.disabled = true; btn.textContent = "⏳ Opening PhonePe…";
     var w = window.open("", "_blank");
+    try { ppWaitPage_(w); } catch (e) {}
     var fail = function (m) { if (w) { try { w.close(); } catch (e) {} } btn.disabled = false; btn.textContent = "Pay ₹" + amt.toLocaleString("en-IN") + " on PhonePe"; $c("ppcErr").textContent = m; };
     postToBackend({ action: "createPhonePeOrder", kind: "custom", data: { kind: "custom", purpose: purpose, amount: amt, phone: ph } }).then(function (r) {
       if (r && r.status === "ok" && r.dynamic && /^https:\/\//.test(r.url || "")) { close(); if (w) w.location.href = r.url; else window.location.href = r.url; return; }
@@ -13392,6 +13585,54 @@ document.addEventListener("toggle", function (e) {
 <script>
 /* 12 Dec 2026: hide the public footer while the Staff CRM is open (less scrolling for staff) */
 (function(){try{var v=document.getElementById("view-crm");if(!v)return;var f=function(){document.body.classList.toggle("crm-open",v.classList.contains("active"));};new MutationObserver(f).observe(v,{attributes:true,attributeFilter:["class"]});f();}catch(e){}})();
+</script>
+<script>
+/* 12 Dec 2026: the new tab no longer stays blank while the secure payment link is being made (5–10 seconds). */
+function ppWaitPage_(w) {
+  if (!w || !w.document) return;
+  w.document.open();
+  w.document.write('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Opening secure payment…</title>' +
+    '<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f5f3ff;color:#1e1b4b;text-align:center;padding:20px;box-sizing:border-box}' +
+    '.b{background:#fff;border-radius:18px;padding:26px 22px;max-width:360px;box-shadow:0 12px 30px rgba(95,37,159,.18)}.s{width:46px;height:46px;border-radius:50%;border:5px solid #ede9fe;border-top-color:#5f259f;margin:0 auto 14px;animation:r .8s linear infinite}' +
+    '@keyframes r{to{transform:rotate(360deg)}}h1{font-size:18px;margin:0 0 6px}p{font-size:14px;color:#475569;margin:4px 0;line-height:1.5}</style></head><body><div class="b"><div class="s"></div>' +
+    '<h1>Opening secure payment…</h1><p>Please wait 5–10 seconds. Do not close this page.</p><p>पेमेंट पेज खुल रहा है, कृपया 5–10 सेकंड रुकें।</p><p style="font-size:12px;margin-top:10px;">Alenn Tuition Bureau</p></div></body></html>');
+  w.document.close();
+}
+</script>
+<script>
+/* 12 Dec 2026: one payment link for every page — mytuitiontutor.com/#pay (chooser), #pay-reg (₹400 tutor registration), #pay-fee (fee / commission / other).
+   It only opens the existing, tested PhonePe forms. */
+function payChooser_() {
+  var old = document.getElementById("payChooserOv"); if (old) old.remove();
+  var ov = document.createElement("div"); ov.id = "payChooserOv";
+  ov.style.cssText = "position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:100000;display:flex;align-items:center;justify-content:center;padding:16px;font-family:inherit;";
+  var b = "display:block;width:100%;box-sizing:border-box;text-align:left;border:1.5px solid #ddd6fe;background:#faf5ff;border-radius:14px;padding:14px;margin:0 0 10px;cursor:pointer;font-family:inherit;color:#1e1b4b;";
+  ov.innerHTML = '<div style="background:#fff;border-radius:18px;max-width:390px;width:100%;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.35);">' +
+    '<div style="font-size:18px;font-weight:800;margin-bottom:2px;">🟣 Pay online via PhonePe</div>' +
+    '<div style="font-size:12.5px;color:#475569;margin-bottom:14px;">UPI, cards and NetBanking. Confirmed automatically — no screenshot needed.</div>' +
+    '<button type="button" id="pcReg" style="' + b + '"><b style="font-size:15px;">🎓 ₹400 Tutor Registration / Renewal</b><br><span style="font-size:12.5px;color:#475569;">For tutors joining Alenn Tuition Bureau</span></button>' +
+    '<button type="button" id="pcFee" style="' + b + '"><b style="font-size:15px;">📘 Tuition Fee, Commission or Other</b><br><span style="font-size:12.5px;color:#475569;">For parents and tutors — enter the amount</span></button>' +
+    '<div style="font-size:11.5px;color:#64748b;margin:4px 0 12px;">Paying from outside India? Please use the Razorpay option on our Online &amp; Global page.</div>' +
+    '<button type="button" id="pcClose" style="width:100%;padding:11px;border:1px solid #cbd5e1;background:#fff;border-radius:10px;font-size:14px;cursor:pointer;font-family:inherit;">Cancel</button></div>';
+  document.body.appendChild(ov);
+  var close = function () { ov.remove(); };
+  document.getElementById("pcClose").onclick = close;
+  ov.addEventListener("click", function (e) { if (e.target === ov) close(); });
+  document.getElementById("pcReg").onclick = function (e) { close(); try { tutorPhonePePay(e); } catch (x) {} };
+  document.getElementById("pcFee").onclick = function (e) { close(); try { customPhonePePay(e); } catch (x) {} };
+}
+(function () {
+  function route(ev) {
+    var h = String(location.hash || "").toLowerCase();
+    if (!ev && window.__payHash) { h = window.__payHash; window.__payHash = ""; } // first load: the page router may have changed the hash already
+    if (h !== "#pay" && h !== "#pay-reg" && h !== "#pay-fee") return;
+    setTimeout(function () {
+      try { if (h === "#pay-reg") tutorPhonePePay(); else if (h === "#pay-fee") customPhonePePay(); else payChooser_(); } catch (e) {}
+    }, 700);
+  }
+  window.addEventListener("hashchange", function (e) { route(e); });
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { route(); }); else route();
+})();
 </script>
 </body>
 </html>
