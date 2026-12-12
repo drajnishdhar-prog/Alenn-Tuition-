@@ -41,6 +41,53 @@ html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 <script>window.__pgT0=Date.now();function __botSig(){var v="",l=document.getElementsByName("xq_ref_9");for(var i=0;i<l.length;i++){if(l[i].value){v=l[i].value;break;}}return {xq_ref_9:v,elapsedMs:Date.now()-window.__pgT0};}</script>
+<!-- ab:style -->
+<style id="ab-brand">
+/* Same brand colours for every Book Demo / Call / WhatsApp button on every page */
+.ab-demo{background:#dc2626!important;background-image:none!important;color:#fff!important;border-color:#dc2626!important}
+.ab-demo:hover,.ab-demo:focus-visible{background:#b91c1c!important;border-color:#b91c1c!important}
+.ab-call{background:#1d4ed8!important;background-image:none!important;color:#fff!important;border-color:#1d4ed8!important}
+.ab-call:hover,.ab-call:focus-visible{background:#1e40af!important;border-color:#1e40af!important}
+.ab-wa{background:#15803d!important;background-image:none!important;color:#fff!important;border-color:#15803d!important}
+.ab-wa:hover,.ab-wa:focus-visible{background:#166534!important;border-color:#166534!important}
+.ab-demo.ab-ol{background:#fff!important;color:#b91c1c!important;border:1.5px solid #dc2626!important}
+.ab-demo.ab-ol:hover{background:#fef2f2!important}
+.ab-call.ab-ol{background:#fff!important;color:#1d4ed8!important;border:1.5px solid #1d4ed8!important}
+.ab-call.ab-ol:hover{background:#eff6ff!important}
+.ab-wa.ab-ol{background:#fff!important;color:#15803d!important;border:1.5px solid #15803d!important}
+.ab-wa.ab-ol:hover{background:#f0fdf4!important}
+/* Links to every page */
+.ab-sitenav{background:#f8fafc;border-top:1px solid #e2e8f0;padding:22px 14px 26px;font-family:inherit;color:#0f172a}
+.ab-sn-in{max-width:1100px;margin:0 auto}
+.ab-sitenav .ab-sn-title{font-size:1.05rem;font-weight:800;margin:0 0 12px;color:#0b2253}
+.ab-sitenav .ab-sn-group{margin:0 0 12px}
+.ab-sitenav .ab-sn-h{font-size:.74rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#64748b;margin:0 0 6px}
+.ab-sitenav .ab-sn-row{display:flex;flex-wrap:wrap;gap:6px}
+.ab-sitenav .ab-sn-chip{display:inline-block;padding:6px 11px;border-radius:999px;background:#fff;border:1px solid #cbd5e1;color:#1d4ed8;font-size:.82rem;font-weight:600;line-height:1.3;text-decoration:none}
+.ab-sitenav a.ab-sn-chip:hover{background:#eff6ff;border-color:#93c5fd;text-decoration:none}
+.ab-sitenav .ab-sn-cur{background:#0b2253;border-color:#0b2253;color:#fff}
+.ab-sitenav.ab-sn-inline{background:transparent;border:0;padding:4px 0 0}
+/* Short lists first, "show all" on tap (all text stays on the page) */
+.ab-more-hide{display:none!important}
+.ab-more-btn{display:block;margin:10px auto 0;padding:9px 16px;border-radius:999px;border:1.5px solid #1d4ed8;background:#fff;color:#1d4ed8;font-weight:700;font-size:.88rem;cursor:pointer;font-family:inherit}
+.ab-more-btn:hover{background:#eff6ff}
+</style>
+<!-- /ab:style -->
+<!-- ab:fold --><style id="ab-fold">
+.ab-fold{border-top:1px solid rgba(148,163,184,.3);margin-top:12px;padding-top:2px}
+.ab-fold>summary{cursor:pointer;list-style:none;font-weight:700;padding:9px 0;display:block;user-select:none}
+.ab-fold>summary::-webkit-details-marker{display:none}
+.ab-fold>summary::after{content:"\25BE";display:inline-block;margin-left:8px;transition:transform .2s}
+.ab-fold[open]>summary::after{transform:rotate(180deg)}
+.ab-fold>summary h4{display:inline;margin:0}
+.ab-fcol{border-top:0;margin-top:0}
+details.ab-sn-group{margin:0;border-bottom:1px solid #e2e8f0}
+details.ab-sn-group>summary.ab-sn-h{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:11px 2px;margin:0;font-size:.8rem;color:#0b2253}
+details.ab-sn-group>summary::-webkit-details-marker{display:none}
+details.ab-sn-group>summary.ab-sn-h::after{content:"+";font-size:1.15rem;font-weight:700;color:#1d4ed8;line-height:1}
+details.ab-sn-group[open]>summary.ab-sn-h::after{content:"\2212"}
+details.ab-sn-group>.ab-sn-row{padding:0 0 12px}
+</style><!-- /ab:fold -->
 </head>
 <body>
 
@@ -88,7 +135,7 @@ html{scroll-behavior:smooth}
     </nav>
 
     <div class="top-actions">
-      <button type="button" class="btn-demo-sm" onclick="openInquiryModal('Header Free Demo')">Free Demo</button>
+      <button type="button" class="btn-demo-sm ab-demo" onclick="openInquiryModal('Header Free Demo')">Free Demo</button>
       <button type="button" class="btn-menu" onclick="toggleDrawer(true)" aria-label="Open Navigation Menu">☰</button>
     </div>
   </div>
@@ -119,7 +166,7 @@ html{scroll-behavior:smooth}
     <button type="button" class="drawer-item" onclick="jumpFromDrawer('faqSection')">❓ Detailed Parent &amp; Tutor FAQs</button>
     <button type="button" class="drawer-item" onclick="jumpFromDrawer('officeSection')">📍 Office Location &amp; Google Reviews</button>
     <button type="button" class="drawer-item crm-item" onclick="toggleDrawer(false); openCrmModal()">🔐 Staff CRM &amp; Main Site Portals</button>
-    <a class="drawer-item" href="index.html">🌐 Go to Main Website (mytuitiontutor.com)</a>
+    <a class="drawer-item" href="/">🌐 Go to Main Website (mytuitiontutor.com)</a>
     <a class="drawer-item" href="varanasi-tuition-bureau.html">🏛️ Open Varanasi Tuition Bureau Page</a>
     <a class="drawer-item" href="tel:+919919666650" style="background:var(--primary-soft);color:var(--primary-dark);border-color:var(--primary-border);">📞 Call Now: +91 99196 66650</a>
   </aside>
@@ -131,7 +178,7 @@ html{scroll-behavior:smooth}
   <div class="portal-strip">
     <span>📍 <b>Varanasi Interactive Tuition Portal</b> • Instant Area Search, Subject Guide &amp; Fee Estimator</span>
     <div class="portal-strip-links">
-      <a class="strip-pill" href="index.html">🏠 Main Website</a>
+      <a class="strip-pill" href="/">🏠 Main Website</a>
       <a class="strip-pill" href="varanasi-tuition-bureau.html">🏛️ Tuition Bureau</a>
       <a class="strip-pill strip-contact" href="tel:+919919666650">📞 +91 99196 66650</a>
       <a class="strip-pill strip-contact" href="https://wa.me/919919991185" target="_blank" rel="noopener">💬 WhatsApp +91 99199 91185</a>
@@ -148,7 +195,7 @@ html{scroll-behavior:smooth}
     <p>Search your exact Varanasi locality, explore cleanly organized subjects (Nursery–12, NEET UG, IIT-JEE, UPSC, 1D/2D Competitive Exams &amp; French), calculate monthly tuition fees instantly, and book a <b>Free First Demo</b> with a verified Male or Female tutor.</p>
 
     <div class="grid-2 grid-2-stack" style="margin-bottom:16px;">
-      <button type="button" class="btn btn-accent" onclick="openInquiryModal('Hero 100% Free Demo')">🚀 Book Free First Demo</button>
+      <button type="button" class="btn btn-accent ab-demo" onclick="openInquiryModal('Hero 100% Free Demo')">🚀 Book Free First Demo</button>
       <button type="button" class="btn btn-primary" onclick="scrollToId('subjectsSection')">🎯 Explore All Subjects &amp; Exams</button>
       <button type="button" class="btn btn-ghost" onclick="scrollToId('neetSection')">🩺 NEET UG &amp; IIT-JEE 1-on-1 Tracks</button>
       <button type="button" class="btn btn-ghost" onclick="scrollToId('tutorSection')">🎓 Register as Verified Tutor</button>
@@ -203,7 +250,7 @@ html{scroll-behavior:smooth}
             <span class="stag">All Subjects</span><span class="stag">English &amp; Phonics</span><span class="stag">Maths Basics</span><span class="stag">Hindi &amp; EVS</span><span class="stag">CBSE / ICSE / IB</span>
           </div>
         </div>
-        <button type="button" class="btn btn-outline" onclick="openInquiryModal('Pre-Primary / Primary (Nursery to Class 5)')">Book Free Primary Demo →</button>
+        <button type="button" class="btn btn-outline ab-demo ab-ol" onclick="openInquiryModal('Pre-Primary / Primary (Nursery to Class 5)')">Book Free Primary Demo →</button>
       </article>
 
       <!-- 2. Middle School -->
@@ -216,7 +263,7 @@ html{scroll-behavior:smooth}
             <span class="stag">Maths &amp; Science</span><span class="stag">SST &amp; English</span><span class="stag">Sanskrit / French</span><span class="stag">Olympiads &amp; CHS</span>
           </div>
         </div>
-        <button type="button" class="btn btn-outline" onclick="openInquiryModal('Class 6 to 8 (Middle School)')">Book Free Class 6–8 Demo →</button>
+        <button type="button" class="btn btn-outline ab-demo ab-ol" onclick="openInquiryModal('Class 6 to 8 (Middle School)')">Book Free Class 6–8 Demo →</button>
       </article>
 
       <!-- 3. High School Boards -->
@@ -229,7 +276,7 @@ html{scroll-behavior:smooth}
             <span class="stag">CBSE</span><span class="stag">ICSE</span><span class="stag">UP Board</span><span class="stag">IB / IGCSE</span><span class="stag">Maths, Science, SST</span>
           </div>
         </div>
-        <button type="button" class="btn btn-outline" onclick="openInquiryModal('Class 9 & 10 (Board Prep)')">Book Free Board Demo →</button>
+        <button type="button" class="btn btn-outline ab-demo ab-ol" onclick="openInquiryModal('Class 9 & 10 (Board Prep)')">Book Free Board Demo →</button>
       </article>
 
       <!-- 4. Class 11-12 Science, Commerce & Humanities -->
@@ -242,7 +289,7 @@ html{scroll-behavior:smooth}
             <span class="stag">PCM / PCB</span><span class="stag">Accountancy &amp; Eco</span><span class="stag">Psychology &amp; History</span><span class="stag">CBSE / ISC / UP</span>
           </div>
         </div>
-        <button type="button" class="btn btn-outline" onclick="openInquiryModal('Class 11–12 (Science / Commerce / Humanities)')">Book Free Class 11–12 Demo →</button>
+        <button type="button" class="btn btn-outline ab-demo ab-ol" onclick="openInquiryModal('Class 11–12 (Science / Commerce / Humanities)')">Book Free Class 11–12 Demo →</button>
       </article>
 
       <!-- 5. NEET UG -->
@@ -256,7 +303,7 @@ html{scroll-behavior:smooth}
           </div>
         </div>
         <div class="grid-2">
-          <button type="button" class="btn btn-primary" onclick="openInquiryModal('NEET UG (Class 11 / 12 / Dropper)')">Free NEET Demo</button>
+          <button type="button" class="btn btn-primary ab-demo" onclick="openInquiryModal('NEET UG (Class 11 / 12 / Dropper)')">Free NEET Demo</button>
           <button type="button" class="btn btn-outline" onclick="scrollToId('neetSection')">Full Syllabus →</button>
         </div>
       </article>
@@ -272,7 +319,7 @@ html{scroll-behavior:smooth}
           </div>
         </div>
         <div class="grid-2">
-          <button type="button" class="btn btn-primary" onclick="openInquiryModal('IIT-JEE Mains & Adv (11 / 12 / Dropper)')">Free JEE Demo</button>
+          <button type="button" class="btn btn-primary ab-demo" onclick="openInquiryModal('IIT-JEE Mains & Adv (11 / 12 / Dropper)')">Free JEE Demo</button>
           <button type="button" class="btn btn-outline" onclick="scrollToId('jeeSection')">Full Syllabus →</button>
         </div>
       </article>
@@ -287,7 +334,7 @@ html{scroll-behavior:smooth}
             <span class="stag">UPSC Prelims &amp; Mains</span><span class="stag">UPPCS / RO-ARO</span><span class="stag">CSAT &amp; Answer Writing</span><span class="stag">History / Polity / Geo / PSIR</span>
           </div>
         </div>
-        <button type="button" class="btn btn-navy" onclick="openInquiryModal('UPSC CSE / UPPCS Personal Mentorship')">Book Free UPSC Mentor Demo →</button>
+        <button type="button" class="btn btn-navy ab-demo" onclick="openInquiryModal('UPSC CSE / UPPCS Personal Mentorship')">Book Free UPSC Mentor Demo →</button>
       </article>
 
       <!-- 8. 1D/2D Competitive & University Entrances -->
@@ -300,7 +347,7 @@ html{scroll-behavior:smooth}
             <span class="stag">SSC / Bank / Railway</span><span class="stag">CUET UG</span><span class="stag">NDA &amp; CLAT</span><span class="stag">TET / CTET / Police</span><span class="stag">BHU CHS</span>
           </div>
         </div>
-        <button type="button" class="btn btn-accent" onclick="openInquiryModal('1D/2D Competitive / CUET / NDA / CHS')">Book Free Exam Tutor Demo →</button>
+        <button type="button" class="btn btn-accent ab-demo" onclick="openInquiryModal('1D/2D Competitive / CUET / NDA / CHS')">Book Free Exam Tutor Demo →</button>
       </article>
 
       <!-- 9. French & Foreign Languages -->
@@ -313,7 +360,7 @@ html{scroll-behavior:smooth}
             <span class="stag">School French (6–12)</span><span class="stag">DELF A1–B2</span><span class="stag">Spoken English</span><span class="stag">German &amp; Sanskrit</span>
           </div>
         </div>
-        <button type="button" class="btn btn-primary" onclick="openInquiryModal('French / Foreign Language / Spoken English')">Book Free Language Demo →</button>
+        <button type="button" class="btn btn-primary ab-demo" onclick="openInquiryModal('French / Foreign Language / Spoken English')">Book Free Language Demo →</button>
       </article>
 
       <!-- 10. Commerce -->
@@ -326,7 +373,7 @@ html{scroll-behavior:smooth}
             <span class="stag">Accountancy</span><span class="stag">Economics</span><span class="stag">Business Studies</span><span class="stag">CUET Commerce</span><span class="stag">CA Foundation</span>
           </div>
         </div>
-        <button type="button" class="btn btn-outline" onclick="openInquiryModal('Commerce (Class 11–12 / B.Com / CA Foundation)')">Book Free Commerce Demo →</button>
+        <button type="button" class="btn btn-outline ab-demo ab-ol" onclick="openInquiryModal('Commerce (Class 11–12 / B.Com / CA Foundation)')">Book Free Commerce Demo →</button>
       </article>
 
       <!-- 11. More Languages -->
@@ -339,7 +386,7 @@ html{scroll-behavior:smooth}
             <span class="stag">German A1–B2</span><span class="stag">Mandarin HSK</span><span class="stag">Spanish DELE</span><span class="stag">Japanese JLPT</span>
           </div>
         </div>
-        <button type="button" class="btn btn-primary" onclick="openInquiryModal('German / Mandarin / Spanish / Japanese')">Book Free Global Language Demo →</button>
+        <button type="button" class="btn btn-primary ab-demo" onclick="openInquiryModal('German / Mandarin / Spanish / Japanese')">Book Free Global Language Demo →</button>
       </article>
 
       <!-- 12. Dance & Activities -->
@@ -458,7 +505,7 @@ html{scroll-behavior:smooth}
           <strong id="estRangeText" style="font-size:26px;display:block;margin:3px 0;">₹4,500 – ₹7,200 / month</strong>
           <span id="estNoteText" style="font-size:12.5px;color:#e2e8f0;">Includes Free First Demo • Exact fee confirmed after tutor match based on exact locality &amp; experience.</span>
         </div>
-        <button type="button" class="btn btn-accent btn-sm" style="padding:12px 20px;font-size:14px;" onclick="bookFromEstimator()">🚀 Lock This &amp; Book Free Demo</button>
+        <button type="button" class="btn btn-accent btn-sm ab-demo" style="padding:12px 20px;font-size:14px;" onclick="bookFromEstimator()">🚀 Lock This &amp; Book Free Demo</button>
       </div>
     </div>
   </section>
@@ -490,8 +537,8 @@ html{scroll-behavior:smooth}
         </div>
       </div>
       <div class="grid-2 grid-2-stack">
-        <button type="button" class="btn btn-primary" onclick="openInquiryModal('NEET UG (Class 11 / 12 / Dropper)')">🩺 Book Free NEET UG Demo</button>
-        <a class="btn btn-green" href="https://wa.me/919919991185?text=Hello%20Alenn%20Tuition%20Bureau,%20I%20need%20a%201-on-1%20NEET%20UG%20home%20tutor%20in%20Varanasi." target="_blank" rel="noopener">💬 WhatsApp NEET Coordinator</a>
+        <button type="button" class="btn btn-primary ab-demo" onclick="openInquiryModal('NEET UG (Class 11 / 12 / Dropper)')">🩺 Book Free NEET UG Demo</button>
+        <a class="btn btn-green ab-wa" href="https://wa.me/919919991185?text=Hello%20Alenn%20Tuition%20Bureau,%20I%20need%20a%201-on-1%20NEET%20UG%20home%20tutor%20in%20Varanasi." target="_blank" rel="noopener">💬 WhatsApp NEET Coordinator</a>
       </div>
     </div>
   </section>
@@ -528,8 +575,8 @@ html{scroll-behavior:smooth}
         </table>
       </div>
       <div class="grid-2 grid-2-stack">
-        <button type="button" class="btn btn-primary" onclick="openInquiryModal('IIT-JEE Mains & Adv (11 / 12 / Dropper)')">⚡ Book Free IIT-JEE Demo</button>
-        <a class="btn btn-outline" href="tel:+919919666650">📞 Call +91 99196 66650</a>
+        <button type="button" class="btn btn-primary ab-demo" onclick="openInquiryModal('IIT-JEE Mains & Adv (11 / 12 / Dropper)')">⚡ Book Free IIT-JEE Demo</button>
+        <a class="btn btn-outline ab-call ab-ol" href="tel:+919919666650">📞 Call +91 99196 66650</a>
       </div>
     </div>
   </section>
@@ -941,7 +988,7 @@ html{scroll-behavior:smooth}
         </div>
         <div class="grid-2 grid-2-stack">
           <a class="btn btn-navy" href="https://share.google/z2l7px6tb2f9FLRxZ" target="_blank" rel="noopener">⭐ Google Reviews</a>
-          <button type="button" class="btn btn-primary" onclick="openInquiryModal('Testimonials Free Demo')">🚀 Book Free Demo</button>
+          <button type="button" class="btn btn-primary ab-demo" onclick="openInquiryModal('Testimonials Free Demo')">🚀 Book Free Demo</button>
         </div>
       </div>
     </div>
@@ -970,7 +1017,7 @@ html{scroll-behavior:smooth}
               <li><b>Free Demo Class:</b> Observe whether the tutor explains fundamentals clearly and checks your child's understanding rather than just dictating notes.</li>
               <li><b>Monthly Testing System:</b> Demand weekly mini-tests and monthly parent feedback so marks actually improve before pre-boards.</li>
             </ul>
-            <button type="button" class="btn btn-primary btn-sm" onclick="openInquiryModal('Blog: Verified Home Tutor Checklist')">Book a Verified Free Demo →</button>
+            <button type="button" class="btn btn-primary btn-sm ab-demo" onclick="openInquiryModal('Blog: Verified Home Tutor Checklist')">Book a Verified Free Demo →</button>
           </div>
         </div>
         <button type="button" class="btn btn-outline btn-sm" onclick="toggleBlog('blog-1', this)">Read Full Guide ↓</button>
@@ -989,7 +1036,7 @@ html{scroll-behavior:smooth}
               <li><b>Physics Error Log:</b> Solving 30 timed numericals daily with an expert who spots conceptual gaps immediately cuts negative marking in half.</li>
               <li><b>Chemistry Speed:</b> Mastering NCERT Inorganic tables and Organic reagent roadmaps lets students finish Chemistry in under 40 minutes on exam day.</li>
             </ul>
-            <button type="button" class="btn btn-primary btn-sm" onclick="openInquiryModal('Blog: NEET UG 650+ 1-on-1 Mentor')">Book Free NEET UG Demo →</button>
+            <button type="button" class="btn btn-primary btn-sm ab-demo" onclick="openInquiryModal('Blog: NEET UG 650+ 1-on-1 Mentor')">Book Free NEET UG Demo →</button>
           </div>
         </div>
         <button type="button" class="btn btn-outline btn-sm" onclick="toggleBlog('blog-2', this)">Read Full Guide ↓</button>
@@ -1008,7 +1055,7 @@ html{scroll-behavior:smooth}
               <li><b>Dual-Sync Weekly Rhythm:</b> Spend Mon–Thu aligning NCERT Class 12 derivations + JEE Mains PYQs, and Fri–Sat systematically clearing one Class 11 backlog chapter per week.</li>
               <li><b>Timed CBT Practice:</b> Review every wrong mock-test question with your 1-on-1 mentor within 24 hours.</li>
             </ul>
-            <button type="button" class="btn btn-primary btn-sm" onclick="openInquiryModal('Blog: IIT-JEE Backlog Rescue')">Book Free IIT-JEE Demo →</button>
+            <button type="button" class="btn btn-primary btn-sm ab-demo" onclick="openInquiryModal('Blog: IIT-JEE Backlog Rescue')">Book Free IIT-JEE Demo →</button>
           </div>
         </div>
         <button type="button" class="btn btn-outline btn-sm" onclick="toggleBlog('blog-3', this)">Read Full Guide ↓</button>
@@ -1027,7 +1074,7 @@ html{scroll-behavior:smooth}
               <li><b>Competency &amp; Case-Based Drills:</b> Weekly timed writing practice builds speed so students finish 3-hour papers with 15 minutes left for revision.</li>
               <li><b>Humanities &amp; French Edge:</b> Subject specialists in Psychology, History, Political Science, and French lift overall board percentage dramatically.</li>
             </ul>
-            <button type="button" class="btn btn-primary btn-sm" onclick="openInquiryModal('Blog: Board Exam 95%+ Plan')">Book Free Board Tutor Demo →</button>
+            <button type="button" class="btn btn-primary btn-sm ab-demo" onclick="openInquiryModal('Blog: Board Exam 95%+ Plan')">Book Free Board Tutor Demo →</button>
           </div>
         </div>
         <button type="button" class="btn btn-outline btn-sm" onclick="toggleBlog('blog-4', this)">Read Full Guide ↓</button>
@@ -1046,7 +1093,7 @@ html{scroll-behavior:smooth}
               <li><b>1D/2D Exams (SSC, Bank, Railway, Police, TET):</b> Speed-accuracy training in Quant, Reasoning, and English with weekly mock-score tracking.</li>
               <li><b>CUET UG &amp; NDA:</b> Focused Class 12 NCERT domain + General Test practice tailored for BHU, DU, and UPSC NDA admissions.</li>
             </ul>
-            <button type="button" class="btn btn-navy btn-sm" onclick="openInquiryModal('Blog: UPSC / 1D-2D Competitive Mentor')">Book Free Exam Mentor Demo →</button>
+            <button type="button" class="btn btn-navy btn-sm ab-demo" onclick="openInquiryModal('Blog: UPSC / 1D-2D Competitive Mentor')">Book Free Exam Mentor Demo →</button>
           </div>
         </div>
         <button type="button" class="btn btn-outline btn-sm" onclick="toggleBlog('blog-5', this)">Read Full Guide ↓</button>
@@ -1067,7 +1114,7 @@ html{scroll-behavior:smooth}
 <li><b>Take the free demo:</b> the coordinator fixes the date and time. After the demo, tell us whether you want to continue or change the tutor.</li>
 <li><b>Pay safely:</b> use Razorpay or zero-fee UPI from the Payment Hub. A digital receipt follows on WhatsApp once the payment is confirmed.</li>
 </ol>
-<button type="button" class="btn btn-primary btn-sm" onclick="openInquiryModal('Blog: How to Book a Tutor')">Start My Free Demo Request →</button>
+<button type="button" class="btn btn-primary btn-sm ab-demo" onclick="openInquiryModal('Blog: How to Book a Tutor')">Start My Free Demo Request →</button>
           </div>
         </div>
         <button type="button" class="btn btn-outline btn-sm" onclick="toggleBlog('blog-6', this)">Read Full Guide ↓</button>
@@ -1322,7 +1369,7 @@ html{scroll-behavior:smooth}
 
           <div class="grid-2 grid-2-stack">
             <button type="submit" class="btn btn-primary">🚀 Submit Tutor Application &amp; Open Next Steps</button>
-            <a class="btn btn-outline" href="index.html#tutor">Open Full Main-Site Tutor Portal →</a>
+            <a class="btn btn-outline" href="/#tutor-registration">Open Full Main-Site Tutor Portal →</a>
           </div>
         </form>
       </div>
@@ -1444,7 +1491,7 @@ html{scroll-behavior:smooth}
       </div>
 
       <div style="margin-top:16px;">
-        <a class="btn btn-green" href="https://wa.me/919919991185?text=Hello%20Alenn%20Tuition%20Bureau,%20I%20am%20sharing%20my%20payment%20screenshot%20for%20official%20digital%20receipt." target="_blank" rel="noopener">💬 Send Payment Screenshot on WhatsApp (+91 99199 91185)</a>
+        <a class="btn btn-green ab-wa" href="https://wa.me/919919991185?text=Hello%20Alenn%20Tuition%20Bureau,%20I%20am%20sharing%20my%20payment%20screenshot%20for%20official%20digital%20receipt." target="_blank" rel="noopener">💬 Send Payment Screenshot on WhatsApp (+91 99199 91185)</a>
       </div>
     </div>
   </section>
@@ -1478,7 +1525,7 @@ html{scroll-behavior:smooth}
 
       <h3 style="margin-bottom:14px;color:var(--navy);font-size:22px;">❓ Detailed Frequently Asked Questions — Varanasi Home Tuition</h3>
 
-      <details class="faq-item" open>
+      <details class="faq-item">
         <summary>Is the first trial demo class really free?</summary>
         <p class="faq-ans">Yes. Every parent and student in Varanasi gets <b>1 free trial demo class (45–60 min)</b> at home or online. If you don't continue and tell us the same day, you pay nothing; if you continue, the demo counts as your first regular paid class. You evaluate the tutor's subject command and teaching style firsthand before deciding.</p>
       </details>
@@ -1559,8 +1606,8 @@ html{scroll-behavior:smooth}
       </details>
 
       <div class="grid-2 grid-2-stack" style="margin-top:18px;">
-        <button type="button" class="btn btn-primary" onclick="openInquiryModal('FAQ CTA Free Demo')">🚀 Book Your Free Demo Class</button>
-        <a class="btn btn-green" href="https://wa.me/919919991185?text=Hello%20Alenn%20Tuition%20Bureau,%20I%20have%20a%20question%20about%20home%20tuition%20in%20Varanasi." target="_blank" rel="noopener">💬 Ask a Coordinator on WhatsApp</a>
+        <button type="button" class="btn btn-primary ab-demo" onclick="openInquiryModal('FAQ CTA Free Demo')">🚀 Book Your Free Demo Class</button>
+        <a class="btn btn-green ab-wa" href="https://wa.me/919919991185?text=Hello%20Alenn%20Tuition%20Bureau,%20I%20have%20a%20question%20about%20home%20tuition%20in%20Varanasi." target="_blank" rel="noopener">💬 Ask a Coordinator on WhatsApp</a>
       </div>
     </div>
   </section>
@@ -1568,12 +1615,15 @@ html{scroll-behavior:smooth}
 </main>
 
 <!-- ==================== FOOTER ==================== -->
+<!-- ab:sitenav -->
+<nav class="ab-sitenav" aria-label="All Alenn Tuition Bureau pages"><div class="ab-sn-in"><p class="ab-sn-title">Explore Alenn Tuition Bureau</p><details class="ab-sn-group" data-ab-desk><summary class="ab-sn-h">Varanasi home tuition</summary><div class="ab-sn-row"><a class="ab-sn-chip" href="/">Home — Book Free Demo</a><a class="ab-sn-chip" href="/varanasi-tuition-bureau.html">Varanasi Tuition Bureau</a><span class="ab-sn-chip ab-sn-cur" aria-current="page">Varanasi Tuition Portal</span><a class="ab-sn-chip" href="/board-exam-tuition-varanasi.html">Class 10 &amp; 12 Board Exam Tuition</a><a class="ab-sn-chip" href="/free-demo-policy.html">Free Demo Policy</a></div></details><details class="ab-sn-group" data-ab-desk><summary class="ab-sn-h">Home tutors by area</summary><div class="ab-sn-row"><a class="ab-sn-chip" href="/home-tutor-lanka-varanasi.html">Lanka &amp; BHU</a><a class="ab-sn-chip" href="/home-tutors-in-durgakund.html">Durgakund &amp; Kabir Nagar</a><a class="ab-sn-chip" href="/home-tutors-in-bhelupur.html">Bhelupur, Sonarpura &amp; Shivala</a><a class="ab-sn-chip" href="/home-tutors-in-sigra.html">Sigra &amp; Mahmoorganj</a><a class="ab-sn-chip" href="/home-tutors-in-dlw-chitaipur.html">DLW / BLW &amp; Chitaipur</a><a class="ab-sn-chip" href="/home-tutors-in-susuwahi-akhari.html">Susuwahi &amp; Akhari Bypass</a><a class="ab-sn-chip" href="/home-tutors-in-shivpur-cantt.html">Shivpur, Bhojubir &amp; Cantt</a><a class="ab-sn-chip" href="/home-tutors-in-pandeypur-sarnath.html">Pandeypur, Paharia &amp; Sarnath</a><a class="ab-sn-chip" href="/home-tutors-in-ramnagar-padao.html">Ramnagar, Padao &amp; Kazzakpura</a></div></details><details class="ab-sn-group" data-ab-desk><summary class="ab-sn-h">Online tuition</summary><div class="ab-sn-row"><a class="ab-sn-chip" href="/online-global-tuition.html">Online &amp; Global Tuition</a><a class="ab-sn-chip" href="/pan-india-tuition.html">Online Tuition Across India</a><a class="ab-sn-chip" href="/international-nri-tuition.html">NRI &amp; International Tuition</a></div></details><details class="ab-sn-group" data-ab-desk><summary class="ab-sn-h">Parents &amp; tutors</summary><div class="ab-sn-row"><a class="ab-sn-chip" href="/#parent-portal">Parent Portal (track your demo)</a><a class="ab-sn-chip" href="/#tutor-registration">Tutor Registration</a></div></details></div></nav>
+<!-- /ab:sitenav -->
 <footer>
   <strong style="font-size:18px;color:#fff;">Alenn Tuition Bureau — Varanasi Tuition Portal</strong>
   <p style="margin-top:6px;font-size:13px;color:#94a3b8;">Nirala Nagar, Shivpurawa, Mahmoorganj, Varanasi, Uttar Pradesh 221010 • Open Daily 7:00 AM – 9:30 PM</p>
 
-  <div class="foot-links">
-    <a href="index.html">Main Website</a>
+  <details class="ab-fold" data-ab-fold data-ab-desk><summary>Quick links</summary><div class="foot-links">
+    <a href="/">Main Website</a>
     <a href="varanasi-tuition-bureau.html">Varanasi Tuition Bureau</a>
     <a href="home-tutor-lanka-varanasi.html">Home Tutors in Lanka</a>
     <a href="free-demo-policy.html">Free Demo Policy</a>
@@ -1586,7 +1636,7 @@ html{scroll-behavior:smooth}
     <a href="#paymentHub" onclick="scrollToId('paymentHub'); return false;">Payments</a>
     <a href="#faqSection" onclick="scrollToId('faqSection'); return false;">FAQs</a>
     <a href="#crmModal" onclick="openCrmModal(); return false;">Staff CRM</a>
-  </div>
+  </div></details>
 
   <p style="font-size:13px;margin-top:10px;">
     📞 Call: <a href="tel:+919919666650">+91 99196 66650</a> •
@@ -1604,9 +1654,9 @@ html{scroll-behavior:smooth}
 
 <!-- ==================== STICKY BOTTOM ACTION BAR ==================== -->
 <div class="bottom-bar" role="region" aria-label="Quick Contact Actions">
-  <a class="bb-btn bb-call" href="tel:+919919666650">📞 Call</a>
-  <a class="bb-btn bb-wa" href="https://wa.me/919919991185?text=Hello%20Alenn%20Tuition%20Bureau,%20I%20want%20to%20book%20a%20100%25%20Free%20Demo%20home%20tutor%20in%20Varanasi." target="_blank" rel="noopener">💬 WhatsApp</a>
-  <button type="button" class="bb-btn bb-demo" onclick="openInquiryModal('Sticky Bottom Free Demo')">🚀 Free Demo</button>
+  <a class="bb-btn bb-call ab-call" href="tel:+919919666650">📞 Call</a>
+  <a class="bb-btn bb-wa ab-wa" href="https://wa.me/919919991185?text=Hello%20Alenn%20Tuition%20Bureau,%20I%20want%20to%20book%20a%20100%25%20Free%20Demo%20home%20tutor%20in%20Varanasi." target="_blank" rel="noopener">💬 WhatsApp</a>
+  <button type="button" class="bb-btn bb-demo ab-demo" onclick="openInquiryModal('Sticky Bottom Free Demo')">🚀 Free Demo</button>
 </div>
 
 <!-- ==================== MODAL: HIGHLIGHTED FREE DEMO INQUIRY FORM ==================== -->
@@ -1778,8 +1828,8 @@ html{scroll-behavior:smooth}
       <p style="font-size:14px;color:var(--muted);margin-bottom:14px;">Tap WhatsApp below to send your pre-filled inquiry directly to our Varanasi Coordinator for fastest 24–48 hr verified tutor matching.</p>
       <div id="inqSummaryCard" style="text-align:left;background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:14px;font-size:13.5px;margin-bottom:14px;line-height:1.65;"></div>
       <div class="grid-2 grid-2-stack" style="margin-bottom:12px;">
-        <a id="inqWaFinalBtn" class="btn btn-green" href="#" target="_blank" rel="noopener">💬 Send on WhatsApp Now</a>
-        <a class="btn btn-primary" href="tel:+919919666650">📞 Call +91 99196 66650</a>
+        <a id="inqWaFinalBtn" class="btn btn-green ab-wa" href="#" target="_blank" rel="noopener">💬 Send on WhatsApp Now</a>
+        <a class="btn btn-primary ab-call" href="tel:+919919666650">📞 Call +91 99196 66650</a>
       </div>
       <button type="button" class="btn btn-outline btn-sm" onclick="resetInquiryModal()">Submit Another Inquiry</button>
     </div>
@@ -1798,10 +1848,10 @@ html{scroll-behavior:smooth}
     </div>
     <p style="font-size:14px;color:var(--muted);margin-bottom:16px;">Access the live Coordinator / Director CRM, Parent Portal, or Tutor Portal directly on the main Alenn Tuition Bureau platform:</p>
     <div style="display:flex;flex-direction:column;gap:10px;">
-      <a class="btn btn-navy" href="./index.html#staff-crm">🔐 Open Staff &amp; Director CRM Portal (Main Site)</a>
-      <a class="btn btn-primary" href="index.html">🏠 Open Main Website (mytuitiontutor.com)</a>
+      <a class="btn btn-navy" href="/#staff-crm">🔐 Open Staff &amp; Director CRM Portal (Main Site)</a>
+      <a class="btn btn-primary" href="/">🏠 Open Main Website (mytuitiontutor.com)</a>
       <a class="btn btn-outline" href="varanasi-tuition-bureau.html">🏛️ Open Varanasi Tuition Bureau Page</a>
-      <a class="btn btn-green" href="https://wa.me/919919991185?text=Hello%20Coordinator,%20I%20need%20portal%20support." target="_blank" rel="noopener">💬 Contact Coordinator Desk (+91 99199 91185)</a>
+      <a class="btn btn-green ab-wa" href="https://wa.me/919919991185?text=Hello%20Coordinator,%20I%20need%20portal%20support." target="_blank" rel="noopener">💬 Contact Coordinator Desk (+91 99199 91185)</a>
     </div>
   </div>
 </div>
@@ -2541,5 +2591,44 @@ loadMap();
   document.addEventListener("reset", function () { setTimeout(prefill, 0); }, true);
 })();
 </script>
+<!-- ab:script -->
+<script>
+/* Show the first questions / colonies and hide the rest behind one "Show all" button. Text stays in the page. */
+(function(){
+  function addMore(list,keep,label){
+    if(list.length<=keep+1)return;
+    var hidden=list.slice(keep);
+    hidden.forEach(function(el){el.classList.add("ab-more-hide");});
+    var b=document.createElement("button");b.type="button";b.className="ab-more-btn";
+    b.textContent=label.replace("{n}",list.length);
+    b.setAttribute("aria-expanded","false");
+    b.addEventListener("click",function(){hidden.forEach(function(el){el.classList.remove("ab-more-hide");});b.parentNode&&b.parentNode.removeChild(b);});
+    var last=list[keep-1];last.parentNode.insertBefore(b,list[list.length-1].nextSibling);
+  }
+  function run(){
+    try{
+      if(document.body.getAttribute("data-ab-faq")!=="off"){
+        var parents=[];
+        document.querySelectorAll("details.faq-item, section details, .faq-item").forEach(function(d){
+          if(d.closest("footer, nav, form, .ab-sitenav, [id^='view-crm'], [id^='view-policy']"))return;
+          var p=d.parentNode; if(parents.indexOf(p)<0)parents.push(p);
+        });
+        parents.forEach(function(p){
+          var items=[].filter.call(p.children,function(c){return c.tagName==="DETAILS"||(c.classList&&c.classList.contains("faq-item"));});
+          if(items.length>8)addMore(items,6,"Show all {n} questions / सभी सवाल देखें");
+        });
+      }
+      document.querySelectorAll(".chip-wrap").forEach(function(w){
+        var kids=[].slice.call(w.children);
+        if(kids.length>14&&kids.every(function(k){return /selectColony/.test(k.getAttribute("onclick")||"");}))addMore(kids,12,"Show all {n} colonies / सभी कॉलोनी देखें");
+      });
+      if(location.hash){var t=document.getElementById(location.hash.slice(1));if(t&&t.classList.contains("ab-more-hide")){document.querySelectorAll(".ab-more-btn").forEach(function(b){b.click();});}}
+    }catch(e){}
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
+})();
+</script>
+<!-- /ab:script -->
+<!-- ab:fold --><script>(function(){try{if(window.matchMedia&&window.matchMedia("(min-width:900px)").matches){document.querySelectorAll("details[data-ab-desk]").forEach(function(d){d.open=true;});}}catch(e){}})();</script><!-- /ab:fold -->
 </body>
 </html>

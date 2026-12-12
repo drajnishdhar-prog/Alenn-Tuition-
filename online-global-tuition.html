@@ -1394,6 +1394,53 @@
     }
   </style>
   <script>window.__pgT0=Date.now();</script>
+<!-- ab:style -->
+<style id="ab-brand">
+/* Same brand colours for every Book Demo / Call / WhatsApp button on every page */
+.ab-demo{background:#dc2626!important;background-image:none!important;color:#fff!important;border-color:#dc2626!important}
+.ab-demo:hover,.ab-demo:focus-visible{background:#b91c1c!important;border-color:#b91c1c!important}
+.ab-call{background:#1d4ed8!important;background-image:none!important;color:#fff!important;border-color:#1d4ed8!important}
+.ab-call:hover,.ab-call:focus-visible{background:#1e40af!important;border-color:#1e40af!important}
+.ab-wa{background:#15803d!important;background-image:none!important;color:#fff!important;border-color:#15803d!important}
+.ab-wa:hover,.ab-wa:focus-visible{background:#166534!important;border-color:#166534!important}
+.ab-demo.ab-ol{background:#fff!important;color:#b91c1c!important;border:1.5px solid #dc2626!important}
+.ab-demo.ab-ol:hover{background:#fef2f2!important}
+.ab-call.ab-ol{background:#fff!important;color:#1d4ed8!important;border:1.5px solid #1d4ed8!important}
+.ab-call.ab-ol:hover{background:#eff6ff!important}
+.ab-wa.ab-ol{background:#fff!important;color:#15803d!important;border:1.5px solid #15803d!important}
+.ab-wa.ab-ol:hover{background:#f0fdf4!important}
+/* Links to every page */
+.ab-sitenav{background:#f8fafc;border-top:1px solid #e2e8f0;padding:22px 14px 26px;font-family:inherit;color:#0f172a}
+.ab-sn-in{max-width:1100px;margin:0 auto}
+.ab-sitenav .ab-sn-title{font-size:1.05rem;font-weight:800;margin:0 0 12px;color:#0b2253}
+.ab-sitenav .ab-sn-group{margin:0 0 12px}
+.ab-sitenav .ab-sn-h{font-size:.74rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#64748b;margin:0 0 6px}
+.ab-sitenav .ab-sn-row{display:flex;flex-wrap:wrap;gap:6px}
+.ab-sitenav .ab-sn-chip{display:inline-block;padding:6px 11px;border-radius:999px;background:#fff;border:1px solid #cbd5e1;color:#1d4ed8;font-size:.82rem;font-weight:600;line-height:1.3;text-decoration:none}
+.ab-sitenav a.ab-sn-chip:hover{background:#eff6ff;border-color:#93c5fd;text-decoration:none}
+.ab-sitenav .ab-sn-cur{background:#0b2253;border-color:#0b2253;color:#fff}
+.ab-sitenav.ab-sn-inline{background:transparent;border:0;padding:4px 0 0}
+/* Short lists first, "show all" on tap (all text stays on the page) */
+.ab-more-hide{display:none!important}
+.ab-more-btn{display:block;margin:10px auto 0;padding:9px 16px;border-radius:999px;border:1.5px solid #1d4ed8;background:#fff;color:#1d4ed8;font-weight:700;font-size:.88rem;cursor:pointer;font-family:inherit}
+.ab-more-btn:hover{background:#eff6ff}
+</style>
+<!-- /ab:style -->
+<!-- ab:fold --><style id="ab-fold">
+.ab-fold{border-top:1px solid rgba(148,163,184,.3);margin-top:12px;padding-top:2px}
+.ab-fold>summary{cursor:pointer;list-style:none;font-weight:700;padding:9px 0;display:block;user-select:none}
+.ab-fold>summary::-webkit-details-marker{display:none}
+.ab-fold>summary::after{content:"\25BE";display:inline-block;margin-left:8px;transition:transform .2s}
+.ab-fold[open]>summary::after{transform:rotate(180deg)}
+.ab-fold>summary h4{display:inline;margin:0}
+.ab-fcol{border-top:0;margin-top:0}
+details.ab-sn-group{margin:0;border-bottom:1px solid #e2e8f0}
+details.ab-sn-group>summary.ab-sn-h{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:11px 2px;margin:0;font-size:.8rem;color:#0b2253}
+details.ab-sn-group>summary::-webkit-details-marker{display:none}
+details.ab-sn-group>summary.ab-sn-h::after{content:"+";font-size:1.15rem;font-weight:700;color:#1d4ed8;line-height:1}
+details.ab-sn-group[open]>summary.ab-sn-h::after{content:"\2212"}
+details.ab-sn-group>.ab-sn-row{padding:0 0 12px}
+</style><!-- /ab:fold -->
 </head>
 <body>
 
@@ -1442,7 +1489,7 @@
           <button type="button" id="btnINR" class="active" onclick="setGlobalCurrency('INR')">🇮🇳 INR (₹)</button>
           <button type="button" id="btnUSD" onclick="setGlobalCurrency('USD')">🌍 USD ($)</button>
         </div>
-        <a href="#book-demo" class="btn btn-demo">Free Trial</a>
+        <a href="#book-demo" class="btn btn-demo ab-demo">Free Trial</a>
         <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu" aria-controls="primaryNav" aria-expanded="false" onclick="toggleMenu()">☰</button>
       </div>
     </div>
@@ -1469,9 +1516,9 @@
           🇮🇳 Studying in India? Live 1-on-1 online classes at home for students in Kota, Delhi-NCR, Mumbai, Bengaluru, Hyderabad, Pune, Chennai, Kolkata &amp; more — fees in INR (₹).
         </p>
         <div class="hero-cta">
-          <a href="#book-demo" class="btn btn-demo">Book Free Demo Class</a>
+          <a href="#book-demo" class="btn btn-demo ab-demo">Book Free Demo Class</a>
           <a href="#calculator" class="btn btn-outline" style="color:#fff; border-color:rgba(255,255,255,0.45);">Check INR / USD Fees</a>
-          <a href="tel:+919919666650" class="btn btn-call">📞 Call +91 99196 66650</a>
+          <a href="tel:+919919666650" class="btn btn-call ab-call">📞 Call +91 99196 66650</a>
         </div>
         <div class="hero-stats">
           <div class="stat"><strong>₹0 / $0</strong><span>Parent Registration Fee</span></div>
@@ -1620,7 +1667,7 @@
   <input id="pSrcHeardName" type="text" class="form-control" style="margin-top:6px;" maxlength="120" placeholder="Or write it yourself, e.g. I got the number from … (optional)" aria-label="How you heard about us, in your own words" />
 </div>
 <div class="form-error" id="pError" role="alert"></div>
-          <button type="submit" class="btn btn-whatsapp" style="width:100%;">Send to WhatsApp &amp; Book Free Trial</button>
+          <button type="submit" class="btn btn-whatsapp ab-wa" style="width:100%;">Send to WhatsApp &amp; Book Free Trial</button>
           <p class="form-note">By booking you agree to our <a href="https://mytuitiontutor.com/free-demo-policy.html" target="_blank" rel="noopener">Free Demo Policy</a>, including its fee, tutor-change and direct-deal terms.</p>
           <div class="form-success" id="pSuccess" role="status" aria-live="polite"></div>
         </form>
@@ -1795,7 +1842,7 @@
             </ul>
           </div>
           <p style="font-size:0.8rem; color:#cbd5e1; margin:0 0 10px;">Estimate only — the final fee is confirmed after the demo class. Online fees are paid monthly in advance, before the second class.</p>
-          <button type="button" class="btn btn-whatsapp" style="width:100%;" onclick="sendCalcToWhatsApp()">💬 Lock Estimate &amp; Book Demo on WhatsApp</button>
+          <button type="button" class="btn btn-whatsapp ab-wa" style="width:100%;" onclick="sendCalcToWhatsApp()">💬 Lock Estimate &amp; Book Demo on WhatsApp</button>
         </div>
       </div>
 
@@ -2054,7 +2101,10 @@
   </section>
 
   <!-- Footer -->
-  <footer>
+  <!-- ab:sitenav -->
+<nav class="ab-sitenav" aria-label="All Alenn Tuition Bureau pages"><div class="ab-sn-in"><p class="ab-sn-title">Explore Alenn Tuition Bureau</p><details class="ab-sn-group" data-ab-desk><summary class="ab-sn-h">Varanasi home tuition</summary><div class="ab-sn-row"><a class="ab-sn-chip" href="/">Home — Book Free Demo</a><a class="ab-sn-chip" href="/varanasi-tuition-bureau.html">Varanasi Tuition Bureau</a><a class="ab-sn-chip" href="/varanasi-tuition-portal.html">Varanasi Tuition Portal</a><a class="ab-sn-chip" href="/board-exam-tuition-varanasi.html">Class 10 &amp; 12 Board Exam Tuition</a><a class="ab-sn-chip" href="/free-demo-policy.html">Free Demo Policy</a></div></details><details class="ab-sn-group" data-ab-desk><summary class="ab-sn-h">Home tutors by area</summary><div class="ab-sn-row"><a class="ab-sn-chip" href="/home-tutor-lanka-varanasi.html">Lanka &amp; BHU</a><a class="ab-sn-chip" href="/home-tutors-in-durgakund.html">Durgakund &amp; Kabir Nagar</a><a class="ab-sn-chip" href="/home-tutors-in-bhelupur.html">Bhelupur, Sonarpura &amp; Shivala</a><a class="ab-sn-chip" href="/home-tutors-in-sigra.html">Sigra &amp; Mahmoorganj</a><a class="ab-sn-chip" href="/home-tutors-in-dlw-chitaipur.html">DLW / BLW &amp; Chitaipur</a><a class="ab-sn-chip" href="/home-tutors-in-susuwahi-akhari.html">Susuwahi &amp; Akhari Bypass</a><a class="ab-sn-chip" href="/home-tutors-in-shivpur-cantt.html">Shivpur, Bhojubir &amp; Cantt</a><a class="ab-sn-chip" href="/home-tutors-in-pandeypur-sarnath.html">Pandeypur, Paharia &amp; Sarnath</a><a class="ab-sn-chip" href="/home-tutors-in-ramnagar-padao.html">Ramnagar, Padao &amp; Kazzakpura</a></div></details><details class="ab-sn-group" data-ab-desk><summary class="ab-sn-h">Online tuition</summary><div class="ab-sn-row"><span class="ab-sn-chip ab-sn-cur" aria-current="page">Online &amp; Global Tuition</span><a class="ab-sn-chip" href="/pan-india-tuition.html">Online Tuition Across India</a><a class="ab-sn-chip" href="/international-nri-tuition.html">NRI &amp; International Tuition</a></div></details><details class="ab-sn-group" data-ab-desk><summary class="ab-sn-h">Parents &amp; tutors</summary><div class="ab-sn-row"><a class="ab-sn-chip" href="/#parent-portal">Parent Portal (track your demo)</a><a class="ab-sn-chip" href="/#tutor-registration">Tutor Registration</a></div></details></div></nav>
+<!-- /ab:sitenav -->
+<footer>
     <div class="container grid-3">
       <div>
         <h4>Alenn Tuition Bureau</h4>
@@ -2068,8 +2118,8 @@
         <p style="margin-bottom:6px;">✉️ Form Inquiries: <a href="mailto:arrpteacher@gmail.com">arrpteacher@gmail.com</a></p>
         <p>📄 Tutor Document Verification: <a href="mailto:hometuition34@gmail.com">hometuition34@gmail.com</a></p>
       </div>
-      <div>
-        <h4>Quick Links</h4>
+      <details class="ab-fold ab-fcol" data-ab-fold data-ab-desk>
+        <summary><h4>Quick Links</h4></summary>
         <p style="margin-bottom:6px;"><a href="https://mytuitiontutor.com/">Home Portal</a></p>
         <p style="margin-bottom:6px;"><a href="#calculator">INR / USD Fee Calculator</a></p>
         <p style="margin-bottom:6px;"><a href="#coverage">India &amp; NRI Coverage</a></p>
@@ -2083,7 +2133,7 @@
         <p style="margin-bottom:6px;"><a href="https://mytuitiontutor.com/#update-tutor-profile">Tutor Portal (Update Profile)</a></p>
         <p style="margin-bottom:6px;"><a href="https://mytuitiontutor.com/free-demo-policy.html">Free Demo Policy</a></p>
         <p><a href="https://mytuitiontutor.com/#staff-crm" rel="nofollow">Staff CRM Login</a></p>
-      </div>
+      </details>
     </div>
     <div class="container" style="margin-top:28px; padding-top:18px; border-top:1px solid rgba(255,255,255,0.12); text-align:center; font-size:0.82rem; color:#94a3b8;">
       &copy; <span id="year"></span> Alenn Tuition Bureau (mytuitiontutor.com). All Rights Reserved.
@@ -2092,9 +2142,9 @@
 
   <!-- Mobile Sticky Bottom Bar -->
   <div class="mobile-sticky">
-    <a href="tel:+919919666650" class="btn btn-call">📞 Call</a>
-    <a href="https://wa.me/919919991185?text=Hello%20Alenn%20Tuition%20Bureau%2C%20I%20would%20like%20to%20book%20a%20Free%20Online%20Demo%20Class." target="_blank" rel="noopener" class="btn btn-whatsapp">💬 WhatsApp</a>
-    <a href="#book-demo" class="btn btn-demo" onclick="switchLeadTab('parent')">🎯 Free Demo</a>
+    <a href="tel:+919919666650" class="btn btn-call ab-call">📞 Call</a>
+    <a href="https://wa.me/919919991185?text=Hello%20Alenn%20Tuition%20Bureau%2C%20I%20would%20like%20to%20book%20a%20Free%20Online%20Demo%20Class." target="_blank" rel="noopener" class="btn btn-whatsapp ab-wa">💬 WhatsApp</a>
+    <a href="#book-demo" class="btn btn-demo ab-demo" onclick="switchLeadTab('parent')">🎯 Free Demo</a>
   </div>
 
   <div id="toast" class="toast">Redirecting to WhatsApp &amp; syncing with CRM...</div>
@@ -2683,5 +2733,44 @@
   document.addEventListener("reset", function () { setTimeout(prefill, 0); }, true);
 })();
 </script>
+<!-- ab:script -->
+<script>
+/* Show the first questions / colonies and hide the rest behind one "Show all" button. Text stays in the page. */
+(function(){
+  function addMore(list,keep,label){
+    if(list.length<=keep+1)return;
+    var hidden=list.slice(keep);
+    hidden.forEach(function(el){el.classList.add("ab-more-hide");});
+    var b=document.createElement("button");b.type="button";b.className="ab-more-btn";
+    b.textContent=label.replace("{n}",list.length);
+    b.setAttribute("aria-expanded","false");
+    b.addEventListener("click",function(){hidden.forEach(function(el){el.classList.remove("ab-more-hide");});b.parentNode&&b.parentNode.removeChild(b);});
+    var last=list[keep-1];last.parentNode.insertBefore(b,list[list.length-1].nextSibling);
+  }
+  function run(){
+    try{
+      if(document.body.getAttribute("data-ab-faq")!=="off"){
+        var parents=[];
+        document.querySelectorAll("details.faq-item, section details, .faq-item").forEach(function(d){
+          if(d.closest("footer, nav, form, .ab-sitenav, [id^='view-crm'], [id^='view-policy']"))return;
+          var p=d.parentNode; if(parents.indexOf(p)<0)parents.push(p);
+        });
+        parents.forEach(function(p){
+          var items=[].filter.call(p.children,function(c){return c.tagName==="DETAILS"||(c.classList&&c.classList.contains("faq-item"));});
+          if(items.length>8)addMore(items,6,"Show all {n} questions / सभी सवाल देखें");
+        });
+      }
+      document.querySelectorAll(".chip-wrap").forEach(function(w){
+        var kids=[].slice.call(w.children);
+        if(kids.length>14&&kids.every(function(k){return /selectColony/.test(k.getAttribute("onclick")||"");}))addMore(kids,12,"Show all {n} colonies / सभी कॉलोनी देखें");
+      });
+      if(location.hash){var t=document.getElementById(location.hash.slice(1));if(t&&t.classList.contains("ab-more-hide")){document.querySelectorAll(".ab-more-btn").forEach(function(b){b.click();});}}
+    }catch(e){}
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
+})();
+</script>
+<!-- /ab:script -->
+<!-- ab:fold --><script>(function(){try{if(window.matchMedia&&window.matchMedia("(min-width:900px)").matches){document.querySelectorAll("details[data-ab-desk]").forEach(function(d){d.open=true;});}}catch(e){}})();</script><!-- /ab:fold -->
 </body>
 </html>

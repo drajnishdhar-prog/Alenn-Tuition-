@@ -69,12 +69,59 @@ footer{text-align:center;font-size:12px;color:#64748b;padding:8px 14px 28px}
   .card{padding:18px}
 }
 </style>
+<!-- ab:style -->
+<style id="ab-brand">
+/* Same brand colours for every Book Demo / Call / WhatsApp button on every page */
+.ab-demo{background:#dc2626!important;background-image:none!important;color:#fff!important;border-color:#dc2626!important}
+.ab-demo:hover,.ab-demo:focus-visible{background:#b91c1c!important;border-color:#b91c1c!important}
+.ab-call{background:#1d4ed8!important;background-image:none!important;color:#fff!important;border-color:#1d4ed8!important}
+.ab-call:hover,.ab-call:focus-visible{background:#1e40af!important;border-color:#1e40af!important}
+.ab-wa{background:#15803d!important;background-image:none!important;color:#fff!important;border-color:#15803d!important}
+.ab-wa:hover,.ab-wa:focus-visible{background:#166534!important;border-color:#166534!important}
+.ab-demo.ab-ol{background:#fff!important;color:#b91c1c!important;border:1.5px solid #dc2626!important}
+.ab-demo.ab-ol:hover{background:#fef2f2!important}
+.ab-call.ab-ol{background:#fff!important;color:#1d4ed8!important;border:1.5px solid #1d4ed8!important}
+.ab-call.ab-ol:hover{background:#eff6ff!important}
+.ab-wa.ab-ol{background:#fff!important;color:#15803d!important;border:1.5px solid #15803d!important}
+.ab-wa.ab-ol:hover{background:#f0fdf4!important}
+/* Links to every page */
+.ab-sitenav{background:#f8fafc;border-top:1px solid #e2e8f0;padding:22px 14px 26px;font-family:inherit;color:#0f172a}
+.ab-sn-in{max-width:1100px;margin:0 auto}
+.ab-sitenav .ab-sn-title{font-size:1.05rem;font-weight:800;margin:0 0 12px;color:#0b2253}
+.ab-sitenav .ab-sn-group{margin:0 0 12px}
+.ab-sitenav .ab-sn-h{font-size:.74rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#64748b;margin:0 0 6px}
+.ab-sitenav .ab-sn-row{display:flex;flex-wrap:wrap;gap:6px}
+.ab-sitenav .ab-sn-chip{display:inline-block;padding:6px 11px;border-radius:999px;background:#fff;border:1px solid #cbd5e1;color:#1d4ed8;font-size:.82rem;font-weight:600;line-height:1.3;text-decoration:none}
+.ab-sitenav a.ab-sn-chip:hover{background:#eff6ff;border-color:#93c5fd;text-decoration:none}
+.ab-sitenav .ab-sn-cur{background:#0b2253;border-color:#0b2253;color:#fff}
+.ab-sitenav.ab-sn-inline{background:transparent;border:0;padding:4px 0 0}
+/* Short lists first, "show all" on tap (all text stays on the page) */
+.ab-more-hide{display:none!important}
+.ab-more-btn{display:block;margin:10px auto 0;padding:9px 16px;border-radius:999px;border:1.5px solid #1d4ed8;background:#fff;color:#1d4ed8;font-weight:700;font-size:.88rem;cursor:pointer;font-family:inherit}
+.ab-more-btn:hover{background:#eff6ff}
+</style>
+<!-- /ab:style -->
+<!-- ab:fold --><style id="ab-fold">
+.ab-fold{border-top:1px solid rgba(148,163,184,.3);margin-top:12px;padding-top:2px}
+.ab-fold>summary{cursor:pointer;list-style:none;font-weight:700;padding:9px 0;display:block;user-select:none}
+.ab-fold>summary::-webkit-details-marker{display:none}
+.ab-fold>summary::after{content:"\25BE";display:inline-block;margin-left:8px;transition:transform .2s}
+.ab-fold[open]>summary::after{transform:rotate(180deg)}
+.ab-fold>summary h4{display:inline;margin:0}
+.ab-fcol{border-top:0;margin-top:0}
+details.ab-sn-group{margin:0;border-bottom:1px solid #e2e8f0}
+details.ab-sn-group>summary.ab-sn-h{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:11px 2px;margin:0;font-size:.8rem;color:#0b2253}
+details.ab-sn-group>summary::-webkit-details-marker{display:none}
+details.ab-sn-group>summary.ab-sn-h::after{content:"+";font-size:1.15rem;font-weight:700;color:#1d4ed8;line-height:1}
+details.ab-sn-group[open]>summary.ab-sn-h::after{content:"\2212"}
+details.ab-sn-group>.ab-sn-row{padding:0 0 12px}
+</style><!-- /ab:fold -->
 </head>
 <body>
 <header class="hero">
   <div class="wrap">
     <div class="nav">
-      <a href="./index.html">&larr; Alenn Tuition Bureau, Varanasi</a>
+      <a href="/">&larr; Alenn Tuition Bureau, Varanasi</a>
       <div class="nav-actions">
         <a href="tel:+919919666650">Call Office</a>
         <a href="https://wa.me/919919991185">WhatsApp Us</a>
@@ -290,11 +337,11 @@ footer{text-align:center;font-size:12px;color:#64748b;padding:8px 14px 28px}
       <span>सहायता चाहिए? / Need Assistance?</span>
     </h2>
     <div class="cta">
-      <a class="btn wa" href="https://wa.me/919919991185?text=Hello%20Alenn%20Tuition%20Bureau%2C%20I%20have%20a%20question%20about%20the%20Risk-Free%20Trial%20Policy.">
+      <a class="btn wa ab-wa" href="https://wa.me/919919991185?text=Hello%20Alenn%20Tuition%20Bureau%2C%20I%20have%20a%20question%20about%20the%20Risk-Free%20Trial%20Policy.">
         <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
         WhatsApp +91 99199 91185
       </a>
-      <a class="btn call" href="tel:+919919666650">
+      <a class="btn call ab-call" href="tel:+919919666650">
         <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
         Call +91 99196 66650
       </a>
@@ -305,6 +352,48 @@ footer{text-align:center;font-size:12px;color:#64748b;padding:8px 14px 28px}
   </section>
 </main>
 
+<!-- ab:sitenav -->
+<nav class="ab-sitenav" aria-label="All Alenn Tuition Bureau pages"><div class="ab-sn-in"><p class="ab-sn-title">Explore Alenn Tuition Bureau</p><details class="ab-sn-group" data-ab-desk><summary class="ab-sn-h">Varanasi home tuition</summary><div class="ab-sn-row"><a class="ab-sn-chip" href="/">Home — Book Free Demo</a><a class="ab-sn-chip" href="/varanasi-tuition-bureau.html">Varanasi Tuition Bureau</a><a class="ab-sn-chip" href="/varanasi-tuition-portal.html">Varanasi Tuition Portal</a><a class="ab-sn-chip" href="/board-exam-tuition-varanasi.html">Class 10 &amp; 12 Board Exam Tuition</a><span class="ab-sn-chip ab-sn-cur" aria-current="page">Free Demo Policy</span></div></details><details class="ab-sn-group" data-ab-desk><summary class="ab-sn-h">Home tutors by area</summary><div class="ab-sn-row"><a class="ab-sn-chip" href="/home-tutor-lanka-varanasi.html">Lanka &amp; BHU</a><a class="ab-sn-chip" href="/home-tutors-in-durgakund.html">Durgakund &amp; Kabir Nagar</a><a class="ab-sn-chip" href="/home-tutors-in-bhelupur.html">Bhelupur, Sonarpura &amp; Shivala</a><a class="ab-sn-chip" href="/home-tutors-in-sigra.html">Sigra &amp; Mahmoorganj</a><a class="ab-sn-chip" href="/home-tutors-in-dlw-chitaipur.html">DLW / BLW &amp; Chitaipur</a><a class="ab-sn-chip" href="/home-tutors-in-susuwahi-akhari.html">Susuwahi &amp; Akhari Bypass</a><a class="ab-sn-chip" href="/home-tutors-in-shivpur-cantt.html">Shivpur, Bhojubir &amp; Cantt</a><a class="ab-sn-chip" href="/home-tutors-in-pandeypur-sarnath.html">Pandeypur, Paharia &amp; Sarnath</a><a class="ab-sn-chip" href="/home-tutors-in-ramnagar-padao.html">Ramnagar, Padao &amp; Kazzakpura</a></div></details><details class="ab-sn-group" data-ab-desk><summary class="ab-sn-h">Online tuition</summary><div class="ab-sn-row"><a class="ab-sn-chip" href="/online-global-tuition.html">Online &amp; Global Tuition</a><a class="ab-sn-chip" href="/pan-india-tuition.html">Online Tuition Across India</a><a class="ab-sn-chip" href="/international-nri-tuition.html">NRI &amp; International Tuition</a></div></details><details class="ab-sn-group" data-ab-desk><summary class="ab-sn-h">Parents &amp; tutors</summary><div class="ab-sn-row"><a class="ab-sn-chip" href="/#parent-portal">Parent Portal (track your demo)</a><a class="ab-sn-chip" href="/#tutor-registration">Tutor Registration</a></div></details></div></nav>
+<!-- /ab:sitenav -->
 <footer>&copy; 2026 Alenn Tuition Bureau (mytuitiontutor.com) &bull; Nirala Nagar, Shivpurawa, Mahmoorganj, Varanasi</footer>
+<!-- ab:script -->
+<script>
+/* Show the first questions / colonies and hide the rest behind one "Show all" button. Text stays in the page. */
+(function(){
+  function addMore(list,keep,label){
+    if(list.length<=keep+1)return;
+    var hidden=list.slice(keep);
+    hidden.forEach(function(el){el.classList.add("ab-more-hide");});
+    var b=document.createElement("button");b.type="button";b.className="ab-more-btn";
+    b.textContent=label.replace("{n}",list.length);
+    b.setAttribute("aria-expanded","false");
+    b.addEventListener("click",function(){hidden.forEach(function(el){el.classList.remove("ab-more-hide");});b.parentNode&&b.parentNode.removeChild(b);});
+    var last=list[keep-1];last.parentNode.insertBefore(b,list[list.length-1].nextSibling);
+  }
+  function run(){
+    try{
+      if(document.body.getAttribute("data-ab-faq")!=="off"){
+        var parents=[];
+        document.querySelectorAll("details.faq-item, section details, .faq-item").forEach(function(d){
+          if(d.closest("footer, nav, form, .ab-sitenav, [id^='view-crm'], [id^='view-policy']"))return;
+          var p=d.parentNode; if(parents.indexOf(p)<0)parents.push(p);
+        });
+        parents.forEach(function(p){
+          var items=[].filter.call(p.children,function(c){return c.tagName==="DETAILS"||(c.classList&&c.classList.contains("faq-item"));});
+          if(items.length>8)addMore(items,6,"Show all {n} questions / सभी सवाल देखें");
+        });
+      }
+      document.querySelectorAll(".chip-wrap").forEach(function(w){
+        var kids=[].slice.call(w.children);
+        if(kids.length>14&&kids.every(function(k){return /selectColony/.test(k.getAttribute("onclick")||"");}))addMore(kids,12,"Show all {n} colonies / सभी कॉलोनी देखें");
+      });
+      if(location.hash){var t=document.getElementById(location.hash.slice(1));if(t&&t.classList.contains("ab-more-hide")){document.querySelectorAll(".ab-more-btn").forEach(function(b){b.click();});}}
+    }catch(e){}
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
+})();
+</script>
+<!-- /ab:script -->
+<!-- ab:fold --><script>(function(){try{if(window.matchMedia&&window.matchMedia("(min-width:900px)").matches){document.querySelectorAll("details[data-ab-desk]").forEach(function(d){d.open=true;});}}catch(e){}})();</script><!-- /ab:fold -->
 </body>
 </html>
