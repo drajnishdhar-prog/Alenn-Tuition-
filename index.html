@@ -63,6 +63,22 @@ a{color: inherit;text-decoration: none}
 .drawer-item.portal-item{background: #f0fdf4;border-color: #86efac;color: #166534}
 .drawer-item.bureau-item{background: #eff6ff;border-color: #93c5fd;color: #1e3a8a}
 .drawer-item.vportal-item{background: #f5f3ff;border-color: #c4b5fd;color: #5b21b6}
+.dcta-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dcta{border:0;border-radius:12px;padding:11px 8px;font-weight:800;font-size:14px;text-align:center;cursor:pointer;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:inherit;color:#fff}
+.dcta small{font-size:10.5px;font-weight:600;opacity:.9}
+.dcta.demo{background:var(--primary,#1d4ed8)}
+.dcta.call{background:#15803d}
+.dgrp{border:1px solid var(--border);border-radius:12px;padding:0 10px;background:#fff}
+.dgrp>summary{list-style:none;cursor:pointer;padding:11px 2px;font-weight:800;font-size:13.5px;color:var(--navy,#0b1530);display:flex;justify-content:space-between;align-items:center}
+.dgrp>summary::-webkit-details-marker{display:none}
+.dgrp>summary::after{content:"▾";color:var(--muted);font-size:13px;transition:transform .15s}
+.dgrp[open]>summary::after{transform:rotate(180deg)}
+.dgrp[open]{padding-bottom:10px;display:flex;flex-direction:column;gap:8px}
+.dgrp[open]>summary{padding-bottom:2px}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dchip{padding:10px 8px!important;font-size:13px!important;justify-content:center;text-align:center!important}
+.dchip.wide{grid-column:1/-1;font-size:12.5px!important}
+.dstaff{border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:600;text-align:center;padding:8px;cursor:pointer;margin-top:4px;font-family:inherit}
 .drawer-sep{font-size: 11px;font-weight: 800;letter-spacing: .5px;text-transform: uppercase;color: var(--muted);padding: 6px 4px 2px;border-top: 1px solid var(--border);margin-top: 4px}
 .top-nav-links{display: none;align-items: center;gap: 6px;margin-left: auto;margin-right: 4px}
 .top-nav-pill{display: inline-flex;align-items: center;gap: 5px;padding: 7px 11px;border-radius: 10px;font-size: 12.5px;font-weight: 700;white-space: nowrap;border: 1.5px solid #dbeafe;background: #f8fafc;color: var(--navy);transition: background .15s,border-color .15s,transform .1s}
@@ -561,6 +577,12 @@ footer a{color: #93c5fd;font-weight: 600}
 .pill-group button{background:#f8fafc;border:1px solid #cbd5e1;color:#1e293b;border-radius:999px;padding:8px 13px;font-size:13px;font-weight:700;cursor:pointer}
 .pill-group button.on{background:#eff6ff;border-color:var(--primary);color:var(--primary)}
 .fm-opt{font-weight:400;color:var(--muted);font-size:12px}
+#policyBox [data-msec][hidden]{display:none!important}
+#policyBox .pol-entcard:not(.show){display:none}
+#policyBox .pol-msub{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 10px}
+#policyBox .pol-msub::-webkit-scrollbar{display:none}
+#policyBox .pol-msub-b{flex:0 0 auto;border:1.5px solid #cbd5e1;background:#fff;color:#334155;border-radius:999px;padding:8px 13px;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+#policyBox .pol-msub-b.on{background:#1e40af;border-color:#1e40af;color:#fff}
 details.fm-more{border:1px dashed #cbd5e1;border-radius:12px;padding:8px 12px;margin:4px 0 12px;background:#f8fafc}
 details.fm-more>summary{cursor:pointer;font-weight:700;font-size:13.5px;color:#1d4ed8;list-style:none}
 details.fm-more>summary::-webkit-details-marker{display:none}
@@ -1017,7 +1039,7 @@ body.pol-gated .pol-gate-bar span{display:block;font-size:12.5px;opacity:.9;marg
 .crm-tools>summary::-webkit-details-marker{display:none}
 .crm-tools-menu{position:absolute;left:0;right:auto;max-width:calc(100vw - 40px);top:calc(100% + 6px);z-index:60;background:#0b1530;border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px;min-width:190px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
 .crm-tools-menu .btn{justify-content:flex-start;width:100%}
-.crm-qnav{position:sticky;top:64px;z-index:50;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;background:rgba(255,255,255,.97);backdrop-filter:blur(6px);border:1px solid #e2e8f0;border-radius:14px;padding:5px;margin:10px 0;box-shadow:0 6px 16px -10px rgba(15,23,42,.35)}
+.crm-qnav{position:sticky;top:64px;z-index:50;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;background:rgba(255,255,255,.97);backdrop-filter:blur(6px);border:1px solid #e2e8f0;border-radius:14px;padding:5px;margin:10px 0;box-shadow:0 6px 16px -10px rgba(15,23,42,.35)}
 .crm-qnav>button,.crm-qn-more>summary{border:0;background:transparent;border-radius:10px;padding:5px 2px;font-size:11px;font-weight:700;color:#334155;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;font-family:inherit;list-style:none;min-height:44px;justify-content:center}
 .crm-qn-more>summary::-webkit-details-marker{display:none}
 .crm-qnav>button>span,.crm-qn-more>summary>span{font-size:17px;line-height:1.1;position:relative}
@@ -1027,6 +1049,21 @@ body.pol-gated .pol-gate-bar span{display:block;font-size:12.5px;opacity:.9;marg
 .crm-qn-menu{position:absolute;right:0;top:calc(100% + 6px);background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:6px;display:flex;flex-direction:column;gap:4px;min-width:230px;box-shadow:0 12px 30px rgba(15,23,42,.2);z-index:61}
 .crm-qn-menu button{border:0;background:#f8fafc;border-radius:9px;padding:10px 12px;text-align:left;font-size:13px;font-weight:700;color:#0f172a;cursor:pointer;font-family:inherit}
 .crm-qn-menu button.on{background:#eff6ff;color:#1d4ed8}
+.crm-gs{position:relative;margin:0 0 10px}
+.crm-gs .input{margin:0;border-radius:12px}
+.crm-gs-res{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:55;background:#fff;border:1px solid #cbd5e1;border-radius:12px;box-shadow:0 8px 24px rgba(15,23,42,.18);max-height:60vh;overflow:auto}
+.crm-gs-res[hidden]{display:none}
+.crm-gs-row{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #f1f5f9;background:#fff;padding:9px 11px;font-size:13px;color:#0b1530;cursor:pointer;font-family:inherit}
+.crm-gs-row small{display:block;color:#64748b;font-size:11.5px}
+.crm-gs-row:hover{background:#eff6ff}
+.crm-gs-none{padding:10px 12px;font-size:12.5px;color:#64748b}
+.crm-ent{position:relative;flex:1}
+.crm-ent>summary{list-style:none;cursor:pointer;text-align:center}
+.crm-ent>summary::-webkit-details-marker{display:none}
+.crm-ent-menu{position:absolute;left:0;top:calc(100% + 6px);z-index:56;min-width:230px;background:#fff;border:1px solid #cbd5e1;border-radius:12px;box-shadow:0 8px 24px rgba(15,23,42,.18);padding:6px;display:flex;flex-direction:column;gap:4px}
+.crm-ent-menu button{border:0;background:#f8fafc;border-radius:9px;padding:9px 10px;text-align:left;font-size:13px;font-weight:700;color:#0b1530;cursor:pointer;font-family:inherit}
+.crm-ent-menu button small{display:block;font-weight:500;color:#64748b;font-size:11.5px}
+.crm-lk.ent{background:#fff7ed;border:1.5px solid #fdba74;color:#9a3412}
 .crm-mybar{margin:0 0 10px}
 .crm-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:7px 9px;margin-bottom:8px}
 .crm-links-t{font-size:12.5px;font-weight:800;color:#0b2253;margin-right:auto}
@@ -1044,6 +1081,8 @@ body.pol-gated .pol-gate-bar span{display:block;font-size:12.5px;opacity:.9;marg
 .crm-alerts>summary::-webkit-details-marker{display:none}
 .crm-al-chips{display:flex;gap:5px;flex-wrap:wrap}
 .crm-al-chip{border:1px solid #fdba74;background:#fff;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:700;color:#9a3412;cursor:pointer;font-family:inherit}
+.crm-al-chip.seen{opacity:.6;font-weight:600}
+.crm-al-chip.crm-al-done{background:#9a3412;color:#fff;border-color:#9a3412}
 .crm-al-chip b{background:#dc2626;color:#fff;border-radius:999px;padding:0 6px;font-size:11px}
 .crm-al-h{font-size:11px;color:#9a3412;opacity:.75;margin-left:auto}
 .crm-alerts[open] .crm-al-h{display:none}
@@ -1066,7 +1105,7 @@ body.pol-gated .pol-gate-bar span{display:block;font-size:12.5px;opacity:.9;marg
 .crm-lq-c.red{border-color:#fca5a5;color:#991b1b;background:#fef2f2}.crm-lq-c.red b{color:#991b1b}
 .crm-parked{font-size:12px;color:#991b1b}
 @media (max-width:899px){#crmTabsOld{display:none!important}}
-@media (min-width:900px){.crm-money{grid-template-columns:repeat(7,minmax(0,1fr))}.crm-qnav{grid-template-columns:repeat(6,minmax(0,1fr));max-width:760px}}
+@media (min-width:900px){.crm-money{grid-template-columns:repeat(7,minmax(0,1fr))}.crm-qnav{grid-template-columns:repeat(7,minmax(0,1fr));max-width:760px}}
 body.pol-gated .crm-qnav{display:none}
 </style>
 <style id="crm-clean-12dec">
@@ -1127,24 +1166,35 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
       <strong style="font-size:16px;color:var(--navy)">Alenn Tuition Bureau</strong>
       <button class="btn-menu" onclick="toggleDrawer(false)">✕</button>
     </div>
+    <div class="dcta-row">
+      <button type="button" class="dcta demo" onclick="openInquiry('Menu Free Demo')">📅 Free Demo<small>Parent / Student Inquiry</small></button>
+      <a class="dcta call" href="tel:+919919666650">📞 Call Now<small>+91 99196 66650</small></a>
+    </div>
     <button class="drawer-item" onclick="navigateTo('home')">🏠 Home</button>
-    <button class="drawer-item" onclick="navigateTo('neet')">🩺 NEET UG 1-on-1 Coaching</button>
-    <button class="drawer-item" onclick="navigateTo('jee')">⚡ IIT-JEE Mains & Adv Tutors</button>
-    <button class="drawer-item" onclick="navigateTo('board12')">🎓 Class 11–12 Boards (Sci / Com / Arts)</button>
-    <button class="drawer-item" onclick="navigateTo('board10')">📘 Class 9–10 Boards (CBSE/ICSE/IB/UP)</button>
-    <button class="drawer-item" onclick="navigateTo('school')">📚 Nur–8, Humanities, Psychology & Dance</button>
-    <div class="drawer-sep">Dedicated Varanasi Pages</div>
-    <a class="drawer-item bureau-item" href="https://mytuitiontutor.com/varanasi-tuition-bureau.html">🏛️ Varanasi Tuition Bureau</a>
-    <a class="drawer-item vportal-item" href="https://mytuitiontutor.com/varanasi-tuition-portal.html">🌐 Varanasi Tuition Portal</a>
-    <a class="drawer-item" href="https://mytuitiontutor.com/online-global-tuition.html">🌍 Online &amp; Global (NRI) Tuition</a>
-    <button class="drawer-item" onclick="openInquiry('Menu Free Demo')">👨‍👩‍👧 Parent / Student Inquiry (Free Demo)</button>
-    <button class="drawer-item parent-item" onclick="navigateTo('parent-portal')">🏡 Parent Portal (Track Demo, Feedback & Fees)</button>
-    <button class="drawer-item" onclick="navigateTo('tutor')">🎓 Register as Home Tutor</button>
-    <button class="drawer-item portal-item" onclick="navigateTo('tutor-portal')">✏️ Update Existing Tutor Profile</button>
-    <button class="drawer-item" onclick="scrollToSection('paymentHub')">💳 Pay Registration / Tuition Fee</button>
-    <button class="drawer-item" onclick="scrollToSection('officeSection')">📍 Office Location & Google Reviews</button>
-    <button class="drawer-item crm-item" onclick="navigateTo('crm')">🔐 Staff CRM Portal (Teacher Search)</button>
-    <a class="drawer-item" href="tel:+919919666650" style="background:#eff6ff;color:var(--primary)">📞 Call Now: +91 99196 66650</a>
+    <details class="dgrp" open><summary>📚 Courses</summary>
+      <div class="dgrid">
+        <button class="drawer-item dchip" onclick="navigateTo('neet')" title="NEET UG 1-on-1 Coaching">🩺 NEET UG</button>
+        <button class="drawer-item dchip" onclick="navigateTo('jee')" title="IIT-JEE Mains & Adv Tutors">⚡ IIT-JEE</button>
+        <button class="drawer-item dchip" onclick="navigateTo('board12')" title="Class 11–12 Boards (Sci / Com / Arts)">🎓 Class 11–12</button>
+        <button class="drawer-item dchip" onclick="navigateTo('board10')" title="Class 9–10 Boards (CBSE/ICSE/IB/UP)">📘 Class 9–10</button>
+        <button class="drawer-item dchip wide" onclick="navigateTo('school')">📚 Nur–8, Humanities, Psychology &amp; Dance</button>
+      </div>
+    </details>
+    <details class="dgrp"><summary>👨‍👩‍👧 For Parents</summary>
+      <button class="drawer-item parent-item" onclick="navigateTo('parent-portal')">🏡 Parent Portal (Track Demo, Feedback &amp; Fees)</button>
+      <button class="drawer-item" onclick="scrollToSection('paymentHub')">💳 Pay Registration / Tuition Fee</button>
+    </details>
+    <details class="dgrp"><summary>🎓 For Tutors</summary>
+      <button class="drawer-item" onclick="navigateTo('tutor')">🎓 Register as Home Tutor</button>
+      <button class="drawer-item portal-item" onclick="navigateTo('tutor-portal')">✏️ Update Existing Tutor Profile</button>
+    </details>
+    <details class="dgrp"><summary>ℹ️ About Us</summary>
+      <a class="drawer-item bureau-item" href="https://mytuitiontutor.com/varanasi-tuition-bureau.html">🏛️ Varanasi Tuition Bureau</a>
+      <a class="drawer-item vportal-item" href="https://mytuitiontutor.com/varanasi-tuition-portal.html">🌐 Varanasi Tuition Portal</a>
+      <a class="drawer-item" href="https://mytuitiontutor.com/online-global-tuition.html">🌍 Online &amp; Global (NRI) Tuition</a>
+      <button class="drawer-item" onclick="scrollToSection('officeSection')">📍 Office Location &amp; Google Reviews</button>
+    </details>
+    <button class="dstaff" onclick="navigateTo('crm')">🔐 Staff CRM Portal (Teacher Search)</button>
   </div>
 </div>
 
@@ -2961,16 +3011,16 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
             <p id="crmSyncStatus" style="font-size:12px;color:#bfdbfe;">Ready to sync with Google Sheets</p>
           </div>
           <div class="crm-hero-acts">
-            <button type="button" class="btn btn-ghost btn-sm crm-back-sm" onclick="navigateTo('home')" title="Back to Website">← Website</button>
-            <details class="crm-tools" id="crmTools"><summary class="btn btn-ghost btn-sm">⚙️ Tools ▾</summary>
+            <details class="crm-tools" id="crmTools"><summary class="btn btn-ghost btn-sm">☰ Menu</summary>
               <div class="crm-tools-menu" onclick="if(event.target.closest('button'))document.getElementById('crmTools').open=false;">
+                <button type="button" class="btn btn-ghost btn-sm" onclick="navigateTo('home')" title="Back to Website">← Website</button>
                 <button class="btn btn-ghost btn-sm" onclick="syncFromSheet()">🔄 Sync Sheet</button>
                 <button id="btnScanDocs" class="btn btn-ghost btn-sm" onclick="scanVerificationDocsNow()">📧 Scan Gmail Docs</button>
                 <button id="btnCheckDuplicates" class="btn btn-ghost btn-sm" onclick="checkCrmDuplicates()">🔍 Check Duplicates</button>
                 <button id="btnExportCsv" class="btn btn-ghost btn-sm" onclick="exportCsv()">⬇ Export CSV</button>
+                <button class="btn btn-red btn-sm" onclick="logoutCrm()">Logout</button>
               </div>
             </details>
-            <button class="btn btn-red btn-sm" onclick="logoutCrm()">Logout</button>
           </div>
         </div>
       </div>
@@ -2979,6 +3029,7 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
       <nav id="crmQnav" class="crm-qnav" aria-label="CRM sections">
         <button type="button" data-t="leads" onclick="crmGo_('leads')"><span>👨‍👩‍👧</span>Parents</button>
         <button type="button" data-t="tutors" onclick="crmGo_('tutors')"><span>🎓</span>Tutors</button>
+        <button type="button" data-t="money" onclick="crmGoMoney_()"><span>💰</span>Money</button>
         <button type="button" data-t="flagged" onclick="crmGo_('flagged')"><span>🚩</span>Flagged</button>
         <button type="button" data-t="policies" onclick="crmGo_('policies')"><span>📜</span>Policies</button>
         <button type="button" data-t="alerts" onclick="crmGoAlerts_()"><span>🔔<b id="crmQnavAlertN" class="crm-qn-n" style="display:none;">0</b></span>Alerts</button>
@@ -2992,6 +3043,10 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
           </div>
         </details>
       </nav>
+      <div class="crm-gs" id="crmGS">
+        <input id="crmGSearch" class="input" type="search" autocomplete="off" placeholder="🔍 Search any tutor or parent: name, phone or ID" aria-label="Search any tutor or parent" oninput="crmGSearch_()" onfocus="crmGSearch_()">
+        <div id="crmGSRes" class="crm-gs-res" hidden></div>
+      </div>
       <div id="crmMyBar" class="crm-mybar"></div>
       <details id="crmAlertsBox" class="crm-alerts" style="display:none;">
         <summary><b>🔔 Alerts</b> <span id="crmAlertChips" class="crm-al-chips"></span><span class="crm-al-h">Tap a button to open it · ▾ all</span></summary>
@@ -7169,10 +7224,13 @@ const polContrib = (sm && Array.isArray(sm.contributors)) ? sm.contributors : ((
 const polOwed = polContrib.reduce((t, c) => t + Number(c.remaining || 0), 0);
 const polNet = sm ? Math.round(Number(sm.expenseFundBalance || 0) + Number(sm.reserveBalance || 0) - polOwed) : 0;
 const fundSign = (n, plus, minus) => `<b class="${n < 0 ? "fund-neg" : "fund-pos"}">${n < 0 ? "−" + policyRupees_(-n) : "+" + policyRupees_(n)}</b> <span class="fund-tag ${n < 0 ? "neg" : "pos"}">${n < 0 ? minus : plus}</span>`;
+let polPane = ""; try { polPane = sessionStorage.getItem("alennMoneyPane") || ""; } catch (e) {}
+if ((r.isDirector ? ["sum", "fund", "team", "month"] : ["earn", "board", "bur", "month"]).indexOf(polPane) === -1) polPane = r.isDirector ? "sum" : "earn";
+const mh = secs => policyPaneShows_(secs, polPane) ? "" : " hidden";
 const summaryHtml = sm ? `<div class="card" style="border:1.5px solid #93c5fd;background:#eff6ff;">
 <h3 style="font-size:15px;color:#1e40af;">📊 Bureau fund — ${esc(monthLabel)}</h3>
 <p style="font-size:12.5px;color:#334155;margin:2px 0 10px;">Rule 5: of all money that comes in, 10% goes to the Expense Fund, 5% to the Reserve, and the other 85% is shared by the team.</p>
-<div class="pol-fsum">
+<div class="pol-fsum" data-msec="sum"${mh("sum")}>
 <div class="pol-fsum-h">1. This month: money in and where it went</div>
 <div class="pol-fsum-big"><span>💵 Total collection</span><b>${policyRupees_(sm.totalCollection)}</b><small>Tuition commission ${policyRupees_(sm.tuitionCommission)} + ₹400 registrations ${policyRupees_(sm.regAmount)}</small></div>
 <div class="pol-fsum-grid">
@@ -7182,7 +7240,7 @@ const summaryHtml = sm ? `<div class="card" style="border:1.5px solid #93c5fd;ba
 ${dirTeamRow ? `<div class="dir"><span>👑 Your share in this (Director, this month)</span><b>${policyRupees_(dirTeamRow.month.earnedDue)}</b><small>Full details: Team earnings table, Rahul Sir row. Only you see this.</small></div>` : ""}
 </div>
 </div>
-${(r.isDirector && sm.reconcile) ? `<div class="pol-fsum" style="margin-top:10px;border:1.5px solid ${sm.reconcile.ok ? "#86efac" : "#fcd34d"};background:${sm.reconcile.ok ? "#f0fdf4" : "#fffbeb"};">
+${(r.isDirector && sm.reconcile) ? `<div class="pol-fsum" data-msec="sum"${mh("sum")} style="margin-top:10px;border:1.5px solid ${sm.reconcile.ok ? "#86efac" : "#fcd34d"};background:${sm.reconcile.ok ? "#f0fdf4" : "#fffbeb"};">
 <div class="pol-fsum-h">🧮 Month check (only you see this)</div>
 <div class="pol-frow"><span>💵 Money counted in</span><b>${policyRupees_(sm.reconcile.inflow)}</b></div>
 ${sm.reconcile.gateway ? `<div class="pol-frow"><span>➖ PhonePe / Razorpay charge taken out first</span><b>${policyRupees_(sm.reconcile.gateway)}</b></div>` : ""}
@@ -7192,7 +7250,7 @@ ${sm.reconcile.gateway ? `<div class="pol-frow"><span>➖ PhonePe / Razorpay cha
 ${sm.reconcile.items.length ? `<div style="font-size:12.5px;color:#475569;margin-top:6px;">Please look at:${sm.reconcile.items.map(it => `<div>• <b>${it.count}</b> ${esc(it.text)}</div>`).join("")}</div>` : (sm.reconcile.ok ? "" : `<div style="font-size:12.5px;color:#475569;margin-top:6px;">No known cause found in the lists. Compare with the Team earnings table.</div>`)}
 <div style="font-size:11.5px;color:#64748b;margin-top:6px;">Read-only check. It changes no figure. A difference of up to ₹5 is only rounding.</div>
 </div>` : ""}
-<div class="pol-fgrid">
+<div class="pol-fgrid" data-msec="fund"${mh("fund")}>
 <div class="pol-fcard">
 <div class="pol-fcard-h">🧰 2. Expense Fund<small>Updates as soon as an expense is added</small></div>
 <div class="pol-frow"><span>➕ Came in this month</span><b>${policyRupees_(sm.expenseFundIn)}</b></div>
@@ -7218,6 +7276,7 @@ ${polContrib.length ? polContrib.map(c => `<div class="pol-lb"><div class="pol-l
 <p style="font-size:11.5px;color:#475569;margin:6px 0 0;">${policyRupees_(sm.expenseFundBalance)} + ${policyRupees_(sm.reserveBalance)} − ${policyRupees_(polOwed)} still owed. A small plus in the Expense Fund is not profit while money is still owed.</p>
 </div>
 </div>
+<div data-msec="fund"${mh("fund")}>
 <div style="font-size:12.5px;line-height:1.7;color:#334155;">
 • PhonePe / Razorpay charges this month: <b>${policyRupees_(sm.gatewayAll)}</b>${sm.gatewayCharges ? ` · taken out before the split: ${policyRupees_(sm.gatewayCharges)}` : ""}${sm.gatewayByDirector ? ` · borne by the Director: ${policyRupees_(sm.gatewayByDirector)}` : ""} (taken out before the split now: <b>${sm.deductGateway ? "Yes" : "No"}</b>)${sm.adjustments ? `<br>• Director adjustments this month (Rules 4, 5, 15): ${policyRupees_(sm.adjustments)}` : ""}
 </div>
@@ -7228,6 +7287,7 @@ ${expTable(expRows.filter(x => x.month === sm.month))}
 ${expRows.some(x => x.month === sm.prevMonth) ? `<details style="margin-top:6px;"><summary style="font-size:13px;font-weight:700;cursor:pointer;">Expenses — ${esc(monthName_(sm.prevMonth))}</summary>${expTable(expRows.filter(x => x.month === sm.prevMonth))}</details>` : ""}
 ${expenseForm}
 <p style="font-size:11.5px;color:var(--muted);margin-top:6px;">Online ₹400 payments and collected tuition commissions are counted automatically. Only totals are shown here; each person's own share is in their own section.</p>
+</div>
 </div>` : "";
 const regsHtml = r.isDirector && r.regs ? `<div class="card">
 <details id="entRegList"><summary style="font-size:14px;font-weight:700;cursor:pointer;">🧾 ₹400 registrations and renewals (Director only) · ${r.regs.length}${r.regs.some(g => g.pending || g.dispute) ? ` <span class="badge b-amber">${r.regs.filter(g => g.pending || g.dispute).length} to check</span>` : ""}</summary>
@@ -7243,7 +7303,7 @@ ${g.calc ? `<details class="pol-rg-calc"><summary>🧮 Working</summary><div>${e
 </div>`).join("")}</div>` : `<p style="font-size:13px;color:var(--muted);">No online registration payments yet.</p>`}
 </details>
 </div>` : "";
-const manualHtml = `<div class="card">
+const manualHtml = `<div class="card${r.isDirector ? "" : " pol-entcard"}">
 <details id="entReg"><summary style="font-size:14px;font-weight:700;cursor:pointer;">➕ Add a ₹400 registration paid by cash / direct UPI</summary>
 <p style="font-size:12.5px;color:var(--muted);margin:6px 0;">Online PhonePe payments are added automatically, so use this only when the tutor paid you directly. ${r.isDirector ? "Entries you add are confirmed at once." : "It is saved with your name as \"completed by\" and counts after the Director confirms it."}</p>
 <div class="exp-form">
@@ -7464,7 +7524,7 @@ const entryPickHtml = r.isDirector ? `<div class="card pol-mcard"><h3 style="fon
 // 12 Dec 2026 (B2): a coordinator can enter a parent's fee; it counts only after the Director confirms it.
 const myFees = r.myParentFees || [];
 const myLeadIds = (r.myLeads || []).map(x => x.id).filter(Boolean);
-const feeHtml = !r.isDirector ? `<div class="card">
+const feeHtml = !r.isDirector ? `<div class="card pol-entcard">
 <details id="entFee"><summary style="font-size:14px;font-weight:700;cursor:pointer;">➕ Add a parent tuition fee paid by cash / direct UPI / bank transfer</summary>
 <p style="font-size:12.5px;color:var(--muted);margin:6px 0;">Use this when a parent paid you directly. It is saved with your name and goes to the Director to check. <b>It is not counted in any figure until the Director confirms it.</b> Online PhonePe payments are added automatically.</p>
 <div class="exp-form">
@@ -7501,18 +7561,15 @@ ${fcHtml}
 ${stalledHtml}
 </div>
 <div ${polSec("money")}>
-${r.isDirector ? `${moneyTopHtml}
-${summaryHtml}
-${teamHtml}
-${payHtml}
-${boardHtml}
-${monthHtml}` : `${staffTopHtml}
-${perfHtml}
-${boardHtml}
-${monthHtml}
-${teamHtml}
-${payHtml}
-${summaryHtml}`}
+${r.isDirector ? `<div class="pol-msub" role="tablist">${[["sum", "📊 Summary"], ["fund", "🧰 Fund &amp; expenses"], ["team", "👥 Team"], ["month", "🗓️ Monthly"]].map(x => `<button type="button" class="pol-msub-b${x[0] === polPane ? " on" : ""}" data-pane="${x[0]}" onclick="policyMoneyPane_('${x[0]}')">${x[1]}</button>`).join("")}</div>
+<div data-msec="sum"${mh("sum")}>${moneyTopHtml}</div>
+<div data-msec="sum fund"${mh("sum fund")}>${summaryHtml}</div>
+<div data-msec="team"${mh("team")}>${teamHtml}${payHtml}${boardHtml}</div>
+<div data-msec="month"${mh("month")}>${monthHtml}</div>` : `<div class="pol-msub" role="tablist">${[["earn", "💰 My earnings"], ["board", "🏅 Leaderboard"], ["bur", "📊 Bureau fund"], ["month", "🗓️ Monthly"]].map(x => `<button type="button" class="pol-msub-b${x[0] === polPane ? " on" : ""}" data-pane="${x[0]}" onclick="policyMoneyPane_('${x[0]}')">${x[1]}</button>`).join("")}</div>
+<div data-msec="earn"${mh("earn")}>${staffTopHtml}${perfHtml}</div>
+<div data-msec="board"${mh("board")}>${boardHtml}</div>
+<div data-msec="bur"${mh("bur")}>${teamHtml}${payHtml}${summaryHtml}</div>
+<div data-msec="month"${mh("month")}>${monthHtml}</div>`}
 </div>
 <div ${polSec("entries")}>
 ${polEntries}
@@ -7562,6 +7619,18 @@ return `<details style="margin-top:8px;"><summary style="font-size:13.5px;font-w
 <button type="button" class="btn btn-green btn-sm" style="margin-top:8px;" onclick="policyMarkPaid()">Save payment</button>
 <p style="font-size:11.5px;color:var(--muted);margin-top:4px;">The payment is added to that person's ledger and they see it in their own dashboard. Entries cannot be deleted; if you make a mistake, tell me and add a note.</p>
 </details>`;
+}
+function policyPaneShows_(secs, k) {
+  const a = String(secs).split(" ");
+  return a.indexOf(k) !== -1 || (k === "bur" && (a.indexOf("sum") !== -1 || a.indexOf("fund") !== -1));
+}
+function policyMoneyPane_(k) {
+try { sessionStorage.setItem("alennMoneyPane", k); } catch (e) {}
+const box = document.getElementById("policyBox"); if (!box) return;
+box.querySelectorAll(".pol-msub-b").forEach(b => b.classList.toggle("on", b.dataset.pane === k));
+box.querySelectorAll("[data-msec]").forEach(el => { el.hidden = !policyPaneShows_(el.dataset.msec, k); });
+const sub = box.querySelector(".pol-msub");
+if (sub) { const top = sub.getBoundingClientRect().top + window.scrollY - 120; if (window.scrollY > top) window.scrollTo({ top: Math.max(0, top), behavior: "smooth" }); }
 }
 function policyShowTab_(k) {
 window.policyTab_ = k; try { sessionStorage.setItem("alennPolicyTab", k); } catch (e) {}
@@ -8014,7 +8083,7 @@ function policyFld_(id, label, inner, o) {
 }
 function policyEntryPick_(k) {
   const map = { cash: "entCash", reg: "entReg", split: "entSplit", adj: "entAdj", fee: "entFee", regs: "entRegList" };
-  Object.keys(map).forEach(x => { const d = document.getElementById(map[x]); if (d) d.open = x === k; });
+  Object.keys(map).forEach(x => { const d = document.getElementById(map[x]); if (d) { d.open = x === k; const c = d.closest(".pol-entcard"); if (c) c.classList.toggle("show", x === k); } });
   document.querySelectorAll("#policyBox .pol-ebtn").forEach(b => b.classList.toggle("on", b.dataset.ent === k));
   if (k === "cash") { const p = document.getElementById("cashPayer"); if (p && p.value !== "parent") { p.value = "parent"; if (p.onchange) p.onchange(); } }
   const d = document.getElementById(map[k]);
@@ -8104,8 +8173,58 @@ function crmGo_(tab) {
   const q = document.getElementById("crmQnav");
   if (q) { const y = q.getBoundingClientRect().top + window.scrollY - 64; if (window.scrollY > y + 4 || window.scrollY < y - 400) window.scrollTo({ top: Math.max(0, y), behavior: "smooth" }); }
 }
+function crmEntry_(k) {
+  const m = document.getElementById("crmEntMenu"); if (m) m.open = false;
+  try { sessionStorage.setItem("alennPolicyTab", "entries"); } catch (e) {}
+  window.policyTab_ = "entries";
+  crmGo_("policies");
+  let tries = 0;
+  const go = () => {
+    if (document.querySelector("#policyBox .pol-tab[data-tab='entries']")) { try { policyShowTab_("entries"); policyEntryPick_(k); } catch (e) {} return; }
+    if (++tries < 30) setTimeout(go, 150);
+  };
+  setTimeout(go, 120);
+}
+document.addEventListener("click", e => { const m = document.getElementById("crmEntMenu"); if (m && m.open && !e.target.closest("#crmEntMenu")) m.open = false; });
+function crmGoMoney_() {
+  try { sessionStorage.setItem("alennPolicyTab", "money"); } catch (e) {}
+  window.policyTab_ = "money";
+  crmGo_("policies");
+  setTimeout(() => { try { if (document.querySelector("#policyBox .pol-tab[data-tab='money']")) policyShowTab_("money"); } catch (e) {} }, 120);
+}
+// 13 Dec 2026: one search box for tutors and parents. It only looks at what this person is already allowed to see.
+function crmGSearch_() {
+  const inp = document.getElementById("crmGSearch"), res = document.getElementById("crmGSRes"); if (!inp || !res || typeof currentUser === "undefined" || !currentUser) return;
+  const q = inp.value.trim().toLowerCase();
+  if (q.length < 2) { res.hidden = true; res.innerHTML = ""; return; }
+  const qd = q.replace(/\D/g, "");
+  const hit = o => { const hay = `${o.id || ""} ${o.name || ""} ${o.phone || ""} ${o.email || ""}`.toLowerCase(); return hay.includes(q) || (qd.length >= 4 && String(o.phone || "").replace(/\D/g, "").includes(qd)); };
+  const isDir = currentUser.role === "director";
+  const tut = (crmData.tutors || []).filter(t => !isHiddenRecord(t) && hit(t)).slice(0, 6);
+  const led = (crmData.leads || []).filter(l => { if (isHiddenRecord(l)) return false; const owner = l.assignedStaff || "Unassigned"; if (!isDir && owner !== currentUser.name && owner !== "Unassigned") return false; return hit(l); }).slice(0, 6);
+  const row = (k, o, sub) => `<button type="button" class="crm-gs-row" data-k="${k}" data-id="${esc(String(o.id || ""))}">${k === "t" ? "🎓" : "👨‍👩‍👧"} <b>${esc(o.name || "-")}</b><small>${esc(sub)}</small></button>`;
+  res.innerHTML = (tut.length || led.length)
+    ? tut.map(t => row("t", t, [t.phone, t.area, t.id].filter(Boolean).join(" · "))).join("") + led.map(l => row("l", l, [l.phone, l.classExam, l.area].filter(Boolean).join(" · "))).join("")
+    : `<div class="crm-gs-none">No tutor or parent found for “${esc(inp.value.trim())}”.</div>`;
+  res.hidden = false;
+}
+document.addEventListener("click", e => {
+  const res = document.getElementById("crmGSRes"); if (!res || res.hidden) return;
+  const row = e.target.closest && e.target.closest(".crm-gs-row");
+  if (row) {
+    const k = row.dataset.k, id = row.dataset.id;
+    const target = k === "t" ? { tab: "tutors", input: "fSearch", fn: "renderTutors" } : { tab: "leads", input: "leadSearch", fn: "renderLeads" };
+    switchCrmTab(target.tab);
+    const el = document.getElementById(target.input); if (el) { el.value = id; try { window[target.fn](); } catch (err) {} }
+    res.hidden = true; const gi = document.getElementById("crmGSearch"); if (gi) gi.value = "";
+    return;
+  }
+  if (!e.target.closest("#crmGS")) res.hidden = true;
+});
 function crmGoAlerts_() {
-  const b = document.getElementById("crmAlertsBox"); if (!b || b.style.display === "none") { toast("✅ No alerts right now."); return; }
+  const b = document.getElementById("crmAlertsBox"); const qn = document.getElementById("crmQnavAlertN");
+  if (!b || !qn || qn.style.display === "none") { toast("✅ No alerts right now."); return; }
+  window.crmAlertsReveal_ = true; crmAlertsSync_();
   b.open = true; const y = b.getBoundingClientRect().top + window.scrollY - 130; window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
 }
 function crmQnavSync_(tab) {
@@ -8116,11 +8235,28 @@ function crmQnavSync_(tab) {
   if (st) st.style.display = (old && old.style.display !== "none" && currentUser?.role === "director") ? "" : "none";
 }
 const CRM_ALERT_NAMES_ = { parentFeedbackAlertBanner: "👪 Parent portal", tutorReportAlertBanner: "📝 Tutor reports", flaggedAlertBanner: "🚩 Flagged", commissionAlertBanner: "💰 Commission", renewalAlertBanner: "⏰ Renewals", policyConsentBanner: "📜 Policy answer" };
+// 13 Dec 2026: an alert you have seen stays out of the way. "Seen" is remembered in this phone/browser only (nothing is saved in the sheet).
+// The bell number keeps counting every alert that is still true; the orange bar opens again by itself when an alert is new or its number changes.
+function crmAlertKey_() { return "alennAlertSeen:" + ((typeof currentUser !== "undefined" && currentUser && currentUser.name) || "x"); }
+function crmAlertSeenMap_() { try { return JSON.parse(localStorage.getItem(crmAlertKey_()) || "{}") || {}; } catch (e) { return {}; } }
+function crmAlertSig_(el) { return String(el.textContent || "").replace(/\s+/g, " ").trim(); }
+function crmAlertMarkSeen_(ids) {
+  const m = crmAlertSeenMap_();
+  (ids || []).forEach(id => { const el = document.getElementById(id); if (el) m[id] = crmAlertSig_(el); });
+  try { localStorage.setItem(crmAlertKey_(), JSON.stringify(m)); } catch (e) {}
+  window.crmAlertsReveal_ = false;
+  crmAlertsSync_();
+}
 function crmAlertsSync_() {
   const box = document.getElementById("crmAlertsBox"), chips = document.getElementById("crmAlertChips"); if (!box || !chips) return;
+  if (!box.__seenBound) { box.__seenBound = 1; box.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[role=button]"); if (b && b.id && CRM_ALERT_NAMES_[b.id]) setTimeout(() => crmAlertMarkSeen_([b.id]), 0); }); }
   const on = Object.keys(CRM_ALERT_NAMES_).map(id => document.getElementById(id)).filter(el => el && el.style.display !== "none" && el.textContent.trim());
-  box.style.display = on.length ? "" : "none";
-  chips.innerHTML = on.map(el => { const n = (el.textContent.match(/\d+/) || [""])[0]; return `<button type="button" class="crm-al-chip" onclick="event.preventDefault();event.stopPropagation();document.getElementById('${el.id}').click();">${CRM_ALERT_NAMES_[el.id]}${n && n !== "0" ? ` <b>${n}</b>` : ""}</button>`; }).join("");
+  const seen = crmAlertSeenMap_();
+  const fresh = on.filter(el => seen[el.id] !== crmAlertSig_(el));
+  box.style.display = (on.length && (fresh.length || window.crmAlertsReveal_)) ? "" : "none";
+  const allIds = on.map(el => el.id);
+  chips.innerHTML = on.map(el => { const n = (el.textContent.match(/\d+/) || [""])[0]; const isNew = seen[el.id] !== crmAlertSig_(el); return `<button type="button" class="crm-al-chip${isNew ? "" : " seen"}" onclick="event.preventDefault();event.stopPropagation();document.getElementById('${el.id}').click();crmAlertMarkSeen_(['${el.id}']);">${CRM_ALERT_NAMES_[el.id]}${n && n !== "0" ? ` <b>${n}</b>` : ""}</button>`; }).join("")
+    + (on.length ? `<button type="button" class="crm-al-chip crm-al-done" onclick="event.preventDefault();event.stopPropagation();crmAlertMarkSeen_(${JSON.stringify(allIds).replace(/"/g, "&quot;")});">✓ Mark all seen</button>` : "");
   const qn = document.getElementById("crmQnavAlertN"); if (qn) { qn.textContent = on.length; qn.style.display = on.length ? "" : "none"; }
 }
 function crmTodayIso_() { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
@@ -8156,7 +8292,7 @@ function crmMyBar_() {
     cards = `<div class="crm-mc"><span>Money</span><b>Loading…</b></div>`;
     if (!window.__crmMoneyAsked && typeof loadStaffPolicies === "function") { window.__crmMoneyAsked = true; try { loadStaffPolicies(true); } catch (e) {} }
   }
-  box.innerHTML = `${code ? `<div class="crm-links"><span class="crm-links-t">🔗 ${isDir ? "My" : "My"} form links</span><button type="button" class="crm-lk parent" onclick="policyCopyLink_(this,'https://mytuitiontutor.com/?ref=${code}#book-free-demo')">📋 Copy Parent link</button><button type="button" class="crm-lk tutor" onclick="policyCopyLink_(this,'https://mytuitiontutor.com/?ref=${code}#tutor-registration')">📋 Copy Tutor link</button></div>` : ""}
+  box.innerHTML = `<div class="crm-links"><details class="crm-ent" id="crmEntMenu"><summary class="crm-lk ent">➕ Add entry</summary><div class="crm-ent-menu"><button type="button" onclick="crmEntry_('reg')">🧾 Tutor ₹400 registration<small>cash / UPI</small></button><button type="button" onclick="crmEntry_('${isDir ? "cash" : "fee"}')">💵 Parent tuition fee<small>cash / UPI / bank</small></button></div></details>${code ? `<button type="button" class="crm-lk parent" onclick="policyCopyLink_(this,'https://mytuitiontutor.com/?ref=${code}#book-free-demo')">📋 Parent link</button><button type="button" class="crm-lk tutor" onclick="policyCopyLink_(this,'https://mytuitiontutor.com/?ref=${code}#tutor-registration')">📋 Tutor link</button>` : ""}</div>
 <div class="crm-money" role="button" tabindex="0" onclick="crmGo_('policies');setTimeout(()=>{try{policyShowTab_('money')}catch(e){}},300);" title="Open the full money details">
 <div class="crm-mc today"><span>🆕 New leads today</span><b>${newToday}</b></div>${cards}
 <div class="crm-mc-more">${isDir ? "Team money" : "My Money"} ›</div></div>`;
@@ -8189,6 +8325,7 @@ const panel = document.getElementById("panel-" + t);
 if (panel) panel.style.display = (t === tab) ? "block" : "none";
 });
 if (tab === "policies") loadStaffPolicies("tab");
+try { document.getElementById("crmDashboard")?.classList.toggle("on-policies", tab === "policies"); } catch (e) {}
 try { crmQnavSync_(tab); } catch (e) {}
 }
 function filterPendingTutorReports() {
