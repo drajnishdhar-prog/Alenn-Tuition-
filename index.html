@@ -554,6 +554,13 @@ footer a{color: #93c5fd;font-weight: 600}
 #inquiryForm select.touched:valid,#tutorForm select.touched:valid{background-image:none;padding-right:10px}
 #inquiryForm .touched:invalid,#tutorForm .touched:invalid{border-color:#dc2626}
 .fm-err{font-size:12px;color:#dc2626;font-weight:600;margin-top:4px}
+.chip-scroll{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+.chip-scroll::-webkit-scrollbar{display:none}
+.chip-scroll .chip{flex:0 0 auto;white-space:nowrap}
+.pill-group{display:flex;flex-wrap:wrap;gap:7px}
+.pill-group button{background:#f8fafc;border:1px solid #cbd5e1;color:#1e293b;border-radius:999px;padding:8px 13px;font-size:13px;font-weight:700;cursor:pointer}
+.pill-group button.on{background:#eff6ff;border-color:var(--primary);color:var(--primary)}
+.fm-opt{font-weight:400;color:var(--muted);font-size:12px}
 details.fm-more{border:1px dashed #cbd5e1;border-radius:12px;padding:8px 12px;margin:4px 0 12px;background:#f8fafc}
 details.fm-more>summary{cursor:pointer;font-weight:700;font-size:13.5px;color:#1d4ed8;list-style:none}
 details.fm-more>summary::-webkit-details-marker{display:none}
@@ -742,6 +749,7 @@ footer .fc-btn .fc-txt{flex:1}
 .fc-row2 .fc-pill{display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.3;padding:9px 10px;border-radius:14px}
 .bottom-bar{transition:transform .25s ease}
 .bottom-bar.bb-hide{transform:translateY(115%)}
+.bottom-bar.bb-form{transform:translateY(115%);pointer-events:none}
 .to-top.at-foot{bottom:18px}
 @media (max-width:600px){
 footer .fc-btn{padding:10px 12px}
@@ -1480,14 +1488,15 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
     <div id="officeSection" class="card office-compact">
       <div style="text-align:center;margin-bottom:12px;">
         <span class="badge b-green">✔ VERIFIED GOOGLE BUSINESS PROFILE • VARANASI</span>
-        <h3 style="margin-top:6px;">Visit Our Office & Read Verified Google Reviews</h3>
+        <h3 style="margin-top:6px;">Our Office & Verified Google Reviews</h3>
       </div>
-      <iframe id="officeMapFrame" title="Alenn Tuition Bureau Varanasi Map" style="width:100%;height:210px;border:0;border-radius:14px;margin-bottom:12px;" loading="lazy" referrerpolicy="no-referrer-when-downgrade" data-src="https://maps.google.com/maps?q=Nirala%20Nagar%20Shivpurawa%20Mahmoorganj%20Varanasi%20221010&t=&z=14&ie=UTF8&iwloc=&output=embed"></iframe>
+      <iframe id="officeMapFrame" title="Alenn Tuition Bureau Varanasi Map" style="width:100%;height:64px;border:0;border-radius:12px;margin-bottom:8px;" loading="lazy" referrerpolicy="no-referrer-when-downgrade" data-src="https://maps.google.com/maps?q=Nirala%20Nagar%20Shivpurawa%20Mahmoorganj%20Varanasi%20221010&t=&z=14&ie=UTF8&iwloc=&output=embed"></iframe>
       <div class="office-tiles">
         <p class="ot"><span class="ot-ico">📍</span><span><b>Address:</b> Nirala Nagar, Shivpurawa, Mahmoorganj, Varanasi, Uttar Pradesh 221010</span></p>
         <p class="ot"><span class="ot-ico">🕒</span><span><b>Support Hours:</b> Monday – Sunday, 7:00 AM – 9:30 PM</span></p>
         <p class="ot"><span class="ot-ico">📞</span><span><b>Phone / WhatsApp:</b> +91 99196 66650 / +91 99199 91185</span></p>
       </div>
+      <p style="font-size:13px;margin:0 0 12px;padding:8px 12px;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;line-height:1.5;">🗓️ <b>Our services are fully online / by phone.</b> We meet at the office by appointment only — please call or WhatsApp us before visiting.</p>
       <p style="font-size:14px;margin-bottom:12px;"><a href="https://share.google/z2l7px6tb2f9FLRxZ" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;"><b>⭐ 4.9 on Google</b> · <b>1,300+ reviews</b> from Varanasi parents &amp; students</a></p>
       <div class="grid-2 office-btns">
         <a class="btn btn-navy" href="https://share.google/z2l7px6tb2f9FLRxZ" target="_blank" rel="noopener">⭐ View Google Profile & Reviews</a>
@@ -2219,8 +2228,8 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
       </div>
       <div class="field">
         <label for="inqSubjects">Specific Subjects Needed <span class="req">*</span></label>
-        <input id="inqSubjects" class="input" required placeholder="e.g., Physics, Chemistry, Biology / Maths / Psychology" aria-label="Specific Subjects Needed">
-        <div class="chip-wrap">
+        <input id="inqSubjects" class="input" required placeholder="Tap above, or type any subject (e.g., Spoken English, Computer, Music)" aria-label="Specific Subjects Needed">
+        <div class="chip-wrap chip-scroll" id="inqSubjChips">
           <button type="button" class="chip" onclick="appendSubject('Physics')">+ Physics</button>
           <button type="button" class="chip" onclick="appendSubject('Chemistry')">+ Chemistry</button>
           <button type="button" class="chip" onclick="appendSubject('Biology')">+ Biology</button>
@@ -2254,20 +2263,21 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
           </select>
         </div>
       </div>
-      <details class="fm-more">
-        <summary>➕ More preferences (optional) — tutor gender, timing &amp; budget</summary>
+      <div class="fm-open-prefs" style="margin:4px 0 12px;">
       <div class="grid-2">
         <div class="field">
-          <label for="inqGender">Tutor Gender Preference</label>
-          <select id="inqGender" class="input" aria-label="Tutor Gender Preference">
+          <label for="inqGender">Tutor Gender Preference <span class="fm-opt">(optional)</span></label>
+          <div class="pill-group" data-for="inqGender"></div>
+          <select id="inqGender" class="input" style="display:none" aria-label="Tutor Gender Preference">
             <option>Any (Male / Female)</option>
             <option>Female Tutor Preferred</option>
             <option>Male Tutor Preferred</option>
           </select>
         </div>
         <div class="field">
-          <label for="inqTiming">Preferred Timing</label>
-          <select id="inqTiming" class="input" aria-label="Preferred Timing">
+          <label for="inqTiming">Preferred Timing <span class="fm-opt">(optional)</span></label>
+          <div class="pill-group" data-for="inqTiming"></div>
+          <select id="inqTiming" class="input" style="display:none" aria-label="Preferred Timing">
             <option>Evening (4:00 PM – 8:00 PM)</option>
             <option>Morning (6:00 AM – 11:00 AM)</option>
             <option>Afternoon (1:00 PM – 4:00 PM)</option>
@@ -2275,7 +2285,7 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
           </select>
         </div>
         <div class="field">
-          <label for="inqBudget">Budget Preference (Monthly / Per-Class)</label>
+          <label for="inqBudget">Fee Preference <span class="fm-opt">(optional — monthly / per-class)</span></label>
           <select id="inqBudget" class="input" aria-label="Budget Preference">
             <option>Discuss on Call</option>
             <optgroup label="📅 Monthly Tuition Budget (Class-Wise)">
@@ -2292,9 +2302,10 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
               <option>₹800 – ₹900+ / class (Senior NEET / IIT-JEE Adv / Dropper)</option>
             </optgroup>
           </select>
+          <small id="inqFeeHint" style="display:none;margin-top:5px;font-size:12px;color:var(--muted);line-height:1.4;"></small>
         </div>
       </div>
-      </details>
+      </div>
       <div class="field">
         <label for="inqHeard">How did you hear about us? <small style="font-weight:400;color:var(--muted);">(optional)</small></label>
         <select id="inqHeard" class="input" onchange="heardFromToggle_('inq')">
@@ -2469,7 +2480,6 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
           <label for="tutVehicle">Conveyance / Vehicle <span class="req">*</span></label>
           <select id="tutVehicle" class="input" onchange="updateTutorMailSync()" aria-label="Conveyance or Vehicle">
             <option>Yes, I have a Two-Wheeler</option>
-            <option>Yes, I have a Four-Wheeler</option>
             <option>Public Transport / Local Walking</option>
           </select>
         </div>
@@ -2807,7 +2817,6 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
             <label for="tpVehicle">Conveyance / Vehicle</label>
             <select id="tpVehicle" class="input" aria-label="Conveyance or Vehicle">
               <option>Yes, I have a Two-Wheeler</option>
-              <option>Yes, I have a Four-Wheeler</option>
               <option>Public Transport / Local Walking</option>
             </select>
           </div>
@@ -7173,6 +7182,16 @@ const summaryHtml = sm ? `<div class="card" style="border:1.5px solid #93c5fd;ba
 ${dirTeamRow ? `<div class="dir"><span>👑 Your share in this (Director, this month)</span><b>${policyRupees_(dirTeamRow.month.earnedDue)}</b><small>Full details: Team earnings table, Rahul Sir row. Only you see this.</small></div>` : ""}
 </div>
 </div>
+${(r.isDirector && sm.reconcile) ? `<div class="pol-fsum" style="margin-top:10px;border:1.5px solid ${sm.reconcile.ok ? "#86efac" : "#fcd34d"};background:${sm.reconcile.ok ? "#f0fdf4" : "#fffbeb"};">
+<div class="pol-fsum-h">🧮 Month check (only you see this)</div>
+<div class="pol-frow"><span>💵 Money counted in</span><b>${policyRupees_(sm.reconcile.inflow)}</b></div>
+${sm.reconcile.gateway ? `<div class="pol-frow"><span>➖ PhonePe / Razorpay charge taken out first</span><b>${policyRupees_(sm.reconcile.gateway)}</b></div>` : ""}
+<div class="pol-frow"><span>🧰🛟 Expense Fund + Reserve</span><b>${policyRupees_(sm.reconcile.funds)}</b></div>
+<div class="pol-frow"><span>👥 Shared by the team</span><b>${policyRupees_(sm.reconcile.team)}</b></div>
+<div class="pol-frow big"><span>${sm.reconcile.ok ? "✅ Everything matches" : "⚠️ " + esc(sm.reconcile.status)}</span><b>${sm.reconcile.ok ? "" : policyRupees_(Math.abs(sm.reconcile.diff))}</b></div>
+${sm.reconcile.items.length ? `<div style="font-size:12.5px;color:#475569;margin-top:6px;">Please look at:${sm.reconcile.items.map(it => `<div>• <b>${it.count}</b> ${esc(it.text)}</div>`).join("")}</div>` : (sm.reconcile.ok ? "" : `<div style="font-size:12.5px;color:#475569;margin-top:6px;">No known cause found in the lists. Compare with the Team earnings table.</div>`)}
+<div style="font-size:11.5px;color:#64748b;margin-top:6px;">Read-only check. It changes no figure. A difference of up to ₹5 is only rounding.</div>
+</div>` : ""}
 <div class="pol-fgrid">
 <div class="pol-fcard">
 <div class="pol-fcard-h">🧰 2. Expense Fund<small>Updates as soon as an expense is added</small></div>
@@ -7200,7 +7219,7 @@ ${polContrib.length ? polContrib.map(c => `<div class="pol-lb"><div class="pol-l
 </div>
 </div>
 <div style="font-size:12.5px;line-height:1.7;color:#334155;">
-• PhonePe charges this month: <b>${policyRupees_(sm.gatewayAll)}</b>${sm.gatewayCharges ? ` · taken out before the split: ${policyRupees_(sm.gatewayCharges)}` : ""}${sm.gatewayByDirector ? ` · borne by the Director: ${policyRupees_(sm.gatewayByDirector)}` : ""} (taken out before the split now: <b>${sm.deductGateway ? "Yes" : "No"}</b>)${sm.adjustments ? `<br>• Director adjustments this month (Rules 4, 5, 15): ${policyRupees_(sm.adjustments)}` : ""}
+• PhonePe / Razorpay charges this month: <b>${policyRupees_(sm.gatewayAll)}</b>${sm.gatewayCharges ? ` · taken out before the split: ${policyRupees_(sm.gatewayCharges)}` : ""}${sm.gatewayByDirector ? ` · borne by the Director: ${policyRupees_(sm.gatewayByDirector)}` : ""} (taken out before the split now: <b>${sm.deductGateway ? "Yes" : "No"}</b>)${sm.adjustments ? `<br>• Director adjustments this month (Rules 4, 5, 15): ${policyRupees_(sm.adjustments)}` : ""}
 </div>
 ${fundShort ? `<p style="font-size:12.5px;margin:8px 0 0;color:#b91c1c;">The Expense Fund has spent more than it received. Under Rule 5, a shortfall is shared by all four in proportion to their earnings that month, or carried until more comes in.</p>` : ""}
 ${r.isDirector && payBackNow > 0 ? `<p style="font-size:12.5px;margin:8px 0 0;color:#1e40af;">The Expense Fund has ${policyRupees_(sm.expenseFundBalance)} spare. You can pay yourself back up to ${policyRupees_(payBackNow)}: choose "Paying back the Director's earlier spending" below.</p>` : ""}
@@ -7277,14 +7296,19 @@ const settingsHtml = r.isDirector ? `<div class="card">
 <p style="font-size:12px;color:var(--muted);margin:2px 0 10px;">Each change asks you to confirm before it is saved.</p>
 <div class="pol-setgrid">
 <div class="pol-set">
-<div class="pol-set-top"><div class="pol-set-txt"><div class="pol-set-name">💸 Take the PhonePe charge out before the split</div><div class="pol-set-help"><b>On:</b> the PhonePe charge is taken out of the commission first, then the rest is shared (Rule 20). <b>Off:</b> the full commission is shared.</div></div>${setChip(st.deductGateway)}</div>
+<div class="pol-set-top"><div class="pol-set-txt"><div class="pol-set-name">💸 Take the PhonePe / Razorpay charge out before the split</div><div class="pol-set-help"><b>On:</b> the PhonePe / Razorpay charge is taken out of the commission first, then the rest is shared (Rule 20). <b>Off:</b> the full commission is shared.</div></div>${setChip(st.deductGateway)}</div>
 <details class="pol-set-edit"><summary>✏️ Change this setting</summary><div class="pol-set-hist">Earlier changes: ${histLine2("deductGateway", setOnOff)}</div>
 <div class="pol-set-act"><label class="pol-set-f"><span>Change to</span><select id="setDeduct" class="input"><option value="No"${st.deductGateway ? "" : " selected"}>Off: share the full commission</option><option value="Yes"${st.deductGateway ? " selected" : ""}>On: take the charge out first</option></select></label><label class="pol-set-f"><span>Starts on</span><input id="setDeductFrom" class="input" type="date" value="${todayIso}" min="${todayIso}"></label><button type="button" class="pol-btn primary" onclick="policySetDated('deductGateway','setDeduct','setDeductFrom')">💾 Save change</button></div></details>
 </div>
 <div class="pol-set">
-<div class="pol-set-top"><div class="pol-set-txt"><div class="pol-set-name">📊 Backup charge % (when the exact charge is missing)</div><div class="pol-set-help">Used only while the setting above is On, for a payment whose exact PhonePe charge is not filled in. Example: 2 means 2%.</div></div><span class="pol-state val">${esc(st.gatewayPct || 0)}%</span></div>
+<div class="pol-set-top"><div class="pol-set-txt"><div class="pol-set-name">📊 Backup charge % — PhonePe (when the exact charge is missing)</div><div class="pol-set-help">Used only while the setting above is On, for a payment whose exact charge is not filled in. Example: 2 means 2%. Razorpay payments use this too, unless you set a separate Razorpay % below.</div></div><span class="pol-state val">${esc(st.gatewayPct || 0)}%</span></div>
 <details class="pol-set-edit"><summary>✏️ Change this setting</summary><div class="pol-set-hist">Earlier changes: ${histLine2("gatewayPct", v => v + "%")}</div>
 <div class="pol-set-act"><label class="pol-set-f"><span>New %</span><input id="setPct" class="input" inputmode="decimal" placeholder="e.g. 2"></label><label class="pol-set-f"><span>Starts on</span><input id="setPctFrom" class="input" type="date" value="${todayIso}" min="${todayIso}"></label><button type="button" class="pol-btn primary" onclick="policySetDated('gatewayPct','setPct','setPctFrom')">💾 Save change</button></div></details>
+</div>
+<div class="pol-set">
+<div class="pol-set-top"><div class="pol-set-txt"><div class="pol-set-name">📊 Backup charge % — Razorpay (optional)</div><div class="pol-set-help">If Razorpay charges a different % than PhonePe, set it here once. It is used for a Razorpay payment whose exact charge is not filled in. Write <b>same</b> to use the PhonePe % above again.</div></div><span class="pol-state val">${st.gatewayPctRzp === "" || st.gatewayPctRzp === undefined || st.gatewayPctRzp === null ? "Same as PhonePe (" + esc(st.gatewayPct || 0) + "%)" : esc(st.gatewayPctRzp) + "%"}</span></div>
+<details class="pol-set-edit"><summary>✏️ Change this setting</summary><div class="pol-set-hist">Earlier changes: ${histLine2("gatewayPctRzp", v => v === "" ? "same as PhonePe" : v + "%")}</div>
+<div class="pol-set-act"><label class="pol-set-f"><span>New % (or: same)</span><input id="setPctRzp" class="input" inputmode="decimal" placeholder="e.g. 2.5"></label><label class="pol-set-f"><span>Starts on</span><input id="setPctRzpFrom" class="input" type="date" value="${todayIso}" min="${todayIso}"></label><button type="button" class="pol-btn primary" onclick="policySetDated('gatewayPctRzp','setPctRzp','setPctRzpFrom')">💾 Save change</button></div></details>
 </div>
 <div class="pol-set">
 <div class="pol-set-top"><div class="pol-set-txt"><div class="pol-set-name">🧾 PhonePe charge when a parent pays the full fee online</div><div class="pol-set-help">When a parent pays the whole fee (the teacher's half too) through PhonePe, who bears the charge on the teacher's half?</div></div><span class="pol-state dec">✅ Decided</span></div>
@@ -7733,8 +7757,8 @@ function policySetDated(setting, valId, fromId) {
 const value = (document.getElementById(valId)?.value || "").trim();
 const from = (document.getElementById(fromId)?.value || "").trim();
 if (!value || !from) { toast("⚠ Fill the value and the start date."); return; }
-const name = setting === "deductGateway" ? "Take the PhonePe charge out before the split" : "Backup charge %";
-const shown = setting === "deductGateway" ? (/^yes$/i.test(value) ? "On: take the charge out first" : "Off: share the full commission") : value + "%";
+const name = setting === "deductGateway" ? "Take the PhonePe / Razorpay charge out before the split" : setting === "gatewayPctRzp" ? "Backup charge % — Razorpay" : "Backup charge % — PhonePe";
+const shown = setting === "deductGateway" ? (/^yes$/i.test(value) ? "On: take the charge out first" : "Off: share the full commission") : (/^same$/i.test(value) ? "Same % as PhonePe" : value + "%");
 policyConfirm_({ icon: setting === "deductGateway" ? "💸" : "📊", title: "Save this change?", lines: [`<b>${policyEsc_(name)}</b>`, `New: <b>${policyEsc_(shown)}</b>`, `Starts on <b>${policyEsc_(policyDmy_(from))}</b>. Earlier dates stay as they are.`], ok: "Save change", cancel: "Cancel" }).then(yes => {
 if (yes) policyAdmin_({ op: "setSetting", setting: setting, value: value, from: from }, "✅ Setting saved.");
 });
@@ -7754,7 +7778,10 @@ const r = await policyAdminRaw_({ op: "previewWhatsApp" });
 if (!r || r.status !== "ok") { toast("⚠ " + ((r && r.message) || "Could not make the preview.")); return; }
 const w = window.open("", "_blank");
 if (!w) { toast("⚠ Allow pop-ups to see the preview."); return; }
-w.document.write(`<!doctype html><meta charset="utf-8"><title>WhatsApp preview</title><body style="font-family:sans-serif;max-width:680px;margin:20px auto;padding:0 12px;"><h2>WhatsApp preview — ${esc(policyMonthName_(r.month))}</h2><p>Nothing has been sent. Sending is <b>${r.on ? "ON" : "OFF"}</b>${r.sentAlready ? " (already sent for this month)" : ""}. When it is on, these go out when you close the month.</p>${r.messages.map(m => `<h3>${esc(m.name)}${m.hasNumber ? "" : " — no WhatsApp number on file"}</h3><pre style="white-space:pre-wrap;background:#dcf8c6;padding:10px;border-radius:8px;">${esc(m.text)}</pre>`).join("")}</body>`);
+const waTexts = r.messages.map(m => m.text);
+const waCss = 'body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;background:#f1f5f9;color:#0f172a;margin:0;padding:14px;font-size:17px;line-height:1.55}.wrap{max-width:720px;margin:0 auto}h2{font-size:21px;margin:0 0 10px}.note{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px;font-size:15.5px;margin-bottom:14px}.card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:14px;margin-bottom:14px}.card h3{font-size:18px;margin:0 0 6px}.warn{color:#b45309;font-size:14px;font-weight:600}pre{white-space:pre-wrap;word-break:break-word;background:#dcf8c6;padding:14px;border-radius:12px;font:inherit;font-size:17px;margin:10px 0;border:1px solid #bbe5a0}.row{display:flex;gap:10px;flex-wrap:wrap}button{flex:1;min-width:140px;border:0;border-radius:12px;padding:13px 14px;font-size:16px;font-weight:700;text-align:center;cursor:pointer;font-family:inherit}.cp{background:#1d4ed8;color:#fff}.wa{background:#15803d;color:#fff}.all{background:#0f172a;color:#fff;width:100%;margin-bottom:14px}#ok{color:#15803d;font-weight:700;margin:6px 0 12px;min-height:20px}';
+const waScript = 'var T=' + JSON.stringify(waTexts).replace(/</g, "\\u003c") + ';function cp(t){var ok=document.getElementById("ok");function done(){ok.textContent="\\u2705 Copied. Paste it in WhatsApp."}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fb(t,done)})}else{fb(t,done)}}function fb(t,done){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");done()}catch(e){}document.body.removeChild(a)}function one(i){cp(T[i])}function allMsgs(){cp(T.join("\\n\\n----------\\n\\n"))}function wa(i){window.open("https://wa.me/?text="+encodeURIComponent(T[i]),"_blank")}';
+w.document.write(`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WhatsApp preview</title><style>${waCss}</style></head><body><div class="wrap"><h2>WhatsApp preview — ${esc(policyMonthName_(r.month))}</h2><div class="note">Nothing has been sent. Sending is <b>${r.on ? "ON" : "OFF"}</b>${r.sentAlready ? " (already sent for this month)" : ""}. When it is on, these go out when you close the month.<br>You can also copy a message, or send it yourself on WhatsApp, using the buttons.</div><div id="ok"></div>${r.messages.length > 1 ? '<button class="all" onclick="allMsgs()">📋 Copy all messages</button>' : ""}${r.messages.map((m, i) => `<div class="card"><h3>${esc(m.name)}</h3>${m.hasNumber ? "" : '<div class="warn">No WhatsApp number on file</div>'}<pre>${esc(m.text)}</pre><div class="row"><button class="cp" onclick="one(${i})">📋 Copy message</button><button class="wa" onclick="wa(${i})">💬 Send on WhatsApp</button></div></div>`).join("")}</div><script>${waScript}<\/script></body></html>`);
 w.document.close();
 }
 async function policyCloseMonth(month) {
@@ -7887,7 +7914,7 @@ body.innerHTML = `
 <div class="rpt-big"><span>Total collection</span><b>${R(x.collection.total)}</b></div>
 ${row(`Tuition commission (${x.collection.tuitions})`, R(x.collection.tuitionCommission))}
 ${row(`₹400 registrations / renewals (${x.collection.regs})`, R(x.collection.regAmount))}
-${row(`PhonePe charges (taken out before the split ${R(x.gateway.deducted)}, borne by the Director ${R(x.gateway.byDirector)})`, R(x.gateway.all))}</div>
+${row(`PhonePe / Razorpay charges (taken out before the split ${R(x.gateway.deducted)}, borne by the Director ${R(x.gateway.byDirector)})`, R(x.gateway.all))}</div>
 <div class="rpt-card"><h4>🏦 Funds (Rule 1, Rule 5)</h4>
 <div class="rpt-tiles"><div><span>Into the Expense Fund (10%)</span><b>${R(x.fund.expenseIn)}</b></div><div><span>Into the Reserve (5%)</span><b>${R(x.fund.reserveIn)}</b></div><div><span>Shared among the team (85%)</span><b>${R(x.fund.toStaff)}</b></div></div>
 ${row("Spent", R(x.fund.spent))}
@@ -13444,6 +13471,78 @@ initGoogleSignIn();
 if(!f||!("IntersectionObserver" in window))return;
 new IntersectionObserver(function(es){es.forEach(function(e){if(bar)bar.classList.toggle("bb-hide",e.isIntersecting);});},{threshold:0.05}).observe(f);
 if(tt){var chk=function(){var end=document.documentElement.scrollHeight-(window.scrollY+window.innerHeight);tt.classList.toggle("at-foot",end<70);};window.addEventListener("scroll",chk,{passive:true});chk();}})();
+</script>
+<script>
+/* 13 Dec 2026: Free Demo form looks - subjects in one sliding row, gender/timing as tap buttons (always visible), per-class fee rates only for NEET/JEE. The saved values and the form's sending are unchanged. */
+(function(){
+  function $(i){return document.getElementById(i);}
+  function pills(){
+    document.querySelectorAll(".pill-group[data-for]").forEach(function(g){
+      var sel=$(g.getAttribute("data-for")); if(!sel) return;
+      if(!g.children.length){
+        [].forEach.call(sel.options,function(o){
+          var b=document.createElement("button"); b.type="button";
+          b.textContent=o.text.replace(/\s*\(.*?\)\s*$/,"").replace(/ Preferred$/,"").replace(" / Discuss on Call","");
+          b.setAttribute("data-v",o.value||o.text);
+          b.onclick=function(){ sel.value=o.value||o.text; sel.dispatchEvent(new Event("change",{bubbles:true})); sync(); };
+          g.appendChild(b);
+        });
+      }
+    });
+    sync();
+  }
+  function sync(){
+    document.querySelectorAll(".pill-group[data-for]").forEach(function(g){
+      var sel=$(g.getAttribute("data-for")); if(!sel) return;
+      [].forEach.call(g.children,function(b){ b.classList.toggle("on", b.getAttribute("data-v")===sel.value); });
+    });
+  }
+  function subj(){
+    var inp=$("inqSubjects"), w=$("inqSubjChips"); if(!inp||!w) return;
+    var cur=inp.value.toLowerCase();
+    [].forEach.call(w.children,function(b){
+      var m=(b.getAttribute("onclick")||"").match(/appendSubject\('([^']+)'\)/);
+      b.classList.toggle("active", !!(m && cur.indexOf(m[1].toLowerCase())>-1));
+    });
+  }
+  function perClass(){
+    var c=$("inqClass"), h=$("inqFeeHint"); if(!c||!h) return;
+    var v=c.value||"", t="";
+    if(/NEET|JEE|IIT/i.test(v)) t="₹8,000 – ₹12,000+ / month, or ₹500 – ₹900+ / class";
+    else if(/Class 11|Class 12|Commerce|Arts|Humanities|CUET|NDA/i.test(v)) t="₹5,000 – ₹8,000 / month, or ₹500 – ₹700 / class";
+    else if(/Class 10|Class 9|NIOS|Olympiad/i.test(v)) t="₹4,000 – ₹6,500 / month, or ₹400 – ₹500 / class";
+    else if(/Class 6/i.test(v)) t="₹3,000 – ₹5,000 / month";
+    else if(/Class 1 to 5|Pre-Primary/i.test(v)) t="₹2,000 – ₹3,500 / month";
+    h.style.display=t?"block":"none";
+    h.textContent=t?("Usual range for this class: "+t+". Choose any option below, or Discuss on Call."):"";
+  }
+  function init(){
+    pills(); subj(); perClass();
+    var w=$("inqSubjChips"); if(w) w.addEventListener("click",function(){ setTimeout(subj,0); });
+    var i=$("inqSubjects"); if(i) i.addEventListener("input",subj);
+    var b=$("inqBudget"); if(b){ ["focus","mousedown","touchstart"].forEach(function(e){ b.addEventListener(e,perClass,{passive:true}); }); }
+    var cs=$("inqClassSearch"); if(cs){ ["input","change","blur"].forEach(function(e){ cs.addEventListener(e,function(){ setTimeout(perClass,50); }); }); }
+    var cl=$("inqClass"); if(cl) cl.addEventListener("change",perClass);
+    var last=null; setInterval(function(){ var c=$("inqClass"); if(c && c.value!==last){ last=c.value; perClass(); } },500);
+    var f=$("inquiryForm"); if(f) f.addEventListener("reset",function(){ setTimeout(function(){sync();subj();perClass();},0); });
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init); else init();
+})();
+</script>
+<script>
+/* 13 Dec 2026: the Call / WhatsApp / Free Demo bar hides while a form is being filled (a field is selected, or a form is on screen) and comes back after. Nothing else changes. */
+(function(){
+  var bar=document.querySelector(".bottom-bar"); if(!bar) return;
+  var focused=false, inView={}, t=null;
+  function apply(){ var any=false; for(var k in inView){ if(inView[k]) any=true; } bar.classList.toggle("bb-form", focused||any); }
+  function isField(el){ return !!(el && el.matches && el.matches("input,select,textarea") && !el.closest(".bottom-bar")); }
+  document.addEventListener("focusin",function(e){ if(isField(e.target)){ clearTimeout(t); focused=true; apply(); } });
+  document.addEventListener("focusout",function(){ clearTimeout(t); t=setTimeout(function(){ focused=isField(document.activeElement); apply(); },250); });
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ inView[e.target.id]=e.isIntersecting; }); apply(); },{threshold:0.05});
+    ["inquiryForm","tutorForm","tpLookupForm","tpForm","ppLookupForm"].forEach(function(id){ var f=document.getElementById(id); if(f) io.observe(f); });
+  }
+})();
 </script>
 <script>
 /* ===== Display-only date order: shows 2026-12-10 as 10-12-2026 on screen. Stored data, forms and messages are NOT changed. ===== */
