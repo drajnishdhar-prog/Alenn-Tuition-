@@ -66,7 +66,7 @@ a{color: inherit;text-decoration: none}
 .dcta-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .dcta{border:0;border-radius:12px;padding:11px 8px;font-weight:800;font-size:14px;text-align:center;cursor:pointer;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:inherit;color:#fff}
 .dcta small{font-size:10.5px;font-weight:600;opacity:.9}
-.dcta.demo{background:var(--primary,#1d4ed8)}
+.dcta.demo{background:#dc2626}
 .dcta.call{background:#15803d}
 .dgrp{border:1px solid var(--border);border-radius:12px;padding:0 10px;background:#fff}
 .dgrp>summary{list-style:none;cursor:pointer;padding:11px 2px;font-weight:800;font-size:13.5px;color:var(--navy,#0b1530);display:flex;justify-content:space-between;align-items:center}
@@ -1057,7 +1057,11 @@ body.pol-gated .pol-gate-bar span{display:block;font-size:12.5px;opacity:.9;marg
 .crm-gs-row small{display:block;color:#64748b;font-size:11.5px}
 .crm-gs-row:hover{background:#eff6ff}
 .crm-gs-none{padding:10px 12px;font-size:12.5px;color:#64748b}
-.crm-ent{position:relative;flex:1}
+.crm-links:has(#crmEntMenu){display:grid;grid-template-columns:1fr 1.25fr 1.25fr;gap:6px}
+.crm-links:has(#crmEntMenu) .crm-lk{width:100%;min-width:0;padding:9px 4px;font-size:12.5px;white-space:nowrap;text-align:center}
+.crm-ent{position:relative;min-width:0}
+.crm-ent>summary{padding:9px 4px}
+#crmDashboard[data-tab]:not([data-tab="tutors"]):not([data-tab="leads"]) .crm-kpi,#crmDashboard[data-tab]:not([data-tab="tutors"]):not([data-tab="leads"]) .crm-kpi-badges,#crmDashboard[data-tab]:not([data-tab="tutors"]):not([data-tab="leads"]) #directorTeamCard{display:none!important}
 .crm-ent>summary{list-style:none;cursor:pointer;text-align:center}
 .crm-ent>summary::-webkit-details-marker{display:none}
 .crm-ent-menu{position:absolute;left:0;top:calc(100% + 6px);z-index:56;min-width:230px;background:#fff;border:1px solid #cbd5e1;border-radius:12px;box-shadow:0 8px 24px rgba(15,23,42,.18);padding:6px;display:flex;flex-direction:column;gap:4px}
@@ -3044,7 +3048,7 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
         </details>
       </nav>
       <div class="crm-gs" id="crmGS">
-        <input id="crmGSearch" class="input" type="search" autocomplete="off" placeholder="🔍 Search any tutor or parent: name, phone or ID" aria-label="Search any tutor or parent" oninput="crmGSearch_()" onfocus="crmGSearch_()">
+        <input id="crmGSearch" class="input" type="search" autocomplete="off" placeholder="🔍 Search tutor or parent" aria-label="Search any tutor or parent" oninput="crmGSearch_()" onfocus="crmGSearch_()">
         <div id="crmGSRes" class="crm-gs-res" hidden></div>
       </div>
       <div id="crmMyBar" class="crm-mybar"></div>
@@ -7163,7 +7167,7 @@ ${me2.month.regEarned ? `<p style="font-size:12.5px;color:#166534;">Includes ${p
 ${(r.myLeads || []).length ? `<details style="margin-top:6px;"${r.myLeads.some(x => x.canAccept || x.canCall) ? " open" : ""}><summary style="font-size:13px;font-weight:700;cursor:pointer;">📋 My leads and my share (${r.myLeads.length})</summary><div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px;"><thead><tr style="background:#fff;text-align:left;"><th style="padding:5px;">Lead ID</th><th style="padding:5px;">Class / Area</th><th style="padding:5px;">Status</th><th style="padding:5px;">My role</th><th style="padding:5px;text-align:right;">My share</th></tr></thead><tbody>${r.myLeads.map(x => `<tr><td style="padding:5px;">${esc(x.id)}</td><td style="padding:5px;">${esc(x.classExam)}${x.area ? " · " + esc(x.area) : ""}</td><td style="padding:5px;">${esc(x.status)}</td><td style="padding:5px;">${esc(x.role)}</td><td style="padding:5px;text-align:right;">${x.myShare ? policyRupees_(x.myShare) + " (" + esc(x.shareState) + ")" : "-"}</td></tr><tr><td colspan="5" style="padding:0 5px 8px;font-size:11px;color:#475569;border-bottom:1px solid #e2e8f0;">${x.calc ? "🧮 " + esc(x.calc) : ""}${x.assignedAt ? `<div style="margin-top:2px;">⏱ Given to you ${esc(x.assignedAt)} · accepted ${esc(x.acceptedAt || "not yet")} · first call ${esc(x.callAt || "not yet")}</div>` : ""}${x.canAccept || x.canCall ? `<div style="margin-top:4px;display:flex;gap:6px;flex-wrap:wrap;">${x.canAccept ? `<button type="button" class="btn btn-green btn-sm" onclick="policyMilestone('${esc(x.id)}','accept')">✅ Accept lead</button>` : ""}${x.canCall ? `<button type="button" class="btn btn-outline btn-sm" onclick="policyMilestone('${esc(x.id)}','call')">📞 I called the parent</button>` : ""}</div>` : ""}</td></tr>`).join("")}</tbody></table></div></details>` : ""}
 ${myRegHtml}
 ${(r.myLate || []).length ? `<details style="margin-top:6px;"><summary style="font-size:13px;font-weight:700;cursor:pointer;">⏰ My late marks (${r.myLate.length})</summary><ul style="margin:6px 0 0 18px;font-size:12.5px;line-height:1.55;">${r.myLate.map(x => `<li>Lead ${esc(x.lead)}: ${esc(x.step)}. Was due ${esc(x.due)}; ${esc(x.done)}.${x.excused ? ` <b style="color:#15803d;">Excused</b> (${esc(x.note || "")})` : ""}</li>`).join("")}</ul><p style="font-size:11.5px;color:var(--muted);">Times between 8 PM and 8 AM are not counted for the 2-hour confirmation. Press "Accept lead" and "I called the parent" as soon as you do them. The Director can excuse a mark.</p></details>` : ""}
-<details style="margin-top:6px;"><summary style="font-size:13px;font-weight:700;cursor:pointer;">📒 My ledger (every earning and payment)</summary>${ledgerList(led.lines)}<p style="font-size:11.5px;color:var(--muted);">Lines are added automatically and are never deleted. A refund or correction shows as a separate minus line.</p></details>
+<details id="polMyLedger" style="margin-top:6px;"><summary style="font-size:13px;font-weight:700;cursor:pointer;">📒 My ledger (every earning and payment)</summary>${ledgerList(led.lines)}<p style="font-size:11.5px;color:var(--muted);">Lines are added automatically and are never deleted. A refund or correction shows as a separate minus line.</p></details>
 </div>`;
 }
 const board = r.leaderboard || [];
@@ -7180,7 +7184,7 @@ ${top ? `<p style="font-size:13.5px;font-weight:700;color:#92400e;margin:4px 0 8
 </div>`;
 // 12 Dec 2026: Team earnings and "Earned, paid and pending" in ONE table (same figures as before, one row per person)
 const ltByName = {}; (r.ledgerTotals || []).forEach(x => { if (x && x.name) ltByName[x.name] = x; });
-const teamHtml = r.isDirector && r.team ? `<div class="card pol-mcard">
+const teamHtml = r.isDirector && r.team ? `<div class="card pol-mcard" id="polTeamCard">
 <h3 style="font-size:15px;">👑 Team earnings — earned, paid and pending (Director only)</h3>
 <p style="font-size:12.5px;color:var(--muted);margin:2px 0 4px;">Shares of the 85% left after the 15% fund: Director 40%, setter 40%, lead source 20% (source counted only after the parent form is in the CRM and the lead is allotted). "Earned" = commission collected.</p>
 <p style="font-size:12px;color:var(--muted);margin:0 0 8px;">In the Rahul Sir row, "Earned" is your share. Nobody pays it to you separately, so Paid and Pending show "-". Swipe the table sideways on a phone; the name column stays in place.</p>
@@ -7552,7 +7556,7 @@ const gateOn = policyGateNeeded_(r);
 if (gateOn) polTab = "rules";
 box.innerHTML = `
 ${gateOn ? `<div class="pol-gate-bar"><div><b>🔒 Please answer the staff rules first</b><span>Read the rules below, sign with your full name and choose I agree or I disagree. The CRM opens as soon as your answer is saved. You answer once per round.</span></div><button type="button" class="pol-btn soft" onclick="policyGateLogout_()">Log out</button></div>` : ""}
-${quickShareHtml}
+<!-- 13 Dec 2026: the copy-link bar is now only in the top row (Add entry / Parent link / Tutor link) -->
 <div class="pol-tabs" role="tablist">${polTabs.map(x => `<button type="button" role="tab" class="pol-tab${x.k === polTab ? " on" : ""}" data-tab="${x.k}" onclick="policyShowTab_('${x.k}')">${x.t}${x.d ? ' <span class="pol-dot" title="Your answer is pending"></span>' : ""}</button>`).join("")}</div>
 ${testBanner}
 <div class="pol-alerts">
@@ -8186,6 +8190,31 @@ function crmEntry_(k) {
   setTimeout(go, 120);
 }
 document.addEventListener("click", e => { const m = document.getElementById("crmEntMenu"); if (m && m.open && !e.target.closest("#crmEntMenu")) m.open = false; });
+function crmNewLeadsToday_() {
+  crmGo_("leads");
+  try { resetLeadFilters(); setLeadRange("1d"); } catch (e) {}
+}
+function crmMoneyCard_(pane, anchor) {
+  try { sessionStorage.setItem("alennPolicyTab", "money"); sessionStorage.setItem("alennMoneyPane", pane); } catch (e) {}
+  window.policyTab_ = "money";
+  crmGo_("policies");
+  let n = 0;
+  const go = () => {
+    n++;
+    try {
+      const box = document.getElementById("policyBox");
+      if (box && box.querySelector(".pol-tab[data-tab='money']")) {
+        policyShowTab_("money");
+        if (box.querySelector(".pol-msub-b")) policyMoneyPane_(pane);
+        const el = anchor ? box.querySelector(anchor) : null;
+        if (el) { if (el.tagName === "DETAILS") el.open = true; setTimeout(() => { try { el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {} }, 80); }
+        return;
+      }
+    } catch (e) {}
+    if (n < 15) setTimeout(go, 200);
+  };
+  setTimeout(go, 150);
+}
 function crmGoMoney_() {
   try { sessionStorage.setItem("alennPolicyTab", "money"); } catch (e) {}
   window.policyTab_ = "money";
@@ -8215,6 +8244,7 @@ document.addEventListener("click", e => {
     const k = row.dataset.k, id = row.dataset.id;
     const target = k === "t" ? { tab: "tutors", input: "fSearch", fn: "renderTutors" } : { tab: "leads", input: "leadSearch", fn: "renderLeads" };
     switchCrmTab(target.tab);
+    try { if (k === "t") { resetTutorFilters(); setTutorDirRange("all"); } else { resetLeadFilters(); setLeadRange("all"); } } catch (err) {}
     const el = document.getElementById(target.input); if (el) { el.value = id; try { window[target.fn](); } catch (err) {} }
     res.hidden = true; const gi = document.getElementById("crmGSearch"); if (gi) gi.value = "";
     return;
@@ -8224,7 +8254,9 @@ document.addEventListener("click", e => {
 function crmGoAlerts_() {
   const b = document.getElementById("crmAlertsBox"); const qn = document.getElementById("crmQnavAlertN");
   if (!b || !qn || qn.style.display === "none") { toast("✅ No alerts right now."); return; }
-  window.crmAlertsReveal_ = true; crmAlertsSync_();
+  window.crmAlertsReveal_ = true;
+  switchCrmTab("alerts");
+  crmAlertsSync_();
   b.open = true; const y = b.getBoundingClientRect().top + window.scrollY - 130; window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
 }
 function crmQnavSync_(tab) {
@@ -8246,6 +8278,7 @@ function crmAlertMarkSeen_(ids) {
   try { localStorage.setItem(crmAlertKey_(), JSON.stringify(m)); } catch (e) {}
   window.crmAlertsReveal_ = false;
   crmAlertsSync_();
+  try { if (document.getElementById("crmDashboard")?.classList.contains("on-alerts")) switchCrmTab("tutors"); } catch (e) {}
 }
 function crmAlertsSync_() {
   const box = document.getElementById("crmAlertsBox"), chips = document.getElementById("crmAlertChips"); if (!box || !chips) return;
@@ -8254,6 +8287,7 @@ function crmAlertsSync_() {
   const seen = crmAlertSeenMap_();
   const fresh = on.filter(el => seen[el.id] !== crmAlertSig_(el));
   box.style.display = (on.length && (fresh.length || window.crmAlertsReveal_)) ? "" : "none";
+  if (document.getElementById("crmDashboard")?.classList.contains("on-alerts")) box.open = true;
   const allIds = on.map(el => el.id);
   chips.innerHTML = on.map(el => { const n = (el.textContent.match(/\d+/) || [""])[0]; const isNew = seen[el.id] !== crmAlertSig_(el); return `<button type="button" class="crm-al-chip${isNew ? "" : " seen"}" onclick="event.preventDefault();event.stopPropagation();document.getElementById('${el.id}').click();crmAlertMarkSeen_(['${el.id}']);">${CRM_ALERT_NAMES_[el.id]}${n && n !== "0" ? ` <b>${n}</b>` : ""}</button>`; }).join("")
     + (on.length ? `<button type="button" class="crm-al-chip crm-al-done" onclick="event.preventDefault();event.stopPropagation();crmAlertMarkSeen_(${JSON.stringify(allIds).replace(/"/g, "&quot;")});">✓ Mark all seen</button>` : "");
@@ -8281,20 +8315,20 @@ function crmMyBar_() {
       const todayIn = (r.parentPays || []).filter(x => x.date === today).reduce((a, x) => a + Number(x.amount || 0), 0)
         + (r.parentCash || []).filter(x => x.date === today && !x.cancelled && !x.pending && !x.rejected).reduce((a, x) => a + Number(x.amount || 0), 0)
         + (r.regs || []).filter(x => x.date === today && !x.pending && !x.cancelled).reduce((a, x) => a + Number(x.amount || 0), 0);
-      cards = `<div class="crm-mc today"><span>Today in</span><b>${R(todayIn)}</b></div><div class="crm-mc"><span>Collected this month</span><b>${R(sm.totalCollection)}</b></div><div class="crm-mc"><span>Team earned (month)</span><b>${R(earnedM)}</b></div><div class="crm-mc"><span>Coming (confirmed)</span><b>${R(coming)}</b></div><div class="crm-mc warn"><span>Staff to be paid</span><b>${R(pend)}</b></div>`;
+      cards = `<div class="crm-mc today" role="button" tabindex="0" onclick="event.stopPropagation();crmMoneyCard_('sum','.pol-mtop');"><span>Today in</span><b>${R(todayIn)}</b></div><div class="crm-mc" role="button" tabindex="0" onclick="event.stopPropagation();crmMoneyCard_('sum','.pol-mtop');"><span>Collected this month</span><b>${R(sm.totalCollection)}</b></div><div class="crm-mc" role="button" tabindex="0" onclick="event.stopPropagation();crmMoneyCard_('team','#polTeamCard');"><span>Team earned (month)</span><b>${R(earnedM)}</b></div><div class="crm-mc" role="button" tabindex="0" onclick="event.stopPropagation();crmMoneyCard_('team','#polTeamCard');"><span>Coming (confirmed)</span><b>${R(coming)}</b></div><div class="crm-mc warn" role="button" tabindex="0" onclick="event.stopPropagation();crmMoneyCard_('team','#polTeamCard');"><span>Staff to be paid</span><b>${R(pend)}</b></div>`;
     } else {
       const m = r.me || {}, lg = r.myLedger || {};
       const lbl = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
       const todayEarned = (lg.lines || []).filter(x => String(x.when || "").indexOf(lbl) === 0 && !/cancel/i.test(x.status || "")).reduce((a, x) => a + Number(x.amount || 0), 0);
-      cards = `<div class="crm-mc today"><span>Earned today</span><b>${R(todayEarned)}</b></div><div class="crm-mc"><span>Earned this month</span><b>${R((m.month || {}).earnedDue)}</b></div><div class="crm-mc"><span>Coming (confirmed)</span><b>${R((m.all || {}).expected)}</b></div><div class="crm-mc ok"><span>Received</span><b>${R(lg.paid)}</b></div><div class="crm-mc warn"><span>Still to receive</span><b>${R(lg.pending)}</b></div>`;
+      cards = `<div class="crm-mc today" role="button" tabindex="0" onclick="event.stopPropagation();crmMoneyCard_('earn','#polMyLedger');"><span>Earned today</span><b>${R(todayEarned)}</b></div><div class="crm-mc" role="button" tabindex="0" onclick="event.stopPropagation();crmMoneyCard_('earn','.pol-mhero');"><span>Earned this month</span><b>${R((m.month || {}).earnedDue)}</b></div><div class="crm-mc" role="button" tabindex="0" onclick="event.stopPropagation();crmMoneyCard_('earn','.pol-mhero');"><span>Coming (confirmed)</span><b>${R((m.all || {}).expected)}</b></div><div class="crm-mc ok" role="button" tabindex="0" onclick="event.stopPropagation();crmMoneyCard_('earn','#polMyLedger');"><span>Received</span><b>${R(lg.paid)}</b></div><div class="crm-mc warn" role="button" tabindex="0" onclick="event.stopPropagation();crmMoneyCard_('earn','.pol-mhero');"><span>Still to receive</span><b>${R(lg.pending)}</b></div>`;
     }
   } else {
     cards = `<div class="crm-mc"><span>Money</span><b>Loading…</b></div>`;
     if (!window.__crmMoneyAsked && typeof loadStaffPolicies === "function") { window.__crmMoneyAsked = true; try { loadStaffPolicies(true); } catch (e) {} }
   }
-  box.innerHTML = `<div class="crm-links"><details class="crm-ent" id="crmEntMenu"><summary class="crm-lk ent">➕ Add entry</summary><div class="crm-ent-menu"><button type="button" onclick="crmEntry_('reg')">🧾 Tutor ₹400 registration<small>cash / UPI</small></button><button type="button" onclick="crmEntry_('${isDir ? "cash" : "fee"}')">💵 Parent tuition fee<small>cash / UPI / bank</small></button></div></details>${code ? `<button type="button" class="crm-lk parent" onclick="policyCopyLink_(this,'https://mytuitiontutor.com/?ref=${code}#book-free-demo')">📋 Parent link</button><button type="button" class="crm-lk tutor" onclick="policyCopyLink_(this,'https://mytuitiontutor.com/?ref=${code}#tutor-registration')">📋 Tutor link</button>` : ""}</div>
+  box.innerHTML = `<div class="crm-links"><details class="crm-ent" id="crmEntMenu"><summary class="crm-lk ent">➕ Entry</summary><div class="crm-ent-menu"><button type="button" onclick="crmEntry_('reg')">🧾 Tutor ₹400 registration<small>cash / UPI</small></button><button type="button" onclick="crmEntry_('${isDir ? "cash" : "fee"}')">💵 Parent tuition fee<small>cash / UPI / bank</small></button></div></details>${code ? `<button type="button" class="crm-lk parent" onclick="policyCopyLink_(this,'https://mytuitiontutor.com/?ref=${code}#book-free-demo')">📋 Parent link</button><button type="button" class="crm-lk tutor" onclick="policyCopyLink_(this,'https://mytuitiontutor.com/?ref=${code}#tutor-registration')">📋 Tutor link</button>` : ""}</div>
 <div class="crm-money" role="button" tabindex="0" onclick="crmGo_('policies');setTimeout(()=>{try{policyShowTab_('money')}catch(e){}},300);" title="Open the full money details">
-<div class="crm-mc today"><span>🆕 New leads today</span><b>${newToday}</b></div>${cards}
+<div class="crm-mc today" role="button" tabindex="0" onclick="event.stopPropagation();crmNewLeadsToday_();" title="Open the new parent leads"><span>🆕 New leads today</span><b>${newToday}</b></div>${cards}
 <div class="crm-mc-more">${isDir ? "Team money" : "My Money"} ›</div></div>`;
 }
 function leadQuickChips_(pool, parked, statusF) {
@@ -8325,7 +8359,9 @@ const panel = document.getElementById("panel-" + t);
 if (panel) panel.style.display = (t === tab) ? "block" : "none";
 });
 if (tab === "policies") loadStaffPolicies("tab");
-try { document.getElementById("crmDashboard")?.classList.toggle("on-policies", tab === "policies"); } catch (e) {}
+try { document.getElementById("crmDashboard")?.classList.toggle("on-policies", tab === "policies"); document.getElementById("crmDashboard")?.setAttribute("data-tab", tab); } catch (e) {}
+// 13 Dec 2026: Alerts is its own page (only the alerts show); leaving it closes the alerts bar again unless something is new.
+try { document.getElementById("crmDashboard")?.classList.toggle("on-alerts", tab === "alerts"); if (tab !== "alerts" && window.crmAlertsReveal_) { window.crmAlertsReveal_ = false; crmAlertsSync_(); } } catch (e) {}
 try { crmQnavSync_(tab); } catch (e) {}
 }
 function filterPendingTutorReports() {
@@ -8912,7 +8948,7 @@ const hay = `${l.id} ${l.name} ${l.classExam} ${l.specificClass || ""} ${l.board
 return !q || hay.includes(q);
 });
 const bar = document.getElementById("leadsCountBar");
-if (bar) bar.innerHTML = `<span>Showing <b>${list.length}</b> of ${visiblePool.length} lead(s)</span>${parkedCount ? ` <span class="crm-parked">· 🚩 ${parkedCount} Suspicious / Fraud / Unresponsive / Bypass lead(s) (not confirmed) are kept in <a href="#" onclick="crmGo_('flagged');return false;">Flagged</a> (not deleted)</span>` : ""}`;
+if (bar) bar.innerHTML = `<span>Showing <b>${list.length}</b> of ${visiblePool.length - parkedCount} lead(s)</span>`;
 const el = document.getElementById("leadsList");
 if (!list.length) {
 el.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);">No tuition leads match current filters.</div>`;
