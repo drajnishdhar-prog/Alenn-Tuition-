@@ -1081,6 +1081,13 @@ body.crm-dash .crm-hero-acts>.btn-red{margin-left:auto}
 body.crm-dash .crm-qnav{top:0}
 body.crm-dash #policyBox .pol-rbar{top:62px}
 </style>
+<style id="crm-fast-13dec">
+/* 13 Dec 2026: refresh shows as a thin moving line at the very top, not a big "Updating…" button */
+.policy-busy{top:0!important;bottom:auto!important;left:0!important;right:0!important;transform:none!important;height:3px!important;padding:0!important;border-radius:0!important;font-size:0!important;color:transparent!important;background:rgba(29,78,216,.15)!important;box-shadow:none!important;overflow:hidden;opacity:0;transition:opacity .2s}
+.policy-busy.on{opacity:1!important}
+.policy-busy::after{content:"";position:absolute;top:0;left:0;height:100%;width:35%;background:#1d4ed8;animation:polBusy 1.1s ease-in-out infinite}
+@keyframes polBusy{0%{transform:translateX(-100%)}100%{transform:translateX(300%)}}
+</style>
 </head>
 <body data-ab-faq="off">
 
@@ -3177,6 +3184,7 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
               <option value="Suspicious">⚠️ Suspicious</option>
               <option value="Fraud">🚫 Fraud / Blacklisted</option>
               <option value="Unresponsive">📵 Unresponsive</option>
+              <option value="Bureau Bypass">🚷 Bureau Bypass</option>
               <option value="None">✅ Clean (No Flag)</option>
             </select>
             <select id="leadMarketFilter" class="input" style="width:auto;" onchange="renderLeads()" aria-label="Filter Parent Leads by Market">
@@ -3229,6 +3237,7 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
               <option value="Suspicious">⚠️ Suspicious</option>
               <option value="Fraud">🚫 Fraud / Blacklisted</option>
               <option value="Unresponsive">📵 Unresponsive</option>
+              <option value="Bureau Bypass">🚷 Bureau Bypass</option>
             </select>
           </div>
         </div>
@@ -3773,6 +3782,7 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
           <option value="Suspicious">⚠️ Suspicious</option>
           <option value="Fraud">🚫 Fraud / Blacklisted</option>
           <option value="Unresponsive">📵 Unresponsive</option>
+          <option value="Bureau Bypass">🚷 Bureau Bypass (asked for a direct deal)</option>
         </select>
       </div>
       <div class="field" style="margin-bottom:0;">
@@ -4591,7 +4601,7 @@ const reasonEl = document.getElementById(prefix + "FlagReason");
 if (!sel || !reasonEl) return;
 const fraudOpt = Array.from(sel.options).find(o => o.value === "Fraud");
 if (fraudOpt) fraudOpt.disabled = !isDir;
-const locked = !isDir && ["Suspicious", "Fraud"].includes(getNormalizedFlag(rec));
+const locked = !isDir && ["Suspicious", "Fraud", "Bureau Bypass"].includes(getNormalizedFlag(rec));
 sel.disabled = locked;
 reasonEl.readOnly = locked;
 let note = document.getElementById(prefix + "FlagLockNote");
@@ -4601,16 +4611,16 @@ note.id = prefix + "FlagLockNote";
 note.style.cssText = "font-size:12px;color:#991b1b;margin-top:6px;";
 reasonEl.parentNode.appendChild(note);
 }
-if (locked) note.textContent = "🔒 Only the Director can change or remove a Suspicious / Fraud flag.";
+if (locked) note.textContent = "🔒 Only the Director can change or remove a Suspicious / Fraud / Bureau Bypass flag.";
 else if (!isDir) note.textContent = "ℹ️ You can mark Suspicious (reason required). The Director reviews and confirms.";
 else note.textContent = "";
 }
 function flagReasonOk_(prefix, rec, newFlag) {
 const isDir = currentUser?.role === "director";
 if (isDir) return true;
-if (["Suspicious", "Fraud"].includes(newFlag) && getNormalizedFlag(rec) !== newFlag) {
+if (["Suspicious", "Fraud", "Bureau Bypass"].includes(newFlag) && getNormalizedFlag(rec) !== newFlag) {
 const reason = (document.getElementById(prefix + "FlagReason")?.value || "").trim();
-if (reason.length < 3) { toast("⚠ Please write a short reason for the Suspicious flag."); return false; }
+if (reason.length < 3) { toast("⚠ Please write a short reason for this flag."); return false; }
 }
 return true;
 }
@@ -4640,6 +4650,7 @@ else if (f === "Fraud") out += `<span class="badge b-red">🚫 Fraud / Blacklist
 else if (f === "Suspicious") out += `<span class="badge b-red">⚠️ Suspicious</span>`;
 else if (f === "Payment Due") out += `<span class="badge b-amber">💸 Payment Due</span>`;
 else if (f === "Unresponsive") out += `<span class="badge b-gray">📵 Unresponsive</span>`;
+else if (f === "Bureau Bypass") out += `<span class="badge b-red">🚷 Bureau Bypass</span>`;
 else if (f !== "None") out += `<span class="badge b-red">🚩 ${esc(f)}</span>`;
 if (isHiddenRecord(rec)) out += ` <span class="badge b-dark">🙈 Hidden</span>`;
 return out;
@@ -4648,7 +4659,8 @@ function flagNoteHtml(rec) {
 if (!hasActiveFlag(rec)) return "";
 const by = rec.flaggedBy ? ` by ${esc(rec.flaggedBy)}${rec.flaggedAt ? " on " + esc(String(rec.flaggedAt).slice(0, 16)) : ""}` : "";
 const reason = rec.flagReason ? `: ${esc(rec.flagReason)}` : "";
-return `<div style="font-size:12px;color:#991b1b;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:5px 8px;margin-top:5px;"><b>🚩 Flagged (${esc(getNormalizedFlag(rec))}${by})</b>${reason}</div>`;
+const bypass = getNormalizedFlag(rec) === "Bureau Bypass" ? `<div style="margin-top:3px;color:#7f1d1d;">👨‍🏫 Tutor who was sent: <b>${esc(rec.assignedTutor || "-")}</b>. No repeat reminders for this lead. If a direct deal is later found, Free Demo Policy rule 10 applies (the tutor pays the full commission); if the tutor told us honestly, nothing is due.</div>` : "";
+return `<div style="font-size:12px;color:#991b1b;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:5px 8px;margin-top:5px;"><b>🚩 Flagged (${esc(getNormalizedFlag(rec))}${by})</b>${reason}${bypass}</div>`;
 }
 function parseAssignmentHistory(raw) {
 if (Array.isArray(raw)) return raw.filter(x => x && typeof x === "object");
@@ -6925,6 +6937,13 @@ if (panel && panel.style.display !== "none") window.scrollTo(0, st.y);
 }
 async function loadStaffPolicies(quiet, resetForms) {
 const box = document.getElementById("policyBox");
+// 13 Dec 2026: opening the tab shows what is already loaded at once and refreshes quietly (at most once a minute)
+if (quiet === "tab") {
+  const fresh = staffPolicyCache && window.__polAt && (Date.now() - window.__polAt < 60000);
+  if (staffPolicyCache && box && !box.childElementCount) { try { renderStaffPolicies_(staffPolicyCache); policyShowBillName_(); } catch (e) {} }
+  if (fresh && box && box.childElementCount) return staffPolicyCache;
+  quiet = !!staffPolicyCache; // nothing to show yet: normal "Loading…"
+}
 const seq = ++policyLoadSeq_;
 const hasPage = !!(box && staffPolicyCache && box.childElementCount);
 if (box && !quiet && !hasPage) box.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);">⏳ Loading staff policies…</div>`;
@@ -6938,7 +6957,7 @@ if (!quiet && box && !hasPage) box.innerHTML = `<div class="card" style="color:#
 else if (!quiet) toast("⚠ " + ((r && r.message) || "Could not refresh staff policies. Please try again."));
 return null;
 }
-staffPolicyCache = r;
+staffPolicyCache = r; window.__polAt = Date.now();
 const banner = document.getElementById("policyConsentBanner");
 const st = (r.myConsent && r.myConsent.state) || "Pending";
 if (banner) banner.style.display = (st === "Agreed" || st === "Disagreed" || !r.roundOpen) ? "none" : "block";
@@ -8097,7 +8116,7 @@ document.getElementById("ctab-" + t)?.classList.toggle("active", t === tab);
 const panel = document.getElementById("panel-" + t);
 if (panel) panel.style.display = (t === tab) ? "block" : "none";
 });
-if (tab === "policies") loadStaffPolicies();
+if (tab === "policies") loadStaffPolicies("tab");
 try { crmQnavSync_(tab); } catch (e) {}
 }
 function filterPendingTutorReports() {
@@ -8660,7 +8679,7 @@ const leadRangeBox = document.getElementById("leadRange");
 if (leadRangeBox) leadRangeBox.innerHTML = timeRangeBarHtml(leadRange, "setLeadRange");
 // 12 Dec 2026: Suspicious / Fraud / Unresponsive leads leave the main list (they stay in Flagged). Nothing is deleted;
 // High Priority, Payment Due and Verification Pending stay here so no work or money is missed.
-const parkFlag = l => /suspicious|fraud|blacklist|unresponsive/i.test(getNormalizedFlag(l)) && !leadIsConfirmed(l); // confirmed / payment-pending leads always stay in view (money)
+const parkFlag = l => /suspicious|fraud|blacklist|unresponsive|bypass/i.test(getNormalizedFlag(l)) && !leadIsConfirmed(l); // confirmed / payment-pending leads always stay in view (money)
 const showParked = !!flagF || onlyPendingReports;
 const parkedCount = showParked ? 0 : visiblePool.filter(parkFlag).length;
 try { leadQuickChips_(visiblePool.filter(l => !parkFlag(l)), visiblePool.filter(parkFlag).length, statusF); } catch (e) {}
@@ -8682,7 +8701,7 @@ const hay = `${l.id} ${l.name} ${l.classExam} ${l.specificClass || ""} ${l.board
 return !q || hay.includes(q);
 });
 const bar = document.getElementById("leadsCountBar");
-if (bar) bar.innerHTML = `<span>Showing <b>${list.length}</b> of ${visiblePool.length} lead(s)</span>${parkedCount ? ` <span class="crm-parked">· 🚩 ${parkedCount} Suspicious / Fraud / Unresponsive lead(s) (not confirmed) are kept in <a href="#" onclick="crmGo_('flagged');return false;">Flagged</a> (not deleted)</span>` : ""}`;
+if (bar) bar.innerHTML = `<span>Showing <b>${list.length}</b> of ${visiblePool.length} lead(s)</span>${parkedCount ? ` <span class="crm-parked">· 🚩 ${parkedCount} Suspicious / Fraud / Unresponsive / Bypass lead(s) (not confirmed) are kept in <a href="#" onclick="crmGo_('flagged');return false;">Flagged</a> (not deleted)</span>` : ""}`;
 const el = document.getElementById("leadsList");
 if (!list.length) {
 el.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);">No tuition leads match current filters.</div>`;
