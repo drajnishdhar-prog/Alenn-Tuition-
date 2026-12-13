@@ -1108,6 +1108,9 @@ body.pol-gated .pol-gate-bar span{display:block;font-size:12.5px;opacity:.9;marg
 .crm-lq-c.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff}.crm-lq-c.on b{color:#fff}
 .crm-lq-c.red{border-color:#fca5a5;color:#991b1b;background:#fef2f2}.crm-lq-c.red b{color:#991b1b}
 .crm-parked{font-size:12px;color:#991b1b}
+.crm-more{margin:0 0 8px}.crm-more>summary{cursor:pointer;list-style:none;display:inline-block;padding:7px 12px;border:1px solid #cbd5e1;border-radius:999px;font-size:13px;font-weight:700;color:#334155;background:#f8fafc;margin-bottom:8px}.crm-more>summary::-webkit-details-marker{display:none}.crm-more>summary.act{background:#eff6ff;border-color:#2563eb;color:#1d4ed8}
+.crm-clr{margin-left:8px;border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;color:#334155;cursor:pointer}
+.crm-today{display:grid;gap:8px}.crm-today h3{font-size:16px;margin:0 0 2px}.crm-trow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:11px 12px;font-size:14px;color:#0b1530;cursor:pointer}.crm-trow b{margin-left:auto;font-size:17px}.crm-trow.warn{border-color:#fcd34d;background:#fffbeb}.crm-trow small{display:block;font-size:11.5px;color:#64748b}.crm-tlead{font-size:12.5px;color:#334155;padding:6px 2px;border-top:1px solid #f1f5f9;cursor:pointer}
 @media (max-width:899px){#crmTabsOld{display:none!important}}
 @media (min-width:900px){.crm-money{grid-template-columns:repeat(7,minmax(0,1fr))}.crm-qnav{grid-template-columns:repeat(7,minmax(0,1fr));max-width:760px}}
 body.pol-gated .crm-qnav{display:none}
@@ -3039,6 +3042,7 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
         <button type="button" data-t="alerts" onclick="crmGoAlerts_()"><span>🔔<b id="crmQnavAlertN" class="crm-qn-n" style="display:none;">0</b></span>Alerts</button>
         <details class="crm-qn-more" id="crmQnMore"><summary><span>⋯</span>More</summary>
           <div class="crm-qn-menu" onclick="if(event.target.closest('button'))document.getElementById('crmQnMore').open=false;">
+            <button type="button" data-t="today" id="crmQnToday" style="display:none;" onclick="crmGo_('today')">☀️ Today (what needs me)</button>
             <button type="button" data-t="trusted" onclick="crmGo_('trusted')">⭐ Trusted Tutors</button>
             <button type="button" data-t="commissions" onclick="crmGo_('commissions')">💰 50% Commission Reminders</button>
             <button type="button" data-t="renewals" onclick="crmGo_('renewals')">⏰ 365d Renewal Alerts</button>
@@ -3111,6 +3115,7 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
             <input id="fSearch" class="input" placeholder="🔍 Search name, subject, class, phone, email, ID..." oninput="renderTutors()" aria-label="Search Tutors by Name, Subject, Class, Phone, Email or ID">
             <input id="fArea" class="input" placeholder="📍 Filter Varanasi Area (Lanka, Sigra...)" oninput="renderTutors()" aria-label="Filter Tutors by Varanasi Area">
           </div>
+          <details id="tdMore" class="crm-more"><summary id="tdMoreSum">⚙️ More filters</summary>
           <div class="grid-4" style="margin-bottom:8px;">
             <select id="fGender" class="input" onchange="renderTutors()" aria-label="Filter Tutors by Gender">
               <option value="">Any Gender</option><option>Male</option><option>Female</option>
@@ -3187,6 +3192,7 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
               <option value="Local">🏠 Varanasi / Regular Tutors</option>
             </select>
           </div>
+          </details>
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             <select id="fSort" class="input" style="width:auto;" onchange="renderTutors()" aria-label="Sort Tutors List">
               <option value="verifiedTrusted">Sort: 🛡️ Verified & ⭐ Trusted First</option>
@@ -3337,6 +3343,8 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
       </div>
 
       <!-- TAB: 50% COMMISSION REMINDERS -->
+      <div id="panel-today" style="display:none;"><div class="card"><div id="crmTodayBox" class="crm-today"></div></div></div>
+
       <div id="panel-commissions" style="display:none;">
         <div class="card" style="background:#fefce8;border-color:#facc15;">
           <h3 style="font-size:16px;">💰 50% First-Month Commission Tracker (5-Day Advance Coordinator Reminders)</h3>
@@ -8190,6 +8198,35 @@ function crmEntry_(k) {
   setTimeout(go, 120);
 }
 document.addEventListener("click", e => { const m = document.getElementById("crmEntMenu"); if (m && m.open && !e.target.closest("#crmEntMenu")) m.open = false; });
+// 13 Dec 2026: "Today" page for the Director. It only reads what is already loaded; it writes or changes nothing.
+function crmTodayRender_() {
+  const box = document.getElementById("crmTodayBox"); if (!box) return;
+  if (!currentUser || currentUser.role !== "director") { box.innerHTML = "<p>This page is for the Director.</p>"; return; }
+  const parkRe = /suspicious|fraud|blacklist|unresponsive|bypass/i;
+  const leads = (crmData.leads || []).filter(l => !isHiddenRecord(l) && !(parkRe.test(getNormalizedFlag(l)) && !leadIsConfirmed(l)));
+  const newL = leads.filter(l => (l.status || "New Lead") === "New Lead");
+  const unassigned = newL.filter(l => !l.assignedStaff || l.assignedStaff === "Unassigned");
+  const demo = leads.filter(l => l.status === "Demo Scheduled").length;
+  const r = (typeof staffPolicyCache !== "undefined") ? staffPolicyCache : null;
+  let pendN = null;
+  if (r && r.status === "ok") pendN = (r.parentCash || []).filter(x => x.pending && !x.cancelled && !x.rejected).length + (r.regs || []).filter(x => x.pending && !x.cancelled).length;
+  const row = (cls, icon, label, sub, n, fn) => `<button type="button" class="crm-trow ${cls}" onclick="${fn}"><span>${icon}</span><span>${label}${sub ? `<small>${sub}</small>` : ""}</span><b>${n}</b></button>`;
+  const old = unassigned.slice().sort((a, b) => String(a.createdAt || "").localeCompare(String(b.createdAt || ""))).slice(0, 5);
+  box.innerHTML = `<h3>☀️ Today — what needs you</h3>`
+    + row(unassigned.length ? "warn" : "", "🆕", "New leads waiting for a coordinator", "not assigned yet", unassigned.length, "crmTodayLeads_('New Lead')")
+    + (old.length ? `<div>${old.map(l => `<div class="crm-tlead" onclick="crmTodayOpenLead_('${esc(String(l.id || ""))}')">👨‍👩‍👧 <b>${esc(l.name || "-")}</b> · ${esc([l.classExam, l.area].filter(Boolean).join(" · "))}</div>`).join("")}</div>` : "")
+    + row("", "📅", "Demos scheduled", "", demo, "crmTodayLeads_('Demo Scheduled')")
+    + (pendN === null ? row("", "⏳", "Money entries pending", "loading…", "…", "crmGoMoney_()") : row(pendN ? "warn" : "", "⏳", "Money entries still pending", "tap to see them in Money", pendN, "crmGoMoney_()"))
+    + row("", "🔔", "Alerts", "", (document.getElementById("crmQnavAlertN") || {}).textContent || "0", "crmGoAlerts_()");
+}
+function crmTodayLeads_(st) {
+  crmGo_("leads");
+  try { resetLeadFilters(); setLeadRange("all"); const s = document.getElementById("leadStatusFilter"); if (s) { s.value = st; renderLeads(); } } catch (e) {}
+}
+function crmTodayOpenLead_(id) {
+  crmGo_("leads");
+  try { resetLeadFilters(); setLeadRange("all"); const i = document.getElementById("leadSearch"); if (i) { i.value = id; renderLeads(); } } catch (e) {}
+}
 function crmNewLeadsToday_() {
   crmGo_("leads");
   try { resetLeadFilters(); setLeadRange("1d"); } catch (e) {}
@@ -8262,7 +8299,8 @@ function crmGoAlerts_() {
 function crmQnavSync_(tab) {
   document.querySelectorAll("#crmQnav [data-t]").forEach(b => b.classList.toggle("on", b.getAttribute("data-t") === tab));
   const more = document.querySelector("#crmQnav .crm-qn-more summary");
-  if (more) more.classList.toggle("on", ["trusted", "commissions", "renewals", "settings"].includes(tab));
+  if (more) more.classList.toggle("on", ["trusted", "commissions", "renewals", "settings", "today"].includes(tab));
+  const tdb = document.getElementById("crmQnToday"); if (tdb) tdb.style.display = (currentUser?.role === "director") ? "" : "none";
   const st = document.getElementById("crmQnSettings"); const old = document.getElementById("ctab-settings");
   if (st) st.style.display = (old && old.style.display !== "none" && currentUser?.role === "director") ? "" : "none";
 }
@@ -8353,12 +8391,13 @@ function leadQuickChips_(pool, parked, statusF) {
 })();
 function switchCrmTab(tab) {
 if (tab === "settings" && currentUser?.role !== "director") tab = "tutors";
-["tutors","trusted","leads","flagged","commissions","renewals","policies","settings"].forEach(t => {
+["tutors","trusted","leads","flagged","commissions","renewals","policies","settings","today"].forEach(t => {
 document.getElementById("ctab-" + t)?.classList.toggle("active", t === tab);
 const panel = document.getElementById("panel-" + t);
 if (panel) panel.style.display = (t === tab) ? "block" : "none";
 });
 if (tab === "policies") loadStaffPolicies("tab");
+if (tab === "today") { try { crmTodayRender_(); if (typeof loadStaffPolicies === "function" && !(typeof staffPolicyCache !== "undefined" && staffPolicyCache)) loadStaffPolicies(true); } catch (e) {} }
 try { document.getElementById("crmDashboard")?.classList.toggle("on-policies", tab === "policies"); document.getElementById("crmDashboard")?.setAttribute("data-tab", tab); } catch (e) {}
 // 13 Dec 2026: Alerts is its own page (only the alerts show); leaving it closes the alerts bar again unless something is new.
 try { document.getElementById("crmDashboard")?.classList.toggle("on-alerts", tab === "alerts"); if (tab !== "alerts" && window.crmAlertsReveal_) { window.crmAlertsReveal_ = false; crmAlertsSync_(); } } catch (e) {}
@@ -8450,6 +8489,29 @@ renderFlaggedSection();
 renderCommissions();
 renderRenewals();
 }
+// 13 Dec 2026: remembers the dropdown filters (not the search words, not "show hidden") on this phone/browser only, per person. Nothing is saved in the sheet.
+const CRM_FLT_IDS_ = ["fGender","fPay","fDoc","fVerified","fValidity","fTrusted","fStatus","fFlag","fFeesRange","fTiming","fTutorMarket","fSort","leadStatusFilter","leadFlagFilter","leadMarketFilter","leadStaffFilter"];
+const CRM_TMORE_IDS_ = ["fGender","fPay","fDoc","fVerified","fValidity","fTrusted","fStatus","fFlag","fFeesRange","fTiming","fTutorMarket"];
+function crmFltKey_() { return "alennFilters:" + ((typeof currentUser !== "undefined" && currentUser && currentUser.name) || "x"); }
+function crmFilterRestore_() {
+  if (typeof currentUser === "undefined" || !currentUser) return false;
+  if (window.__crmFltFor === currentUser.name) return true;
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(crmFltKey_()) || "{}") || {}; } catch (e) { saved = {}; }
+  CRM_FLT_IDS_.forEach(id => { const el = document.getElementById(id); if (!el) return; const v = saved[id]; if (v === undefined) { el.value = id === "fSort" ? "verifiedTrusted" : ""; } else { el.value = v; if (el.value !== v) el.value = id === "fSort" ? "verifiedTrusted" : ""; } });
+  window.__crmFltFor = currentUser.name;
+  return false;
+}
+function crmFilterSync_() {
+  const restored = crmFilterRestore_();
+  if (restored) {
+    const o = {}; CRM_FLT_IDS_.forEach(id => { const el = document.getElementById(id); if (el && el.value && !(id === "fSort" && el.value === "verifiedTrusted")) o[id] = el.value; });
+    try { localStorage.setItem(crmFltKey_(), JSON.stringify(o)); } catch (e) {}
+  }
+  const n = CRM_TMORE_IDS_.filter(id => { const el = document.getElementById(id); return el && el.value; }).length;
+  const sm = document.getElementById("tdMoreSum");
+  if (sm) { sm.textContent = "⚙️ More filters" + (n ? " (" + n + " on)" : ""); sm.classList.toggle("act", n > 0); }
+}
+function crmClearBtn_(fn) { return ` <button type="button" class="crm-clr" onclick="${fn}()">✕ Clear filters</button>`; }
 function resetTutorFilters() {
 ["fSearch","fArea","fGender","fPay","fDoc","fVerified","fValidity","fTrusted","fStatus","fFlag","fFeesRange","fTiming"].forEach(id => {
 const el = document.getElementById(id);
@@ -8604,6 +8666,7 @@ function tutorBucket(t) {
 }
 function setTutorDirTab(k) { tdTab = k; renderTutors(); }
 function renderTutors() {
+try { crmFilterSync_(); } catch (e) {}
 const isDir = currentUser?.role === "director";
 const showHidden = isDir && document.getElementById("fShowHidden")?.checked;
 const q = document.getElementById("fSearch").value.trim().toLowerCase();
@@ -8689,7 +8752,7 @@ list.sort((a, b) => String(a.name || "").localeCompare(String(b.name || "")));
 list.sort((a, b) => (getValidityMeta(a).days ?? 99999) - (getValidityMeta(b).days ?? 99999));
 }
 const bar = document.getElementById("tutorsCountBar");
-if (bar) bar.innerHTML = `<span>Showing <b>${list.length}</b> of ${visiblePool.length} tutor(s)</span>`;
+if (bar) bar.innerHTML = `<span>Showing <b>${list.length}</b> of ${visiblePool.length} tutor(s)</span>${(list.length !== visiblePool.length || CRM_TMORE_IDS_.some(id => (document.getElementById(id) || {}).value)) ? crmClearBtn_("resetTutorFilters") : ""}`;
 const container = document.getElementById("tutorsList");
 if (!list.length) {
 container.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);">No tutors match current filters.</div>`;
@@ -8907,6 +8970,7 @@ const intlD = intlPhoneDigits(rawPhone);
 return intlD ? "tel:+" + intlD : "tel:+91" + clean10;
 }
 function renderLeads() {
+try { crmFilterSync_(); } catch (e) {}
 const isDir = currentUser?.role === "director";
 const showHidden = isDir && document.getElementById("leadShowHidden")?.checked;
 const onlyPendingReports = !!document.getElementById("leadPendingReportsOnly")?.checked;
@@ -8948,7 +9012,7 @@ const hay = `${l.id} ${l.name} ${l.classExam} ${l.specificClass || ""} ${l.board
 return !q || hay.includes(q);
 });
 const bar = document.getElementById("leadsCountBar");
-if (bar) bar.innerHTML = `<span>Showing <b>${list.length}</b> of ${visiblePool.length - parkedCount} lead(s)</span>`;
+if (bar) bar.innerHTML = `<span>Showing <b>${list.length}</b> of ${visiblePool.length - parkedCount} lead(s)</span>${list.length !== visiblePool.length - parkedCount ? crmClearBtn_("resetLeadFilters") : ""}`;
 const el = document.getElementById("leadsList");
 if (!list.length) {
 el.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);">No tuition leads match current filters.</div>`;
