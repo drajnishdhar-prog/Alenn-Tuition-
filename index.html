@@ -7237,7 +7237,7 @@ ${r.regs.length ? `<div class="pol-rglist">${r.regs.map(g => `<div class="pol-rg
 <div class="pol-rg-meta">${esc(g.date)} · <span class="pol-rg-badge ${g.kind === "Manual" ? "cash" : "online"}">${g.kind === "Manual" ? "Cash / direct UPI" : "Online"}</span>${g.tutorPhone ? " · " + esc(g.tutorPhone) : ""}</div>
 <div class="pol-rg-ctl"><div class="pol-rg-by"><span>Completed by</span>${g.kind === "Manual" ? (g.pending ? `<div style="font-size:12px;">Entered by ${esc(g.claimBy || "-")} for ${esc(g.claim || "-")}</div><select class="input" id="mreg_${esc(g.paymentId)}" style="min-width:140px;">${staffOpts(g.claim)}</select><div style="display:flex;gap:4px;margin-top:4px;"><button type="button" class="btn btn-green btn-sm" onclick="policyReviewManual('${esc(g.paymentId)}','Confirmed')">Confirm</button><button type="button" class="btn btn-red btn-sm" onclick="policyReviewManual('${esc(g.paymentId)}','Rejected')">Reject</button></div>` : `<b>${esc(g.completedBy || g.claim || "-")}</b>`) : `<select class="input" style="min-width:140px;" onchange="policySetRegBy('${esc(g.paymentId)}', this.value)">${staffOpts(g.dirSet ? g.claim : g.completedBy)}</select>`}</div>
 ${g.kind === "Manual" ? "" : `<div class="pol-rg-gw"><span>Gateway charge (₹)</span><input class="input" style="width:90px;" inputmode="decimal" value="${g.chargeKnown ? esc(g.charge) : ""}" placeholder="${g.chargeKnown ? "" : esc(g.charge || "")}" onchange="policySetCharge('${esc(g.paymentId)}', this.value)"></div>`}
-<button type="button" class="btn btn-outline btn-sm pol-rg-cancel" onclick="policyCancel('${g.kind === "Manual" ? "manual" : "online"}','${esc(g.paymentId)}')">Cancel</button></div>
+${(g.kind === "Manual" && !g.pending && r.isDirector) ? `<button type="button" class="btn btn-outline btn-sm" style="margin-right:6px;" data-id="${esc(g.paymentId)}" data-by="${esc(g.claim || "")}" data-note="${esc(g.note || "")}" data-heard="${esc(g.heard || "")}" data-how="${esc(g.paidHow || "")}" data-name="${esc(g.tutorName || "")}" data-amt="${esc(g.amount)}" onclick="policyEditManual(this)">✏️ Edit</button>` : ""}<button type="button" class="btn btn-outline btn-sm pol-rg-cancel" onclick="policyCancel('${g.kind === "Manual" ? "manual" : "online"}','${esc(g.paymentId)}')">Cancel</button></div>
 <div class="pol-rg-attr" style="color:${g.dispute ? "#b91c1c" : "#64748b"};">${esc(g.attribution || "")}${g.form ? " · Tutor's form: " + esc(g.form) : ""}${g.suggested ? " · Tutor's coordinator: " + esc(g.suggested) : ""}</div>
 ${g.calc ? `<details class="pol-rg-calc"><summary>🧮 Working</summary><div>${esc(g.calc)}</div></details>` : ""}
 </div>`).join("")}</div>` : `<p style="font-size:13px;color:var(--muted);">No online registration payments yet.</p>`}
@@ -7826,6 +7826,31 @@ policyAdminRaw_(d).then(r => {
 if (r && r.status === "ok") { toast(r.changed ? `✅ Saved. Lead commission status is now ${r.commissionStatus}.` : "✅ Payment saved."); loadStaffPolicies(false, true); }
 else toast("⚠ " + ((r && r.message) || "Could not save."));
 });
+}
+async function policyEditManual(btn) {
+const d = btn.dataset, E = policyEsc_;
+const how = ["Cash", "UPI to bureau number", "Bank transfer", "Other", "Teacher profile"];
+if (d.how && how.indexOf(d.how) === -1) how.push(d.how);
+const staffs = ["Rahul Sir", "Amar Srivastava", "Rishikesh Pandey", "Vaibhav Mishra"];
+const ov = document.createElement("div");
+ov.style.cssText = "position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;";
+ov.innerHTML = '<div style="background:#fff;border-radius:16px;max-width:420px;width:100%;max-height:92vh;overflow:auto;padding:16px;box-shadow:0 20px 50px rgba(0,0,0,.3);">' +
+'<div style="font-weight:800;color:#1e3a8a;font-size:16px;">✏️ Edit entry</div>' +
+'<div style="font-size:13px;color:#334155;margin:4px 0 10px;"><b>' + E(d.name) + '</b> · ₹' + E(d.amt) + '<br>The amount and the date cannot be changed here (Cancel and add again for that). Changing "Completed by" or the form/link name moves the share, and the ledger shows it.</div>' +
+'<label style="font-size:12.5px;font-weight:700;">Completed by</label><select id="pemBy" class="input"><option value=""' + (d.by ? '' : ' selected') + '>Keep as it is</option>' + staffs.map(n => '<option' + (n === d.by ? ' selected' : '') + '>' + E(n) + '</option>').join("") + '</select>' +
+'<label style="font-size:12.5px;font-weight:700;display:block;margin-top:8px;">Named on the tutor\'s form / link (optional, e.g. Amar)</label><input id="pemHeard" class="input" maxlength="160" value="' + E(d.heard) + '">' +
+'<label style="font-size:12.5px;font-weight:700;display:block;margin-top:8px;">Paid by</label><select id="pemHow" class="input">' + how.map(n => '<option' + (n === d.how ? ' selected' : '') + '>' + E(n) + '</option>').join("") + '</select>' +
+'<label style="font-size:12.5px;font-weight:700;display:block;margin-top:8px;">Note / reason</label><input id="pemNote" class="input" maxlength="200" value="' + E(d.note) + '">' +
+'<div style="display:flex;gap:8px;margin-top:14px;"><button type="button" class="btn btn-outline" style="flex:1;" id="pemCancel">Close</button><button type="button" class="btn btn-primary" style="flex:1;" id="pemSave">💾 Save</button></div></div>';
+document.body.appendChild(ov);
+const close = () => ov.remove();
+ov.querySelector("#pemCancel").onclick = close;
+ov.addEventListener("click", e => { if (e.target === ov) close(); });
+ov.querySelector("#pemSave").onclick = async () => {
+const v = id => (ov.querySelector("#" + id).value || "").trim();
+const ok = await policyAdmin_({ op: "editManualReg", entryId: d.id, completedBy: v("pemBy"), heard: v("pemHeard"), paidHow: v("pemHow"), note: v("pemNote") }, "✅ Saved. The ledger and Team Money are updated.");
+if (ok) close();
+};
 }
 async function policyCancel(kind, id) {
 const reason = await uiPrompt_("Cancel this entry? It stays in the records with your reason, and any share from it is reversed in the ledger.\n\nReason:", "");
