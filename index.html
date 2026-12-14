@@ -1039,11 +1039,12 @@ body.pol-gated .pol-gate-bar span{display:block;font-size:12.5px;opacity:.9;marg
 .crm-tools>summary::-webkit-details-marker{display:none}
 .crm-tools-menu{position:absolute;left:0;right:auto;max-width:calc(100vw - 40px);top:calc(100% + 6px);z-index:60;background:#0b1530;border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px;min-width:190px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
 .crm-tools-menu .btn{justify-content:flex-start;width:100%}
-.crm-qnav{position:sticky;top:64px;z-index:50;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;background:rgba(255,255,255,.97);backdrop-filter:blur(6px);border:1px solid #e2e8f0;border-radius:14px;padding:5px;margin:10px 0;box-shadow:0 6px 16px -10px rgba(15,23,42,.35)}
+.crm-qnav{position:sticky;top:64px;z-index:50;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;background:rgba(255,255,255,.97);backdrop-filter:blur(6px);border:1px solid #e2e8f0;border-radius:14px;padding:5px;margin:10px 0;box-shadow:0 6px 16px -10px rgba(15,23,42,.35)}
 .crm-qnav>button,.crm-qn-more>summary{border:0;background:transparent;border-radius:10px;padding:5px 2px;font-size:11px;font-weight:700;color:#334155;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;font-family:inherit;list-style:none;min-height:44px;justify-content:center}
 .crm-qn-more>summary::-webkit-details-marker{display:none}
 .crm-qnav>button>span,.crm-qn-more>summary>span{font-size:17px;line-height:1.1;position:relative}
 .crm-qnav>button.on,.crm-qn-more>summary.on{background:#eff6ff;color:#1d4ed8}
+.crm-tools>summary.on{box-shadow:0 0 0 2px #93c5fd}
 .crm-qn-n{position:absolute;top:-4px;right:-10px;background:#dc2626;color:#fff;font-size:10px;border-radius:999px;padding:0 5px;line-height:15px}
 .crm-qn-more{position:relative}
 .crm-qn-menu{position:absolute;right:0;top:calc(100% + 6px);background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:6px;display:flex;flex-direction:column;gap:4px;min-width:230px;box-shadow:0 12px 30px rgba(15,23,42,.2);z-index:61}
@@ -1073,13 +1074,19 @@ body.pol-gated .pol-gate-bar span{display:block;font-size:12.5px;opacity:.9;marg
 .crm-links-t{font-size:12.5px;font-weight:800;color:#0b2253;margin-right:auto}
 .crm-lk{border:0;border-radius:10px;padding:9px 12px;font-size:13px;font-weight:700;color:#fff;cursor:pointer;font-family:inherit;min-height:40px}
 .crm-lk.parent{background:#1d4ed8}.crm-lk.tutor{background:#15803d}.crm-lk.done{background:#0f766e}
-.crm-money{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;cursor:pointer}
-.crm-mc{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:8px 9px;min-width:0}
-.crm-mc span{display:block;font-size:10.5px;font-weight:700;color:#64748b;line-height:1.25}
+#crmDashboard:not([data-tab="today"]):not([data-tab="policies"][data-ptab="money"]) .crm-money{display:none}
+.crm-money{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.crm-mc{position:relative;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:8px 9px;min-width:0;cursor:pointer;box-shadow:0 1px 3px rgba(15,23,42,.10);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;transition:transform .08s,box-shadow .08s,background .08s}
+.crm-mc::after{content:"›";position:absolute;right:8px;top:5px;font-size:15px;font-weight:800;color:#94a3b8;line-height:1}
+.crm-mc:active{transform:scale(.96);box-shadow:inset 0 1px 3px rgba(15,23,42,.18);background:#f1f5f9}
+.crm-mc.today:active{background:#dbeafe}
+.crm-mc span,.crm-mc b{-webkit-user-select:none;user-select:none;pointer-events:none}
+.crm-mc span{display:block;padding-right:9px;font-size:10.5px;font-weight:700;color:#64748b;line-height:1.25}
 .crm-mc b{font-size:16px;color:#0b1530}
 .crm-mc.today{background:#eff6ff;border-color:#bfdbfe}
 .crm-mc.ok b{color:#15803d}.crm-mc.warn b{color:#b45309}
-.crm-mc-more{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#1d4ed8;background:#f8fafc;border:1px dashed #bfdbfe;border-radius:12px}
+.crm-mc-more:active{transform:scale(.96);background:#e0ecff}
+.crm-mc-more{cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;transition:transform .08s,background .08s;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#1d4ed8;background:#f8fafc;border:1px dashed #bfdbfe;border-radius:12px}
 .crm-alerts{background:#fff7ed;border:1.5px solid #fdba74;border-radius:14px;padding:8px 10px;margin:0 0 10px}
 .crm-alerts>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13.5px;color:#9a3412}
 .crm-alerts>summary::-webkit-details-marker{display:none}
@@ -1112,7 +1119,7 @@ body.pol-gated .pol-gate-bar span{display:block;font-size:12.5px;opacity:.9;marg
 .crm-clr{margin-left:8px;border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;color:#334155;cursor:pointer}
 .crm-today{display:grid;gap:8px}.crm-today h3{font-size:16px;margin:0 0 2px}.crm-trow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:11px 12px;font-size:14px;color:#0b1530;cursor:pointer}.crm-trow b{margin-left:auto;font-size:17px}.crm-trow.warn{border-color:#fcd34d;background:#fffbeb}.crm-trow small{display:block;font-size:11.5px;color:#64748b}.crm-tlead{font-size:12.5px;color:#334155;padding:6px 2px;border-top:1px solid #f1f5f9;cursor:pointer}
 @media (max-width:899px){#crmTabsOld{display:none!important}}
-@media (min-width:900px){.crm-money{grid-template-columns:repeat(7,minmax(0,1fr))}.crm-qnav{grid-template-columns:repeat(7,minmax(0,1fr));max-width:760px}}
+@media (min-width:900px){.crm-money{grid-template-columns:repeat(7,minmax(0,1fr))}.crm-qnav{max-width:760px}}
 body.pol-gated .crm-qnav{display:none}
 </style>
 <style id="crm-clean-12dec">
@@ -3020,6 +3027,10 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
           <div class="crm-hero-acts">
             <details class="crm-tools" id="crmTools"><summary class="btn btn-ghost btn-sm">☰ Menu</summary>
               <div class="crm-tools-menu" onclick="if(event.target.closest('button'))document.getElementById('crmTools').open=false;">
+                <button type="button" class="btn btn-ghost btn-sm" data-t="trusted" onclick="crmGo_('trusted')">⭐ Trusted Tutors</button>
+                <button type="button" class="btn btn-ghost btn-sm" data-t="commissions" onclick="crmGo_('commissions')">💰 50% Commission Reminders</button>
+                <button type="button" class="btn btn-ghost btn-sm" data-t="renewals" onclick="crmGo_('renewals')">⏰ 365d Renewal Alerts</button>
+                <button type="button" class="btn btn-ghost btn-sm" data-t="settings" id="crmQnSettings" style="display:none;" onclick="crmGo_('settings')">⚙️ Director Settings</button>
                 <button type="button" class="btn btn-ghost btn-sm" onclick="navigateTo('home')" title="Back to Website">← Website</button>
                 <button class="btn btn-ghost btn-sm" onclick="syncFromSheet()">🔄 Sync Sheet</button>
                 <button id="btnScanDocs" class="btn btn-ghost btn-sm" onclick="scanVerificationDocsNow()">📧 Scan Gmail Docs</button>
@@ -3038,18 +3049,9 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
         <button type="button" data-t="tutors" onclick="crmGo_('tutors')"><span>🎓</span>Tutors</button>
         <button type="button" data-t="money" onclick="crmGoMoney_()"><span>💰</span>Money</button>
         <button type="button" data-t="flagged" onclick="crmGo_('flagged')"><span>🚩</span>Flagged</button>
-        <button type="button" data-t="policies" onclick="crmGo_('policies')"><span>📜</span>Policies</button>
+        <button type="button" data-t="policies" onclick="crmGoPolicies_()"><span>📜</span>Policies</button>
         <button type="button" data-t="alerts" onclick="crmGoAlerts_()"><span>🔔<b id="crmQnavAlertN" class="crm-qn-n" style="display:none;">0</b></span>Alerts</button>
-        <details class="crm-qn-more" id="crmQnMore"><summary><span>⋯</span>More</summary>
-          <div class="crm-qn-menu" onclick="if(event.target.closest('button'))document.getElementById('crmQnMore').open=false;">
-            <button type="button" data-t="today" id="crmQnToday" style="display:none;" onclick="crmGo_('today')">☀️ Today (what needs me)</button>
-            <button type="button" data-t="trusted" onclick="crmGo_('trusted')">⭐ Trusted Tutors</button>
-            <button type="button" data-t="commissions" onclick="crmGo_('commissions')">💰 50% Commission Reminders</button>
-            <button type="button" data-t="renewals" onclick="crmGo_('renewals')">⏰ 365d Renewal Alerts</button>
-            <button type="button" data-t="settings" id="crmQnSettings" style="display:none;" onclick="crmGo_('settings')">⚙️ Director Settings</button>
-            <button type="button" onclick="document.getElementById('crmTools').open=true;window.scrollTo({top:0,behavior:'smooth'});">🛠 Tools (Sync, Gmail docs, CSV)</button>
-          </div>
-        </details>
+        <button type="button" data-t="today" id="crmQnToday" style="display:none;" onclick="crmGo_('today')"><span>☀️</span>Today</button>
       </nav>
       <div class="crm-gs" id="crmGS">
         <input id="crmGSearch" class="input" type="search" autocomplete="off" placeholder="🔍 Search tutor or parent" aria-label="Search any tutor or parent" oninput="crmGSearch_()" onfocus="crmGSearch_()">
@@ -4935,7 +4937,7 @@ updateDynamicViewSchema(view);
 if (!skipHash && seo.hash && window.location.hash !== seo.hash) {
 try { history.pushState(null, "", seo.hash); } catch {}
 }
-if (view === "crm") checkCrmSession();
+if (view === "crm") { window.__crmTab = ""; checkCrmSession(); }
 if (view === "tutor-portal") initTutorPortalView();
 }
 function scrollToSection(id) {
@@ -5239,6 +5241,7 @@ navigateTo("policy", true);
 document.title = titles[activeKey] || titles.privacy;
 }
 window.addEventListener("popstate", () => {
+window.__crmPopping = true;
 const h = (window.location.hash || "").trim();
 if (!h || h.toLowerCase() === "#home") {
 navigateTo("home", true);
@@ -7562,6 +7565,7 @@ if (!polTabs.some(x => x.k === polTab)) polTab = (!answered && r.roundOpen) ? "r
 const polSec = k => `class="pol-sec" data-sec="${k}"${k === polTab ? "" : " hidden"}`;
 const gateOn = policyGateNeeded_(r);
 if (gateOn) polTab = "rules";
+window.policyTab_ = polTab; try { crmQnavSync_(document.getElementById("crmDashboard")?.getAttribute("data-tab") || "policies"); } catch (e) {}
 box.innerHTML = `
 ${gateOn ? `<div class="pol-gate-bar"><div><b>🔒 Please answer the staff rules first</b><span>Read the rules below, sign with your full name and choose I agree or I disagree. The CRM opens as soon as your answer is saved. You answer once per round.</span></div><button type="button" class="pol-btn soft" onclick="policyGateLogout_()">Log out</button></div>` : ""}
 <!-- 13 Dec 2026: the copy-link bar is now only in the top row (Add entry / Parent link / Tutor link) -->
@@ -7646,6 +7650,7 @@ if (sub) { const top = sub.getBoundingClientRect().top + window.scrollY - 120; i
 }
 function policyShowTab_(k) {
 window.policyTab_ = k; try { sessionStorage.setItem("alennPolicyTab", k); } catch (e) {}
+try { crmQnavSync_(document.getElementById("crmDashboard")?.getAttribute("data-tab") || "policies"); } catch (e) {}
 const box = document.getElementById("policyBox"); if (!box) return;
 box.querySelectorAll(".pol-tab").forEach(b => b.classList.toggle("on", b.dataset.tab === k));
 box.querySelectorAll(".pol-sec").forEach(sec => { sec.hidden = sec.dataset.sec !== k; });
@@ -7857,13 +7862,15 @@ if (yes) policyAdmin_({ op: "setSetting", setting: setting, value: on ? "Yes" : 
 async function policyPreviewWhatsApp() {
 const r = await policyAdminRaw_({ op: "previewWhatsApp" });
 if (!r || r.status !== "ok") { toast("⚠ " + ((r && r.message) || "Could not make the preview.")); return; }
-const w = window.open("", "_blank");
-if (!w) { toast("⚠ Allow pop-ups to see the preview."); return; }
 const waTexts = r.messages.map(m => m.text);
+// 14 Dec 2026: each button opens that coordinator's own WhatsApp chat (number from the staff phone list); without a number it falls back to the old "choose contact" way.
+const waUrls = r.messages.map(m => { let u = ""; try { u = buildWaUrl((getStaffPhones() || {})[m.name] || "", m.text) || ""; } catch (e) {} return u || ("https://wa.me/?text=" + encodeURIComponent(m.text)); });
 const waCss = 'body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;background:#f1f5f9;color:#0f172a;margin:0;padding:14px;font-size:17px;line-height:1.55}.wrap{max-width:720px;margin:0 auto}h2{font-size:21px;margin:0 0 10px}.note{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px;font-size:15.5px;margin-bottom:14px}.card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:14px;margin-bottom:14px}.card h3{font-size:18px;margin:0 0 6px}.warn{color:#b45309;font-size:14px;font-weight:600}pre{white-space:pre-wrap;word-break:break-word;background:#dcf8c6;padding:14px;border-radius:12px;font:inherit;font-size:17px;margin:10px 0;border:1px solid #bbe5a0}.row{display:flex;gap:10px;flex-wrap:wrap}button{flex:1;min-width:140px;border:0;border-radius:12px;padding:13px 14px;font-size:16px;font-weight:700;text-align:center;cursor:pointer;font-family:inherit}.cp{background:#1d4ed8;color:#fff}.wa{background:#15803d;color:#fff}.all{background:#0f172a;color:#fff;width:100%;margin-bottom:14px}#ok{color:#15803d;font-weight:700;margin:6px 0 12px;min-height:20px}';
-const waScript = 'var T=' + JSON.stringify(waTexts).replace(/</g, "\\u003c") + ';function cp(t){var ok=document.getElementById("ok");function done(){ok.textContent="\\u2705 Copied. Paste it in WhatsApp."}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fb(t,done)})}else{fb(t,done)}}function fb(t,done){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");done()}catch(e){}document.body.removeChild(a)}function one(i){cp(T[i])}function allMsgs(){cp(T.join("\\n\\n----------\\n\\n"))}function wa(i){window.open("https://wa.me/?text="+encodeURIComponent(T[i]),"_blank")}';
-w.document.write(`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WhatsApp preview</title><style>${waCss}</style></head><body><div class="wrap"><h2>WhatsApp preview — ${esc(policyMonthName_(r.month))}</h2><div class="note">Nothing has been sent. Sending is <b>${r.on ? "ON" : "OFF"}</b>${r.sentAlready ? " (already sent for this month)" : ""}. When it is on, these go out when you close the month.<br>You can also copy a message, or send it yourself on WhatsApp, using the buttons.</div><div id="ok"></div>${r.messages.length > 1 ? '<button class="all" onclick="allMsgs()">📋 Copy all messages</button>' : ""}${r.messages.map((m, i) => `<div class="card"><h3>${esc(m.name)}</h3>${m.hasNumber ? "" : '<div class="warn">No WhatsApp number on file</div>'}<pre>${esc(m.text)}</pre><div class="row"><button class="cp" onclick="one(${i})">📋 Copy message</button><button class="wa" onclick="wa(${i})">💬 Send on WhatsApp</button></div></div>`).join("")}</div><script>${waScript}<\/script></body></html>`);
-w.document.close();
+const waScript = 'var T=' + JSON.stringify(waTexts).replace(/</g, "\\u003c") + ';var U=' + JSON.stringify(waUrls).replace(/</g, "\\u003c") + ';function cp(t){var ok=document.getElementById("ok");function done(){ok.textContent="\\u2705 Copied. Paste it in WhatsApp."}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fb(t,done)})}else{fb(t,done)}}function fb(t,done){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");done()}catch(e){}document.body.removeChild(a)}function one(i){cp(T[i])}function allMsgs(){cp(T.join("\\n\\n----------\\n\\n"))}function wa(i){window.open(U[i],"_blank")}';
+const waHtml = (`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WhatsApp preview</title><style>${waCss}</style></head><body><div class="wrap"><h2>WhatsApp preview — ${esc(policyMonthName_(r.month))}</h2><div class="note">Nothing has been sent. Sending is <b>${r.on ? "ON" : "OFF"}</b>${r.sentAlready ? " (already sent for this month)" : ""}. When it is on, these go out when you close the month.<br>You can also copy a message, or send it yourself on WhatsApp, using the buttons.</div><div id="ok"></div>${r.messages.length > 1 ? '<button class="all" onclick="allMsgs()">📋 Copy all messages</button>' : ""}${r.messages.map((m, i) => `<div class="card"><h3>${esc(m.name)}</h3>${m.hasNumber ? "" : '<div class="warn">No WhatsApp number on file</div>'}<pre>${esc(m.text)}</pre><div class="row"><button class="cp" onclick="one(${i})">📋 Copy message</button><button class="wa" onclick="wa(${i})">💬 Send on WhatsApp</button></div></div>`).join("")}</div><script>${waScript}<\/script></body></html>`);
+let w = null;
+try { w = window.open(URL.createObjectURL(new Blob([waHtml], { type: "text/html" })), "_blank"); } catch (e) { w = null; }
+if (!w) { toast("⚠ Allow pop-ups to see the preview."); return; }
 }
 async function policyCloseMonth(month) {
 const label = policyMonthName_(month), L = policyEsc_(label);
@@ -8180,6 +8187,30 @@ await policyAdmin_({ op: "firstContact", leadId: leadId, note: note }, "✅ Cont
 }
 
 /* ===== 12 Dec 2026: CRM quick bar, my links & money, alerts in one line, lead count chips. Look only. ===== */
+// 14 Dec 2026: an open Menu / Entry list counts as one Back step: Back closes it first, and only the next Back leaves the page.
+document.addEventListener("toggle", ev => {
+  const el = ev.target;
+  if (!el || (el.id !== "crmTools" && el.id !== "crmEntMenu")) return;
+  try {
+    if (el.open) {
+      if (!window.__crmLayer) { history.pushState({ crmTab: window.__crmTab || "tutors", layer: 1 }, "", location.href); window.__crmLayer = el.id; }
+    } else if (window.__crmLayer === el.id) {
+      window.__crmLayer = "";
+      if (history.state && history.state.layer) history.back();
+    }
+  } catch (e) {}
+}, true);
+window.addEventListener("popstate", ev => {
+  window.__crmPopping = false;
+  try { if (window.__crmLayer) { const le = document.getElementById(window.__crmLayer); window.__crmLayer = ""; if (le) le.open = false; } } catch (e) {}
+  try {
+    const v = document.getElementById("view-crm"), d = document.getElementById("crmDashboard");
+    if (!v || !v.classList.contains("active") || !d || d.style.display === "none") return;
+    const tab = (ev.state && ev.state.crmTab) || "tutors";
+    if (tab !== window.__crmTab) { window.__crmPopping = true; try { switchCrmTab(tab); } finally { window.__crmPopping = false; } }
+    window.scrollTo({ top: 0 });
+  } catch (e) { window.__crmPopping = false; }
+});
 function crmGo_(tab) {
   switchCrmTab(tab);
   const q = document.getElementById("crmQnav");
@@ -8252,6 +8283,12 @@ function crmMoneyCard_(pane, anchor) {
   };
   setTimeout(go, 150);
 }
+function crmGoPolicies_() {
+  try { sessionStorage.setItem("alennPolicyTab", "rules"); } catch (e) {}
+  window.policyTab_ = "rules";
+  crmGo_("policies");
+  setTimeout(() => { try { if (document.querySelector("#policyBox .pol-tab[data-tab='rules']")) policyShowTab_("rules"); } catch (e) {} }, 120);
+}
 function crmGoMoney_() {
   try { sessionStorage.setItem("alennPolicyTab", "money"); } catch (e) {}
   window.policyTab_ = "money";
@@ -8297,9 +8334,12 @@ function crmGoAlerts_() {
   b.open = true; const y = b.getBoundingClientRect().top + window.scrollY - 130; window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
 }
 function crmQnavSync_(tab) {
-  document.querySelectorAll("#crmQnav [data-t]").forEach(b => b.classList.toggle("on", b.getAttribute("data-t") === tab));
-  const more = document.querySelector("#crmQnav .crm-qn-more summary");
-  if (more) more.classList.toggle("on", ["trusted", "commissions", "renewals", "settings", "today"].includes(tab));
+  // 14 Dec 2026: Money and Policies share one page; the top bar highlights Money while the money part is open, Policies for the rest.
+  const eff = (tab === "policies" && window.policyTab_ === "money") ? "money" : tab;
+  try { document.getElementById("crmDashboard")?.setAttribute("data-ptab", window.policyTab_ || ""); } catch (e) {}
+  document.querySelectorAll("#crmQnav [data-t]").forEach(b => b.classList.toggle("on", b.getAttribute("data-t") === eff));
+  const more = document.querySelector("#crmTools > summary");
+  if (more) more.classList.toggle("on", ["trusted", "commissions", "renewals", "settings"].includes(tab));
   const tdb = document.getElementById("crmQnToday"); if (tdb) tdb.style.display = (currentUser?.role === "director") ? "" : "none";
   const st = document.getElementById("crmQnSettings"); const old = document.getElementById("ctab-settings");
   if (st) st.style.display = (old && old.style.display !== "none" && currentUser?.role === "director") ? "" : "none";
@@ -8365,9 +8405,9 @@ function crmMyBar_() {
     if (!window.__crmMoneyAsked && typeof loadStaffPolicies === "function") { window.__crmMoneyAsked = true; try { loadStaffPolicies(true); } catch (e) {} }
   }
   box.innerHTML = `<div class="crm-links"><details class="crm-ent" id="crmEntMenu"><summary class="crm-lk ent">➕ Entry</summary><div class="crm-ent-menu"><button type="button" onclick="crmEntry_('reg')">🧾 Tutor ₹400 registration<small>cash / UPI</small></button><button type="button" onclick="crmEntry_('${isDir ? "cash" : "fee"}')">💵 Parent tuition fee<small>cash / UPI / bank</small></button></div></details>${code ? `<button type="button" class="crm-lk parent" onclick="policyCopyLink_(this,'https://mytuitiontutor.com/?ref=${code}#book-free-demo')">📋 Parent link</button><button type="button" class="crm-lk tutor" onclick="policyCopyLink_(this,'https://mytuitiontutor.com/?ref=${code}#tutor-registration')">📋 Tutor link</button>` : ""}</div>
-<div class="crm-money" role="button" tabindex="0" onclick="crmGo_('policies');setTimeout(()=>{try{policyShowTab_('money')}catch(e){}},300);" title="Open the full money details">
+<div class="crm-money">
 <div class="crm-mc today" role="button" tabindex="0" onclick="event.stopPropagation();crmNewLeadsToday_();" title="Open the new parent leads"><span>🆕 New leads today</span><b>${newToday}</b></div>${cards}
-<div class="crm-mc-more">${isDir ? "Team money" : "My Money"} ›</div></div>`;
+<div class="crm-mc-more" role="button" tabindex="0" onclick="crmGoMoney_();" title="Open the full money details">${isDir ? "Team money" : "My Money"} ›</div></div>`;
 }
 function leadQuickChips_(pool, parked, statusF) {
   const box = document.getElementById("leadsQuickChips"); if (!box) return;
@@ -8391,6 +8431,8 @@ function leadQuickChips_(pool, parked, statusF) {
 })();
 function switchCrmTab(tab) {
 if (tab === "settings" && currentUser?.role !== "director") tab = "tutors";
+// 14 Dec 2026: phone Back goes to the previous CRM page first (not straight out to the website). Each page you open adds one history step, on the same address.
+try { if (window.__crmTab && tab !== window.__crmTab && !window.__crmPopping && document.getElementById("view-crm")?.classList.contains("active")) { if (window.__crmLayer) { history.replaceState({ crmTab: tab }, "", location.href); window.__crmLayer = ""; } else history.pushState({ crmTab: tab }, "", location.href); } window.__crmTab = tab; } catch (e) {}
 ["tutors","trusted","leads","flagged","commissions","renewals","policies","settings","today"].forEach(t => {
 document.getElementById("ctab-" + t)?.classList.toggle("active", t === tab);
 const panel = document.getElementById("panel-" + t);
