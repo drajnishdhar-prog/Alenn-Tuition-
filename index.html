@@ -1044,6 +1044,9 @@ body.pol-gated .pol-gate-bar span{display:block;font-size:12.5px;opacity:.9;marg
 .crm-qn-more>summary::-webkit-details-marker{display:none}
 .crm-qnav>button>span,.crm-qn-more>summary>span{font-size:17px;line-height:1.1;position:relative}
 .crm-qnav>button.on,.crm-qn-more>summary.on{background:#eff6ff;color:#1d4ed8}
+/* 14 Dec 2026: Money is its own page (no Rules/Entries tabs on top); Policies shows Rules, Entries and Links but not the Money tab */
+#crmDashboard[data-tab="policies"][data-ptab="money"] .pol-tabs{display:none}
+#crmDashboard:not([data-ptab="money"]) .pol-tab[data-tab="money"]{display:none}
 .crm-tools>summary.on{box-shadow:0 0 0 2px #93c5fd}
 .crm-qn-n{position:absolute;top:-4px;right:-10px;background:#dc2626;color:#fff;font-size:10px;border-radius:999px;padding:0 5px;line-height:15px}
 .crm-qn-more{position:relative}
@@ -7240,7 +7243,8 @@ const polOwed = polContrib.reduce((t, c) => t + Number(c.remaining || 0), 0);
 const polNet = sm ? Math.round(Number(sm.expenseFundBalance || 0) + Number(sm.reserveBalance || 0) - polOwed) : 0;
 const fundSign = (n, plus, minus) => `<b class="${n < 0 ? "fund-neg" : "fund-pos"}">${n < 0 ? "−" + policyRupees_(-n) : "+" + policyRupees_(n)}</b> <span class="fund-tag ${n < 0 ? "neg" : "pos"}">${n < 0 ? minus : plus}</span>`;
 let polPane = ""; try { polPane = sessionStorage.getItem("alennMoneyPane") || ""; } catch (e) {}
-if ((r.isDirector ? ["sum", "fund", "team", "month"] : ["earn", "board", "bur", "month"]).indexOf(polPane) === -1) polPane = r.isDirector ? "sum" : "earn";
+try { if (sessionStorage.getItem("alennPolicyTab") === "entries") { polPane = "ent"; sessionStorage.setItem("alennPolicyTab", "money"); sessionStorage.setItem("alennMoneyPane", "ent"); } } catch (e) {}
+if ((r.isDirector ? ["sum", "fund", "team", "month", "ent"] : ["earn", "board", "bur", "month", "ent"]).indexOf(polPane) === -1) polPane = r.isDirector ? "sum" : "earn";
 const mh = secs => policyPaneShows_(secs, polPane) ? "" : " hidden";
 const summaryHtml = sm ? `<div class="card" style="border:1.5px solid #93c5fd;background:#eff6ff;">
 <h3 style="font-size:15px;color:#1e40af;">📊 Bureau fund — ${esc(monthLabel)}</h3>
@@ -7557,7 +7561,6 @@ const polEntries = `${entryPickHtml}${cashHtml}${feeHtml}${regsHtml}${splitsHtml
 const polTabs = [
 { k: "rules", t: "📜 Rules & Consent", d: !answered && r.roundOpen },
 { k: "money", t: r.isDirector ? "💰 Money & Fund" : "💰 My Money" },
-...(polEntries ? [{ k: "entries", t: "🧾 Entries" }] : []),
 { k: "more", t: r.isDirector ? "🔗 Links & Settings" : "🔗 Form Links" }
 ];
 let polTab = window.policyTab_ || ""; try { polTab = sessionStorage.getItem("alennPolicyTab") || polTab; } catch (e) {}
@@ -7577,18 +7580,17 @@ ${fcHtml}
 ${stalledHtml}
 </div>
 <div ${polSec("money")}>
-${r.isDirector ? `<div class="pol-msub" role="tablist">${[["sum", "📊 Summary"], ["fund", "🧰 Fund &amp; expenses"], ["team", "👥 Team"], ["month", "🗓️ Monthly"]].map(x => `<button type="button" class="pol-msub-b${x[0] === polPane ? " on" : ""}" data-pane="${x[0]}" onclick="policyMoneyPane_('${x[0]}')">${x[1]}</button>`).join("")}</div>
+${r.isDirector ? `<div class="pol-msub" role="tablist">${[["sum", "📊 Summary"], ["fund", "🧰 Fund &amp; expenses"], ["team", "👥 Team"], ["month", "🗓️ Monthly"], ...(polEntries ? [["ent", "🧾 Entries"]] : [])].map(x => `<button type="button" class="pol-msub-b${x[0] === polPane ? " on" : ""}" data-pane="${x[0]}" onclick="policyMoneyPane_('${x[0]}')">${x[1]}</button>`).join("")}</div>
 <div data-msec="sum"${mh("sum")}>${moneyTopHtml}</div>
 <div data-msec="sum fund"${mh("sum fund")}>${summaryHtml}</div>
 <div data-msec="team"${mh("team")}>${teamHtml}${payHtml}${boardHtml}</div>
-<div data-msec="month"${mh("month")}>${monthHtml}</div>` : `<div class="pol-msub" role="tablist">${[["earn", "💰 My earnings"], ["board", "🏅 Leaderboard"], ["bur", "📊 Bureau fund"], ["month", "🗓️ Monthly"]].map(x => `<button type="button" class="pol-msub-b${x[0] === polPane ? " on" : ""}" data-pane="${x[0]}" onclick="policyMoneyPane_('${x[0]}')">${x[1]}</button>`).join("")}</div>
+<div data-msec="month"${mh("month")}>${monthHtml}</div>
+<div data-msec="ent"${mh("ent")}>${polEntries}</div>` : `<div class="pol-msub" role="tablist">${[["earn", "💰 My earnings"], ["board", "🏅 Leaderboard"], ["bur", "📊 Bureau fund"], ["month", "🗓️ Monthly"], ...(polEntries ? [["ent", "🧾 Entries"]] : [])].map(x => `<button type="button" class="pol-msub-b${x[0] === polPane ? " on" : ""}" data-pane="${x[0]}" onclick="policyMoneyPane_('${x[0]}')">${x[1]}</button>`).join("")}</div>
 <div data-msec="earn"${mh("earn")}>${staffTopHtml}${perfHtml}</div>
 <div data-msec="board"${mh("board")}>${boardHtml}</div>
 <div data-msec="bur"${mh("bur")}>${teamHtml}${payHtml}${summaryHtml}</div>
-<div data-msec="month"${mh("month")}>${monthHtml}</div>`}
-</div>
-<div ${polSec("entries")}>
-${polEntries}
+<div data-msec="month"${mh("month")}>${monthHtml}</div>
+<div data-msec="ent"${mh("ent")}>${polEntries}</div>`}
 </div>
 <div ${polSec("rules")}>
 <div class="card">
@@ -8218,12 +8220,13 @@ function crmGo_(tab) {
 }
 function crmEntry_(k) {
   const m = document.getElementById("crmEntMenu"); if (m) m.open = false;
-  try { sessionStorage.setItem("alennPolicyTab", "entries"); } catch (e) {}
-  window.policyTab_ = "entries";
+  // 14 Dec 2026: Entries now live inside Money (the "🧾 Entries" part).
+  try { sessionStorage.setItem("alennPolicyTab", "money"); sessionStorage.setItem("alennMoneyPane", "ent"); } catch (e) {}
+  window.policyTab_ = "money";
   crmGo_("policies");
   let tries = 0;
   const go = () => {
-    if (document.querySelector("#policyBox .pol-tab[data-tab='entries']")) { try { policyShowTab_("entries"); policyEntryPick_(k); } catch (e) {} return; }
+    if (document.querySelector("#policyBox .pol-tab[data-tab='money']") && document.querySelector("#policyBox [data-msec='ent']")) { try { policyShowTab_("money"); policyMoneyPane_("ent"); policyEntryPick_(k); } catch (e) {} return; }
     if (++tries < 30) setTimeout(go, 150);
   };
   setTimeout(go, 120);
