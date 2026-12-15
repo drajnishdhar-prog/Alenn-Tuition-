@@ -202,6 +202,14 @@
       "mainEntity": [
         {
           "@type": "Question",
+          "name": "What is Alenn Tuition Bureau?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Alenn Tuition Bureau is a tutor placement service based in Varanasi, India. We match students in India and abroad with verified online tutors for live 1-on-1 classes, starting with a free demo class. Call +91 99196 66650 or WhatsApp +91 99199 91185. Our office is at Nirala Nagar, Shivpurawa, Mahmoorganj, Varanasi 221010."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Which curricula do your online tutors teach for students abroad?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -258,6 +266,14 @@
         },
         {
           "@type": "Question",
+          "name": "How are your online tutors verified?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every tutor submits Aadhaar (front and back), a clear selfie, academic marksheets and degrees, and address proof. These records are renewed every 365 days, and we confirm a suitable tutor for your board or curriculum before the demo class."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "I teach IB, IGCSE, AP or other international curricula. Can I join as a tutor?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -268,7 +284,7 @@
     }
   ]
 }
-  </script>
+</script>
   <style>
     :root {
       --primary: #0f2a5c; --primary-light: #1e429f; --navy-900: #091b3d;
@@ -335,7 +351,7 @@
 
     /* Hero */
     .hero { background: radial-gradient(1200px 600px at 100% -10%, #1e3a8a 0%, transparent 60%), linear-gradient(160deg, #0f2a5c 0%, #091b3d 100%); color: #fff; padding: 60px 0 72px; position: relative; overflow: hidden; }
-    .hero::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px); background-size: 44px 44px; mask-image: radial-gradient(ellipse at 30% 20%, #000 20%, transparent 70%); -webkit-mask-image: radial-gradient(ellipse at 30% 20%, #000 20%, transparent 70%); pointer-events: none; }
+    .hero::before { content: none; }
     .hero::after { content: ""; position: absolute; width: 520px; height: 520px; right: -180px; top: -220px; background: radial-gradient(circle, rgba(251,191,36,0.18), transparent 65%); pointer-events: none; }
     .hero .container { position: relative; z-index: 1; }
     .hero-grid { display: grid; grid-template-columns: 1.15fr 0.9fr; gap: 40px; align-items: start; }
@@ -645,8 +661,47 @@ details.ab-sn-group>summary.ab-sn-h::after{content:"+";font-size:1.15rem;font-we
 details.ab-sn-group[open]>summary.ab-sn-h::after{content:"\2212"}
 details.ab-sn-group>.ab-sn-row{padding:0 0 12px}
 </style><!-- /ab:fold -->
+
+<style id="ab-brand-unify">
+/* 14 Dec 2026: same logo, name and tagline look as the home page. Menu, buttons and links are untouched. */
+header.site .brand{gap:9px;font-size:15px;font-weight:800;color:#0b1530;line-height:1.5;letter-spacing:0;white-space:nowrap;min-width:0}
+header.site .brand-badge,header.site .brand-logo{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#2563eb,#1e3a8a);color:#fff;font-weight:800;font-size:20px;line-height:1;box-shadow:none;display:grid;place-items:center;flex-shrink:0}
+header.site .brand small{display:block!important;font-size:10px;font-weight:700;color:#1d4ed8;letter-spacing:.3px;text-transform:uppercase;line-height:1.5;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:600px){header.site .brand small{font-size:9.5px;letter-spacing:.2px}}
+</style>
+<style id="tb-fix">
+/* 15 Dec 2026: top contact bar - keep the label and phone number inside each pill on small phones / large font sizes. Phone only; desktop unchanged. */
+@media (max-width:600px){
+  .topbar-links{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+  .tb-chip{min-width:0;overflow:hidden;gap:6px;padding:5px 8px 5px 5px}
+  .tb-ico{width:24px;height:24px;font-size:.75rem}
+  .tb-txt{min-width:0;flex:1 1 auto;overflow:hidden}
+  .tb-txt small{font-size:clamp(.48rem,2.4vw,.56rem);letter-spacing:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tb-txt b{font-size:clamp(.66rem,3.4vw,.8rem);white-space:nowrap}
+}
+@media (max-width:340px){.tb-ico{display:none}.tb-chip{padding:5px 9px}}
+</style>
+<style id="faq-tidy">
+/* faq-tidy (15 Dec 2026): the FAQ list opens from one tap. All questions and answers stay in the page. */
+details.faq-fold{max-width:880px;margin:0 auto}
+details.faq-fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 18px;min-height:48px;box-sizing:border-box;border:1.5px solid var(--primary,#1d4ed8);border-radius:14px;background:#fff;color:var(--primary,#1d4ed8);font-weight:800;font-size:.95rem;text-align:center;-webkit-tap-highlight-color:transparent}
+details.faq-fold>summary::-webkit-details-marker{display:none}
+details.faq-fold>summary::marker{content:""}
+details.faq-fold>summary::after{content:"+";font-size:1.3rem;line-height:1;font-weight:800}
+details.faq-fold[open]>summary::after{content:"\2013"}
+details.faq-fold>summary .ff-close{display:none}
+details.faq-fold[open]>summary .ff-open{display:none}
+details.faq-fold[open]>summary .ff-close{display:inline}
+details.faq-fold[open]>summary{margin-bottom:12px}
+details.faq-fold>summary:focus-visible{outline:3px solid #2563eb;outline-offset:3px}
+.faq{gap:8px}
+.faq summary{padding:12px 16px}
+.faq summary h3{font-size:.95rem;line-height:1.35}
+.faq details>p{padding:0 16px 14px}
+</style>
+<style id="demo-once">/* 15 Dec 2026: Free Demo shows once: the bottom bar has it, so the header copy is hidden */header a.btn-demo.btn-sm{display:none!important}</style>
 </head>
-<body>
+<body data-ab-faq="off">
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="topbar">
     <div class="container topbar-inner">
@@ -1311,7 +1366,13 @@ details.ab-sn-group>.ab-sn-row{padding:0 0 12px}
         <span class="section-tag">FAQ</span>
         <h2>Questions NRI parents ask</h2>
       </div>
+      <details class="faq-fold">
+      <summary><span class="ff-open">Show all 10 questions</span><span class="ff-close">Hide the questions</span></summary>
       <div class="faq">
+        <details>
+          <summary><h3>What is Alenn Tuition Bureau?</h3></summary>
+          <p>Alenn Tuition Bureau is a tutor placement service based in Varanasi, India. We match students in India and abroad with verified online tutors for live 1-on-1 classes, starting with a free demo class. Call +91 99196 66650 or WhatsApp +91 99199 91185. Our office is at Nirala Nagar, Shivpurawa, Mahmoorganj, Varanasi 221010.</p>
+        </details>
         <details>
           <summary><h3>Which curricula do your online tutors teach for students abroad?</h3></summary>
           <p>IB (PYP, MYP and Diploma Programme), Cambridge IGCSE, GCSE and A-Level, AP and SAT, the Australian Curriculum (including senior courses such as HSC, VCE, QCE, WACE and SACE), and CBSE (including CBSE schools in the Gulf) and ICSE/ISC. We also teach NEET and JEE for NRI students, and languages such as Hindi, Sanskrit, French and Mandarin. Tell us the curriculum, grade and subjects, and we confirm a suitable tutor before the demo.</p>
@@ -1341,10 +1402,15 @@ details.ab-sn-group>.ab-sn-row{padding:0 0 12px}
           <p>Yes. Tell the coordinator, and we arrange another suitable tutor, subject to availability, as described in our Free Demo Policy.</p>
         </details>
         <details>
+          <summary><h3>How are your online tutors verified?</h3></summary>
+          <p>Every tutor submits Aadhaar (front and back), a clear selfie, academic marksheets and degrees, and address proof. These records are renewed every 365 days, and we confirm a suitable tutor for your board or curriculum before the demo class.</p>
+        </details>
+        <details>
           <summary><h3>I teach IB, IGCSE, AP or other international curricula. Can I join as a tutor?</h3></summary>
           <p>Yes. Register in the tutor section of this page with your subjects, curricula and experience. The registration fee is ₹400 for 365 days, and the Tutor Terms &amp; Conditions apply.</p>
         </details>
       </div>
+      </details>
     </div>
   </section>
 
@@ -1360,7 +1426,7 @@ details.ab-sn-group>.ab-sn-row{padding:0 0 12px}
   </main>
 
   <!-- ab:sitenav -->
-<nav class="ab-sitenav" aria-label="All Alenn Tuition Bureau pages"><div class="ab-sn-in"><p class="ab-sn-title">Explore Alenn Tuition Bureau</p><details class="ab-sn-group" data-ab-desk><summary class="ab-sn-h">Varanasi home tuition</summary><div class="ab-sn-row"><a class="ab-sn-chip" href="/">Home — Book Free Demo</a><a class="ab-sn-chip" href="/varanasi-tuition-bureau.html">Varanasi Tuition Bureau</a><a class="ab-sn-chip" href="/varanasi-tuition-portal.html">Varanasi Tuition Portal</a><a class="ab-sn-chip" href="/board-exam-tuition-varanasi.html">Class 10 &amp; 12 Board Exam Tuition</a><a class="ab-sn-chip" href="/free-demo-policy.html">Free Demo Policy</a></div></details><details class="ab-sn-group" data-ab-desk><summary class="ab-sn-h">Home tutors by area</summary><div class="ab-sn-row"><a class="ab-sn-chip" href="/home-tutor-lanka-varanasi.html">Lanka &amp; BHU</a><a class="ab-sn-chip" href="/home-tutors-in-durgakund.html">Durgakund &amp; Kabir Nagar</a><a class="ab-sn-chip" href="/home-tutors-in-bhelupur.html">Bhelupur, Sonarpura &amp; Shivala</a><a class="ab-sn-chip" href="/home-tutors-in-sigra.html">Sigra &amp; Mahmoorganj</a><a class="ab-sn-chip" href="/home-tutors-in-dlw-chitaipur.html">DLW / BLW &amp; Chitaipur</a><a class="ab-sn-chip" href="/home-tutors-in-susuwahi-akhari.html">Susuwahi &amp; Akhari Bypass</a><a class="ab-sn-chip" href="/home-tutors-in-shivpur-cantt.html">Shivpur, Bhojubir &amp; Cantt</a><a class="ab-sn-chip" href="/home-tutors-in-pandeypur-sarnath.html">Pandeypur, Paharia &amp; Sarnath</a><a class="ab-sn-chip" href="/home-tutors-in-ramnagar-padao.html">Ramnagar, Padao &amp; Kazzakpura</a></div></details><details class="ab-sn-group" data-ab-desk><summary class="ab-sn-h">Online tuition</summary><div class="ab-sn-row"><a class="ab-sn-chip" href="/online-global-tuition.html">Online &amp; Global Tuition</a><a class="ab-sn-chip" href="/pan-india-tuition.html">Online Tuition Across India</a><span class="ab-sn-chip ab-sn-cur" aria-current="page">NRI &amp; International Tuition</span></div></details><details class="ab-sn-group" data-ab-desk><summary class="ab-sn-h">Parents &amp; tutors</summary><div class="ab-sn-row"><a class="ab-sn-chip" href="/#parent-portal">Parent Portal (track your demo)</a><a class="ab-sn-chip" href="/#tutor-registration">Tutor Registration</a></div></details></div></nav>
+<nav class="ab-sitenav" aria-label="All Alenn Tuition Bureau pages"><div class="ab-sn-in"><p class="ab-sn-title">Explore Alenn Tuition Bureau</p><details class="ab-sn-group" data-ab-desk><summary class="ab-sn-h">Varanasi home tuition</summary><div class="ab-sn-row"><a class="ab-sn-chip" href="/">Home — Book Free Demo</a><a class="ab-sn-chip" href="/varanasi-tuition-bureau.html">Varanasi Tuition Bureau</a><a class="ab-sn-chip" href="/varanasi-tuition-portal.html">Varanasi Tuition Portal</a><a class="ab-sn-chip" href="/board-exam-tuition-varanasi.html">Class 10 &amp; 12 Board Exam Tuition</a><a class="ab-sn-chip" href="/free-demo-policy.html">Free Demo Policy</a></div></details><details class="ab-sn-group" data-ab-desk><summary class="ab-sn-h">Home tutors by area</summary><div class="ab-sn-row"><a class="ab-sn-chip" href="/home-tutor-lanka-varanasi.html">Lanka &amp; BHU</a><a class="ab-sn-chip" href="/home-tutors-in-durgakund.html">Durgakund &amp; Kabir Nagar</a><a class="ab-sn-chip" href="/home-tutors-in-bhelupur.html">Bhelupur, Sonarpura &amp; Shivala</a><a class="ab-sn-chip" href="/home-tutors-in-sigra.html">Sigra &amp; Mahmoorganj</a><a class="ab-sn-chip" href="/home-tutors-in-dlw-chitaipur.html">DLW / BLW &amp; Chitaipur</a><a class="ab-sn-chip" href="/home-tutors-in-susuwahi-akhari.html">Susuwahi &amp; Akhari Bypass</a><a class="ab-sn-chip" href="/home-tutors-in-shivpur-cantt.html">Shivpur, Bhojubir &amp; Cantt</a><a class="ab-sn-chip" href="/home-tutors-in-pandeypur-sarnath.html">Pandeypur, Paharia &amp; Sarnath</a><a class="ab-sn-chip" href="/home-tutors-in-ramnagar-padao.html">Ramnagar, Padao &amp; Kazzakpura</a></div></details><details class="ab-sn-group" data-ab-desk><summary class="ab-sn-h">Online tuition</summary><div class="ab-sn-row"><a class="ab-sn-chip" href="/online-global-tuition.html">Online &amp; Global Tuition</a><a class="ab-sn-chip" href="/pan-india-tuition.html">Online Tuition Across India</a><span class="ab-sn-chip ab-sn-cur" aria-current="page">NRI &amp; International Tuition</span></div></details><details class="ab-sn-group" data-ab-desk><summary class="ab-sn-h">Parents &amp; tutors</summary><div class="ab-sn-row"><a class="ab-sn-chip" href="/#parent-portal">Parent Portal (track your demo)</a><a class="ab-sn-chip" href="/#tutor-registration">Tutor Registration</a><a class="ab-sn-chip" href="/parent-guides-varanasi.html">Parent Guides</a><a class="ab-sn-chip" href="/tutor-jobs-varanasi.html">Tutor Jobs in Varanasi</a></div></details></div></nav>
 <!-- /ab:sitenav -->
 <footer class="site">
     <div class="container grid-3">
@@ -2015,5 +2081,15 @@ details.ab-sn-group>.ab-sn-row{padding:0 0 12px}
 </script>
 <!-- /ab:script -->
 <!-- ab:fold --><script>(function(){try{if(window.matchMedia&&window.matchMedia("(min-width:900px)").matches){document.querySelectorAll("details[data-ab-desk]").forEach(function(d){d.open=true;});}}catch(e){}})();</script><!-- /ab:fold -->
+<script id="faq-fold-js">
+/* faq-tidy (15 Dec 2026): opens the FAQ list when a link points to it, and when printing */
+(function(){try{
+  function openAll(){ var fs=document.querySelectorAll("details.faq-fold"); for(var i=0;i<fs.length;i++) fs[i].open=true; }
+  function fromHash(){ var h=location.hash; if(!h||h.length<2) return; var t=document.getElementById(decodeURIComponent(h.slice(1))); if(!t) return; var f=(t.querySelector&&t.querySelector("details.faq-fold"))||(t.closest&&t.closest("details.faq-fold")); if(f) f.open=true; }
+  window.addEventListener("hashchange",fromHash); fromHash();
+  document.addEventListener("click",function(e){ var a=e.target.closest&&e.target.closest('a[href="#faq"],a[href="#faqSection"],[onclick*="faqSection"]'); if(a) openAll(); },true);
+  window.addEventListener("beforeprint",openAll);
+}catch(e){}})();
+</script>
 </body>
 </html>

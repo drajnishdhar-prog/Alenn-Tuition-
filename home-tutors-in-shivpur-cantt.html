@@ -233,10 +233,26 @@
       "mainEntity": [
         {
           "@type": "Question",
+          "name": "How can I book a verified home tutor in Shivpur and Cantt?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Fill the free demo form on this page, or call +91 99196 66650 or WhatsApp +91 99199 91185. Share the class, board, subjects, your colony in Shivpur and Cantt and your full home address. Our coordinator confirms the details and arranges 1 free demo class with an Aadhaar and degree-verified tutor. Parents pay no registration fee."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Do you provide verified home tutors inside Varanasi Cantonment (39 GTC), Nadesar, and Mint House?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Yes. We regularly place Aadhaar- and degree-verified tutors for Army Public School, KV 39 GTC, and St. Mary's Convent families across Cantt, Nadesar, Mint House, and Orderly Bazar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which classes, boards and subjects do your home tutors in Shivpur and Cantt cover?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nursery to Class 12 in CBSE, ICSE/ISC, UP Board (Hindi and English medium) and NIOS, plus NEET UG, IIT-JEE, CUET and CHS entrance preparation, Commerce and Humanities subjects, Spoken English and French. Write the class, board and subjects in the form and we match a tutor for that exact need."
           }
         },
         {
@@ -260,7 +276,7 @@
           "name": "Do your tutors cover Kachahari, Maqbool Alam Road, and Sikraul?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Families around Kachahari, Orderly Bazar, Maqbool Alam Road, Sikraul, and Chaukaghat receive 24-hour tutor shortlisting and a 1-class free demo."
+            "text": "Yes. Families around Kachahari, Orderly Bazar, Maqbool Alam Road, Sikraul, and Chaukaghat receive 24–48 hour tutor shortlisting and a 1-class free demo."
           }
         },
         {
@@ -281,6 +297,22 @@
         },
         {
           "@type": "Question",
+          "name": "What if we do not like the tutor after the demo class in Shivpur and Cantt?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tell your coordinator. A replacement tutor is arranged, subject to availability, as per our Free Demo Policy. Regular classes start only after you confirm."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I pay the tuition fee for home tuition in Shivpur and Cantt?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pay online through Razorpay (cards, net banking, UPI) or 0% fee UPI QR via PhonePe, Paytm or Google Pay, and share the payment screenshot on WhatsApp +91 99199 91185 for a digital receipt. For online classes, the full monthly fee is paid in advance, before the second class."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "What are the tutor registration and commission terms?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -291,7 +323,7 @@
     }
   ]
 }
-  </script>
+</script>
 
   <style>
     :root {
@@ -325,60 +357,17 @@
     a:hover { text-decoration: underline; }
 
     /* Top Header */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 90;
-      background: var(--navy);
-      color: #fff;
-      padding: 12px 16px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
-    }
-    .topbar-inner {
-      max-width: 900px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: #fff;
-      font-weight: 800;
-      font-size: 1.05rem;
-      letter-spacing: -0.01em;
-    }
-    .brand-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      background: var(--blue);
-      display: grid;
-      place-items: center;
-      font-weight: 900;
-      color: #fff;
-      font-size: 1.05rem;
-    }
-    .brand-sub {
-      display: block;
-      font-size: 0.68rem;
-      font-weight: 600;
-      color: #cbd5e1;
-      letter-spacing: 0.03em;
-    }
-    .top-cta {
-      background: var(--red);
-      color: #fff !important;
-      padding: 8px 14px;
-      border-radius: 9px;
-      font-weight: 700;
-      font-size: 0.86rem;
-      white-space: nowrap;
-    }
-    .top-cta:hover { background: var(--red-dark); text-decoration: none; }
+
+    /* 14 Dec 2026: same top bar and "Alenn Tuition Bureau" name on every page (matches the home page) */
+    .topbar { position: sticky; top: 0; z-index: 90; background: #ffffff; border-bottom: 1px solid #e2e8f0; padding: 10px 14px; box-shadow: 0 2px 10px rgba(15,23,42,.04); }
+    .topbar-inner { max-width: 900px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .brand { display: flex; align-items: center; gap: 9px; min-width: 0; text-decoration: none; }
+    .brand:hover { text-decoration: none; }
+    .brand-logo { width: 38px; height: 38px; border-radius: 10px; background: linear-gradient(135deg,#2563eb,#1e3a8a); color: #fff; font-weight: 800; font-size: 20px; line-height: 1; display: grid; place-items: center; flex-shrink: 0; }
+    .brand-txt { min-width: 0; }
+    .brand-name { display: block; font-size: 15px; font-weight: 800; color: #0b1530; line-height: 1.5; letter-spacing: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-tag { display: block; font-size: 10px; font-weight: 700; color: #1d4ed8; letter-spacing: .3px; line-height: 1.5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    @media (max-width: 600px) { .brand-tag { font-size: 9.5px; letter-spacing: .2px; } }
 
     /* Layout Container */
     .wrap {
@@ -761,6 +750,24 @@
     .sb-call { background: var(--blue); }
     .sb-wa { background: var(--green-bright); }
     .sb-demo { background: var(--red); }
+  
+    /* 14 Dec 2026: tidy dropdown sections + "On this page" strip. Text stays in the page HTML; sections are only folded visually. */
+    details.sec-acc, details.sec-acc[open] { background: transparent; border: 0; border-radius: 0; padding: 0; margin: 0; box-shadow: none; }
+    .sec-acc > summary { list-style: none; cursor: pointer; display: block; position: relative; padding: 2px 48px 2px 0; min-height: 44px; -webkit-tap-highlight-color: transparent; }
+    .sec-acc > summary::-webkit-details-marker { display: none; }
+    .sec-acc > summary::marker { content: ""; }
+    .sec-acc > summary h2 { margin: 0 !important; }
+    .sec-acc > summary .sec-sub { display: block; margin-top: 3px; font-size: 0.86rem; font-weight: 500; color: #475569; line-height: 1.4; }
+    .sec-acc > summary::after { content: "+"; position: absolute; right: 0; top: 50%; margin-top: -17px; width: 34px; height: 34px; border-radius: 50%; background: #eef3ff; color: #1d4ed8; font-weight: 800; font-size: 22px; line-height: 34px; text-align: center; }
+    .sec-acc[open] > summary::after { content: "\2013"; }
+    .sec-acc[open] > summary { margin-bottom: 12px; }
+    .sec-acc > summary:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 4px; border-radius: 8px; }
+    section[id] { scroll-margin-top: 76px; }
+    .page-jump { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 20px; padding: 0 2px; }
+    .page-jump .pj-label { width: 100%; font-size: 0.72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #64748b; }
+    .page-jump a { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 9px; background: #fff; border: 1px solid #cbd5e1; border-radius: 999px; color: #0b2253; font-size: 0.83rem; font-weight: 700; text-decoration: none; }
+    .page-jump a:hover, .page-jump a:focus-visible { background: #eef3ff; border-color: #1d4ed8; text-decoration: none; }
+    main.wrap > section.card { margin-bottom: 22px; }
   </style>
   <style>
     /* added 11 Dec: subject tiles */
@@ -817,20 +824,104 @@ details.ab-sn-group>summary.ab-sn-h::after{content:"+";font-size:1.15rem;font-we
 details.ab-sn-group[open]>summary.ab-sn-h::after{content:"\2212"}
 details.ab-sn-group>.ab-sn-row{padding:0 0 12px}
 </style><!-- /ab:fold -->
+<style id="pf-style">
+/* Alenn quick demo popup (14 Dec 2026). All names start with pf so nothing on the page is touched. */
+.pf-tap{cursor:pointer;-webkit-tap-highlight-color:rgba(37,99,235,.12)}
+.pf-tap:active{transform:scale(.992)}
+.pf-tap:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+html.pf-lock,html.pf-lock body{overflow:hidden}
+.pf-ov{position:fixed;left:0;right:0;top:var(--pft,0px);bottom:auto;height:100vh;height:var(--pfvh,100dvh);z-index:100000;background:rgba(2,6,23,.62);display:flex;align-items:center;justify-content:center;padding:10px;box-sizing:border-box;font-family:inherit}
+.pf-ov[hidden]{display:none}
+.pf-box{background:#fff;color:#0f172a;display:flex;flex-direction:column;width:100%;max-width:560px;max-height:100%;overflow:hidden;border-radius:18px;box-shadow:0 18px 50px rgba(2,6,23,.4);outline:0}
+@media (min-width:640px){.pf-ov{padding:20px}.pf-box{max-height:min(100%,880px)}}
+@media (prefers-reduced-motion:no-preference){.pf-box{animation:pfUp .22s ease-out}@keyframes pfUp{from{transform:translateY(24px);opacity:.4}to{transform:none;opacity:1}}}
+.pf-head{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:11px 14px;background:linear-gradient(135deg,#0b1530,#1e3a8a);color:#fff}
+.pf-t{font-size:16.5px;font-weight:800;line-height:1.25}
+.pf-s{font-size:12px;color:#bfdbfe;margin-top:2px;line-height:1.35}
+.pf-x{flex:0 0 auto;border:0;background:rgba(255,255,255,.14);color:#fff;width:34px;height:34px;border-radius:50%;font-size:18px;line-height:1;cursor:pointer}
+.pf-body{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;margin:0;padding:0}
+.pf-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:8px 14px 14px}
+.pf-bar{flex:0 0 auto;padding:8px 14px 10px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid #e2e8f0;box-shadow:0 -8px 16px rgba(15,23,42,.06)}
+.pf-bar .pf-go{margin-top:0}
+.pf-bar .pf-msg{margin:0 0 7px;font-size:13px}
+.pf-from{background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;border-radius:10px;padding:6px 10px;font-size:12.5px;margin-bottom:4px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pf-l{display:block;font-size:13px;font-weight:700;color:#1e293b;margin:10px 0 4px}
+.pf-l small{font-weight:500;color:#64748b}
+.pf-in{display:block;width:100%;box-sizing:border-box;border:1.5px solid #cbd5e1;border-radius:11px;padding:10px 12px;font-size:16px;font-family:inherit;color:#0f172a;background:#fff;-webkit-appearance:none;appearance:none}
+select.pf-in{background-image:linear-gradient(45deg,transparent 50%,#64748b 50%),linear-gradient(135deg,#64748b 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 12px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:32px}
+.pf-in:focus{outline:0;border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.18)}
+.pf-in.pf-bad{border-color:#dc2626;box-shadow:0 0 0 3px rgba(220,38,38,.14)}
+textarea.pf-in{min-height:56px;resize:vertical}
+.pf-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+.pf-chips:empty{display:none}
+.pf-chip{border:1.5px solid #cbd5e1;background:#f8fafc;color:#334155;border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:600;font-family:inherit;cursor:pointer;line-height:1.2}
+.pf-chip.pf-soft{background:#fff}
+.pf-chip.on,.pf-chip.pf-soft.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+.pf-hint{font-size:12px;color:#64748b;margin:0 0 5px;line-height:1.35}
+.pf-ok{color:#15803d;font-weight:700;font-size:12px;margin-left:6px}
+.pf-more{margin-top:14px;border:1.5px dashed #cbd5e1;border-radius:12px;padding:0 12px}
+.pf-more>summary{cursor:pointer;font-size:13.5px;font-weight:700;color:#1d4ed8;padding:11px 0;list-style:none}
+.pf-more>summary::-webkit-details-marker{display:none}
+.pf-more[open]>summary{border-bottom:1px solid #e2e8f0;margin-bottom:4px}
+.pf-more>div{padding-bottom:12px}
+.pf-consent{display:flex;gap:9px;align-items:flex-start;margin-top:14px;background:#f0fdf4;border:1.5px solid #86efac;border-radius:12px;padding:10px 11px;font-size:12.5px;line-height:1.5;color:#14532d;cursor:pointer}
+.pf-consent input{flex:0 0 auto;width:20px;height:20px;margin-top:2px}
+.pf-consent.pf-bad{border-color:#dc2626;background:#fef2f2}
+.pf-msg{margin-top:10px;font-size:14px;font-weight:600;line-height:1.45;color:#dc2626}
+.pf-msg:empty{display:none}
+.pf-go{display:block;width:100%;margin-top:12px;border:0;border-radius:13px;padding:13px;font-size:16.5px;font-weight:800;font-family:inherit;color:#fff;background:linear-gradient(135deg,#2563eb,#1e3a8a);cursor:pointer}
+.pf-go[disabled]{opacity:.65;cursor:wait}
+.pf-foot{margin-top:12px;font-size:12.5px;color:#475569;text-align:center;line-height:1.7}
+.pf-foot a{color:#1d4ed8;font-weight:700;text-decoration:none}
+.pf-saved{font-size:12px;color:#475569;margin-top:8px;text-align:center}
+.pf-saved a{color:#1d4ed8;font-weight:700}
+.pf-done{padding:26px 18px 24px;text-align:center}
+.pf-done[hidden]{display:none}
+.pf-done .pf-tick{font-size:44px;line-height:1}
+.pf-done h3{margin:8px 0 6px;font-size:19px;color:#14532d}
+.pf-done p{margin:0 0 12px;font-size:14.5px;line-height:1.55;color:#334155}
+.pf-done a.pf-link{display:inline-block;margin:2px 0 14px;color:#1d4ed8;font-weight:700}
+.pf-done button{border:0;border-radius:12px;padding:12px 22px;font-size:15px;font-weight:700;background:#0b1530;color:#fff;cursor:pointer;font-family:inherit}
+.pf-hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+/* one-line tap strips on phones (swipe sideways), wrap on bigger screens */
+.pf-row{position:relative;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;margin:0 -14px 6px;padding:3px 14px;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
+.pf-row::-webkit-scrollbar{display:none}
+.pf-row .pf-chip{flex:0 0 auto;white-space:nowrap}
+.pf-row.pf-fade{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 30px),transparent)}
+.pf-chip:focus-visible{outline:2px solid #2563eb;outline-offset:1px}
+.pf-chips.pf-modes{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 4px}
+.pf-chips.pf-modes:empty{display:none}
+.pf-modes .pf-chip{border-radius:12px;text-align:left;padding:7px 10px;font-size:13px;line-height:1.25;min-height:40px;display:flex;align-items:center}
+.pf-two{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+@media (min-width:480px){.pf-two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 10px}}
+@media (min-width:640px){.pf-row{flex-wrap:wrap;overflow:visible;margin:0 0 6px;padding:0;-webkit-mask-image:none!important;mask-image:none!important}}
+@media (max-height:520px){.pf-s{display:none}.pf-head{padding:7px 14px}}
+.pf-box [hidden]{display:none!important}
+</style>
+<style id="faq-tidy">
+/* faq-tidy (15 Dec 2026): compact question rows inside the FAQ dropdown. Text is unchanged, only spacing. */
+#faqs .faq-item{padding:0;margin:0 0 6px;border-radius:10px;overflow:hidden}
+#faqs .faq-item summary{list-style:none;position:relative;display:block;padding:11px 42px 11px 12px;min-height:44px;box-sizing:border-box;font-size:.92rem;line-height:1.35;-webkit-tap-highlight-color:transparent}
+#faqs .faq-item summary::-webkit-details-marker{display:none}
+#faqs .faq-item summary::marker{content:""}
+#faqs .faq-item summary::after{content:"+";position:absolute;right:11px;top:50%;margin-top:-11px;width:22px;height:22px;line-height:22px;text-align:center;border-radius:50%;background:#eef3ff;color:#1d4ed8;font-weight:800;font-size:16px}
+#faqs .faq-item[open] summary::after{content:"\2013"}
+#faqs .faq-item[open] summary{border-bottom:1px solid #eef2f7}
+#faqs .faq-ans{margin:0;padding:9px 12px 12px;font-size:.9rem;line-height:1.55}
+</style>
 </head>
-<body>
+<body data-ab-faq="off">
 
   <!-- Top Bar -->
   <header class="topbar">
     <div class="topbar-inner">
-      <a href="/" class="brand">
-        <span class="brand-icon">A</span>
-        <span>
-          Alenn Tuition Bureau
-          <span class="brand-sub">VARANASI · NEET · IIT-JEE · BOARDS</span>
+      <a href="/" class="brand" aria-label="Alenn Tuition Bureau Home">
+        <span class="brand-logo" aria-hidden="true">A</span>
+        <span class="brand-txt">
+          <span class="brand-name">Alenn Tuition Bureau</span>
+          <span class="brand-tag">NEET UG &bull; IIT-JEE &bull; BOARDS &bull; VARANASI</span>
         </span>
       </a>
-      <a href="#demo-form" class="top-cta ab-demo">Book Free Demo</a>
     </div>
   </header>
 
@@ -857,22 +948,32 @@ details.ab-sn-group>.ab-sn-row{padding:0 0 12px}
       </div>
     </section>
 
+    <nav class="page-jump" aria-label="On this page">
+      <span class="pj-label">On this page</span>
+      <a href="#classes">Classes</a><a href="#local-schools">Schools</a><a href="#fee-estimator">Fees</a><a href="#subject-tutors">Subjects</a><a href="#faqs">FAQs</a>
+    </nav>
+
+
     <!-- Local Context -->
     <section class="card">
       <h2>Disciplined Home Tutors for Cantonment, Kachahari &amp; Fast-Growing Shivpur Societies</h2>
       <p>From defence quarters around Varanasi Cantonment (39 GTC) and Nadesar to legal/administrative households near Kachahari and Orderly Bazar—and rapidly expanding residential colonies in Bhojubir, Gilat Bazar, Tarna, and Shivpur—North-Central Varanasi has one of the highest concentrations of CBSE and ICSE school students in the district.</p>
       <p>Parents in Shivpur and Bhojubir often tell us how hard it is to send teenagers all the way to Durgakund or Lanka for Class 11–12 Science or NEET/JEE coaching, while Army/KV families in Cantt and Nadesar prioritize strict background verification and disciplined punctuality. Our local North-Central tutor network provides verified 1-on-1 home mentoring right in your locality.</p>
       <div class="belt-box">
-        <strong>Primary 2 km Service Belt:</strong> Shivpur, Bhojubir, Kachahari &amp; Cantt Belt (PIN 221002 / 221003) &bull; Support Hours: Daily 7:00 AM – 9:30 PM &bull; 24-Hour Verified Shortlisting.
+        <strong>Primary 2 km Service Belt:</strong> Shivpur, Bhojubir, Kachahari &amp; Cantt Belt (PIN 221002 / 221003) &bull; Support Hours: Daily 7:00 AM – 9:30 PM &bull; 24–48 Hour Verified Shortlisting.
       </div>
     </section>
 
     <!-- Local Challenges / Value Props -->
     <section class="card">
-      <h2>Academic Priorities Across Shivpur, Bhojubir &amp; Cantonment</h2>
+      <details class="sec-acc">
+        <summary><h2>Academic Priorities Across Shivpur, Bhojubir &amp; Cantonment</h2><span class="sec-sub">4 common needs of families here, and how a home tutor helps</span></summary>
+        <div class="sec-acc-body">
       <div class="grid-2">
         <div class="challenge-card"><h3>Transfer-Friendly Academic Continuity (Cantt)</h3><p>Defence and central-govt children relocating into KV 39 GTC or Army Public School get fast syllabus-gap bridging without stress.</p></div><div class="challenge-card"><h3>Sunbeam Varuna, UPPS &amp; Sant Atulanand Sync</h3><p>Tutors directly aligned with Sunbeam Varuna, Udai Pratap Public School, St. Mary&#x27;s Convent, and Sant Atulanand curricula.</p></div><div class="challenge-card"><h3>Local NEET, IIT-JEE &amp; NDA Preparation</h3><p>High-caliber Physics, Chemistry, Maths, and Biology mentors in Shivpur &amp; Bhojubir—no 15 km daily cross-city commute required.</p></div><div class="challenge-card"><h3>Verified Safety for Working &amp; Court Families</h3><p>Aadhaar- and degree-checked male and female home tutors for Nursery–Class 10 in Kachahari, Orderly Bazar, and Central Jail Road.</p></div>
       </div>
+        </div>
+      </details>
     </section>
 
     <!-- Colonies Covered (Tap to pre-fill form) -->
@@ -883,8 +984,10 @@ details.ab-sn-group>.ab-sn-row{padding:0 0 12px}
     </section>
 
     <!-- Classes, Boards & Competitive Tracks -->
-    <section class="card">
-      <h2>Classes, Boards &amp; Exam Tuition in Shivpur, Bhojubir &amp; Cantt</h2>
+    <section class="card" id="classes">
+      <details class="sec-acc">
+        <summary><h2>Classes, Boards &amp; Exam Tuition in Shivpur, Bhojubir &amp; Cantt</h2><span class="sec-sub">Nursery to Class 12, CBSE / ICSE / UP Board, NEET UG, IIT-JEE, languages &amp; more</span></summary>
+        <div class="sec-acc-body">
       <p>Structured 1-on-1 home and online mentoring aligned with CBSE, ICSE/ISC, UP Board, NIOS, and IB curricula:</p>
       <div class="grid-2">
         <article class="track-card">
@@ -913,17 +1016,23 @@ details.ab-sn-group>.ab-sn-row{padding:0 0 12px}
             <p>Specialized Maths, GAT, English, and reasoning coaching tailored for Army/Cantt aspirants targeting NDA, CUET, SSC, and Banking.</p>
         </article>
       </div>
+        </div>
+      </details>
     </section>
 
     <!-- Local Schools Mapped -->
-    <section class="card">
-      <h2>Local Schools &amp; Curricula Supported</h2>
+    <section class="card" id="local-schools">
+      <details class="sec-acc">
+        <summary><h2>Local Schools &amp; Curricula Supported</h2><span class="sec-sub">Schools and coaching we support, such as Army Public School, Kendriya Vidyalaya 39 GTC and PW Vidyapeeth</span></summary>
+        <div class="sec-acc-body">
       <p>Our Shivpur–Bhojubir–Cantt tutors regularly align study schedules and weekly tests with:</p>
       <div class="school-wrap"><span class="school-tag">Army Public School (Varanasi Cantt)</span><span class="school-tag">Kendriya Vidyalaya 39 GTC (Cantt)</span><span class="school-tag">St. Mary&#x27;s Convent School (Cantt)</span><span class="school-tag">Sunbeam School Varuna</span><span class="school-tag">Udai Pratap Public School (Bhojubir)</span><span class="school-tag">Sant Atulanand Convent School (Gilat Bazar)</span><span class="school-tag">St. John&#x27;s School (Ledhupur Nearby)</span><span class="school-tag">St. Joseph&#x27;s Convent School (Shivpur)</span><span class="school-tag">Guru Nanak English School (Shivpur)</span><span class="school-tag">G.S.S. International School (Tarna, Shivpur)</span><span class="school-tag">CBSE, ICSE/ISC, UP Board &amp; NIOS</span></div>
       <p style="margin:12px 0 0;"><b>Coaching centre near Bhojubir:</b></p>
       <div class="school-wrap"><span class="school-tag">ALLEN Career Institute (Shivpur)</span><span class="school-tag">PW Vidyapeeth (Bhojubir, Gilat Bazar Road)</span></div>
-      <p style="margin:12px 0 0;">Our home tutors do not replace or compete with coaching. A student who attends coaching gets extra 1-on-1 time at home to clear backlogs, solve doubts, revise and complete the school syllabus, so the student can make the most of both and prepare better. <a href="#demo-form" style="color:#1d4ed8;font-weight:700;text-decoration:none;">Book a free demo &rarr;</a></p>
+      <p style="margin:12px 0 0;">Our home tutors do not replace or compete with coaching. A student who attends coaching gets extra 1-on-1 time at home to clear backlogs, solve doubts, revise and complete the school syllabus, so the student can make the most of both and prepare better.</p>
       <p style="margin:10px 0 0;font-size:0.78rem;line-height:1.5;color:#475569;"><b>Disclaimer:</b> The school and coaching-institute names on this page (including Army Public School, Kendriya Vidyalaya 39 GTC, St. Mary&#x27;s Convent School, Sunbeam School Varuna, Udai Pratap Public School, Sant Atulanand Convent School, St. John&#x27;s School, St. Joseph&#x27;s Convent School, Guru Nanak English School, G.S.S. International School, ALLEN Career Institute and PW Vidyapeeth) are mentioned only as local references, to show the study patterns and syllabi our tutors help students keep up with. Alenn Tuition Bureau is not affiliated with, endorsed by, sponsored by or connected to any of these schools or institutes, or to any other school or coaching institute named on this page, and does not teach on their behalf. Our name, Alenn Tuition Bureau, is our own independent name and has no connection with ALLEN Career Institute or any other institute or brand whose name looks or sounds similar. We do not use their logos and do not claim to represent them. Our tutors only provide independent 1-on-1 home tuition to help students, including students who attend coaching, with backlog clearing, doubt solving and syllabus completion. All names and trademarks belong to their respective owners. Results depend on each student&#x27;s effort and are not guaranteed.</p>
+        </div>
+      </details>
     </section>
 
     <!-- Interactive Fee Estimator + Reference Table -->
@@ -961,7 +1070,7 @@ details.ab-sn-group>.ab-sn-row{padding:0 0 12px}
         <div class="est-output">
           <div>
             <div style="font-size:0.78rem; color:#cbd5e1;">Estimated Monthly Fee Range</div>
-            <div class="est-price" id="estResult">&#8377;4,500 – 7,000 / month</div>
+            <div class="est-price" id="estResult">&#8377;4,500 – 6,500 / month</div>
           </div>
           <a href="#demo-form" class="btn btn-gold ab-demo" style="width:auto; padding:10px 16px;">Lock Exact Fee via Free Demo &rarr;</a>
         </div>
@@ -979,7 +1088,7 @@ details.ab-sn-group>.ab-sn-row{padding:0 0 12px}
         <tbody>
           <tr><td>Nursery – Class 5</td><td>&#8377;2,500 – 4,000</td><td>Monthly Recommended</td></tr>
           <tr><td>Class 6 – 8 (CBSE / ICSE / UP)</td><td>&#8377;3,500 – 5,000</td><td>Monthly Recommended</td></tr>
-          <tr><td>Class 9 – 10 (Boards / NIOS)</td><td>&#8377;4,500 – 7,000</td><td>&#8377;350 – &#8377;550 / class</td></tr>
+          <tr><td>Class 9 – 10 (Boards / NIOS)</td><td>&#8377;4,500 – 6,500</td><td>&#8377;350 – &#8377;550 / class</td></tr>
           <tr><td>Class 11 – 12 (PCM / PCB / Com / Arts)</td><td>&#8377;5,500 – 9,000</td><td>&#8377;400 – &#8377;750 / class</td></tr>
           <tr><td>NEET UG / IIT-JEE (Specialist 1-on-1)</td><td>&#8377;7,000 – 12,000</td><td>&#8377;400 – &#8377;900 / class</td></tr>
         </tbody>
@@ -1048,6 +1157,7 @@ details.ab-sn-group>.ab-sn-row{padding:0 0 12px}
             <option>Home Tuition (1-on-1 at Home)</option>
             <option>Live 1-on-1 Online Tuition</option>
             <option>Hybrid (Home + Online Doubt Sessions)</option>
+            <option>Small Group / Coaching Batch</option>
           </select>
         </div>
         <div class="form-group">
@@ -1107,37 +1217,67 @@ details.ab-sn-group>.ab-sn-row{padding:0 0 12px}
 
     <!-- FAQs -->
     <section class="card" id="faqs">
-      <h2>Frequently Asked Questions — Home Tuition in Shivpur, Bhojubir &amp; Cantt, Varanasi</h2>
+      <details class="sec-acc">
+        <summary><h2>Frequently Asked Questions — Home Tuition in Shivpur, Bhojubir &amp; Cantt, Varanasi</h2><span class="sec-sub">11 questions: booking, fees, free demo class, tutor verification and more</span></summary>
+        <div class="sec-acc-body">
+      <details class="faq-item">
+            <summary>How can I book a verified home tutor in Shivpur and Cantt?</summary>
+            <div class="faq-ans">Fill the free demo form on this page, or call +91 99196 66650 or WhatsApp +91 99199 91185. Share the class, board, subjects, your colony in Shivpur and Cantt and your full home address. Our coordinator confirms the details and arranges 1 free demo class with an Aadhaar and degree-verified tutor. Parents pay no registration fee.</div>
+        </details>
       <details class="faq-item">
             <summary>Do you provide verified home tutors inside Varanasi Cantonment (39 GTC), Nadesar, and Mint House?</summary>
             <div class="faq-ans">Yes. We regularly place Aadhaar- and degree-verified tutors for Army Public School, KV 39 GTC, and St. Mary&#x27;s Convent families across Cantt, Nadesar, Mint House, and Orderly Bazar.</div>
-        </details><details class="faq-item">
+        </details>
+      <details class="faq-item">
+            <summary>Which classes, boards and subjects do your home tutors in Shivpur and Cantt cover?</summary>
+            <div class="faq-ans">Nursery to Class 12 in CBSE, ICSE/ISC, UP Board (Hindi and English medium) and NIOS, plus NEET UG, IIT-JEE, CUET and CHS entrance preparation, Commerce and Humanities subjects, Spoken English and French. Write the class, board and subjects in the form and we match a tutor for that exact need.</div>
+        </details>
+      <details class="faq-item">
             <summary>Are home tutors available in Shivpur, Gilat Bazar, Tarna, and Meera Pur Basahi?</summary>
             <div class="faq-ans">Yes. Shivpur, Gilat Bazar, Bhojubir, Tarna, Suddhipur, Central Jail Road, and Meera Pur Basahi are active daily placement zones with male and female tutors available.</div>
-        </details><details class="faq-item">
+        </details>
+      <details class="faq-item">
             <summary>Can we hire a tutor for NDA and Class 11–12 Maths/Physics in Cantt or Bhojubir?</summary>
             <div class="faq-ans">Yes. We match students with experienced Maths, Physics, and GAT mentors who align Class 11–12 CBSE/ISC boards seamlessly with NDA, JEE Main, or CUET preparation.</div>
-        </details><details class="faq-item">
+        </details>
+      <details class="faq-item">
             <summary>Do your tutors cover Kachahari, Maqbool Alam Road, and Sikraul?</summary>
-            <div class="faq-ans">Yes. Families around Kachahari, Orderly Bazar, Maqbool Alam Road, Sikraul, and Chaukaghat receive 24-hour tutor shortlisting and a 1-class free demo.</div>
-        </details><details class="faq-item">
+            <div class="faq-ans">Yes. Families around Kachahari, Orderly Bazar, Maqbool Alam Road, Sikraul, and Chaukaghat receive 24–48 hour tutor shortlisting and a 1-class free demo.</div>
+        </details>
+      <details class="faq-item">
             <summary>How does Alenn Tuition Bureau ensure home-visit safety?</summary>
             <div class="faq-ans">Every tutor undergoes mandatory Aadhaar identity verification and academic degree verification before we share their profile or schedule a home demo.</div>
-        </details><details class="faq-item">
+        </details>
+      <details class="faq-item">
             <summary>Is the first demo class free in Shivpur and Cantt?</summary>
             <div class="faq-ans">Yes. The first trial demo class carries zero upfront obligation. Only when you decide to continue regular classes does that demo count as the first paid class.</div>
-        </details><details class="faq-item">
+        </details>
+      <details class="faq-item">
+            <summary>What if we do not like the tutor after the demo class in Shivpur and Cantt?</summary>
+            <div class="faq-ans">Tell your coordinator. A replacement tutor is arranged, subject to availability, as per our Free Demo Policy. Regular classes start only after you confirm.</div>
+        </details>
+      <details class="faq-item">
+            <summary>How do I pay the tuition fee for home tuition in Shivpur and Cantt?</summary>
+            <div class="faq-ans">Pay online through Razorpay (cards, net banking, UPI) or 0% fee UPI QR via PhonePe, Paytm or Google Pay, and share the payment screenshot on WhatsApp +91 99199 91185 for a digital receipt. For online classes, the full monthly fee is paid in advance, before the second class.</div>
+        </details>
+      <details class="faq-item">
             <summary>What are the tutor registration and commission terms?</summary>
             <div class="faq-ans">Tutors pay a one-time ₹400 registration fee (valid for 365 days; ₹400 annual renewal) and 50% of the first month&#x27;s tuition fee on confirmed placements. From month 2 onward, 100% goes to the tutor.</div>
         </details>
+        </div>
+      </details>
     </section>
 
     <!-- Subject specialists (added 11 Dec) -->
     <section class="card" id="subject-tutors">
-      <h2>Subject Specialist Tutors in Shivpur, Bhojubir and Cantt</h2>
+      <details class="sec-acc">
+        <summary><h2>Subject Specialist Tutors in Shivpur, Bhojubir and Cantt</h2><span class="sec-sub">8 subject tutors, tap one to request a free demo</span></summary>
+        <div class="sec-acc-body">
       <p>Need one subject or full support in Shivpur, Bhojubir or Cantt? Lessons follow schools such as Sunbeam Varuna, Udai Pratap Public School and Sant Atulanand Convent, and families moving in or out of the Cantt get continuity in studies. Tap a subject to request a free demo.</p>
       <div class="tile-grid"><a class="tile" href="#demo-form" style="text-decoration:none;"><b>Chemistry Tutor for NEET</b><span>Physical, Organic &amp; Inorganic, NCERT-first</span></a><a class="tile" href="#demo-form" style="text-decoration:none;"><b>IIT-JEE Chemistry Tutor</b><span>Mains &amp; Advanced problem practice</span></a><a class="tile" href="#demo-form" style="text-decoration:none;"><b>Physics Tutor (NEET / JEE)</b><span>Numericals, derivations, daily practice</span></a><a class="tile" href="#demo-form" style="text-decoration:none;"><b>Maths Tutor (Class 9–12)</b><span>Boards and JEE Maths</span></a><a class="tile" href="#demo-form" style="text-decoration:none;"><b>Biology Tutor for NEET</b><span>NCERT line-by-line, diagrams</span></a><a class="tile" href="#demo-form" style="text-decoration:none;"><b>Class 10 &amp; 12 Board Tutor</b><span>CBSE, ICSE, UP Board, NIOS</span></a><a class="tile" href="#demo-form" style="text-decoration:none;"><b>English &amp; Hindi Tutor</b><span>Grammar, writing, literature</span></a><a class="tile" href="#demo-form" style="text-decoration:none;"><b>Individual 1-on-1 Tutor</b><span>One student, one teacher, at home</span></a></div>
       <p style="margin-top:12px;font-size:0.9rem;"><b>Nearby areas:</b> <a href="home-tutors-in-pandeypur-sarnath.html" style="color:#1d4ed8;font-weight:700;">Pandeypur &amp; Sarnath</a> &bull; <a href="home-tutors-in-sigra.html" style="color:#1d4ed8;font-weight:700;">Sigra</a> &bull; <a href="board-exam-tuition-varanasi.html" style="color:#1d4ed8;font-weight:700;">Board exam tuition (all boards)</a></p>
+        </div>
+      </details>
     </section>
 
     <!-- Google reviews (same links as the main site) -->
@@ -1155,7 +1295,7 @@ details.ab-sn-group>.ab-sn-row{padding:0 0 12px}
     <section class="card">
       <h2>Explore Other Varanasi Areas &amp; Tuition Pages</h2>
       <p>Looking for a verified tutor in another neighborhood of Varanasi, or online tuition? Jump directly to the right page:</p>
-<!-- ab:sitenav --><div class="ab-sitenav ab-sn-inline"><details class="ab-sn-group" data-ab-desk><summary class="ab-sn-h">Varanasi home tuition</summary><div class="ab-sn-row"><a class="ab-sn-chip" href="/">Home — Book Free Demo</a><a class="ab-sn-chip" href="/varanasi-tuition-bureau.html">Varanasi Tuition Bureau</a><a class="ab-sn-chip" href="/varanasi-tuition-portal.html">Varanasi Tuition Portal</a><a class="ab-sn-chip" href="/board-exam-tuition-varanasi.html">Class 10 &amp; 12 Board Exam Tuition</a><a class="ab-sn-chip" href="/free-demo-policy.html">Free Demo Policy</a></div></details><details class="ab-sn-group" data-ab-desk><summary class="ab-sn-h">Home tutors by area</summary><div class="ab-sn-row"><a class="ab-sn-chip" href="/home-tutor-lanka-varanasi.html">Lanka &amp; BHU</a><a class="ab-sn-chip" href="/home-tutors-in-durgakund.html">Durgakund &amp; Kabir Nagar</a><a class="ab-sn-chip" href="/home-tutors-in-bhelupur.html">Bhelupur, Sonarpura &amp; Shivala</a><a class="ab-sn-chip" href="/home-tutors-in-sigra.html">Sigra &amp; Mahmoorganj</a><a class="ab-sn-chip" href="/home-tutors-in-dlw-chitaipur.html">DLW / BLW &amp; Chitaipur</a><a class="ab-sn-chip" href="/home-tutors-in-susuwahi-akhari.html">Susuwahi &amp; Akhari Bypass</a><span class="ab-sn-chip ab-sn-cur" aria-current="page">Shivpur, Bhojubir &amp; Cantt</span><a class="ab-sn-chip" href="/home-tutors-in-pandeypur-sarnath.html">Pandeypur, Paharia &amp; Sarnath</a><a class="ab-sn-chip" href="/home-tutors-in-ramnagar-padao.html">Ramnagar, Padao &amp; Kazzakpura</a></div></details><details class="ab-sn-group" data-ab-desk><summary class="ab-sn-h">Online tuition</summary><div class="ab-sn-row"><a class="ab-sn-chip" href="/online-global-tuition.html">Online &amp; Global Tuition</a><a class="ab-sn-chip" href="/pan-india-tuition.html">Online Tuition Across India</a><a class="ab-sn-chip" href="/international-nri-tuition.html">NRI &amp; International Tuition</a></div></details><details class="ab-sn-group" data-ab-desk><summary class="ab-sn-h">Parents &amp; tutors</summary><div class="ab-sn-row"><a class="ab-sn-chip" href="/#parent-portal">Parent Portal (track your demo)</a><a class="ab-sn-chip" href="/#tutor-registration">Tutor Registration</a></div></details></div><!-- /ab:sitenav -->
+<!-- ab:sitenav --><div class="ab-sitenav ab-sn-inline"><details class="ab-sn-group" data-ab-desk><summary class="ab-sn-h">Varanasi home tuition</summary><div class="ab-sn-row"><a class="ab-sn-chip" href="/">Home — Book Free Demo</a><a class="ab-sn-chip" href="/varanasi-tuition-bureau.html">Varanasi Tuition Bureau</a><a class="ab-sn-chip" href="/varanasi-tuition-portal.html">Varanasi Tuition Portal</a><a class="ab-sn-chip" href="/board-exam-tuition-varanasi.html">Class 10 &amp; 12 Board Exam Tuition</a><a class="ab-sn-chip" href="/free-demo-policy.html">Free Demo Policy</a></div></details><details class="ab-sn-group" data-ab-desk><summary class="ab-sn-h">Home tutors by area</summary><div class="ab-sn-row"><a class="ab-sn-chip" href="/home-tutor-lanka-varanasi.html">Lanka &amp; BHU</a><a class="ab-sn-chip" href="/home-tutors-in-durgakund.html">Durgakund &amp; Kabir Nagar</a><a class="ab-sn-chip" href="/home-tutors-in-bhelupur.html">Bhelupur, Sonarpura &amp; Shivala</a><a class="ab-sn-chip" href="/home-tutors-in-sigra.html">Sigra &amp; Mahmoorganj</a><a class="ab-sn-chip" href="/home-tutors-in-dlw-chitaipur.html">DLW / BLW &amp; Chitaipur</a><a class="ab-sn-chip" href="/home-tutors-in-susuwahi-akhari.html">Susuwahi &amp; Akhari Bypass</a><span class="ab-sn-chip ab-sn-cur" aria-current="page">Shivpur, Bhojubir &amp; Cantt</span><a class="ab-sn-chip" href="/home-tutors-in-pandeypur-sarnath.html">Pandeypur, Paharia &amp; Sarnath</a><a class="ab-sn-chip" href="/home-tutors-in-ramnagar-padao.html">Ramnagar, Padao &amp; Kazzakpura</a></div></details><details class="ab-sn-group" data-ab-desk><summary class="ab-sn-h">Online tuition</summary><div class="ab-sn-row"><a class="ab-sn-chip" href="/online-global-tuition.html">Online &amp; Global Tuition</a><a class="ab-sn-chip" href="/pan-india-tuition.html">Online Tuition Across India</a><a class="ab-sn-chip" href="/international-nri-tuition.html">NRI &amp; International Tuition</a></div></details><details class="ab-sn-group" data-ab-desk><summary class="ab-sn-h">Parents &amp; tutors</summary><div class="ab-sn-row"><a class="ab-sn-chip" href="/#parent-portal">Parent Portal (track your demo)</a><a class="ab-sn-chip" href="/#tutor-registration">Tutor Registration</a><a class="ab-sn-chip" href="/parent-guides-varanasi.html">Parent Guides</a><a class="ab-sn-chip" href="/tutor-jobs-varanasi.html">Tutor Jobs in Varanasi</a></div></details></div><!-- /ab:sitenav -->
     </section>
   </main>
 
@@ -1207,7 +1347,7 @@ details.ab-sn-group>.ab-sn-row{padding:0 0 12px}
     var BASE_FEES = {
       primary: [2500, 4000],
       middle: [3500, 5000],
-      board: [4500, 7000],
+      board: [4500, 6500],
       senior: [5500, 9000],
       comp: [7000, 12000]
     };
@@ -1379,5 +1519,449 @@ details.ab-sn-group>.ab-sn-row{padding:0 0 12px}
 </script>
 <!-- /ab:script -->
 <!-- ab:fold --><script>(function(){try{if(window.matchMedia&&window.matchMedia("(min-width:900px)").matches){document.querySelectorAll("details[data-ab-desk]").forEach(function(d){d.open=true;});}}catch(e){}})();</script><!-- /ab:fold -->
+
+<script>
+/* 14 Dec 2026: opens the dropdown automatically when a link or the address points inside it, and when printing */
+(function(){try{
+  function openFor(t){ if(!t) return; var d=t.closest&&t.closest("details.sec-acc"); if(d) d.open=true; if(t.tagName==="SECTION"){ var x=t.querySelector("details.sec-acc"); if(x) x.open=true; } }
+  function fromHash(){ if(!location.hash) return; var t=document.getElementById(decodeURIComponent(location.hash.slice(1))); if(t){ openFor(t); setTimeout(function(){ try{ t.scrollIntoView(); }catch(e){} },60); } }
+  window.addEventListener("hashchange", fromHash); fromHash();
+  document.addEventListener("click", function(e){ var a=e.target.closest&&e.target.closest('a[href^="#"]'); if(!a) return; var id=a.getAttribute("href").slice(1); if(id) openFor(document.getElementById(id)); });
+  window.addEventListener("beforeprint", function(){ document.querySelectorAll("details.sec-acc").forEach(function(d){ d.open=true; }); });
+}catch(e){}})();
+</script>
+<!-- pf:start -->
+<div id="pfOverlay" class="pf-ov" hidden aria-hidden="true">
+ <div class="pf-box" id="pfBox" role="dialog" aria-modal="true" aria-labelledby="pfTitle" tabindex="-1">
+  <div class="pf-head">
+   <div><div class="pf-t" id="pfTitle">Book a Free Demo Class</div><div class="pf-s" id="pfSub"></div></div>
+   <button type="button" class="pf-x" id="pfClose" aria-label="Close">&#10005;</button>
+  </div>
+  <form id="pfForm" class="pf-body" novalidate autocomplete="on">
+  <div class="pf-scroll" id="pfScroll">
+   <div class="pf-hp" aria-hidden="true"><input type="text" id="pf_hp" name="pf_ref_x" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore="true" value=""></div>
+   <div class="pf-from" id="pfFrom" hidden></div>
+
+   <label class="pf-l" for="pfClass">Class / Exam *</label>
+   <div class="pf-chips" id="pfPick" hidden></div>
+   <select class="pf-in" id="pfClass"></select>
+
+   <label class="pf-l" for="pfExact">Exact class * <small>(tap one or type)</small></label>
+   <div class="pf-chips pf-row" id="pfExactChips"></div>
+   <input class="pf-in" id="pfExact" type="text" maxlength="60" placeholder="e.g. Class 3, Class 7, Class 11, Dropper" autocomplete="off">
+
+   <label class="pf-l" for="pfSubj">Subjects &amp; tutor preference <small>(optional)</small></label>
+   <div class="pf-chips pf-row" id="pfSubjChips"></div>
+   <input class="pf-in" id="pfSubj" type="text" maxlength="200" placeholder="e.g. Maths, Science (Female tutor preferred)" autocomplete="off">
+
+   <div class="pf-l">Fee preference <small>(optional)</small></div>
+   <div class="pf-hint" id="pfFeeHint"></div>
+   <div class="pf-chips pf-row" id="pfFee"></div>
+
+   <div class="pf-l">Learning mode</div>
+   <div class="pf-chips pf-modes" id="pfMode"></div>
+
+   <div class="pf-two">
+    <div>
+     <label class="pf-l" for="pfName">Parent / student name *</label>
+     <input class="pf-in" id="pfName" type="text" maxlength="80" placeholder="e.g. Rajesh Singh" autocomplete="name">
+    </div>
+    <div>
+     <label class="pf-l" for="pfPhone">Mobile / WhatsApp number * <span class="pf-ok" id="pfPhoneOk" hidden>&#10003;</span></label>
+     <input class="pf-in" id="pfPhone" type="tel" inputmode="numeric" maxlength="14" placeholder="10-digit mobile number" autocomplete="tel">
+    </div>
+   </div>
+
+   <label class="pf-l" for="pfColony">Colony / area <small>(optional)</small></label>
+   <div class="pf-chips pf-row" id="pfColChips"></div>
+   <input class="pf-in" id="pfColony" type="text" maxlength="120" list="pfColList" placeholder="Select or type your colony / landmark" autocomplete="off">
+   <datalist id="pfColList"></datalist>
+
+   <label class="pf-l" for="pfAddr">Full home address *</label>
+   <textarea class="pf-in" id="pfAddr" maxlength="300" placeholder="House no., gali, colony, landmark" autocomplete="street-address"></textarea>
+
+   <details class="pf-more" id="pfMore">
+    <summary>&#10133; More details (optional): email, board, timing, tutor preference</summary>
+    <div>
+     <label class="pf-l" for="pfEmail">Parent email <small>(recommended, secures your Parent Portal login)</small></label>
+     <input class="pf-in" id="pfEmail" type="email" maxlength="120" placeholder="yourname@gmail.com" autocomplete="email">
+     <div id="pfBoardWrap"><div class="pf-l">Board</div><div class="pf-chips pf-row" id="pfBoard"></div></div>
+     <div class="pf-l">Preferred timing</div><div class="pf-chips pf-row" id="pfTiming"></div>
+     <div class="pf-l">Tutor preference</div><div class="pf-chips pf-row" id="pfGender"></div>
+     <label class="pf-l" for="pfHeard">How did you hear about us? <small>(optional)</small></label>
+     <select class="pf-in" id="pfHeard" data-alenn-heard="pf" onchange="alennHeardToggle('pf')">
+      <option value="">Choose (optional)</option>
+      <option value="staff">Spoke with someone from Alenn's team</option>
+      <option value="tutor">One of your tutors referred</option>
+      <option value="parent">A parent referred</option>
+      <option value="friend">A friend told</option>
+      <option value="google">Google / website</option>
+      <option value="social">WhatsApp / Facebook / Instagram</option>
+      <option value="poster">Poster / pamphlet</option>
+      <option value="other">Other</option>
+     </select>
+     <select class="pf-in" id="pfHeardStaff" style="display:none;margin-top:6px;" aria-label="Who did you speak with?">
+      <option value="">Who did you speak with?</option>
+      <option value="rahul">Rahul Sir (Director)</option>
+      <option value="amar">Amar</option>
+      <option value="vaibhav">Vaibhav</option>
+      <option value="rishikesh">Rishikesh</option>
+     </select>
+     <input class="pf-in" id="pfHeardName" type="text" style="margin-top:6px;" maxlength="120" placeholder="Or write it yourself (optional)" aria-label="How you heard about us, in your own words">
+    </div>
+   </details>
+
+   <label class="pf-consent" id="pfConsentBox" for="pfConsent"><input type="checkbox" id="pfConsent"><span><strong>&#2350;&#2376;&#2306;&#2344;&#2375; &#2360;&#2350;&#2333; &#2354;&#2367;&#2351;&#2366;:</strong> &#2346;&#2361;&#2354;&#2368; 1 &#2325;&#2381;&#2354;&#2366;&#2360; &#2347;&#2381;&#2352;&#2368; &#2361;&#2376;, &#2310;&#2327;&#2375; &#2332;&#2366;&#2352;&#2368; &#2352;&#2326;&#2375;&#2306; &#2340;&#2379; &#2351;&#2361;&#2368; &#2325;&#2381;&#2354;&#2366;&#2360; &#2346;&#2361;&#2354;&#2368; &#2346;&#2375;&#2337; &#2325;&#2381;&#2354;&#2366;&#2360; &#2350;&#2366;&#2344;&#2368; &#2332;&#2366;&#2319;&#2327;&#2368;&#2404;<br /> I understand: 1 free demo class only; if I continue with the tutor, that class counts as the first regular paid class. <a href="/free-demo-policy.html" target="_blank" rel="noopener" style="color:#15803d;text-decoration:underline;font-weight:700;">Read Free Demo Policy</a> <br /><b>टिक करके मैं पूरी पॉलिसी (फीस, टीचर बदलना, सीधा सौदा) से सहमत हूँ। Ticking this box means I agree to the full policy.</b></span></label>
+
+   <div class="pf-saved" id="pfSaved" hidden>Your details are saved on this phone for next time. <a href="#" id="pfClear">Clear</a></div>
+   <div class="pf-foot">Prefer to talk? <a href="tel:+919919666650">&#128222; Call</a> &middot; <a href="https://wa.me/919919991185" rel="noopener">&#128172; WhatsApp</a></div>
+  </div>
+  <div class="pf-bar">
+   <div class="pf-msg" id="pfMsg" role="status" aria-live="polite"></div>
+   <button type="submit" class="pf-go" id="pfGo">Request Free Trial Class</button>
+  </div>
+  </form>
+  <div class="pf-done" id="pfDone" hidden>
+   <div class="pf-tick">&#9989;</div>
+   <h3>Thank you! Your request is received.</h3>
+   <p id="pfDoneTxt">Our coordinator will contact you shortly.</p>
+   <a class="pf-link" href="https://mytuitiontutor.com/#parent-portal">Track your request in the Parent Portal &rarr;</a><br>
+   <button type="button" id="pfDoneClose">Close</button>
+  </div>
+ </div>
+</div>
+<script>
+/* Alenn quick demo popup (14 Dec 2026). Opens when a class / course card is tapped. Sends the same lead to the same CRM as the form on this page. */
+(function () {
+  "use strict";
+  var CFG = {"api": "https://script.google.com/macros/s/AKfycbw7WY8EktIWrZ4Hsb0EutM7wx_f4JCFqHIO0dETa3yAoA3oi3Ec6wSxOOXJK6aNnMLA0A/exec", "area": "Shivpur / Cantt", "srcLabel": "Shivpur / Cantt Area Page", "notesLabel": "Shivpur / Cantt area page", "areaMode": "comma", "ids": {"cls": "studentClass", "mode": "studyMode", "list": "colonyList", "name": "parentName", "phone": "parentPhone", "email": "parentEmail", "colony": "parentColony", "addr": "homeAddress", "exact": "exactClass", "subj": "subjectsNeeded"}, "triggers": [{"sel": ".track-card"}]};
+  function $(id) { return document.getElementById(id); }
+  var ov = $("pfOverlay"); if (!ov) return;
+  var box = $("pfBox"), form = $("pfForm"), scr = $("pfScroll");
+  var S = { lastTitle: null, ctx: {}, fee: "Discuss on Call", board: "", timing: "", gender: "", mode: "", pushed: false, busy: false, last: null, startT: 0 };
+  var KEY = "alennPfSaved";
+
+  /* ---------- class groups, chips, fees ---------- */
+  function groupOf(t) {
+    t = String(t || "");
+    if (/Pre-Primary/i.test(t)) return "pre";
+    if (/Class 1 to 5/i.test(t)) return "p15";
+    if (/Class 6 to 8/i.test(t)) return "m68";
+    if (/Class 9/i.test(t)) return "c9";
+    if (/Class 10/i.test(t)) return "c10";
+    if (/Class 11/i.test(t)) return "c11";
+    if (/Class 12/i.test(t)) return "c12";
+    if (/NEET/i.test(t)) return "neet";
+    if (/JEE/i.test(t)) return "jee";
+    if (/BHU|CUET|CHS/i.test(t)) return "cuet";
+    if (/UPSC|UPPSC|1D|French/i.test(t)) return "upsc";
+    return "";
+  }
+  var EARLY = ["Nursery", "LKG", "UKG", "Class 1", "Class 2", "Class 3", "Class 4", "Class 5"];
+  var EXACT = {
+    pre: EARLY, p15: EARLY, m68: ["Class 6", "Class 7", "Class 8"], c9: ["Class 9", "Class 10"], c10: ["Class 9", "Class 10"],
+    c11: ["Class 11", "Class 12"], c12: ["Class 11", "Class 12"], neet: ["Class 11", "Class 12", "Dropper"], jee: ["Class 11", "Class 12", "Dropper"],
+    cuet: ["CHS Class 6", "CHS Class 9", "CHS Class 11", "CUET UG", "CUET PG"], upsc: ["UPSC / UPPSC", "French", "Spoken English", "SSC / Bank / 1D-2D"]
+  };
+  var CHIP_OPT = { "Nursery": /Pre-Primary/i, "LKG": /Pre-Primary/i, "UKG": /Pre-Primary/i, "Class 1": /Class 1 to 5/i, "Class 2": /Class 1 to 5/i, "Class 3": /Class 1 to 5/i, "Class 4": /Class 1 to 5/i, "Class 5": /Class 1 to 5/i,
+    "Class 6": /Class 6 to 8/i, "Class 7": /Class 6 to 8/i, "Class 8": /Class 6 to 8/i, "Class 9": /Class 9/i, "Class 10": /Class 10/i, "Class 11": /Class 11/i, "Class 12": /Class 12/i };
+  var SUBJ = {
+    pre: ["All subjects", "English", "Hindi", "Maths", "EVS", "Drawing / Activities"], p15: ["All subjects", "English", "Hindi", "Maths", "EVS", "Drawing / Activities"],
+    m68: ["Maths", "Science", "English", "Hindi", "Social Science", "Sanskrit", "Computer", "All subjects"],
+    c9: ["Maths", "Science", "English", "Hindi", "Social Science", "Sanskrit", "Computer Applications", "All subjects"],
+    c11: ["Physics", "Chemistry", "Maths", "Biology", "Accountancy", "Business Studies", "Economics", "English", "Computer Science", "History", "Political Science"],
+    neet: ["Physics", "Chemistry", "Biology"], jee: ["Physics", "Chemistry", "Maths"],
+    cuet: ["General Test", "English", "Domain subjects", "Maths"], upsc: ["GS strategy", "Optional subject", "Answer writing", "French", "Spoken English"]
+  };
+  SUBJ.c10 = SUBJ.c9; SUBJ.c12 = SUBJ.c11;
+  var DEF_SUBJ = ["Maths", "Science", "English", "Hindi"];
+  var M = { p: "₹2,000 – ₹3,500 / month (Nursery – Class 5)", m: "₹3,000 – ₹5,000 / month (Class 6 – 8)", b: "₹4,500 – ₹6,500 / month (Class 9 – 10 Boards)", s: "₹5,000 – ₹8,000 / month (Class 11 – 12 Boards / Com / Arts)", e: "₹8,000 – ₹12,000+ / month (NEET UG / IIT-JEE Monthly)" };
+  var C = { b: "₹400 – ₹500 / class (Class 9–12 / Foundation)", s: "₹500 – ₹700 / class (Class 11–12 Board / NEET / JEE)", e1: "₹500 – ₹800 / class (NEET UG / IIT-JEE Specialist)", e2: "₹800 – ₹900+ / class (Senior NEET / IIT-JEE Adv / Dropper)" };
+  var FEE = { pre: [M.p], p15: [M.p], m68: [M.m], c9: [M.b, C.b], c10: [M.b, C.b], c11: [M.s, C.s], c12: [M.s, C.s], neet: [M.e, C.e1, C.e2], jee: [M.e, C.e1, C.e2], cuet: [M.s, C.s], upsc: [] };
+  var SCHOOL = { pre: 1, p15: 1, m68: 1, c9: 1, c10: 1, c11: 1, c12: 1 };
+  var BOARDS = [["CBSE", "CBSE"], ["ICSE / ISC", "ICSE / ISC"], ["UP Board (English Medium)", "UP Board (English)"], ["UP Board (Hindi Medium)", "UP Board (Hindi)"], ["NIOS (Open School)", "NIOS"]];
+  var TIMING = [["Evening (4:00 PM – 8:00 PM)", "Evening"], ["Morning (6:00 AM – 11:00 AM)", "Morning"], ["Afternoon (1:00 PM – 4:00 PM)", "Afternoon"], ["Flexible / Discuss on Call", "Flexible"]];
+  var GENDER = [["Any (Male / Female)", "Any"], ["Female Tutor Preferred", "Female tutor"], ["Male Tutor Preferred", "Male tutor"]];
+
+  /* ---------- small helpers ---------- */
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function chipBtn(label, on, data, soft) { return '<button type="button" class="pf-chip' + (on ? " on" : "") + (soft ? " pf-soft" : "") + '" data-v="' + esc(data == null ? label : data) + '">' + esc(label) + "</button>"; }
+  function inl(key) { return $((CFG.ids || {})[key] || "__none__"); }
+  function optByRe(re) { var o = $("pfClass").options; for (var i = 0; i < o.length; i++) { if (o[i].value && re.test(o[i].textContent)) return o[i].value; } return ""; }
+  function shortFee(v) { return String(v).replace(/\s*\(.*\)\s*$/, ""); }
+  function bad(el, on) { if (el) el.classList.toggle("pf-bad", !!on); }
+  function listIn(str, term) { var a = String(str || "").split(","); for (var i = 0; i < a.length; i++) if (a[i].trim().toLowerCase() === term.toLowerCase()) return i; return -1; }
+
+  /* ---------- build the fixed parts once ---------- */
+  function buildOnce() {
+    var sel = $("pfClass"), src = inl("cls"), html = "";
+    var opts = src ? src.options : [];
+    if (!opts.length) { html = '<option value="">Select class, board, or exam</option>'; }
+    for (var i = 0; i < opts.length; i++) html += '<option value="' + esc(opts[i].value) + '">' + esc(opts[i].textContent) + "</option>";
+    sel.innerHTML = html;
+    var msrc = inl("mode"), mh = "", mo = msrc ? msrc.options : [];
+    for (var j = 0; j < mo.length; j++) mh += chipBtn(mo[j].textContent, j === 0, mo[j].value);
+    $("pfMode").innerHTML = mh; S.mode = mo.length ? mo[0].value : "";
+    var lst = inl("list"), cl = "", cc = "";
+    if (lst) { for (var k = 0; k < lst.options.length; k++) { var v = lst.options[k].value; cl += '<option value="' + esc(v) + '"></option>'; if (k < 12) cc += chipBtn(v, false, v, true); } }
+    $("pfColList").innerHTML = cl; $("pfColChips").innerHTML = cc;
+    $("pfTiming").innerHTML = TIMING.map(function (t) { return chipBtn(t[1], false, t[0], true); }).join("");
+    $("pfGender").innerHTML = GENDER.map(function (t) { return chipBtn(t[1], false, t[0], true); }).join("");
+    $("pfSub").textContent = CFG.area + " · Verified home tutor · 1 free demo class · No registration fee";
+  }
+
+  /* ---------- fill the parts that depend on the class ---------- */
+  function renderClassParts(keepExactChips) {
+    var g = groupOf($("pfClass").value);
+    if (!keepExactChips) {
+      var ex = (S.ctx.chips && S.ctx.chips.length) ? S.ctx.chips : (EXACT[g] || []);
+      var cur = $("pfExact").value.trim();
+      $("pfExactChips").innerHTML = ex.map(function (x) { return chipBtn(x, x === cur, x, true); }).join("");
+    }
+    var sj = SUBJ[g] || DEF_SUBJ, cs = $("pfSubj").value;
+    $("pfSubjChips").innerHTML = sj.map(function (x) { return chipBtn(x, listIn(cs, x) > -1, x, true); }).join("");
+    var fees = FEE[g] || [];
+    var fh = chipBtn("Discuss on Call", S.fee === "Discuss on Call", "Discuss on Call");
+    fees.forEach(function (f) { fh += chipBtn(shortFee(f), S.fee === f, f); });
+    $("pfFee").innerHTML = fh;
+    $("pfFeeHint").textContent = fees.length ? "Tap one, or leave it on “Discuss on Call”." : "Fee depends on the subject and level. We will discuss it on the call.";
+    $("pfBoardWrap").style.display = (SCHOOL[g] || S.ctx.board) ? "" : "none";
+    var bh = BOARDS.map(function (b) { return chipBtn(b[1], S.board === b[0], b[0], true); }).join("");
+    if (S.ctx.board && !BOARDS.some(function (b) { return b[0] === S.ctx.board; })) bh += chipBtn(S.ctx.board, S.board === S.ctx.board, S.ctx.board, true);
+    $("pfBoard").innerHTML = bh;
+    if (!ov.hidden) tidyRows(true);
+  }
+  function renderPick() {
+    var p = S.ctx.pick, el = $("pfPick");
+    if (!p || !p.length || $("pfClass").value) { el.hidden = true; el.innerHTML = ""; return; }
+    el.hidden = false; el.innerHTML = p.map(function (x) { return chipBtn(x.label, false, x.value); }).join("");
+  }
+  function setSelectedChip(wrapId, val) { var bs = $(wrapId).querySelectorAll(".pf-chip"); for (var i = 0; i < bs.length; i++) bs[i].classList.toggle("on", bs[i].getAttribute("data-v") === val); }
+
+  /* ---------- fit the popup to what the visitor can really see (phone toolbars, keyboard, tablet, desktop) ---------- */
+  function sync() {
+    var v = window.visualViewport, h = window.innerHeight || document.documentElement.clientHeight, t = 0;
+    if (v && v.height && (!v.scale || v.scale <= 1.02)) { h = v.height; t = v.offsetTop || 0; }
+    ov.style.setProperty("--pfvh", Math.round(h) + "px"); ov.style.setProperty("--pft", Math.round(t) + "px");
+  }
+  var vpBusy = false;
+  function onVp() { if (ov.hidden || vpBusy) return; vpBusy = true; (window.requestAnimationFrame || setTimeout)(function () { vpBusy = false; sync(); tidyRows(false); }); }
+  window.addEventListener("resize", onVp); window.addEventListener("orientationchange", onVp);
+  if (window.visualViewport) { window.visualViewport.addEventListener("resize", onVp); window.visualViewport.addEventListener("scroll", onVp); }
+  function moreRight(r) { return r.scrollWidth - r.scrollLeft - r.clientWidth > 6; }
+  function tidyRows(first) {
+    var rs = box.querySelectorAll(".pf-row");
+    for (var i = 0; i < rs.length; i++) {
+      var r = rs[i];
+      if (first && r.scrollLeft === 0 && r.scrollWidth > r.clientWidth) { var on = r.querySelector(".pf-chip.on"); if (on && on.offsetLeft > r.clientWidth - 70) r.scrollLeft = Math.max(0, on.offsetLeft - 20); }
+      r.classList.toggle("pf-fade", moreRight(r));
+    }
+  }
+  box.addEventListener("scroll", function (e) { var r = e.target; if (r && r.classList && r.classList.contains("pf-row")) r.classList.toggle("pf-fade", moreRight(r)); }, true);
+
+  /* ---------- open / close ---------- */
+  function fieldVal(key) { var e = inl(key); return e ? String(e.value || "").trim() : ""; }
+  function saved() { try { return JSON.parse(localStorage.getItem(KEY) || "null") || null; } catch (e) { return null; } }
+  function open(ctx) {
+    if (S.busy) return;
+    S.ctx = ctx || {}; S.last = document.activeElement;
+    var tt = String((ctx && ctx.title) || "");
+    if (tt !== S.lastTitle) { $("pfExact").value = ""; $("pfSubj").value = ""; S.fee = "Discuss on Call"; S.board = ""; S.timing = ""; S.gender = ""; S.lastTitle = tt; setSelectedChip("pfTiming", ""); setSelectedChip("pfGender", ""); }
+    $("pfDone").hidden = true; form.hidden = false; $("pfMsg").textContent = "";
+    var errs = form.querySelectorAll(".pf-bad"); for (var i = 0; i < errs.length; i++) errs[i].classList.remove("pf-bad");
+    var sv = saved();
+    // fields: keep what the visitor already typed in the popup, then the form on the page, then the saved details
+    function fill(id, key, svKey) { var el = $(id); if (!el || el.value) return; var v = fieldVal(key) || (sv && sv[svKey]) || ""; if (v) el.value = v; }
+    fill("pfName", "name", "name"); fill("pfPhone", "phone", "phone"); fill("pfEmail", "email", "email"); fill("pfColony", "colony", "colony"); fill("pfAddr", "addr", "addr");
+    if (!$("pfSubj").value) $("pfSubj").value = fieldVal("subj");
+    $("pfSaved").hidden = !sv;
+    // class
+    var opt = "";
+    if (S.ctx.opt) opt = optByRe(S.ctx.opt);
+    if (opt) $("pfClass").value = opt; else if (!S.ctx.keepClass) { var pc = fieldVal("cls"); $("pfClass").value = pc || ""; }
+    var ex = fieldVal("exact"); if (!$("pfExact").value && ex && !S.ctx.opt) $("pfExact").value = ex;
+    if (S.ctx.board) { var bt = S.ctx.board, bm = ""; if (/^cbse/i.test(bt)) bm = "CBSE"; else if (/cisce|icse|isc/i.test(bt)) bm = "ICSE / ISC"; else if (/^nios/i.test(bt)) bm = "NIOS (Open School)"; S.board = bm || bt; }
+    if (S.ctx.subj && !$("pfSubj").value) $("pfSubj").value = S.ctx.subj;
+    if (S.ctx.exact && !$("pfExact").value) $("pfExact").value = S.ctx.exact;
+    $("pfPhoneOk").hidden = String($("pfPhone").value).replace(/\D/g, "").length < 10;
+    var from = $("pfFrom");
+    if (S.ctx.title) { from.hidden = false; from.innerHTML = "You tapped: <b>" + esc(S.ctx.title) + "</b>"; } else { from.hidden = true; from.innerHTML = ""; }
+    renderClassParts(false); renderPick();
+    S.sy = window.pageYOffset || 0; sync();
+    document.documentElement.classList.add("pf-lock");
+    ov.hidden = false; ov.setAttribute("aria-hidden", "false"); tidyRows(true);
+    S.startT = Date.now();
+    try { scr.scrollTop = 0; } catch (e) {}
+    try { history.pushState({ pf: 1 }, "", location.href); S.pushed = true; } catch (e) { S.pushed = false; }
+    setTimeout(function () { try { box.focus({ preventScroll: true }); } catch (e) {} }, 30);
+    if (window.alennHeardToggle) try { window.alennHeardToggle("pf"); } catch (e) {}
+  }
+  function close(fromPop) {
+    if (ov.hidden) return;
+    ov.hidden = true; ov.setAttribute("aria-hidden", "true");
+    document.documentElement.classList.remove("pf-lock");
+    try { if (S.sy != null && Math.abs((window.pageYOffset || 0) - S.sy) > 2) window.scrollTo(0, S.sy); } catch (e) {}
+    if (S.pushed && !fromPop) { S.pushed = false; try { history.back(); } catch (e) {} } else S.pushed = false;
+    try { if (S.last && S.last.focus) S.last.focus({ preventScroll: true }); } catch (e) {}
+  }
+  window.addEventListener("popstate", function () { if (!ov.hidden) close(true); });
+  document.addEventListener("keydown", function (e) {
+    if (ov.hidden) return;
+    if (e.key === "Escape") { e.preventDefault(); close(); return; }
+    if (e.key === "Tab") {
+      var f = [].slice.call(box.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]):not([tabindex="-1"]),select,textarea,summary')).filter(function (x) { return x.offsetParent !== null; });
+      if (!f.length) return; var a = f[0], z = f[f.length - 1];
+      if (e.shiftKey && (document.activeElement === a || document.activeElement === box)) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+    }
+  });
+  ov.addEventListener("mousedown", function (e) { if (e.target === ov) close(); });
+  $("pfClose").addEventListener("click", function () { close(); });
+  $("pfDoneClose").addEventListener("click", function () { close(); });
+
+  /* ---------- taps inside the popup ---------- */
+  box.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".pf-chip"); if (!b) return;
+    var wrap = b.parentNode.id, v = b.getAttribute("data-v");
+    if (wrap === "pfPick") { var o = optByRe(new RegExp(v, "i")); if (o) { $("pfClass").value = o; S.ctx.pick = null; if (/^Class \d+$/.test(v)) $("pfExact").value = v; renderPick(); renderClassParts(false); } return; }
+    if (wrap === "pfExactChips") {
+      $("pfExact").value = v; bad($("pfExact"), false); setSelectedChip("pfExactChips", v);
+      var re = CHIP_OPT[v]; if (re) { var o2 = optByRe(re); if (o2 && $("pfClass").value !== o2) { $("pfClass").value = o2; renderClassParts(true); } }
+      return;
+    }
+    if (wrap === "pfSubjChips") {
+      var cur = $("pfSubj").value, ix = listIn(cur, v), a = cur.split(",").map(function (x) { return x.trim(); }).filter(Boolean);
+      if (ix > -1) { a = a.filter(function (x) { return x.toLowerCase() !== v.toLowerCase(); }); b.classList.remove("on"); } else { a.push(v); b.classList.add("on"); }
+      $("pfSubj").value = a.join(", "); return;
+    }
+    if (wrap === "pfFee") { S.fee = v; setSelectedChip("pfFee", v); return; }
+    if (wrap === "pfMode") { S.mode = v; setSelectedChip("pfMode", v); return; }
+    if (wrap === "pfBoard") { S.board = (S.board === v) ? "" : v; setSelectedChip("pfBoard", S.board); return; }
+    if (wrap === "pfTiming") { S.timing = (S.timing === v) ? "" : v; setSelectedChip("pfTiming", S.timing); return; }
+    if (wrap === "pfGender") { S.gender = (S.gender === v) ? "" : v; setSelectedChip("pfGender", S.gender); return; }
+    if (wrap === "pfColChips") { var same = ($("pfColony").value.trim() === v); $("pfColony").value = same ? "" : v; setSelectedChip("pfColChips", same ? "" : v); return; }
+  });
+  $("pfClass").addEventListener("change", function () { bad($("pfClass"), false); S.ctx.chips = null; renderPick(); renderClassParts(false); });
+  $("pfExact").addEventListener("input", function () { bad($("pfExact"), false); setSelectedChip("pfExactChips", $("pfExact").value.trim()); });
+  $("pfPhone").addEventListener("input", function () { var d = this.value.replace(/[^\d+]/g, ""); if (d !== this.value) this.value = d; bad(this, false); $("pfPhoneOk").hidden = this.value.replace(/\D/g, "").length < 10; });
+  $("pfColony").addEventListener("input", function () { setSelectedChip("pfColChips", this.value.trim()); });
+  ["pfName", "pfAddr"].forEach(function (id) { $(id).addEventListener("input", function () { bad(this, false); }); });
+  $("pfSubj").addEventListener("input", function () { var cs = this.value, bs = $("pfSubjChips").querySelectorAll(".pf-chip"); for (var i = 0; i < bs.length; i++) bs[i].classList.toggle("on", listIn(cs, bs[i].getAttribute("data-v")) > -1); });
+  $("pfConsent").addEventListener("change", function () { $("pfConsentBox").classList.remove("pf-bad"); });
+  $("pfClear").addEventListener("click", function (e) { e.preventDefault(); try { localStorage.removeItem(KEY); } catch (x) {} ["pfName", "pfPhone", "pfEmail", "pfColony", "pfAddr"].forEach(function (id) { $(id).value = ""; }); $("pfSaved").hidden = true; $("pfPhoneOk").hidden = true; });
+
+  /* ---------- send ---------- */
+  function fail(msg, el) {
+    var m = $("pfMsg"); m.textContent = msg;
+    if (el) { bad(el, true); try { el.scrollIntoView({ block: "center", behavior: "smooth" }); el.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  form.addEventListener("submit", function (e) {
+    e.preventDefault(); if (S.busy) return;
+    var name = $("pfName").value.trim(), phone = $("pfPhone").value.replace(/\D/g, ""), cls = $("pfClass").value.trim(), exact = $("pfExact").value.trim();
+    var addr = $("pfAddr").value.replace(/\s+/g, " ").trim(), colony = $("pfColony").value.trim();
+    if (phone.length > 10) phone = phone.slice(-10);
+    var clsTxt = ($("pfClass").options[$("pfClass").selectedIndex] || {}).textContent || "";
+    $("pfMsg").textContent = "";
+    if (!cls) return fail("Please select a class, board, or exam.", $("pfClass"));
+    if (!exact) return fail("Please write the exact class (e.g. Class 3, Class 7, Dropper).", $("pfExact"));
+    if (/Class 1 to 5/i.test(clsTxt) && !/\b[1-5]\b/.test(exact)) return fail("Please write the exact class: 1, 2, 3, 4 or 5.", $("pfExact"));
+    if (/Class 6 to 8/i.test(clsTxt) && !/\b[6-8]\b/.test(exact)) return fail("Please write the exact class: 6, 7 or 8.", $("pfExact"));
+    if (!name) return fail("Please enter parent or student name.", $("pfName"));
+    if (phone.length !== 10) return fail("Please enter a valid 10-digit mobile number.", $("pfPhone"));
+    if (!/^[6-9]\d{9}$/.test(phone)) return fail("Please enter a valid 10-digit mobile number (it should start with 6, 7, 8 or 9).", $("pfPhone"));
+    if (addr.length < 10) return fail("Please write your full home address (house no., colony, landmark).", $("pfAddr"));
+    if (!$("pfConsent").checked) { $("pfConsentBox").classList.add("pf-bad"); return fail("Please tick the Free Demo Policy box to continue.", $("pfConsent")); }
+    var today = new Date().toISOString().slice(0, 10);
+    var area = CFG.areaMode === "colonyOr" ? (colony || CFG.area) : (colony ? CFG.area + ", " + colony : CFG.area);
+    var heard = (typeof window.alennHeardSuffix === "function") ? window.alennHeardSuffix("pf") : "";
+    var notes = "Submitted from " + CFG.notesLabel + " (quick form)" + (S.ctx.title ? " | Opened from: " + S.ctx.title : "") + (colony ? " | Colony: " + colony : "") + " | Free Demo Policy accepted on " + today;
+    var lead = {
+      id: "LD-" + Date.now(), createdAt: today, source: CFG.srcLabel + heard, name: name, phone: phone,
+      parentEmail: $("pfEmail").value.trim().toLowerCase(), classExam: cls, specificClass: exact, board: S.board || "",
+      address: addr, subjects: $("pfSubj").value.trim(), area: area, mode: S.mode,
+      genderPref: S.gender || "Any (Male / Female)", timing: S.timing || "Flexible / Discuss on Call", budget: S.fee || "Discuss on Call", notes: notes
+    };
+    var sig = {}; try { sig = (typeof window.__botSig === "function") ? window.__botSig() : {}; } catch (x) { sig = {}; }
+    if ($("pf_hp").value) sig.xq_ref_9 = $("pf_hp").value;
+    var go = $("pfGo"); S.busy = true; go.disabled = true; go.textContent = "Submitting...";
+    function done() { S.busy = false; go.disabled = false; go.textContent = "Request Free Trial Class"; }
+    fetch(CFG.api, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "addLead", pageUrl: location.href, data: lead, xq_ref_9: sig.xq_ref_9 || "", elapsedMs: sig.elapsedMs }) })
+      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        done();
+        if (r && r.status === "ok") {
+          try { localStorage.setItem(KEY, JSON.stringify({ name: name, phone: phone, email: lead.parentEmail, colony: colony, addr: addr })); } catch (x) {}
+          form.hidden = true; $("pfDone").hidden = false; $("pfDoneTxt").textContent = "Our coordinator will contact you shortly on " + phone + ".";
+          try { scr.scrollTop = 0; } catch (x) {}
+          $("pfExact").value = ""; $("pfSubj").value = ""; $("pfConsent").checked = false; S.fee = "Discuss on Call"; S.board = ""; S.timing = ""; S.gender = ""; $("pfClass").value = "";
+        } else if (r && r.status === "duplicate") {
+          form.hidden = true; $("pfDone").hidden = false; $("pfDone").querySelector("h3").textContent = "We already have your request."; $("pfDoneTxt").textContent = "An active request for this class is already registered on your number. Our team will reach out soon.";
+        } else { fail((r && r.message) || "Could not submit. Please WhatsApp us on +91 99199 91185."); }
+      })
+      .catch(function () { done(); fail("Network issue. Please try again, or WhatsApp us on +91 99199 91185."); });
+  });
+
+  /* ---------- which card means what ---------- */
+  function classify(t) {
+    t = String(t || "").toLowerCase(); var r = {};
+    var neet = /neet/.test(t), jee = /\bjee\b|iit-jee|iit jee/.test(t);
+    if (neet && jee) { r.pick = [{ label: "NEET UG", value: "NEET" }, { label: "IIT-JEE", value: "JEE" }]; return r; }
+    if (neet) { r.opt = /NEET/i; return r; }
+    if (jee) { r.opt = /JEE/i; return r; }
+    if (/upsc|uppsc|civil serv/.test(t)) { r.opt = /UPSC|UPPSC/i; return r; }
+    if (/french|spoken english|1d.?\/?.?2d|language/.test(t)) { r.opt = /UPSC|French|1D/i; return r; }
+    if (/\bchs\b/.test(t)) { r.opt = /CHS|CUET|BHU/i; return r; }
+    var c11 = /class\s*11/.test(t), c12 = /class\s*12/.test(t) || /senior secondary/.test(t);
+    if (c11 || c12) { r.opt = (c12 && !c11) ? /Class 12/i : /Class 11/i; return r; }
+    if (/cuet|bhu/.test(t)) { r.opt = /CUET|BHU|CHS/i; return r; }
+    var c9 = /class\s*9/.test(t), c10 = /class\s*10/.test(t) || /board exam/.test(t) || /class\s*9\s*(&|and|to|-|–)\s*10/.test(t);
+    if (c9 || c10) { r.opt = (c9 && !c10) ? /Class 9/i : /Class 10/i; return r; }
+    if (/nursery|pre-?primary|primary/.test(t) && !/class\s*6/.test(t)) { r.opt = /Class 1 to 5/i; return r; }
+    if (/class\s*6|middle/.test(t)) { r.opt = /Class 6 to 8/i; return r; }
+    if (/class\s*1\b/.test(t)) { r.opt = /Class 1 to 5/i; return r; }
+    return r;
+  }
+  function textOf(el, sel) { var x = el.querySelector(sel); return x ? x.textContent.replace(/\s+/g, " ").trim() : ""; }
+  function ctxFor(el, trig) {
+    var kick = textOf(el, ".track-kicker, .tier-tag"), head = textOf(el, "h3") || textOf(el, "b, strong") || el.textContent.replace(/\s+/g, " ").trim().slice(0, 70);
+    var sub = (el.tagName === "DIV" && el.classList.contains("tile")) ? textOf(el, "span") : "";
+    var ctx;
+    if (trig.board) { var bn = textOf(el, "b"); ctx = { board: /^any other/i.test(bn) ? "" : bn, pick: [{ label: "Class 9", value: "Class 9" }, { label: "Class 10", value: "Class 10" }, { label: "Class 11", value: "Class 11" }, { label: "Class 12", value: "Class 12" }], title: /board/i.test(bn) ? bn : bn + " board" }; return ctx; }
+    ctx = classify(kick); if (!ctx.opt && !ctx.pick) ctx = classify(head + " " + sub);
+    ctx.title = (kick ? kick.replace(/\s*[•·]\s*/g, " · ") + " — " : "") + head;
+    if (kick === "" && sub) ctx.title = head;
+    if (/^Class 12 (Science|Commerce|Humanities)/i.test(head)) ctx.subj = sub;
+    var mm = head.match(/^Class (\d{1,2})\b(?!\s*(–|-|&|and|to)\s*\d)/i); if (mm) ctx.exact = "Class " + mm[1];
+    return ctx;
+  }
+  function wire() {
+    (CFG.triggers || []).forEach(function (trig) {
+      var els = document.querySelectorAll(trig.sel);
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i];
+        if (el.tagName === "A" || el.closest("a[href]")) continue;
+        if (trig.board === false && el.closest("#boards")) continue;
+        if (trig.board === true && !el.closest("#boards")) continue;
+        el.classList.add("pf-tap"); el.setAttribute("tabindex", "0"); el.setAttribute("aria-haspopup", "dialog");
+        el.__pfTrig = trig;
+      }
+    });
+    document.addEventListener("click", function (e) {
+      var el = e.target.closest && e.target.closest(".pf-tap"); if (!el || !el.__pfTrig) return;
+      if (e.target.closest("a,button,input,select,textarea,label,summary")) return;
+      try { if (String(window.getSelection && window.getSelection()).length > 0) return; } catch (x) {}
+      open(ctxFor(el, el.__pfTrig));
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      var el = document.activeElement; if (!el || !el.classList || !el.classList.contains("pf-tap") || !el.__pfTrig) return;
+      e.preventDefault(); open(ctxFor(el, el.__pfTrig));
+    });
+  }
+  buildOnce(); wire();
+  window.alennOpenPopup = function (ctx) { open(ctx || {}); };
+  window.__pfClassify = classify;
+})();
+</script>
+<!-- pf:end -->
 </body>
 </html>
