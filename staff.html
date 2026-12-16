@@ -10,7 +10,6 @@
   <title>Staff CRM | Alenn Tuition Bureau</title>
   <meta name="description" content="Verified 1-on-1 home &amp; online tutors in Varanasi for Class 1–12, NEET, JEE &amp; all boards. 150+ areas. Book a free demo class today." />
   <meta name="keywords" content="home tutor in Varanasi, best home tuition Varanasi, NEET home tutor Varanasi, IIT JEE home tutor Varanasi, physics chemistry maths biology tutor Varanasi, CBSE ICSE UP Board NIOS tutor Varanasi, female home tutor Varanasi, online tutor Varanasi, home tutor near BHU Lanka, tuition bureau Varanasi, Alenn Tuition Bureau" />
-  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
   <meta name="bingbot" content="index, follow" />
   <meta name="apple-mobile-web-app-title" content="Alenn Tuition Bureau Varanasi" />
   <meta name="application-name" content="Alenn Tuition Bureau Varanasi" />
@@ -2683,6 +2682,21 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
       <div id="tutSuccessSummary" class="summary-grid"></div>
       <p style="font-size:12px;color:var(--muted);margin-top:8px;">💡 <b>Tip:</b> Save your <b>Tutor ID</b>, Phone & Email. Anytime you want to change your timing, fees, area, or subjects in the future, use <b>Update Existing Tutor Profile</b>—no need to re-register.</p>
     </div>
+    <div class="card" id="tutWhyVerify" style="border:2px solid #86efac;background:linear-gradient(180deg,#f0fdf4,#ffffff);">
+      <h3 style="font-size:16px;margin-bottom:6px;">✅ 2 quick steps to get your profile Verified</h3>
+      <ol style="margin:0 0 8px 18px;padding:0;font-size:13.5px;line-height:1.6;">
+        <li><b>Pay ₹400 registration</b> right here (Step 1 below).</li>
+        <li><b>Email your 4 documents</b> with the ready-made email button (Step 2 below): Aadhaar (front &amp; back), a recent selfie, marksheets and a local Varanasi address proof.</li>
+      </ol>
+      <p style="font-size:13px;line-height:1.6;margin:0 0 8px;">After both steps your profile is marked <b>✅ Verified</b>. Parents trust verified teachers more, so they can <b>contact you directly</b>, you see <b>better suggested tuitions</b>, and you get good options <b>faster</b>.</p>
+      <div style="border-top:1px dashed #bbf7d0;padding-top:8px;font-size:13px;line-height:1.7;color:#14532d;">
+        <b>प्रोफ़ाइल Verified कराने के 2 आसान कदम:</b><br>
+        1️⃣ यहीं नीचे <b>₹400 रजिस्ट्रेशन</b> जमा करें (Step 1)।<br>
+        2️⃣ नीचे दिए ईमेल बटन से अपने <b>4 दस्तावेज़</b> भेजें (Step 2): आधार (आगे-पीछे), ताज़ा सेल्फ़ी, मार्कशीट और वाराणसी का पता प्रमाण।<br>
+        दोनों कदम पूरे होते ही आपकी प्रोफ़ाइल <b>✅ Verified</b> हो जाएगी। Verified शिक्षकों पर पेरेंट्स ज़्यादा भरोसा करते हैं — पेरेंट्स <b>आपसे सीधे संपर्क</b> कर पाएँगे, आपको <b>बेहतर ट्यूशन के सुझाव</b> मिलेंगे और <b>जल्दी</b> अच्छे विकल्प मिलेंगे।
+      </div>
+    </div>
+
 
     <div class="card" style="border:2px solid #93c5fd;">
       <span class="badge b-blue">STEP 1 OF 2 • MANDATORY ACTIVATION FEE</span>
@@ -3718,6 +3732,7 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
         <option value="Rishikesh Pandey">Rishikesh Pandey</option>
         <option value="Vaibhav Mishra">Vaibhav Mishra</option>
       </select>
+      <div id="lmFormSaid" style="display:none;margin-top:6px;font-size:12px;line-height:1.45;color:#334155;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:7px 9px;"></div>
     </div>
     <div class="field">
       <label for="lmHeard">🧭 Where did this lead come from? <span style="font-size:11px;color:var(--muted);">(for the Director's report; only "Lead Source" above gives a share)</span></label>
@@ -7032,9 +7047,11 @@ if (note) text += (text ? " | " : "") + "Note: " + note;
 return { text: text, code: code };
 }
 function heardFromSuffix_(px) {
-const h = heardFromParts_(px);
+let h = heardFromParts_(px);
 let link = "";
 try { link = sessionStorage.getItem("alennStaffRef") || ""; } catch (e) {}
+// 16 Dec 2026: a staff link decides the source; the parent's own note is kept.
+if (link && LEAD_REF_CODES[link]) { const ni = h.text.indexOf("Note: "); h = { text: "Staff: " + LEAD_REF_CODES[link] + (ni >= 0 ? " | " + h.text.slice(ni) : ""), code: link }; }
 let out = h.text ? " | Heard: " + h.text : "";
 const code = h.code || (!h.text ? link : "");
 if (code) out += " | ref:" + code;
@@ -7066,6 +7083,27 @@ function effectiveLeadBy(l) {
 if (l && l.leadBy) return l.leadBy;
 const m = String((l && l.source) || "").match(/ref:(rahul|amar|rishikesh|vaibhav)\b/i);
 return m ? LEAD_REF_CODES[m[1].toLowerCase()] : "";
+}
+// 16 Dec 2026: read-only line under "Lead Source" showing what the parent's own form said. Shows only; saves nothing.
+function leadFormSaidShow_(l) {
+const box = document.getElementById("lmFormSaid");
+if (!box) return;
+const src = String((l && l.source) || "");
+if (!src.trim()) { box.style.display = "none"; box.innerHTML = ""; return; }
+const nm = c => LEAD_REF_CODES[String(c || "").toLowerCase()] || "";
+const page = src.split(" | ")[0].trim();
+const hm = src.match(/heard:\s*([^|]*)/i); const heard = hm ? hm[1].trim() : "";
+const nt = src.match(/note:\s*([^|]*)/i); const note = nt ? nt[1].trim() : "";
+const rf = src.match(/ref:(rahul|amar|rishikesh|vaibhav)\b/i); const ref = rf ? nm(rf[1]) : "";
+const lk = src.match(/link:(rahul|amar|rishikesh|vaibhav)\b/i); const link = lk ? nm(lk[1]) : "";
+const rows = [];
+rows.push("📝 <b>Parent's form:</b> " + esc(page || "Website"));
+rows.push("How they heard: " + (heard ? "<b>" + esc(heard) + "</b>" : "<i>not answered</i>") + (note ? " · Note: " + esc(note) : ""));
+if (ref) rows.push("🔗 Staff link / answer: <b>" + esc(ref) + "</b> — Lead Source fills from this.");
+if (link) rows.push("⚠ Opened <b>" + esc(link) + "</b>'s link, but the parent's answer was different, so Lead Source is <b>not</b> filled automatically. If " + esc(link) + " spoke to this parent, set it above.");
+if (!ref && !link) rows.push("No staff link was used for this form, so Lead Source stays empty until someone sets it.");
+box.innerHTML = rows.join("<br>");
+box.style.display = "block";
 }
 function leadSourceBadge(l) {
 const by = effectiveLeadBy(l);
@@ -10139,6 +10177,7 @@ if (lbHint) lbHint.textContent = l.leadBy
 if (lbHint && l.leadByStatus) lbHint.textContent += " · " + l.leadByStatus;
 if (lbHint && !isDir && withinLock48_(l.createdAt)) lbHint.textContent += " · can be changed for 48 hours after the form";
 }
+leadFormSaidShow_(l);
 const hdSel = document.getElementById("lmHeard");
 if (hdSel) {
 const parts = String(l.leadHeard || "").split(": ");
@@ -14442,5 +14481,729 @@ function payChooser_() {
 </script>
 <script id="staff-open">/* 15 Dec 2026: staff.html opens straight on the Staff CRM login (same login, PIN, password and OTP as before). */
 (function(){try{var h=(location.hash||"").toLowerCase();if(!h||h==="#"||h==="#home"){navigateTo("crm",true);try{history.replaceState(null,"","#staff-crm");}catch(e){}}}catch(e){}})();</script>
+<script id="ref-lock">
+/* 16 Dec 2026: a staff link (?ref=...) fills "How did you hear about us?" with that staff member and the parent
+   cannot change it. Only the parent forms are locked; the Director can still change the Lead Source in the CRM. */
+(function () {
+  var CODES = { rahul: "Rahul Sir", amar: "Amar Srivastava", rishikesh: "Rishikesh Pandey", vaibhav: "Vaibhav Mishra" };
+  var PX = ["inq", "lp", "pf", "p", "pSrc", "inqSrc"];
+  function link() { try { var l = String(sessionStorage.getItem("alennStaffRef") || "").toLowerCase(); return CODES[l] ? l : ""; } catch (e) { return ""; } }
+  function apply() {
+    var l = link(); if (!l) return;
+    PX.forEach(function (px) {
+      var s = document.getElementById(px + "Heard"), st = document.getElementById(px + "HeardStaff");
+      if (!s || !st) return;
+      if (s.value !== "staff") s.value = "staff";
+      if (st.value !== l) st.value = l;
+      st.style.display = "block";
+      s.disabled = true; st.disabled = true;
+      if (!document.getElementById(px + "HeardLock")) {
+        var d = document.createElement("div");
+        d.id = px + "HeardLock";
+        d.style.cssText = "font-size:12px;color:#047857;font-weight:600;margin-top:4px;";
+        d.textContent = "\u2714 Filled from " + CODES[l] + "'s link";
+        st.parentNode.insertBefore(d, st.nextSibling);
+      }
+    });
+  }
+  window.alennRefLockApply = apply;
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", apply); else setTimeout(apply, 0);
+  window.addEventListener("load", apply);
+  document.addEventListener("reset", function () { setTimeout(apply, 0); setTimeout(apply, 50); }, true);
+  document.addEventListener("click", function () { setTimeout(apply, 0); }, true);
+  document.addEventListener("focusin", function () { setTimeout(apply, 0); }, true);
+})();
+</script>
+<style id="link-leads-css">
+.crm-links:has(#crmEntMenu) .crm-lk.ll{grid-column:1/-1}
+.crm-lk.ll{background:#7c3aed}
+#llModal{position:fixed;inset:0;z-index:9000;background:rgba(15,23,42,.55);display:none;align-items:flex-end;justify-content:center}
+#llModal.on{display:flex}
+#llModal .ll-box{background:#fff;width:100%;max-width:560px;max-height:88vh;border-radius:16px 16px 0 0;display:flex;flex-direction:column;overflow:hidden}
+@media(min-width:600px){#llModal{align-items:center}#llModal .ll-box{border-radius:16px}}
+#llModal .ll-head{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid #e2e8f0}
+#llModal .ll-head b{font-size:15px;color:#0b1530;margin-right:auto}
+#llModal .ll-x{border:0;background:#f1f5f9;border-radius:10px;width:38px;height:38px;font-size:18px;cursor:pointer}
+#llModal .ll-sub{font-size:12px;color:#475569;padding:8px 14px;background:#f8fafc;border-bottom:1px solid #e2e8f0}
+#llModal .ll-list{overflow-y:auto;padding:10px 12px 16px;display:flex;flex-direction:column;gap:8px}
+#llModal .ll-card{border:1px solid #e2e8f0;border-radius:12px;padding:9px 11px;font-size:13px;color:#0b1530;line-height:1.45}
+#llModal .ll-card .ll-top{display:flex;gap:8px;align-items:baseline}
+#llModal .ll-card .ll-top b{font-size:14px;margin-right:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#llModal .ll-card small{color:#64748b}
+#llModal .ll-st{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:999px;padding:1px 8px;font-size:11.5px;font-weight:700}
+#llModal .ll-open{margin-top:6px;border:0;background:#1d4ed8;color:#fff;border-radius:9px;padding:7px 12px;font-weight:700;font-size:12.5px;cursor:pointer}
+#llModal .ll-empty{padding:18px;text-align:center;color:#64748b;font-size:13px}
+</style>
+<div id="llModal" role="dialog" aria-modal="true" aria-label="Forms from my link" onclick="if(event.target===this)crmLinkLeadsClose_()"><div class="ll-box"><div class="ll-head"><b id="llTitle">📥 Forms from my link</b><button type="button" class="ll-x" onclick="crmLinkLeadsClose_()" aria-label="Close">✕</button></div><div class="ll-sub" id="llSub">View only. Nothing can be changed here.</div><div class="ll-list" id="llList"></div></div></div>
+<script id="link-leads-js">
+/* 16 Dec 2026: "Forms from my link" — VIEW ONLY list of parent forms that came through a staff member's link
+   (last 90 days), even when the lead is unassigned or with another coordinator. Saves nothing. */
+(function () {
+  function esc_(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+  function addBtn_() {
+    try {
+      const bar = document.querySelector("#crmMyBar .crm-links");
+      if (!bar || bar.querySelector(".crm-lk.ll") || !currentUser) return;
+      const isDir = currentUser.role === "director";
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "crm-lk ll";
+      b.textContent = isDir ? "📥 Forms from staff links" : "📥 Forms from my link";
+      b.onclick = function () { crmLinkLeadsOpen_(); };
+      bar.appendChild(b);
+    } catch (e) {}
+  }
+  const orig = window.crmMyBar_;
+  if (typeof orig === "function") {
+    window.crmMyBar_ = function () { const r = orig.apply(this, arguments); addBtn_(); return r; };
+    try { crmMyBar_ = window.crmMyBar_; } catch (e) {}
+  }
+  window.crmLinkLeadsClose_ = function () { const m = document.getElementById("llModal"); if (m) m.classList.remove("on"); };
+  window.crmLinkLeadsOpen_ = async function () {
+    const m = document.getElementById("llModal"), list = document.getElementById("llList"), sub = document.getElementById("llSub"), ttl = document.getElementById("llTitle");
+    if (!m) return;
+    const isDir = currentUser && currentUser.role === "director";
+    ttl.textContent = isDir ? "📥 Forms from staff links" : "📥 Forms from my link";
+    sub.textContent = "View only. Nothing can be changed here. Last 90 days.";
+    list.innerHTML = '<div class="ll-empty">Loading…</div>';
+    m.classList.add("on");
+    let r = null;
+    try { r = await postToBackend({ action: "staffPolicyAdmin", data: { op: "myLinkLeads" } }); } catch (e) { r = null; }
+    if (!r || r.status !== "ok") {
+      list.innerHTML = '<div class="ll-empty">' + esc_((r && r.message) || "Could not load. Please check the internet and try again.") + "</div>";
+      return;
+    }
+    const rows = r.leads || [];
+    sub.textContent = "View only. Nothing can be changed here. Last 90 days · " + rows.length + " form" + (rows.length === 1 ? "" : "s") + ".";
+    if (!rows.length) { list.innerHTML = '<div class="ll-empty">No parent form has come through ' + (isDir ? "a staff link" : "your link") + " in the last 90 days.</div>"; return; }
+    const mineIds = new Set((crmData.leads || []).map(l => String(l.id)));
+    list.innerHTML = rows.map(function (x) {
+      const src = x.leadSource ? esc_(x.leadSource) : "<i>Not set</i>";
+      const via = x.viaLink ? (isDir ? "🔗 " + esc_(x.viaLink) + "'s link" : "🔗 Your link") : "👤 Lead Source set by hand";
+      return '<div class="ll-card"><div class="ll-top"><b>' + esc_(x.name || "(no name)") + '</b><span class="ll-st">' + esc_(x.status) + "</span></div>" +
+        (x.phone ? '📞 <a href="tel:' + esc_(x.phone) + '">' + esc_(x.phone) + "</a> · " : "") + esc_([x.cls, x.area].filter(Boolean).join(" · ")) +
+        "<br><small>" + esc_(x.date) + " · " + esc_(x.id) + " · " + via + "</small>" +
+        "<br><small>Coordinator: <b>" + esc_(x.coordinator) + "</b> · Lead Source: <b>" + src + "</b></small>" +
+        (mineIds.has(String(x.id)) ? '<br><button type="button" class="ll-open" onclick="crmLinkLeadsClose_();openLeadModal(\'' + esc_(x.id) + '\')">Open lead</button>' : "") +
+        "</div>";
+    }).join("");
+  };
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") window.crmLinkLeadsClose_(); });
+  setTimeout(addBtn_, 0);
+})();
+</script>
+<style id="smart-form-css">
+/* 16 Dec 2026: smart parent form — class-wise subjects & fees, 2nd child, class time */
+[data-sf] .sf-on{flex-wrap:wrap!important;overflow:visible!important}
+[data-sf] .sf-on .chip{flex:0 1 auto;white-space:normal}
+[data-sf] .sf-box .chip,[data-sf] .sf-time .chip,[data-sf] .sf-stream .chip,[data-sf] .sf-on .chip{background:#f8fafc;border:1px solid #cbd5e1;color:#1e293b;border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;line-height:1.25}
+[data-sf] .sf-on .chip.active{background:#eff6ff;border-color:var(--primary,#1d4ed8);color:var(--primary,#1d4ed8)}
+[data-sf] .sf-on .chip.sf-all{background:#ecfdf5;border-color:#059669;color:#065f46}
+[data-sf] .sf-on .chip.sf-all.active{background:#059669;color:#fff}
+[data-sf] .chip.on{background:var(--primary,#1d4ed8)!important;color:#fff!important;border-color:var(--primary,#1d4ed8)!important}
+[data-sf] .chip-wrap{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0}
+[data-sf] .sf-lbl{display:block;width:100%;font-size:12px;color:#64748b;font-weight:600;margin:2px 0 0}
+[data-sf] .sf-stream{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 2px}
+#inquiryForm[data-sf] #inqFeeHint{display:none!important}
+[data-sf] .sf-kid-btn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;box-sizing:border-box;border:1.5px dashed #93c5fd;background:#f8fbff;color:#1d4ed8;border-radius:12px;padding:10px 12px;font-weight:700;font-size:13.5px;cursor:pointer;font-family:inherit;margin:4px 0 12px;text-align:left}
+[data-sf] .sf-kid-btn small{display:block;font-weight:500;color:#64748b;font-size:12px}
+[data-sf] .sf-box{border:1px solid #dbeafe;background:#f8fbff;border-radius:14px;padding:10px 12px;margin:4px 0 12px;box-sizing:border-box;max-width:100%}
+[data-sf] .sf-box-h{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13.5px;color:#0b2253;margin-bottom:6px}
+[data-sf] .sf-box-h button{margin-left:auto;border:0;background:#fee2e2;color:#991b1b;border-radius:8px;padding:5px 10px;font-weight:700;font-size:12px;cursor:pointer;font-family:inherit}
+[data-sf] .sf-box input{width:100%;box-sizing:border-box;max-width:100%}
+[data-sf] .sf-time{margin:2px 0 8px}
+[data-sf] .sf-time>label{display:block;font-weight:700;font-size:14px;color:#0b1530}
+[data-sf] .sf-fees{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0}
+[data-sf] .sf-fees .chip.sf-fee{display:flex;flex-direction:column;align-items:flex-start;text-align:left;border-radius:12px;padding:8px 12px;background:#f8fafc;border:1px solid #cbd5e1;color:#1e293b;font-weight:800;font-size:13px;cursor:pointer;font-family:inherit;max-width:100%}
+[data-sf] .sf-fees .chip.sf-fee small{font-weight:500;font-size:11.5px;color:#64748b;margin-top:1px}
+[data-sf] .sf-fees .chip.sf-fee.on small{color:#e0e7ff}
+[data-sf] .sf-kid-link{display:inline-block;border:0;background:none;color:#1d4ed8;font-weight:700;font-size:13px;padding:2px 0;margin:-4px 0 10px;cursor:pointer;font-family:inherit;text-decoration:underline;text-underline-offset:3px}
+#pfForm[data-sf] .sf-box .chip-wrap{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+#pfForm[data-sf] .sf-box .chip-wrap::-webkit-scrollbar{display:none}
+#pfForm[data-sf] .sf-box .chip-wrap .chip{flex:0 0 auto;white-space:nowrap}
+[data-sf] .sf-recap{background:#f1f5f9;border:1px solid #e2e8f0;border-radius:12px;padding:8px 11px;font-size:12.5px;line-height:1.5;color:#0b1530;margin:8px 0;overflow-wrap:anywhere}
+[data-sf] .sf-trust{font-size:12.5px;font-weight:700;color:#047857;margin:4px 0 8px;line-height:1.45}
+[data-ts] .ts-box{margin:4px 0 8px}
+[data-ts] .ts-box .chip,[data-ts] .ts-box .chip{background:#f8fafc;border:1px solid #cbd5e1;color:#1e293b;border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;line-height:1.25}
+[data-ts] .ts-docs{font-size:12.5px;line-height:1.5;color:#334155;background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:8px 11px;margin:8px 0}
+[data-sf] .sf-goals{margin:2px 0 8px}
+[data-sf] .sf-est{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px;padding:8px 11px;font-size:12.5px;line-height:1.5;color:#064e3b;margin:6px 0 4px}
+[data-sf] .sf-est small{color:#047857}
+[data-sf] .sf-est .chip{margin-top:6px}
+.cx-card{position:relative;display:flex!important;align-items:flex-start!important;gap:11px!important;background:linear-gradient(180deg,#ffffff,#f8fafc)!important;border:1.5px solid #cbd5e1!important;border-radius:14px!important;padding:12px 13px!important;box-shadow:0 2px 10px rgba(15,23,42,.06)!important;cursor:pointer;transition:border-color .2s,box-shadow .2s,background .2s;color:#0f172a!important;line-height:1.55!important}
+.cx-card input[type=checkbox]{width:22px!important;height:22px!important;min-width:22px;margin:1px 0 0!important;accent-color:#16a34a;cursor:pointer;flex-shrink:0}
+.cx-card.cx-on{border-color:#22c55e!important;background:linear-gradient(180deg,#f0fdf4,#ecfdf5)!important;box-shadow:0 2px 12px rgba(22,163,74,.15)!important}
+.cx-card:focus-within{outline:3px solid rgba(59,130,246,.25);outline-offset:2px}
+.cx-status{font-size:12.5px;font-weight:700;color:#b45309;margin:5px 2px 10px;line-height:1.45}
+.cx-status.cx-ok{color:#047857}
+</style>
+<script id="smart-form-js">
+/* 16 Dec 2026: smart parent form.
+   - Subjects: only the chosen class's subjects, most-asked first, "All Subjects" on top. Tap again to remove.
+   - Class 11/12: pick the stream first (PCM / PCB / Commerce / Arts) to see its subjects.
+   - Fee: only the fee ranges for the chosen class + "Discuss on Call".
+   - "Booking for 2 children?": 2nd child's class, subjects and together/separate, so one form books both.
+   - Class time: hours per day, start time, days per week.
+   Extra answers go into the same lead fields (exact class, subjects, notes); nothing new on the server.
+   TO CHANGE LATER: edit the lists SUBJ (subjects), F (fee texts), FEES (which fees show for which class),
+   KID2 (2nd child's classes), HOURS / DAYS / START below. Parents can always type their own words too. */
+(function () {
+  var ALL = "All Subjects";
+  var SUBJ = {
+    pre: [ALL, "English", "Hindi", "Maths", "Rhymes & Phonics", "Drawing / Craft"],
+    c15: [ALL, "Maths", "English", "Hindi", "EVS / Science", "Social Studies", "Computer", "Sanskrit", "Drawing"],
+    c68: [ALL, "Maths", "Science", "English", "Hindi", "Social Science (SST)", "Sanskrit", "Computer"],
+    c910: [ALL, "Maths", "Science", "Social Science (SST)", "English", "Hindi", "Sanskrit", "Computer / IT"],
+    pcm: ["PCM (all 3)", "Physics", "Chemistry", "Maths", "English", "Computer Science", "Physical Education"],
+    pcb: ["PCB (all 3)", "Physics", "Chemistry", "Biology", "English", "Maths (optional)"],
+    com: ["All Commerce", "Accountancy", "Business Studies", "Economics", "Maths / Applied Maths", "English", "Entrepreneurship"],
+    arts: ["All Arts", "History", "Political Science", "Geography", "Economics", "Psychology", "Sociology", "Hindi", "English"],
+    c1112: [ALL, "Physics", "Chemistry", "Maths", "Biology", "Accountancy", "Economics", "English"],
+    neet: ["Physics + Chemistry + Biology", "Physics", "Chemistry", "Biology"],
+    jee: ["Physics + Chemistry + Maths", "Physics", "Chemistry", "Maths"],
+    crash: ["Physics", "Chemistry", "Biology", "Maths"],
+    nios: [ALL, "Maths", "Science", "English", "Hindi", "Social Science", "Economics", "Business Studies", "Physics", "Chemistry", "Biology"],
+    entr: ["Maths", "Science", "English", "Hindi", "Reasoning / Mental Ability", "General Knowledge", "CUET General Test", "NDA GAT"],
+    coll: ["Accountancy", "Economics", "Business Studies", "Maths", "Statistics", "Physics", "Chemistry", "Biology", "English"],
+    oly: ["Maths Olympiad", "Science Olympiad", "English Olympiad", "Reasoning", "NTSE (MAT + SAT)"],
+    hobby: ["Dance", "Music / Singing", "Drawing / Art", "Spoken English", "Guitar / Keyboard", "Yoga", "Computer / Coding"]
+  };
+  var EXPAND = { "PCM (all 3)": "Physics, Chemistry, Maths", "PCB (all 3)": "Physics, Chemistry, Biology",
+    "Physics + Chemistry + Biology": "Physics, Chemistry, Biology", "Physics + Chemistry + Maths": "Physics, Chemistry, Maths",
+    "All Commerce": "Accountancy, Business Studies, Economics", "All Arts": "All Arts subjects" };
+  var F = {
+    pre: "₹2,000 – ₹2,500 / month (Nursery – UKG)",
+    c15: "₹2,000 – ₹3,500 / month (Class 1 – 5)",
+    c68: "₹3,000 – ₹5,000 / month (Class 6 – 8)",
+    c910: "₹4,500 – ₹6,500 / month (Class 9 – 10 Boards)",
+    c1112: "₹5,000 – ₹8,000 / month (Class 11 – 12 Boards / Com / Arts)",
+    nj: "₹8,000 – ₹12,000+ / month (NEET UG / IIT-JEE Monthly)",
+    pc45: "₹400 – ₹500 / class (Class 9–12 / Foundation)",
+    pc57: "₹500 – ₹700 / class (Class 11–12 Board / NEET / JEE)",
+    pc58: "₹500 – ₹800 / class (NEET UG / IIT-JEE Specialist)",
+    pc89: "₹800 – ₹900+ / class (Senior NEET / IIT-JEE Adv / Dropper)",
+    pc15: "₹150 – ₹250 / class (Class 1–5, one subject)",
+    pc68: "₹200 – ₹350 / class (Class 6–8, one subject)"
+  };
+  // Per-class rate (one subject, one sitting) used for the fee estimate, from the site's own per-class ranges (Class 9 and above).
+  // These match Varanasi rates seen online in Dec 2026 (about ₹400–₹700 a class for Class 9–12). Class 1–8 is charged monthly. Change here if needed.
+  var RATE = { c910: [400, 500], c1112: [500, 700], pcm: [500, 700], pcb: [500, 700], com: [500, 700], arts: [500, 700], coll: [500, 700],
+    neet: [500, 800], jee: [500, 800], crash: [500, 800], nios: [400, 500], entr: [400, 700], oly: [400, 500] };
+  // What the parent wants from the tuition (shown after a subject is chosen).
+  var GOALS_HI = ["Full syllabus (regular)", "Theory & concepts", "Question practice / numericals", "Finish pending chapters", "Clear backlog", "Board exam revision", "Tests & doubt solving"];
+  var GOALS_NJ = ["NEET / JEE level preparation", "Theory & concepts", "Question practice / numericals", "Finish pending chapters", "Clear backlog", "Mock tests & doubt solving", "Board + entrance together"];
+  var GOALS_LO = ["Daily homework help", "Full syllabus (regular)", "Weak subject support", "School test preparation", "Reading & handwriting"];
+  var FEES = {
+    pre: ["pre"], c15: ["c15"], c68: ["c68"], c910: ["c910", "pc45"],
+    c1112: ["c1112", "pc57", "pc45"], pcm: ["c1112", "pc57", "pc45"], pcb: ["c1112", "pc57", "pc45"], com: ["c1112", "pc57", "pc45"], arts: ["c1112", "pc57", "pc45"],
+    neet: ["nj", "pc58", "pc89", "pc57"], jee: ["nj", "pc58", "pc89", "pc57"], crash: ["nj", "pc58", "pc89"],
+    nios: ["c910", "c1112", "pc45"], entr: ["c910", "c1112", "pc45", "pc57"], coll: ["c1112", "pc57"], oly: ["c68", "c910", "pc45"]
+  };
+  var KID2 = ["Nursery", "LKG", "UKG"].concat([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(function (n) { return "Class " + n; })).concat(["Dropper (NEET / JEE)"]);
+  var HOURS = ["1 hour", "1.5 hours", "2 hours"];
+  var DAYS = ["2 days / week", "3 days / week", "4 days / week", "5 days / week", "6 days / week"];
+  var START = { morning: ["6 AM", "7 AM", "8 AM", "9 AM", "10 AM"], afternoon: ["1 PM", "2 PM", "3 PM"], evening: ["4 PM", "5 PM", "6 PM", "7 PM"], any: ["Morning", "Afternoon", "4 PM", "5 PM", "6 PM", "7 PM"] };
+  var HOW = ["Together (same time)", "Separately (one after another)"];
+
+  function E(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function groupOfExact(x) {
+    x = String(x || "");
+    if (/nursery|lkg|ukg/i.test(x)) return "pre";
+    if (/dropper/i.test(x)) return "neet";
+    var m = x.match(/\b(1[0-2]|[1-9])\b/); if (!m) return "";
+    var n = +m[1];
+    return n <= 5 ? "c15" : n <= 8 ? "c68" : n <= 10 ? "c910" : "c1112";
+  }
+  function groupOfClass(c, ex) {
+    c = String(c || "");
+    if (/Crash|Quick Revision/i.test(c)) return "crash";
+    if (/NEET/i.test(c)) return "neet";
+    if (/IIT|JEE/i.test(c)) return "jee";
+    if (/NIOS/i.test(c)) return "nios";
+    if (/CUET|NDA|BHU|CHS/i.test(c)) return "entr";
+    if (/Commerce|B\.Com|B\.Sc/i.test(c)) return "coll";
+    if (/Arts|Humanities/i.test(c) && !/Science/i.test(c)) return "arts";
+    if (/Olympiad|NTSE/i.test(c)) return "oly";
+    if (/Extracurricular|Dance|Hobby|Music/i.test(c)) return "hobby";
+    var eg = groupOfExact(ex), cg = "";
+    if (/Nursery to Class 5/i.test(c)) cg = "mix";
+    else if (/Pre-Primary|Nursery|LKG|UKG|Early Years/i.test(c)) cg = "pre";
+    else if (/Class 1 to 5|Classes 1–5|Primary/i.test(c)) cg = "c15";
+    else if (/6 to 8|6–8/i.test(c)) cg = "c68";
+    else if (/Class 9|Class 10|9–10|9 & 10|9 &amp; 10/i.test(c)) cg = "c910";
+    else if (/Class 1[12]|11–12|Senior Secondary/i.test(c)) cg = "c1112";
+    if (cg === "mix") return (eg === "pre" || eg === "c15") ? eg : "c15";
+    return cg || eg;
+  }
+  function chipsHtml(list, curVal, act) {
+    var cur = String(curVal || "").toLowerCase();
+    return list.map(function (s) {
+      var val = EXPAND[s] || s;
+      var on = val.split(/,\s*/).every(function (p) { return cur.indexOf(p.toLowerCase()) > -1; });
+      return '<button type="button" class="chip' + (s === ALL || EXPAND[s] ? " sf-all" : "") + (on ? " active" : "") + '" data-sfa="' + act + '" data-v="' + E(s) + '">' + (on ? "✓ " : "+ ") + E(s) + "</button>";
+    }).join("");
+  }
+  function pickHtml(list, cur, act) {
+    return list.map(function (v) { return '<button type="button" class="chip' + (cur === v ? " on" : "") + '" data-sfa="' + act + '" data-v="' + E(v) + '">' + E(v) + "</button>"; }).join("");
+  }
+  function toggleIn(inp, s) {
+    var val = EXPAND[s] || s;
+    var parts = String(inp.value || "").split(/\s*,\s*/).filter(Boolean);
+    var add = val.split(/,\s*/);
+    var same = function (a, b) { return a.toLowerCase() === b.toLowerCase(); };
+    var allOn = add.every(function (p) { return parts.some(function (x) { return same(x, p); }); });
+    if (allOn) parts = parts.filter(function (x) { return !add.some(function (p) { return same(p, x); }); });
+    else {
+      if (s === ALL) parts = [];
+      else parts = parts.filter(function (x) { return !same(x, ALL); });
+      add.forEach(function (p) { if (!parts.some(function (x) { return same(x, p); })) parts.push(p); });
+    }
+    inp.value = parts.join(", ");
+    try { inp.dispatchEvent(new Event("input", { bubbles: true })); } catch (e) {}
+  }
+
+  window.alennSmartForm = function (cfg) {
+    var $ = function (k) { return cfg[k] ? document.getElementById(cfg[k]) : null; };
+    var form = $("form"); if (!form || form.getAttribute("data-sf")) return null;
+    form.setAttribute("data-sf", "1");
+    var P = cfg.form + "-sf-";
+    var st = { stream: "", kid2: false, k2cls: "", k2how: "", hours: "", start: "", days: "", goals: [] };
+    function g1() { return groupOfClass(($("cls") || {}).value || "", ($("exact") || {}).value || ""); }
+    function el(id) { return document.getElementById(P + id); }
+
+    function renderSubjects() {
+      if (!cfg.subjChips) return;
+      var w = $("subjChips"), inp = $("subj"); if (!w || !inp) return;
+      var g = g1(), ex = (($("exact") || {}).value || "").trim();
+      var sb = el("stream");
+      var showStream = g === "c1112";
+      if (!showStream) st.stream = "";
+      if (sb) {
+        sb.style.display = showStream ? "flex" : "none";
+        sb.innerHTML = showStream ? '<span class="sf-lbl">Stream:</span>' + [["pcm", "Science (PCM)"], ["pcb", "Science (PCB)"], ["com", "Commerce"], ["arts", "Arts"]].map(function (p) {
+          return '<button type="button" class="chip' + (st.stream === p[0] ? " on" : "") + '" data-sfa="stream" data-v="' + p[0] + '">' + p[1] + "</button>"; }).join("") : "";
+      }
+      var list = SUBJ[g === "c1112" ? (st.stream || "c1112") : g];
+      if (list) {
+        w.classList.add("sf-on");
+        w.innerHTML = '<span class="sf-lbl">Tap the subjects' + (ex ? " for " + E(ex) : "") + " (tap again to remove):</span>" + chipsHtml(list, inp.value, "s1");
+      } else if (w.classList.contains("sf-on")) {
+        w.classList.remove("sf-on");
+        w.innerHTML = w.getAttribute("data-sf-orig") || "";
+      }
+      // keep the form clean: subject buttons show only after a class is chosen
+      w.style.display = list ? "" : "none";
+    }
+    function renderFees() {
+      var b = $("budget"); if (!b) return;
+      if (!b.getAttribute("data-sf-orig")) b.setAttribute("data-sf-orig", b.innerHTML);
+      var g = g1(), gk = (g === "c1112" && st.stream) ? st.stream : g;
+      var k2g = st.kid2 ? groupOfExact(st.k2cls) : "";
+      var key = gk + "|" + k2g;
+      if (b.getAttribute("data-sf-key") === key) { if (!el("fees")) renderFeeChips(); return; }
+      b.setAttribute("data-sf-key", key);
+      var cur = b.value, keys = FEES[gk];
+      if (!keys) b.innerHTML = b.getAttribute("data-sf-orig");
+      else {
+        var opts = ["Discuss on Call"].concat(keys.map(function (k) { return F[k]; }));
+        if (k2g && FEES[k2g]) FEES[k2g].forEach(function (k) { if (opts.indexOf(F[k]) === -1) opts.push(F[k]); });
+        b.innerHTML = opts.map(function (o) { return "<option>" + E(o) + "</option>"; }).join("");
+      }
+      var has = [].some.call(b.options, function (o) { return o.value === cur; });
+      b.value = has ? cur : "Discuss on Call";
+      renderFeeChips();
+    }
+    // Fee as tap buttons: Monthly and Per class (about 1 hour), plus Discuss on Call. The select stays (hidden) and keeps the value.
+    function renderFeeChips() {
+      var b = $("budget"); if (!b || !cfg.feeChips) return;
+      var box = el("fees");
+      if (!box) { box = document.createElement("div"); box.id = P + "fees"; box.className = "sf-fees"; b.parentNode.insertBefore(box, b); b.style.display = "none"; }
+      var g0 = g1(), gk0 = (g0 === "c1112" && st.stream) ? st.stream : g0;
+      if (!FEES[gk0]) {
+        // no class yet (or a class without set fees): only "Discuss on Call"
+        if (b.value !== "Discuss on Call" && [].some.call(b.options, function (o) { return o.value === "Discuss on Call"; })) b.value = "Discuss on Call";
+        box.innerHTML = '<button type="button" class="chip sf-fee on" data-sfa="fee" data-v="Discuss on Call">💬 Discuss on Call<small>Coordinator will explain on the call</small></button>' + (g0 ? "" : '<span class="sf-lbl">Choose the class above to see the usual fee.</span>');
+        return;
+      }
+      var opts = [].map.call(b.options, function (o) { return o.value; });
+      var mon = opts.filter(function (o) { return /\/\s*month/i.test(o); }), per = opts.filter(function (o) { return /\/\s*class/i.test(o); });
+      var other = opts.filter(function (o) { return o !== "Discuss on Call" && mon.indexOf(o) === -1 && per.indexOf(o) === -1; });
+      var btn = function (o) {
+        var m = o.match(/^(.*?)\s*\((.*)\)\s*$/);
+        return '<button type="button" class="chip sf-fee' + (b.value === o ? " on" : "") + '" data-sfa="fee" data-v="' + E(o) + '">' + E(m ? m[1] : o) + (m ? "<small>" + E(m[2]) + "</small>" : "") + "</button>";
+      };
+      var h = '<button type="button" class="chip sf-fee' + (b.value === "Discuss on Call" ? " on" : "") + '" data-sfa="fee" data-v="Discuss on Call">💬 Discuss on Call<small>Coordinator will explain on the call</small></button>';
+      if (mon.length) h += '<span class="sf-lbl">📅 Monthly fee:</span>' + mon.map(btn).join("");
+      if (per.length) h += '<span class="sf-lbl">⏱ Per class (one subject, one sitting):</span>' + per.map(btn).join("");
+      if (other.length) h += other.map(btn).join("");
+      box.innerHTML = h;
+    }
+    function renderKid2() {
+      var box = el("kid2"), btn = el("kid2btn"); if (!box || !btn) return;
+      btn.style.display = st.kid2 ? "none" : "inline-block";
+      box.style.display = st.kid2 ? "block" : "none";
+      if (st.kid2) {
+        var g = groupOfExact(st.k2cls);
+        el("k2cls").innerHTML = pickHtml(KID2, st.k2cls, "k2cls");
+        el("k2chips").innerHTML = st.k2cls ? chipsHtml(SUBJ[g] || [], el("k2subj").value, "s2") : '<span class="sf-lbl">Choose the class first.</span>';
+        el("k2how").innerHTML = pickHtml(HOW, st.k2how, "k2how");
+      }
+      renderFees();
+    }
+    function startList() {
+      var t = ($("timing") || {}).value || "";
+      if (cfg.noStart) return [];
+      if (!cfg.timing) return START.any;
+      if (/Morning/i.test(t)) return START.morning;
+      if (/Afternoon/i.test(t)) return START.afternoon;
+      if (/Evening/i.test(t)) return START.evening;
+      return [];
+    }
+    function renderTime() {
+      if (!el("hours")) return;
+      el("hours").innerHTML = pickHtml(HOURS, st.hours, "hours");
+      var so = startList(); if (st.start && so.indexOf(st.start) === -1) st.start = "";
+      // start time and days show after the hours are chosen, so the form stays short
+      el("startwrap").style.display = (so.length && st.hours) ? "block" : "none";
+      el("dayswrap").style.display = st.hours ? "block" : "none";
+      el("start").innerHTML = pickHtml(so, st.start, "start");
+      el("days").innerHTML = pickHtml(DAYS, st.days, "days");
+    }
+    function goalList() {
+      var g = g1();
+      if (/^(neet|jee|crash)$/.test(g)) return GOALS_NJ;
+      if (/^(pre|c15|c68)$/.test(g)) return GOALS_LO;
+      return GOALS_HI;
+    }
+    function renderGoals() {
+      var gb = el("goals"); if (!gb) return;
+      var sj = (($("subj") || {}).value || "").trim();
+      if (!sj) { gb.style.display = "none"; return; }
+      gb.style.display = "block";
+      el("goalchips").innerHTML = goalList().map(function (v) { var on = st.goals.indexOf(v) > -1; return '<button type="button" class="chip' + (on ? " on" : "") + '" data-sfa="goal" data-v="' + E(v) + '">' + (on ? "✓ " : "") + E(v) + "</button>"; }).join("");
+    }
+    // Rough monthly fee from the per-class rate x hours x days a week (only when particular subjects are chosen).
+    function estimate() {
+      var g = g1(), gk = (g === "c1112" && st.stream) ? st.stream : g, r = RATE[gk];
+      var sj = (($("subj") || {}).value || "").trim();
+      var d = parseInt(st.days, 10);
+      if (!r || !sj || !d || /all subjects|all commerce|all arts/i.test(sj)) return null;
+      var h = parseFloat(st.hours) || 1;
+      var n = d * 4.33 * (h >= 2 ? 1.33 : 1); // classes in a month; a 2-hour sitting counts a little more
+      var lo = Math.round(r[0] * n / 100) * 100, hi = Math.round(r[1] * n / 100) * 100;
+      var f = function (x) { return "₹" + x.toLocaleString("en-IN"); };
+      return { text: "≈ " + f(lo) + " – " + f(hi) + " / month (estimate: " + st.days + ", " + (st.hours || "1 hour") + " / day)", lo: lo, hi: hi };
+    }
+    function renderEstimate() {
+      var eb = el("est"); if (!eb) return;
+      var e = estimate();
+      if (!e) { eb.style.display = "none"; return; }
+      eb.style.display = "block";
+      var b = $("budget");
+      var chosen = b && b.value === e.text;
+      eb.innerHTML = "💡 <b>Usual fee for this plan:</b> " + E(e.text.replace(/^≈ /, "")) + (st.kid2 ? "<br><small>For 2 children the fee is usually a little higher.</small>" : "") +
+        (b ? '<br><button type="button" class="chip' + (chosen ? " on" : "") + '" data-sfa="useest">' + (chosen ? "✓ Using this as my fee preference" : "Use this as my fee preference") + "</button>" : "") +
+        '<br><small>Final fee is fixed with you on the call.</small>';
+    }
+    function renderAll() { renderSubjects(); renderFees(); renderKid2(); renderTime(); renderFeeChips(); renderGoals(); renderEstimate(); }
+
+    function extras() {
+      var p = [];
+      if (st.stream && g1() === "c1112") p.push("Stream: " + { pcm: "Science (PCM)", pcb: "Science (PCB)", com: "Commerce", arts: "Arts" }[st.stream]);
+      var s2 = el("k2subj") ? el("k2subj").value.trim() : "";
+      if (st.kid2 && st.k2cls) p.push("2 children: 2nd child " + st.k2cls + (s2 ? " — " + s2 : "") + (st.k2how ? " · " + st.k2how : ""));
+      if (st.goals.length && (($("subj") || {}).value || "").trim()) p.push("Goal: " + st.goals.join(", "));
+      var t = [st.hours ? st.hours + " / day" : "", st.start ? "start ~" + st.start : "", st.days].filter(Boolean).join(" · ");
+      if (t) p.push("Class time: " + t);
+      var es = estimate(); if (es && !$("budget")) p.push("Fee estimate shown: " + es.text.replace(/^≈ /, ""));
+      return p.join(" | ");
+    }
+    form.alennSmartExtras = extras;
+
+    // Just before the form is sent: put the extras into the normal fields, then put the boxes back.
+    document.addEventListener("submit", function (e) {
+      if (e.target !== form) return;
+      var ex = $("exact"), sj = $("subj"), nt = $("notes");
+      var o = { ex: ex ? ex.value : "", sj: sj ? sj.value : "", nt: nt ? nt.value : "" };
+      if (st.kid2 && st.k2cls && ex && sj && ex.value.trim() && ex.value.indexOf(" + ") === -1) {
+        var s2 = (el("k2subj").value || "").trim();
+        ex.value = ex.value.trim() + " + " + st.k2cls;
+        sj.value = o.ex.trim() + ": " + (o.sj.trim() || "-") + " | " + st.k2cls + ": " + (s2 || "same as above");
+      }
+      var x = extras();
+      if (nt && x) nt.value = (o.nt.trim() ? o.nt.trim() + " | " : "") + x;
+      setTimeout(function () {
+        if (ex && ex.value !== "") ex.value = o.ex;
+        if (sj && sj.value !== "") sj.value = o.sj;
+        if (nt && nt.value !== "") nt.value = o.nt;
+      }, 0);
+    }, true);
+
+    // build the extra boxes
+    var w = $("subjChips");
+    if (w) {
+      w.setAttribute("data-sf-orig", w.innerHTML);
+      var sb = document.createElement("div"); sb.id = P + "stream"; sb.className = "sf-stream"; sb.style.display = "none";
+      w.parentNode.insertBefore(sb, w);
+    }
+    var anchor = $("kidAfter") || $("subj");
+    var field = cfg.kidAfterSel ? document.querySelector(cfg.kidAfterSel) : (anchor && (anchor.closest(cfg.fieldSel || ".field") || anchor.parentNode));
+    if (field) {
+      var kb = document.createElement("div");
+      kb.innerHTML = '<button type="button" id="' + P + 'kid2btn" class="sf-kid-link" data-sfa="kidopen">+ Add a 2nd child</button>' +
+        '<div id="' + P + 'kid2" class="sf-box" style="display:none"><div class="sf-box-h">👦 2nd child<button type="button" data-sfa="kidremove">Remove</button></div>' +
+        '<span class="sf-lbl">2nd child\'s class:</span><div id="' + P + 'k2cls" class="chip-wrap"></div>' +
+        '<span class="sf-lbl">2nd child\'s subjects:</span><div id="' + P + 'k2chips" class="chip-wrap"></div>' +
+        '<input id="' + P + 'k2subj" class="' + (cfg.inputClass || "input") + '" maxlength="200" placeholder="Tap above, or type subjects" aria-label="2nd child subjects">' +
+        '<span class="sf-lbl" style="margin-top:8px">How should the tutor teach them?</span><div id="' + P + 'k2how" class="chip-wrap"></div></div>';
+      field.parentNode.insertBefore(kb, field.nextSibling);
+      var gbx = document.createElement("div"); gbx.id = P + "goals"; gbx.className = "sf-goals"; gbx.style.display = "none";
+      gbx.innerHTML = '<span class="sf-lbl">🎯 What do you need most? (tap all that apply)</span><div id="' + P + 'goalchips" class="chip-wrap"></div>';
+      kb.parentNode.insertBefore(gbx, kb);
+    }
+    var tAnchor = $("timeBefore");
+    var tf = cfg.timeBeforeSel ? document.querySelector(cfg.timeBeforeSel) : (tAnchor && (tAnchor.closest(cfg.fieldSel || ".field") || tAnchor.parentNode));
+    if (tf) {
+      var tb = document.createElement("div"); tb.className = "field sf-time";
+      tb.innerHTML = '<label>⏱ Class time <span class="fm-opt" style="font-weight:400;color:var(--muted,#64748b)">(optional)</span></label>' +
+        '<span class="sf-lbl">Hours per day:</span><div id="' + P + 'hours" class="chip-wrap"></div>' +
+        '<div id="' + P + 'startwrap"><span class="sf-lbl">Start time:</span><div id="' + P + 'start" class="chip-wrap"></div></div>' +
+        '<div id="' + P + 'dayswrap"><span class="sf-lbl">Days per week:</span><div id="' + P + 'days" class="chip-wrap"></div></div>' +
+        '<div id="' + P + 'est" class="sf-est" style="display:none"></div>';
+      tf.parentNode.insertBefore(tb, tf);
+    }
+    // Short summary + trust line just above the submit button, so the parent can check at a glance.
+    var sub = cfg.submitSel ? document.querySelector(cfg.submitSel) : form.querySelector('[type=submit]');
+    var subWrap = sub && (cfg.submitWrapUp ? sub.parentNode : sub);
+    if (subWrap && cfg.recap !== false) {
+      var rc = document.createElement("div"); rc.id = P + "recap"; rc.className = "sf-recap"; rc.style.display = "none";
+      subWrap.parentNode.insertBefore(rc, subWrap);
+      if (cfg.trust) { var tr = document.createElement("div"); tr.className = "sf-trust"; tr.textContent = cfg.trust; subWrap.parentNode.insertBefore(tr, subWrap); }
+    }
+    function val(k) { var e = $(k); if (!e) return ""; if (e.tagName === "SELECT") { var o = e.options[e.selectedIndex]; return o && o.value ? (o.textContent || "").trim() : ""; } return String(e.value || "").trim(); }
+    function renderRecap() {
+      var rc = el("recap"); if (!rc) return;
+      var cls = val("exact") || val("cls");
+      if (!cls) { rc.style.display = "none"; return; }
+      var bits = [];
+      bits.push("🎓 " + cls + (st.kid2 && st.k2cls ? " + " + st.k2cls : ""));
+      var sj = val("subj"); if (sj) bits.push("📚 " + sj);
+      var ar = val("area"); if (ar) bits.push("📍 " + ar);
+      var tm = val("timing"); var tt = [tm ? tm.replace(/\s*\(.*\)\s*$/, "") : "", st.hours, st.start ? "~" + st.start : "", st.days].filter(Boolean).join(", ");
+      if (tt) bits.push("⏱ " + tt);
+      var fe = val("budget"); if (fe) bits.push("💰 " + fe.replace(/\s*\(.*\)\s*$/, ""));
+      rc.innerHTML = "<b>Your request:</b> " + bits.map(E).join(" · ");
+      rc.style.display = "block";
+    }
+    var lastGE = "";
+    setInterval(function () {
+      renderRecap();
+      var b0 = $("budget");
+      var sig = (($("subj") || {}).value || "") + "|" + g1() + "|" + st.stream + "|" + st.days + "|" + st.hours + "|" + st.kid2 + "|" + (b0 ? b0.value : "");
+      if (sig !== lastGE) { lastGE = sig; renderGoals(); renderEstimate(); }
+    }, 700);
+    // one click handler for all the new buttons
+    form.addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest("[data-sfa]"); if (!b || !form.contains(b)) return;
+      var a = b.getAttribute("data-sfa"), v = b.getAttribute("data-v");
+      e.preventDefault();
+      if (a === "s1") { toggleIn($("subj"), v); renderSubjects(); }
+      else if (a === "stream") { st.stream = st.stream === v ? "" : v; renderSubjects(); renderFees(); }
+      else if (a === "kidopen") { st.kid2 = true; renderKid2(); }
+      else if (a === "kidremove") { st.kid2 = false; st.k2cls = ""; st.k2how = ""; el("k2subj").value = ""; renderKid2(); }
+      else if (a === "k2cls") { if (st.k2cls !== v) { st.k2cls = v; el("k2subj").value = ""; } renderKid2(); }
+      else if (a === "s2") { toggleIn(el("k2subj"), v); renderKid2(); }
+      else if (a === "k2how") { st.k2how = st.k2how === v ? "" : v; renderKid2(); }
+      else if (a === "fee") { var bs = $("budget"); if (bs) { bs.value = v; try { bs.dispatchEvent(new Event("change", { bubbles: true })); } catch (x) {} renderFeeChips(); } }
+      else if (a === "hours" || a === "start" || a === "days") { st[a] = st[a] === v ? "" : v; renderTime(); renderEstimate(); }
+      else if (a === "goal") { var gi = st.goals.indexOf(v); if (gi > -1) st.goals.splice(gi, 1); else st.goals.push(v); renderGoals(); }
+      else if (a === "useest") {
+        var es = estimate(), bs = $("budget");
+        if (es && bs) {
+          var ex = [].filter.call(bs.options, function (o) { return /^≈ /.test(o.value); }); ex.forEach(function (o) { o.parentNode.removeChild(o); });
+          if (bs.value !== es.text) { var o = document.createElement("option"); o.textContent = es.text; bs.appendChild(o); bs.value = es.text; }
+          else bs.value = "Discuss on Call";
+          bs.setAttribute("data-sf-key", ""); renderFeeChips(); renderEstimate();
+        }
+      }
+    });
+    // Opens the 2nd-child box by itself when the parent writes two classes ("6 and 8", "4, 5") or two names ("Aman & Riya").
+    function autoKid2(from) {
+      if (st.kid2) return;
+      if (from === "exact") {
+        var ex = $("exact"); if (!ex) return;
+        var m = String(ex.value || "").match(/\b(1[0-2]|[1-9])(?:st|nd|rd|th)?\b[^0-9]{0,12}?(?:,|&|\+|\/|\band\b|\baur\b)\s*(?:class\s*)?(1[0-2]|[1-9])(?:st|nd|rd|th)?\b/i);
+        if (m && m[1] !== m[2]) {
+          st.kid2 = true; st.k2cls = "Class " + m[2];
+          ex.value = "Class " + m[1];
+          try { ex.dispatchEvent(new Event("input", { bubbles: true })); } catch (x) {}
+          renderKid2(); renderSubjects();
+        }
+      } else if (from === "name") {
+        var nm = $("name"); if (!nm) return;
+        if (/\S\s*(,|&|\band\b|\baur\b)\s*\S/i.test(nm.value || "") && !/\b(w\/o|s\/o|d\/o)\b/i.test(nm.value)) { st.kid2 = true; renderKid2(); }
+      }
+    }
+    var exI = $("exact"); if (exI) exI.addEventListener("change", function () { autoKid2("exact"); });
+    if (exI) exI.addEventListener("blur", function () { autoKid2("exact"); });
+    var nmI = $("name"); if (nmI) nmI.addEventListener("change", function () { autoKid2("name"); });
+    var k2 = el("k2subj"); if (k2) k2.addEventListener("input", function () { if (st.k2cls) el("k2chips").innerHTML = chipsHtml(SUBJ[groupOfExact(st.k2cls)] || [], k2.value, "s2"); });
+    var si = $("subj"); if (si && cfg.subjChips) si.addEventListener("input", function () { renderSubjects(); });
+    form.addEventListener("reset", function () { setTimeout(function () { st = { stream: "", kid2: false, k2cls: "", k2how: "", hours: "", start: "", days: "", goals: [] }; if (el("k2subj")) el("k2subj").value = ""; renderAll(); }, 0); });
+    var lastSig = null;
+    setInterval(function () {
+      var sig = (($("cls") || {}).value || "") + "|" + (($("exact") || {}).value || "") + "|" + (($("timing") || {}).value || "");
+      if (sig !== lastSig) { lastSig = sig; renderSubjects(); renderFees(); renderTime(); }
+      var bb = $("budget"); if (bb && cfg.feeChips && bb.getAttribute("data-sf-shown") !== bb.value) { bb.setAttribute("data-sf-shown", bb.value); renderFeeChips(); }
+    }, 400);
+    renderAll();
+    return { extras: extras };
+  };
+})();
+
+/* 16 Dec 2026: easier TEACHER forms. Nothing is removed; tap buttons only fill the same boxes.
+   - Classes you teach: tap one or more (they fill the "Classes" box).
+   - Subjects: buttons for the classes you tapped, most-asked first (they fill the "Subjects" box).
+   - (Home page only) Areas you can travel to, teaching mode, days and time: tap buttons; they fill the
+     "Slots" box on its first line, and the teacher can still type anything below it.
+   TO CHANGE LATER: edit T_CLASSES, T_SUBJ, T_AREAS, T_MODE, T_DAYS, T_TIME below. */
+(function () {
+  var T_CLASSES = ["Nursery – UKG", "Class 1–5", "Class 6–8", "Class 9–10", "Class 11–12 Science", "Class 11–12 Commerce", "Class 11–12 Arts", "NEET UG", "IIT-JEE", "CUET / NDA / CHS", "Spoken English", "Dance / Music / Art"];
+  var T_SUBJ = {
+    "Nursery – UKG": ["All Subjects (Primary)", "English", "Hindi", "Maths"],
+    "Class 1–5": ["All Subjects (Primary)", "Maths", "English", "Hindi", "EVS / Science"],
+    "Class 6–8": ["All Subjects", "Maths", "Science", "English", "Hindi", "Social Science", "Sanskrit"],
+    "Class 9–10": ["Maths", "Science", "Social Science", "English", "Hindi", "Sanskrit", "Computer"],
+    "Class 11–12 Science": ["Physics", "Chemistry", "Maths", "Biology", "Computer Science", "English"],
+    "Class 11–12 Commerce": ["Accountancy", "Business Studies", "Economics", "Applied Maths"],
+    "Class 11–12 Arts": ["History", "Political Science", "Geography", "Psychology", "Sociology", "Hindi", "English"],
+    "NEET UG": ["NEET Physics", "NEET Chemistry", "NEET Biology"],
+    "IIT-JEE": ["JEE Physics", "JEE Chemistry", "JEE Maths"],
+    "CUET / NDA / CHS": ["CUET General Test", "NDA Maths", "NDA GAT", "Reasoning", "BHU CHS (Class 6 / 9 / 11)"],
+    "Spoken English": ["Spoken English", "Grammar", "Personality Development"],
+    "Dance / Music / Art": ["Dance", "Music / Singing", "Drawing / Art", "Guitar / Keyboard"]
+  };
+  var T_DEFAULT = ["Maths", "Science", "Physics", "Chemistry", "Biology", "English", "Hindi", "Accountancy", "Economics"];
+  var T_AREAS = ["Lanka / BHU", "Assi / Durgakund", "Bhelupur", "Sigra", "Mahmoorganj", "Rathyatra", "Nadesar / Cantt", "Shivpur", "Pandeypur", "Sarnath", "Chitaipur / DLW", "Susuwahi / Akhari", "Ramnagar / Padao", "Godowlia / Chowk", "Lahartara", "Sundarpur"];
+  var T_MODE = ["Home 1-on-1", "Small group", "Online"];
+  var T_DAYS = ["Mon–Sat", "All 7 days", "Weekends only"];
+  var T_TIME = ["Morning", "Afternoon", "Evening"];
+
+  function E(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function list(v) { return String(v || "").split(/\s*,\s*/).filter(Boolean); }
+  function has(v, x) { return list(v).some(function (p) { return p.toLowerCase() === x.toLowerCase(); }); }
+  function toggle(inp, x) {
+    var a = list(inp.value);
+    if (has(inp.value, x)) a = a.filter(function (p) { return p.toLowerCase() !== x.toLowerCase(); }); else a.push(x);
+    inp.value = a.join(", ");
+    try { inp.dispatchEvent(new Event("input", { bubbles: true })); } catch (e) {}
+  }
+  function chips(arr, inp, act) {
+    return arr.map(function (x) { var on = inp && has(inp.value, x); return '<button type="button" class="chip' + (on ? " on" : "") + '" data-tsa="' + act + '" data-v="' + E(x) + '">' + (on ? "✓ " : "+ ") + E(x) + "</button>"; }).join("");
+  }
+
+  window.alennSmartTutor = function (cfg) {
+    var $ = function (k) { return cfg[k] ? document.getElementById(cfg[k]) : null; };
+    var form = $("form"); if (!form || form.getAttribute("data-ts")) return;
+    form.setAttribute("data-ts", "1"); form.setAttribute("data-sf", "1");
+    var P = cfg.form + "-ts-";
+    var cls = $("classes"), sub = $("subjects"), slots = $("slots");
+    var pick = { areas: [], mode: [], days: [], time: [] };
+    function box(after, id, label) {
+      var d = document.createElement("div"); d.className = "ts-box";
+      d.innerHTML = (label ? '<span class="sf-lbl">' + label + "</span>" : "") + '<div id="' + P + id + '" class="chip-wrap"></div>';
+      after.parentNode.insertBefore(d, after.nextSibling); return d;
+    }
+    if (cls) box(cls, "cls", "Tap the classes you teach (you can choose more than one):");
+    if (sub) box(sub, "sub", "Tap the subjects you teach:");
+    if (slots && cfg.slotChips) {
+      var d = document.createElement("div"); d.className = "ts-box";
+      d.innerHTML = '<span class="sf-lbl">Areas you can travel to (tap all that apply):</span><div id="' + P + 'areas" class="chip-wrap"></div>' +
+        '<span class="sf-lbl">Teaching mode:</span><div id="' + P + 'mode" class="chip-wrap"></div>' +
+        '<span class="sf-lbl">Days:</span><div id="' + P + 'days" class="chip-wrap"></div>';
+      slots.parentNode.insertBefore(d, slots);
+    }
+    if (cfg.docsNote) {
+      var sb = form.querySelector("[type=submit]");
+      if (sb) { var n = document.createElement("div"); n.className = "ts-docs"; n.innerHTML = cfg.docsNote; sb.parentNode.insertBefore(n, sb); }
+    }
+    function subjList() {
+      var out = [];
+      T_CLASSES.forEach(function (c) { if (cls && has(cls.value, c)) (T_SUBJ[c] || []).forEach(function (x) { if (out.indexOf(x) === -1) out.push(x); }); });
+      return out.length ? out : (cfg.subjDefault || T_DEFAULT);
+    }
+    function slotLine() {
+      var p = [];
+      if (pick.areas.length) p.push("Areas: " + pick.areas.join(", "));
+      if (pick.mode.length) p.push("Mode: " + pick.mode.join(", "));
+      if (pick.days.length) p.push("Days: " + pick.days.join(", "));
+      if (pick.time.length) p.push("Time: " + pick.time.join(", "));
+      return p.length ? "✔ " + p.join(" | ") : "";
+    }
+    function writeSlots() {
+      if (!slots) return;
+      var lines = String(slots.value || "").split("\n");
+      if (lines.length && /^✔ /.test(lines[0])) lines.shift();
+      var own = lines.join("\n").replace(/^\s+/, "");
+      var l = slotLine();
+      slots.value = l ? l + (own ? "\n" + own : "") : own;
+      try { slots.dispatchEvent(new Event("input", { bubbles: true })); } catch (e) {}
+    }
+    function render() {
+      var c = document.getElementById(P + "cls"); if (c && cls) c.innerHTML = chips(cfg.classList || T_CLASSES, cls, "cls");
+      var s = document.getElementById(P + "sub"); if (s && sub) s.innerHTML = chips(cls ? subjList() : (cfg.subjDefault || T_DEFAULT), sub, "sub");
+      ["areas", "mode", "days", "time"].forEach(function (k) {
+        var e = document.getElementById(P + k); if (!e) return;
+        var arr = { areas: T_AREAS, mode: T_MODE, days: T_DAYS, time: T_TIME }[k];
+        e.innerHTML = arr.map(function (x) { var on = pick[k].indexOf(x) > -1; return '<button type="button" class="chip' + (on ? " on" : "") + '" data-tsa="' + k + '" data-v="' + E(x) + '">' + (on ? "✓ " : "") + E(x) + "</button>"; }).join("");
+      });
+    }
+    form.addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest("[data-tsa]"); if (!b || !form.contains(b)) return;
+      e.preventDefault();
+      var a = b.getAttribute("data-tsa"), v = b.getAttribute("data-v");
+      if (a === "cls") toggle(cls, v);
+      else if (a === "sub") toggle(sub, v);
+      else { var arr = pick[a], i = arr.indexOf(v); if (i > -1) arr.splice(i, 1); else arr.push(v); writeSlots(); }
+      render();
+    });
+    if (cls) cls.addEventListener("input", render);
+    if (sub) sub.addEventListener("input", function () { var s = document.getElementById(P + "sub"); if (s) s.innerHTML = chips(cls ? subjList() : (cfg.subjDefault || T_DEFAULT), sub, "sub"); });
+    form.addEventListener("reset", function () { setTimeout(function () { pick = { areas: [], mode: [], days: [], time: [] }; render(); }, 0); });
+    render();
+  };
+})();
+
+/* 16 Dec 2026: the policy tick box looks cleaner and says clearly (English + Hindi) whether it is ticked.
+   The tick stays REQUIRED exactly as before; this only adds looks and a status line. Text of the policy is unchanged. */
+(function () {
+  var IDS = ["demoPolicyAgree", "tutAgreePolicy", "tutAgree", "demoConsent", "pfConsent", "pConsent", "tAgree"];
+  function setup(id) {
+    var cb = document.getElementById(id); if (!cb || cb.getAttribute("data-cx")) return;
+    cb.setAttribute("data-cx", "1");
+    var box = cb.closest("label") || cb.parentNode;
+    box.classList.add("cx-card");
+    var st = document.createElement("div"); st.className = "cx-status"; st.setAttribute("aria-live", "polite");
+    box.parentNode.insertBefore(st, box.nextSibling);
+    function upd() {
+      var on = cb.checked;
+      box.classList.toggle("cx-on", on);
+      st.className = "cx-status" + (on ? " cx-ok" : "");
+      st.textContent = on ? "✅ Accepted · स्वीकार किया — you can submit now" : "☝️ Please tick the box above to submit · फ़ॉर्म भेजने के लिए ऊपर टिक करें";
+    }
+    cb.addEventListener("change", upd);
+    var f = cb.form; if (f) f.addEventListener("reset", function () { setTimeout(upd, 0); });
+    setInterval(function () { if (box.classList.contains("cx-on") !== cb.checked) upd(); }, 800);
+    upd();
+  }
+  function go() { IDS.forEach(setup); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+  setTimeout(go, 1500);
+})();
+
+(function () { function go() {
+try { window.alennSmartForm({"form": "inquiryForm", "cls": "inqClass", "exact": "inqSpecificClass", "subj": "inqSubjects", "subjChips": "inqSubjChips", "budget": "inqBudget", "timing": "inqTiming", "notes": "inqNotes", "timeBefore": "inqHeard", "feeChips": true, "name": "inqName", "area": "inqArea", "trust": "✅ 1st demo class is free · No registration fee for parents · Free demo arranged within 24–48 hours"}); } catch (e) {}
+try { window.alennSmartTutor({"form": "tutorForm", "classes": "tutClasses", "subjects": "tutSubjects", "slots": "tutSlots", "slotChips": true, "docsNote": "📎 <b>After you submit:</b> pay the ₹400 registration on the next screen and email 4 documents — Aadhaar (front &amp; back), a recent selfie, marksheets and a local Varanasi address proof. Then your profile gets <b>✅ Verified</b> and you get better tuitions faster.<br><span style='color:#78350f'>सबमिट के बाद: अगली स्क्रीन पर ₹400 रजिस्ट्रेशन जमा करें और 4 दस्तावेज़ ईमेल करें — आधार (आगे-पीछे), ताज़ा सेल्फ़ी, मार्कशीट और वाराणसी का पता प्रमाण। इसके बाद आपकी प्रोफ़ाइल <b>✅ Verified</b> हो जाएगी और आपको जल्दी बेहतर ट्यूशन मिलेंगे।</span>"}); } catch (e) {}
+} if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go(); })();
+</script>
 </body>
 </html>
