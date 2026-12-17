@@ -6892,7 +6892,9 @@ refreshCrmUI();
 if (isDir) populateDirectorSettings();
 checkPolicyConsentQuietly_();
 }
+let crmLastSyncAt_ = 0; // 17 Dec 2026: time of the last live sync
 async function syncFromSheet() {
+crmLastSyncAt_ = Date.now();
 const statusEl = document.getElementById("crmSyncStatus");
 statusEl.textContent = "⏳ Syncing live data from Google Sheets...";
 try {
@@ -15209,6 +15211,36 @@ function payChooser_() {
 try { window.alennSmartForm({"form": "inquiryForm", "cls": "inqClass", "exact": "inqSpecificClass", "subj": "inqSubjects", "subjChips": "inqSubjChips", "budget": "inqBudget", "timing": "inqTiming", "notes": "inqNotes", "timeBefore": "inqHeard", "feeChips": true, "name": "inqName", "area": "inqArea", "trust": "✅ 1st demo class is free · No registration fee for parents · Free demo arranged within 24–48 hours"}); } catch (e) {}
 try { window.alennSmartTutor({"form": "tutorForm", "classes": "tutClasses", "subjects": "tutSubjects", "slots": "tutSlots", "slotChips": true, "docsNote": "📎 <b>After you submit:</b> pay the ₹400 registration on the next screen and email 4 documents — Aadhaar (front &amp; back), a recent selfie, marksheets and a local Varanasi address proof. Then your profile gets <b>✅ Verified</b> and you get better tuitions faster.<br><span style='color:#78350f'>सबमिट के बाद: अगली स्क्रीन पर ₹400 रजिस्ट्रेशन जमा करें और 4 दस्तावेज़ ईमेल करें — आधार (आगे-पीछे), ताज़ा सेल्फ़ी, मार्कशीट और वाराणसी का पता प्रमाण। इसके बाद आपकी प्रोफ़ाइल <b>✅ Verified</b> हो जाएगी और आपको जल्दी बेहतर ट्यूशन मिलेंगे।</span>"}); } catch (e) {}
 } if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go(); })();
+</script>
+<script id="crm-auto-sync">
+/* 17 Dec 2026: the CRM always shows fresh data.
+   Before, a re-opened or refreshed CRM tab showed only the saved copy from the last login, so new tutors/leads
+   (like a tutor who registered in the morning) were missing until "Sync Sheet" was pressed.
+   Now it syncs: right after the CRM opens with a saved login, when you come back to the tab after 2+ minutes,
+   and every 5 minutes while the tab is open (not while a pop-up box is open). Nothing else changes. */
+(function () {
+  function loggedIn() { try { return !!(typeof getStaffToken === "function" && getStaffToken() && typeof currentUser !== "undefined" && currentUser); } catch (e) { return false; } }
+  function modalOpen() { return !!document.querySelector(".modal-bg.open, #llModal.on"); }
+  function maybeSync(minGapMs) {
+    try {
+      if (!loggedIn() || typeof syncFromSheet !== "function") return;
+      if (Date.now() - (crmLastSyncAt_ || 0) < minGapMs) return;
+      syncFromSheet();
+    } catch (e) {}
+  }
+  var orig = window.checkCrmSession;
+  if (typeof orig === "function") {
+    window.checkCrmSession = function () {
+      var r = orig.apply(this, arguments);
+      setTimeout(function () { maybeSync(20000); }, 600);
+      return r;
+    };
+    try { checkCrmSession = window.checkCrmSession; } catch (e) {}
+  }
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") maybeSync(120000); });
+  setInterval(function () { if (document.visibilityState === "visible" && !modalOpen()) maybeSync(300000); }, 60000);
+  setTimeout(function () { maybeSync(20000); }, 2500);
+})();
 </script>
 </body>
 </html>
