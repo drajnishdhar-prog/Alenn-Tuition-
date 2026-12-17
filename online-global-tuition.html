@@ -3340,12 +3340,10 @@ details.faq-fold>summary:focus-visible{outline:3px solid #2563eb;outline-offset:
   };
 })();
 
-/* 16 Dec 2026: easier TEACHER forms. Nothing is removed; tap buttons only fill the same boxes.
-   - Classes you teach: tap one or more (they fill the "Classes" box).
-   - Subjects: buttons for the classes you tapped, most-asked first (they fill the "Subjects" box).
-   - (Home page only) Areas you can travel to, teaching mode, days and time: tap buttons; they fill the
-     "Slots" box on its first line, and the teacher can still type anything below it.
-   TO CHANGE LATER: edit T_CLASSES, T_SUBJ, T_AREAS, T_MODE, T_DAYS, T_TIME below. */
+/* 17 Dec 2026: cleaner TEACHER forms. Nothing is removed: the same boxes (Classes, Subjects, Preferred Areas / Slots) are still filled and sent the same way.
+   - Classes, Subjects and extra Areas: type a few letters → matching suggestions appear → tap one → it becomes a small tag (tap ✕ to remove).
+   - Teaching mode and days: two small drop-downs. Everything is written into the same "Slots" box (first line starting with ✔), and the teacher can still type a note below it.
+   TO CHANGE LATER: edit T_CLASSES, T_SUBJ, T_SUBJ_MORE, T_AREAS, T_MODE, T_DAYS below. */
 (function () {
   var T_CLASSES = ["Nursery – UKG", "Class 1–5", "Class 6–8", "Class 9–10", "Class 11–12 Science", "Class 11–12 Commerce", "Class 11–12 Arts", "NEET UG", "IIT-JEE", "CUET / NDA / CHS", "Spoken English", "Dance / Music / Art"];
   var T_SUBJ = {
@@ -3362,23 +3360,34 @@ details.faq-fold>summary:focus-visible{outline:3px solid #2563eb;outline-offset:
     "Spoken English": ["Spoken English", "Grammar", "Personality Development"],
     "Dance / Music / Art": ["Dance", "Music / Singing", "Drawing / Art", "Guitar / Keyboard"]
   };
+  var T_SUBJ_MORE = ["Statistics", "Environmental Science", "Home Science", "Physical Education", "Coding / Programming", "Python", "Abacus", "Vedic Maths", "French", "German", "Spanish", "IELTS / TOEFL", "Handwriting", "Phonics", "Yoga", "Painting", "Tabla / Harmonium", "Fashion / Stitching", "SSC / Banking", "Law / CLAT", "Philosophy", "Home Science", "Hindi Literature", "English Literature", "Sanskrit Grammar", "Accounts (Class 11–12)", "Maths (Olympiad)", "Science (Olympiad)"];
   var T_DEFAULT = ["Maths", "Science", "Physics", "Chemistry", "Biology", "English", "Hindi", "Accountancy", "Economics"];
   var T_AREAS = ["Lanka / BHU", "Assi / Durgakund", "Bhelupur", "Sigra", "Mahmoorganj", "Rathyatra", "Nadesar / Cantt", "Shivpur", "Pandeypur", "Sarnath", "Chitaipur / DLW", "Susuwahi / Akhari", "Ramnagar / Padao", "Godowlia / Chowk", "Lahartara", "Sundarpur"];
-  var T_MODE = ["Home 1-on-1", "Small group", "Online"];
+  var T_MODE = ["Home 1-on-1", "Home 1-on-1 + Online", "Small group", "Online only", "Home, Group and Online (all)"];
   var T_DAYS = ["Mon–Sat", "All 7 days", "Weekends only"];
-  var T_TIME = ["Morning", "Afternoon", "Evening"];
 
   function E(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function list(v) { return String(v || "").split(/\s*,\s*/).filter(Boolean); }
-  function has(v, x) { return list(v).some(function (p) { return p.toLowerCase() === x.toLowerCase(); }); }
-  function toggle(inp, x) {
-    var a = list(inp.value);
-    if (has(inp.value, x)) a = a.filter(function (p) { return p.toLowerCase() !== x.toLowerCase(); }); else a.push(x);
-    inp.value = a.join(", ");
-    try { inp.dispatchEvent(new Event("input", { bubbles: true })); } catch (e) {}
-  }
-  function chips(arr, inp, act) {
-    return arr.map(function (x) { var on = inp && has(inp.value, x); return '<button type="button" class="chip' + (on ? " on" : "") + '" data-tsa="' + act + '" data-v="' + E(x) + '">' + (on ? "✓ " : "+ ") + E(x) + "</button>"; }).join("");
+  function uniq(a) { var o = [], s = {}; a.forEach(function (x) { var k = String(x).toLowerCase(); if (x && !s[k]) { s[k] = 1; o.push(x); } }); return o; }
+  function has(arr, x) { return arr.some(function (p) { return p.toLowerCase() === String(x).toLowerCase(); }); }
+
+  if (!document.getElementById("tsp-css")) {
+    var st = document.createElement("style"); st.id = "tsp-css";
+    st.textContent =
+      ".tsp-wrap{position:relative}" +
+      ".tsp-drop{display:none;position:absolute;left:0;right:0;top:100%;margin-top:2px;background:#fff;border:1.5px solid #1d4ed8;border-radius:12px;max-height:220px;overflow-y:auto;z-index:70;box-shadow:0 10px 24px rgba(15,23,42,.18);-webkit-overflow-scrolling:touch}" +
+      ".tsp-drop.open{display:block}" +
+      ".tsp-opt{padding:11px 14px;font-size:14px;color:#0f172a;border-bottom:1px solid #f1f5f9;cursor:pointer}" +
+      ".tsp-opt:last-child{border-bottom:0}.tsp-opt:active,.tsp-opt:hover{background:#eff6ff}" +
+      ".tsp-opt small{color:#64748b;font-size:11px;margin-left:6px}" +
+      ".tsp-hint{padding:9px 14px;font-size:12.5px;color:#64748b;background:#f8fafc}" +
+      ".tsp-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}" +
+      ".tsp-tag{display:inline-flex;align-items:center;gap:6px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;border-radius:999px;padding:4px 6px 4px 11px;font-size:13px;font-weight:600}" +
+      ".tsp-tag button{border:0;background:#dbeafe;color:#1e3a8a;border-radius:50%;width:20px;height:20px;line-height:18px;padding:0;font-size:13px;cursor:pointer}" +
+      ".tsp-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}" +
+      ".tsp-pair label{display:block;font-size:12.5px;font-weight:600;color:#475569;margin-bottom:3px}" +
+      "@media(max-width:380px){.tsp-pair{grid-template-columns:1fr}}";
+    document.head.appendChild(st);
   }
 
   window.alennSmartTutor = function (cfg) {
@@ -3387,36 +3396,87 @@ details.faq-fold>summary:focus-visible{outline:3px solid #2563eb;outline-offset:
     form.setAttribute("data-ts", "1"); form.setAttribute("data-sf", "1");
     var P = cfg.form + "-ts-";
     var cls = $("classes"), sub = $("subjects"), slots = $("slots");
-    var pick = { areas: [], mode: [], days: [], time: [] };
-    function box(after, id, label) {
-      var d = document.createElement("div"); d.className = "ts-box";
-      d.innerHTML = (label ? '<span class="sf-lbl">' + label + "</span>" : "") + '<div id="' + P + id + '" class="chip-wrap"></div>';
-      after.parentNode.insertBefore(d, after.nextSibling); return d;
+    var pick = { areas: [], mode: "", days: "" };
+    var pickers = [];
+
+    function localities() {
+      var base = [];
+      try { if (typeof LOCALITIES !== "undefined" && LOCALITIES.length) base = LOCALITIES.slice(); } catch (e) {}
+      return uniq(T_AREAS.concat(base.sort(function (a, b) { return a.localeCompare(b); })));
     }
-    if (cls) box(cls, "cls", "Tap the classes you teach (you can choose more than one):");
-    if (sub) box(sub, "sub", "Tap the subjects you teach:");
-    if (slots && cfg.slotChips) {
-      var d = document.createElement("div"); d.className = "ts-box";
-      d.innerHTML = '<span class="sf-lbl">Areas you can travel to (tap all that apply):</span><div id="' + P + 'areas" class="chip-wrap"></div>' +
-        '<span class="sf-lbl">Teaching mode:</span><div id="' + P + 'mode" class="chip-wrap"></div>' +
-        '<span class="sf-lbl">Days:</span><div id="' + P + 'days" class="chip-wrap"></div>';
-      slots.parentNode.insertBefore(d, slots);
+    function subjOptions() {
+      var first = [];
+      if (cls) list(cls.value).forEach(function (c) { (T_SUBJ[c] || []).forEach(function (x) { first.push(x); }); });
+      var all = [];
+      T_CLASSES.forEach(function (c) { (T_SUBJ[c] || []).forEach(function (x) { all.push(x); }); });
+      return uniq(first.concat(cfg.subjDefault || [], all, T_SUBJ_MORE, T_DEFAULT));
     }
-    if (cfg.docsNote) {
-      var sb = form.querySelector("[type=submit]");
-      if (sb) { var n = document.createElement("div"); n.className = "ts-docs"; n.innerHTML = cfg.docsNote; sb.parentNode.insertBefore(n, sb); }
+
+    // One reusable "type → suggestions → tap → tag" picker.
+    // opts: {input, tagsHost, getList(), setList(arr), options(), hint, text (true = the real input holds the comma list)}
+    function makePicker(o) {
+      var inp = o.input;
+      var wrap = document.createElement("div"); wrap.className = "tsp-wrap";
+      inp.parentNode.insertBefore(wrap, inp); wrap.appendChild(inp);
+      var drop = document.createElement("div"); drop.className = "tsp-drop"; wrap.appendChild(drop);
+      var tags = document.createElement("div"); tags.className = "tsp-tags"; wrap.parentNode.insertBefore(tags, wrap.nextSibling);
+      inp.setAttribute("autocomplete", "off"); inp.setAttribute("autocapitalize", "words");
+      if (o.placeholder) inp.placeholder = o.placeholder;
+      function token() { var v = String(inp.value || ""); return o.text ? v.slice(v.lastIndexOf(",") + 1).trim() : v.trim(); }
+      function renderTags() {
+        var a = o.getList();
+        tags.innerHTML = a.map(function (x, i) { return '<span class="tsp-tag">' + E(x) + '<button type="button" data-i="' + i + '" aria-label="Remove ' + E(x) + '">✕</button></span>'; }).join("");
+      }
+      function show() {
+        var t = token().toLowerCase(), chosen = o.getList();
+        var opts = o.options().filter(function (x) { return !has(chosen, x) && (!t || x.toLowerCase().indexOf(t) > -1); });
+        if (t) { var r0 = [], r1 = []; opts.forEach(function (x) { var l = x.toLowerCase(); (l.indexOf(t) === 0 || l.indexOf(" " + t) > -1 ? r0 : r1).push(x); }); opts = r0.concat(r1); }
+        var typed = token();
+        var h = "";
+        if (!opts.length) h += '<div class="tsp-hint">' + (typed ? "No match. Tap below to add “" + E(typed) + "” as you wrote it." : "All options chosen.") + "</div>";
+        h += opts.map(function (x) { return '<div class="tsp-opt" data-v="' + E(x) + '">' + E(x) + "</div>"; }).join("");
+        if (typed && !opts.some(function (x) { return x.toLowerCase() === typed.toLowerCase(); }) && !has(chosen, typed)) h += '<div class="tsp-opt" data-v="' + E(typed) + '">➕ Add “' + E(typed) + "”</div>";
+        drop.innerHTML = h || '<div class="tsp-hint">' + E(o.hint || "Type to search") + "</div>";
+        drop.classList.add("open");
+      }
+      function hide() { drop.classList.remove("open"); }
+      function add(v) {
+        v = String(v).replace(/[|<>]/g, " ").trim().slice(0, 80); if (!v) return;
+        var a = o.getList(); if (!has(a, v)) a.push(v);
+        o.setList(a); if (!o.text) inp.value = ""; renderTags();
+        show();
+      }
+      function normalize() { if (o.text) { var a = uniq(list(inp.value)); var nv = a.join(", "); if (inp.value !== nv) { inp.value = nv; try { inp.dispatchEvent(new Event("input", { bubbles: true })); } catch (e) {} } } renderTags(); }
+      drop.addEventListener("mousedown", function (e) { e.preventDefault(); });
+      drop.addEventListener("click", function (e) {
+        var el = e.target.closest(".tsp-opt"); if (!el) return;
+        var v = el.getAttribute("data-v");
+        if (o.text) { var a = list(inp.value); var t = token(); if (t && a.length && a[a.length - 1].toLowerCase() === t.toLowerCase()) a.pop(); if (!has(a, v)) a.push(v); inp.value = a.join(", ") + ", "; try { inp.dispatchEvent(new Event("input", { bubbles: true })); } catch (er) {} renderTags(); show(); }
+        else add(v);
+      });
+      tags.addEventListener("click", function (e) {
+        var b = e.target.closest("button[data-i]"); if (!b) return;
+        var a = o.getList(); a.splice(+b.getAttribute("data-i"), 1); o.setList(a); renderTags();
+        if (o.text) { try { inp.dispatchEvent(new Event("input", { bubbles: true })); } catch (er) {} }
+      });
+      inp.addEventListener("focus", show);
+      inp.addEventListener("input", function () { show(); if (!o.text) return; });
+      inp.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") { var t = token(); if (t) { e.preventDefault(); var first = drop.querySelector(".tsp-opt"); if (first) first.click(); else add(t); } }
+      });
+      inp.addEventListener("blur", function () { setTimeout(function () { hide(); normalize(); }, 180); });
+      var api = { renderTags: renderTags, normalize: normalize, reset: function () { if (!o.text) inp.value = ""; renderTags(); hide(); } };
+      pickers.push(api); renderTags(); return api;
     }
-    function subjList() {
-      var out = [];
-      T_CLASSES.forEach(function (c) { if (cls && has(cls.value, c)) (T_SUBJ[c] || []).forEach(function (x) { if (out.indexOf(x) === -1) out.push(x); }); });
-      return out.length ? out : (cfg.subjDefault || T_DEFAULT);
-    }
+
+    if (cls) makePicker({ input: cls, text: true, options: function () { return T_CLASSES.slice(); }, getList: function () { return list(cls.value); }, setList: function () {}, placeholder: "Type to search, e.g. 11, NEET, Class 9–10", hint: "Type to search" });
+    if (sub) makePicker({ input: sub, text: true, options: subjOptions, getList: function () { return list(sub.value); }, setList: function () {}, placeholder: "Type to search, e.g. phy, maths, Hindi", hint: "Type to search" });
+
     function slotLine() {
       var p = [];
       if (pick.areas.length) p.push("Areas: " + pick.areas.join(", "));
-      if (pick.mode.length) p.push("Mode: " + pick.mode.join(", "));
-      if (pick.days.length) p.push("Days: " + pick.days.join(", "));
-      if (pick.time.length) p.push("Time: " + pick.time.join(", "));
+      if (pick.mode) p.push("Mode: " + pick.mode);
+      if (pick.days) p.push("Days: " + pick.days);
       return p.length ? "✔ " + p.join(" | ") : "";
     }
     function writeSlots() {
@@ -3428,28 +3488,33 @@ details.faq-fold>summary:focus-visible{outline:3px solid #2563eb;outline-offset:
       slots.value = l ? l + (own ? "\n" + own : "") : own;
       try { slots.dispatchEvent(new Event("input", { bubbles: true })); } catch (e) {}
     }
-    function render() {
-      var c = document.getElementById(P + "cls"); if (c && cls) c.innerHTML = chips(cfg.classList || T_CLASSES, cls, "cls");
-      var s = document.getElementById(P + "sub"); if (s && sub) s.innerHTML = chips(cls ? subjList() : (cfg.subjDefault || T_DEFAULT), sub, "sub");
-      ["areas", "mode", "days", "time"].forEach(function (k) {
-        var e = document.getElementById(P + k); if (!e) return;
-        var arr = { areas: T_AREAS, mode: T_MODE, days: T_DAYS, time: T_TIME }[k];
-        e.innerHTML = arr.map(function (x) { var on = pick[k].indexOf(x) > -1; return '<button type="button" class="chip' + (on ? " on" : "") + '" data-tsa="' + k + '" data-v="' + E(x) + '">' + (on ? "✓ " : "") + E(x) + "</button>"; }).join("");
-      });
+
+    var modeSel, daysSel;
+    if (slots && cfg.slotChips) {
+      var d = document.createElement("div"); d.className = "ts-box";
+      d.innerHTML =
+        '<label class="sf-lbl" style="display:block;font-size:13px;font-weight:700;color:#334155;margin:2px 0 4px">Other areas you can travel to <span style="font-weight:400;color:#64748b">(optional — search and tap, add as many as you like)</span></label>' +
+        '<input id="' + P + 'areas" class="input" type="text" aria-label="Other areas you can travel to">' +
+        '<div class="tsp-pair"><div><label for="' + P + 'mode">Teaching mode</label><select id="' + P + 'mode" class="input"><option value="">Select…</option>' + T_MODE.map(function (x) { return "<option>" + E(x) + "</option>"; }).join("") + '</select></div>' +
+        '<div><label for="' + P + 'days">Days available</label><select id="' + P + 'days" class="input"><option value="">Select…</option>' + T_DAYS.map(function (x) { return "<option>" + E(x) + "</option>"; }).join("") + "</select></div></div>";
+      var fld = slots.closest(".field") || slots; fld.parentNode.insertBefore(d, fld);
+      var ai = document.getElementById(P + "areas");
+      makePicker({ input: ai, text: false, options: localities, getList: function () { return pick.areas.slice(); }, setList: function (a) { pick.areas = a; writeSlots(); }, placeholder: "🔍 Type an area, e.g. Lan, Sigra, Bhel…", hint: "Type an area name" });
+      modeSel = document.getElementById(P + "mode"); daysSel = document.getElementById(P + "days");
+      modeSel.addEventListener("change", function () { pick.mode = modeSel.value; writeSlots(); });
+      daysSel.addEventListener("change", function () { pick.days = daysSel.value; writeSlots(); });
+      slots.rows = 2;
+      slots.placeholder = "Your choices above appear here automatically. You can add any extra note, e.g. “Evening only, can also take 2 students together”.";
+      var lab = form.querySelector('label[for="' + slots.id + '"]');
+      if (lab) lab.innerHTML = 'Your teaching preferences <span class="req">*</span> <small style="font-weight:400;color:var(--muted);">(filled from your choices above — add a note if you like)</small>';
     }
-    form.addEventListener("click", function (e) {
-      var b = e.target.closest && e.target.closest("[data-tsa]"); if (!b || !form.contains(b)) return;
-      e.preventDefault();
-      var a = b.getAttribute("data-tsa"), v = b.getAttribute("data-v");
-      if (a === "cls") toggle(cls, v);
-      else if (a === "sub") toggle(sub, v);
-      else { var arr = pick[a], i = arr.indexOf(v); if (i > -1) arr.splice(i, 1); else arr.push(v); writeSlots(); }
-      render();
-    });
-    if (cls) cls.addEventListener("input", render);
-    if (sub) sub.addEventListener("input", function () { var s = document.getElementById(P + "sub"); if (s) s.innerHTML = chips(cls ? subjList() : (cfg.subjDefault || T_DEFAULT), sub, "sub"); });
-    form.addEventListener("reset", function () { setTimeout(function () { pick = { areas: [], mode: [], days: [], time: [] }; render(); }, 0); });
-    render();
+
+    if (cfg.docsNote) {
+      var sb = form.querySelector("[type=submit]");
+      if (sb) { var n = document.createElement("div"); n.className = "ts-docs"; n.innerHTML = cfg.docsNote; sb.parentNode.insertBefore(n, sb); }
+    }
+    form.addEventListener("submit", function () { pickers.forEach(function (p) { p.normalize(); }); }, true);
+    form.addEventListener("reset", function () { setTimeout(function () { pick = { areas: [], mode: "", days: "" }; if (modeSel) modeSel.value = ""; if (daysSel) daysSel.value = ""; pickers.forEach(function (p) { p.reset(); }); }, 0); });
   };
 })();
 
