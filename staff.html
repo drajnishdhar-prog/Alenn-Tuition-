@@ -4395,7 +4395,12 @@ function cleanWaPhone(phone) {
 const digits = String(phone || "").replace(/\D/g, "");
 return digits.length >= 10 ? digits.slice(-10) : "";
 }
+// 17 Dec 2026: WhatsApp messages show dates as DD-MM-YYYY (day first). Links are left untouched.
+function waDmy(text) {
+return String(text == null ? "" : text).split(/(\s+)/).map(tok => (/^https?:\/\//i.test(tok) || /[=\/]\d{4}-\d{2}-\d{2}/.test(tok)) ? tok : tok.replace(/\b(20\d{2})-(\d{2})-(\d{2})\b/g, "$3-$2-$1")).join("");
+}
 function buildWaUrl(phone, prefillMsg) {
+if (prefillMsg) prefillMsg = waDmy(prefillMsg);
 const intlD = (typeof intlPhoneDigits === "function") ? intlPhoneDigits(phone) : "";
 if (intlD) return `https://wa.me/${intlD}` + (prefillMsg ? `?text=${encodeURIComponent(prefillMsg)}` : "");
 const clean = cleanWaPhone(phone);
@@ -8010,7 +8015,7 @@ const r = await policyAdminRaw_({ op: "previewWhatsApp" });
 if (!r || r.status !== "ok") { toast("⚠ " + ((r && r.message) || "Could not make the preview.")); return; }
 const waTexts = r.messages.map(m => m.text);
 // 14 Dec 2026: each button opens that coordinator's own WhatsApp chat (number from the staff phone list); without a number it falls back to the old "choose contact" way.
-const waUrls = r.messages.map(m => { let u = ""; try { u = buildWaUrl((getStaffPhones() || {})[m.name] || "", m.text) || ""; } catch (e) {} return u || ("https://wa.me/?text=" + encodeURIComponent(m.text)); });
+const waUrls = r.messages.map(m => { let u = ""; try { u = buildWaUrl((getStaffPhones() || {})[m.name] || "", m.text) || ""; } catch (e) {} return u || ("https://wa.me/?text=" + encodeURIComponent(waDmy(m.text))); });
 const waCss = 'body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;background:#f1f5f9;color:#0f172a;margin:0;padding:14px;font-size:17px;line-height:1.55}.wrap{max-width:720px;margin:0 auto}h2{font-size:21px;margin:0 0 10px}.note{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px;font-size:15.5px;margin-bottom:14px}.card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:14px;margin-bottom:14px}.card h3{font-size:18px;margin:0 0 6px}.warn{color:#b45309;font-size:14px;font-weight:600}pre{white-space:pre-wrap;word-break:break-word;background:#dcf8c6;padding:14px;border-radius:12px;font:inherit;font-size:17px;margin:10px 0;border:1px solid #bbe5a0}.row{display:flex;gap:10px;flex-wrap:wrap}button{flex:1;min-width:140px;border:0;border-radius:12px;padding:13px 14px;font-size:16px;font-weight:700;text-align:center;cursor:pointer;font-family:inherit}.cp{background:#1d4ed8;color:#fff}.wa{background:#15803d;color:#fff}.all{background:#0f172a;color:#fff;width:100%;margin-bottom:14px}#ok{color:#15803d;font-weight:700;margin:6px 0 12px;min-height:20px}';
 const waScript = 'var T=' + JSON.stringify(waTexts).replace(/</g, "\\u003c") + ';var U=' + JSON.stringify(waUrls).replace(/</g, "\\u003c") + ';function cp(t){var ok=document.getElementById("ok");function done(){ok.textContent="\\u2705 Copied. Paste it in WhatsApp."}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fb(t,done)})}else{fb(t,done)}}function fb(t,done){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");done()}catch(e){}document.body.removeChild(a)}function one(i){cp(T[i])}function allMsgs(){cp(T.join("\\n\\n----------\\n\\n"))}function wa(i){window.open(U[i],"_blank")}';
 const waHtml = (`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WhatsApp preview</title><style>${waCss}</style></head><body><div class="wrap"><h2>WhatsApp preview — ${esc(policyMonthName_(r.month))}</h2><div class="note">Nothing has been sent. Sending is <b>${r.on ? "ON" : "OFF"}</b>${r.sentAlready ? " (already sent for this month)" : ""}. When it is on, these go out when you close the month.<br>You can also copy a message, or send it yourself on WhatsApp, using the buttons.</div><div id="ok"></div>${r.messages.length > 1 ? '<button class="all" onclick="allMsgs()">📋 Copy all messages</button>' : ""}${r.messages.map((m, i) => `<div class="card"><h3>${esc(m.name)}</h3>${m.hasNumber ? "" : '<div class="warn">No WhatsApp number on file</div>'}<pre>${esc(m.text)}</pre><div class="row"><button class="cp" onclick="one(${i})">📋 Copy message</button><button class="wa" onclick="wa(${i})">💬 Send on WhatsApp</button></div></div>`).join("")}</div><script>${waScript}<\/script></body></html>`);
@@ -9482,7 +9487,7 @@ const tut = resolveAssignedTutor(l);
 const tutPhone = tut ? cleanWaPhone(tut.phone) : "";
 const staffName = l.assignedStaff || "Coordinator";
 const commStr = cm.commAmt ? `₹${cm.commAmt} (50% of ₹${l.monthlyFee})` : "50% of 1st month's fee";
-const staffWaMsg = encodeURIComponent(`Reminder for ${staffName} (Alenn Tuition Bureau): First month is completing on ${cm.dueDate || "soon"} for ${l.name} (${l.area}, ${l.subjects}). Tutor: ${l.assignedTutor || "Assigned Tutor"}. Please coordinate with the tutor and parents to collect our ${commStr} commission.`);
+const staffWaMsg = encodeURIComponent(waDmy(`Reminder for ${staffName} (Alenn Tuition Bureau): First month is completing on ${cm.dueDate || "soon"} for ${l.name} (${l.area}, ${l.subjects}). Tutor: ${l.assignedTutor || "Assigned Tutor"}. Please coordinate with the tutor and parents to collect our ${commStr} commission.`));
 return `
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;">
