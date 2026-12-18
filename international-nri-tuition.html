@@ -2688,25 +2688,28 @@ details.faq-fold>summary:focus-visible{outline:3px solid #2563eb;outline-offset:
         if (t) { var r0 = [], r1 = []; opts.forEach(function (x) { var l = x.toLowerCase(); (l.indexOf(t) === 0 || l.indexOf(" " + t) > -1 ? r0 : r1).push(x); }); opts = r0.concat(r1); }
         var typed = token();
         var h = "";
-        if (!opts.length) h += '<div class="tsp-hint">' + (typed ? "No match. Tap below to add “" + E(typed) + "” as you wrote it." : "All options chosen.") + "</div>";
         h += opts.map(function (x) { return '<div class="tsp-opt" data-v="' + E(x) + '">' + E(x) + "</div>"; }).join("");
         if (typed && !opts.some(function (x) { return x.toLowerCase() === typed.toLowerCase(); }) && !has(chosen, typed)) h += '<div class="tsp-opt" data-v="' + E(typed) + '">➕ Add “' + E(typed) + "”</div>";
-        drop.innerHTML = h || '<div class="tsp-hint">' + E(o.hint || "Type to search") + "</div>";
+        if (!h) { hide(); return; } // nothing to offer: never leave an empty box or a "no match" note floating over the fields below
+        drop.innerHTML = h;
         drop.classList.add("open");
       }
       function hide() { drop.classList.remove("open"); }
+      var quiet = false;
+      // on a phone, close the keyboard after a pick so the next fields are never covered
+      function closeKeys() { try { if (window.matchMedia && window.matchMedia("(pointer:coarse)").matches) inp.blur(); } catch (e) {} }
       function add(v) {
         v = String(v).replace(/[|<>]/g, " ").trim().slice(0, 80); if (!v) return;
         var a = o.getList(); if (!has(a, v)) a.push(v);
         o.setList(a); if (!o.text) inp.value = ""; renderTags();
-        show();
+        hide(); closeKeys();
       }
       function normalize() { if (o.text) { var a = uniq(list(inp.value)); var nv = a.join(", "); if (inp.value !== nv) { inp.value = nv; try { inp.dispatchEvent(new Event("input", { bubbles: true })); } catch (e) {} } } renderTags(); }
       drop.addEventListener("mousedown", function (e) { e.preventDefault(); });
       drop.addEventListener("click", function (e) {
         var el = e.target.closest(".tsp-opt"); if (!el) return;
         var v = el.getAttribute("data-v");
-        if (o.text) { var a = list(inp.value); var t = token(); if (t && a.length && a[a.length - 1].toLowerCase() === t.toLowerCase()) a.pop(); if (!has(a, v)) a.push(v); inp.value = a.join(", ") + ", "; try { inp.dispatchEvent(new Event("input", { bubbles: true })); } catch (er) {} renderTags(); show(); }
+        if (o.text) { var a = list(inp.value); var t = token(); if (t && a.length && a[a.length - 1].toLowerCase() === t.toLowerCase()) a.pop(); if (!has(a, v)) a.push(v); inp.value = a.join(", ") + ", "; quiet = true; try { inp.dispatchEvent(new Event("input", { bubbles: true })); } catch (er) {} quiet = false; renderTags(); hide(); closeKeys(); }
         else add(v);
       });
       tags.addEventListener("click", function (e) {
@@ -2715,7 +2718,9 @@ details.faq-fold>summary:focus-visible{outline:3px solid #2563eb;outline-offset:
         if (o.text) { try { inp.dispatchEvent(new Event("input", { bubbles: true })); } catch (er) {} }
       });
       inp.addEventListener("focus", show);
-      inp.addEventListener("input", function () { show(); if (!o.text) return; });
+      inp.addEventListener("input", function () { if (!quiet) show(); });
+      // a tap anywhere outside this box closes the list (phones do not always blur the box)
+      document.addEventListener("pointerdown", function (e) { if (!wrap.contains(e.target)) hide(); }, true);
       inp.addEventListener("keydown", function (e) {
         if (e.key === "Enter") { var t = token(); if (t) { e.preventDefault(); var first = drop.querySelector(".tsp-opt"); if (first) first.click(); else add(t); } }
       });

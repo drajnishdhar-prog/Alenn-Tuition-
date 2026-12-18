@@ -2322,6 +2322,7 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
       <div class="field">
         <label for="inqBoard">Board / Stream <span class="req">*</span></label>
         <select id="inqBoard" class="input" required aria-label="Board or Stream">
+          <option value="">Choose…</option>
           <option>CBSE</option>
           <option>NEET UG (Medical)</option>
           <option>IIT-JEE (Engineering)</option>
@@ -2337,7 +2338,7 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
       </div>
       <div class="field">
         <label for="inqSubjects">Specific Subjects Needed <span class="req">*</span></label>
-        <input id="inqSubjects" class="input" required placeholder="Tap above, or type any subject (e.g., Spoken English, Computer, Music)" aria-label="Specific Subjects Needed">
+        <input id="inqSubjects" class="input" required placeholder="Tap the subjects below, or type any subject (e.g., Spoken English, Computer, Music)" aria-label="Specific Subjects Needed">
         <div class="chip-wrap chip-scroll" id="inqSubjChips">
           <button type="button" class="chip" onclick="appendSubject('Physics')">+ Physics</button>
           <button type="button" class="chip" onclick="appendSubject('Chemistry')">+ Chemistry</button>
@@ -2440,10 +2441,19 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
       </div>
 <div class="fm-sec"><span class="n">4</span><div><b>Notes &amp; Confirmation</b><small>Anything else we should know, then confirm and submit.</small></div></div>
       <div class="field">
-        <label for="inqNotes">School Name & Additional Notes (Optional)</label>
-        <textarea id="inqNotes" class="input" rows="3" placeholder="Mention student's school (e.g., DPS, Sunbeam, CHS), target exam year, weak topics..." aria-label="School Name and Additional Notes"></textarea>
+        <label for="inqSchool">School Name <span class="fm-opt">(optional)</span></label>
+        <input id="inqSchool" class="input" maxlength="100" placeholder="e.g., DPS, Sunbeam, CHS" aria-label="School Name">
       </div>
-<label style="display:flex;align-items:flex-start;gap:10px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:10px 12px;margin:10px 0;font-size:13px;line-height:1.5;color:#14532d;cursor:pointer;text-align:left;"><input id="demoPolicyAgree" type="checkbox" required style="width:18px;height:18px;margin-top:2px;flex-shrink:0;accent-color:#16a34a;"><span>🎯 मैंने समझ लिया: पहली <b>1 क्लास फ्री</b> है; आगे जारी रखें तो वही क्लास पहली <b>पेड क्लास</b> मानी जाएगी। क्लास रद्द करनी हो तो <b>24 घंटे पहले</b> टीचर को WhatsApp करें, वरना उस क्लास की फीस लगेगी। <a href="/free-demo-policy.html" target="_blank" rel="noopener" style="color:#15803d;text-decoration:underline;white-space:nowrap;">पूरी जानकारी देखें</a><br><span style="color:#4b6b57;font-size:12px;">I understand: 1 free class only; if I continue with the tutor, that class becomes a paid class. A class cancelled less than 24 hours before is also paid. <!-- 11 Dec 2026: ticking = agreeing to the full policy --><br><b>टिक करके मैं पूरी पॉलिसी (फीस, टीचर बदलना, सीधा सौदा) से सहमत हूँ। Ticking this box means I agree to the full policy.</b></span></span></label>
+      <div class="field">
+        <label for="inqNotes">Additional Notes (Optional)</label>
+        <textarea id="inqNotes" class="input" rows="3" placeholder="Target exam year, weak topics, anything else we should know..." aria-label="Additional Notes"></textarea>
+      </div>
+<label id="demoPolicyBox" style="display:flex;align-items:flex-start;gap:10px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:10px 12px;margin:10px 0;font-size:13px;line-height:1.5;color:#1e293b;cursor:pointer;text-align:left;"><input id="demoPolicyAgree" type="checkbox" required style="width:18px;height:18px;margin-top:2px;flex-shrink:0;accent-color:#16a34a;"><span><b>🎯 मैंने समझ लिया / I understand:</b>
+<span style="display:block;margin-top:3px;">• पहली <b>1 क्लास फ्री</b> है · The first class is <b>free</b>.</span>
+<span style="display:block;">• आगे जारी रखें, तभी पेड क्लास शुरू; वही क्लास पहली <b>पेड क्लास</b> मानी जाएगी · Paid classes start only if you continue; that class counts as the first paid class.</span>
+<span style="display:block;">• क्लास रद्द/बदलनी हो तो <b>24 घंटे पहले</b> टीचर को WhatsApp करें, वरना उस क्लास की फीस लगेगी · Cancel or reschedule <b>24 hours before</b>, or that class is charged.</span>
+<!-- 11 Dec 2026: ticking = agreeing to the full policy -->
+<span style="display:block;margin-top:4px;color:#475569;font-size:12px;"><b>टिक करके मैं पूरी पॉलिसी (फीस, टीचर बदलना, सीधा सौदा) से सहमत हूँ। Ticking this box means I agree to the full policy.</b> <a href="/free-demo-policy.html" target="_blank" rel="noopener" style="color:#1d4ed8;text-decoration:underline;white-space:nowrap;">पूरी जानकारी देखें / View Full Policy</a></span></span></label>
       <button id="inqSubmitBtn" type="submit" class="btn btn-primary">🚀 Submit Tutor Inquiry (Free Demo)</button>
       <p class="fm-note">🔒 Your details are shared only with our Varanasi coordinator and your matched tutor.</p>
     </form>
@@ -2658,7 +2668,14 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
       <label class="agree-row" for="tutAgreePolicy">
         <input id="tutAgreePolicy" type="checkbox" required />
         <span>
-          I have read and agree to Alenn Tuition Bureau's Tutor Terms & Conditions: <b>₹400 strictly non-refundable registration fee</b> (1-year validity starting from payment date), <b>₹400 non-refundable annual renewal charge</b>, <b>50% first-month tuition commission</b>, and <b>immediate service termination without refund upon 3 consecutive demo rejections</b>, and the <b>anti-bypass rule</b> (a direct deal with a parent met through the bureau means paying the bureau its full commission and getting no further leads). <b>Ticking this box means I agree to all the Tutor Terms.</b> <span class="req">*</span>
+          I have read and agree to Alenn Tuition Bureau's <b>Tutor Terms &amp; Conditions</b> given above.
+        </span>
+      </label>
+
+      <label class="agree-row" for="tutWaConsent" style="margin-top:6px;">
+        <input id="tutWaConsent" type="checkbox" />
+        <span>
+          <b>(Optional)</b> I agree to receive new tuition details on WhatsApp from Alenn Tuition Bureau. I can reply STOP anytime.
         </span>
       </label>
 
@@ -2668,7 +2685,11 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
       <div style="background:#fffbeb;border:1.5px solid #fcd34d;border-radius:16px;padding:14px;">
         <span class="badge b-amber">⚠ NEXT STEPS AFTER SUBMIT</span>
         <span id="mailSyncBadge" class="badge b-blue" style="margin-left:6px;">⚡ 2/13 fields ready</span>
-        <p style="font-size:12.5px;color:#78350f;margin-top:8px;">Right after clicking Submit, a dedicated completion page will open with your <b>₹400 Payment Link (PhonePe / Razorpay / UPI QR)</b> and <b>Pre-Filled Document Verification Email</b> (Aadhaar, Selfie, Marksheets & Varanasi Address Proof to <b>hometuition34@gmail.com</b>).</p>
+        <ol style="font-size:12.5px;color:#78350f;margin:10px 0 0 18px;padding:0;line-height:1.65;">
+          <li><b>Pay the ₹400 registration.</b> The payment page opens right after you submit (PhonePe / Razorpay / UPI QR).</li>
+          <li><b>Email your 4 documents</b> to <b>hometuition34@gmail.com</b>: Aadhaar (front &amp; back), a recent selfie, marksheets and a Varanasi address proof. A pre-filled email button is ready for you.</li>
+          <li><b>Get verified.</b> Once your payment and documents reach us, we verify them and mark your profile <b>✅ Verified</b>.</li>
+        </ol>
       </div>
     </form>
   </section>
@@ -4493,6 +4514,7 @@ paidDate: "",
 validUntil: "",
 ...v,
 policyAccepted: "Yes (₹400 Non-Refundable Reg/Renew + 50% 1st Month Comm + 3-Rejection Termination)",
+waConsent: (document.getElementById("tutWaConsent") && document.getElementById("tutWaConsent").checked) ? "Yes" : "",
 payment: "Unpaid",
 docStatus: "Pending",
 docCount: 0,
@@ -7991,6 +8013,15 @@ function payChooser_() {
 [data-sf] .sf-goals{margin:2px 0 8px}
 [data-sf] .sf-est{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px;padding:8px 11px;font-size:12.5px;line-height:1.5;color:#064e3b;margin:6px 0 4px}
 [data-sf] .sf-est small{color:#047857}
+[data-sf] .sf-feeline{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px;padding:9px 11px;font-size:13px;line-height:1.55;color:#064e3b}
+[data-sf] .sf-feeline small{color:#047857}
+[data-sf] .sf-feeline .sf-feenote{display:block;margin-top:3px}
+[data-sf] .sf-unit{display:inline-flex;margin-left:8px;border:1px solid #6ee7b7;border-radius:999px;overflow:hidden;vertical-align:middle}
+[data-sf] .sf-unit button{border:0;background:#fff;color:#047857;font:700 11.5px inherit;font-family:inherit;padding:3px 9px;cursor:pointer}
+[data-sf] .sf-unit button.on{background:#047857;color:#fff}
+[data-sf] .sf-linkbtn{border:0;background:none;color:#1d4ed8;font:600 12px inherit;font-family:inherit;text-decoration:underline;cursor:pointer;padding:2px 0}
+[data-sf] .sf-badges{display:flex;flex-wrap:wrap;gap:6px}
+[data-sf] .sf-badges span{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;color:#047857}
 [data-sf] .sf-est .chip{margin-top:6px}
 .cx-card{position:relative;display:flex!important;align-items:flex-start!important;gap:11px!important;background:linear-gradient(180deg,#ffffff,#f8fafc)!important;border:1.5px solid #cbd5e1!important;border-radius:14px!important;padding:12px 13px!important;box-shadow:0 2px 10px rgba(15,23,42,.06)!important;cursor:pointer;transition:border-color .2s,box-shadow .2s,background .2s;color:#0f172a!important;line-height:1.55!important}
 .cx-card input[type=checkbox]{width:22px!important;height:22px!important;min-width:22px;margin:1px 0 0!important;accent-color:#16a34a;cursor:pointer;flex-shrink:0}
@@ -8064,6 +8095,10 @@ function payChooser_() {
   var KID2 = ["Nursery", "LKG", "UKG"].concat([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(function (n) { return "Class " + n; })).concat(["Dropper (NEET / JEE)"]);
   var HOURS = ["1 hour", "1.5 hours", "2 hours"];
   var DAYS = ["2 days / week", "3 days / week", "4 days / week", "5 days / week", "6 days / week"];
+  var MON = { pre: [2000, 2500], c15: [2000, 3500], c68: [3000, 5000], c910: [4500, 6500], c1112: [5000, 8000], nj: [8000, 12000], nios: [4500, 6500], entr: [4500, 8000], oly: [3000, 6500], coll: [5000, 8000] };
+  var MONOF = { pre: "pre", c15: "c15", c68: "c68", c910: "c910", c1112: "c1112", pcm: "c1112", pcb: "c1112", com: "c1112", arts: "c1112", coll: "coll", neet: "nj", jee: "nj", crash: "nj", nios: "nios", entr: "entr", oly: "oly" };
+  var HF = { "1 hour": 1, "1.5 hours": 1.4, "2 hours": 1.77 };
+  /* 18 Dec 2026 fee rule (Director): base = the site's monthly range at 5–6 days/week, 1 hour/day, Home tuition. Fewer days = proportionally lower (days/5); 1.5 hours x1.4; 2 hours x1.77; Hybrid x0.8, Online x0.6, Small Group x0.5. Final fee is always fixed on the call. */
   var START = { morning: ["6 AM", "7 AM", "8 AM", "9 AM", "10 AM"], afternoon: ["1 PM", "2 PM", "3 PM"], evening: ["4 PM", "5 PM", "6 PM", "7 PM"], any: ["Morning", "Afternoon", "4 PM", "5 PM", "6 PM", "7 PM"] };
   var HOW = ["Together (same time)", "Separately (one after another)"];
 
@@ -8176,8 +8211,60 @@ function payChooser_() {
       renderFeeChips();
     }
     // Fee as tap buttons: Monthly and Per class (about 1 hour), plus Discuss on Call. The select stays (hidden) and keeps the value.
+    function modeFactor() { var t = String((($("mode") || {}).value) || ""); if (/group/i.test(t)) return 0.5; if (/hybrid/i.test(t)) return 0.8; if (/online/i.test(t)) return 0.6; return 1; }
+    function modeName() { var t = String((($("mode") || {}).value) || ""); return /group/i.test(t) ? "Small Group" : /hybrid/i.test(t) ? "Hybrid" : /online/i.test(t) ? "Online" : "Home"; }
+    function setBudget(want) {
+      var b = $("budget"); if (!b) return;
+      [].filter.call(b.options, function (o) { return /^≈ /.test(o.value) && o.value !== want; }).forEach(function (o) { o.parentNode.removeChild(o); });
+      var has = [].some.call(b.options, function (o) { return o.value === want; });
+      if (!has) { var o = document.createElement("option"); o.textContent = want; b.appendChild(o); }
+      if (b.value !== want) b.value = want;
+      b.setAttribute("data-sf-shown", b.value);
+    }
+    // One short fee line for the chosen class only (monthly, or per class), worked out from Class + Mode + Days + Hours.
+    function renderFeeLine() {
+      var b = $("budget"); if (!b) return;
+      var box = el("fees");
+      if (!box) { box = document.createElement("div"); box.id = P + "fees"; box.className = "sf-fees sf-feeline-box"; b.parentNode.insertBefore(box, b); b.style.display = "none"; }
+      var g0 = g1(), gk = (g0 === "c1112" && st.stream) ? st.stream : g0, mk = MONOF[gk];
+      if (!mk) {
+        setBudget("Discuss on Call");
+        box.innerHTML = '<span class="sf-lbl">' + (g0 ? "Fee for this will be explained by our coordinator on the call." : "Choose the class above to see the usual fee.") + "</span>";
+        return;
+      }
+      var unit = (st.feeUnit === "class" && RATE[gk]) ? "class" : "month";
+      var d = parseInt(st.days, 10) || 0, hf = HF[st.hours] || 1, mf = modeFactor();
+      var r100 = function (x) { return Math.round(x / 100) * 100; };
+      var f = function (x) { return "₹" + x.toLocaleString("en-IN"); };
+      var lo, hi, line, want;
+      var hrs = st.hours || "1 hour";
+      if (unit === "month") {
+        var df = d ? Math.min(d, 5) / 5 : 1;
+        lo = r100(MON[mk][0] * df * hf * mf); hi = r100(MON[mk][1] * df * hf * mf);
+        var plan = (d ? d + " days a week" : "5–6 days a week") + ", " + hrs + " a day" + (mf < 1 ? ", " + modeName() : "");
+        line = f(lo) + " – " + f(hi) + " / month";
+        var plain = (mf === 1 && !d && hf === 1);
+        var fk = { pre: "pre", c15: "c15", c68: "c68", c910: "c910", c1112: "c1112", neet: "nj", jee: "nj", crash: "nj" }[gk === "pcm" || gk === "pcb" || gk === "com" || gk === "arts" ? "c1112" : gk];
+        want = (plain && fk && F[fk]) ? F[fk] : "≈ " + line + " (" + plan.replace(/ a week/, "/week").replace(/ a day/, "") + ")";
+        line = '<b>' + line + '</b> <small>(for ' + E(plan) + ")</small>";
+      } else {
+        lo = r100(RATE[gk][0] * hf * mf); hi = r100(RATE[gk][1] * hf * mf);
+        var plan2 = hrs + " class" + (mf < 1 ? ", " + modeName() : "");
+        line = f(lo) + " – " + f(hi) + " / class";
+        want = "≈ " + line + " (" + plan2 + ")";
+        line = '<b>' + line + '</b> <small>(for ' + E(plan2) + ")</small>";
+      }
+      if (st.feeCall) want = "Discuss on Call";
+      setBudget(want);
+      box.innerHTML = st.feeCall
+        ? '<div class="sf-feeline">💬 Fee: you will discuss it with our coordinator on the call. <button type="button" class="sf-linkbtn" data-sfa="fee" data-v="Show">Show the usual fee</button></div>'
+        : '<div class="sf-feeline">💰 <b>Usual fee:</b> ' + line +
+          (RATE[gk] ? '<span class="sf-unit"><button type="button" class="' + (unit === "month" ? "on" : "") + '" data-sfa="feeunit" data-v="month">Monthly</button><button type="button" class="' + (unit === "class" ? "on" : "") + '" data-sfa="feeunit" data-v="class">Per class</button></span>' : "") +
+          '<small class="sf-feenote">The final fee is fixed after talking with you.</small> <button type="button" class="sf-linkbtn" data-sfa="fee" data-v="Discuss on Call">I will discuss on call</button></div>';
+    }
     function renderFeeChips() {
       var b = $("budget"); if (!b || !cfg.feeChips) return;
+      if (cfg.feeLine) { renderFeeLine(); return; }
       var box = el("fees");
       if (!box) { box = document.createElement("div"); box.id = P + "fees"; box.className = "sf-fees"; b.parentNode.insertBefore(box, b); b.style.display = "none"; }
       var g0 = g1(), gk0 = (g0 === "c1112" && st.stream) ? st.stream : g0;
@@ -8224,7 +8311,7 @@ function payChooser_() {
     function renderTime() {
       if (!el("hours")) return;
       el("hours").innerHTML = pickHtml(HOURS, st.hours, "hours");
-      var so = startList(); if (st.start && so.indexOf(st.start) === -1) st.start = "";
+      var so = startList(); if (so.length && so.indexOf("Flexible") === -1) so = so.concat(["Flexible"]); if (st.start && so.indexOf(st.start) === -1) st.start = "";
       // start time and days show after the hours are chosen, so the form stays short
       el("startwrap").style.display = (so.length && st.hours) ? "block" : "none";
       el("dayswrap").style.display = st.hours ? "block" : "none";
@@ -8251,13 +8338,14 @@ function payChooser_() {
       var d = parseInt(st.days, 10);
       if (!r || !sj || !d || /all subjects|all commerce|all arts/i.test(sj)) return null;
       var h = parseFloat(st.hours) || 1;
-      var n = d * 4.33 * (h >= 2 ? 1.33 : 1); // classes in a month; a 2-hour sitting counts a little more
+      var n = d * 4.33 * (h >= 2 ? 1.33 : h >= 1.5 ? 1.17 : 1); // classes in a month; a 2-hour sitting counts a little more
       var lo = Math.round(r[0] * n / 100) * 100, hi = Math.round(r[1] * n / 100) * 100;
       var f = function (x) { return "₹" + x.toLocaleString("en-IN"); };
       return { text: "≈ " + f(lo) + " – " + f(hi) + " / month (estimate: " + st.days + ", " + (st.hours || "1 hour") + " / day)", lo: lo, hi: hi };
     }
     function renderEstimate() {
       var eb = el("est"); if (!eb) return;
+      if (cfg.feeLine) { eb.style.display = "none"; renderFeeLine(); return; }
       var e = estimate();
       if (!e) { eb.style.display = "none"; return; }
       eb.style.display = "block";
@@ -8271,6 +8359,7 @@ function payChooser_() {
 
     function extras() {
       var p = [];
+      var sc = $("school"); if (sc && String(sc.value || "").trim()) p.push("School: " + String(sc.value).trim());
       if (st.stream && g1() === "c1112") p.push("Stream: " + { pcm: "Science (PCM)", pcb: "Science (PCB)", com: "Commerce", arts: "Arts" }[st.stream]);
       var s2 = el("k2subj") ? el("k2subj").value.trim() : "";
       if (st.kid2 && st.k2cls) p.push("2 children: 2nd child " + st.k2cls + (s2 ? " — " + s2 : "") + (st.k2how ? " · " + st.k2how : ""));
@@ -8281,6 +8370,7 @@ function payChooser_() {
       return p.join(" | ");
     }
     form.alennSmartExtras = extras;
+    form.alennGroup = g1;
 
     // Just before the form is sent: put the extras into the normal fields, then put the boxes back.
     document.addEventListener("submit", function (e) {
@@ -8340,7 +8430,7 @@ function payChooser_() {
     if (subWrap && cfg.recap !== false) {
       var rc = document.createElement("div"); rc.id = P + "recap"; rc.className = "sf-recap"; rc.style.display = "none";
       subWrap.parentNode.insertBefore(rc, subWrap);
-      if (cfg.trust) { var tr = document.createElement("div"); tr.className = "sf-trust"; tr.textContent = cfg.trust; subWrap.parentNode.insertBefore(tr, subWrap); }
+      if (cfg.trust) { var tr = document.createElement("div"); tr.className = "sf-trust"; if (cfg.badges) { tr.className += " sf-badges"; tr.innerHTML = cfg.trust.split(/\s*·\s*/).map(function (t) { return "<span>" + E(t.replace(/^✅\s*/, "")) + "</span>"; }).join(""); } else tr.textContent = cfg.trust; subWrap.parentNode.insertBefore(tr, subWrap); }
     }
     function val(k) { var e = $(k); if (!e) return ""; if (e.tagName === "SELECT") { var o = e.options[e.selectedIndex]; return o && o.value ? (o.textContent || "").trim() : ""; } return String(e.value || "").trim(); }
     function renderRecap() {
@@ -8351,6 +8441,7 @@ function payChooser_() {
       bits.push("🎓 " + cls + (st.kid2 && st.k2cls ? " + " + st.k2cls : ""));
       var sj = val("subj"); if (sj) bits.push("📚 " + sj);
       var ar = val("area"); if (ar) bits.push("📍 " + ar);
+      if (cfg.feeLine) { var mo = val("mode"); if (mo) bits.push("🏠 " + mo.replace(/\s*\(.*\)\s*$/, "")); }
       var tm = val("timing"); var tt = [tm ? tm.replace(/\s*\(.*\)\s*$/, "") : "", st.hours, st.start ? "~" + st.start : "", st.days].filter(Boolean).join(", ");
       if (tt) bits.push("⏱ " + tt);
       var fe = val("budget"); if (fe) bits.push("💰 " + fe.replace(/\s*\(.*\)\s*$/, ""));
@@ -8376,6 +8467,8 @@ function payChooser_() {
       else if (a === "k2cls") { if (st.k2cls !== v) { st.k2cls = v; el("k2subj").value = ""; } renderKid2(); }
       else if (a === "s2") { toggleIn(el("k2subj"), v); renderKid2(); }
       else if (a === "k2how") { st.k2how = st.k2how === v ? "" : v; renderKid2(); }
+      else if (a === "feeunit") { st.feeUnit = v; renderFeeLine(); }
+      else if (a === "fee" && cfg.feeLine) { st.feeCall = (v === "Discuss on Call"); renderFeeLine(); }
       else if (a === "fee") { var bs = $("budget"); if (bs) { bs.value = v; try { bs.dispatchEvent(new Event("change", { bubbles: true })); } catch (x) {} renderFeeChips(); } }
       else if (a === "hours" || a === "start" || a === "days") { st[a] = st[a] === v ? "" : v; renderTime(); renderEstimate(); }
       else if (a === "goal") { var gi = st.goals.indexOf(v); if (gi > -1) st.goals.splice(gi, 1); else st.goals.push(v); renderGoals(); }
@@ -8411,11 +8504,12 @@ function payChooser_() {
     var nmI = $("name"); if (nmI) nmI.addEventListener("change", function () { autoKid2("name"); });
     var k2 = el("k2subj"); if (k2) k2.addEventListener("input", function () { if (st.k2cls) el("k2chips").innerHTML = chipsHtml(SUBJ[groupOfExact(st.k2cls)] || [], k2.value, "s2"); });
     var si = $("subj"); if (si && cfg.subjChips) si.addEventListener("input", function () { renderSubjects(); });
-    form.addEventListener("reset", function () { setTimeout(function () { st = { stream: "", kid2: false, k2cls: "", k2how: "", hours: "", start: "", days: "", goals: [] }; if (el("k2subj")) el("k2subj").value = ""; renderAll(); }, 0); });
+    form.addEventListener("reset", function () { setTimeout(function () { st = { stream: "", kid2: false, k2cls: "", k2how: "", hours: "", start: "", days: "", goals: [], feeUnit: "month", feeCall: false }; if (el("k2subj")) el("k2subj").value = ""; renderAll(); }, 0); });
     var lastSig = null;
     setInterval(function () {
       var sig = (($("cls") || {}).value || "") + "|" + (($("exact") || {}).value || "") + "|" + (($("timing") || {}).value || "");
       if (sig !== lastSig) { lastSig = sig; renderSubjects(); renderFees(); renderTime(); }
+      if (cfg.feeLine) { var mv = (($("mode") || {}).value || ""); if (mv !== st.modeSeen) { st.modeSeen = mv; renderFeeLine(); } }
       var bb = $("budget"); if (bb && cfg.feeChips && bb.getAttribute("data-sf-shown") !== bb.value) { bb.setAttribute("data-sf-shown", bb.value); renderFeeChips(); }
     }, 400);
     renderAll();
@@ -8467,6 +8561,9 @@ function payChooser_() {
       ".tsp-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}" +
       ".tsp-tag{display:inline-flex;align-items:center;gap:6px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;border-radius:999px;padding:4px 6px 4px 11px;font-size:13px;font-weight:600}" +
       ".tsp-tag button{border:0;background:#dbeafe;color:#1e3a8a;border-radius:50%;width:20px;height:20px;line-height:18px;padding:0;font-size:13px;cursor:pointer}" +
+      ".ts-pills{display:flex;flex-wrap:wrap;gap:6px}" +
+      ".ts-pills button{border:1.5px solid #cbd5e1;background:#fff;color:#334155;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:700;cursor:pointer}" +
+      ".ts-pills button.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff}" +
       ".tsp-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}" +
       ".tsp-pair label{display:block;font-size:12.5px;font-weight:600;color:#475569;margin-bottom:3px}" +
       "@media(max-width:380px){.tsp-pair{grid-template-columns:1fr}}";
@@ -8479,7 +8576,7 @@ function payChooser_() {
     form.setAttribute("data-ts", "1"); form.setAttribute("data-sf", "1");
     var P = cfg.form + "-ts-";
     var cls = $("classes"), sub = $("subjects"), slots = $("slots");
-    var pick = { areas: [], mode: "", days: "" };
+    var pick = { areas: [], mode: "", perweek: "", dur: "" };
     var pickers = [];
 
     function localities() {
@@ -8516,25 +8613,28 @@ function payChooser_() {
         if (t) { var r0 = [], r1 = []; opts.forEach(function (x) { var l = x.toLowerCase(); (l.indexOf(t) === 0 || l.indexOf(" " + t) > -1 ? r0 : r1).push(x); }); opts = r0.concat(r1); }
         var typed = token();
         var h = "";
-        if (!opts.length) h += '<div class="tsp-hint">' + (typed ? "No match. Tap below to add “" + E(typed) + "” as you wrote it." : "All options chosen.") + "</div>";
         h += opts.map(function (x) { return '<div class="tsp-opt" data-v="' + E(x) + '">' + E(x) + "</div>"; }).join("");
         if (typed && !opts.some(function (x) { return x.toLowerCase() === typed.toLowerCase(); }) && !has(chosen, typed)) h += '<div class="tsp-opt" data-v="' + E(typed) + '">➕ Add “' + E(typed) + "”</div>";
-        drop.innerHTML = h || '<div class="tsp-hint">' + E(o.hint || "Type to search") + "</div>";
+        if (!h) { hide(); return; } // nothing to offer: never leave an empty box or a "no match" note floating over the fields below
+        drop.innerHTML = h;
         drop.classList.add("open");
       }
       function hide() { drop.classList.remove("open"); }
+      var quiet = false;
+      // on a phone, close the keyboard after a pick so the next fields are never covered
+      function closeKeys() { try { if (window.matchMedia && window.matchMedia("(pointer:coarse)").matches) inp.blur(); } catch (e) {} }
       function add(v) {
         v = String(v).replace(/[|<>]/g, " ").trim().slice(0, 80); if (!v) return;
         var a = o.getList(); if (!has(a, v)) a.push(v);
         o.setList(a); if (!o.text) inp.value = ""; renderTags();
-        show();
+        hide(); closeKeys();
       }
       function normalize() { if (o.text) { var a = uniq(list(inp.value)); var nv = a.join(", "); if (inp.value !== nv) { inp.value = nv; try { inp.dispatchEvent(new Event("input", { bubbles: true })); } catch (e) {} } } renderTags(); }
       drop.addEventListener("mousedown", function (e) { e.preventDefault(); });
       drop.addEventListener("click", function (e) {
         var el = e.target.closest(".tsp-opt"); if (!el) return;
         var v = el.getAttribute("data-v");
-        if (o.text) { var a = list(inp.value); var t = token(); if (t && a.length && a[a.length - 1].toLowerCase() === t.toLowerCase()) a.pop(); if (!has(a, v)) a.push(v); inp.value = a.join(", ") + ", "; try { inp.dispatchEvent(new Event("input", { bubbles: true })); } catch (er) {} renderTags(); show(); }
+        if (o.text) { var a = list(inp.value); var t = token(); if (t && a.length && a[a.length - 1].toLowerCase() === t.toLowerCase()) a.pop(); if (!has(a, v)) a.push(v); inp.value = a.join(", ") + ", "; quiet = true; try { inp.dispatchEvent(new Event("input", { bubbles: true })); } catch (er) {} quiet = false; renderTags(); hide(); closeKeys(); }
         else add(v);
       });
       tags.addEventListener("click", function (e) {
@@ -8543,7 +8643,9 @@ function payChooser_() {
         if (o.text) { try { inp.dispatchEvent(new Event("input", { bubbles: true })); } catch (er) {} }
       });
       inp.addEventListener("focus", show);
-      inp.addEventListener("input", function () { show(); if (!o.text) return; });
+      inp.addEventListener("input", function () { if (!quiet) show(); });
+      // a tap anywhere outside this box closes the list (phones do not always blur the box)
+      document.addEventListener("pointerdown", function (e) { if (!wrap.contains(e.target)) hide(); }, true);
       inp.addEventListener("keydown", function (e) {
         if (e.key === "Enter") { var t = token(); if (t) { e.preventDefault(); var first = drop.querySelector(".tsp-opt"); if (first) first.click(); else add(t); } }
       });
@@ -8555,11 +8657,22 @@ function payChooser_() {
     if (cls) makePicker({ input: cls, text: true, options: function () { return T_CLASSES.slice(); }, getList: function () { return list(cls.value); }, setList: function () {}, placeholder: "Type to search, e.g. 11, NEET, Class 9–10", hint: "Type to search" });
     if (sub) makePicker({ input: sub, text: true, options: subjOptions, getList: function () { return list(sub.value); }, setList: function () {}, placeholder: "Type to search, e.g. phy, maths, Hindi", hint: "Type to search" });
 
+    var DAYS7 = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+    var pickDays = [];
+    var NOVEH = "Not needed (online only)";
+    function onlineOnly() { return /online only/i.test(pick.mode || ""); }
+    function daysText() {
+      if (!pickDays.length) return "";
+      if (pickDays.length === 7) return "All 7 days";
+      return DAYS7.filter(function (x) { return pickDays.indexOf(x) > -1; }).join(", ");
+    }
     function slotLine() {
       var p = [];
-      if (pick.areas.length) p.push("Areas: " + pick.areas.join(", "));
+      if (pick.areas.length && !onlineOnly()) p.push("Areas: " + pick.areas.join(", "));
       if (pick.mode) p.push("Mode: " + pick.mode);
-      if (pick.days) p.push("Days: " + pick.days);
+      var dt = daysText(); if (dt) p.push("Days: " + dt);
+      if (pick.perweek) p.push("Classes/week: " + pick.perweek);
+      if (pick.dur) p.push("Time/class: " + pick.dur);
       return p.length ? "✔ " + p.join(" | ") : "";
     }
     function writeSlots() {
@@ -8572,32 +8685,99 @@ function payChooser_() {
       try { slots.dispatchEvent(new Event("input", { bubbles: true })); } catch (e) {}
     }
 
-    var modeSel, daysSel;
+    var modeSel, perSel, durSel, areasWrap, vehFld, vehSel, vehPrev = "", feeSel, feeOrig = null, feeType = "";
+    function applyMode() {
+      var on = onlineOnly();
+      if (areasWrap) areasWrap.style.display = on ? "none" : "";
+      if (vehFld) vehFld.style.display = on ? "none" : "";
+      if (vehSel) {
+        var has = [].some.call(vehSel.options, function (o) { return o.value === NOVEH; });
+        if (on) {
+          if (!has) { vehPrev = vehSel.value; var op = document.createElement("option"); op.value = NOVEH; op.textContent = NOVEH; vehSel.appendChild(op); }
+          vehSel.value = NOVEH;
+        } else if (has) {
+          [].slice.call(vehSel.options).forEach(function (o) { if (o.value === NOVEH) vehSel.removeChild(o); });
+          vehSel.value = vehPrev || vehSel.options[0].value;
+        }
+        try { vehSel.dispatchEvent(new Event("change", { bubbles: true })); } catch (e) {}
+      }
+    }
+    function paintDays() {
+      [].forEach.call(form.querySelectorAll("[data-ts-day]"), function (b) {
+        var on = pickDays.indexOf(b.getAttribute("data-ts-day")) > -1;
+        b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    }
+    function paintFee() {
+      [].forEach.call(form.querySelectorAll("[data-ts-fee]"), function (b) {
+        var on = b.getAttribute("data-ts-fee") === feeType; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      if (!feeSel || !feeOrig) return;
+      var cur = feeSel.value;
+      var keep = feeOrig.filter(function (o, i) { return i === 0 || !feeType || (feeType === "month" ? /month/i.test(o[1]) : /class/i.test(o[1])); });
+      feeSel.innerHTML = keep.map(function (o) { return '<option value="' + E(o[0]) + '">' + E(o[1]) + "</option>"; }).join("");
+      var ok = keep.some(function (o) { return o[0] === cur; });
+      feeSel.value = ok ? cur : "";
+      try { feeSel.dispatchEvent(new Event("change", { bubbles: true })); } catch (e) {}
+    }
+
     if (slots && cfg.slotChips) {
+      vehSel = document.getElementById("tutVehicle"); feeSel = document.getElementById("tutFeesRange");
+      vehFld = vehSel ? (vehSel.closest(".field") || vehSel.parentNode) : null;
+      // 1) Teaching mode is asked first, above vehicle / travel, so a teacher never answers questions that do not apply
+      var mb = document.createElement("div"); mb.className = "ts-box";
+      mb.innerHTML = '<div class="field"><label for="' + P + 'mode">Teaching mode <span class="fm-opt" style="font-weight:400;color:var(--muted,#64748b)">(choose first)</span></label><select id="' + P + 'mode" class="input"><option value="">Select…</option>' + T_MODE.map(function (x) { return "<option>" + E(x) + "</option>"; }).join("") + "</select></div>";
+      var grid = vehSel ? (vehSel.closest(".grid-2") || vehFld) : null;
+      var fld = slots.closest(".field") || slots;
+      if (grid && grid.parentNode) grid.parentNode.insertBefore(mb, grid); else fld.parentNode.insertBefore(mb, fld);
+      // 2) Areas, days, classes per week and time per class, just above the notes box
       var d = document.createElement("div"); d.className = "ts-box";
       d.innerHTML =
-        '<label class="sf-lbl" style="display:block;font-size:13px;font-weight:700;color:#334155;margin:2px 0 4px">Other areas you can travel to <span style="font-weight:400;color:#64748b">(optional — search and tap, add as many as you like)</span></label>' +
-        '<input id="' + P + 'areas" class="input" type="text" aria-label="Other areas you can travel to">' +
-        '<div class="tsp-pair"><div><label for="' + P + 'mode">Teaching mode</label><select id="' + P + 'mode" class="input"><option value="">Select…</option>' + T_MODE.map(function (x) { return "<option>" + E(x) + "</option>"; }).join("") + '</select></div>' +
-        '<div><label for="' + P + 'days">Days available</label><select id="' + P + 'days" class="input"><option value="">Select…</option>' + T_DAYS.map(function (x) { return "<option>" + E(x) + "</option>"; }).join("") + "</select></div></div>";
-      var fld = slots.closest(".field") || slots; fld.parentNode.insertBefore(d, fld);
+        '<div id="' + P + 'areaswrap"><label class="sf-lbl" style="display:block;font-size:13px;font-weight:700;color:#334155;margin:2px 0 4px">Other areas you can travel to <span style="font-weight:400;color:#64748b">(optional — search and tap, add as many as you like)</span></label>' +
+        '<input id="' + P + 'areas" class="input" type="text" aria-label="Other areas you can travel to"></div>' +
+        '<div style="margin-top:10px"><label class="sf-lbl" style="display:block;font-size:13px;font-weight:700;color:#334155;margin:2px 0 6px">Days you can teach <span style="font-weight:400;color:#64748b">(tap all that apply)</span></label><div class="ts-pills">' +
+        DAYS7.map(function (x) { return '<button type="button" data-ts-day="' + x + '" aria-pressed="false">' + x + "</button>"; }).join("") + "</div></div>" +
+        '<div class="tsp-pair"><div><label for="' + P + 'perweek">Classes per week</label><select id="' + P + 'perweek" class="input"><option value="">Select…</option>' + ["2", "3", "4", "5", "6", "Flexible"].map(function (x) { return "<option>" + E(x) + "</option>"; }).join("") + "</select></div>" +
+        '<div><label for="' + P + 'dur">Time per class</label><select id="' + P + 'dur" class="input"><option value="">Select…</option>' + ["30 min", "45 min", "1 hour", "1.5 hours", "2 hours"].map(function (x) { return "<option>" + E(x) + "</option>"; }).join("") + "</select></div></div>";
+      fld.parentNode.insertBefore(d, fld);
+      areasWrap = document.getElementById(P + "areaswrap");
       var ai = document.getElementById(P + "areas");
       makePicker({ input: ai, text: false, options: localities, getList: function () { return pick.areas.slice(); }, setList: function (a) { pick.areas = a; writeSlots(); }, placeholder: "🔍 Type an area, e.g. Lan, Sigra, Bhel…", hint: "Type an area name" });
-      modeSel = document.getElementById(P + "mode"); daysSel = document.getElementById(P + "days");
-      modeSel.addEventListener("change", function () { pick.mode = modeSel.value; writeSlots(); });
-      daysSel.addEventListener("change", function () { pick.days = daysSel.value; writeSlots(); });
+      modeSel = document.getElementById(P + "mode"); perSel = document.getElementById(P + "perweek"); durSel = document.getElementById(P + "dur");
+      modeSel.addEventListener("change", function () { pick.mode = modeSel.value; applyMode(); writeSlots(); });
+      perSel.addEventListener("change", function () { pick.perweek = perSel.value; writeSlots(); });
+      durSel.addEventListener("change", function () { pick.dur = durSel.value; writeSlots(); });
+      d.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-ts-day]"); if (!b) return;
+        var v = b.getAttribute("data-ts-day"), i = pickDays.indexOf(v);
+        if (i > -1) pickDays.splice(i, 1); else pickDays.push(v);
+        paintDays(); writeSlots();
+      });
+      // 3) Fee type first (Monthly or Per class), then only that kind of range is listed
+      if (feeSel) {
+        feeOrig = [].map.call(feeSel.options, function (o) { return [o.value, o.textContent]; });
+        var ff = feeSel.closest(".field") || feeSel.parentNode;
+        var fb = document.createElement("div"); fb.className = "ts-pills"; fb.style.margin = "2px 0 6px";
+        fb.innerHTML = '<button type="button" data-ts-fee="month" aria-pressed="false">📅 Monthly</button><button type="button" data-ts-fee="class" aria-pressed="false">⏱ Per class</button>';
+        ff.insertBefore(fb, feeSel);
+        fb.addEventListener("click", function (e) {
+          var b = e.target.closest("[data-ts-fee]"); if (!b) return;
+          var v = b.getAttribute("data-ts-fee"); feeType = feeType === v ? "" : v; paintFee();
+        });
+      }
       slots.rows = 2;
       slots.placeholder = "Your choices above appear here automatically. You can add any extra note, e.g. “Evening only, can also take 2 students together”.";
       var lab = form.querySelector('label[for="' + slots.id + '"]');
       if (lab) lab.innerHTML = 'Your teaching preferences <span class="req">*</span> <small style="font-weight:400;color:var(--muted);">(filled from your choices above — add a note if you like)</small>';
     }
 
-    if (cfg.docsNote) {
-      var sb = form.querySelector("[type=submit]");
-      if (sb) { var n = document.createElement("div"); n.className = "ts-docs"; n.innerHTML = cfg.docsNote; sb.parentNode.insertBefore(n, sb); }
-    }
     form.addEventListener("submit", function () { pickers.forEach(function (p) { p.normalize(); }); }, true);
-    form.addEventListener("reset", function () { setTimeout(function () { pick = { areas: [], mode: "", days: "" }; if (modeSel) modeSel.value = ""; if (daysSel) daysSel.value = ""; pickers.forEach(function (p) { p.reset(); }); }, 0); });
+    form.addEventListener("reset", function () { setTimeout(function () {
+      pick = { areas: [], mode: "", perweek: "", dur: "" }; pickDays = []; feeType = "";
+      if (modeSel) modeSel.value = ""; if (perSel) perSel.value = ""; if (durSel) durSel.value = "";
+      applyMode(); paintDays(); paintFee();
+      pickers.forEach(function (p) { p.reset(); });
+    }, 0); });
   };
 })();
 
@@ -8629,9 +8809,110 @@ function payChooser_() {
 })();
 
 (function () { function go() {
-try { window.alennSmartForm({"form": "inquiryForm", "cls": "inqClass", "exact": "inqSpecificClass", "subj": "inqSubjects", "subjChips": "inqSubjChips", "budget": "inqBudget", "timing": "inqTiming", "notes": "inqNotes", "timeBefore": "inqHeard", "feeChips": true, "name": "inqName", "area": "inqArea", "trust": "✅ 1st demo class is free · No registration fee for parents · Free demo arranged within 24–48 hours"}); } catch (e) {}
-try { window.alennSmartTutor({"form": "tutorForm", "classes": "tutClasses", "subjects": "tutSubjects", "slots": "tutSlots", "slotChips": true, "docsNote": "📎 <b>After you submit:</b> pay the ₹400 registration on the next screen and email 4 documents — Aadhaar (front &amp; back), a recent selfie, marksheets and a local Varanasi address proof. Then your profile gets <b>✅ Verified</b> and you get better tuitions faster.<br><span style='color:#78350f'>सबमिट के बाद: अगली स्क्रीन पर ₹400 रजिस्ट्रेशन जमा करें और 4 दस्तावेज़ ईमेल करें — आधार (आगे-पीछे), ताज़ा सेल्फ़ी, मार्कशीट और वाराणसी का पता प्रमाण। इसके बाद आपकी प्रोफ़ाइल <b>✅ Verified</b> हो जाएगी और आपको जल्दी बेहतर ट्यूशन मिलेंगे।</span>"}); } catch (e) {}
+try { window.alennSmartForm({"form": "inquiryForm", "cls": "inqClass", "exact": "inqSpecificClass", "subj": "inqSubjects", "subjChips": "inqSubjChips", "budget": "inqBudget", "timing": "inqTiming", "notes": "inqNotes", "timeBefore": "inqHeard", "feeChips": true, "feeLine": true, "badges": true, "mode": "inqMode", "school": "inqSchool", "name": "inqName", "area": "inqArea", "trust": "✅ 1st Demo Class is Free · No registration fee for parents · 24–48 Hours Response Time"}); } catch (e) {}
+try { window.alennSmartTutor({"form": "tutorForm", "classes": "tutClasses", "subjects": "tutSubjects", "slots": "tutSlots", "slotChips": true}); } catch (e) {}
 } if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go(); })();
+</script>
+<script id="parent-steps-js">
+/* 18 Dec 2026: stepwise PARENT inquiry form (home page only). Nothing is removed or renamed: the same fields are only HIDDEN until they are needed.
+   Step 1: name, phone, email, class + exact class. Step 2 (after a class is chosen): board, subjects, goals, 2nd-child hint.
+   Step 3 (after subjects or area is filled): area, address, mode, preferences, class time, school, notes, consent and submit.
+   Safety: if the parent presses Submit (or the browser finds a missing required field), every step opens at once, so nothing can ever be stuck hidden.
+   TO CHANGE LATER: BOARD_AUTO (boards chosen automatically), SCHOOL_BOARDS (boards shown for school classes). */
+(function () {
+  function init() {
+    var f = document.getElementById("inquiryForm"); if (!f || f.getAttribute("data-ps")) return;
+    f.setAttribute("data-ps", "1");
+    var $ = function (id) { return document.getElementById(id); };
+    var cls = $("inqClass"), subj = $("inqSubjects"), area = $("inqArea"), board = $("inqBoard"), exact = $("inqSpecificClass");
+    var secs = f.querySelectorAll(":scope > .fm-sec");
+    var boardField = board && board.closest(".field");
+    if (secs.length < 4 || !boardField || boardField.parentNode !== f) return;
+    var st = document.createElement("style");
+    st.textContent = ".ps-h{display:none!important}.ps-note{display:block;font-size:12px;margin-top:4px;color:#b45309;line-height:1.4}.ps-note button{border:0;background:none;color:#1d4ed8;font:700 12px inherit;font-family:inherit;text-decoration:underline;cursor:pointer;padding:0 0 0 4px}" +
+      ".ps-kid{margin:-2px 0 10px}.ps-kid button{border:1px dashed #94a3b8;background:#f8fafc;color:#1d4ed8;font:700 13px inherit;font-family:inherit;border-radius:999px;padding:6px 12px;cursor:pointer}.ps-kid.small button{border:0;background:none;font-size:11.5px;font-weight:600;color:#64748b;text-decoration:underline;padding:2px 0}";
+    document.head.appendChild(st);
+    // 2nd-child hint near the class field (the old "+ Add a 2nd child" link is only kept hidden; the hint presses it)
+    var hint = document.createElement("div"); hint.className = "ps-kid ps-h"; hint.innerHTML = '<button type="button">👨‍👧 दो बच्चे हैं? Add a 2nd child</button>';
+    f.insertBefore(hint, boardField);
+    var kidBtn = f.querySelector('[data-sfa="kidopen"]'), kidBox = kidBtn && kidBtn.nextElementSibling;
+    if (kidBtn) kidBtn.classList.add("ps-h");
+    hint.firstChild.addEventListener("click", function () { if (kidBtn) kidBtn.click(); });
+    var hintT = 0;
+    // groups of children
+    var kids = [].slice.call(f.children), i2 = kids.indexOf(boardField), i3 = kids.indexOf(secs[2]), i4 = kids.indexOf(secs[3]);
+    var G2 = kids.slice(i2 + 1, i3), G3 = kids.slice(i3);   // G2 = subjects etc. (board and hint handled separately); G3 = everything from step 3 to the submit button
+    G2 = G2.filter(function (n) { return n !== hint; });
+    var lvl = 1, autoBoard = false, lastGroup = null, revealAll = false;
+    function set(nodes, show) { nodes.forEach(function (n) { n.classList.toggle("ps-h", !show); }); }
+    var BOARD_AUTO = { neet: "NEET UG (Medical)", jee: "IIT-JEE (Engineering)", entr: "CUET / NDA / BHU CHS", coll: "Commerce / B.Com / B.Sc.", hobby: "Extracurricular / Dance / Music / Spoken English", nios: "NIOS (Open School)" };
+    var SCHOOL_BOARDS = ["CBSE", "ICSE / ISC", "UP Board", "IB / IGCSE"];
+    function allowed(g) {
+      if (g === "crash") return ["NEET UG (Medical)", "IIT-JEE (Engineering)"];
+      if (g === "arts") return SCHOOL_BOARDS.concat(["Arts / Humanities / Psychology"]);
+      if (g === "com") return SCHOOL_BOARDS.concat(["Commerce / B.Com / B.Sc."]);
+      return SCHOOL_BOARDS;
+    }
+    function fire(el) { try { el.dispatchEvent(new Event("change", { bubbles: true })); } catch (e) {} }
+    function boardRules() {
+      var g = (f.alennGroup ? f.alennGroup() : "") || "";
+      if (g === lastGroup) return; lastGroup = g;
+      autoBoard = false;
+      if (!g) return;
+      if (BOARD_AUTO[g]) { autoBoard = true; if (board.value !== BOARD_AUTO[g]) { board.value = BOARD_AUTO[g]; fire(board); } return; }
+      var ok = allowed(g);
+      [].forEach.call(board.options, function (o) { var show = !o.value || ok.indexOf(o.value) > -1; o.hidden = !show; o.disabled = !show; });
+      if (board.value && ok.indexOf(board.value) === -1) { board.value = ""; fire(board); }
+      if (ok.length === 1 && !board.value) { board.value = ok[0]; fire(board); }
+    }
+    function apply() {
+      var gotClass = !!(cls && cls.value);
+      var want = 1;
+      if (gotClass) want = 2;
+      if (gotClass && ((subj && subj.value.trim()) || (area && area.value.trim()))) want = 3;
+      if (want > lvl) lvl = want;
+      if (revealAll) lvl = 3;
+      if (gotClass || revealAll) boardRules();
+      var kidOpen = kidBox && kidBox.style.display === "block";
+      set([boardField], lvl >= 2 && !autoBoard || revealAll);
+      set(G2, lvl >= 2);
+      set(G3, lvl >= 3);
+      var showHint = lvl >= 2 && !kidOpen;
+      hint.classList.toggle("ps-h", !showHint);
+      if (showHint && !hintT) hintT = setTimeout(function () { hint.classList.add("small"); }, 9000);
+    }
+    // phone + email gentle hints (never block the form)
+    function note(inp, id) { var n = $(id); if (!n) { n = document.createElement("small"); n.id = id; n.className = "ps-note"; inp.parentNode.appendChild(n); } return n; }
+    var ph = $("inqPhone"), em = $("inqEmail");
+    function phoneCheck(final) {
+      var n = note(ph, "psPhoneNote"), d = String(ph.value || "").replace(/\D/g, "");
+      if (d.length === 12 && /^91/.test(d)) d = d.slice(2); else if (d.length === 11 && /^0/.test(d)) d = d.slice(1);
+      var bad = d.length >= 10 ? !/^[6-9]\d{9}$/.test(d) : (final && d.length > 0);
+      n.textContent = bad ? "⚠ Please enter a 10-digit mobile number (starts with 6, 7, 8 or 9)." : "";
+    }
+    var TYPO = { "gmial.com": "gmail.com", "gmal.com": "gmail.com", "gamil.com": "gmail.com", "gmail.con": "gmail.com", "gmail.co": "gmail.com", "gmail.cm": "gmail.com", "gmaill.com": "gmail.com", "gnail.com": "gmail.com", "yahooo.com": "yahoo.com", "yaho.com": "yahoo.com", "yahoo.con": "yahoo.com", "hotmial.com": "hotmail.com", "hotmail.con": "hotmail.com", "outlok.com": "outlook.com", "outlook.con": "outlook.com" };
+    function mailCheck() {
+      var n = note(em, "psMailNote"), v = String(em.value || "").trim(), m = v.match(/^([^@\s]+)@([^@\s]+)$/);
+      n.textContent = ""; if (!m) return;
+      var fix = TYPO[m[2].toLowerCase()]; if (!fix) return;
+      n.appendChild(document.createTextNode("Did you mean " + m[1] + "@" + fix + "?"));
+      var b = document.createElement("button"); b.type = "button"; b.textContent = "Yes, fix it";
+      b.onclick = function () { em.value = m[1] + "@" + fix; n.textContent = ""; try { em.dispatchEvent(new Event("input", { bubbles: true })); } catch (e) {} };
+      n.appendChild(b);
+    }
+    if (ph) { ph.addEventListener("input", function () { phoneCheck(false); }); ph.addEventListener("blur", function () { phoneCheck(true); }); }
+    if (em) { em.addEventListener("input", mailCheck); em.addEventListener("blur", mailCheck); }
+    // safety: any submit attempt or invalid field opens everything
+    function openAll() { revealAll = true; lvl = 3; lastGroup = null; apply(); }
+    f.addEventListener("submit", openAll, true);
+    f.addEventListener("invalid", openAll, true);
+    f.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("#inqSubmitBtn")) openAll(); }, true);
+    f.addEventListener("reset", function () { setTimeout(function () { lvl = 1; revealAll = false; lastGroup = null; autoBoard = false; hint.classList.remove("small"); clearTimeout(hintT); hintT = 0; [].forEach.call(board.options, function (o) { o.hidden = false; o.disabled = false; }); apply(); }, 0); });
+    setInterval(apply, 300);
+    apply();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(init, 0); }); else setTimeout(init, 0);
+})();
 </script>
 </body>
 </html>

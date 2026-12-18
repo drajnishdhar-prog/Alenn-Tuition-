@@ -2656,7 +2656,14 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
       <label class="agree-row" for="tutAgreePolicy">
         <input id="tutAgreePolicy" type="checkbox" required />
         <span>
-          I have read and agree to Alenn Tuition Bureau's Tutor Terms & Conditions: <b>₹400 strictly non-refundable registration fee</b> (1-year validity starting from payment date), <b>₹400 non-refundable annual renewal charge</b>, <b>50% first-month tuition commission</b>, and <b>immediate service termination without refund upon 3 consecutive demo rejections</b>, and the <b>anti-bypass rule</b> (a direct deal with a parent met through the bureau means paying the bureau its full commission and getting no further leads). <b>Ticking this box means I agree to all the Tutor Terms.</b> <span class="req">*</span>
+          I have read and agree to Alenn Tuition Bureau's <b>Tutor Terms &amp; Conditions</b> given above.
+        </span>
+      </label>
+
+      <label class="agree-row" for="tutWaConsent" style="margin-top:6px;">
+        <input id="tutWaConsent" type="checkbox" />
+        <span>
+          <b>(Optional)</b> I agree to receive new tuition details on WhatsApp from Alenn Tuition Bureau. I can reply STOP anytime.
         </span>
       </label>
 
@@ -2666,7 +2673,11 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
       <div style="background:#fffbeb;border:1.5px solid #fcd34d;border-radius:16px;padding:14px;">
         <span class="badge b-amber">⚠ NEXT STEPS AFTER SUBMIT</span>
         <span id="mailSyncBadge" class="badge b-blue" style="margin-left:6px;">⚡ 2/13 fields ready</span>
-        <p style="font-size:12.5px;color:#78350f;margin-top:8px;">Right after clicking Submit, a dedicated completion page will open with your <b>₹400 Payment Link (PhonePe / Razorpay / UPI QR)</b> and <b>Pre-Filled Document Verification Email</b> (Aadhaar, Selfie, Marksheets & Varanasi Address Proof to <b>hometuition34@gmail.com</b>).</p>
+        <ol style="font-size:12.5px;color:#78350f;margin:10px 0 0 18px;padding:0;line-height:1.65;">
+          <li><b>Pay the ₹400 registration.</b> The payment page opens right after you submit (PhonePe / Razorpay / UPI QR).</li>
+          <li><b>Email your 4 documents</b> to <b>hometuition34@gmail.com</b>: Aadhaar (front &amp; back), a recent selfie, marksheets and a Varanasi address proof. A pre-filled email button is ready for you.</li>
+          <li><b>Get verified.</b> Once your payment and documents reach us, we verify them and mark your profile <b>✅ Verified</b>.</li>
+        </ol>
       </div>
     </form>
   </section>
@@ -5702,6 +5713,7 @@ body: JSON.stringify(body)
 const json = await res.json();
 if (json && json.status === "auth_required" && staffTok) handleStaffSessionExpired();
 if (json && json.viewOnly) { try { toast("🔒 " + json.message); } catch (_) {} }
+if (json && json.sourceRequested) { try { toast("🔒 The lead source is locked. Your request to change it to " + json.sourceRequested + " was sent to Rahul Sir. Until he approves, the old source stays."); } catch (_) {} }
 if (json && json.status === "stepup") { try { openParentStepUp(json.message); } catch (_) {} }
 return json;
 } catch (err) {
@@ -5893,6 +5905,7 @@ paidDate: "",
 validUntil: "",
 ...v,
 policyAccepted: "Yes (₹400 Non-Refundable Reg/Renew + 50% 1st Month Comm + 3-Rejection Termination)",
+waConsent: (document.getElementById("tutWaConsent") && document.getElementById("tutWaConsent").checked) ? "Yes" : "",
 payment: "Unpaid",
 docStatus: "Pending",
 docCount: 0,
@@ -7132,9 +7145,11 @@ box.style.display = "block";
 }
 function leadSourceBadge(l) {
 const by = effectiveLeadBy(l);
-return by
-? `<span class="badge b-blue">📞 Source: ${esc(by)}</span>`
-: `<span class="badge b-gray">📞 Source: not set</span>`;
+const st = String((l && l.leadByStatus) || "");
+const locked = /^(locked|confirmed)/i.test(st);
+if (by) return `<span class="badge b-blue" title="${locked ? "Locked: only Rahul Sir can change it" : ""}">📞 Source: ${esc(by)}${locked ? " 🔒" : ""}</span>`;
+if (/^locked: website/i.test(st)) return `<span class="badge b-gray" title="Locked: only Rahul Sir can change it">📞 Source: Website 🔒</span>`;
+return `<span class="badge b-gray">📞 Source: not set</span>`;
 }
 function policyRupees_(n) { const v = Number(n || 0); return (v < 0 ? "−₹" : "₹") + Math.abs(v).toLocaleString("en-IN", { maximumFractionDigits: 2 }); }
 // 14 Dec 2026: "My leads" list - colour for each lead status, and the parent contact line (view only).
@@ -7524,11 +7539,12 @@ const heardHtml = hd ? `<div class="card">
 <p style="font-size:11.5px;color:var(--muted);margin-top:6px;">Only "Spoke with our team" (or a staff link) can give a staff member the 20% source share. Older leads show "Not given".</p>
 </div>` : "";
 const flags = r.flags || [];
-const flagIcon = k => ({ round: "🔁", rule: "⚖️", person: "🙅", pending: "⏳", suggestion: "💡", regs: "🧾", manual: "🧾", dispute: "⚠️", leadsrc: "📞", late: "⏰", close: "📅", unpaid: "💸", pcash: "💵" })[k] || "🚩";
+window.__outFlags = {}; flags.forEach(f => { if (f.kind === "outreach") window.__outFlags[f.objRow] = f.out; });
+const flagIcon = k => ({ outreach: "📨", round: "🔁", rule: "⚖️", person: "🙅", pending: "⏳", suggestion: "💡", regs: "🧾", manual: "🧾", dispute: "⚠️", leadsrc: "📞", srcreq: "🔒", late: "⏰", close: "📅", unpaid: "💸", pcash: "💵" })[k] || "🚩";
 const flagsHtml = r.isDirector ? `<details class="card pol-alert" style="border:2px solid ${flags.length ? "#f87171" : "#86efac"};background:${flags.length ? "#fef2f2" : "#f0fdf4"};"${flags.length && flags.length <= 2 ? " open" : ""}>
 <summary class="pol-alert-s" style="color:${flags.length ? "#991b1b" : "#166534"};">🚩 Needs attention (${flags.length})${flags.length ? `<span class="pol-alert-h">Tap to ${flags.length <= 2 ? "close" : "open"}</span>` : ""}</summary>
 ${r.rulesEdited ? `<div style="margin:6px 0 10px;padding:8px;border-radius:8px;background:#fff7ed;font-size:13px;">You changed the rules after the last agreement round. When you are ready, start a new round. Everyone (you too) will then answer again, once.<br><button type="button" class="btn btn-sm" style="margin-top:6px;background:#ea580c;color:#fff;" onclick="policyOpenRound()">🔁 Start new agreement round</button></div>` : ""}
-${flags.length ? flags.map(f => `<div style="padding:8px 0;border-top:1px solid #fecaca;font-size:13px;"><b>${flagIcon(f.kind)} ${esc(f.title)}</b><div style="white-space:pre-line;color:#334155;margin-top:2px;">${esc(f.detail)}</div><div style="margin-top:4px;display:flex;gap:6px;flex-wrap:wrap;">${f.kind === "rule" && f.ruleNo && f.key.indexOf("discuss|") === 0 ? `<button type="button" class="btn btn-outline btn-sm" onclick="policyRuleStatus('${esc(f.ruleNo)}','Agreed')">✅ Mark rule as agreed (final)</button>` : ""}${f.kind === "leadsrc" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyConfirmLeadSource('${esc(f.leadId)}','Confirmed')">Confirm source</button><button type="button" class="btn btn-red btn-sm" onclick="policyConfirmLeadSource('${esc(f.leadId)}','Rejected')">Remove source</button>` : ""}${f.kind === "manual" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyReviewManual('${esc(f.paymentId)}','Confirmed')">Confirm</button><button type="button" class="btn btn-red btn-sm" onclick="policyReviewManual('${esc(f.paymentId)}','Rejected')">Reject</button>` : ""}${f.kind === "pcash" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyReviewParentFee('${esc(f.entryId)}','Confirmed')">Confirm</button><button type="button" class="btn btn-red btn-sm" onclick="policyReviewParentFee('${esc(f.entryId)}','Rejected')">Reject</button>` : ""}${f.kind === "late" && f.lateKey ? `<button type="button" class="btn btn-outline btn-sm" onclick="policyExcuseLate('${esc(f.lateKey)}')">Excuse</button>` : ""}${f.kind === "close" && f.month ? `<button type="button" class="btn btn-primary btn-sm" onclick="policyCloseMonth('${esc(f.month)}')">Close ${esc(policyMonthName_(f.month))}</button>` : ""}${f.canResolve ? `<button type="button" class="btn btn-outline btn-sm" onclick="policyResolveFlag('${esc(f.key)}', this.dataset.title)" data-title="${esc(f.title)}">✔ Mark resolved</button>` : ""}</div></div>`).join("") : `<p style="font-size:13px;color:#166534;">Nothing needs your attention right now. 👍</p>`}
+${flags.length ? flags.map(f => `<div style="padding:8px 0;border-top:1px solid #fecaca;font-size:13px;"><b>${flagIcon(f.kind)} ${esc(f.title)}</b><div style="white-space:pre-line;color:#334155;margin-top:2px;">${esc(f.detail)}</div><div style="margin-top:4px;display:flex;gap:6px;flex-wrap:wrap;">${f.kind === "rule" && f.ruleNo && f.key.indexOf("discuss|") === 0 ? `<button type="button" class="btn btn-outline btn-sm" onclick="policyRuleStatus('${esc(f.ruleNo)}','Agreed')">✅ Mark rule as agreed (final)</button>` : ""}${f.kind === "outreach" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyOutreach(${Number(f.objRow)},'send')">✅ Send</button><button type="button" class="btn btn-outline btn-sm" onclick="policyOutreach(${Number(f.objRow)},'edit')">✏️ Edit</button><button type="button" class="btn btn-red btn-sm" onclick="policyOutreach(${Number(f.objRow)},'skip')">⏭ Skip</button>` : ""}${f.kind === "srcreq" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyDecideSource(${Number(f.objRow)},'approve')">✅ Approve change</button><button type="button" class="btn btn-red btn-sm" onclick="policyDecideSource(${Number(f.objRow)},'reject')">❌ Keep old source</button>` : ""}${(f.kind === "dispute" && f.restoreTo && f.leadId) ? `<button type="button" class="btn btn-green btn-sm" data-to="${esc(f.restoreTo)}" onclick="policyDecideSource(${Number(f.objRow)},'restore',this.dataset.to)">↩ Put back ${esc(f.restoreTo)}</button>` : ""}${f.kind === "leadsrc" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyConfirmLeadSource('${esc(f.leadId)}','Confirmed')">Confirm source</button><button type="button" class="btn btn-red btn-sm" onclick="policyConfirmLeadSource('${esc(f.leadId)}','Rejected')">Remove source</button>` : ""}${f.kind === "manual" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyReviewManual('${esc(f.paymentId)}','Confirmed')">Confirm</button><button type="button" class="btn btn-red btn-sm" onclick="policyReviewManual('${esc(f.paymentId)}','Rejected')">Reject</button>` : ""}${f.kind === "pcash" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyReviewParentFee('${esc(f.entryId)}','Confirmed')">Confirm</button><button type="button" class="btn btn-red btn-sm" onclick="policyReviewParentFee('${esc(f.entryId)}','Rejected')">Reject</button>` : ""}${f.kind === "late" && f.lateKey ? `<button type="button" class="btn btn-outline btn-sm" onclick="policyExcuseLate('${esc(f.lateKey)}')">Excuse</button>` : ""}${f.kind === "close" && f.month ? `<button type="button" class="btn btn-primary btn-sm" onclick="policyCloseMonth('${esc(f.month)}')">Close ${esc(policyMonthName_(f.month))}</button>` : ""}${f.canResolve ? `<button type="button" class="btn btn-outline btn-sm" onclick="policyResolveFlag('${esc(f.key)}', this.dataset.title)" data-title="${esc(f.title)}">✔ Mark resolved</button>` : ""}</div></div>`).join("") : `<p style="font-size:13px;color:#166534;">Nothing needs your attention right now. 👍</p>`}
 <p style="font-size:11.5px;color:var(--muted);margin-top:6px;">After you discuss and finalise a rule: edit its text in the StaffPolicy sheet if needed, mark it as agreed here, then start a new agreement round.</p>
 </details>` : "";
 const testOn = r.isDirector && r.testMode;
@@ -7924,6 +7940,30 @@ const who = sel ? sel.value : "";
 if (status === "Confirmed" && !who && sel) { toast("⚠ Choose who completed it first."); return; }
 if (!await uiConfirm_(status === "Confirmed" ? `Confirm this registration${who ? " as completed by " + who : ""}?` : "Reject this entry? It will not be counted.")) return;
 policyAdmin_({ op: "reviewManualReg", entryId: entryId, status: status, completedBy: who }, status === "Confirmed" ? "✅ Confirmed." : "Entry rejected.");
+}
+async function policyOutreach(row, act) {
+  const o = (window.__outFlags || {})[row]; if (!o) return;
+  if (act === "skip") { if (!await uiConfirm_("Skip this one? Nothing will be sent to the teachers.")) return; policyAdmin_({ op: "outreachDecide", row: row, decision: "skip" }, "Skipped."); return; }
+  if (act === "send") {
+    const names = (o.teachers || []).map(t => t.name).join(", ");
+    if (!await uiConfirm_("Send this to " + (o.teachers || []).length + " teacher(s)?\n\nClass " + o.cls + " | " + o.area + " | " + o.subjects + " | " + o.fee + "\nTeachers: " + names + "\n\nNo parent name, phone or address goes. Teachers who tap Interested get " + (o.contact || "the coordinator") + "'s number.")) return;
+    policyAdmin_({ op: "outreachDecide", row: row, decision: "send" }, "✅ Sent to the teachers (see the TeacherOutreach sheet).");
+    return;
+  }
+  const v = await uiPrompt_("Change the message details.\nFormat: Class | Area | Subjects | Fee | Contact coordinator", [o.cls, o.area, o.subjects, o.fee, o.contact].join(" | "), { title: "Edit message", ok: "Next" });
+  if (!v) return;
+  const p = String(v).split("|").map(x => x.trim());
+  if (p.length < 5 || p.slice(0, 5).some(x => !x)) { toast("⚠ Please keep all 5 parts, separated by |"); return; }
+  const list = (o.teachers || []).map((t, i) => (i + 1) + ". " + t.name).join("\n");
+  const rm = await uiPrompt_("Remove any teacher?\nType the numbers (for example 2,4). Leave empty to keep all.\n\n" + list, "", { title: "Teachers", ok: "Save" });
+  if (rm === false || rm === null) return;
+  const remove = String(rm || "").split(/[ ,]+/).map(n => Number(n)).filter(n => n >= 1 && n <= (o.teachers || []).length).map(n => o.teachers[n - 1].id);
+  policyAdmin_({ op: "outreachEdit", row: row, class: p[0], area: p[1], subjects: p[2], fee: p[3], contact: p[4], remove: remove }, "✏️ Saved. Press Send when ready.");
+}
+async function policyDecideSource(row, decision, who) {
+const msg = decision === "approve" ? "Approve this change?\n\nThe lead source will change to the new name. Earnings follow the source." : decision === "restore" ? "Put the earlier source " + (who || "") + " back on this lead?" : "Keep the old source? The request will be closed.";
+if (!await uiConfirm_(msg)) return;
+policyAdmin_({ op: "decideSourceRequest", row: row, decision: decision }, decision === "approve" ? "✅ Source changed." : decision === "restore" ? "↩ Old source put back." : "Old source kept.");
 }
 async function policyConfirmLeadSource(id, status) {
 if (!await uiConfirm_(status === "Rejected" ? `Remove the lead source from ${id}? Nobody will get the 20% source share.` : `Confirm the lead source for ${id}?`)) return;
@@ -8430,11 +8470,13 @@ function crmTodayRender_() {
   const r = (typeof staffPolicyCache !== "undefined") ? staffPolicyCache : null;
   let pendN = null;
   if (r && r.status === "ok") pendN = (r.parentCash || []).filter(x => x.pending && !x.cancelled && !x.rejected).length + (r.regs || []).filter(x => x.pending && !x.cancelled).length;
+  const srcN = (r && r.status === "ok") ? (r.flags || []).filter(f => f.kind === "srcreq").length : 0;
   const row = (cls, icon, label, sub, n, fn) => `<button type="button" class="crm-trow ${cls}" onclick="${fn}"><span>${icon}</span><span>${label}${sub ? `<small>${sub}</small>` : ""}</span><b>${n}</b></button>`;
   const old = unassigned.slice().sort((a, b) => String(a.createdAt || "").localeCompare(String(b.createdAt || ""))).slice(0, 5);
   box.innerHTML = `<h3>☀️ Today — what needs you</h3>`
     + row(unassigned.length ? "warn" : "", "🆕", "New leads waiting for a coordinator", "not assigned yet", unassigned.length, "crmTodayLeads_('New Lead')")
     + (old.length ? `<div>${old.map(l => `<div class="crm-tlead" onclick="crmTodayOpenLead_('${esc(String(l.id || ""))}')">👨‍👩‍👧 <b>${esc(l.name || "-")}</b> · ${esc([l.classExam, l.area].filter(Boolean).join(" · "))}</div>`).join("")}</div>` : "")
+    + (srcN ? row("warn", "🔒", "Source change requests", "a coordinator wants to change a lead source; approve or keep", srcN, "crmGoMoney_()") : "")
     + row("", "📅", "Demos scheduled", "", demo, "crmTodayLeads_('Demo Scheduled')")
     + (pendN === null ? row("", "⏳", "Money entries pending", "loading…", "…", "crmGoMoney_()") : row(pendN ? "warn" : "", "⏳", "Money entries still pending", "tap to see them in Money", pendN, "crmGoMoney_()"))
     + row("", "🔔", "Alerts", "", (document.getElementById("crmQnavAlertN") || {}).textContent || "0", "crmGoAlerts_()");
@@ -10252,13 +10294,13 @@ const lbSel = document.getElementById("lmLeadBy");
 if (lbSel) {
 const lbBy = effectiveLeadBy(l);
 lbSel.value = lbBy || "";
-lbSel.disabled = !isDir && (!!l.leadBy || l.id) && !withinLock48_(l.createdAt);
+lbSel.disabled = false; // 18 Dec 2026: a coordinator may ASK for a change; the Director approves it
 const lbHint = document.getElementById("lmLeadByHint");
 if (lbHint) lbHint.textContent = l.leadBy
 ? ((lbSel.disabled ? "(Only Director can change) " : "") + (l.leadBySetBy ? `Set by ${l.leadBySetBy}${l.leadBySetAt ? ", " + l.leadBySetAt : ""}` : ""))
 : (lbBy ? "(From staff link — tap Save to confirm)" : "");
 if (lbHint && l.leadByStatus) lbHint.textContent += " · " + l.leadByStatus;
-if (lbHint && !isDir && withinLock48_(l.createdAt)) lbHint.textContent += " · can be changed for 48 hours after the form";
+if (lbHint && !isDir && (l.id || l.leadBy)) lbHint.textContent = "🔒 Locked. A change needs Rahul Sir's approval. " + lbHint.textContent.replace("(Only Director can change) ", "");
 }
 leadFormSaidShow_(l);
 const hdSel = document.getElementById("lmHeard");
@@ -10483,7 +10525,14 @@ hidden: false
 }
 l.assignedStaff = nextStaff;
 const lbSave = document.getElementById("lmLeadBy");
-if (lbSave && !lbSave.disabled) l.leadBy = lbSave.value;
+if (lbSave && !lbSave.disabled) {
+  if (currentUser?.role !== "director" && lbSave.value && lbSave.value !== effectiveLeadBy(l) && (l.id || l.leadBy)) {
+    // 18 Dec 2026: a locked source is changed only with Rahul Sir's approval, and a reason is needed
+    const why = await uiPrompt_("Ask to change the lead source\n\nThe source is now " + (effectiveLeadBy(l) || "not set") + ". You want " + lbSave.value + ". Rahul Sir must approve this. Why should it change?", "", { title: "Ask to change the lead source", ok: "Send request", placeholder: "Reason (at least 5 letters)" });
+    if (why && String(why).trim().length >= 5) { l.leadByReason = String(why).trim().slice(0, 200); l.leadBy = lbSave.value; }
+    else { toast("⚠ Source not changed. A reason is needed."); lbSave.value = effectiveLeadBy(l); }
+  } else l.leadBy = lbSave.value;
+}
 const hdSave = document.getElementById("lmHeard");
 if (hdSave) { const nm = (document.getElementById("lmHeardName").value || "").trim(); l.leadHeard = hdSave.value ? hdSave.value + (nm ? ": " + nm : "") : (l.leadHeard || ""); }
 l.assignedTutor = nextTutorLabel;
@@ -15187,6 +15236,9 @@ function payChooser_() {
       ".tsp-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}" +
       ".tsp-tag{display:inline-flex;align-items:center;gap:6px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;border-radius:999px;padding:4px 6px 4px 11px;font-size:13px;font-weight:600}" +
       ".tsp-tag button{border:0;background:#dbeafe;color:#1e3a8a;border-radius:50%;width:20px;height:20px;line-height:18px;padding:0;font-size:13px;cursor:pointer}" +
+      ".ts-pills{display:flex;flex-wrap:wrap;gap:6px}" +
+      ".ts-pills button{border:1.5px solid #cbd5e1;background:#fff;color:#334155;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:700;cursor:pointer}" +
+      ".ts-pills button.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff}" +
       ".tsp-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}" +
       ".tsp-pair label{display:block;font-size:12.5px;font-weight:600;color:#475569;margin-bottom:3px}" +
       "@media(max-width:380px){.tsp-pair{grid-template-columns:1fr}}";
@@ -15199,7 +15251,7 @@ function payChooser_() {
     form.setAttribute("data-ts", "1"); form.setAttribute("data-sf", "1");
     var P = cfg.form + "-ts-";
     var cls = $("classes"), sub = $("subjects"), slots = $("slots");
-    var pick = { areas: [], mode: "", days: "" };
+    var pick = { areas: [], mode: "", perweek: "", dur: "" };
     var pickers = [];
 
     function localities() {
@@ -15236,25 +15288,28 @@ function payChooser_() {
         if (t) { var r0 = [], r1 = []; opts.forEach(function (x) { var l = x.toLowerCase(); (l.indexOf(t) === 0 || l.indexOf(" " + t) > -1 ? r0 : r1).push(x); }); opts = r0.concat(r1); }
         var typed = token();
         var h = "";
-        if (!opts.length) h += '<div class="tsp-hint">' + (typed ? "No match. Tap below to add “" + E(typed) + "” as you wrote it." : "All options chosen.") + "</div>";
         h += opts.map(function (x) { return '<div class="tsp-opt" data-v="' + E(x) + '">' + E(x) + "</div>"; }).join("");
         if (typed && !opts.some(function (x) { return x.toLowerCase() === typed.toLowerCase(); }) && !has(chosen, typed)) h += '<div class="tsp-opt" data-v="' + E(typed) + '">➕ Add “' + E(typed) + "”</div>";
-        drop.innerHTML = h || '<div class="tsp-hint">' + E(o.hint || "Type to search") + "</div>";
+        if (!h) { hide(); return; } // nothing to offer: never leave an empty box or a "no match" note floating over the fields below
+        drop.innerHTML = h;
         drop.classList.add("open");
       }
       function hide() { drop.classList.remove("open"); }
+      var quiet = false;
+      // on a phone, close the keyboard after a pick so the next fields are never covered
+      function closeKeys() { try { if (window.matchMedia && window.matchMedia("(pointer:coarse)").matches) inp.blur(); } catch (e) {} }
       function add(v) {
         v = String(v).replace(/[|<>]/g, " ").trim().slice(0, 80); if (!v) return;
         var a = o.getList(); if (!has(a, v)) a.push(v);
         o.setList(a); if (!o.text) inp.value = ""; renderTags();
-        show();
+        hide(); closeKeys();
       }
       function normalize() { if (o.text) { var a = uniq(list(inp.value)); var nv = a.join(", "); if (inp.value !== nv) { inp.value = nv; try { inp.dispatchEvent(new Event("input", { bubbles: true })); } catch (e) {} } } renderTags(); }
       drop.addEventListener("mousedown", function (e) { e.preventDefault(); });
       drop.addEventListener("click", function (e) {
         var el = e.target.closest(".tsp-opt"); if (!el) return;
         var v = el.getAttribute("data-v");
-        if (o.text) { var a = list(inp.value); var t = token(); if (t && a.length && a[a.length - 1].toLowerCase() === t.toLowerCase()) a.pop(); if (!has(a, v)) a.push(v); inp.value = a.join(", ") + ", "; try { inp.dispatchEvent(new Event("input", { bubbles: true })); } catch (er) {} renderTags(); show(); }
+        if (o.text) { var a = list(inp.value); var t = token(); if (t && a.length && a[a.length - 1].toLowerCase() === t.toLowerCase()) a.pop(); if (!has(a, v)) a.push(v); inp.value = a.join(", ") + ", "; quiet = true; try { inp.dispatchEvent(new Event("input", { bubbles: true })); } catch (er) {} quiet = false; renderTags(); hide(); closeKeys(); }
         else add(v);
       });
       tags.addEventListener("click", function (e) {
@@ -15263,7 +15318,9 @@ function payChooser_() {
         if (o.text) { try { inp.dispatchEvent(new Event("input", { bubbles: true })); } catch (er) {} }
       });
       inp.addEventListener("focus", show);
-      inp.addEventListener("input", function () { show(); if (!o.text) return; });
+      inp.addEventListener("input", function () { if (!quiet) show(); });
+      // a tap anywhere outside this box closes the list (phones do not always blur the box)
+      document.addEventListener("pointerdown", function (e) { if (!wrap.contains(e.target)) hide(); }, true);
       inp.addEventListener("keydown", function (e) {
         if (e.key === "Enter") { var t = token(); if (t) { e.preventDefault(); var first = drop.querySelector(".tsp-opt"); if (first) first.click(); else add(t); } }
       });
@@ -15275,11 +15332,22 @@ function payChooser_() {
     if (cls) makePicker({ input: cls, text: true, options: function () { return T_CLASSES.slice(); }, getList: function () { return list(cls.value); }, setList: function () {}, placeholder: "Type to search, e.g. 11, NEET, Class 9–10", hint: "Type to search" });
     if (sub) makePicker({ input: sub, text: true, options: subjOptions, getList: function () { return list(sub.value); }, setList: function () {}, placeholder: "Type to search, e.g. phy, maths, Hindi", hint: "Type to search" });
 
+    var DAYS7 = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+    var pickDays = [];
+    var NOVEH = "Not needed (online only)";
+    function onlineOnly() { return /online only/i.test(pick.mode || ""); }
+    function daysText() {
+      if (!pickDays.length) return "";
+      if (pickDays.length === 7) return "All 7 days";
+      return DAYS7.filter(function (x) { return pickDays.indexOf(x) > -1; }).join(", ");
+    }
     function slotLine() {
       var p = [];
-      if (pick.areas.length) p.push("Areas: " + pick.areas.join(", "));
+      if (pick.areas.length && !onlineOnly()) p.push("Areas: " + pick.areas.join(", "));
       if (pick.mode) p.push("Mode: " + pick.mode);
-      if (pick.days) p.push("Days: " + pick.days);
+      var dt = daysText(); if (dt) p.push("Days: " + dt);
+      if (pick.perweek) p.push("Classes/week: " + pick.perweek);
+      if (pick.dur) p.push("Time/class: " + pick.dur);
       return p.length ? "✔ " + p.join(" | ") : "";
     }
     function writeSlots() {
@@ -15292,32 +15360,99 @@ function payChooser_() {
       try { slots.dispatchEvent(new Event("input", { bubbles: true })); } catch (e) {}
     }
 
-    var modeSel, daysSel;
+    var modeSel, perSel, durSel, areasWrap, vehFld, vehSel, vehPrev = "", feeSel, feeOrig = null, feeType = "";
+    function applyMode() {
+      var on = onlineOnly();
+      if (areasWrap) areasWrap.style.display = on ? "none" : "";
+      if (vehFld) vehFld.style.display = on ? "none" : "";
+      if (vehSel) {
+        var has = [].some.call(vehSel.options, function (o) { return o.value === NOVEH; });
+        if (on) {
+          if (!has) { vehPrev = vehSel.value; var op = document.createElement("option"); op.value = NOVEH; op.textContent = NOVEH; vehSel.appendChild(op); }
+          vehSel.value = NOVEH;
+        } else if (has) {
+          [].slice.call(vehSel.options).forEach(function (o) { if (o.value === NOVEH) vehSel.removeChild(o); });
+          vehSel.value = vehPrev || vehSel.options[0].value;
+        }
+        try { vehSel.dispatchEvent(new Event("change", { bubbles: true })); } catch (e) {}
+      }
+    }
+    function paintDays() {
+      [].forEach.call(form.querySelectorAll("[data-ts-day]"), function (b) {
+        var on = pickDays.indexOf(b.getAttribute("data-ts-day")) > -1;
+        b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    }
+    function paintFee() {
+      [].forEach.call(form.querySelectorAll("[data-ts-fee]"), function (b) {
+        var on = b.getAttribute("data-ts-fee") === feeType; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      if (!feeSel || !feeOrig) return;
+      var cur = feeSel.value;
+      var keep = feeOrig.filter(function (o, i) { return i === 0 || !feeType || (feeType === "month" ? /month/i.test(o[1]) : /class/i.test(o[1])); });
+      feeSel.innerHTML = keep.map(function (o) { return '<option value="' + E(o[0]) + '">' + E(o[1]) + "</option>"; }).join("");
+      var ok = keep.some(function (o) { return o[0] === cur; });
+      feeSel.value = ok ? cur : "";
+      try { feeSel.dispatchEvent(new Event("change", { bubbles: true })); } catch (e) {}
+    }
+
     if (slots && cfg.slotChips) {
+      vehSel = document.getElementById("tutVehicle"); feeSel = document.getElementById("tutFeesRange");
+      vehFld = vehSel ? (vehSel.closest(".field") || vehSel.parentNode) : null;
+      // 1) Teaching mode is asked first, above vehicle / travel, so a teacher never answers questions that do not apply
+      var mb = document.createElement("div"); mb.className = "ts-box";
+      mb.innerHTML = '<div class="field"><label for="' + P + 'mode">Teaching mode <span class="fm-opt" style="font-weight:400;color:var(--muted,#64748b)">(choose first)</span></label><select id="' + P + 'mode" class="input"><option value="">Select…</option>' + T_MODE.map(function (x) { return "<option>" + E(x) + "</option>"; }).join("") + "</select></div>";
+      var grid = vehSel ? (vehSel.closest(".grid-2") || vehFld) : null;
+      var fld = slots.closest(".field") || slots;
+      if (grid && grid.parentNode) grid.parentNode.insertBefore(mb, grid); else fld.parentNode.insertBefore(mb, fld);
+      // 2) Areas, days, classes per week and time per class, just above the notes box
       var d = document.createElement("div"); d.className = "ts-box";
       d.innerHTML =
-        '<label class="sf-lbl" style="display:block;font-size:13px;font-weight:700;color:#334155;margin:2px 0 4px">Other areas you can travel to <span style="font-weight:400;color:#64748b">(optional — search and tap, add as many as you like)</span></label>' +
-        '<input id="' + P + 'areas" class="input" type="text" aria-label="Other areas you can travel to">' +
-        '<div class="tsp-pair"><div><label for="' + P + 'mode">Teaching mode</label><select id="' + P + 'mode" class="input"><option value="">Select…</option>' + T_MODE.map(function (x) { return "<option>" + E(x) + "</option>"; }).join("") + '</select></div>' +
-        '<div><label for="' + P + 'days">Days available</label><select id="' + P + 'days" class="input"><option value="">Select…</option>' + T_DAYS.map(function (x) { return "<option>" + E(x) + "</option>"; }).join("") + "</select></div></div>";
-      var fld = slots.closest(".field") || slots; fld.parentNode.insertBefore(d, fld);
+        '<div id="' + P + 'areaswrap"><label class="sf-lbl" style="display:block;font-size:13px;font-weight:700;color:#334155;margin:2px 0 4px">Other areas you can travel to <span style="font-weight:400;color:#64748b">(optional — search and tap, add as many as you like)</span></label>' +
+        '<input id="' + P + 'areas" class="input" type="text" aria-label="Other areas you can travel to"></div>' +
+        '<div style="margin-top:10px"><label class="sf-lbl" style="display:block;font-size:13px;font-weight:700;color:#334155;margin:2px 0 6px">Days you can teach <span style="font-weight:400;color:#64748b">(tap all that apply)</span></label><div class="ts-pills">' +
+        DAYS7.map(function (x) { return '<button type="button" data-ts-day="' + x + '" aria-pressed="false">' + x + "</button>"; }).join("") + "</div></div>" +
+        '<div class="tsp-pair"><div><label for="' + P + 'perweek">Classes per week</label><select id="' + P + 'perweek" class="input"><option value="">Select…</option>' + ["2", "3", "4", "5", "6", "Flexible"].map(function (x) { return "<option>" + E(x) + "</option>"; }).join("") + "</select></div>" +
+        '<div><label for="' + P + 'dur">Time per class</label><select id="' + P + 'dur" class="input"><option value="">Select…</option>' + ["30 min", "45 min", "1 hour", "1.5 hours", "2 hours"].map(function (x) { return "<option>" + E(x) + "</option>"; }).join("") + "</select></div></div>";
+      fld.parentNode.insertBefore(d, fld);
+      areasWrap = document.getElementById(P + "areaswrap");
       var ai = document.getElementById(P + "areas");
       makePicker({ input: ai, text: false, options: localities, getList: function () { return pick.areas.slice(); }, setList: function (a) { pick.areas = a; writeSlots(); }, placeholder: "🔍 Type an area, e.g. Lan, Sigra, Bhel…", hint: "Type an area name" });
-      modeSel = document.getElementById(P + "mode"); daysSel = document.getElementById(P + "days");
-      modeSel.addEventListener("change", function () { pick.mode = modeSel.value; writeSlots(); });
-      daysSel.addEventListener("change", function () { pick.days = daysSel.value; writeSlots(); });
+      modeSel = document.getElementById(P + "mode"); perSel = document.getElementById(P + "perweek"); durSel = document.getElementById(P + "dur");
+      modeSel.addEventListener("change", function () { pick.mode = modeSel.value; applyMode(); writeSlots(); });
+      perSel.addEventListener("change", function () { pick.perweek = perSel.value; writeSlots(); });
+      durSel.addEventListener("change", function () { pick.dur = durSel.value; writeSlots(); });
+      d.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-ts-day]"); if (!b) return;
+        var v = b.getAttribute("data-ts-day"), i = pickDays.indexOf(v);
+        if (i > -1) pickDays.splice(i, 1); else pickDays.push(v);
+        paintDays(); writeSlots();
+      });
+      // 3) Fee type first (Monthly or Per class), then only that kind of range is listed
+      if (feeSel) {
+        feeOrig = [].map.call(feeSel.options, function (o) { return [o.value, o.textContent]; });
+        var ff = feeSel.closest(".field") || feeSel.parentNode;
+        var fb = document.createElement("div"); fb.className = "ts-pills"; fb.style.margin = "2px 0 6px";
+        fb.innerHTML = '<button type="button" data-ts-fee="month" aria-pressed="false">📅 Monthly</button><button type="button" data-ts-fee="class" aria-pressed="false">⏱ Per class</button>';
+        ff.insertBefore(fb, feeSel);
+        fb.addEventListener("click", function (e) {
+          var b = e.target.closest("[data-ts-fee]"); if (!b) return;
+          var v = b.getAttribute("data-ts-fee"); feeType = feeType === v ? "" : v; paintFee();
+        });
+      }
       slots.rows = 2;
       slots.placeholder = "Your choices above appear here automatically. You can add any extra note, e.g. “Evening only, can also take 2 students together”.";
       var lab = form.querySelector('label[for="' + slots.id + '"]');
       if (lab) lab.innerHTML = 'Your teaching preferences <span class="req">*</span> <small style="font-weight:400;color:var(--muted);">(filled from your choices above — add a note if you like)</small>';
     }
 
-    if (cfg.docsNote) {
-      var sb = form.querySelector("[type=submit]");
-      if (sb) { var n = document.createElement("div"); n.className = "ts-docs"; n.innerHTML = cfg.docsNote; sb.parentNode.insertBefore(n, sb); }
-    }
     form.addEventListener("submit", function () { pickers.forEach(function (p) { p.normalize(); }); }, true);
-    form.addEventListener("reset", function () { setTimeout(function () { pick = { areas: [], mode: "", days: "" }; if (modeSel) modeSel.value = ""; if (daysSel) daysSel.value = ""; pickers.forEach(function (p) { p.reset(); }); }, 0); });
+    form.addEventListener("reset", function () { setTimeout(function () {
+      pick = { areas: [], mode: "", perweek: "", dur: "" }; pickDays = []; feeType = "";
+      if (modeSel) modeSel.value = ""; if (perSel) perSel.value = ""; if (durSel) durSel.value = "";
+      applyMode(); paintDays(); paintFee();
+      pickers.forEach(function (p) { p.reset(); });
+    }, 0); });
   };
 })();
 
@@ -15350,7 +15485,7 @@ function payChooser_() {
 
 (function () { function go() {
 try { window.alennSmartForm({"form": "inquiryForm", "cls": "inqClass", "exact": "inqSpecificClass", "subj": "inqSubjects", "subjChips": "inqSubjChips", "budget": "inqBudget", "timing": "inqTiming", "notes": "inqNotes", "timeBefore": "inqHeard", "feeChips": true, "name": "inqName", "area": "inqArea", "trust": "✅ 1st demo class is free · No registration fee for parents · Free demo arranged within 24–48 hours"}); } catch (e) {}
-try { window.alennSmartTutor({"form": "tutorForm", "classes": "tutClasses", "subjects": "tutSubjects", "slots": "tutSlots", "slotChips": true, "docsNote": "📎 <b>After you submit:</b> pay the ₹400 registration on the next screen and email 4 documents — Aadhaar (front &amp; back), a recent selfie, marksheets and a local Varanasi address proof. Then your profile gets <b>✅ Verified</b> and you get better tuitions faster.<br><span style='color:#78350f'>सबमिट के बाद: अगली स्क्रीन पर ₹400 रजिस्ट्रेशन जमा करें और 4 दस्तावेज़ ईमेल करें — आधार (आगे-पीछे), ताज़ा सेल्फ़ी, मार्कशीट और वाराणसी का पता प्रमाण। इसके बाद आपकी प्रोफ़ाइल <b>✅ Verified</b> हो जाएगी और आपको जल्दी बेहतर ट्यूशन मिलेंगे।</span>"}); } catch (e) {}
+try { window.alennSmartTutor({"form": "tutorForm", "classes": "tutClasses", "subjects": "tutSubjects", "slots": "tutSlots", "slotChips": true}); } catch (e) {}
 } if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go(); })();
 </script>
 <script id="crm-auto-sync">
