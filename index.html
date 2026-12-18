@@ -8220,6 +8220,16 @@ function payChooser_() {
     var $ = function (k) { return cfg[k] ? document.getElementById(cfg[k]) : null; };
     var form = $("form"); if (!form || form.getAttribute("data-sf")) return null;
     form.setAttribute("data-sf", "1");
+    // 18 Dec 2026: typing another subject after tapping a chip starts a NEW item after ", " (before: "All SubjectsHindi")
+    (function () {
+      var si = $("subj"); if (!si || si.getAttribute("data-sfc")) return; si.setAttribute("data-sfc", "1");
+      var toEnd = function () { try { var L = si.value.length; si.setSelectionRange(L, L); } catch (e) {} };
+      si.addEventListener("focus", function () {
+        if (si.value.trim() && !/,\s*$/.test(si.value)) si.value = si.value.replace(/\s+$/, "") + ", ";
+        toEnd(); setTimeout(toEnd, 0); setTimeout(toEnd, 60);
+      });
+      si.addEventListener("blur", function () { var v = si.value.replace(/[\s,]+$/, ""); if (v !== si.value) { si.value = v; try { si.dispatchEvent(new Event("input", { bubbles: true })); } catch (e) {} } });
+    })();
     var P = cfg.form + "-sf-";
     var st = { stream: "", kid2: false, k2cls: "", k2how: "", hours: "", start: "", days: "", goals: [] };
     function g1() { return groupOfClass(($("cls") || {}).value || "", ($("exact") || {}).value || ""); }
@@ -8699,7 +8709,17 @@ function payChooser_() {
         var a = o.getList(); a.splice(+b.getAttribute("data-i"), 1); o.setList(a); renderTags();
         if (o.text) { try { inp.dispatchEvent(new Event("input", { bubbles: true })); } catch (er) {} }
       });
-      inp.addEventListener("focus", show);
+      // 18 Dec 2026: in a multi-choice box, coming back to type always starts a NEW item after ", "
+      // (before, "Accountancy" + typing "busi" became "Accountancybusi")
+      inp.addEventListener("focus", function () {
+        if (o.text && inp.value.trim() && !/,\s*$/.test(inp.value)) inp.value = inp.value.replace(/\s+$/, "") + ", ";
+        if (o.text) { justFocused = true; toEnd(); setTimeout(toEnd, 0); setTimeout(toEnd, 60); setTimeout(function () { justFocused = false; }, 400); }
+        show();
+      });
+      // a tap puts the cursor where the finger was (often in the middle of a word); for a new item it must be at the end
+      var justFocused = false;
+      function toEnd() { try { var L = inp.value.length; inp.setSelectionRange(L, L); } catch (e) {} }
+      inp.addEventListener("click", function () { if (o.text && justFocused) toEnd(); });
       inp.addEventListener("input", function () { if (!quiet) show(); });
       // a tap anywhere outside this box closes the list (phones do not always blur the box)
       document.addEventListener("pointerdown", function (e) { if (!wrap.contains(e.target)) hide(); }, true);
@@ -8887,14 +8907,28 @@ try { window.alennSmartTutor({"form": "tutorForm", "classes": "tutClasses", "sub
     if (secs.length < 4 || !boardField || boardField.parentNode !== f) return;
     var st = document.createElement("style");
     st.textContent = "#inquiryForm .ps-h,#inquiryForm .cx-card.ps-h{display:none!important}.ps-note{display:block;font-size:12px;margin-top:4px;color:#b45309;line-height:1.4}.ps-note button{border:0;background:none;color:#1d4ed8;font:700 12px inherit;font-family:inherit;text-decoration:underline;cursor:pointer;padding:0 0 0 4px}" +
+      ".ps-k2note{margin-top:8px;background:#fffbeb;border:1.5px solid #f59e0b;border-radius:12px;padding:9px 10px;font-size:12.5px;line-height:1.45;color:#78350f}.ps-k2note small{display:block;color:#92400e}.ps-k2note button{margin-top:7px;display:inline-flex;align-items:center;gap:6px;border:0;background:#1d4ed8;color:#fff;font:700 13px inherit;font-family:inherit;border-radius:10px;padding:8px 12px;cursor:pointer}.ps-k2note button b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#fff;color:#1d4ed8;font-size:14px}" +
       ".ps-kid{margin:-2px 0 12px}.ps-kid button{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;font:700 13px inherit;font-family:inherit;border-radius:10px;padding:7px 12px;cursor:pointer}.ps-kid button b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#1d4ed8;color:#fff;font-size:14px;line-height:1}";
     document.head.appendChild(st);
     // 2nd-child hint near the class field (the old "+ Add a 2nd child" link is only kept hidden; the hint presses it)
-    var hint = document.createElement("div"); hint.className = "ps-kid ps-h"; hint.innerHTML = '<button type="button"><b>+</b> दूसरा बच्चा जोड़ें / Add 2nd child</button>';
+    var hint = document.createElement("div"); hint.className = "ps-kid ps-h"; hint.innerHTML = '<button type="button"><b>+</b> Add 2nd child / दूसरा बच्चा</button>';
     f.insertBefore(hint, boardField);
     var kidBtn = f.querySelector('[data-sfa="kidopen"]'), kidBox = kidBtn && kidBtn.nextElementSibling;
     if (kidBtn) kidBtn.classList.add("ps-h");
     hint.firstChild.addEventListener("click", function () { if (kidBtn) kidBtn.click(); });
+    // 18 Dec 2026: while the parent types a 2nd class in "Exact Class" (e.g. "Class 4 and 5", "4 & 5", "Class 4, "),
+    // show at once, right under that box, a clear note + the button to add the 2nd child's class separately.
+    var exactNote = document.createElement("div"); exactNote.className = "ps-k2note ps-h";
+    exactNote.innerHTML = '<div>👨‍👧 <b>Two children / two classes?</b> Tap the button below and add the 2nd class separately. <small>दूसरी क्लास के लिए नीचे का बटन दबाएँ।</small></div><button type="button"><b>+</b> Add 2nd child</button>';
+    if (exact && exact.closest(".field")) exact.closest(".field").appendChild(exactNote);
+    exactNote.querySelector("button").addEventListener("click", function () { if (kidBtn) kidBtn.click(); exactNote.classList.add("ps-h"); });
+    var K2RX = /(?:\b(?:1[0-2]|[1-9])(?:st|nd|rd|th)?\b)\s*(?:,|&|\+|\/|\band\b|\baur\b|\bor\b|और)/i;
+    function exactCheck() {
+      var kidOpen = kidBox && kidBox.style.display === "block";
+      exactNote.classList.toggle("ps-h", kidOpen || !K2RX.test(String(exact.value || "")));
+      hint.classList.toggle("ps-h", !exactNote.classList.contains("ps-h") || kidOpen);
+    }
+    if (exact) { exact.addEventListener("input", exactCheck); exact.addEventListener("keyup", exactCheck); }
     var hintT = 0;
     // groups of children
     var kids = [].slice.call(f.children), i2 = kids.indexOf(boardField), i3 = kids.indexOf(secs[2]), i4 = kids.indexOf(secs[3]);
@@ -8934,7 +8968,7 @@ try { window.alennSmartTutor({"form": "tutorForm", "classes": "tutClasses", "sub
       set([boardField], lvl >= 2 && !autoBoard || revealAll);
       set(G2, lvl >= 2);
       set(G3, lvl >= 3);
-      var showHint = lvl >= 2 && !kidOpen;
+      var showHint = lvl >= 2 && !kidOpen && exactNote.classList.contains("ps-h"); // the big note under "Exact Class" already has the button
       hint.classList.toggle("ps-h", !showHint);
       
     }

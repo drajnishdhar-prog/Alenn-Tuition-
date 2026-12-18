@@ -3208,11 +3208,9 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
           <div id="tdRange" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;"></div>
           <div id="tdRangeInfo" style="display:none;font-size:12.5px;color:#1e3a8a;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:7px 10px;margin-bottom:8px;"></div>
           <div id="tdTabs" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;"></div>
-          <div class="grid-2" style="margin-bottom:8px;">
-            <input id="fSearch" class="input" placeholder="🔍 Search name, subject, class, phone, email, ID..." oninput="renderTutors()" aria-label="Search Tutors by Name, Subject, Class, Phone, Email or ID">
-            <input id="fArea" class="input" placeholder="📍 Filter Varanasi Area (Lanka, Sigra...)" oninput="renderTutors()" aria-label="Filter Tutors by Varanasi Area">
-          </div>
+          <input id="fSearch" class="input" style="margin-bottom:8px;" placeholder="🔍 Search name, subject, class, phone, email, ID..." oninput="renderTutors()" aria-label="Search Tutors by Name, Subject, Class, Phone, Email or ID">
           <details id="tdMore" class="crm-more"><summary id="tdMoreSum">⚙️ More filters</summary>
+          <div style="margin:8px 0;"><input id="fArea" class="input" placeholder="📍 Filter Varanasi Area (Lanka, Sigra...)" oninput="renderTutors()" aria-label="Filter Tutors by Varanasi Area"></div>
           <div class="grid-4" style="margin-bottom:8px;">
             <select id="fGender" class="input" onchange="renderTutors()" aria-label="Filter Tutors by Gender">
               <option value="">Any Gender</option><option>Male</option><option>Female</option>
@@ -8928,7 +8926,7 @@ renderRenewals();
 }
 // 13 Dec 2026: remembers the dropdown filters (not the search words, not "show hidden") on this phone/browser only, per person. Nothing is saved in the sheet.
 const CRM_FLT_IDS_ = ["fGender","fPay","fDoc","fVerified","fValidity","fTrusted","fStatus","fFlag","fFeesRange","fTiming","fTutorMarket","fSort","leadStatusFilter","leadFlagFilter","leadMarketFilter","leadStaffFilter"];
-const CRM_TMORE_IDS_ = ["fGender","fPay","fDoc","fVerified","fValidity","fTrusted","fStatus","fFlag","fFeesRange","fTiming","fTutorMarket"];
+const CRM_TMORE_IDS_ = ["fArea","fGender","fPay","fDoc","fVerified","fValidity","fTrusted","fStatus","fFlag","fFeesRange","fTiming","fTutorMarket"];
 function crmFltKey_() { return "alennFilters:" + ((typeof currentUser !== "undefined" && currentUser && currentUser.name) || "x"); }
 function crmFilterRestore_() {
   if (typeof currentUser === "undefined" || !currentUser) return false;
@@ -14987,6 +14985,16 @@ function payChooser_() {
     var $ = function (k) { return cfg[k] ? document.getElementById(cfg[k]) : null; };
     var form = $("form"); if (!form || form.getAttribute("data-sf")) return null;
     form.setAttribute("data-sf", "1");
+    // 18 Dec 2026: typing another subject after tapping a chip starts a NEW item after ", " (before: "All SubjectsHindi")
+    (function () {
+      var si = $("subj"); if (!si || si.getAttribute("data-sfc")) return; si.setAttribute("data-sfc", "1");
+      var toEnd = function () { try { var L = si.value.length; si.setSelectionRange(L, L); } catch (e) {} };
+      si.addEventListener("focus", function () {
+        if (si.value.trim() && !/,\s*$/.test(si.value)) si.value = si.value.replace(/\s+$/, "") + ", ";
+        toEnd(); setTimeout(toEnd, 0); setTimeout(toEnd, 60);
+      });
+      si.addEventListener("blur", function () { var v = si.value.replace(/[\s,]+$/, ""); if (v !== si.value) { si.value = v; try { si.dispatchEvent(new Event("input", { bubbles: true })); } catch (e) {} } });
+    })();
     var P = cfg.form + "-sf-";
     var st = { stream: "", kid2: false, k2cls: "", k2how: "", hours: "", start: "", days: "", goals: [] };
     function g1() { return groupOfClass(($("cls") || {}).value || "", ($("exact") || {}).value || ""); }
@@ -15407,7 +15415,17 @@ function payChooser_() {
         var a = o.getList(); a.splice(+b.getAttribute("data-i"), 1); o.setList(a); renderTags();
         if (o.text) { try { inp.dispatchEvent(new Event("input", { bubbles: true })); } catch (er) {} }
       });
-      inp.addEventListener("focus", show);
+      // 18 Dec 2026: in a multi-choice box, coming back to type always starts a NEW item after ", "
+      // (before, "Accountancy" + typing "busi" became "Accountancybusi")
+      inp.addEventListener("focus", function () {
+        if (o.text && inp.value.trim() && !/,\s*$/.test(inp.value)) inp.value = inp.value.replace(/\s+$/, "") + ", ";
+        if (o.text) { justFocused = true; toEnd(); setTimeout(toEnd, 0); setTimeout(toEnd, 60); setTimeout(function () { justFocused = false; }, 400); }
+        show();
+      });
+      // a tap puts the cursor where the finger was (often in the middle of a word); for a new item it must be at the end
+      var justFocused = false;
+      function toEnd() { try { var L = inp.value.length; inp.setSelectionRange(L, L); } catch (e) {} }
+      inp.addEventListener("click", function () { if (o.text && justFocused) toEnd(); });
       inp.addEventListener("input", function () { if (!quiet) show(); });
       // a tap anywhere outside this box closes the list (phones do not always blur the box)
       document.addEventListener("pointerdown", function (e) { if (!wrap.contains(e.target)) hide(); }, true);

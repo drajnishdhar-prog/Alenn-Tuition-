@@ -3045,6 +3045,16 @@ details.faq-fold>summary:focus-visible{outline:3px solid #2563eb;outline-offset:
     var $ = function (k) { return cfg[k] ? document.getElementById(cfg[k]) : null; };
     var form = $("form"); if (!form || form.getAttribute("data-sf")) return null;
     form.setAttribute("data-sf", "1");
+    // 18 Dec 2026: typing another subject after tapping a chip starts a NEW item after ", " (before: "All SubjectsHindi")
+    (function () {
+      var si = $("subj"); if (!si || si.getAttribute("data-sfc")) return; si.setAttribute("data-sfc", "1");
+      var toEnd = function () { try { var L = si.value.length; si.setSelectionRange(L, L); } catch (e) {} };
+      si.addEventListener("focus", function () {
+        if (si.value.trim() && !/,\s*$/.test(si.value)) si.value = si.value.replace(/\s+$/, "") + ", ";
+        toEnd(); setTimeout(toEnd, 0); setTimeout(toEnd, 60);
+      });
+      si.addEventListener("blur", function () { var v = si.value.replace(/[\s,]+$/, ""); if (v !== si.value) { si.value = v; try { si.dispatchEvent(new Event("input", { bubbles: true })); } catch (e) {} } });
+    })();
     var P = cfg.form + "-sf-";
     var st = { stream: "", kid2: false, k2cls: "", k2how: "", hours: "", start: "", days: "", goals: [] };
     function g1() { return groupOfClass(($("cls") || {}).value || "", ($("exact") || {}).value || ""); }
@@ -3465,7 +3475,17 @@ details.faq-fold>summary:focus-visible{outline:3px solid #2563eb;outline-offset:
         var a = o.getList(); a.splice(+b.getAttribute("data-i"), 1); o.setList(a); renderTags();
         if (o.text) { try { inp.dispatchEvent(new Event("input", { bubbles: true })); } catch (er) {} }
       });
-      inp.addEventListener("focus", show);
+      // 18 Dec 2026: in a multi-choice box, coming back to type always starts a NEW item after ", "
+      // (before, "Accountancy" + typing "busi" became "Accountancybusi")
+      inp.addEventListener("focus", function () {
+        if (o.text && inp.value.trim() && !/,\s*$/.test(inp.value)) inp.value = inp.value.replace(/\s+$/, "") + ", ";
+        if (o.text) { justFocused = true; toEnd(); setTimeout(toEnd, 0); setTimeout(toEnd, 60); setTimeout(function () { justFocused = false; }, 400); }
+        show();
+      });
+      // a tap puts the cursor where the finger was (often in the middle of a word); for a new item it must be at the end
+      var justFocused = false;
+      function toEnd() { try { var L = inp.value.length; inp.setSelectionRange(L, L); } catch (e) {} }
+      inp.addEventListener("click", function () { if (o.text && justFocused) toEnd(); });
       inp.addEventListener("input", function () { if (!quiet) show(); });
       // a tap anywhere outside this box closes the list (phones do not always blur the box)
       document.addEventListener("pointerdown", function (e) { if (!wrap.contains(e.target)) hide(); }, true);
@@ -3561,7 +3581,7 @@ details.faq-fold>summary:focus-visible{outline:3px solid #2563eb;outline-offset:
         '<div style="margin-top:10px"><label class="sf-lbl" style="display:block;font-size:13px;font-weight:700;color:#334155;margin:2px 0 6px">Days you can teach <span style="font-weight:400;color:#64748b">(tap all that apply)</span></label><div class="ts-pills">' +
         DAYS7.map(function (x) { return '<button type="button" data-ts-day="' + x + '" aria-pressed="false">' + x + "</button>"; }).join("") + "</div></div>" +
         '<div class="tsp-pair"><div><label for="' + P + 'perweek">Classes per week</label><select id="' + P + 'perweek" class="input"><option value="">Select…</option>' + ["2", "3", "4", "5", "6", "Flexible"].map(function (x) { return "<option>" + E(x) + "</option>"; }).join("") + "</select></div>" +
-        '<div><label for="' + P + 'dur">Time per class</label><select id="' + P + 'dur" class="input"><option value="">Select…</option>' + ["30 min", "45 min", "1 hour", "1.5 hours", "2 hours"].map(function (x) { return "<option>" + E(x) + "</option>"; }).join("") + "</select></div></div>";
+        '<div><label for="' + P + 'dur">Time per class</label><select id="' + P + 'dur" class="input"><option value="">Select…</option>' + ["45 min", "1 hour", "1.5 hours", "2 hours"].map(function (x) { return "<option>" + E(x) + "</option>"; }).join("") + "</select></div></div>";
       fld.parentNode.insertBefore(d, fld);
       areasWrap = document.getElementById(P + "areaswrap");
       var ai = document.getElementById(P + "areas");
