@@ -588,6 +588,10 @@ footer a{color: #93c5fd;font-weight: 600}
 .fm-progress .fm-bar{height:8px;background:#e2e8f0;border-radius:999px;overflow:hidden}
 .fm-progress .fm-bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#1d4ed8,#16a34a);border-radius:999px;transition:width .3s}
 .fm-progress small{display:block;font-size:12px;font-weight:700;color:#334155;margin-top:5px}
+/* 18 Dec 2026: slimmer sticky bar so it does not cover the field being typed */
+.fm-progress{display:flex!important;align-items:center;gap:8px;padding:4px 10px!important;border-radius:999px!important;margin:0 0 10px!important;background:rgba(255,255,255,.94)!important;box-shadow:0 2px 8px rgba(15,23,42,.06)!important}
+.fm-progress .fm-bar{flex:1;height:5px!important}
+.fm-progress small{margin-top:0!important;font-size:11px!important;white-space:nowrap}
 #inquiryForm .touched:valid:not([type=checkbox]),#tutorForm .touched:valid:not([type=checkbox]){border-color:#16a34a;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316a34a' stroke-width='3'%3E%3Cpath d='M5 13l4 4L19 7'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-size:16px;padding-right:34px}
 #inquiryForm select.touched:valid,#tutorForm select.touched:valid{background-image:none;padding-right:10px}
 #inquiryForm .touched:invalid,#tutorForm .touched:invalid{border-color:#dc2626}
@@ -8552,7 +8556,7 @@ function payChooser_() {
     var st = document.createElement("style"); st.id = "tsp-css";
     st.textContent =
       ".tsp-wrap{position:relative}" +
-      ".tsp-drop{display:none;position:absolute;left:0;right:0;top:100%;margin-top:2px;background:#fff;border:1.5px solid #1d4ed8;border-radius:12px;max-height:220px;overflow-y:auto;z-index:70;box-shadow:0 10px 24px rgba(15,23,42,.18);-webkit-overflow-scrolling:touch}" +
+      ".tsp-drop{display:none;position:static;margin-top:4px;background:#fff;border:1.5px solid #1d4ed8;border-radius:12px;max-height:180px;overflow-y:auto;box-shadow:0 4px 12px rgba(15,23,42,.10);-webkit-overflow-scrolling:touch}" +
       ".tsp-drop.open{display:block}" +
       ".tsp-opt{padding:11px 14px;font-size:14px;color:#0f172a;border-bottom:1px solid #f1f5f9;cursor:pointer}" +
       ".tsp-opt:last-child{border-bottom:0}.tsp-opt:active,.tsp-opt:hover{background:#eff6ff}" +
@@ -8738,7 +8742,7 @@ function payChooser_() {
         '<div style="margin-top:10px"><label class="sf-lbl" style="display:block;font-size:13px;font-weight:700;color:#334155;margin:2px 0 6px">Days you can teach <span style="font-weight:400;color:#64748b">(tap all that apply)</span></label><div class="ts-pills">' +
         DAYS7.map(function (x) { return '<button type="button" data-ts-day="' + x + '" aria-pressed="false">' + x + "</button>"; }).join("") + "</div></div>" +
         '<div class="tsp-pair"><div><label for="' + P + 'perweek">Classes per week</label><select id="' + P + 'perweek" class="input"><option value="">Select…</option>' + ["2", "3", "4", "5", "6", "Flexible"].map(function (x) { return "<option>" + E(x) + "</option>"; }).join("") + "</select></div>" +
-        '<div><label for="' + P + 'dur">Time per class</label><select id="' + P + 'dur" class="input"><option value="">Select…</option>' + ["30 min", "45 min", "1 hour", "1.5 hours", "2 hours"].map(function (x) { return "<option>" + E(x) + "</option>"; }).join("") + "</select></div></div>";
+        '<div><label for="' + P + 'dur">Time per class</label><select id="' + P + 'dur" class="input"><option value="">Select…</option>' + ["45 min", "1 hour", "1.5 hours", "2 hours"].map(function (x) { return "<option>" + E(x) + "</option>"; }).join("") + "</select></div></div>";
       fld.parentNode.insertBefore(d, fld);
       areasWrap = document.getElementById(P + "areaswrap");
       var ai = document.getElementById(P + "areas");
@@ -8829,11 +8833,11 @@ try { window.alennSmartTutor({"form": "tutorForm", "classes": "tutClasses", "sub
     var boardField = board && board.closest(".field");
     if (secs.length < 4 || !boardField || boardField.parentNode !== f) return;
     var st = document.createElement("style");
-    st.textContent = ".ps-h{display:none!important}.ps-note{display:block;font-size:12px;margin-top:4px;color:#b45309;line-height:1.4}.ps-note button{border:0;background:none;color:#1d4ed8;font:700 12px inherit;font-family:inherit;text-decoration:underline;cursor:pointer;padding:0 0 0 4px}" +
-      ".ps-kid{margin:-2px 0 10px}.ps-kid button{border:1px dashed #94a3b8;background:#f8fafc;color:#1d4ed8;font:700 13px inherit;font-family:inherit;border-radius:999px;padding:6px 12px;cursor:pointer}.ps-kid.small button{border:0;background:none;font-size:11.5px;font-weight:600;color:#64748b;text-decoration:underline;padding:2px 0}";
+    st.textContent = "#inquiryForm .ps-h,#inquiryForm .cx-card.ps-h{display:none!important}.ps-note{display:block;font-size:12px;margin-top:4px;color:#b45309;line-height:1.4}.ps-note button{border:0;background:none;color:#1d4ed8;font:700 12px inherit;font-family:inherit;text-decoration:underline;cursor:pointer;padding:0 0 0 4px}" +
+      ".ps-kid{margin:-2px 0 12px}.ps-kid button{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;font:700 13px inherit;font-family:inherit;border-radius:10px;padding:7px 12px;cursor:pointer}.ps-kid button b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#1d4ed8;color:#fff;font-size:14px;line-height:1}";
     document.head.appendChild(st);
     // 2nd-child hint near the class field (the old "+ Add a 2nd child" link is only kept hidden; the hint presses it)
-    var hint = document.createElement("div"); hint.className = "ps-kid ps-h"; hint.innerHTML = '<button type="button">👨‍👧 दो बच्चे हैं? Add a 2nd child</button>';
+    var hint = document.createElement("div"); hint.className = "ps-kid ps-h"; hint.innerHTML = '<button type="button"><b>+</b> दूसरा बच्चा जोड़ें / Add 2nd child</button>';
     f.insertBefore(hint, boardField);
     var kidBtn = f.querySelector('[data-sfa="kidopen"]'), kidBox = kidBtn && kidBtn.nextElementSibling;
     if (kidBtn) kidBtn.classList.add("ps-h");
@@ -8869,7 +8873,7 @@ try { window.alennSmartTutor({"form": "tutorForm", "classes": "tutClasses", "sub
       var gotClass = !!(cls && cls.value);
       var want = 1;
       if (gotClass) want = 2;
-      if (gotClass && ((subj && subj.value.trim()) || (area && area.value.trim()))) want = 3;
+      if (gotClass && ((exact && exact.value.trim()) || (subj && subj.value.trim()) || (area && area.value.trim()))) want = 3; // 18 Dec fix: open the rest as soon as the exact class is chosen (never a dead end)
       if (want > lvl) lvl = want;
       if (revealAll) lvl = 3;
       if (gotClass || revealAll) boardRules();
@@ -8879,7 +8883,7 @@ try { window.alennSmartTutor({"form": "tutorForm", "classes": "tutClasses", "sub
       set(G3, lvl >= 3);
       var showHint = lvl >= 2 && !kidOpen;
       hint.classList.toggle("ps-h", !showHint);
-      if (showHint && !hintT) hintT = setTimeout(function () { hint.classList.add("small"); }, 9000);
+      
     }
     // phone + email gentle hints (never block the form)
     function note(inp, id) { var n = $(id); if (!n) { n = document.createElement("small"); n.id = id; n.className = "ps-note"; inp.parentNode.appendChild(n); } return n; }

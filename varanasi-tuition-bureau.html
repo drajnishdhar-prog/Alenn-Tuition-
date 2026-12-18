@@ -7054,7 +7054,7 @@ header.glass-nav > div > div.h-16{height:59px}
     var st = document.createElement("style"); st.id = "tsp-css";
     st.textContent =
       ".tsp-wrap{position:relative}" +
-      ".tsp-drop{display:none;position:absolute;left:0;right:0;top:100%;margin-top:2px;background:#fff;border:1.5px solid #1d4ed8;border-radius:12px;max-height:220px;overflow-y:auto;z-index:70;box-shadow:0 10px 24px rgba(15,23,42,.18);-webkit-overflow-scrolling:touch}" +
+      ".tsp-drop{display:none;position:static;margin-top:4px;background:#fff;border:1.5px solid #1d4ed8;border-radius:12px;max-height:180px;overflow-y:auto;box-shadow:0 4px 12px rgba(15,23,42,.10);-webkit-overflow-scrolling:touch}" +
       ".tsp-drop.open{display:block}" +
       ".tsp-opt{padding:11px 14px;font-size:14px;color:#0f172a;border-bottom:1px solid #f1f5f9;cursor:pointer}" +
       ".tsp-opt:last-child{border-bottom:0}.tsp-opt:active,.tsp-opt:hover{background:#eff6ff}" +
@@ -7063,6 +7063,9 @@ header.glass-nav > div > div.h-16{height:59px}
       ".tsp-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}" +
       ".tsp-tag{display:inline-flex;align-items:center;gap:6px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;border-radius:999px;padding:4px 6px 4px 11px;font-size:13px;font-weight:600}" +
       ".tsp-tag button{border:0;background:#dbeafe;color:#1e3a8a;border-radius:50%;width:20px;height:20px;line-height:18px;padding:0;font-size:13px;cursor:pointer}" +
+      ".ts-pills{display:flex;flex-wrap:wrap;gap:6px}" +
+      ".ts-pills button{border:1.5px solid #cbd5e1;background:#fff;color:#334155;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:700;cursor:pointer}" +
+      ".ts-pills button.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff}" +
       ".tsp-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}" +
       ".tsp-pair label{display:block;font-size:12.5px;font-weight:600;color:#475569;margin-bottom:3px}" +
       "@media(max-width:380px){.tsp-pair{grid-template-columns:1fr}}";
@@ -7075,7 +7078,7 @@ header.glass-nav > div > div.h-16{height:59px}
     form.setAttribute("data-ts", "1"); form.setAttribute("data-sf", "1");
     var P = cfg.form + "-ts-";
     var cls = $("classes"), sub = $("subjects"), slots = $("slots");
-    var pick = { areas: [], mode: "", days: "" };
+    var pick = { areas: [], mode: "", perweek: "", dur: "" };
     var pickers = [];
 
     function localities() {
@@ -7156,11 +7159,22 @@ header.glass-nav > div > div.h-16{height:59px}
     if (cls) makePicker({ input: cls, text: true, options: function () { return T_CLASSES.slice(); }, getList: function () { return list(cls.value); }, setList: function () {}, placeholder: "Type to search, e.g. 11, NEET, Class 9–10", hint: "Type to search" });
     if (sub) makePicker({ input: sub, text: true, options: subjOptions, getList: function () { return list(sub.value); }, setList: function () {}, placeholder: "Type to search, e.g. phy, maths, Hindi", hint: "Type to search" });
 
+    var DAYS7 = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+    var pickDays = [];
+    var NOVEH = "Not needed (online only)";
+    function onlineOnly() { return /online only/i.test(pick.mode || ""); }
+    function daysText() {
+      if (!pickDays.length) return "";
+      if (pickDays.length === 7) return "All 7 days";
+      return DAYS7.filter(function (x) { return pickDays.indexOf(x) > -1; }).join(", ");
+    }
     function slotLine() {
       var p = [];
-      if (pick.areas.length) p.push("Areas: " + pick.areas.join(", "));
+      if (pick.areas.length && !onlineOnly()) p.push("Areas: " + pick.areas.join(", "));
       if (pick.mode) p.push("Mode: " + pick.mode);
-      if (pick.days) p.push("Days: " + pick.days);
+      var dt = daysText(); if (dt) p.push("Days: " + dt);
+      if (pick.perweek) p.push("Classes/week: " + pick.perweek);
+      if (pick.dur) p.push("Time/class: " + pick.dur);
       return p.length ? "✔ " + p.join(" | ") : "";
     }
     function writeSlots() {
@@ -7173,32 +7187,99 @@ header.glass-nav > div > div.h-16{height:59px}
       try { slots.dispatchEvent(new Event("input", { bubbles: true })); } catch (e) {}
     }
 
-    var modeSel, daysSel;
+    var modeSel, perSel, durSel, areasWrap, vehFld, vehSel, vehPrev = "", feeSel, feeOrig = null, feeType = "";
+    function applyMode() {
+      var on = onlineOnly();
+      if (areasWrap) areasWrap.style.display = on ? "none" : "";
+      if (vehFld) vehFld.style.display = on ? "none" : "";
+      if (vehSel) {
+        var has = [].some.call(vehSel.options, function (o) { return o.value === NOVEH; });
+        if (on) {
+          if (!has) { vehPrev = vehSel.value; var op = document.createElement("option"); op.value = NOVEH; op.textContent = NOVEH; vehSel.appendChild(op); }
+          vehSel.value = NOVEH;
+        } else if (has) {
+          [].slice.call(vehSel.options).forEach(function (o) { if (o.value === NOVEH) vehSel.removeChild(o); });
+          vehSel.value = vehPrev || vehSel.options[0].value;
+        }
+        try { vehSel.dispatchEvent(new Event("change", { bubbles: true })); } catch (e) {}
+      }
+    }
+    function paintDays() {
+      [].forEach.call(form.querySelectorAll("[data-ts-day]"), function (b) {
+        var on = pickDays.indexOf(b.getAttribute("data-ts-day")) > -1;
+        b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    }
+    function paintFee() {
+      [].forEach.call(form.querySelectorAll("[data-ts-fee]"), function (b) {
+        var on = b.getAttribute("data-ts-fee") === feeType; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      if (!feeSel || !feeOrig) return;
+      var cur = feeSel.value;
+      var keep = feeOrig.filter(function (o, i) { return i === 0 || !feeType || (feeType === "month" ? /month/i.test(o[1]) : /class/i.test(o[1])); });
+      feeSel.innerHTML = keep.map(function (o) { return '<option value="' + E(o[0]) + '">' + E(o[1]) + "</option>"; }).join("");
+      var ok = keep.some(function (o) { return o[0] === cur; });
+      feeSel.value = ok ? cur : "";
+      try { feeSel.dispatchEvent(new Event("change", { bubbles: true })); } catch (e) {}
+    }
+
     if (slots && cfg.slotChips) {
+      vehSel = document.getElementById("tutVehicle"); feeSel = document.getElementById("tutFeesRange");
+      vehFld = vehSel ? (vehSel.closest(".field") || vehSel.parentNode) : null;
+      // 1) Teaching mode is asked first, above vehicle / travel, so a teacher never answers questions that do not apply
+      var mb = document.createElement("div"); mb.className = "ts-box";
+      mb.innerHTML = '<div class="field"><label for="' + P + 'mode">Teaching mode <span class="fm-opt" style="font-weight:400;color:var(--muted,#64748b)">(choose first)</span></label><select id="' + P + 'mode" class="input"><option value="">Select…</option>' + T_MODE.map(function (x) { return "<option>" + E(x) + "</option>"; }).join("") + "</select></div>";
+      var grid = vehSel ? (vehSel.closest(".grid-2") || vehFld) : null;
+      var fld = slots.closest(".field") || slots;
+      if (grid && grid.parentNode) grid.parentNode.insertBefore(mb, grid); else fld.parentNode.insertBefore(mb, fld);
+      // 2) Areas, days, classes per week and time per class, just above the notes box
       var d = document.createElement("div"); d.className = "ts-box";
       d.innerHTML =
-        '<label class="sf-lbl" style="display:block;font-size:13px;font-weight:700;color:#334155;margin:2px 0 4px">Other areas you can travel to <span style="font-weight:400;color:#64748b">(optional — search and tap, add as many as you like)</span></label>' +
-        '<input id="' + P + 'areas" class="input" type="text" aria-label="Other areas you can travel to">' +
-        '<div class="tsp-pair"><div><label for="' + P + 'mode">Teaching mode</label><select id="' + P + 'mode" class="input"><option value="">Select…</option>' + T_MODE.map(function (x) { return "<option>" + E(x) + "</option>"; }).join("") + '</select></div>' +
-        '<div><label for="' + P + 'days">Days available</label><select id="' + P + 'days" class="input"><option value="">Select…</option>' + T_DAYS.map(function (x) { return "<option>" + E(x) + "</option>"; }).join("") + "</select></div></div>";
-      var fld = slots.closest(".field") || slots; fld.parentNode.insertBefore(d, fld);
+        '<div id="' + P + 'areaswrap"><label class="sf-lbl" style="display:block;font-size:13px;font-weight:700;color:#334155;margin:2px 0 4px">Other areas you can travel to <span style="font-weight:400;color:#64748b">(optional — search and tap, add as many as you like)</span></label>' +
+        '<input id="' + P + 'areas" class="input" type="text" aria-label="Other areas you can travel to"></div>' +
+        '<div style="margin-top:10px"><label class="sf-lbl" style="display:block;font-size:13px;font-weight:700;color:#334155;margin:2px 0 6px">Days you can teach <span style="font-weight:400;color:#64748b">(tap all that apply)</span></label><div class="ts-pills">' +
+        DAYS7.map(function (x) { return '<button type="button" data-ts-day="' + x + '" aria-pressed="false">' + x + "</button>"; }).join("") + "</div></div>" +
+        '<div class="tsp-pair"><div><label for="' + P + 'perweek">Classes per week</label><select id="' + P + 'perweek" class="input"><option value="">Select…</option>' + ["2", "3", "4", "5", "6", "Flexible"].map(function (x) { return "<option>" + E(x) + "</option>"; }).join("") + "</select></div>" +
+        '<div><label for="' + P + 'dur">Time per class</label><select id="' + P + 'dur" class="input"><option value="">Select…</option>' + ["30 min", "45 min", "1 hour", "1.5 hours", "2 hours"].map(function (x) { return "<option>" + E(x) + "</option>"; }).join("") + "</select></div></div>";
+      fld.parentNode.insertBefore(d, fld);
+      areasWrap = document.getElementById(P + "areaswrap");
       var ai = document.getElementById(P + "areas");
       makePicker({ input: ai, text: false, options: localities, getList: function () { return pick.areas.slice(); }, setList: function (a) { pick.areas = a; writeSlots(); }, placeholder: "🔍 Type an area, e.g. Lan, Sigra, Bhel…", hint: "Type an area name" });
-      modeSel = document.getElementById(P + "mode"); daysSel = document.getElementById(P + "days");
-      modeSel.addEventListener("change", function () { pick.mode = modeSel.value; writeSlots(); });
-      daysSel.addEventListener("change", function () { pick.days = daysSel.value; writeSlots(); });
+      modeSel = document.getElementById(P + "mode"); perSel = document.getElementById(P + "perweek"); durSel = document.getElementById(P + "dur");
+      modeSel.addEventListener("change", function () { pick.mode = modeSel.value; applyMode(); writeSlots(); });
+      perSel.addEventListener("change", function () { pick.perweek = perSel.value; writeSlots(); });
+      durSel.addEventListener("change", function () { pick.dur = durSel.value; writeSlots(); });
+      d.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-ts-day]"); if (!b) return;
+        var v = b.getAttribute("data-ts-day"), i = pickDays.indexOf(v);
+        if (i > -1) pickDays.splice(i, 1); else pickDays.push(v);
+        paintDays(); writeSlots();
+      });
+      // 3) Fee type first (Monthly or Per class), then only that kind of range is listed
+      if (feeSel) {
+        feeOrig = [].map.call(feeSel.options, function (o) { return [o.value, o.textContent]; });
+        var ff = feeSel.closest(".field") || feeSel.parentNode;
+        var fb = document.createElement("div"); fb.className = "ts-pills"; fb.style.margin = "2px 0 6px";
+        fb.innerHTML = '<button type="button" data-ts-fee="month" aria-pressed="false">📅 Monthly</button><button type="button" data-ts-fee="class" aria-pressed="false">⏱ Per class</button>';
+        ff.insertBefore(fb, feeSel);
+        fb.addEventListener("click", function (e) {
+          var b = e.target.closest("[data-ts-fee]"); if (!b) return;
+          var v = b.getAttribute("data-ts-fee"); feeType = feeType === v ? "" : v; paintFee();
+        });
+      }
       slots.rows = 2;
       slots.placeholder = "Your choices above appear here automatically. You can add any extra note, e.g. “Evening only, can also take 2 students together”.";
       var lab = form.querySelector('label[for="' + slots.id + '"]');
       if (lab) lab.innerHTML = 'Your teaching preferences <span class="req">*</span> <small style="font-weight:400;color:var(--muted);">(filled from your choices above — add a note if you like)</small>';
     }
 
-    if (cfg.docsNote) {
-      var sb = form.querySelector("[type=submit]");
-      if (sb) { var n = document.createElement("div"); n.className = "ts-docs"; n.innerHTML = cfg.docsNote; sb.parentNode.insertBefore(n, sb); }
-    }
     form.addEventListener("submit", function () { pickers.forEach(function (p) { p.normalize(); }); }, true);
-    form.addEventListener("reset", function () { setTimeout(function () { pick = { areas: [], mode: "", days: "" }; if (modeSel) modeSel.value = ""; if (daysSel) daysSel.value = ""; pickers.forEach(function (p) { p.reset(); }); }, 0); });
+    form.addEventListener("reset", function () { setTimeout(function () {
+      pick = { areas: [], mode: "", perweek: "", dur: "" }; pickDays = []; feeType = "";
+      if (modeSel) modeSel.value = ""; if (perSel) perSel.value = ""; if (durSel) durSel.value = "";
+      applyMode(); paintDays(); paintFee();
+      pickers.forEach(function (p) { p.reset(); });
+    }, 0); });
   };
 })();
 

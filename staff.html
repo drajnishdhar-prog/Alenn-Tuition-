@@ -15227,7 +15227,7 @@ function payChooser_() {
     var st = document.createElement("style"); st.id = "tsp-css";
     st.textContent =
       ".tsp-wrap{position:relative}" +
-      ".tsp-drop{display:none;position:absolute;left:0;right:0;top:100%;margin-top:2px;background:#fff;border:1.5px solid #1d4ed8;border-radius:12px;max-height:220px;overflow-y:auto;z-index:70;box-shadow:0 10px 24px rgba(15,23,42,.18);-webkit-overflow-scrolling:touch}" +
+      ".tsp-drop{display:none;position:static;margin-top:4px;background:#fff;border:1.5px solid #1d4ed8;border-radius:12px;max-height:180px;overflow-y:auto;box-shadow:0 4px 12px rgba(15,23,42,.10);-webkit-overflow-scrolling:touch}" +
       ".tsp-drop.open{display:block}" +
       ".tsp-opt{padding:11px 14px;font-size:14px;color:#0f172a;border-bottom:1px solid #f1f5f9;cursor:pointer}" +
       ".tsp-opt:last-child{border-bottom:0}.tsp-opt:active,.tsp-opt:hover{background:#eff6ff}" +
@@ -15413,7 +15413,7 @@ function payChooser_() {
         '<div style="margin-top:10px"><label class="sf-lbl" style="display:block;font-size:13px;font-weight:700;color:#334155;margin:2px 0 6px">Days you can teach <span style="font-weight:400;color:#64748b">(tap all that apply)</span></label><div class="ts-pills">' +
         DAYS7.map(function (x) { return '<button type="button" data-ts-day="' + x + '" aria-pressed="false">' + x + "</button>"; }).join("") + "</div></div>" +
         '<div class="tsp-pair"><div><label for="' + P + 'perweek">Classes per week</label><select id="' + P + 'perweek" class="input"><option value="">Select…</option>' + ["2", "3", "4", "5", "6", "Flexible"].map(function (x) { return "<option>" + E(x) + "</option>"; }).join("") + "</select></div>" +
-        '<div><label for="' + P + 'dur">Time per class</label><select id="' + P + 'dur" class="input"><option value="">Select…</option>' + ["30 min", "45 min", "1 hour", "1.5 hours", "2 hours"].map(function (x) { return "<option>" + E(x) + "</option>"; }).join("") + "</select></div></div>";
+        '<div><label for="' + P + 'dur">Time per class</label><select id="' + P + 'dur" class="input"><option value="">Select…</option>' + ["45 min", "1 hour", "1.5 hours", "2 hours"].map(function (x) { return "<option>" + E(x) + "</option>"; }).join("") + "</select></div></div>";
       fld.parentNode.insertBefore(d, fld);
       areasWrap = document.getElementById(P + "areaswrap");
       var ai = document.getElementById(P + "areas");
