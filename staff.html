@@ -1118,6 +1118,20 @@ body.pol-gated .pol-gate-bar span{display:block;font-size:12.5px;opacity:.9;marg
 .crm-al-chip.seen{opacity:.6;font-weight:600}
 .crm-al-cw{display:inline-flex;align-items:center;gap:2px}
 .crm-qn-needs{color:#b91c1c!important;font-weight:800!important}
+.lead-fdr{border:1px solid #e2e8f0;border-radius:12px;padding:0 10px;background:#f8fafc}
+.lead-fdr>summary{list-style:none;cursor:pointer;padding:9px 0;font-size:13.5px;font-weight:800;color:#0f172a;display:flex;align-items:center;gap:8px}
+.lead-fdr>summary::-webkit-details-marker{display:none}
+.lead-fdr>summary::after{content:"▾";margin-left:auto;color:#64748b}.lead-fdr[open]>summary::after{content:"▴"}
+.lead-fdr-h{font-size:11.5px;font-weight:600;color:#64748b}.lead-fdr[open] .lead-fdr-h{display:none}
+#leadFiltersN:not(:empty){background:#1d4ed8;color:#fff;border-radius:999px;padding:1px 8px;font-size:11.5px}
+.lead-rv{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.lead-rv .btn-sm{padding:6px 10px;font-size:12.5px}
+/* 18 Dec 2026: 8 buttons no longer run into each other: each label stays inside its own button; on very small phones the bar can be slid sideways */
+.crm-qnav{grid-auto-columns:minmax(46px,1fr)!important;overflow-x:auto;scrollbar-width:none;gap:2px!important}
+.crm-qnav::-webkit-scrollbar{display:none}
+.crm-qnav>button{min-width:0;overflow:hidden;padding:5px 1px!important}
+.crm-qnav>button{white-space:nowrap;text-overflow:ellipsis}
+@media (max-width:430px){.crm-qnav>button{font-size:10px!important;letter-spacing:-.2px}.crm-qnav>button>span{font-size:16px!important}}
 .crm-al-x{border:0;background:#fee2e2;color:#991b1b;border-radius:999px;width:22px;height:22px;font-size:11px;font-weight:800;cursor:pointer;font-family:inherit;padding:0}
 .crm-al-none{font-size:12px;font-weight:700;color:#15803d;padding:5px 4px}
 .crm-al-oldbtn{border-color:#cbd5e1!important;color:#475569!important;background:#f8fafc!important}
@@ -3316,8 +3330,11 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
       <!-- TAB: PARENT LEADS / ASSIGNED TUITIONS -->
       <div id="panel-leads" style="display:none;">
         <div class="card">
-          <div class="grid-2" style="margin-bottom:8px;">
-            <input id="leadSearch" class="input" placeholder="🔍 Search parent, class, subject, tutor, phone..." oninput="renderLeads()" aria-label="Search Parent Leads">
+          <input id="leadSearch" class="input" style="margin-bottom:8px;" placeholder="🔍 Search parent, class, subject, tutor, phone..." oninput="renderLeads()" aria-label="Search Parent Leads">
+          <!-- 18 Dec 2026: all other filters are in one "Filters" box (closed by default) so the leads show on the first screen -->
+          <details id="leadFiltersDr" class="lead-fdr">
+          <summary>🔍 Filters <span id="leadFiltersN"></span><span class="lead-fdr-h">tap to open</span></summary>
+          <div class="grid-2" style="margin:8px 0;">
             <input id="leadAreaFilter" class="input" placeholder="📍 Filter Varanasi Area (Lanka, Sigra...)" oninput="renderLeads()" aria-label="Filter Parent Leads by Varanasi Area">
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
@@ -3370,14 +3387,17 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
             </label>
             <button type="button" class="btn btn-outline btn-sm" onclick="resetLeadFilters()">✕ Reset</button>
           </div>
+          </details>
         </div>
         <div id="crmWaDispatchBanner" style="display:none;background:#f0fdf4;border:2px solid #16a34a;border-radius:14px;padding:12px 14px;margin-bottom:10px;"></div>
         <div id="leadsQuickChips" class="crm-lq"></div>
         <div id="leadsCountBar" class="crm-count-bar"></div>
-        <div id="leadRange" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;"></div>
-        <div id="leadViewToggle" style="display:flex;gap:6px;margin-bottom:10px;">
+        <div class="lead-rv">
+        <div id="leadRange" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+        <div id="leadViewToggle" style="display:flex;gap:6px;">
           <button type="button" id="lvBtn-list" class="btn btn-primary btn-sm" onclick="setLeadView('list')">☰ List</button>
           <button type="button" id="lvBtn-board" class="btn btn-outline btn-sm" onclick="setLeadView('board')">▥ Columns</button>
+        </div>
         </div>
         <div id="leadsList"></div>
       </div>
@@ -6703,7 +6723,14 @@ return;
 btn.disabled = true;
 btn.textContent = "⏳ Verifying PIN...";
 try {
-const r = await postToBackend({ action: "unlockStaffPortal", portalPin: pin });
+let __dev = ""; try { __dev = localStorage.getItem("alennTrustDev") || ""; } catch (e) {}
+const r = await postToBackend({ action: "unlockStaffPortal", portalPin: pin, deviceToken: __dev });
+if (r && r.status === "ok" && r.valid && r.autoLogin && r.autoLogin.user && r.autoLogin.token) {
+pinInput.value = "";
+finishCrmLogin({ user: r.autoLogin.user, token: r.autoLogin.token });
+return;
+}
+if (__dev && r && r.status === "ok" && r.valid) { try { localStorage.removeItem("alennTrustDev"); } catch (e) {} } // expired / password changed
 if (r && r.status === "ok" && r.valid && Array.isArray(r.staffList) && r.staffList.length) {
 unlockedStaffCache = r.staffList;
 const sel = document.getElementById("loginUser");
@@ -6797,6 +6824,7 @@ box.style.cssText = "margin-top:14px;padding:14px;border:1px solid #cbd5e1;borde
 box.innerHTML = '<div style="font-weight:700;margin-bottom:4px;">🔐 Verification code</div>' +
 '<div style="font-size:12.5px;color:#475569;margin-bottom:8px;">A 6-digit code was emailed to your registered email. Enter it below to finish login.</div>' +
 '<input id="crmOtpInput" class="input" type="tel" inputmode="numeric" maxlength="6" placeholder="6-digit code" autocomplete="one-time-code" style="margin-bottom:8px;">' +
+(String(uid).toLowerCase() !== "rahul" ? '<label style="display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:#334155;margin:0 0 8px;cursor:pointer;"><input id="crmRememberDev" type="checkbox" checked style="width:17px;height:17px;margin-top:1px;"><span><b>इस फ़ोन को 30 दिन याद रखें</b> — अगली बार सिर्फ़ PIN से खुलेगा। (सिर्फ़ अपने फ़ोन पर टिक करें / Only on your own phone)</span></label>' : '') +
 '<button type="button" id="crmOtpBtn" class="btn btn-primary">Verify & Login</button>';
 document.getElementById("crmLoginSubmitBtn").closest("form").appendChild(box);
 const inp = document.getElementById("crmOtpInput"); inp.focus();
@@ -6804,7 +6832,9 @@ const go = async function () {
 const code = String(inp.value || "").replace(/\D/g, "");
 if (code.length !== 6) { toast("⚠ Enter the 6-digit code from your email."); return; }
 const b = document.getElementById("crmOtpBtn"); b.disabled = true; b.textContent = "⏳ Verifying...";
-const r = await postToBackend({ action: "verifyLoginOtp", uid: uid, code: code });
+const __rem = document.getElementById("crmRememberDev");
+const r = await postToBackend({ action: "verifyLoginOtp", uid: uid, code: code, rememberDevice: (__rem && __rem.checked) ? "1" : "" });
+try { if (r && r.deviceToken) localStorage.setItem("alennTrustDev", r.deviceToken); } catch (e) {}
 b.disabled = false; b.textContent = "Verify & Login";
 if (r && r.status === "ok" && r.valid && r.user) finishCrmLogin(r);
 else toast("❌ " + ((r && r.message) || "Wrong code. Please try again."));
@@ -9432,7 +9462,19 @@ function telHref(rawPhone, clean10) {
 const intlD = intlPhoneDigits(rawPhone);
 return intlD ? "tel:+" + intlD : "tel:+91" + clean10;
 }
+function leadFiltersCount_() {
+  try {
+    const v = id => { const e = document.getElementById(id); return e ? (e.type === "checkbox" ? e.checked : String(e.value || "").trim()) : ""; };
+    let n = 0;
+    if (v("leadAreaFilter")) n++;
+    // the Active / Confirmed / Closed / All tabs already show the status choice, so it is not counted here
+    ["leadFlagFilter", "leadMarketFilter", "leadStaffFilter"].forEach(id => { if (v(id)) n++; });
+    ["leadPendingReportsOnly", "leadParentFeedbackOnly", "leadShowHidden"].forEach(id => { if (v(id)) n++; });
+    const el = document.getElementById("leadFiltersN"); if (el) el.textContent = n ? n + " on" : "";
+  } catch (e) {}
+}
 function renderLeads() {
+try { leadFiltersCount_(); } catch (e) {}
 try { crmFilterSync_(); } catch (e) {}
 const isDir = currentUser?.role === "director";
 const showHidden = isDir && document.getElementById("leadShowHidden")?.checked;
