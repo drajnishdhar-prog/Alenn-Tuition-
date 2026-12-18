@@ -4398,7 +4398,20 @@ flagReason: "",
 flaggedBy: "",
 hidden: false
 };
-const inqRes = await postToBackend({ action: "addLead", pageUrl: window.location.href, data: prepareLeadPayload(lead), ...__botSig() });
+const __inqPayload = { action: "addLead", pageUrl: window.location.href, data: prepareLeadPayload(lead), ...__botSig() };
+let inqRes = await postToBackend(__inqPayload);
+// 18 Dec 2026: never lose a lead. If the server did not confirm, keep it safely on this phone and send it again by itself.
+let __inqQueued = false;
+if (inqRes && inqRes.status === "error" && inqRes.message && !/too many|try again later/i.test(inqRes.message)) {
+btn.disabled = false; btn.textContent = "🚀 Submit Tutor Inquiry (Free Demo)";
+toast("⚠ " + inqRes.message);
+return;
+}
+if (!inqRes || (inqRes.status !== "ok" && inqRes.status !== "duplicate")) {
+await new Promise(r => setTimeout(r, 2500));
+inqRes = await postToBackend(__inqPayload);
+if (!inqRes || (inqRes.status !== "ok" && inqRes.status !== "duplicate")) { alennQueueLead_(__inqPayload); __inqQueued = true; }
+}
 if (inqRes && inqRes.status === "duplicate" && inqRes.existingLead) {
 btn.disabled = false; btn.textContent = "🚀 Submit Tutor Inquiry (Free Demo)";
 const ex = inqRes.existingLead;
@@ -4436,8 +4449,48 @@ document.getElementById("inqSuccessSummary").innerHTML = `
 const waText = `Hello Alenn Tuition Bureau, I just submitted a Free Demo inquiry.\nName: ${lead.name}\nPhone: ${lead.phone}\nClass/Exam: ${lead.classExam}${lead.specificClass ? " (" + lead.specificClass + ")" : ""}\nSubjects: ${lead.subjects}\nArea: ${lead.area}\nBudget: ${lead.budget}\nMode: ${lead.mode}`;
 document.getElementById("inqSuccessWaBtn").href = "https://wa.me/919919991185?text=" + encodeURIComponent(waText);
 navigateTo("inquiry-success");
+if (__inqQueued) {
+const sb = document.getElementById("inqSuccessSummary");
+if (sb) sb.insertAdjacentHTML("afterbegin", '<div style="background:#fef3c7;border:1px solid #fcd34d;border-radius:10px;padding:8px 10px;margin-bottom:8px;font-size:13px;color:#78350f;"><b>📶 नेटवर्क धीमा है।</b> आपकी रिक्वेस्ट इस फ़ोन में सुरक्षित है और अपने-आप हमें भेज दी जाएगी — दोबारा भरने की ज़रूरत नहीं। जल्दी चाहिए तो नीचे WhatsApp बटन दबाएँ।<br><small>Your request is saved on this phone and will be sent automatically. No need to fill again.</small></div>');
+toast("✅ Saved. It will be sent automatically.");
+} else {
 toast("✅ Inquiry Submitted! Coordinator will call shortly.");
 }
+}
+/* 18 Dec 2026: safe queue for parent inquiries that the server did not confirm (no internet, server busy).
+   Kept in this browser; sent again on page open, when the internet comes back, and every minute. A copy that
+   already reached us comes back as "duplicate" and is simply removed, so a lead is never added twice. */
+function alennLeadQueueGet_() { try { return JSON.parse(localStorage.getItem("alennLeadQueue") || "[]") || []; } catch (e) { return []; } }
+function alennLeadQueueSet_(q) { try { localStorage.setItem("alennLeadQueue", JSON.stringify(q)); } catch (e) {} }
+function alennQueueLead_(payload) {
+const q = alennLeadQueueGet_();
+const id = payload && payload.data && payload.data.id;
+if (!q.some(x => x.payload && x.payload.data && x.payload.data.id === id)) q.push({ t: Date.now(), payload: payload });
+alennLeadQueueSet_(q);
+alennStartLeadQueue_();
+}
+let __alennQBusy = false, __alennQTimer = 0;
+async function alennFlushLeadQueue_() {
+if (__alennQBusy) return; __alennQBusy = true;
+try {
+const q = alennLeadQueueGet_(), keep = [];
+for (const it of q) {
+if (!it || !it.payload || Date.now() - (it.t || 0) > 14 * 864e5) continue;
+const r = await postToBackend(it.payload);
+const done = r && (r.status === "ok" || r.status === "duplicate" || (r.status === "error" && r.message && !/too many|try again later/i.test(r.message)));
+if (!done) keep.push(it);
+}
+const latest = alennLeadQueueGet_().filter(x => !q.some(y => y.payload && x.payload && y.payload.data && x.payload.data && y.payload.data.id === x.payload.data.id));
+alennLeadQueueSet_(keep.concat(latest));
+if (!keep.length && !latest.length && __alennQTimer) { clearInterval(__alennQTimer); __alennQTimer = 0; }
+} finally { __alennQBusy = false; }
+}
+function alennStartLeadQueue_() {
+if (!alennLeadQueueGet_().length) return;
+if (!__alennQTimer) __alennQTimer = setInterval(alennFlushLeadQueue_, 60000);
+}
+window.addEventListener("online", function () { setTimeout(alennFlushLeadQueue_, 1500); });
+setTimeout(function () { if (alennLeadQueueGet_().length) { alennStartLeadQueue_(); alennFlushLeadQueue_(); } }, 4000);
 function getTutorFormValues() {
 return {
 name: document.getElementById("tutName").value.trim(),

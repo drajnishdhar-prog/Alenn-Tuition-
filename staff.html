@@ -1117,6 +1117,7 @@ body.pol-gated .pol-gate-bar span{display:block;font-size:12.5px;opacity:.9;marg
 .crm-al-chip{border:1px solid #fdba74;background:#fff;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:700;color:#9a3412;cursor:pointer;font-family:inherit}
 .crm-al-chip.seen{opacity:.6;font-weight:600}
 .crm-al-cw{display:inline-flex;align-items:center;gap:2px}
+.crm-qn-needs{color:#b91c1c!important;font-weight:800!important}
 .crm-al-x{border:0;background:#fee2e2;color:#991b1b;border-radius:999px;width:22px;height:22px;font-size:11px;font-weight:800;cursor:pointer;font-family:inherit;padding:0}
 .crm-al-none{font-size:12px;font-weight:700;color:#15803d;padding:5px 4px}
 .crm-al-oldbtn{border-color:#cbd5e1!important;color:#475569!important;background:#f8fafc!important}
@@ -3123,6 +3124,7 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
 
       <!-- 12 Dec 2026: quick bar (stays on top while scrolling), my links & money, all alerts in one line -->
       <nav id="crmQnav" class="crm-qnav" aria-label="CRM sections">
+        <button type="button" id="crmQnNeeds" class="crm-qn-needs" style="display:none;" onclick="crmOpenNeeds_()"><span>🚩<b id="crmQnNeedsN" class="crm-qn-n">0</b></span>Action</button>
         <button type="button" data-t="leads" onclick="crmGo_('leads')"><span>👨‍👩‍👧</span>Parents</button>
         <button type="button" data-t="tutors" onclick="crmGo_('tutors')"><span>🎓</span>Tutors</button>
         <button type="button" data-t="money" onclick="crmGoMoney_()"><span>💰</span>Money</button>
@@ -7282,6 +7284,36 @@ function policyGateLogout_() {
   document.body.classList.remove("pol-gated");
   if (typeof logoutCrm === "function") logoutCrm(); else location.reload();
 }
+/* 18 Dec 2026: "🚩 Needs attention" is now one tap away from the CRM top bar (red Action button, Director only).
+   It opens the same list (with the same Send / Approve / Skip buttons) in a sheet, so the Policy page is not needed. */
+function crmNeedsSync_() {
+  const b = document.getElementById("crmQnNeeds"), n = document.getElementById("crmQnNeedsN");
+  const isDir = !!(staffPolicyCache && staffPolicyCache.isDirector);
+  const c = Number(window.__polFlagsN || 0);
+  if (b) b.style.display = isDir ? "" : "none";
+  if (n) { n.textContent = c; n.style.display = c ? "" : "none"; }
+  const body = document.getElementById("crmNeedsBody");
+  if (body && document.getElementById("crmNeedsSheet") && document.getElementById("crmNeedsSheet").style.display !== "none") body.innerHTML = crmNeedsHtml_();
+}
+function crmNeedsHtml_() {
+  const html = String(window.__polFlagsHtml || "");
+  if (!html) return '<div style="padding:16px;text-align:center;color:var(--muted);">⏳ Loading…</div>';
+  return html.replace(/^<details/, "<details open");
+}
+async function crmOpenNeeds_() {
+  let sh = document.getElementById("crmNeedsSheet");
+  if (!sh) {
+    sh = document.createElement("div"); sh.id = "crmNeedsSheet";
+    sh.style.cssText = "position:fixed;inset:0;z-index:9000;background:rgba(15,23,42,.45);display:flex;align-items:flex-end;justify-content:center;";
+    sh.innerHTML = '<div style="background:#fff;width:100%;max-width:720px;max-height:88vh;overflow:auto;border-radius:16px 16px 0 0;padding:12px 12px 20px;box-shadow:0 -8px 30px rgba(0,0,0,.2);"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;"><b style="font-size:16px;">🚩 Needs attention</b><button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById(\'crmNeedsSheet\').style.display=\'none\'">✕ Close</button></div><div id="crmNeedsBody"></div></div>';
+    sh.addEventListener("click", e => { if (e.target === sh) sh.style.display = "none"; });
+    document.body.appendChild(sh);
+  }
+  sh.style.display = "flex";
+  document.getElementById("crmNeedsBody").innerHTML = crmNeedsHtml_();
+  if (!window.__polFlagsHtml) { try { const box = document.getElementById("policyBox"); if (staffPolicyCache && box && !box.childElementCount) renderStaffPolicies_(staffPolicyCache); } catch (e) {} }
+  loadStaffPolicies(true); // refresh quietly in the background
+}
 function renderStaffPolicies_(r) {
 const box = document.getElementById("policyBox");
 if (!box) return;
@@ -7546,13 +7578,15 @@ const heardHtml = hd ? `<div class="card">
 </div>` : "";
 const flags = r.flags || [];
 window.__outFlags = {}; flags.forEach(f => { if (f.kind === "outreach") window.__outFlags[f.objRow] = f.out; });
-const flagIcon = k => ({ outreach: "📨", round: "🔁", rule: "⚖️", person: "🙅", pending: "⏳", suggestion: "💡", regs: "🧾", manual: "🧾", dispute: "⚠️", leadsrc: "📞", srcreq: "🔒", late: "⏰", close: "📅", unpaid: "💸", pcash: "💵" })[k] || "🚩";
+const flagIcon = k => ({ outnomatch: "📭", outreach: "📨", round: "🔁", rule: "⚖️", person: "🙅", pending: "⏳", suggestion: "💡", regs: "🧾", manual: "🧾", dispute: "⚠️", leadsrc: "📞", srcreq: "🔒", late: "⏰", close: "📅", unpaid: "💸", pcash: "💵" })[k] || "🚩";
 const flagsHtml = r.isDirector ? `<details class="card pol-alert" style="border:2px solid ${flags.length ? "#f87171" : "#86efac"};background:${flags.length ? "#fef2f2" : "#f0fdf4"};"${flags.length && flags.length <= 2 ? " open" : ""}>
 <summary class="pol-alert-s" style="color:${flags.length ? "#991b1b" : "#166534"};">🚩 Needs attention (${flags.length})${flags.length ? `<span class="pol-alert-h">Tap to ${flags.length <= 2 ? "close" : "open"}</span>` : ""}</summary>
 ${r.rulesEdited ? `<div style="margin:6px 0 10px;padding:8px;border-radius:8px;background:#fff7ed;font-size:13px;">You changed the rules after the last agreement round. When you are ready, start a new round. Everyone (you too) will then answer again, once.<br><button type="button" class="btn btn-sm" style="margin-top:6px;background:#ea580c;color:#fff;" onclick="policyOpenRound()">🔁 Start new agreement round</button></div>` : ""}
-${flags.length ? flags.map(f => `<div style="padding:8px 0;border-top:1px solid #fecaca;font-size:13px;"><b>${flagIcon(f.kind)} ${esc(f.title)}</b><div style="white-space:pre-line;color:#334155;margin-top:2px;">${esc(f.detail)}</div><div style="margin-top:4px;display:flex;gap:6px;flex-wrap:wrap;">${f.kind === "rule" && f.ruleNo && f.key.indexOf("discuss|") === 0 ? `<button type="button" class="btn btn-outline btn-sm" onclick="policyRuleStatus('${esc(f.ruleNo)}','Agreed')">✅ Mark rule as agreed (final)</button>` : ""}${f.kind === "outreach" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyOutreach(${Number(f.objRow)},'send')">✅ Send</button><button type="button" class="btn btn-outline btn-sm" onclick="policyOutreach(${Number(f.objRow)},'edit')">✏️ Edit</button><button type="button" class="btn btn-red btn-sm" onclick="policyOutreach(${Number(f.objRow)},'skip')">⏭ Skip</button>` : ""}${f.kind === "srcreq" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyDecideSource(${Number(f.objRow)},'approve')">✅ Approve change</button><button type="button" class="btn btn-red btn-sm" onclick="policyDecideSource(${Number(f.objRow)},'reject')">❌ Keep old source</button>` : ""}${(f.kind === "dispute" && f.restoreTo && f.leadId) ? `<button type="button" class="btn btn-green btn-sm" data-to="${esc(f.restoreTo)}" onclick="policyDecideSource(${Number(f.objRow)},'restore',this.dataset.to)">↩ Put back ${esc(f.restoreTo)}</button>` : ""}${f.kind === "leadsrc" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyConfirmLeadSource('${esc(f.leadId)}','Confirmed')">Confirm source</button><button type="button" class="btn btn-red btn-sm" onclick="policyConfirmLeadSource('${esc(f.leadId)}','Rejected')">Remove source</button>` : ""}${f.kind === "manual" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyReviewManual('${esc(f.paymentId)}','Confirmed')">Confirm</button><button type="button" class="btn btn-red btn-sm" onclick="policyReviewManual('${esc(f.paymentId)}','Rejected')">Reject</button>` : ""}${f.kind === "pcash" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyReviewParentFee('${esc(f.entryId)}','Confirmed')">Confirm</button><button type="button" class="btn btn-red btn-sm" onclick="policyReviewParentFee('${esc(f.entryId)}','Rejected')">Reject</button>` : ""}${f.kind === "late" && f.lateKey ? `<button type="button" class="btn btn-outline btn-sm" onclick="policyExcuseLate('${esc(f.lateKey)}')">Excuse</button>` : ""}${f.kind === "close" && f.month ? `<button type="button" class="btn btn-primary btn-sm" onclick="policyCloseMonth('${esc(f.month)}')">Close ${esc(policyMonthName_(f.month))}</button>` : ""}${f.canResolve ? `<button type="button" class="btn btn-outline btn-sm" onclick="policyResolveFlag('${esc(f.key)}', this.dataset.title)" data-title="${esc(f.title)}">✔ Mark resolved</button>` : ""}</div></div>`).join("") : `<p style="font-size:13px;color:#166534;">Nothing needs your attention right now. 👍</p>`}
+${flags.length ? flags.map(f => `<div style="padding:8px 0;border-top:1px solid #fecaca;font-size:13px;"><b>${flagIcon(f.kind)} ${esc(f.title)}</b><div style="white-space:pre-line;color:#334155;margin-top:2px;">${esc(f.detail)}</div><div style="margin-top:4px;display:flex;gap:6px;flex-wrap:wrap;">${f.kind === "rule" && f.ruleNo && f.key.indexOf("discuss|") === 0 ? `<button type="button" class="btn btn-outline btn-sm" onclick="policyRuleStatus('${esc(f.ruleNo)}','Agreed')">✅ Mark rule as agreed (final)</button>` : ""}${f.kind === "outnomatch" ? `<button type="button" class="btn btn-outline btn-sm" onclick="policyAdmin_({ op: 'outreachDecide', row: ${Number(f.objRow)}, decision: 'dismiss' }, '✓ Removed.')">✕ OK, हटाएँ</button>` : ""}${f.kind === "outreach" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyOutreach(${Number(f.objRow)},'send')">✅ Send</button><button type="button" class="btn btn-outline btn-sm" onclick="policyOutreach(${Number(f.objRow)},'edit')">✏️ Edit</button><button type="button" class="btn btn-red btn-sm" onclick="policyOutreach(${Number(f.objRow)},'skip')">⏭ Skip</button>` : ""}${f.kind === "srcreq" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyDecideSource(${Number(f.objRow)},'approve')">✅ Approve change</button><button type="button" class="btn btn-red btn-sm" onclick="policyDecideSource(${Number(f.objRow)},'reject')">❌ Keep old source</button>` : ""}${(f.kind === "dispute" && f.restoreTo && f.leadId) ? `<button type="button" class="btn btn-green btn-sm" data-to="${esc(f.restoreTo)}" onclick="policyDecideSource(${Number(f.objRow)},'restore',this.dataset.to)">↩ Put back ${esc(f.restoreTo)}</button>` : ""}${f.kind === "leadsrc" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyConfirmLeadSource('${esc(f.leadId)}','Confirmed')">Confirm source</button><button type="button" class="btn btn-red btn-sm" onclick="policyConfirmLeadSource('${esc(f.leadId)}','Rejected')">Remove source</button>` : ""}${f.kind === "manual" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyReviewManual('${esc(f.paymentId)}','Confirmed')">Confirm</button><button type="button" class="btn btn-red btn-sm" onclick="policyReviewManual('${esc(f.paymentId)}','Rejected')">Reject</button>` : ""}${f.kind === "pcash" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyReviewParentFee('${esc(f.entryId)}','Confirmed')">Confirm</button><button type="button" class="btn btn-red btn-sm" onclick="policyReviewParentFee('${esc(f.entryId)}','Rejected')">Reject</button>` : ""}${f.kind === "late" && f.lateKey ? `<button type="button" class="btn btn-outline btn-sm" onclick="policyExcuseLate('${esc(f.lateKey)}')">Excuse</button>` : ""}${f.kind === "close" && f.month ? `<button type="button" class="btn btn-primary btn-sm" onclick="policyCloseMonth('${esc(f.month)}')">Close ${esc(policyMonthName_(f.month))}</button>` : ""}${f.canResolve ? `<button type="button" class="btn btn-outline btn-sm" onclick="policyResolveFlag('${esc(f.key)}', this.dataset.title)" data-title="${esc(f.title)}">✔ Mark resolved</button>` : ""}</div></div>`).join("") : `<p style="font-size:13px;color:#166534;">Nothing needs your attention right now. 👍</p>`}
 <p style="font-size:11.5px;color:var(--muted);margin-top:6px;">After you discuss and finalise a rule: edit its text in the StaffPolicy sheet if needed, mark it as agreed here, then start a new agreement round.</p>
 </details>` : "";
+window.__polFlagsHtml = flagsHtml; window.__polFlagsN = flags.length;
+try { crmNeedsSync_(); } catch (e) {}
 const testOn = r.isDirector && r.testMode;
 const testBanner = testOn ? `<div class="card" style="border:2px dashed #7c3aed;background:#f5f3ff;"><b style="color:#5b21b6;">🧪 TEST MODE.</b> <span style="font-size:13px;">You are looking at sample data in separate TEST sheets. Nothing here counts in real totals, the leaderboard or WhatsApp. Agree / disagree answers are always real.</span><div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;"><button type="button" class="btn btn-outline btn-sm" onclick="policyTestMode(false)">Leave test mode</button><button type="button" class="btn btn-outline btn-sm" onclick="policyTestData('testLoad')">Load sample data</button><button type="button" class="btn btn-red btn-sm" onclick="policyTestData('testClear')">Remove all test data</button></div></div>` : "";
 const st = r.settings || {};
@@ -15530,6 +15564,273 @@ try { window.alennSmartTutor({"form": "tutorForm", "classes": "tutClasses", "sub
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") maybeSync(120000); });
   setInterval(function () { if (document.visibilityState === "visible" && !modalOpen()) maybeSync(300000); }, 60000);
   setTimeout(function () { maybeSync(20000); }, 2500);
+})();
+</script>
+<script id="lead-modal-compact">
+/* 18 Dec 2026 (Director asked): shorter "Manage lead" window + phone Back closes a pop-up first.
+   Nothing is removed and no field id changes: the same boxes are only MOVED into
+   (1) a "Quick" part on top (coordinator + status, tutor, demo date/time),
+   (2) small closed drawers with a one-line summary (open by a tap), and
+   (3) a Save / Call / WhatsApp bar that stays at the bottom while scrolling.
+   A drawer that needs attention (new parent feedback, tutor report to verify, a flag) opens by itself. */
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function fieldOf(id) { var e = $(id); return e ? e.closest(".field") : null; }
+  function build() {
+    var M = $("leadModal"); if (!M || M.getAttribute("data-lmc")) return;
+    var box = M.querySelector(".modal"); if (!box || !$("lmStatus") || !$("lmStaff")) return;
+    M.setAttribute("data-lmc", "1");
+    var css = document.createElement("style");
+    css.textContent =
+      "#leadModal .modal{padding:14px 14px 0}" +
+      "#leadModal .field{margin-bottom:9px}" +
+      "#leadModal .input{padding:9px 11px;font-size:14px}" +
+      "#leadModal label{font-size:12.5px}" +
+      "#leadModal .lmc-q2{display:grid;grid-template-columns:1fr 1fr;gap:8px}" +
+      "#leadModal .lmc-q2 > .field{min-width:0}" +
+      "#leadModal .lmc-info{font-size:12.5px;color:#334155;margin:-6px 0 10px;line-height:1.45}" +
+      "#leadModal details.lmc-dr{border:1px solid #e2e8f0;border-radius:12px;margin-bottom:8px;background:#fff}" +
+      "#leadModal details.lmc-dr > summary{list-style:none;cursor:pointer;padding:10px 12px;display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:800;color:#0f172a}" +
+      "#leadModal details.lmc-dr > summary::-webkit-details-marker{display:none}" +
+      "#leadModal details.lmc-dr > summary::after{content:'▾';margin-left:auto;color:#64748b}" +
+      "#leadModal details.lmc-dr[open] > summary::after{content:'▴'}" +
+      "#leadModal details.lmc-dr .lmc-sum{font-weight:600;color:#64748b;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55%}" +
+      "#leadModal details.lmc-dr.lmc-need{border-color:#f59e0b;background:#fffbeb}" +
+      "#leadModal details.lmc-dr > .lmc-in{padding:4px 10px 8px}" +
+      "#leadModal .lmc-bar{position:sticky;bottom:0;background:#fff;border-top:1px solid #e2e8f0;margin:6px -14px 0;padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;gap:7px;z-index:5;box-shadow:0 -6px 14px rgba(15,23,42,.06)}" +
+      "#leadModal .lmc-bar .btn{margin:0!important}" +
+      "#leadModal .lmc-bar .lmc-save{flex:1}" +
+      "#leadModal .lmc-bar a{display:inline-flex;align-items:center;justify-content:center;min-width:48px;border-radius:12px;font-size:20px;text-decoration:none}" +
+      "#leadModal .lmc-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0 8px;font-size:12.5px;font-weight:800;color:#334155}" +
+      "#leadModal .lmc-hd button{border:1px solid #cbd5e1;background:#f8fafc;color:#1d4ed8;font:700 12px inherit;font-family:inherit;border-radius:999px;padding:5px 10px;cursor:pointer;white-space:nowrap}" +
+      "#leadModal .lmc-call{background:#1d4ed8;color:#fff}#leadModal .lmc-wa{background:#15803d;color:#fff}";
+    document.head.appendChild(css);
+    var title = $("lmTitle"), head = title && title.parentNode;
+    var info = document.createElement("div"); info.id = "lmcInfo"; info.className = "lmc-info";
+    if (head) head.parentNode.insertBefore(info, head.nextSibling);
+    // Quick part: coordinator + status side by side, tutor box, demo date/time
+    var fStaff = fieldOf("lmStaff"), fStatus = fieldOf("lmStatus"), fAllot = fieldOf("lmAssignedDate");
+    var tutorBox = $("lmTutor") && $("lmTutor").closest(".field");
+    var demoRow = $("lmDemoDate") && $("lmDemoDate").closest(".grid-2");
+    var q2 = document.createElement("div"); q2.className = "lmc-q2";
+    fStaff.parentNode.insertBefore(q2, fStaff);
+    q2.appendChild(fStaff); q2.appendChild(fStatus);
+    if (tutorBox) q2.parentNode.insertBefore(tutorBox, q2.nextSibling);
+    if (demoRow && tutorBox) tutorBox.parentNode.insertBefore(demoRow, tutorBox.nextSibling);
+    var anchor = demoRow || tutorBox || q2;
+    // a clear heading over the drawers, with "Open all" so nothing ever feels missing
+    var hd = document.createElement("div"); hd.className = "lmc-hd";
+    hd.innerHTML = '<span>📂 बाकी जानकारी — टैप करके खोलें / More details</span><button type="button" id="lmcAll">सब खोलें / Open all</button>';
+    anchor.parentNode.insertBefore(hd, anchor.nextSibling); anchor = hd;
+    hd.querySelector("button").onclick = function () {
+      var ds = M.querySelectorAll("details.lmc-dr"), anyClosed = [].some.call(ds, function (d) { return !d.open; });
+      [].forEach.call(ds, function (d) { d.open = anyClosed; });
+      this.textContent = anyClosed ? "सब बंद करें / Close all" : "सब खोलें / Open all";
+    };
+    function drawer(key, icon, label, nodes) {
+      nodes = nodes.filter(Boolean); if (!nodes.length) return null;
+      var d = document.createElement("details"); d.className = "lmc-dr"; d.id = "lmcDr_" + key;
+      d.innerHTML = "<summary>" + icon + " " + label + ' <span class="lmc-sum" id="lmcSum_' + key + '"></span></summary><div class="lmc-in"></div>';
+      var inner = d.lastChild;
+      anchor.parentNode.insertBefore(d, anchor.nextSibling); anchor = d;
+      nodes.forEach(function (n) { inner.appendChild(n); });
+      return d;
+    }
+    var feeRow = $("lmConfirmedDate") && $("lmConfirmedDate").closest(".grid-2");
+    var allotRow = fAllot ? fAllot.closest(".grid-2") : null; // the old row now holds only the allotted date
+    var waChecks = $("lmAutoNotifyParentWa") && $("lmAutoNotifyParentWa").closest("div");
+    var waBtns = []; [].forEach.call(box.querySelectorAll(":scope > .grid-2"), function (g) { if (g.querySelector('[onclick^="notify"]')) waBtns.push(g); });
+    drawer("src", "📞", "Lead source", [fieldOf("lmLeadBy"), fieldOf("lmHeard")]);
+    drawer("time", "⏰", "Class timing &amp; address", [fieldOf("lmClassTiming"), fieldOf("lmAddress")]);
+    drawer("fee", "💰", "Dates, fee &amp; commission", [allotRow, feeRow, $("lmFeeBox"), fieldOf("lmCommStatus")]);
+    drawer("pfb", "🏡", "Parent feedback", [$("lmParentFeedbackBox")]);
+    drawer("rep", "📋", "Tutor report &amp; verification", [$("lmTutorReportBox")]);
+    drawer("notes", "📝", "Follow-up notes", [fieldOf("lmNotes")]);
+    drawer("flag", "🚩", "Flag", [box.querySelector(".flag-section-box")]);
+    drawer("hist", "📜", "History", [$("lmHistoryBox")]);
+    drawer("wa", "📲", "WhatsApp messages", [waChecks].concat(waBtns));
+    // Save bar at the bottom (the original Save button is moved, not copied)
+    var save = box.querySelector('button[onclick="saveLeadChanges()"]');
+    var bar = document.createElement("div"); bar.className = "lmc-bar";
+    bar.innerHTML = '<a id="lmcCall" class="lmc-call" href="#" aria-label="Call parent">📞</a><a id="lmcWa" class="lmc-wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp parent">💬</a>';
+    if (save) { save.classList.add("lmc-save"); save.style.marginBottom = "0"; bar.insertBefore(save, bar.firstChild); }
+    box.appendChild(bar);
+  }
+  function txt(id) { var e = $(id); if (!e) return ""; if (e.tagName === "SELECT") { var o = e.options[e.selectedIndex]; return o ? o.text : ""; } return String(e.value || e.textContent || "").trim(); }
+  function setSum(k, t, need) {
+    var s = $("lmcSum_" + k), d = $("lmcDr_" + k); if (s) s.textContent = t || "";
+    if (d) { d.classList.toggle("lmc-need", !!need); if (need) d.open = true; }
+  }
+  function refresh() {
+    try {
+      build();
+      ["src", "time", "fee", "pfb", "rep", "notes", "flag", "hist", "wa"].forEach(function (k) { var d = $("lmcDr_" + k); if (d) d.open = false; }); var ab = $("lmcAll"); if (ab) ab.textContent = "सब खोलें / Open all";
+      var l = (typeof activeLeadModalData !== "undefined" && activeLeadModalData) || {};
+      var ph = String(l.phone || "").replace(/\D/g, "").slice(-10);
+      var cls = l.specificClass ? (l.classExam || "") + " — " + l.specificClass : (l.classExam || "");
+      var info = $("lmcInfo");
+      if (info) info.textContent = [cls, l.subjects, l.area, l.phone].filter(Boolean).join(" · ");
+      var c = $("lmcCall"), w = $("lmcWa");
+      if (c) c.href = ph ? "tel:+91" + ph : "#";
+      if (w) w.href = ph ? "https://wa.me/91" + ph : "#";
+      var src = txt("lmLeadBy"); setSum("src", (src && src.indexOf("Not set") === -1 ? src : "Not set") + (/locked|confirmed/i.test(txt("lmLeadByHint")) ? " 🔒" : ""));
+      setSum("time", txt("lmClassTiming") || (txt("lmAddress") ? "Address saved" : "—"));
+      var fee = txt("lmMonthlyFee"); setSum("fee", (fee ? "₹" + fee : "Fee —") + " · " + (txt("lmCommStatus").replace(/^[^A-Za-z]+/, "").split("(")[0].trim()));
+      var fb = txt("lmParentFbBadge"); var fbNew = !!(typeof hasUnreadParentFeedback === "function" && hasUnreadParentFeedback(l));
+      setSum("pfb", fb, fbNew);
+      var repNeed = !!(typeof isPendingTutorReport === "function" && isPendingTutorReport(l) && l.status !== "Closed / Cancelled");
+      setSum("rep", txt("lmTutorReportVerified"), repNeed);
+      var n = txt("lmNotes"); setSum("notes", n ? n.slice(0, 40) : "—");
+      var fl = $("lmFlag"), flagged = fl && fl.value && !/^none/i.test(fl.value);
+      setSum("flag", flagged ? txt("lmFlag") : "None", flagged);
+      setSum("hist", (txt("lmHistoryCount") || "0") + " entries");
+      setSum("wa", "Send alerts");
+      var mb = document.querySelector("#leadModal .modal"); if (mb) mb.scrollTop = 0;
+    } catch (e) {}
+  }
+  function hook() {
+    if (typeof window.openLeadModal === "function" && !window.openLeadModal.__lmc) {
+      var orig = window.openLeadModal;
+      window.openLeadModal = function () { var r = orig.apply(this, arguments); setTimeout(refresh, 0); return r; };
+      window.openLeadModal.__lmc = true;
+    }
+    build();
+  }
+  /* Phone Back button: an open pop-up window counts as one Back step. The first Back closes the pop-up and you stay
+     on the same list; the next Back works as before. Closing with ✕ also works as before. */
+  var layer = null, skipPop = false;
+  function topOpen() { var l = document.querySelectorAll(".modal-bg.open"); return l.length ? l[l.length - 1] : null; }
+  function watch() {
+    var mo = new MutationObserver(function () {
+      var open = topOpen();
+      if (open && !layer) { layer = open.id || "x"; try { history.pushState(Object.assign({}, history.state || {}, { lmcModal: 1 }), "", location.href); } catch (e) {} }
+      else if (!open && layer) { layer = null; try { if (history.state && history.state.lmcModal) { skipPop = true; history.back(); } } catch (e) {} }
+    });
+    [].forEach.call(document.querySelectorAll(".modal-bg"), function (m) { mo.observe(m, { attributes: true, attributeFilter: ["class"] }); });
+  }
+  window.addEventListener("popstate", function (ev) {
+    if (skipPop) { skipPop = false; ev.stopImmediatePropagation(); return; }
+    var open = topOpen();
+    if (open && layer) {
+      ev.stopImmediatePropagation();
+      layer = null;
+      try { if (typeof closeModal === "function" && open.id) closeModal(open.id); else open.classList.remove("open"); } catch (e) { open.classList.remove("open"); }
+    }
+  }, true);
+  function go() { hook(); watch(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+})();
+</script>
+<script id="tutor-modal-compact">
+/* 18 Dec 2026 (Director asked): the "Manage Tutor" window gets the same short layout as the lead window.
+   Nothing removed, no id changed; boxes are only moved into a top part, named drawers with a summary, and a
+   Save / Renew / Call / WhatsApp bar at the bottom. Also: in the lead window, choosing a Tuition Status now points
+   to the next thing to fill (Demo date for "Demo Scheduled", fee for "Tuition Confirmed", notes for "Closed"). */
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function fieldOf(id) { var e = $(id); return e ? e.closest(".field") : null; }
+  function build() {
+    var M = $("tutorModal"); if (!M || M.getAttribute("data-tmc")) return;
+    var box = M.querySelector(".modal"); if (!box || !$("tmPay") || !$("tmStatus")) return;
+    M.setAttribute("data-tmc", "1");
+    var css = document.createElement("style");
+    css.textContent =
+      "#tutorModal .modal{padding:14px 14px 0}#tutorModal .field{margin-bottom:9px}#tutorModal .input{padding:9px 11px;font-size:14px}#tutorModal label{font-size:12.5px}" +
+      "#tutorModal details.lmc-dr{border:1px solid #e2e8f0;border-radius:12px;margin-bottom:8px;background:#fff}" +
+      "#tutorModal details.lmc-dr > summary{list-style:none;cursor:pointer;padding:10px 12px;display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:800;color:#0f172a}" +
+      "#tutorModal details.lmc-dr > summary::-webkit-details-marker{display:none}" +
+      "#tutorModal details.lmc-dr > summary::after{content:'▾';margin-left:auto;color:#64748b}#tutorModal details.lmc-dr[open] > summary::after{content:'▴'}" +
+      "#tutorModal details.lmc-dr .lmc-sum{font-weight:600;color:#64748b;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55%}" +
+      "#tutorModal details.lmc-dr.lmc-need{border-color:#f59e0b;background:#fffbeb}#tutorModal details.lmc-dr > .lmc-in{padding:4px 10px 8px}" +
+      "#tutorModal .lmc-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0 8px;font-size:12.5px;font-weight:800;color:#334155}" +
+      "#tutorModal .lmc-hd button{border:1px solid #cbd5e1;background:#f8fafc;color:#1d4ed8;font:700 12px inherit;font-family:inherit;border-radius:999px;padding:5px 10px;cursor:pointer;white-space:nowrap}" +
+      "#tutorModal .lmc-bar{position:sticky;bottom:0;background:#fff;border-top:1px solid #e2e8f0;margin:6px -14px 0;padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;gap:7px;z-index:5;box-shadow:0 -6px 14px rgba(15,23,42,.06)}" +
+      "#tutorModal .lmc-bar .btn{margin:0!important;padding-left:10px;padding-right:10px}#tutorModal .lmc-bar .tmc-save{flex:1}" +
+      "#tutorModal .lmc-bar a{display:inline-flex;align-items:center;justify-content:center;min-width:46px;border-radius:12px;font-size:20px;text-decoration:none}" +
+      "#tutorModal .lmc-call{background:#1d4ed8;color:#fff}#tutorModal .lmc-wa{background:#15803d;color:#fff}" +
+      "#leadModal .lmc-hi{box-shadow:0 0 0 3px #f59e0b!important;transition:box-shadow .3s}";
+    document.head.appendChild(css);
+    var statusRow = $("tmStatus").closest(".grid-2");
+    var docList = $("tmDocAadhaar") && $("tmDocAadhaar").closest(".doc-check-grid") && $("tmDocAadhaar").closest(".doc-check-grid").parentNode;
+    var anchor = statusRow;
+    var hd = document.createElement("div"); hd.className = "lmc-hd";
+    hd.innerHTML = '<span>📂 बाकी जानकारी — टैप करके खोलें / More details</span><button type="button">सब खोलें / Open all</button>';
+    anchor.parentNode.insertBefore(hd, anchor.nextSibling); anchor = hd;
+    hd.querySelector("button").onclick = function () {
+      var ds = M.querySelectorAll("details.lmc-dr"), anyClosed = [].some.call(ds, function (d) { return !d.open; });
+      [].forEach.call(ds, function (d) { d.open = anyClosed; });
+      this.textContent = anyClosed ? "सब बंद करें / Close all" : "सब खोलें / Open all";
+    };
+    window.__tmcAllBtn = hd.querySelector("button");
+    function drawer(key, icon, label, nodes) {
+      nodes = nodes.filter(Boolean); if (!nodes.length) return;
+      var d = document.createElement("details"); d.className = "lmc-dr"; d.id = "tmcDr_" + key;
+      d.innerHTML = "<summary>" + icon + " " + label + ' <span class="lmc-sum" id="tmcSum_' + key + '"></span></summary><div class="lmc-in"></div>';
+      anchor.parentNode.insertBefore(d, anchor.nextSibling); anchor = d;
+      nodes.forEach(function (n) { d.lastChild.appendChild(n); });
+    }
+    drawer("docs", "📑", "Documents checklist", [docList]);
+    drawer("fee", "💰", "Fees &amp; timing", [$("tmFeesRange") && $("tmFeesRange").closest(".grid-2")]);
+    drawer("coord", "👤", "Coordinator", [fieldOf("tmStaff")]);
+    drawer("trust", "⭐", "Trusted &amp; demo rejections", [box.querySelector(".trusted-box"), box.querySelector(".rejection-box")]);
+    drawer("flag", "🚩", "Flag", [box.querySelector(".flag-section-box")]);
+    drawer("ref", "🔗", "Referred by", [fieldOf("tmReferredBy")]);
+    drawer("notes", "📝", "Coordinator notes", [fieldOf("tmNotes")]);
+    drawer("hist", "📊", "Tuition history &amp; trust", [$("tmHistoryPreview")]);
+    var save = box.querySelector('button[onclick="saveTutorChanges()"]'), renew = box.querySelector('button[onclick="renewTutor365()"]');
+    var oldRow = save && save.parentNode;
+    var bar = document.createElement("div"); bar.className = "lmc-bar";
+    bar.innerHTML = '<a id="tmcCall" class="lmc-call" href="#" aria-label="Call tutor">📞</a><a id="tmcWa" class="lmc-wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp tutor">💬</a>';
+    if (renew) { renew.textContent = "🔄 +365"; renew.title = "Renew +365 Days"; bar.insertBefore(renew, bar.firstChild); }
+    if (save) { save.classList.add("tmc-save"); bar.insertBefore(save, bar.firstChild); }
+    if (oldRow && !oldRow.children.length) oldRow.parentNode.removeChild(oldRow);
+    box.appendChild(bar);
+  }
+  function txt(id) { var e = $(id); if (!e) return ""; if (e.tagName === "SELECT") { var o = e.options[e.selectedIndex]; return o ? o.text : ""; } return String(e.value || e.textContent || "").trim(); }
+  function setSum(k, t, need) { var s = $("tmcSum_" + k), d = $("tmcDr_" + k); if (s) s.textContent = t || ""; if (d) { d.classList.toggle("lmc-need", !!need); if (need) d.open = true; } }
+  function refresh() {
+    try {
+      build();
+      [].forEach.call(document.querySelectorAll("#tutorModal details.lmc-dr"), function (d) { d.open = false; });
+      if (window.__tmcAllBtn) window.__tmcAllBtn.textContent = "सब खोलें / Open all";
+      var id = txt("tmId"), t = ((typeof crmData !== "undefined" && crmData.tutors) || []).filter(function (x) { return String(x.id) === id; })[0] || {};
+      var ph = String(t.phone || "").replace(/\D/g, "").slice(-10);
+      var c = $("tmcCall"), w = $("tmcWa"); if (c) c.href = ph ? "tel:+91" + ph : "#"; if (w) w.href = ph ? "https://wa.me/91" + ph : "#";
+      var n = ["tmDocAadhaar", "tmDocSelfie", "tmDocMarksheet", "tmDocAddress"].filter(function (k) { return $(k) && $(k).checked; }).length;
+      setSum("docs", n + " / 4 received");
+      setSum("fee", [txt("tmFeesRange"), txt("tmPrefTiming")].filter(function (x) { return x && !/^select|^--/i.test(x); }).join(" · ") || "—");
+      setSum("coord", txt("tmStaff"));
+      var rej = Number(($("tmRejections") || {}).value || 0);
+      setSum("trust", (($("tmTrusted") || {}).checked ? "⭐ Trusted" : "Not trusted") + " · " + rej + " rejection" + (rej === 1 ? "" : "s"), rej >= 2);
+      var fl = $("tmFlag"), flagged = fl && fl.value && !/^none/i.test(fl.value); setSum("flag", flagged ? txt("tmFlag") : "None", flagged);
+      setSum("ref", txt("tmReferredBy") || "—");
+      var nt = txt("tmNotes"); setSum("notes", nt ? nt.slice(0, 40) : "—");
+      setSum("hist", "Tap to see");
+      var mb = document.querySelector("#tutorModal .modal"); if (mb) mb.scrollTop = 0;
+    } catch (e) {}
+  }
+  // Lead window: choosing a status points to the next thing to fill
+  function statusHint() {
+    var s = txt("lmStatus"), target = null, dr = null;
+    if (/Demo Scheduled/i.test(s)) target = $("lmDemoDate");
+    else if (/Tuition Confirmed|Payment Pending/i.test(s)) { dr = $("lmcDr_fee"); target = $("lmMonthlyFee"); }
+    else if (/Closed|Declined|On Hold/i.test(s)) { dr = $("lmcDr_notes"); target = $("lmNotes"); }
+    if (dr) dr.open = true;
+    if (!target) return;
+    try { target.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {}
+    target.classList.add("lmc-hi"); setTimeout(function () { target.classList.remove("lmc-hi"); }, 2200);
+    if (typeof toast === "function") toast(/Demo Scheduled/i.test(s) ? "📅 Now fill the demo date and time." : /Confirmed|Payment/i.test(s) ? "💰 Now fill the confirmed date and agreed fee." : "📝 Write a short note: why / what happened.");
+  }
+  function hook() {
+    if (typeof window.openTutorModal === "function" && !window.openTutorModal.__tmc) {
+      var orig = window.openTutorModal;
+      window.openTutorModal = function () { var r = orig.apply(this, arguments); setTimeout(refresh, 0); return r; };
+      window.openTutorModal.__tmc = true;
+    }
+    build();
+    var st = $("lmStatus"); if (st && !st.__tmc) { st.__tmc = 1; st.addEventListener("change", function () { setTimeout(statusHint, 50); }); }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", hook); else hook();
 })();
 </script>
 </body>
