@@ -86,7 +86,7 @@ a{color: inherit;text-decoration: none}
 .dchip .dtx small{font-size:10.5px;font-weight:600;color:var(--muted)}
 .dgrid.g1 .dchip{background:#fff7ed;border-color:#fed7aa}.dgrid.g2 .dchip{background:#eff6ff;border-color:#bfdbfe}.dgrid.g3 .dchip{background:#f0fdf4;border-color:#bbf7d0}
 .dgrid.g1 .dchip:hover,.dgrid.g2 .dchip:hover,.dgrid.g3 .dchip:hover{border-color:var(--primary);filter:brightness(.98)}
-.dstaff{border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:600;text-align:center;padding:8px;cursor:pointer;margin-top:4px;font-family:inherit}
+.dstaff{border:0;background:transparent;color:var(--muted);font-size:10px;font-weight:500;opacity:.35;text-align:center;padding:8px;cursor:pointer;margin-top:4px;font-family:inherit}
 .drawer-sep{font-size: 11px;font-weight: 800;letter-spacing: .5px;text-transform: uppercase;color: var(--muted);padding: 6px 4px 2px;border-top: 1px solid var(--border);margin-top: 4px}
 .top-nav-links{display: none;align-items: center;gap: 6px;margin-left: auto;margin-right: 4px}
 .top-nav-pill{display: inline-flex;align-items: center;gap: 5px;padding: 7px 11px;border-radius: 10px;font-size: 12.5px;font-weight: 700;white-space: nowrap;border: 1.5px solid #dbeafe;background: #f8fafc;color: var(--navy);transition: background .15s,border-color .15s,transform .1s}
@@ -1257,7 +1257,6 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
       <a class="drawer-item" href="https://mytuitiontutor.com/online-global-tuition.html">🌍 Online &amp; Global (NRI) Tuition</a>
       <button class="drawer-item" onclick="scrollToSection('officeSection')">📍 Office Location &amp; Google Reviews</button>
     </details>
-    <button class="dstaff" onclick="navigateTo('crm')">🔐 Staff CRM Portal (Teacher Search)</button>
   </div>
 </div>
 
@@ -3130,7 +3129,6 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
       <div class="fgrp-links">
         <a href="#tutor-registration" onclick="navigateTo('tutor'); return false;">Tutor Registration</a>
         <a href="#update-tutor-profile" onclick="navigateTo('tutor-portal'); return false;" style="color:#86efac;">✏️ Update Tutor Profile</a>
-        <a href="/staff.html#staff-crm" style="color:#fde047;">🔐 Staff CRM Login</a>
       </div>
     </details>
     <details class="fgrp">
@@ -3161,7 +3159,7 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
       <a class="fc-pill" href="https://g.page/r/CZIg0AgxXFCiEAE/review" target="_blank" rel="noopener noreferrer">✍️ Write a Review ↗</a>
     </div>
   </div>
-  <p class="fc-copy" style="margin-top:12px;font-size:11.5px;color:#94a3b8;">© 2026 Alenn Tuition Bureau (mytuitiontutor.com). Best NEET, IIT-JEE, Board & Home Tuition Service in Varanasi. All rights reserved.</p>
+  <p class="fc-copy" id="fcCopy" style="margin-top:12px;font-size:11.5px;color:#94a3b8;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;">© 2026 Alenn Tuition Bureau (mytuitiontutor.com). Best NEET, IIT-JEE, Board & Home Tuition Service in Varanasi. All rights reserved.</p>
 </footer>
 
 <script>
@@ -9004,6 +9002,10 @@ try { window.alennSmartTutor({"form": "tutorForm", "classes": "tutClasses", "sub
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(init, 0); }); else setTimeout(init, 0);
 })();
+</script>
+<script>
+/* 19 Dec 2026: staff entry — tap the © line at the bottom 5 times quickly (within 4 seconds) */
+(function(){var n=0,t0=0;document.addEventListener("click",function(e){var el=e.target&&e.target.closest&&e.target.closest("#fcCopy");if(!el)return;var now=Date.now();if(now-t0>4000)n=0;if(n===0)t0=now;n++;if(n>=5){n=0;try{location.href="/staff.html#staff-crm";}catch(x){}}});})();
 </script>
 </body>
 </html>

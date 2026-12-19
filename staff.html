@@ -84,7 +84,7 @@ a{color: inherit;text-decoration: none}
 .dchip .dtx small{font-size:10.5px;font-weight:600;color:var(--muted)}
 .dgrid.g1 .dchip{background:#fff7ed;border-color:#fed7aa}.dgrid.g2 .dchip{background:#eff6ff;border-color:#bfdbfe}.dgrid.g3 .dchip{background:#f0fdf4;border-color:#bbf7d0}
 .dgrid.g1 .dchip:hover,.dgrid.g2 .dchip:hover,.dgrid.g3 .dchip:hover{border-color:var(--primary);filter:brightness(.98)}
-.dstaff{border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:600;text-align:center;padding:8px;cursor:pointer;margin-top:4px;font-family:inherit}
+.dstaff{border:0;background:transparent;color:var(--muted);font-size:10px;font-weight:500;opacity:.35;text-align:center;padding:8px;cursor:pointer;margin-top:4px;font-family:inherit}
 .drawer-sep{font-size: 11px;font-weight: 800;letter-spacing: .5px;text-transform: uppercase;color: var(--muted);padding: 6px 4px 2px;border-top: 1px solid var(--border);margin-top: 4px}
 .top-nav-links{display: none;align-items: center;gap: 6px;margin-left: auto;margin-right: 4px}
 .top-nav-pill{display: inline-flex;align-items: center;gap: 5px;padding: 7px 11px;border-radius: 10px;font-size: 12.5px;font-weight: 700;white-space: nowrap;border: 1.5px solid #dbeafe;background: #f8fafc;color: var(--navy);transition: background .15s,border-color .15s,transform .1s}
@@ -1272,7 +1272,6 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
       <a class="drawer-item" href="https://mytuitiontutor.com/online-global-tuition.html">🌍 Online &amp; Global (NRI) Tuition</a>
       <button class="drawer-item" onclick="scrollToSection('officeSection')">📍 Office Location &amp; Google Reviews</button>
     </details>
-    <button class="dstaff" onclick="navigateTo('crm')">🔐 Staff CRM Portal (Teacher Search)</button>
   </div>
 </div>
 
@@ -3124,6 +3123,7 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
                 <button type="button" class="btn btn-ghost btn-sm" data-t="commissions" onclick="crmGo_('commissions')">💰 50% Commission Reminders</button>
                 <button type="button" class="btn btn-ghost btn-sm" data-t="renewals" onclick="crmGo_('renewals')">⏰ 365d Renewal Alerts</button>
                 <button type="button" class="btn btn-ghost btn-sm" data-t="settings" id="crmQnSettings" style="display:none;" onclick="crmGo_('settings')">⚙️ Director Settings</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="crmQnUnlock" style="display:none;" onclick="crmUnlockLogins_()">🔓 Unlock a coordinator's login</button>
                 <button type="button" class="btn btn-ghost btn-sm" onclick="navigateTo('home')" title="Back to Website">← Website</button>
                 <button class="btn btn-ghost btn-sm" onclick="syncFromSheet()">🔄 Sync Sheet</button>
                 <button id="btnScanDocs" class="btn btn-ghost btn-sm" onclick="scanVerificationDocsNow()">📧 Scan Gmail Docs</button>
@@ -6842,7 +6842,9 @@ const code = String(inp.value || "").replace(/\D/g, "");
 if (code.length !== 6) { toast("⚠ Enter the 6-digit code from your email."); return; }
 const b = document.getElementById("crmOtpBtn"); b.disabled = true; b.textContent = "⏳ Verifying...";
 const __rem = document.getElementById("crmRememberDev");
-const r = await postToBackend({ action: "verifyLoginOtp", uid: uid, code: code, rememberDevice: (__rem && __rem.checked) ? "1" : "" });
+let __dev = ""; try { __dev = localStorage.getItem("alennDevId") || ""; if (!__dev) { __dev = "d" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10); localStorage.setItem("alennDevId", __dev); } } catch (e) {}
+const __ua = (function () { const u = navigator.userAgent || ""; const os = /Android/i.test(u) ? "Android" : /iPhone|iPad/i.test(u) ? "iPhone/iPad" : /Windows/i.test(u) ? "Windows" : /Mac/i.test(u) ? "Mac" : "Other"; const br = /Edg\//.test(u) ? "Edge" : /Chrome\//.test(u) ? "Chrome" : /Safari\//.test(u) ? "Safari" : /Firefox\//.test(u) ? "Firefox" : "Browser"; return os + " · " + br; })();
+const r = await postToBackend({ action: "verifyLoginOtp", uid: uid, code: code, rememberDevice: (__rem && __rem.checked) ? "1" : "", deviceId: __dev, deviceInfo: __ua });
 try { if (r && r.deviceToken) localStorage.setItem("alennTrustDev", r.deviceToken); } catch (e) {}
 b.disabled = false; b.textContent = "Verify & Login";
 if (r && r.status === "ok" && r.valid && r.user) finishCrmLogin(r);
@@ -7015,6 +7017,7 @@ tuitionHistorySummary: t.tuitionHistorySummary || prev?.tuitionHistorySummary ||
 });
 crmData.flaggedLeadsOthers = Array.isArray(json.flaggedLeadsOthers) ? json.flaggedLeadsOthers : [];
 crmData.tutorPayouts = Array.isArray(json.tutorPayouts) ? json.tutorPayouts : [];
+crmData.streaks = (json.streaks && typeof json.streaks === "object") ? json.streaks : {}; // 19 Dec 2026: days on time
 crmData.leads = (json.leads || [])
 .filter(l => l && (String(l.name || "").trim() || String(l.phone || "").trim()))
 .map((l, idx) => {
@@ -8699,6 +8702,7 @@ function crmQnavSync_(tab) {
   const tdb = document.getElementById("crmQnToday"); if (tdb) tdb.style.display = currentUser ? "" : "none";
   const st = document.getElementById("crmQnSettings"); const old = document.getElementById("ctab-settings");
   if (st) st.style.display = (old && old.style.display !== "none" && currentUser?.role === "director") ? "" : "none";
+  const ul = document.getElementById("crmQnUnlock"); if (ul) ul.style.display = currentUser?.role === "director" ? "" : "none";
 }
 // 14 Dec 2026: good-news alert for a coordinator's own leads (where he is Source / Setter / Helper). View only, nothing is saved in the sheet.
 // It remembers on this phone/browser what the staff member has already seen; the first time on a phone it only remembers (no flood of old news).
@@ -16034,6 +16038,7 @@ html.crm-lock,html.crm-lock body{overflow:hidden!important;overscroll-behavior:n
 .sl-on{font-size:12px;font-weight:800;color:#b45309}
 .sl-sheet-h{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:-14px;background:#fff;padding:4px 0 8px;z-index:2}
 .tc2-match{grid-column:1/-1;order:10;min-height:40px;border-radius:12px;border:1px solid #fcd34d;background:#fffbeb;color:#92400e;font:800 13px inherit;font-family:inherit;cursor:pointer}
+.lc2-earn{font-size:12.5px;color:#14532d;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:7px 10px;margin:0 0 8px}
 .lc2-sl{font-size:12.5px;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:7px 10px;margin:0 0 8px}
 .lc2-sl i{color:#64748b;font-style:normal}
 #crmTodayBox .crm-zero{display:none!important}
@@ -16041,6 +16046,24 @@ html.crm-lock,html.crm-lock body{overflow:hidden!important;overscroll-behavior:n
 .tl-act{margin-left:auto;display:inline-flex;gap:6px}
 .tl-act a{display:inline-flex;align-items:center;justify-content:center;width:34px;height:30px;border-radius:10px;text-decoration:none;font-size:15px;background:#eff6ff;border:1px solid #93c5fd}
 .tl-act a+a{background:#f0fdf4;border-color:#86efac}
+.mym{margin:6px 0 12px;padding:10px;border-radius:16px;background:linear-gradient(135deg,#eef2ff,#f0fdf4);border:1px solid #c7d2fe}
+.mym-h{font-size:13.5px;font-weight:800;color:#1e1b4b;margin:0 2px 8px}
+.mym-bar{height:8px;border-radius:999px;background:#e0e7ff;overflow:hidden;margin:0 2px 4px}
+.mym-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#22c55e,#16a34a);transition:width .6s}
+.mym-cmp{font-size:12px;font-weight:700;color:#166534;margin:0 2px 8px}
+.mym-win{margin:0 2px 8px;padding:8px 10px;border-radius:12px;background:#fef9c3;border:1px solid #fde047;color:#713f12;font-size:13px;font-weight:800}
+.mym-earn{margin-top:8px;padding:9px 10px;border-radius:12px;background:#fff;border:1px solid #bbf7d0;font-size:13px;color:#14532d;line-height:1.5}
+.mym-maybe{color:#3730a3}
+.mym-earn small{display:block;font-size:11px;color:#64748b}
+.mym-ph{margin:10px 2px 6px;font-size:12.5px;font-weight:800;color:#1e1b4b}
+.mym-p{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;margin-bottom:6px;font-size:12.5px}
+.mym-p a{flex-shrink:0;text-decoration:none;font-weight:800;font-size:12px;color:#fff;background:#15803d;border-radius:999px;padding:6px 10px}
+.mym-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mym-g button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;border:1px solid #e2e8f0;background:#fff;border-radius:12px;padding:9px 10px;cursor:pointer;font-family:inherit;text-align:left}
+.mym-g b{font-size:18px;color:#0f172a;line-height:1.1}
+.mym-g span{font-size:11.5px;color:#64748b;font-weight:600}
+.mym-g button.due{border-color:#fcd34d;background:#fffbeb}
+.mym-g button.due b{color:#b45309}
 .crm-allclear{margin-top:10px;padding:9px 12px;border-radius:12px;background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;font-size:12.5px;line-height:1.5}
 #crmDashboard.on-today #panel-today{margin-bottom:10px}
 #crmDashboard.on-today .crm-money{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}
@@ -16355,6 +16378,12 @@ function crmLeadCardTidy_(h, l) {
   let n = grid.nextElementSibling; const after = []; while (n) { after.push(n); n = n.nextElementSibling; }
   after.forEach(x => moved.push(x));
   if (!moved.length) return t.innerHTML;
+  try {
+    if (L0 && leadIsActive_(L0) && !leadIsConfirmed(L0) && currentUser && (currentUser.role === "director" || L0.assignedStaff === currentUser.name)) {
+      let fee = Number(String(L0.monthlyFee || "").replace(/[^\d.]/g, "")); if (!fee) { const n = String(L0.budget || "").replace(/,/g, "").match(/\d{3,6}/g); fee = n ? n.map(Number).reduce((a, b) => a + b, 0) / n.length : 0; }
+      if (fee) { const who = currentUser.role === "director" ? "" : currentUser.name; const x = Math.round(fee * 0.5 * 0.85 * (0.4 + (who && String(L0.leadBy || "") === who ? 0.2 : 0)) / 10) * 10; const ed = document.createElement("div"); ed.className = "lc2-earn"; ed.innerHTML = `💰 If confirmed: about <b>₹${x.toLocaleString("en-IN")}</b> ${currentUser.role === "director" ? "(your share)" : "for you"}`; grid.parentNode.insertBefore(ed, grid); }
+    }
+  } catch (e) {}
   try { const sl = crmShortGet_(L0); if (sl.length) { const sd = document.createElement("div"); sd.className = "lc2-sl"; sd.innerHTML = "⭐ <b>Shortlist:</b> " + sl.slice(0, 4).map(e => esc(e.name || "Tutor") + " <i>(" + esc(e.status || "") + ")</i>").join(", ") + (sl.length > 4 ? " +" + (sl.length - 4) : ""); grid.parentNode.insertBefore(sd, grid); } } catch (e) {}
   const cnt = moved.reduce((a, m) => a + (m.matches && m.matches("a,button") ? 1 : m.querySelectorAll("a,button").length), 0);
   const d = document.createElement("details"); d.className = "lc2-more";
@@ -16438,6 +16467,7 @@ function crmTutorCardTidy_(h, t) {
   const strip = document.createElement("div"); strip.className = "tc2-st " + st[0];
   strip.innerHTML = `<b>${esc(st[1])}</b><small>${ver ? "🛡 Director verified" : "Not verified yet"}${vm.label ? " · " + esc(vm.label) : ""}</small>`;
   try { const lc = crmTutorLastContact_(t); if (lc) strip.innerHTML += `<small>${esc(lc)}</small>`; } catch (e) {}
+  try { const py = Number(t.parentYes || 0), pn = Number(t.parentNo || 0); if (py || pn) strip.innerHTML += `<small>👨‍👩‍👧 Parent checks: ${py} happy · ${pn} complaint${pn === 1 ? "" : "s"}${/^Yes/.test(String(t.trustedAuto || "")) ? " · ⭐ Trusted (auto)" : ""}</small>`; } catch (e) {}
   if (head) head.after(strip); else card.prepend(strip);
   if (badgeRow) {
     const n = badgeRow.querySelectorAll(".badge").length;
@@ -16511,6 +16541,7 @@ function crmMatchScore_(t, l) {
   const gp = String(l.genderPref || "").toLowerCase();
   if (/female/.test(gp) && /^female/i.test(t.gender || "")) { sc += 1; why.push("female"); } else if (/\bmale/.test(gp) && !/female/.test(gp) && /^male/i.test(t.gender || "")) sc += 1;
   try { if (isTutorVerified(t)) sc += 1; if (tutorBucket(t) === "ready") { sc += 1; why.push("ready"); } } catch (e) {}
+  { const py = Number(t.parentYes || 0), pn = Number(t.parentNo || 0); if (py >= 2 && pn === 0) { sc += 1; why.push("parents happy"); } else if (pn > py) sc -= 2; }
   crmMatchScore_.why = why;
   return sc;
 }
@@ -16681,6 +16712,51 @@ function crmTutorLastContact_(t) {
             el.appendChild(a);
           });
         } catch (e) {}
+        // 19 Dec 2026: "My month" — this month's work at a glance (Director sees the whole team)
+        try {
+          const mon = td.slice(0, 7);
+          let mine = (crmData.leads || []).filter(l => !isHiddenRecord(l)); if (!isDir) mine = mine.filter(l => l.assignedStaff === currentUser.name);
+          const inMon = v => isoD(v).slice(0, 7) === mon;
+          const got = mine.filter(l => inMon(l.staffAssignedAt || l.createdAt)).length;
+          const conf = mine.filter(l => leadIsConfirmed(l) && inMon(l.confirmedDate));
+          let col = 0, due = 0, dueN = 0;
+          mine.forEach(l => { let m = null; try { m = getCommissionMeta(l); } catch (e) {} if (!m) return; const amt = Number(m.commAmt || 0) || 0; if (m.state === "Collected") { if (inMon(l.confirmedDate)) col += amt; } else if (m.state !== "Waived") { due += amt; dueN++; } });
+          const rup = n => "₹" + Math.round(n).toLocaleString("en-IN");
+          const mm = new Date().toLocaleDateString("en-GB", { month: "long" });
+          // compare only with their own last month (no ranking against others)
+          const pd = new Date(td + "T00:00:00"); pd.setDate(1); pd.setMonth(pd.getMonth() - 1);
+          const pmon = pd.getFullYear() + "-" + String(pd.getMonth() + 1).padStart(2, "0");
+          const prev = mine.filter(l => leadIsConfirmed(l) && isoD(l.confirmedDate).slice(0, 7) === pmon).length;
+          const diff = conf.length - prev;
+          const cmp = prev === 0 && conf.length === 0 ? "A fresh month — the first tuition is on its way 💪"
+            : diff > 0 ? `🔼 ${diff} more than last month — great going!`
+            : diff === 0 ? `Same as last month (${prev}) — one more beats it!`
+            : `Last month: ${prev} — ${-diff} more to match it`;
+          const pct = Math.min(100, Math.round(conf.length / Math.max(prev, 1) * 100));
+          // expected money (estimate): commission = 50% of the first month's fee; 15% to the fund; setter 40% (+20% if also the lead source)
+          const feeOf = l => { const f = Number(String(l.monthlyFee || "").replace(/[^\d.]/g, "")); if (f) return f; const n = String(l.budget || "").replace(/,/g, "").match(/\d{3,6}/g); return n ? n.map(Number).reduce((a, b) => a + b, 0) / n.length : 0; };
+          const shareOf = (l, who) => { const pool = feeOf(l) * 0.5 * 0.85; if (!pool) return 0; if (isDir) return pool * 0.4; return pool * (0.4 + (String(l.leadBy || "") === who ? 0.2 : 0)); };
+          const meName = currentUser.name;
+          let earned = 0; conf.forEach(l => earned += shareOf(l, meName));
+          const pendL = mine.filter(l => leadIsActive_(l) && String(l.status || "") !== "Closed / Cancelled");
+          let maybe = 0, maybeN = 0; pendL.forEach(l => { const x = shareOf(l, meName); if (x) { maybe += x; maybeN++; } });
+          const streak = !isDir ? Number((crmData.streaks || {})[meName] || 0) : 0;
+          const ms = [1, 3, 5, 10, 15, 20, 30].filter(n => conf.length >= n).pop();
+          const praise = isDir ? (() => {
+            const team = {}; (crmData.leads || []).filter(l => !isHiddenRecord(l) && leadIsConfirmed(l) && inMon(l.confirmedDate)).forEach(l => { const c = l.assignedStaff || ""; if (c && c !== "Unassigned" && c !== "Rahul Sir") team[c] = (team[c] || 0) + 1; });
+            Object.keys(crmData.streaks || {}).forEach(c => { if (!(c in team) && c !== "Rahul Sir") team[c] = 0; });
+            return Object.keys(team).sort().map(c => { const ph = (getCoordinatorContact(c) || {}).phone || ""; const st = Number((crmData.streaks || {})[c] || 0); const msg = encodeURIComponent(`Well done ${c}! 👏 ${team[c]} tuition${team[c] === 1 ? "" : "s"} confirmed this month${st ? " and " + st + " days on time" : ""}. Keep it up! — Rahul Sir`); return `<div class="mym-p"><span><b>${esc(c)}</b> · ${team[c]} confirmed${st ? " · 🔥 " + st + " days on time" : ""}</span>${ph ? `<a href="https://wa.me/91${esc(cleanWaPhone(ph))}?text=${msg}" target="_blank" rel="noopener">👏 Praise</a>` : ""}</div>`; }).join("");
+          })() : "";
+          const card = document.createElement("div"); card.className = "mym";
+          card.innerHTML = `<div class="mym-h">📈 ${isDir ? "Team" : "My"} month — ${esc(mm)}</div>${ms && !isDir ? `<div class="mym-win">🎉 Well done! ${ms === 1 ? "Your first tuition" : ms + " tuitions"} confirmed this month.</div>` : ""}<div class="mym-bar"><i style="width:${pct}%"></i></div><div class="mym-cmp">${esc(cmp)}${streak ? ` · 🔥 ${streak} day${streak === 1 ? "" : "s"} on time` : ""}</div><div class="mym-g">
+            <button type="button" onclick="crmTodayLeads_('ACTIVE')"><b>${got}</b><span>leads received</span></button>
+            <button type="button" onclick="crmTodayLeads_('CONFIRMED')"><b>${conf.length}</b><span>tuitions confirmed</span></button>
+            <button type="button" onclick="crmGo_('money')"><b>${rup(col)}</b><span>fee collected</span></button>
+            <button type="button" class="${dueN ? "due" : ""}" onclick="crmTodayLeads_('CONFIRMED')"><b>${rup(due)}</b><span>fee still to come${dueN ? " (" + dueN + ")" : ""}</span></button></div>
+            <div class="mym-earn"><div>💰 <b>${isDir ? "Your share" : "Your earning"} (confirmed): ~${rup(earned)}</b></div>${maybe ? `<div class="mym-maybe">✨ If your ${maybeN} pending tuition${maybeN === 1 ? "" : "s"} confirm: <b>+~${rup(maybe)}</b></div>` : ""}<small>Estimate only — the final amount is in Money after the fee comes in.</small></div>
+            ${praise ? `<div class="mym-ph">👏 Team this month — tap to praise on WhatsApp</div>${praise}` : ""}`;
+          const h3 = box.querySelector("h3"); if (h3) h3.after(card); else box.prepend(card);
+        } catch (e) {}
         // fold rows that show 0 into one "All clear" line
         const zero = [].slice.call(box.querySelectorAll(".crm-trow")).filter(r => { const b = r.querySelector("b"); return b && /^\s*(₹\s*)?0\s*$/.test(b.textContent); });
         if (zero.length) {
@@ -16739,5 +16815,32 @@ function crmCloseReasonSummary_(list) {
 }
 </script>
 
+<script id="crm-unlock-1912">
+/* 19 Dec 2026: Director — open a coordinator's login that was locked after 5 wrong passwords (lock lasts 30 minutes otherwise) */
+async function crmUnlockLogins_() {
+  if (!currentUser || currentUser.role !== "director") return;
+  document.getElementById("crmUnlockSheet")?.remove();
+  const box = document.createElement("div");
+  box.id = "crmUnlockSheet";
+  box.style.cssText = "position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,.55);display:flex;align-items:flex-end;justify-content:center;";
+  box.innerHTML = '<div style="background:#fff;width:100%;max-width:480px;border-radius:16px 16px 0 0;padding:16px;max-height:80vh;overflow:auto;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><b style="font-size:16px;">🔓 Coordinator logins</b><button type="button" class="btn btn-ghost btn-sm" id="crmUnlockClose">✕ Close</button></div><p style="font-size:12.5px;color:#64748b;margin:0 0 10px;">After 5 wrong passwords a coordinator\'s login locks for 30 minutes. Tap Unlock to open it now. Your Director login is never locked.</p><div id="crmUnlockList" style="font-size:14px;">⏳ Loading...</div></div>';
+  document.body.appendChild(box);
+  box.addEventListener("click", function (e) { if (e.target === box || e.target.id === "crmUnlockClose") box.remove(); });
+  const r = await postToBackend({ action: "listStaffLogins" });
+  const list = document.getElementById("crmUnlockList"); if (!list) return;
+  if (!r || r.status !== "ok") { list.textContent = "❌ " + ((r && r.message) || "Could not load. Please try again."); return; }
+  list.innerHTML = (r.logins || []).map(function (x) {
+    return '<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #e2e8f0;"><span>' + esc(x.name) + ' — ' + (x.locked ? '<b style="color:#dc2626;">🔒 Locked</b>' : '<span style="color:#15803d;">✅ Open</span>') + '</span><button type="button" class="btn ' + (x.locked ? 'btn-primary' : 'btn-outline') + ' btn-sm" data-uid="' + esc(x.uid) + '">Unlock</button></div>';
+  }).join("") || "No coordinators found.";
+  list.querySelectorAll("button[data-uid]").forEach(function (b) {
+    b.onclick = async function () {
+      if (b.disabled) return; b.disabled = true; b.textContent = "⏳";
+      const u = await postToBackend({ action: "unlockStaffLogin", uid: b.getAttribute("data-uid") });
+      toast(u && u.status === "ok" ? "✅ " + u.message : "❌ " + ((u && u.message) || "Could not unlock."));
+      crmUnlockLogins_();
+    };
+  });
+}
+</script>
 </body>
 </html>
