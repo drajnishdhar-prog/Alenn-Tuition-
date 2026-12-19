@@ -7625,7 +7625,7 @@ const flagIcon = k => ({ outnomatch: "📭", outreach: "📨", round: "🔁", ru
 const flagsHtml = r.isDirector ? `<details class="card pol-alert" style="border:2px solid ${flags.length ? "#f87171" : "#86efac"};background:${flags.length ? "#fef2f2" : "#f0fdf4"};"${flags.length && flags.length <= 2 ? " open" : ""}>
 <summary class="pol-alert-s" style="color:${flags.length ? "#991b1b" : "#166534"};">🚩 Needs attention (${flags.length})${flags.length ? ` <span class="pol-alert-h">Tap to ${flags.length <= 2 ? "close" : "open"}</span>` : ""}</summary>
 ${r.rulesEdited ? `<div style="margin:6px 0 10px;padding:8px;border-radius:8px;background:#fff7ed;font-size:13px;">You changed the rules after the last agreement round. When you are ready, start a new round. Everyone (you too) will then answer again, once.<br><button type="button" class="btn btn-sm" style="margin-top:6px;background:#ea580c;color:#fff;" onclick="policyOpenRound()">🔁 Start new agreement round</button></div>` : ""}
-${flags.length ? (() => { const rowF_ = f => `<div style="padding:8px 0;border-top:1px solid #fecaca;font-size:13px;"><b>${flagIcon(f.kind)} ${esc(f.title)}</b><div style="white-space:pre-line;color:#334155;margin-top:2px;">${esc(f.detail)}</div><div style="margin-top:4px;display:flex;gap:6px;flex-wrap:wrap;">${f.kind === "rule" && f.ruleNo && f.key.indexOf("discuss|") === 0 ? `<button type="button" class="btn btn-outline btn-sm" onclick="policyRuleStatus('${esc(f.ruleNo)}','Agreed')">✅ Mark rule as agreed (final)</button>` : ""}${f.kind === "outnomatch" ? `<button type="button" class="btn btn-outline btn-sm" onclick="policyAdmin_({ op: 'outreachDecide', row: ${Number(f.objRow)}, decision: 'dismiss' }, '✓ Removed.')">✕ OK, remove</button>` : ""}${f.kind === "outreach" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyOutreach(${Number(f.objRow)},'send')">✅ Send</button><button type="button" class="btn btn-outline btn-sm" onclick="policyOutreach(${Number(f.objRow)},'edit')">✏️ Edit</button><button type="button" class="btn btn-red btn-sm" onclick="policyOutreach(${Number(f.objRow)},'skip')">⏭ Skip</button>` : ""}${f.kind === "srcreq" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyDecideSource(${Number(f.objRow)},'approve')">✅ Approve change</button><button type="button" class="btn btn-red btn-sm" onclick="policyDecideSource(${Number(f.objRow)},'reject')">❌ Keep old source</button>` : ""}${(f.kind === "dispute" && f.restoreTo && f.leadId) ? `<button type="button" class="btn btn-green btn-sm" data-to="${esc(f.restoreTo)}" onclick="policyDecideSource(${Number(f.objRow)},'restore',this.dataset.to)">↩ Put back ${esc(f.restoreTo)}</button>` : ""}${f.kind === "leadsrc" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyConfirmLeadSource('${esc(f.leadId)}','Confirmed')">Confirm source</button><button type="button" class="btn btn-red btn-sm" onclick="policyConfirmLeadSource('${esc(f.leadId)}','Rejected')">Remove source</button>` : ""}${f.kind === "manual" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyReviewManual('${esc(f.paymentId)}','Confirmed')">Confirm</button><button type="button" class="btn btn-red btn-sm" onclick="policyReviewManual('${esc(f.paymentId)}','Rejected')">Reject</button>` : ""}${f.kind === "pcash" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyReviewParentFee('${esc(f.entryId)}','Confirmed')">Confirm</button><button type="button" class="btn btn-red btn-sm" onclick="policyReviewParentFee('${esc(f.entryId)}','Rejected')">Reject</button>` : ""}${f.kind === "late" && f.lateKey ? `<button type="button" class="btn btn-outline btn-sm" onclick="policyExcuseLate('${esc(f.lateKey)}')">Excuse</button>` : ""}${f.kind === "close" && f.month ? `<button type="button" class="btn btn-primary btn-sm" onclick="policyCloseMonth('${esc(f.month)}')">Close ${esc(policyMonthName_(f.month))}</button>` : ""}${f.canResolve ? `<button type="button" class="btn btn-outline btn-sm" onclick="policyResolveFlag('${esc(f.key)}', this.dataset.title)" data-title="${esc(f.title)}">✔ Mark resolved</button>` : ""}</div></div>`; const late_ = flags.filter(f => f.kind === "late" && / was late on lead /.test(f.title || "")), other_ = flags.filter(f => late_.indexOf(f) === -1); const by_ = {}; late_.forEach(f => { const n = String(f.title).split(" was late on lead ")[0]; (by_[n] = by_[n] || []).push(f); }); const sumOf_ = n => other_.filter(f => f.kind === "late" && String(f.title || "").indexOf(n + " has ") === 0); const usedSum_ = [];
+${flags.length ? (() => { const rowF_ = f => `<div style="padding:8px 0;border-top:1px solid #fecaca;font-size:13px;"><b>${flagIcon(f.kind)} ${esc(f.title)}</b><div style="white-space:pre-line;color:#334155;margin-top:2px;">${esc(f.detail)}</div><div style="margin-top:4px;display:flex;gap:6px;flex-wrap:wrap;">${f.kind === "rule" && f.ruleNo && f.key.indexOf("discuss|") === 0 ? `<button type="button" class="btn btn-outline btn-sm" onclick="policyRuleStatus('${esc(f.ruleNo)}','Agreed')">✅ Mark rule as agreed (final)</button>` : ""}${f.kind === "outnomatch" ? `<button type="button" class="btn btn-outline btn-sm" onclick="policyAdmin_({ op: 'outreachDecide', row: ${Number(f.objRow)}, decision: 'dismiss' }, '✓ Removed.')">✕ OK, remove</button>` : ""}${f.kind === "outreach" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyOutreach(${Number(f.objRow)},'send')">✅ Send</button><button type="button" class="btn btn-outline btn-sm" onclick="policyOutreach(${Number(f.objRow)},'edit')">✏️ Edit</button><button type="button" class="btn btn-red btn-sm" onclick="policyOutreach(${Number(f.objRow)},'skip')">⏭ Skip</button>` : ""}${f.kind === "srcreq" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyDecideSource(${Number(f.objRow)},'approve')">✅ Approve change</button><button type="button" class="btn btn-red btn-sm" onclick="policyDecideSource(${Number(f.objRow)},'reject')">❌ Keep old source</button>${f.leadId && (crmData.leads || []).some(x => String(x.id) === String(f.leadId)) ? `<button type="button" class="btn btn-primary btn-sm" onclick="openLeadModal('${esc(f.leadId)}')">📂 Open lead</button>` : ""}` : ""}${(f.kind === "dispute" && f.restoreTo && f.leadId) ? `<button type="button" class="btn btn-green btn-sm" data-to="${esc(f.restoreTo)}" onclick="policyDecideSource(${Number(f.objRow)},'restore',this.dataset.to)">↩ Put back ${esc(f.restoreTo)}</button>` : ""}${f.kind === "leadsrc" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyConfirmLeadSource('${esc(f.leadId)}','Confirmed')">Confirm source</button><button type="button" class="btn btn-red btn-sm" onclick="policyConfirmLeadSource('${esc(f.leadId)}','Rejected')">Remove source</button>` : ""}${f.kind === "manual" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyReviewManual('${esc(f.paymentId)}','Confirmed')">Confirm</button><button type="button" class="btn btn-red btn-sm" onclick="policyReviewManual('${esc(f.paymentId)}','Rejected')">Reject</button>` : ""}${f.kind === "pcash" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyReviewParentFee('${esc(f.entryId)}','Confirmed')">Confirm</button><button type="button" class="btn btn-red btn-sm" onclick="policyReviewParentFee('${esc(f.entryId)}','Rejected')">Reject</button>` : ""}${f.kind === "late" && f.lateKey ? `<button type="button" class="btn btn-outline btn-sm" onclick="policyExcuseLate('${esc(f.lateKey)}')">Excuse</button>` : ""}${f.kind === "close" && f.month ? `<button type="button" class="btn btn-primary btn-sm" onclick="policyCloseMonth('${esc(f.month)}')">Close ${esc(policyMonthName_(f.month))}</button>` : ""}${f.canResolve ? `<button type="button" class="btn btn-outline btn-sm" onclick="policyResolveFlag('${esc(f.key)}', this.dataset.title)" data-title="${esc(f.title)}">✔ Mark resolved</button>` : ""}</div></div>`; const late_ = flags.filter(f => f.kind === "late" && / was late on lead /.test(f.title || "")), other_ = flags.filter(f => late_.indexOf(f) === -1); const by_ = {}; late_.forEach(f => { const n = String(f.title).split(" was late on lead ")[0]; (by_[n] = by_[n] || []).push(f); }); const sumOf_ = n => other_.filter(f => f.kind === "late" && String(f.title || "").indexOf(n + " has ") === 0); const usedSum_ = [];
  return other_.filter(f => f.kind !== "late").map(rowF_).join("") + Object.keys(by_).map(n => { if (by_[n].length === 1) return rowF_(by_[n][0]); const sm = sumOf_(n); sm.forEach(f => usedSum_.push(f)); return `<details class="pol-late-grp"><summary><span>⏰ <b>${esc(n)}</b> — ${by_[n].length} late marks</span><small>Tap to see all</small></summary>${sm.map(rowF_).join("")}${by_[n].map(rowF_).join("")}</details>`; }).join("") + other_.filter(f => f.kind === "late" && usedSum_.indexOf(f) === -1).map(rowF_).join(""); })() : `<p style="font-size:13px;color:#166534;">Nothing needs your attention right now. 👍</p>`}
 <p style="font-size:11.5px;color:var(--muted);margin-top:6px;">After you discuss and finalise a rule: edit its text in the StaffPolicy sheet if needed, mark it as agreed here, then start a new agreement round.</p>
 </details>` : "";
@@ -8044,8 +8044,10 @@ async function policyOutreach(row, act) {
 }
 async function policyDecideSource(row, decision, who) {
 const msg = decision === "approve" ? "Approve this change?\n\nThe lead source will change to the new name. Earnings follow the source." : decision === "restore" ? "Put the earlier source " + (who || "") + " back on this lead?" : "Keep the old source? The request will be closed.";
-if (!await uiConfirm_(msg)) return;
-policyAdmin_({ op: "decideSourceRequest", row: row, decision: decision }, decision === "approve" ? "✅ Source changed." : decision === "restore" ? "↩ Old source put back." : "Old source kept.");
+let note = "";
+if (decision === "restore") { if (!await uiConfirm_(msg)) return; }
+else { const n = await uiPrompt_(msg + "\n\nThe coordinator who asked gets your decision on WhatsApp. You can add a short note (optional).", "", { title: decision === "approve" ? "Approve source change" : "Keep old source", ok: decision === "approve" ? "Approve" : "Keep old source", label: "Note to the coordinator (optional)", placeholder: "e.g. Form came through your link" }); if (n === null) return; note = String(n || "").trim().slice(0, 160); }
+policyAdmin_({ op: "decideSourceRequest", row: row, decision: decision, note: note }, decision === "approve" ? "✅ Source changed." : decision === "restore" ? "↩ Old source put back." : "Old source kept.");
 }
 async function policyConfirmLeadSource(id, status) {
 if (!await uiConfirm_(status === "Rejected" ? `Remove the lead source from ${id}? Nobody will get the 20% source share.` : `Confirm the lead source for ${id}?`)) return;
@@ -10643,7 +10645,7 @@ const lbSave = document.getElementById("lmLeadBy");
 if (lbSave && !lbSave.disabled) {
   if (currentUser?.role !== "director" && lbSave.value && lbSave.value !== effectiveLeadBy(l) && (l.id || l.leadBy)) {
     // 18 Dec 2026: a locked source is changed only with Rahul Sir's approval, and a reason is needed
-    const why = await uiPrompt_("Ask to change the lead source\n\nThe source is now " + (effectiveLeadBy(l) || "not set") + ". You want " + lbSave.value + ". Rahul Sir must approve this. Why should it change?", "", { title: "Ask to change the lead source", ok: "Send request", placeholder: "Reason (at least 5 letters)" });
+    const why = await crmSrcReasonSheet_(effectiveLeadBy(l) || "not set", lbSave.value);
     if (why && String(why).trim().length >= 5) { l.leadByReason = String(why).trim().slice(0, 200); l.leadBy = lbSave.value; }
     else { toast("⚠ Source not changed. A reason is needed."); lbSave.value = effectiveLeadBy(l); }
   } else l.leadBy = lbSave.value;
@@ -14767,13 +14769,20 @@ function payChooser_() {
 .crm-lk.ll{background:#7c3aed}
 #llModal{position:fixed;inset:0;z-index:9000;background:rgba(15,23,42,.55);display:none;align-items:flex-end;justify-content:center}
 #llModal.on{display:flex}
-#llModal .ll-box{background:#fff;width:100%;max-width:560px;max-height:88vh;border-radius:16px 16px 0 0;display:flex;flex-direction:column;overflow:hidden}
+#llModal{overscroll-behavior:contain}
+#llModal .ll-box{background:#fff;width:100%;max-width:560px;max-height:88vh;max-height:calc(100dvh - 16px);border-radius:16px 16px 0 0;display:flex;flex-direction:column;overflow:hidden}
 @media(min-width:600px){#llModal{align-items:center}#llModal .ll-box{border-radius:16px}}
+#llModal .ll-head,#llModal .ll-sub,#llModal .ll-chips{flex-shrink:0}
 #llModal .ll-head{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid #e2e8f0}
 #llModal .ll-head b{font-size:15px;color:#0b1530;margin-right:auto}
 #llModal .ll-x{border:0;background:#f1f5f9;border-radius:10px;width:38px;height:38px;font-size:18px;cursor:pointer}
 #llModal .ll-sub{font-size:12px;color:#475569;padding:8px 14px;background:#f8fafc;border-bottom:1px solid #e2e8f0}
-#llModal .ll-list{overflow-y:auto;padding:10px 12px 16px;display:flex;flex-direction:column;gap:8px}
+#llModal .ll-chips{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;border-bottom:1px solid #e2e8f0;-webkit-overflow-scrolling:touch}
+#llModal .ll-chips:empty{display:none}
+#llModal .ll-chip{flex:0 0 auto;border:1px solid #cbd5e1;background:#fff;color:#1e293b;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap}
+#llModal .ll-chip.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+#llModal .ll-diff{display:inline-block;background:#fef9c3;color:#854d0e;border:1px solid #fde047;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:700;margin-top:3px}
+#llModal .ll-list{flex:1 1 auto;min-height:0;overscroll-behavior:contain;overflow-y:auto;padding:10px 12px 16px;display:flex;flex-direction:column;gap:8px}
 #llModal .ll-card{border:1px solid #e2e8f0;border-radius:12px;padding:9px 11px;font-size:13px;color:#0b1530;line-height:1.45}
 #llModal .ll-card .ll-top{display:flex;gap:8px;align-items:baseline}
 #llModal .ll-card .ll-top b{font-size:14px;margin-right:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -14782,7 +14791,7 @@ function payChooser_() {
 #llModal .ll-open{margin-top:6px;border:0;background:#1d4ed8;color:#fff;border-radius:9px;padding:7px 12px;font-weight:700;font-size:12.5px;cursor:pointer}
 #llModal .ll-empty{padding:18px;text-align:center;color:#64748b;font-size:13px}
 </style>
-<div id="llModal" role="dialog" aria-modal="true" aria-label="Forms from my link" onclick="if(event.target===this)crmLinkLeadsClose_()"><div class="ll-box"><div class="ll-head"><b id="llTitle">📥 Forms from my link</b><button type="button" class="ll-x" onclick="crmLinkLeadsClose_()" aria-label="Close">✕</button></div><div class="ll-sub" id="llSub">View only. Nothing can be changed here.</div><div class="ll-list" id="llList"></div></div></div>
+<div id="llModal" role="dialog" aria-modal="true" aria-label="Forms from my link" onclick="if(event.target===this)crmLinkLeadsClose_()"><div class="ll-box"><div class="ll-head"><b id="llTitle">📥 Forms from my link</b><button type="button" class="ll-x" onclick="crmLinkLeadsClose_()" aria-label="Close">✕</button></div><div class="ll-sub" id="llSub">View only. Nothing can be changed here.</div><div class="ll-chips" id="llChips"></div><div class="ll-list" id="llList"></div></div></div>
 <script id="link-leads-js">
 /* 16 Dec 2026: "Forms from my link" — VIEW ONLY list of parent forms that came through a staff member's link
    (last 90 days), even when the lead is unassigned or with another coordinator. Saves nothing. */
@@ -14805,7 +14814,7 @@ function payChooser_() {
     window.crmMyBar_ = function () { const r = orig.apply(this, arguments); addBtn_(); return r; };
     try { crmMyBar_ = window.crmMyBar_; } catch (e) {}
   }
-  window.crmLinkLeadsClose_ = function () { const m = document.getElementById("llModal"); if (m) m.classList.remove("on"); };
+  window.crmLinkLeadsClose_ = function () { const m = document.getElementById("llModal"); if (m) m.classList.remove("on"); document.documentElement.classList.remove("crm-lock"); };
   window.crmLinkLeadsOpen_ = async function () {
     const m = document.getElementById("llModal"), list = document.getElementById("llList"), sub = document.getElementById("llSub"), ttl = document.getElementById("llTitle");
     if (!m) return;
@@ -14813,7 +14822,9 @@ function payChooser_() {
     ttl.textContent = isDir ? "📥 Forms from staff links" : "📥 Forms from my link";
     sub.textContent = "View only. Nothing can be changed here. Last 90 days.";
     list.innerHTML = '<div class="ll-empty">Loading…</div>';
-    m.classList.add("on");
+    const chipsEl = document.getElementById("llChips"); if (chipsEl) chipsEl.innerHTML = "";
+    m.classList.add("on"); document.documentElement.classList.add("crm-lock"); // 19 Dec 2026: the page behind does not scroll
+    list.scrollTop = 0;
     let r = null;
     try { r = await postToBackend({ action: "staffPolicyAdmin", data: { op: "myLinkLeads" } }); } catch (e) { r = null; }
     if (!r || r.status !== "ok") {
@@ -14824,16 +14835,34 @@ function payChooser_() {
     sub.textContent = "View only. Nothing can be changed here. Last 90 days · " + rows.length + " form" + (rows.length === 1 ? "" : "s") + ".";
     if (!rows.length) { list.innerHTML = '<div class="ll-empty">No parent form has come through ' + (isDir ? "a staff link" : "your link") + " in the last 90 days.</div>"; return; }
     const mineIds = new Set((crmData.leads || []).map(l => String(l.id)));
-    list.innerHTML = rows.map(function (x) {
+    // 19 Dec 2026: filter chips (by link / set by hand / coordinator differs), no long LD number, yellow mark when Coordinator ≠ Lead Source
+    const keyOf = x => x.viaLink ? "L:" + x.viaLink : "H";
+    const diffOf = x => !!(x.leadSource && x.coordinator && String(x.leadSource).trim() !== String(x.coordinator).trim());
+    const groups = {}; rows.forEach(x => { const k = keyOf(x); groups[k] = (groups[k] || 0) + 1; });
+    const nDiff = rows.filter(diffOf).length;
+    const chips = [["all", "All " + rows.length]].concat(Object.keys(groups).filter(k => k !== "H").sort().map(k => [k, (isDir ? k.slice(2) + "'s link " : "My link ") + groups[k]]));
+    if (groups.H) chips.push(["H", "Set by hand " + groups.H]);
+    if (nDiff) chips.push(["D", "⚠ Different " + nDiff]);
+    let cur = "all";
+    const draw = function () {
+      if (chipsEl) chipsEl.innerHTML = chips.length > 2 || nDiff ? chips.map(c => '<button type="button" class="ll-chip' + (c[0] === cur ? " on" : "") + '" data-k="' + esc_(c[0]) + '">' + esc_(c[1]) + "</button>").join("") : "";
+      const vis = rows.filter(x => cur === "all" || (cur === "D" ? diffOf(x) : keyOf(x) === cur));
+      list.innerHTML = vis.map(card).join("") || '<div class="ll-empty">Nothing here.</div>';
+      list.scrollTop = 0;
+    };
+    if (chipsEl) chipsEl.onclick = function (e) { const b = e.target.closest(".ll-chip"); if (!b) return; cur = b.getAttribute("data-k"); draw(); };
+    const card = function (x) {
       const src = x.leadSource ? esc_(x.leadSource) : "<i>Not set</i>";
       const via = x.viaLink ? (isDir ? "🔗 " + esc_(x.viaLink) + "'s link" : "🔗 Your link") : "👤 Lead Source set by hand";
       return '<div class="ll-card"><div class="ll-top"><b>' + esc_(x.name || "(no name)") + '</b><span class="ll-st">' + esc_(x.status) + "</span></div>" +
         (x.phone ? '📞 <a href="tel:' + esc_(x.phone) + '">' + esc_(x.phone) + "</a> · " : "") + esc_([x.cls, x.area].filter(Boolean).join(" · ")) +
-        "<br><small>" + esc_(x.date) + " · " + esc_(x.id) + " · " + via + "</small>" +
+        "<br><small title=\"" + esc_(x.id) + "\">" + esc_(x.date) + " · " + via + "</small>" +
         "<br><small>Coordinator: <b>" + esc_(x.coordinator) + "</b> · Lead Source: <b>" + src + "</b></small>" +
+        (diffOf(x) ? '<br><span class="ll-diff">⚠ Coordinator and Lead Source are different</span>' : "") +
         (mineIds.has(String(x.id)) ? '<br><button type="button" class="ll-open" onclick="crmLinkLeadsClose_();openLeadModal(\'' + esc_(x.id) + '\')">Open lead</button>' : "") +
         "</div>";
-    }).join("");
+    };
+    draw();
   };
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") window.crmLinkLeadsClose_(); });
   setTimeout(addBtn_, 0);
@@ -16192,7 +16221,8 @@ html.crm-lock,html.crm-lock body{overflow:hidden!important;overscroll-behavior:n
 (function () {
   function lockSync() {
     var sh = document.getElementById("crmNeedsSheet");
-    document.documentElement.classList.toggle("crm-lock", !!(sh && sh.style.display !== "none"));
+    var ll = document.getElementById("llModal");
+    document.documentElement.classList.toggle("crm-lock", !!(sh && sh.style.display !== "none") || !!(ll && ll.classList.contains("on")) || !!document.getElementById("crmPickSheet"));
   }
   var watched = false;
   function watch() {
@@ -16838,6 +16868,42 @@ async function crmUnlockLogins_() {
       const u = await postToBackend({ action: "unlockStaffLogin", uid: b.getAttribute("data-uid") });
       toast(u && u.status === "ok" ? "✅ " + u.message : "❌ " + ((u && u.message) || "Could not unlock."));
       crmUnlockLogins_();
+    };
+  });
+}
+</script>
+<script id="crm-srcreason-1912">
+/* 19 Dec 2026: asking to change a lead source — fixed reasons + date, and a reminder of what "Lead Source" means */
+function crmSrcReasonSheet_(from, to) {
+  return new Promise(function (resolve) {
+    document.getElementById("crmSrcSheet")?.remove();
+    const R = [["link", "Parent came through my link"], ["call", "Parent called / WhatsApp'd me directly"], ["ref", "Referred by my contact"], ["old", "I had talked to this parent earlier"], ["other", "Other reason"]];
+    const w = document.createElement("div"); w.id = "crmSrcSheet";
+    w.style.cssText = "position:fixed;inset:0;z-index:10000;background:rgba(15,23,42,.55);display:flex;align-items:flex-end;justify-content:center;";
+    const today = new Date(Date.now() + 19800000).toISOString().slice(0, 10);
+    w.innerHTML = '<div style="background:#fff;width:100%;max-width:480px;border-radius:16px 16px 0 0;padding:14px 16px 16px;max-height:calc(100dvh - 16px);overflow:auto;font-size:14px;color:#0b1530;">' +
+      '<div style="display:flex;align-items:center;margin-bottom:6px;"><b style="font-size:16px;margin-right:auto;">Ask to change the lead source</b><button type="button" data-x class="btn btn-ghost btn-sm">✕</button></div>' +
+      '<div style="font-size:13px;margin-bottom:8px;">Now: <b>' + esc(from) + '</b> → You want: <b>' + esc(to) + '</b>. Rahul Sir must approve.</div>' +
+      '<div style="background:#fef9c3;border:1px solid #fde047;color:#854d0e;border-radius:10px;padding:8px 10px;font-size:12.5px;margin-bottom:10px;">ℹ️ Lead Source = who <b>brought</b> the parent. Assigning a tutor or handling the lead does <b>not</b> change it.</div>' +
+      '<div style="font-weight:700;font-size:13px;margin-bottom:4px;">Why?</div>' +
+      R.map(function (r) { return '<label style="display:flex;gap:8px;align-items:center;padding:8px 10px;border:1px solid #e2e8f0;border-radius:10px;margin-bottom:6px;cursor:pointer;"><input type="radio" name="srcWhy" value="' + r[0] + '"> ' + esc(r[1]) + '</label>'; }).join("") +
+      '<label style="display:block;font-size:12.5px;color:#475569;margin:8px 0 3px;">When did the parent first contact you?</label><input id="srcWhen" type="date" class="input" max="' + today + '" style="width:100%;box-sizing:border-box;">' +
+      '<label style="display:block;font-size:12.5px;color:#475569;margin:8px 0 3px;" id="srcDetL">Details (optional)</label><input id="srcDet" class="input" maxlength="120" placeholder="e.g. contact name, how the parent reached you" style="width:100%;box-sizing:border-box;">' +
+      '<div id="srcErr" style="color:#dc2626;font-size:12.5px;min-height:16px;margin-top:6px;"></div>' +
+      '<button type="button" id="srcSend" class="btn btn-primary" style="width:100%;margin-top:4px;">Send request</button></div>';
+    document.body.appendChild(w); document.documentElement.classList.add("crm-lock");
+    let done = false;
+    const close = function (v) { if (done) return; done = true; w.remove(); if (!document.getElementById("crmNeedsSheet") || document.getElementById("crmNeedsSheet").style.display === "none") document.documentElement.classList.remove("crm-lock"); resolve(v); };
+    w.addEventListener("click", function (e) { if (e.target === w || e.target.closest("[data-x]")) close(null); });
+    w.addEventListener("change", function () { const v = (w.querySelector('input[name="srcWhy"]:checked') || {}).value; w.querySelector("#srcDetL").textContent = (v === "ref" || v === "other") ? "Details (needed)" : "Details (optional)"; });
+    w.querySelector("#srcSend").onclick = function () {
+      const v = (w.querySelector('input[name="srcWhy"]:checked') || {}).value, err = w.querySelector("#srcErr");
+      const when = w.querySelector("#srcWhen").value, det = w.querySelector("#srcDet").value.trim();
+      if (!v) { err.textContent = "Please choose a reason."; return; }
+      if (!when) { err.textContent = "Please choose the date."; return; }
+      if ((v === "ref" || v === "other") && det.length < 3) { err.textContent = "Please write a few details."; return; }
+      const label = R.filter(function (r) { return r[0] === v; })[0][1];
+      close((label + " · first contact " + when.split("-").reverse().join("-") + (det ? " · " + det : "")).slice(0, 200));
     };
   });
 }
