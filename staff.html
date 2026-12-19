@@ -3150,6 +3150,8 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
             <button type="button" data-t="alerts" onclick="crmQnMoreClose_();crmGoAlerts_()"><span>🔔<b id="crmQnavAlertN" class="crm-qn-n" style="display:none;">0</b></span>Alerts<small>New updates</small></button>
             <button type="button" data-t="flagged" onclick="crmQnMoreClose_();crmGo_('flagged')"><span>🚩</span>Flagged<small>Kept aside</small></button>
             <button type="button" data-t="policies" onclick="crmQnMoreClose_();crmGoPolicies_()"><span>📜</span>Policies<small>Rules</small></button>
+            <button type="button" data-t="howto" onclick="crmQnMoreClose_();crmHowTo_()"><span>❓</span>How it works<small>Simple steps</small></button>
+            <button type="button" data-t="areas" id="crmQnAreas" style="display:none;" onclick="crmQnMoreClose_();crmAreaEdit_()"><span>📍</span>Nearby areas<small>Tutor matching</small></button>
           </div>
         </div>
       </nav>
@@ -5396,7 +5398,8 @@ document.getElementById("policyContent").innerHTML = map[activeKey] || map.priva
 navigateTo("policy", true);
 document.title = titles[activeKey] || titles.privacy;
 }
-window.addEventListener("popstate", () => {
+window.addEventListener("popstate", (ev) => {
+if (window.__crmPopGuard_ && window.__crmPopGuard_(ev)) return; // 19 Dec 2026: Back only closes the open menu / sheet
 window.__crmPopping = true;
 const h = (window.location.hash || "").trim();
 if (!h || h.toLowerCase() === "#home") {
@@ -7018,6 +7021,7 @@ tuitionHistorySummary: t.tuitionHistorySummary || prev?.tuitionHistorySummary ||
 crmData.flaggedLeadsOthers = Array.isArray(json.flaggedLeadsOthers) ? json.flaggedLeadsOthers : [];
 crmData.tutorPayouts = Array.isArray(json.tutorPayouts) ? json.tutorPayouts : [];
 crmData.streaks = (json.streaks && typeof json.streaks === "object") ? json.streaks : {}; // 19 Dec 2026: days on time
+crmData.areaGroups = typeof json.areaGroups === "string" ? json.areaGroups : (crmData.areaGroups || ""); // 19 Dec 2026: nearby areas
 crmData.leads = (json.leads || [])
 .filter(l => l && (String(l.name || "").trim() || String(l.phone || "").trim()))
 .map((l, idx) => {
@@ -7216,6 +7220,29 @@ function policyStatusChip_(st) {
   ];
   const m = map.filter(x => x[0].test(t))[0] || [null, "#f1f5f9", "#334155", ""];
   return `<span style="display:inline-block;padding:2px 8px;border-radius:10px;font-size:11.5px;line-height:1.3;font-weight:700;background:${m[1]};color:${m[2]};">${m[3] ? m[3] + " " : ""}${esc(t || "-")}</span>`;
+}
+// 19 Dec 2026: "My leads and my share" as easy cards (no sideways scrolling). Same data and buttons as the old table.
+function polMyLeadCards_(r) {
+  const rs = v => "₹" + Math.round(Number(v) || 0).toLocaleString("en-IN");
+  const rows = (r.myLeads || []).slice().sort((a, b) => ((b.canAccept || b.canCall) ? 2 : 0) + (b.myShare ? 1 : 0) - (((a.canAccept || a.canCall) ? 2 : 0) + (a.myShare ? 1 : 0)));
+  const mine = new Set((crmData.leads || []).map(l => String(l.id)));
+  return '<div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">' + rows.map(x => {
+    const fee = Number(String((String(x.calc || "").match(/Fee\s*₹\s*([\d,]+)/) || [])[1] || "").replace(/,/g, "")) || 0;
+    const src = /Source/.test(x.role || ""), set = /Setter/.test(x.role || "");
+    const est = fee ? Math.round(fee * 0.5 * 0.85 * ((set ? 0.4 : 0) + (src ? 0.2 : 0)) / 10) * 10 : 0;
+    const share = x.myShare ? `<b style="color:#15803d;">💰 ${rs(x.myShare)}</b> <span style="color:#475569;">· ${x.shareState === "Due" ? "Due to you (fee received)" : "Expected (when the fee comes)"}</span>`
+      : est ? `<span style="color:#1d4ed8;font-weight:700;">≈ ${rs(est)} if confirmed</span>` : `<span style="color:#64748b;">Fee not filled yet — share shows after the fee is written</span>`;
+    const chip = mine.has(String(x.id)) ? `<button type="button" onclick="openLeadModal('${esc(x.id)}')" title="Open this lead" style="border:0;background:none;padding:0;cursor:pointer;">${policyStatusChip_(x.status)}</button>` : policyStatusChip_(x.status);
+    const act = (x.canAccept || x.canCall) ? `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">${x.canAccept ? `<button type="button" class="btn btn-green btn-sm" onclick="policyMilestone('${esc(x.id)}','accept')">✅ Accept lead</button>` : ""}${x.canCall ? `<button type="button" class="btn btn-outline btn-sm" onclick="policyMilestone('${esc(x.id)}','call')">📞 I called the parent</button>` : ""}</div>` : "";
+    return `<div style="background:#fff;border:1px solid ${(x.canAccept || x.canCall) ? "#f59e0b" : "#e2e8f0"};border-radius:12px;padding:10px 12px;font-size:13px;">
+      <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;"><b style="font-size:14.5px;">${esc(x.parentName || "Parent")}</b>${chip}</div>
+      <div style="color:#475569;margin-top:2px;">${esc(x.classExam || "")}${x.area ? " · " + esc(x.area) : ""}</div>
+      <div style="margin-top:4px;">My role: <b>${esc(x.role || "-")}</b></div>
+      <div style="margin-top:4px;">${share}</div>${act}
+      ${policyLeadWho_(Object.assign({}, x, { parentName: "" }), r.viewer)}
+      ${(x.calc || x.assignedAt) ? `<details style="margin-top:6px;"><summary style="cursor:pointer;font-size:11.5px;color:#64748b;">🧮 How it is counted · times</summary><div style="font-size:11.5px;color:#475569;margin-top:4px;">${x.calc ? esc(x.calc) : ""}${x.assignedAt ? `<div style="margin-top:2px;">⏱ Given to you ${esc(x.assignedAt)} · accepted ${esc(x.acceptedAt || "not yet")} · first call ${esc(x.callAt || "not yet")}</div>` : ""}<div style="margin-top:2px;color:#94a3b8;">Ref ${esc(x.id)}</div></div></details>` : ""}
+    </div>`;
+  }).join("") + "</div>";
 }
 function policyLeadWho_(x, me) {
   const ph = String(x.parentPhone || "").replace(/\D/g, "").slice(-10);
@@ -7443,7 +7470,7 @@ ${tgt ? `<div style="font-size:13px;font-weight:700;margin-bottom:4px;">🎯 Tar
 <p style="font-size:12.5px;color:#166534;margin-top:6px;">${done >= tgt ? "🎉 Target reached! Every extra tuition adds to your earnings." : `${tgt - done} more confirmed tuition${tgt - done === 1 ? "" : "s"} to reach your target.`}</p>` : `<p style="font-size:12.5px;color:var(--muted);">Your monthly target will show here once the Director sets it.</p>`}
 ${me2.month.regEarned ? `<p style="font-size:12.5px;color:#166534;">Includes ${policyRupees_(me2.month.regEarned)} from ₹400 registrations this month (${me2.month.regs}).</p>` : ""}
 <p style="font-size:12px;color:var(--muted);margin-top:6px;">All time: ${policyRupees_(me2.all.earnedDue)} earned, ${policyRupees_(me2.all.expected)} coming, ${me2.all.confirmed} confirmed tuitions, ${me2.all.leadsBrought} leads brought.${me2.all.feeMissing ? ` ${me2.all.feeMissing} confirmed lead(s) have no monthly fee filled in, so they show ₹0.` : ""}</p>
-${(r.myLeads || []).length ? `<details id="polMyLeads" style="margin-top:6px;"${r.myLeads.some(x => x.canAccept || x.canCall) ? " open" : ""}><summary style="font-size:13px;font-weight:700;cursor:pointer;">📋 My leads and my share (${r.myLeads.length})</summary><div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px;"><thead><tr style="background:#fff;text-align:left;"><th style="padding:5px;">Lead ID</th><th style="padding:5px;">Class / Area</th><th style="padding:5px;">Status</th><th style="padding:5px;">My role</th><th style="padding:5px;text-align:right;">My share</th></tr></thead><tbody>${r.myLeads.map(x => `<tr><td style="padding:5px;">${esc(x.id)}</td><td style="padding:5px;">${esc(x.classExam)}${x.area ? " · " + esc(x.area) : ""}</td><td style="padding:5px;">${policyStatusChip_(x.status)}</td><td style="padding:5px;">${esc(x.role)}</td><td style="padding:5px;text-align:right;">${x.myShare ? policyRupees_(x.myShare) + " (" + esc(x.shareState) + ")" : "-"}</td></tr><tr><td colspan="5" style="padding:0 5px 8px;font-size:11px;color:#475569;border-bottom:1px solid #e2e8f0;">${policyLeadWho_(x, r.viewer)}${x.calc ? `<div style="margin-top:3px;">🧮 ` + esc(x.calc) + `</div>` : ""}${x.assignedAt ? `<div style="margin-top:2px;">⏱ Given to you ${esc(x.assignedAt)} · accepted ${esc(x.acceptedAt || "not yet")} · first call ${esc(x.callAt || "not yet")}</div>` : ""}${x.canAccept || x.canCall ? `<div style="margin-top:4px;display:flex;gap:6px;flex-wrap:wrap;">${x.canAccept ? `<button type="button" class="btn btn-green btn-sm" onclick="policyMilestone('${esc(x.id)}','accept')">✅ Accept lead</button>` : ""}${x.canCall ? `<button type="button" class="btn btn-outline btn-sm" onclick="policyMilestone('${esc(x.id)}','call')">📞 I called the parent</button>` : ""}</div>` : ""}</td></tr>`).join("")}</tbody></table></div></details>` : ""}
+${(r.myLeads || []).length ? `<details id="polMyLeads" style="margin-top:6px;"${r.myLeads.some(x => x.canAccept || x.canCall) ? " open" : ""}><summary style="font-size:13px;font-weight:700;cursor:pointer;">📋 My leads and my share (${r.myLeads.length})</summary>${polMyLeadCards_(r)}</details>` : ""}
 ${myRegHtml}
 ${(r.myLate || []).length ? `<details style="margin-top:6px;"><summary style="font-size:13px;font-weight:700;cursor:pointer;">⏰ My late marks (${r.myLate.length})</summary><ul style="margin:6px 0 0 18px;font-size:12.5px;line-height:1.55;">${r.myLate.map(x => `<li>Lead ${esc(x.lead)}: ${esc(x.step)}. Was due ${esc(x.due)}; ${esc(x.done)}.${x.excused ? ` <b style="color:#15803d;">Excused</b> (${esc(x.note || "")})` : ""}</li>`).join("")}</ul><p style="font-size:11.5px;color:var(--muted);">Times between 8 PM and 8 AM are not counted for the 2-hour confirmation. Press "Accept lead" and "I called the parent" as soon as you do them. The Director can excuse a mark.</p></details>` : ""}
 <details id="polMyLedger" style="margin-top:6px;"><summary style="font-size:13px;font-weight:700;cursor:pointer;">📒 My ledger (every earning and payment)</summary>${ledgerList(led.lines)}<p style="font-size:11.5px;color:var(--muted);">Lines are added automatically and are never deleted. A refund or correction shows as a separate minus line.</p></details>
@@ -8512,6 +8539,7 @@ document.addEventListener("toggle", ev => {
   } catch (e) {}
 }, true);
 window.addEventListener("popstate", ev => {
+  if (window.__crmPopGuard_ && window.__crmPopGuard_(ev)) return; // 19 Dec 2026: Back only closes the open menu / sheet
   window.__crmPopping = false;
   try { if (window.__crmLayer) { const le = document.getElementById(window.__crmLayer); window.__crmLayer = ""; if (le) le.open = false; } } catch (e) {}
   try {
@@ -15827,6 +15855,11 @@ try { window.alennSmartTutor({"form": "tutorForm", "classes": "tutClasses", "sub
   }
   window.addEventListener("popstate", function (ev) {
     if (skipPop) { skipPop = false; ev.stopImmediatePropagation(); return; }
+    if (window.__crmSkipPop) { window.__crmSkipPop = false; ev.stopImmediatePropagation(); return; }
+    // 19 Dec 2026: Back first closes the ☰ More menu or a small sheet, and stays on the same page
+    if (window.__crmMenuLayer) { window.__crmMenuLayer = false; ev.stopImmediatePropagation(); try { crmQnMoreClose_(true); } catch (e) {} return; }
+    if (Date.now() - (window.__crmMenuClosedAt || 0) < 600 && !(ev.state && ev.state.crmMenu)) { window.__crmMenuClosedAt = 0; ev.stopImmediatePropagation(); return; } // the page scroll on Back closed the menu a moment earlier
+    if (window.__crmSheetLayer && document.getElementById("crmPickSheet")) { window.__crmSheetLayer = false; ev.stopImmediatePropagation(); document.getElementById("crmPickSheet").remove(); try { crmLockAll_(); } catch (e) {} return; }
     var open = topOpen();
     if (open && layer) {
       ev.stopImmediatePropagation();
@@ -16907,6 +16940,354 @@ function crmSrcReasonSheet_(from, to) {
     };
   });
 }
+</script>
+<script id="crm-step-1912">
+/* ==== 19 Dec 2026: area-first tutor matching, one assign path, step-by-step lead flow, demo messages, How it works, page lock for every pop-up ==== */
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var css = document.createElement("style"); css.id = "crm-step-1912-css";
+  css.textContent =
+    ".modal-bg{overscroll-behavior:contain}.modal-bg .modal{overscroll-behavior:contain}" +
+    "#leadModal .lm-hide{display:none!important}#leadModal .lm-pick.lm-show .lm-hide{display:block!important}#leadModal .lm-pick.lm-show label.lm-hide{display:inline-flex!important}" +
+    "#lmTutorSum{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;margin:2px 0 8px}#lmTutorSum b{color:#065f46}" +
+    "#lmTutorSum .lmts-b{border:1px solid #10b981;background:#fff;color:#047857;border-radius:999px;padding:6px 11px;font:700 12.5px inherit;font-family:inherit;cursor:pointer}" +
+    "#lmTutorSum .lmts-s{border:0;background:none;color:#64748b;font:600 12px inherit;font-family:inherit;text-decoration:underline;cursor:pointer;padding:4px}" +
+    "#lmTutorSum .lmts-none{color:#92400e;font-size:13px;flex-basis:100%}" +
+    "#lmShortBox .sl-row{padding:8px 10px!important;margin-bottom:6px!important}#lmShortBox .sl-top b{font-size:14.5px}" +
+    "#lmShortBox .sl-sub{font-size:12px!important;margin:2px 0 6px!important}#lmShortBox .sl-btns{gap:6px!important;flex-wrap:wrap}" +
+    "#lmShortBox .sl-b{padding:6px 10px!important;font-size:12.5px!important;min-height:0!important}#lmShortBox .sl-st{font-size:12px!important;padding:4px 8px!important}" +
+    ".sl-tier{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:800;margin-right:4px}" +
+    ".sl-tier.t2{background:#dcfce7;color:#166534}.sl-tier.t1{background:#e0f2fe;color:#075985}.sl-tier.t0{background:#fee2e2;color:#991b1b}" +
+    ".sl-far>summary{cursor:pointer;font-size:12.5px;font-weight:700;color:#991b1b;margin:8px 0 4px}.sl-none{font-size:12.5px;color:#92400e;background:#fffbeb;border:1px dashed #f59e0b;border-radius:10px;padding:8px 10px;margin:6px 0}" +
+    "#lmStep{border:1px solid #c7d2fe;background:#eef2ff;border-radius:14px;padding:10px;margin:4px 0 10px}" +
+    "#lmStep .st-row{display:flex;gap:4px;align-items:center;margin-bottom:8px}" +
+    "#lmStep .st{flex:1;text-align:center;font-size:10.5px;font-weight:800;color:#64748b;line-height:1.2}#lmStep .st i{display:block;font-style:normal;font-size:16px;width:30px;height:30px;line-height:30px;margin:0 auto 2px;border-radius:50%;background:#fff;border:2px solid #cbd5e1}" +
+    "#lmStep .st.done{color:#15803d}#lmStep .st.done i{background:#dcfce7;border-color:#22c55e}#lmStep .st.now{color:#1d4ed8}#lmStep .st.now i{background:#1d4ed8;border-color:#1d4ed8;color:#fff}" +
+    "#lmStep .st-go{width:100%;border:0;border-radius:12px;background:#1d4ed8;color:#fff;font:800 15px inherit;font-family:inherit;padding:12px;cursor:pointer}" +
+    "#lmStep .st-tip{font-size:12px;color:#334155;margin:6px 2px 0;display:flex;gap:8px;align-items:center}#lmStep .st-tip button{margin-left:auto;border:1px solid #cbd5e1;background:#fff;border-radius:999px;font:700 12px inherit;font-family:inherit;padding:4px 9px;cursor:pointer;color:#1d4ed8}" +
+    "#lmStep.closed{background:#f1f5f9;border-color:#cbd5e1}" +
+    ".stp-f label{display:block;font-size:12.5px;font-weight:700;color:#334155;margin:8px 0 3px}.stp-f .input{width:100%;box-sizing:border-box}" +
+    ".stp-ok{width:100%;margin-top:12px;border:0;border-radius:12px;background:#1d4ed8;color:#fff;font:800 15px inherit;font-family:inherit;padding:12px;cursor:pointer}" +
+    ".stp-alt{display:block;width:100%;margin-top:8px;border:1px solid #cbd5e1;border-radius:12px;background:#fff;font:700 14px inherit;font-family:inherit;padding:11px;cursor:pointer;text-align:left}" +
+    ".stp-alt.g{border-color:#22c55e;background:#f0fdf4;color:#166534}.stp-alt.r{border-color:#fca5a5;background:#fef2f2;color:#991b1b}" +
+    ".stp-wa{display:flex;align-items:center;gap:8px;text-decoration:none;border-radius:12px;background:#15803d;color:#fff;font:800 14px inherit;font-family:inherit;padding:12px;margin-top:8px}" +
+    ".stp-pre{white-space:pre-wrap;font-size:12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:8px;margin-top:6px;color:#334155}" +
+    ".hw h5{margin:12px 0 4px;font-size:14px}.hw ol{margin:0;padding-left:20px;font-size:13px;line-height:1.55}.hw details{border:1px solid #e2e8f0;border-radius:10px;padding:8px 10px;margin-bottom:6px}.hw summary{font-weight:800;cursor:pointer;font-size:13.5px}";
+  document.head.appendChild(css);
+
+  /* ---------- page behind never scrolls while any pop-up is open ---------- */
+  function lockAll() {
+    var open = !!document.querySelector(".modal-bg.open") || !!$("crmPickSheet") || !!$("crmSrcSheet") || !!$("crmUnlockSheet") || !!($("llModal") && $("llModal").classList.contains("on")) || !!($("crmNeedsSheet") && $("crmNeedsSheet").style.display !== "none");
+    document.documentElement.classList.toggle("crm-lock", open);
+  }
+  window.crmLockAll_ = lockAll;
+  new MutationObserver(function () { setTimeout(lockAll, 0); }).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["class"] });
+
+  /* ---------- nearby areas ---------- */
+  var DEFAULT_GROUPS = [
+    "Mahmoorganj, Sigra, Rathyatra, Gurubagh, Luxa, Kamachha, Bhelupur, Shivpurwa, Nirala Nagar, Shivaji Nagar, Siddhgiribagh, Manduadih, Lahartara",
+    "Lanka, BHU, Sunderpur, Nagwa, Assi, Durgakund, Samne Ghat, Chhittupur, Karaundi, Newada, Sankat Mochan, Saket Nagar, Bhagwanpur, Susuwahi, Kakarmatta",
+    "BLW, DLW, Manduadih, Kakarmatta, Chitaipur, Bajardiha, Lahartara, Sunderpur",
+    "Cantt, Cantonment, Nadesar, Ardali Bazar, Orderly Bazar, Teliabagh, Maldahiya, Sikraul, Bhojubir, Shivpur",
+    "Lahurabir, Chetganj, Maidagin, Godowlia, Chowk, Dashashwamedh, Nai Sadak, Bulanala, Kabir Chaura, Jaitpura, Luxa, Ramapura",
+    "Paharia, Ashapur, Sarnath, Pandeypur, Lalpur, Daulatpur, Chaukaghat, Shivpur"
+  ].join("\n");
+  var ALIAS = { mahmurganj: "mahmoorganj", mehmoorganj: "mahmoorganj", mahmoorgunj: "mahmoorganj", mahmurgunj: "mahmoorganj", chhitupur: "chhittupur", chitupur: "chhittupur", chittupur: "chhittupur", sundarpur: "sunderpur", dlw: "blw", cantonment: "cantt", samneghat: "samneghat", sigara: "sigra", bhelupura: "bhelupur", pahariya: "paharia", padao: "padao", rathayatra: "rathyatra" };
+  var STOP = /^(near|road|rd|varanasi|banaras|benaras|kashi|uttar|pradesh|india|up|colony|nagar|the|and|apartment|apartments|apt|flat|house|home|no|inter|college|school|hotel|campus|gali|lane|mohalla|sector|phase|block|behind|opposite|opp|front|side|main|chauraha|crossing|market|bazar|bazaar|city|new|old|area|plot|tower|society|residency|enclave|vihar|puram|pur|ganj|ward|post|ps|thana|street|marg|chowk|ji|sri|shri|om|hari|ram|shiv)$/;
+  var norm = function (x) { return String(x || "").toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g, " ").trim(); };
+  var key = function (x) { var k = norm(x).replace(/\s+/g, ""); return ALIAS[k] || k; };
+  var groupsCache = null, groupsSrc = null;
+  function groups() {
+    var src = (crmData && crmData.areaGroups) || DEFAULT_GROUPS;
+    if (groupsCache && groupsSrc === src) return groupsCache;
+    groupsSrc = src;
+    window.__areaNames = {};
+    groupsCache = src.split(/\n+/).map(function (line) { return line.split(/[,;]+/).map(function (n) { var k = key(n); if (k.length >= 3 && !__areaNames[k]) __areaNames[k] = n.trim(); return k; }).filter(function (k) { return k.length >= 3; }); }).filter(function (g) { return g.length; });
+    return groupsCache;
+  }
+  function locsIn(text) {
+    var w = norm(text).split(" ").filter(Boolean), found = {}, all = {};
+    groups().forEach(function (g) { g.forEach(function (k) { all[k] = 1; }); });
+    for (var i = 0; i < w.length; i++) for (var n = 1; n <= 3 && i + n <= w.length; n++) { var k = key(w.slice(i, i + n).join("")); if (all[k]) found[k] = 1; }
+    return Object.keys(found);
+  }
+  function sigWords(text) { var o = {}; norm(text).split(" ").forEach(function (x) { var k = ALIAS[x] || x; if (k.length >= 5 && !STOP.test(k) && !/^\d+$/.test(k)) o[k] = 1; }); return o; }
+  var pretty = function (k) { groups(); var n = (window.__areaNames || {})[k]; return k === "blw" ? "BLW/DLW" : n || (k.charAt(0).toUpperCase() + k.slice(1)); };
+  function areaTier(t, l) {
+    var la = String(l.area || "") + " " + String(l.address || "");
+    var ta = String(t.area || "") + " " + String(t.address || "");
+    var L = locsIn(la), T = locsIn(ta);
+    for (var i = 0; i < L.length; i++) if (T.indexOf(L[i]) !== -1) return { tier: 2, label: "📍 Same area · " + pretty(L[i]) };
+    var G = groups();
+    for (var a = 0; a < L.length; a++) for (var b = 0; b < T.length; b++) if (G.some(function (g) { return g.indexOf(L[a]) !== -1 && g.indexOf(T[b]) !== -1; })) return { tier: 1, label: "📍 Nearby · " + pretty(T[b]) };
+    var lw = sigWords(la), tw = sigWords(ta);
+    var common = Object.keys(lw).filter(function (k) { return tw[k]; });
+    if (common.length) return { tier: 2, label: "📍 Same area · " + pretty(common[0]) };
+    return { tier: 0, label: T.length ? "🚗 Far · " + pretty(T[0]) : "📍 Area not matched" };
+  }
+  window.crmAreaTier_ = areaTier;
+
+  /* new scoring: area first, then subject / class / gender / quality */
+  crmMatchScore_ = function (t, l) {
+    if (!t || !l) return -99;
+    try { if (isHiddenRecord(t) || isTerminatedTutor(t)) return -99; } catch (e) {}
+    var why = [], other = 0;
+    var at = areaTier(t, l);
+    var ts = String(t.subjects || "").toLowerCase();
+    var ls = norm(l.subjects).split(" ").filter(function (w) { return w.length > 2 && !STOP.test(w); });
+    if (/\ball\b/.test(ts) || ls.some(function (w) { return ts.indexOf(w) !== -1; })) { other += 2; why.push("subject"); }
+    var ln = (String(l.specificClass || l.classExam || "").match(/\d{1,2}/) || [])[0];
+    if (ln) { var r = crmNums_(t.classes); if (r.some(function (x) { return +ln >= x[0] && +ln <= x[1]; })) { other += 2; why.push("class " + ln); } }
+    var gp = String(l.genderPref || "").toLowerCase();
+    if (/female/.test(gp) && /^female/i.test(t.gender || "")) { other += 1; why.push("female"); } else if (/\bmale/.test(gp) && !/female/.test(gp) && /^male/i.test(t.gender || "")) other += 1;
+    try { if (isTutorVerified(t)) other += 1; if (tutorBucket(t) === "ready") { other += 1; why.push("ready"); } } catch (e) {}
+    var py = Number(t.parentYes || 0), pn = Number(t.parentNo || 0); if (py >= 2 && pn === 0) { other += 1; why.push("parents happy"); } else if (pn > py) other -= 2;
+    crmMatchScore_.why = why; crmMatchScore_.tier = at.tier; crmMatchScore_.area = at.label; crmMatchScore_.other = other;
+    return at.tier * 10 + other;
+  };
+  function scored(l, tutors) {
+    return tutors.map(function (t) { var s = crmMatchScore_(t, l); return { t: t, s: s, tier: crmMatchScore_.tier, area: crmMatchScore_.area, other: crmMatchScore_.other, w: (crmMatchScore_.why || []).slice() }; }).filter(function (x) { return x.s > -50; }).sort(function (a, b) { return b.s - a.s; });
+  }
+  var tierTag = function (x) { return '<span class="sl-tier t' + x.tier + '">' + esc(x.area) + "</span>"; };
+
+  /* shortlist: compact, best matches = nearby only, far ones folded */
+  var _render = crmShortRender_;
+  crmShortRender_ = function () {
+    _render.apply(this, arguments);
+    var l = activeLeadModalData, box = $("lmShortBox"); if (!l || !box) return;
+    [].forEach.call(box.querySelectorAll(".sl-h2, :scope > .sl-best, .sl-far, .sl-none"), function (n) { n.remove(); });
+    var id = esc(String(l.id)), inList = {}; crmShortGet_(l).forEach(function (e) { inList[e.tid] = 1; });
+    // area tag on each shortlisted tutor
+    [].forEach.call(box.querySelectorAll(".sl-row"), function (row) {
+      var b = row.querySelector('[onclick*="crmShortAssign_("]'); var m = b && (b.getAttribute("onclick").match(/crmShortAssign_\('([^']+)'/) || [])[1];
+      var t = m && (crmData.tutors || []).find(function (x) { return String(x.id) === String(m); });
+      var sub = row.querySelector(".sl-sub");
+      if (t && sub && !sub.querySelector(".sl-tier")) { crmMatchScore_(t, l); sub.insertAdjacentHTML("afterbegin", tierTag({ tier: crmMatchScore_.tier, area: crmMatchScore_.area }) + " "); }
+    });
+    var pool = (crmData.tutors || []).filter(function (t) { return !inList[t.id] && String(t.id) !== String(l.assignedTutorId || ""); });
+    var all = scored(l, pool);
+    var near = all.filter(function (x) { return x.tier >= 1 && x.other >= 2; }).slice(0, 3);
+    var far = all.filter(function (x) { return x.tier === 0 && x.other >= 4; }).slice(0, 5);
+    var card = function (x) { return '<div class="sl-best"><div><b>' + esc(x.t.name || "Tutor") + "</b><small>" + tierTag(x) + esc(x.w.join(" · ")) + '</small></div><button type="button" class="sl-b as" onclick="crmShortAdd_(\'' + id + "','" + esc(x.t.id) + '\')">⭐ Add</button></div>'; };
+    var h = "";
+    if (near.length) h += '<div class="sl-h2">💡 Best matches (nearby first)</div>' + near.map(card).join("");
+    else h += '<div class="sl-none">📍 No nearby tutor found for this area. Use ➕ Add tutor to search, or send outreach to teachers of this area.' + (currentUser && currentUser.role === "director" ? " If the area is missing, add it in ☰ More → 📍 Nearby areas." : "") + "</div>";
+    if (far.length) h += '<details class="sl-far"><summary>🚗 Farther tutors (' + far.length + ") — only if nobody nearby</summary>" + far.map(card).join("") + "</details>";
+    box.insertAdjacentHTML("beforeend", h);
+  };
+
+  /* Add tutor sheet: shows area tags, nearby first, Add or Assign in one tap */
+  crmShortPick_ = function (leadId) {
+    var l = (crmData.leads || []).find(function (x) { return String(x.id) === String(leadId); }); if (!l) return;
+    var id = esc(String(l.id));
+    var draw = function (q) {
+      q = String(q || "").toLowerCase().trim();
+      var inList = {}; crmShortGet_(l).forEach(function (e) { inList[e.tid] = 1; });
+      var arr = scored(l, (crmData.tutors || []).filter(function (t) { return !isHiddenRecord(t) && !inList[t.id]; }))
+        .filter(function (x) { return !q || (x.t.name + " " + x.t.area + " " + x.t.subjects + " " + x.t.classes + " " + x.t.phone).toLowerCase().indexOf(q) !== -1; }).slice(0, 30);
+      return arr.map(function (x) { return '<div class="sl-best"><div><b>' + esc(x.t.name || "Tutor") + "</b><small>" + tierTag(x) + esc([x.t.area, x.t.subjects].filter(Boolean).join(" · ")) + '</small></div><div style="display:flex;gap:6px;flex-shrink:0;"><button type="button" class="sl-b" style="border:1px solid #cbd5e1;background:#fff;" onclick="crmShortAdd_(\'' + id + "','" + esc(x.t.id) + "');this.closest('.sl-best').remove();\">⭐ Add</button><button type=\"button\" class=\"sl-b as\" onclick=\"crmShortAdd_('" + id + "','" + esc(x.t.id) + "');document.getElementById('crmPickSheet')?.remove();crmShortAssign_('" + esc(x.t.id) + "');\">🎯 Assign</button></div></div>"; }).join("") || '<div class="sl-empty">No tutor found.</div>';
+    };
+    var sh = crmSheet_("➕ Add or assign a tutor", '<p style="font-size:12px;color:#64748b;margin:0 0 6px;">Nearby tutors come first. 🚗 Far tutors are at the bottom.</p><input class="input" id="slQ" placeholder="🔍 Search name, area, subject, phone" style="margin:6px 0 8px;"><div id="slRes">' + draw("") + "</div>");
+    var qi = sh.querySelector("#slQ"); qi.oninput = function () { sh.querySelector("#slRes").innerHTML = draw(qi.value); };
+  };
+
+  /* one assign path: the old picker is folded; a clear line shows the chosen tutor */
+  function tutorSum() {
+    var sel = $("lmTutor"), box = sel && sel.closest(".field"); if (!box) return;
+    if (!box.classList.contains("lm-pick")) {
+      box.classList.add("lm-pick");
+      [$("lmTutorSearch"), $("lmTutorLiveResults"), sel, $("lmVerifiedOnly") && $("lmVerifiedOnly").closest("label")].forEach(function (n) { if (n) n.classList.add("lm-hide"); });
+      var s = document.createElement("div"); s.id = "lmTutorSum";
+      var rel = $("lmReleaseTutorRow"); box.insertBefore(s, rel || sel);
+      sel.addEventListener("change", function () { setTimeout(tutorSum, 0); });
+    }
+    var s2 = $("lmTutorSum"), v = sel.value, l = activeLeadModalData || {};
+    s2.innerHTML = (v ? "✅ Tutor: <b>" + esc(v) + "</b>" : '<span class="lmts-none">No tutor yet. Pick one from the ⭐ Shortlist below (🎯 Assign), or ➕ Add tutor.</span>') +
+      (v ? '<button type="button" class="lmts-b" onclick="crmShortPick_(\'' + esc(String(l.id || "")) + '\')">🔁 Change tutor</button>' : "") +
+      '<button type="button" class="lmts-s" onclick="var b=this.closest(\'.lm-pick\');b.classList.toggle(\'lm-show\');this.textContent=b.classList.contains(\'lm-show\')?\'Hide full list\':\'Full tutor list\';">Full tutor list</button>';
+    try { stepDraw(); } catch (e) {}
+  }
+  crmShortAssign_ = function (tid) {
+    var t = (crmData.tutors || []).find(function (x) { return String(x.id) === String(tid); }), sel = $("lmTutor"); if (!t || !sel) return;
+    var find = function () { return [].find.call(sel.options, function (o) { return String(o.dataset.tid || "") === String(t.id); }); };
+    var sr = $("lmTutorSearch"); if (sr) sr.value = "";
+    try { populateLeadTutorDropdown(); } catch (e) {}
+    var op = find();
+    if (!op && $("lmVerifiedOnly") && $("lmVerifiedOnly").checked) { $("lmVerifiedOnly").checked = false; try { populateLeadTutorDropdown(); } catch (e) {} op = find(); }
+    if (!op) { toast("⚠ This tutor could not be selected. Use 'Full tutor list'."); return; }
+    sel.value = op.value; try { onLeadTutorChange(); } catch (e) {}
+    tutorSum();
+    var s = $("lmTutorSum"); if (s) s.scrollIntoView({ block: "center", behavior: "smooth" });
+    toast("🎓 " + (t.name || "Tutor") + " selected — now press 💾 Save changes");
+  };
+
+  /* ---------- step-by-step strip ---------- */
+  var val = function (id) { var e = $(id); return e ? String(e.value || "").trim() : ""; };
+  function stepNow() {
+    var st = val("lmStatus"), comm = val("lmCommStatus"), notes = val("lmNotes"), l = activeLeadModalData || {};
+    if (/Closed/.test(st)) return { k: "closed" };
+    if ((st === "Tuition Confirmed" || st === "Payment Pending") && /^(Collected|Waived)$/.test(comm)) return { k: "done" };
+    if (st === "Tuition Confirmed" || st === "Payment Pending") return { k: "fee" };
+    if (val("lmTutor") && (st === "Demo Scheduled" || st === "Demo Completed" || st === "Demo On Hold") && val("lmDemoDate")) return { k: "result" };
+    if (val("lmTutor")) return { k: "demo" };
+    var called = /parent called/i.test(notes) || st !== "New Lead" || !!(l.history && /parent called/i.test(JSON.stringify(l.history)));
+    return { k: called ? "tutor" : "call" };
+  }
+  var STEPS = [["call", "📞", "Call"], ["tutor", "🎓", "Tutor"], ["demo", "📅", "Demo"], ["result", "✅", "Confirm"], ["fee", "💰", "Fee"]];
+  var GO = { call: "📞 Call the parent", tutor: "🎓 Choose a tutor", demo: "📅 Fix the demo", result: "📝 Demo result", fee: "💰 Fee received?", done: "✅ All done — fee received" };
+  var TIP = { call: "Talk to the parent and note what they need.", tutor: "Pick a nearby tutor from the Shortlist and tap 🎯 Assign, then Save.", demo: "Set the demo date and time. Ready WhatsApp messages come next.", result: "Tell us how the demo went.", fee: "When the first-month commission comes, mark it here.", done: "This tuition is running. Nothing to do now." };
+  function stepDraw() {
+    var M = $("leadModal"); if (!M || !M.classList.contains("open")) return;
+    var box = $("lmStep");
+    if (!box) {
+      box = document.createElement("div"); box.id = "lmStep";
+      var info = $("lmcInfo"); var title = $("lmTitle");
+      var after = info || (title && title.parentNode);
+      if (!after) return; after.parentNode.insertBefore(box, after.nextSibling);
+      ["lmStatus", "lmDemoDate", "lmCommStatus", "lmNotes"].forEach(function (i) { var e = $(i); if (e) e.addEventListener("change", function () { setTimeout(stepDraw, 0); }); });
+    }
+    var now = stepNow(), idx = STEPS.findIndex(function (x) { return x[0] === now.k; });
+    if (now.k === "done") idx = 5;
+    if (now.k === "closed") { box.className = "closed"; box.innerHTML = '<div style="font-size:13.5px;font-weight:700;color:#334155;">🚫 This lead is closed. To restart it, change the status in the box above.</div>'; return; }
+    box.className = "";
+    box.innerHTML = '<div class="st-row">' + STEPS.map(function (x, i) { return '<div class="st ' + (i < idx ? "done" : i === idx ? "now" : "") + '"><i>' + (i < idx ? "✓" : x[1]) + "</i>" + x[2] + "</div>"; }).join("") + "</div>" +
+      (now.k === "done" ? '<div style="font-size:13.5px;font-weight:800;color:#15803d;text-align:center;">' + GO.done + "</div>" : '<button type="button" class="st-go" onclick="crmStepGo_()">' + GO[now.k] + " →</button>") +
+      '<div class="st-tip"><span>' + esc(TIP[now.k] || "") + '</span><button type="button" onclick="crmHowTo_(\'lead\')">❓ Help</button></div>';
+  }
+  window.crmStepDraw_ = stepDraw;
+
+  function sheet(title, html) { var sh = crmSheet_(title, html); return sh; }
+  function closeSheet() { var s = $("crmPickSheet"); if (s) s.remove(); lockAll(); }
+  var noteAdd = function (txt) { var n = $("lmNotes"); if (!n) return; var d = new Date(Date.now() + 19800000).toISOString().slice(0, 10).split("-").reverse().join("-"); n.value = (n.value ? n.value.replace(/\s+$/, "") + "\n" : "") + d + " " + txt + " (" + ((currentUser && currentUser.name) || "Staff") + ")"; };
+  var save = function () { return Promise.resolve(saveLeadChanges()); };
+  var to24 = function (t12) { var m = String(t12 || "").match(/(\d{1,2}):(\d{2})\s*([AP]M)?/i); if (!m) return ""; var h = +m[1]; if (m[3]) { if (/pm/i.test(m[3]) && h < 12) h += 12; if (/am/i.test(m[3]) && h === 12) h = 0; } return ("0" + h).slice(-2) + ":" + m[2]; };
+
+  window.crmStepGo_ = function () {
+    var l = activeLeadModalData || {}, k = stepNow().k;
+    var ph = cleanWaPhone(l.phone || "");
+    if (k === "call") {
+      var sh = sheet("📞 Call the parent", '<div class="stp-f">' + (ph ? '<a class="stp-wa" style="background:#1d4ed8" href="tel:+91' + ph + '">📞 Call ' + esc(l.name || "parent") + " now</a>" : "") +
+        '<label>What did the parent say? (short)</label><input class="input" id="stpNote" maxlength="160" placeholder="e.g. Wants female tutor, evening 5–6 PM"></div><button type="button" class="stp-ok" id="stpOk">✅ Parent called — save</button>');
+      sh.querySelector("#stpOk").onclick = function () { noteAdd("📞 Parent called" + (sh.querySelector("#stpNote").value.trim() ? ": " + sh.querySelector("#stpNote").value.trim() : "")); closeSheet(); save(); };
+    } else if (k === "tutor") {
+      var b = $("lmShortBox");
+      if (b && crmShortGet_(l).length) { b.scrollIntoView({ block: "start", behavior: "smooth" }); toast("⭐ Tap 🎯 Assign on a tutor, then 💾 Save changes"); }
+      else crmShortPick_(l.id);
+    } else if (k === "demo") {
+      var sh2 = sheet("📅 Fix the demo", '<div class="stp-f"><label>Demo date</label><input type="date" class="input" id="stpD" value="' + esc(val("lmDemoDate")) + '"><label>Demo time</label><input type="time" class="input" id="stpT" value="' + esc(to24(val("lmDemoTime"))) + '"></div><button type="button" class="stp-ok" id="stpOk">✅ Save demo & get WhatsApp messages</button>');
+      sh2.querySelector("#stpOk").onclick = function () {
+        var d = sh2.querySelector("#stpD").value, t = sh2.querySelector("#stpT").value;
+        if (!d || !t) { toast("⚠ Choose the date and the time"); return; }
+        $("lmDemoDate").value = d; $("lmDemoTime").value = nfTo12h(t); if ($("lmDemoTimePicker")) $("lmDemoTimePicker").value = t;
+        $("lmStatus").value = "Demo Scheduled"; try { onLeadStatusChange(); } catch (e) {}
+        var info = { parent: l.name || "", parentPh: ph, cls: [l.classExam, l.subjects].filter(Boolean).join(", "), area: l.area || "", addr: val("lmAddress"), tutor: (function () { var o = $("lmTutor").options[$("lmTutor").selectedIndex], t = o && (crmData.tutors || []).find(function (x) { return String(x.id) === String((o.dataset || {}).tid || ""); }); return (t && t.name) || val("lmTutor").replace(/\s*\(.*\)\s*$/, ""); })(), tutorPh: cleanWaPhone((($("lmTutor").options[$("lmTutor").selectedIndex] || {}).dataset || {}).phone || ""), d: d, t: nfTo12h(t) };
+        closeSheet(); save().then(function () { setTimeout(function () { demoMsgs(info, l); }, 400); });
+      };
+    } else if (k === "result") {
+      var sh3 = sheet("📝 How did the demo go?", '<button type="button" class="stp-alt g" id="stpYes">👍 Parent liked the tutor — confirm tuition</button><button type="button" class="stp-alt r" id="stpNo">🔁 Demo failed — give a new tutor</button><button type="button" class="stp-alt" id="stpHold">⏸ Parent will decide later (on hold)</button>');
+      sh3.querySelector("#stpNo").onclick = function () { closeSheet(); try { crmDemoFail_(); } catch (e) { toast("⚠ " + e.message); } };
+      sh3.querySelector("#stpHold").onclick = function () { closeSheet(); $("lmStatus").value = "Demo On Hold"; noteAdd("⏸ Demo on hold"); save(); };
+      sh3.querySelector("#stpYes").onclick = function () {
+        var today = new Date(Date.now() + 19800000).toISOString().slice(0, 10);
+        var sh4 = sheet("✅ Confirm the tuition", '<div class="stp-f"><label>Monthly fee agreed (₹)</label><input type="number" inputmode="numeric" class="input" id="stpFee" value="' + esc(val("lmMonthlyFee")) + '" placeholder="e.g. 3000"><label>Start date</label><input type="date" class="input" id="stpCd" value="' + esc(val("lmConfirmedDate") || today) + '"><label>Class timing</label><input class="input" id="stpTm" value="' + esc(val("lmClassTiming")) + '" placeholder="e.g. Mon–Sat, 5–6 PM"><label>Parent full address (shared with tutor)</label><input class="input" id="stpAd" value="' + esc(val("lmAddress")) + '"></div><button type="button" class="stp-ok" id="stpOk">✅ Confirm tuition & save</button>');
+        sh4.querySelector("#stpOk").onclick = function () {
+          var fee = sh4.querySelector("#stpFee").value.trim();
+          if (!(Number(fee) > 0)) { toast("⚠ Write the monthly fee"); return; }
+          $("lmMonthlyFee").value = fee; $("lmConfirmedDate").value = sh4.querySelector("#stpCd").value || today;
+          if ($("lmClassTiming")) $("lmClassTiming").value = sh4.querySelector("#stpTm").value.trim();
+          if ($("lmAddress")) $("lmAddress").value = sh4.querySelector("#stpAd").value.trim();
+          $("lmStatus").value = "Tuition Confirmed"; try { onLeadStatusChange(); } catch (e) {}
+          closeSheet(); save();
+        };
+      };
+    } else if (k === "fee") {
+      var cs = $("lmCommStatus"), opts = cs ? [].map.call(cs.options, function (o) { return o.value; }) : [];
+      var sh5 = sheet("💰 First-month commission", '<div class="stp-f"><label>Commission status</label><select class="input" id="stpCs">' + opts.map(function (o) { return "<option" + (o === cs.value ? " selected" : "") + ">" + esc(o) + "</option>"; }).join("") + '</select></div><button type="button" class="stp-ok" id="stpOk">💾 Save</button>');
+      sh5.querySelector("#stpOk").onclick = function () { cs.value = sh5.querySelector("#stpCs").value; closeSheet(); save(); };
+    }
+  };
+
+  /* ready WhatsApp messages after a demo is fixed (sent from the coordinator's own WhatsApp — no Meta cost) */
+  function demoMsgs(i, l) {
+    var coord = resolveStaffName((l && l.assignedStaff) || (currentUser && currentUser.name) || ""), cph = "";
+    try { cph = cleanWaPhone(getStaffPhones()[coord] || ""); } catch (e) {}
+    var dd = i.d.split("-").reverse().join("-");
+    var help = coord ? "\nFor any problem, please call your coordinator " + coord + (cph ? " on " + cph : "") + "." : "";
+    var tMsg = "Namaste " + (i.tutor || "Sir/Madam") + " 🙏\nYour demo class is fixed.\n• Student: " + i.cls + "\n• Area: " + i.area + (i.addr ? "\n• Address: " + i.addr : "") + "\n• Demo: " + dd + ", " + i.t + "\nPlease reach 5 minutes early." + help + "\n— Alenn Tuition Bureau";
+    var pMsg = "Namaste " + (i.parent || "") + " ji 🙏\nYour free demo class is fixed.\n• Tutor: " + (i.tutor || "-") + "\n• Class: " + i.cls + "\n• Demo: " + dd + ", " + i.t + help + "\n— Alenn Tuition Bureau";
+    var link = function (ph, m) { return ph ? "https://wa.me/91" + ph + "?text=" + encodeURIComponent(m) : "https://wa.me/?text=" + encodeURIComponent(m); };
+    crmSheet_("💬 Send demo messages", '<p style="font-size:12.5px;color:#64748b;margin:0 0 4px;">Demo saved. Tap to open WhatsApp with the message ready, then press Send.</p>' +
+      '<a class="stp-wa" target="_blank" rel="noopener" href="' + link(i.tutorPh, tMsg) + '">💬 Message the tutor' + (i.tutor ? " (" + esc(i.tutor) + ")" : "") + "</a><div class=\"stp-pre\">" + esc(tMsg) + "</div>" +
+      '<a class="stp-wa" target="_blank" rel="noopener" href="' + link(i.parentPh, pMsg) + '">💬 Message the parent' + (i.parent ? " (" + esc(i.parent) + ")" : "") + "</a><div class=\"stp-pre\">" + esc(pMsg) + "</div>");
+  }
+  window.crmDemoMsgs_ = demoMsgs;
+
+  /* ---------- How it works ---------- */
+  window.crmHowTo_ = function (part) {
+    var dir = currentUser && currentUser.role === "director";
+    var S = [
+      ["lead", "👨‍👩‍👧 Handle a new parent (step by step)", "<ol><li>Open the parent from <b>Parents</b> (or tap a line on <b>Today</b>).</li><li>At the top you see 5 steps: 📞 Call → 🎓 Tutor → 📅 Demo → ✅ Confirm → 💰 Fee.</li><li>Just press the <b>big blue button</b>. It always shows the next job.</li><li>The status changes by itself. You never need to pick it from the list.</li></ol>"],
+      ["tutor", "🎓 Give a tutor", "<ol><li>In <b>⭐ Shortlist</b>, nearby tutors are on top (📍 green = same area, 📍 blue = nearby, 🚗 red = far).</li><li>Call / WhatsApp the tutor. Change their status (Messaged, Interested…).</li><li>Tap <b>🎯 Assign</b> on the tutor you choose, then <b>💾 Save changes</b>.</li><li>Need someone else? Tap <b>➕ Add tutor</b> and search by name, area or subject.</li></ol>"],
+      ["demo", "📅 Fix the demo", "<ol><li>Press <b>📅 Fix the demo</b>, choose date and time, save.</li><li>Two ready WhatsApp messages open: one for the tutor, one for the parent. Your name and number are in them.</li><li>Tap each one and press <b>Send</b> in WhatsApp.</li></ol>"],
+      ["result", "✅ After the demo", "<ol><li>Press <b>📝 Demo result</b>.</li><li><b>👍 Parent liked</b> → write the fee, start date, timing → the tuition is confirmed.</li><li><b>🔁 Demo failed</b> → the tutor is removed and the lead goes back to choose a new tutor.</li></ol>"],
+      ["money", "💰 Money & my share", "<ol><li><b>Money</b> shows your leads and your share.</li><li>“-” means the tuition is not confirmed yet, so there is no share yet.</li><li>“Expected” = confirmed, fee not received yet. “Due” = received, to be paid to you.</li></ol>"],
+      ["today", "☀️ Today page", "<ol><li>Opens first after login. Your jobs for today are on top.</li><li>Tap any line to open that parent.</li><li>📅 Demos today, ⏳ demo feedback due and 🔁 new tutor needed are shown here.</li></ol>"],
+      ["source", "🔒 Lead source", "<ol><li>Lead Source = who <b>brought</b> the parent (your link, the parent called you, your referral).</li><li>Giving a tutor does <b>not</b> change it.</li><li>To change it, choose the new name and give a reason. Rahul Sir approves it.</li></ol>"]
+    ];
+    var html = '<div class="hw">' + S.map(function (x) { return "<details" + (part === x[0] || (!part && x[0] === "lead") ? " open" : "") + "><summary>" + x[1] + "</summary>" + x[2] + "</details>"; }).join("") +
+      (dir ? '<p style="font-size:12px;color:#64748b;margin-top:8px;">Director: nearby areas for tutor matching are in ☰ More → 📍 Nearby areas.</p>' : "") + "</div>";
+    crmSheet_("❓ How it works", html);
+  };
+
+  /* ---------- Director: edit nearby areas ---------- */
+  window.crmAreaEdit_ = function () {
+    if (!currentUser || currentUser.role !== "director") return;
+    var cur = (crmData && crmData.areaGroups) || DEFAULT_GROUPS;
+    var sh = crmSheet_("📍 Nearby areas", '<p style="font-size:12.5px;color:#475569;margin:0 0 6px;">One line = areas close to each other (about 1–2 km). Separate names with commas. Tutors in the same line count as <b>Nearby</b>. An area can be in more than one line.</p><textarea id="arTx" class="input" style="width:100%;box-sizing:border-box;min-height:260px;font-size:13px;line-height:1.5;">' + esc(cur) + '</textarea><div style="display:flex;gap:8px;margin-top:8px;"><button type="button" class="btn btn-outline btn-sm" id="arDef">↩ Starting list</button><button type="button" class="btn btn-primary" style="flex:1;" id="arSave">💾 Save</button></div>');
+    sh.querySelector("#arDef").onclick = function () { sh.querySelector("#arTx").value = DEFAULT_GROUPS; };
+    sh.querySelector("#arSave").onclick = async function () {
+      var b = this; if (b.disabled) return; b.disabled = true; b.textContent = "⏳ Saving…";
+      var r = await postToBackend({ action: "saveAreaGroups", areaGroups: sh.querySelector("#arTx").value });
+      if (r && r.status === "ok") { crmData.areaGroups = r.areaGroups || ""; toast("✅ Nearby areas saved"); closeSheet(); } else { toast("❌ " + ((r && r.message) || "Could not save")); b.disabled = false; b.textContent = "💾 Save"; }
+    };
+  };
+
+  /* ---------- on every lead open ---------- */
+  function onOpen() {
+    var M = $("leadModal"); if (!M || !M.classList.contains("open")) return;
+    // one demo time box: the clock picker (the typed box stays hidden but is kept in sync)
+    var dt = $("lmDemoTime"), dp = $("lmDemoTimePicker");
+    if (dt && dp) { dt.style.display = "none"; if (!dp.value && dt.value) dp.value = to24(dt.value); dp.style.width = "100%"; dp.style.flex = "1"; }
+    // drawers: most used first
+    var hd = M.querySelector(".lmc-hd");
+    if (hd && !M.__ord) { M.__ord = 1; var a = hd; ["fee", "time", "pfb", "notes", "src", "rep", "flag", "hist", "wa"].forEach(function (k) { var d = $("lmcDr_" + k); if (d) { a.parentNode.insertBefore(d, a.nextSibling); a = d; } }); }
+    tutorSum(); stepDraw(); lockAll();
+  }
+  var M0 = $("leadModal");
+  if (M0) new MutationObserver(function () { if (M0.classList.contains("open")) setTimeout(onOpen, 220); }).observe(M0, { attributes: true, attributeFilter: ["class"] });
+
+
+  /* ---------- phone Back closes the ☰ More menu and small sheets first ---------- */
+  var pushLayer = function (k) { try { var st = Object.assign({}, history.state || {}); st[k] = 1; history.pushState(st, "", location.href); } catch (e) {} };
+  var popLayer = function (k) { setTimeout(function () { try { if (history.state && history.state[k]) { window.__crmSkipPop = true; history.back(); } } catch (e) {} }, 0); };
+  (function () {
+    var m = $("crmQnMenu"); if (!m) return;
+    new MutationObserver(function () {
+      if (!m.hidden && !window.__crmMenuLayer) { window.__crmMenuLayer = true; pushLayer("crmMenu"); }
+      else if (m.hidden && window.__crmMenuLayer) { window.__crmMenuLayer = false; window.__crmMenuClosedAt = Date.now(); popLayer("crmMenu"); }
+    }).observe(m, { attributes: true, attributeFilter: ["hidden"] });
+  })();
+  new MutationObserver(function () {
+    var sh = $("crmPickSheet");
+    if (sh && !window.__crmSheetLayer) { window.__crmSheetLayer = true; pushLayer("crmSheet"); }
+    else if (!sh && window.__crmSheetLayer) { window.__crmSheetLayer = false; popLayer("crmSheet"); }
+  }).observe(document.body, { childList: true });
+  window.__crmPopGuard_ = function (ev) {
+    return !!(window.__crmSkipPop || window.__crmMenuLayer || (window.__crmSheetLayer && $("crmPickSheet")) || (Date.now() - (window.__crmMenuClosedAt || 0) < 600 && !(ev && ev.state && ev.state.crmMenu)));
+  };
+  /* menu: Nearby areas only for the Director */
+  setInterval(function () { var b = $("crmQnAreas"); if (b) b.style.display = currentUser && currentUser.role === "director" ? "" : "none"; }, 1500);
+})();
 </script>
 </body>
 </html>
