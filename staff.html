@@ -36,7 +36,7 @@
 
   <!-- Comprehensive Google, Bing, Apple Siri / Voice Search & AI Search (GEO) JSON-LD Schema -->
   <!-- Dynamic Per-View Schema Slot (auto-populated on navigation for AI/SEO crawlers) -->
-  <script id="dynamicViewSchema" type="application/ld+json"></script>
+  <script id="dynamicViewSchema" type="application/ld+json">{}</script>
 
   <style>
 :root{--primary: #1d4ed8;--primary-dark: #1e3a8a;--navy: #0b1530;--accent: #f59e0b;--green: #15803d;--red: #dc2626;--bg: #f1f5f9;--card: #ffffff;--text: #0f172a;--muted: #475569;--border: #e2e8f0;--radius: 16px}
@@ -17052,9 +17052,26 @@ function crmSrcReasonSheet_(from, to) {
     if (/female/.test(gp) && /^female/i.test(t.gender || "")) { other += 1; why.push("female"); } else if (/\bmale/.test(gp) && !/female/.test(gp) && /^male/i.test(t.gender || "")) other += 1;
     try { if (isTutorVerified(t)) other += 1; if (tutorBucket(t) === "ready") { other += 1; why.push("ready"); } } catch (e) {}
     var py = Number(t.parentYes || 0), pn = Number(t.parentNo || 0); if (py >= 2 && pn === 0) { other += 1; why.push("parents happy"); } else if (pn > py) other -= 2;
+    try { if (timeFits(t, l)) why.push("🕒 time fits"); } catch (e) {}
     crmMatchScore_.why = why; crmMatchScore_.tier = at.tier; crmMatchScore_.area = at.label; crmMatchScore_.other = other;
     return at.tier * 10 + other;
   };
+  /* time hint only (never changes ranking): parent's timing vs tutor's preferred timing */
+  function timeBuckets(txt) {
+    var x = String(txt || "").toLowerCase(), o = {};
+    if (/flexible|all time|any time|anytime|discuss/.test(x)) return null;
+    if (/morning|subah|सुबह/.test(x)) o.m = 1;
+    if (/afternoon|dopahar|दोपहर/.test(x)) o.a = 1;
+    if (/evening|shaam|शाम|night/.test(x)) o.e = 1;
+    var hr = x.match(/(\d{1,2})(?::\d{2})?\s*(am|pm)/g) || [];
+    hr.forEach(function (h) { var m = h.match(/(\d{1,2})(?::\d{2})?\s*(am|pm)/); var n = +m[1] % 12 + (m[2] === "pm" ? 12 : 0); if (n < 12) o.m = 1; else if (n < 16) o.a = 1; else o.e = 1; });
+    return Object.keys(o).length ? o : null;
+  }
+  function timeFits(t, l) {
+    var L = timeBuckets(l.timing); if (!L) return false;
+    var T = timeBuckets(t.preferredTiming); if (!T) return false;
+    return Object.keys(L).some(function (k) { return T[k]; });
+  }
   function scored(l, tutors) {
     return tutors.map(function (t) { var s = crmMatchScore_(t, l); return { t: t, s: s, tier: crmMatchScore_.tier, area: crmMatchScore_.area, other: crmMatchScore_.other, w: (crmMatchScore_.why || []).slice() }; }).filter(function (x) { return x.s > -50; }).sort(function (a, b) { return b.s - a.s; });
   }
@@ -17080,7 +17097,14 @@ function crmSrcReasonSheet_(from, to) {
     var far = all.filter(function (x) { return x.tier === 0 && x.other >= 4; }).slice(0, 5);
     var card = function (x) { return '<div class="sl-best"><div><b>' + esc(x.t.name || "Tutor") + "</b><small>" + tierTag(x) + esc(x.w.join(" · ")) + '</small></div><button type="button" class="sl-b as" onclick="crmShortAdd_(\'' + id + "','" + esc(x.t.id) + '\')">⭐ Add</button></div>'; };
     var h = "";
-    if (near.length) h += '<div class="sl-h2">💡 Best matches (nearby first)</div>' + near.map(card).join("");
+    var waited = false;
+    try {
+      var sentAt = l.outreachSentAt ? new Date(l.outreachSentAt) : null;
+      var hasInt = crmShortGet_(l).some(function (e) { return /interested/i.test(e.status || ""); });
+      waited = !!sentAt && !isNaN(sentAt) && (Date.now() - sentAt.getTime()) >= 3 * 3600 * 1000 && !hasInt && !l.assignedTutorId && !/closed/i.test(l.status || "") && !!l.assignedStaff && l.assignedStaff !== "Unassigned";
+    } catch (e) {}
+    if (waited) h += '<div class="sl-none" style="background:#fff7ed;border-color:#fdba74;color:#9a3412;">⏳ Teachers were messaged ' + Math.floor((Date.now() - new Date(l.outreachSentAt).getTime()) / 3600000) + ' hrs ago and nobody has replied yet. Try the next nearby tutors below.</div>';
+    if (near.length) h += '<div class="sl-h2">' + (waited ? "⏭ Next nearby tutors" : "💡 Best matches (nearby first)") + '</div>' + near.map(card).join("");
     else h += '<div class="sl-none">📍 No nearby tutor found for this area. Use ➕ Add tutor to search, or send outreach to teachers of this area.' + (currentUser && currentUser.role === "director" ? " If the area is missing, add it in ☰ More → 📍 Nearby areas." : "") + "</div>";
     if (far.length) h += '<details class="sl-far"><summary>🚗 Farther tutors (' + far.length + ") — only if nobody nearby</summary>" + far.map(card).join("") + "</details>";
     box.insertAdjacentHTML("beforeend", h);
