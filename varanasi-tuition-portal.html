@@ -3638,5 +3638,32 @@ try { window.alennSmartForm({"form": "portalInquiryForm", "cls": "inqClass", "ex
 try { window.alennSmartTutor({"form": "tutorRegForm", "classes": "tutClasses", "subjects": "tutSubjects"}); } catch (e) {}
 } if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go(); })();
 </script>
+<script id="classes-guard-1912">
+/* 20 Dec 2026: the "Classes" box must hold classes (e.g. Class 6-10, NEET), never a date */
+(function () {
+  var DATE = /\b\d{1,2}\s*[-\/.]\s*\d{1,2}\s*[-\/.]\s*\d{2,4}\b|\b\d{4}\s*[-\/.]\s*\d{1,2}\s*[-\/.]\s*\d{1,2}\b|\b\d{1,2}\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+\d{2,4}\b/i;
+  var MSG = "Please write the classes you teach (e.g. Class 6-10, NEET, JEE), not a date.";
+  function check(el) {
+    if (!el) return;
+    var bad = DATE.test(String(el.value || ""));
+    try { el.setCustomValidity(bad ? MSG : ""); } catch (e) {}
+    el.style.borderColor = bad ? "#dc2626" : "";
+    var tip = el.nextElementSibling && el.nextElementSibling.classList && el.nextElementSibling.classList.contains("cls-guard") ? el.nextElementSibling : null;
+    if (bad && !tip) { tip = document.createElement("div"); tip.className = "cls-guard"; tip.style.cssText = "color:#dc2626;font-size:12.5px;font-weight:700;margin-top:4px;"; tip.textContent = "⚠ " + MSG; el.insertAdjacentElement("afterend", tip); }
+    if (!bad && tip) tip.remove();
+    return bad;
+  }
+  function wire() {
+    ["tutClasses", "tpClasses"].forEach(function (id) {
+      var el = document.getElementById(id); if (!el || el.__clsGuard) return; el.__clsGuard = 1;
+      ["input", "change", "blur"].forEach(function (ev) { el.addEventListener(ev, function () { check(el); }); });
+      var f = el.form; if (f) f.addEventListener("submit", function (e) { if (check(el)) { e.preventDefault(); e.stopImmediatePropagation(); try { el.reportValidity(); el.focus(); } catch (x) {} } }, true);
+      check(el);
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wire); else wire();
+  setTimeout(wire, 1500);
+})();
+</script>
 </body>
 </html>

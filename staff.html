@@ -9901,8 +9901,8 @@ document.getElementById("tmTitle").textContent = "Manage: " + (t.name || "Tutor"
 const tmIdLineEl = document.getElementById("tmIdLine");
 if (tmIdLineEl) tmIdLineEl.innerHTML = "🆔 Tutor ID: <b style=\"user-select:all;color:#0f172a;\">" + esc(String(t.id || "")) + "</b>";
 document.getElementById("tmDocInfo").innerHTML =
-`<b>Validity:</b> ${esc(vm.label)}${t.paidDate ? ` (Paid on ${esc(t.paidDate)})` : ""}<br>` +
-`<b>Director Verification:</b> ${dirVer ? `🛡️ Verified${t.directorVerifiedBy ? " by " + esc(t.directorVerifiedBy) : ""}` : (isPendingApprovalTutor(t) ? "📋 Pending Approval (Paid / Docs Submitted)" : "⏳ Unverified")}<br>` +
+`<span class="tm-dupinfo" data-paid="${esc(t.paidDate || "")}" data-vby="${esc(dirVer ? (t.directorVerifiedBy || "") : "")}"><b>Validity:</b> ${esc(vm.label)}${t.paidDate ? ` (Paid on ${esc(t.paidDate)})` : ""}<br>` +
+`<b>Director Verification:</b> ${dirVer ? `🛡️ Verified${t.directorVerifiedBy ? " by " + esc(t.directorVerifiedBy) : ""}` : (isPendingApprovalTutor(t) ? "📋 Pending Approval (Paid / Docs Submitted)" : "⏳ Unverified")}<br></span>` +
 (() => { const fl_ = String(t.docFiles || "").split(/\s*,\s*/).filter(Boolean); return fl_.length > 1 ? `<details class="tm-docs"><summary><b>Auto-Scanned Docs:</b> 📎 ${fl_.length} files <small>Tap to see names</small></summary><div>${fl_.map(x => esc(x)).join("<br>")}</div></details>` : `<b>Auto-Scanned Docs:</b> ${esc(t.docFiles || "No email attachments detected yet")}`; })();
 document.getElementById("tmPay").value = tutorPayState(t);
 const rpIn = document.getElementById("tmRegPaid"); if (rpIn) rpIn.value = isPartPaidTutor(t) ? (tutorRegGot(t) || "") : "";
@@ -13099,14 +13099,10 @@ const s = bundle.stats;
 const successPct = s.total > 0 ? Math.round((s.confirmed / s.total) * 100) : 0;
 const historyStrip = `
       <div class="th-card-strip">
-        <div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;">
-          <span class="badge ${s.total > 0 ? "b-blue" : "b-gray"}">📘 Tuitions: ${s.total} (${s.active} Active • ${s.past} Past)</span>
-          ${s.total > 0 ? `<span class="badge ${successPct >= 50 ? "b-green" : "b-amber"}">✅ ${s.confirmed} Confirmed (${successPct}%)</span>` : ""}
-          ${s.avgRating > 0 ? `<span class="badge b-gold">⭐ ${s.avgRating}/5 (${s.ratingCount})</span>` : ""}
-          ${(s.commPaid || s.commPending) ? `<span class="badge ${s.commPending > 0 ? "b-amber" : "b-green"}">💰 Comm: ${s.commPaid} Paid${s.commPending ? " • " + s.commPending + " Due" : ""}</span>` : ""}
-          ${s.lastAllottedDate ? `<span style="font-size:11px;color:#475569;font-weight:700;">Last: ${esc(s.lastAllottedDate)}</span>` : ""}
+        <div class="th-one" style="font-size:13px;font-weight:700;color:#1e293b;line-height:1.45;">
+          <span style="color:#1d4ed8;">📘 ${s.total} tuition${s.total === 1 ? "" : "s"}</span>${s.total ? ` · ${s.active} active · ${s.past} past` : ""}${s.total > 0 ? ` · <span style="color:${successPct >= 50 ? "#15803d" : "#b45309"};">✅ ${s.confirmed} confirmed (${successPct}%)</span>` : ""}${s.avgRating > 0 ? ` · ⭐ ${s.avgRating}/5` : ""}${(s.commPaid || s.commPending) ? ` · <span style="color:${s.commPending > 0 ? "#b45309" : "#15803d"};">💰 ${s.commPaid} paid${s.commPending ? ", " + s.commPending + " due" : ""}</span>` : ""}${s.lastAllottedDate ? ` · <span style="color:#64748b;">Last ${esc(s.lastAllottedDate)}</span>` : ""}
         </div>
-        <button type="button" class="btn btn-primary btn-sm" style="padding:5px 10px;font-size:11.5px;" onclick="openTutorHistoryModal('${esc(t.id)}', true)">📜 Tuition History (${s.total})</button>
+        <button type="button" class="btn btn-primary btn-sm" style="padding:5px 10px;font-size:11.5px;" onclick="openTutorHistoryModal('${esc(t.id)}', true)">📜 History</button>
       </div>`;
 const actionMarker = '      <div class="grid-4">';
 if (htmlOut.includes(actionMarker)) {
@@ -16528,7 +16524,8 @@ function crmTutorCardTidy_(h, t) {
   const head = card.firstElementChild;
   const badgeRow = head ? [].slice.call(head.querySelectorAll("div")).find(d => d.querySelector(".badge") && /flex-wrap/.test(d.getAttribute("style") || "")) : null;
   const strip = document.createElement("div"); strip.className = "tc2-st " + st[0];
-  strip.innerHTML = `<b>${esc(st[1])}</b><small>${ver ? "🛡 Director verified" : "Not verified yet"}${vm.label ? " · " + esc(vm.label) : ""}</small>`;
+  // 19 Dec 2026: two lines — status + validity on top; the 🛡 next to the name already shows "verified"
+  strip.innerHTML = `<b>${esc(st[1])}${vm.label ? ` <span style="font-weight:600;font-size:.82em;opacity:.85;">· ${esc(vm.label)}</span>` : ""}</b>${ver ? "" : "<small>Not verified yet</small>"}`;
   try { const lc = crmTutorLastContact_(t); if (lc) strip.innerHTML += `<small>${esc(lc)}</small>`; } catch (e) {}
   try { const py = Number(t.parentYes || 0), pn = Number(t.parentNo || 0); if (py || pn) strip.innerHTML += `<small>👨‍👩‍👧 Parent checks: ${py} happy · ${pn} complaint${pn === 1 ? "" : "s"}${/^Yes/.test(String(t.trustedAuto || "")) ? " · ⭐ Trusted (auto)" : ""}</small>`; } catch (e) {}
   if (head) head.after(strip); else card.prepend(strip);
@@ -17378,6 +17375,7 @@ function crmSrcReasonSheet_(from, to) {
       chip(/active/i.test(st) ? "ok" : /terminat|block|inactive/i.test(st) ? "bad" : "info", "● " + (st || "—")) +
       (vu ? chip(days < 0 ? "bad" : days <= 30 ? "warn" : "info", "📅 till " + vu.split("-").reverse().join("-") + (days < 0 ? " (expired)" : days <= 30 ? " (" + days + "d left)" : "")) : chip("warn", "📅 No validity")) +
       "</div>";
+    var dup = T.querySelector(".tm-dupinfo"); if (dup) { dup.style.display = "none"; var pd = dup.getAttribute("data-paid"), vb = dup.getAttribute("data-vby"); h = h.replace("💳 Paid<", "💳 Paid" + (pd ? " · " + esc(pd) : "") + "<").replace("🛡 Director verified<", "🛡 Verified" + (vb ? " by " + esc(vb) : "") + "<"); }
     var rn = T.querySelector('button[onclick="renewTutor365()"]');
     var needRenew = rn && (days === null || days <= 30);
     h += '<div class="tq-act"><button type="button" id="tqEdit">' + (isOpen ? "▲ Hide details" : "✏️ Edit payment, docs, status") + "</button>" + (needRenew && !isOpen ? '<button type="button" class="rn" id="tqRenew">🔄 Renew 1 yr</button>' : "") + "</div>";
@@ -17482,6 +17480,33 @@ function crmSrcReasonSheet_(from, to) {
       return r;
     };
   }
+})();
+</script>
+<script id="classes-guard-1912">
+/* 20 Dec 2026: the "Classes" box must hold classes (e.g. Class 6-10, NEET), never a date */
+(function () {
+  var DATE = /\b\d{1,2}\s*[-\/.]\s*\d{1,2}\s*[-\/.]\s*\d{2,4}\b|\b\d{4}\s*[-\/.]\s*\d{1,2}\s*[-\/.]\s*\d{1,2}\b|\b\d{1,2}\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+\d{2,4}\b/i;
+  var MSG = "Please write the classes you teach (e.g. Class 6-10, NEET, JEE), not a date.";
+  function check(el) {
+    if (!el) return;
+    var bad = DATE.test(String(el.value || ""));
+    try { el.setCustomValidity(bad ? MSG : ""); } catch (e) {}
+    el.style.borderColor = bad ? "#dc2626" : "";
+    var tip = el.nextElementSibling && el.nextElementSibling.classList && el.nextElementSibling.classList.contains("cls-guard") ? el.nextElementSibling : null;
+    if (bad && !tip) { tip = document.createElement("div"); tip.className = "cls-guard"; tip.style.cssText = "color:#dc2626;font-size:12.5px;font-weight:700;margin-top:4px;"; tip.textContent = "⚠ " + MSG; el.insertAdjacentElement("afterend", tip); }
+    if (!bad && tip) tip.remove();
+    return bad;
+  }
+  function wire() {
+    ["tutClasses", "tpClasses"].forEach(function (id) {
+      var el = document.getElementById(id); if (!el || el.__clsGuard) return; el.__clsGuard = 1;
+      ["input", "change", "blur"].forEach(function (ev) { el.addEventListener(ev, function () { check(el); }); });
+      var f = el.form; if (f) f.addEventListener("submit", function (e) { if (check(el)) { e.preventDefault(); e.stopImmediatePropagation(); try { el.reportValidity(); el.focus(); } catch (x) {} } }, true);
+      check(el);
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wire); else wire();
+  setTimeout(wire, 1500);
 })();
 </script>
 </body>

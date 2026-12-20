@@ -9007,5 +9007,137 @@ try { window.alennSmartTutor({"form": "tutorForm", "classes": "tutClasses", "sub
 /* 19 Dec 2026: staff entry — tap the © line at the bottom 5 times quickly (within 4 seconds) */
 (function(){var n=0,t0=0;document.addEventListener("click",function(e){var el=e.target&&e.target.closest&&e.target.closest("#fcCopy");if(!el)return;var now=Date.now();if(now-t0>4000)n=0;if(n===0)t0=now;n++;if(n>=5){n=0;try{location.href="/staff.html#staff-crm";}catch(x){}}});})();
 </script>
+<script id="classes-guard-1912">
+/* 20 Dec 2026: the "Classes" box must hold classes (e.g. Class 6-10, NEET), never a date */
+(function () {
+  var DATE = /\b\d{1,2}\s*[-\/.]\s*\d{1,2}\s*[-\/.]\s*\d{2,4}\b|\b\d{4}\s*[-\/.]\s*\d{1,2}\s*[-\/.]\s*\d{1,2}\b|\b\d{1,2}\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+\d{2,4}\b/i;
+  var MSG = "Please write the classes you teach (e.g. Class 6-10, NEET, JEE), not a date.";
+  function check(el) {
+    if (!el) return;
+    var bad = DATE.test(String(el.value || ""));
+    try { el.setCustomValidity(bad ? MSG : ""); } catch (e) {}
+    el.style.borderColor = bad ? "#dc2626" : "";
+    var tip = el.nextElementSibling && el.nextElementSibling.classList && el.nextElementSibling.classList.contains("cls-guard") ? el.nextElementSibling : null;
+    if (bad && !tip) { tip = document.createElement("div"); tip.className = "cls-guard"; tip.style.cssText = "color:#dc2626;font-size:12.5px;font-weight:700;margin-top:4px;"; tip.textContent = "⚠ " + MSG; el.insertAdjacentElement("afterend", tip); }
+    if (!bad && tip) tip.remove();
+    return bad;
+  }
+  function wire() {
+    ["tutClasses", "tpClasses"].forEach(function (id) {
+      var el = document.getElementById(id); if (!el || el.__clsGuard) return; el.__clsGuard = 1;
+      ["input", "change", "blur"].forEach(function (ev) { el.addEventListener(ev, function () { check(el); }); });
+      var f = el.form; if (f) f.addEventListener("submit", function (e) { if (check(el)) { e.preventDefault(); e.stopImmediatePropagation(); try { el.reportValidity(); el.focus(); } catch (x) {} } }, true);
+      check(el);
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wire); else wire();
+  setTimeout(wire, 1500);
+})();
+</script>
+<style id="home-compact-2012">
+/* 20 Dec 2026: home page — less scrolling, darker grey text, nothing removed from the page */
+#view-home .home-cats{gap:8px!important;margin-bottom:10px!important}
+#view-home .home-cats .btn{padding:10px 8px!important;font-size:13.5px!important;min-height:46px;border-radius:14px}
+#view-home .home-stats{display:none!important}
+#view-home .trust-strip{padding:8px 0!important;background:transparent!important;border:0!important;box-shadow:none!important;margin-top:6px}
+#view-home .trust-strip .trust-row{flex-wrap:nowrap!important;justify-content:flex-start!important;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 2px 6px}
+#view-home .trust-strip .trust-row::-webkit-scrollbar{display:none}
+#view-home .trust-strip .badge{flex:0 0 auto;white-space:nowrap;font-size:12.5px}
+#view-home .sec-head p,#view-home p[style*="var(--muted)"],#view-home .hub-in p{color:#334155!important}
+#view-home .course-tiles .card>p:not(:last-child){-webkit-line-clamp:3!important;color:#334155!important}
+.prog-tabs{display:flex;gap:8px;margin:4px 0 10px}
+.prog-tabs button{flex:1;min-height:46px;border-radius:14px;border:1.5px solid #cbd5e1;background:#fff;font:800 14.5px inherit;font-family:inherit;color:#334155;cursor:pointer;transition:transform .12s}
+.prog-tabs button:active{transform:scale(.97)}
+.prog-tabs button.on.neet{background:linear-gradient(135deg,#b91c1c,#dc2626);color:#fff;border-color:#dc2626;box-shadow:0 8px 18px -10px rgba(220,38,38,.8)}
+.prog-tabs button.on.jee{background:linear-gradient(135deg,#1e3a8a,#1d4ed8);color:#fff;border-color:#1d4ed8;box-shadow:0 8px 18px -10px rgba(29,78,216,.8)}
+#paymentHub .pay-more{margin:10px 0 0;border:1px solid #e2e8f0;border-radius:12px;background:#f8fafc}
+#paymentHub .pay-more>summary{cursor:pointer;list-style:none;padding:10px 12px;font-weight:800;font-size:13.5px;color:#5f259f}
+#paymentHub .pay-more>summary::-webkit-details-marker{display:none}
+#paymentHub .pay-more[open]>summary{border-bottom:1px solid #e2e8f0}
+#paymentHub .pay-more>div{padding:10px 12px}
+#paymentHub .pay-more .pp-hero{margin:0 0 10px}
+#officeMapFrame.map-hidden{display:none!important}
+.map-open-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;margin:0 0 10px;border-radius:12px;border:1px dashed #93c5fd;background:linear-gradient(180deg,#f8fafc,#eff6ff);color:#1d4ed8;font:800 14px inherit;font-family:inherit;cursor:pointer}
+/* 20 Dec 2026: office details in one small box; 3 steps in one line */
+#view-home .office-tiles{border:1px solid #e2e8f0;border-radius:14px;background:#f8fafc;padding:6px 12px;margin-bottom:10px}
+#view-home .office-tiles .ot{display:flex!important;align-items:flex-start;gap:8px;background:none!important;border:0!important;box-shadow:none!important;padding:6px 0!important;margin:0!important;font-size:13.5px;line-height:1.45;border-top:1px dashed #e2e8f0!important}
+#view-home .office-tiles .ot:first-child{border-top:0!important}
+#view-home .office-tiles .ot-ico{width:auto!important;height:auto!important;min-width:0!important;background:none!important;border:0!important;font-size:15px;padding:0!important;margin-top:1px}
+#view-home .steps-acc.st-hidden{display:none!important}
+.steps-line{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;margin:4px 0 6px;position:relative}
+.steps-line:before{content:"";position:absolute;left:16%;right:16%;top:22px;height:2px;background:linear-gradient(90deg,#bfdbfe,#bbf7d0,#fde68a);z-index:0}
+.steps-line button{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;cursor:pointer;font-family:inherit;position:relative;z-index:1;padding:0 2px}
+.steps-line i{font-style:normal;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800;color:#fff;box-shadow:0 8px 16px -10px rgba(15,23,42,.6);transition:transform .15s}
+.steps-line button:nth-child(1) i{background:linear-gradient(135deg,#1e3a8a,#2563eb)}.steps-line button:nth-child(2) i{background:linear-gradient(135deg,#166534,#22c55e)}.steps-line button:nth-child(3) i{background:linear-gradient(135deg,#b45309,#f59e0b)}
+.steps-line button.on i{transform:scale(1.12)}
+.steps-line b{font-size:12.5px;line-height:1.3;color:#0f172a;text-align:center}
+.steps-txt{font-size:13.5px;line-height:1.5;color:#334155;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:9px 12px;margin-bottom:14px}
+</style>
+<script id="home-steps-2012">
+(function () {
+  function run() {
+    var acc = document.querySelector("#view-home .steps-acc"); if (!acc || acc.__line) return; acc.__line = 1;
+    var items = [].map.call(acc.querySelectorAll("details.step-acc"), function (d) { var h = d.querySelector("h4"), p = d.querySelector("p"); return { t: h ? h.textContent.trim() : "", p: p ? p.textContent.trim() : "" }; });
+    if (items.length !== 3) return;
+    var line = document.createElement("div"); line.className = "steps-line";
+    line.innerHTML = items.map(function (x, i) { return '<button type="button" aria-label="Step ' + (i + 1) + ": " + x.t + '"><i>' + (i + 1) + "</i><b>" + x.t + "</b></button>"; }).join("");
+    var txt = document.createElement("p"); txt.className = "steps-txt";
+    acc.parentNode.insertBefore(line, acc); acc.parentNode.insertBefore(txt, acc);
+    acc.classList.add("st-hidden");
+    var pick = function (i) { [].forEach.call(line.children, function (b, k) { b.classList.toggle("on", k === i); }); txt.textContent = items[i].p; };
+    [].forEach.call(line.children, function (b, i) { b.onclick = function () { pick(i); }; });
+    pick(0);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
+})();
+</script>
+<script id="home-compact-2012-js">
+(function () {
+  function run() {
+    var H = document.getElementById("view-home"); if (!H || H.__compact) return; H.__compact = 1;
+    // 1) trust strip: one swipeable line, with the two facts that were only in the four boxes
+    var row = H.querySelector(".trust-strip .trust-row");
+    if (row) row.insertAdjacentHTML("afterbegin", '<span class="badge b-red">🩺 NEET &amp; JEE · Per-Class &amp; Monthly Plans</span><span class="badge b-green">⏱️ Free Demo 45–60 min</span>');
+    // 2) NEET / JEE as two tabs (both stay in the page for Google & AI search)
+    var cards = H.querySelectorAll(".prog-card");
+    if (cards.length >= 2) {
+      var neet = cards[0], jee = cards[1];
+      var tabs = document.createElement("div"); tabs.className = "prog-tabs"; tabs.setAttribute("role", "tablist");
+      tabs.innerHTML = '<button type="button" class="neet on" role="tab" aria-selected="true">🩺 NEET UG</button><button type="button" class="jee" role="tab" aria-selected="false">⚡ IIT-JEE</button>';
+      neet.parentNode.insertBefore(tabs, neet);
+      var show = function (which) {
+        neet.style.display = which === "neet" ? "" : "none"; jee.style.display = which === "jee" ? "" : "none";
+        tabs.children[0].classList.toggle("on", which === "neet"); tabs.children[1].classList.toggle("on", which === "jee");
+        tabs.children[0].setAttribute("aria-selected", which === "neet"); tabs.children[1].setAttribute("aria-selected", which === "jee");
+      };
+      tabs.children[0].onclick = function () { show("neet"); }; tabs.children[1].onclick = function () { show("jee"); };
+      show("neet");
+    }
+    // 3) payment: buttons in front, the explanation in one fold
+    var P = document.getElementById("paymentHub");
+    if (P) {
+      var top = P.querySelector(":scope > div > p"); if (top) top.classList.add("clamp2");
+      var pp = document.getElementById("pay-phonepe");
+      var hero = pp && pp.querySelector(".pp-hero");
+      var note = pp && [].find.call(pp.querySelectorAll(":scope > p"), function (x) { return /Parents:/.test(x.textContent); });
+      if (pp && (hero || note)) {
+        var d = document.createElement("details"); d.className = "pay-more";
+        d.innerHTML = "<summary>ℹ️ How PhonePe payment works · Parents</summary><div></div>";
+        if (hero) d.lastChild.appendChild(hero); if (note) d.lastChild.appendChild(note);
+        pp.appendChild(d);
+      }
+    }
+    // 4) office map: the tiny map often shows as a blank space — open it on tap instead
+    var f = document.getElementById("officeMapFrame");
+    if (f) {
+      f.classList.add("map-hidden");
+      var b = document.createElement("button"); b.type = "button"; b.className = "map-open-btn"; b.textContent = "🗺️ Show office on map";
+      b.onclick = function () { if (!f.src && f.dataset.src) f.src = f.dataset.src; f.style.height = "220px"; f.classList.remove("map-hidden"); b.remove(); };
+      f.parentNode.insertBefore(b, f);
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
+})();
+</script>
 </body>
 </html>
