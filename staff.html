@@ -3752,11 +3752,13 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
       <h3 id="slmTitle" style="margin:0;">Staff Tuitions</h3>
       <button class="btn-menu" onclick="closeModal('staffLoadModal')">✕</button>
     </div>
-    <div id="slmCounts" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px;"></div>
+    <div id="slmCounts" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px;"></div>
+    <!-- 21 Dec 2026: opens on "Not confirmed yet" (active work only). Closed / cancelled tuitions are in their own button. -->
     <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
-      <button type="button" class="btn btn-outline btn-sm" id="slmF-all" onclick="setStaffLoadFilter('all')">All</button>
-      <button type="button" class="btn btn-outline btn-sm" id="slmF-confirmed" onclick="setStaffLoadFilter('confirmed')">✅ Confirmed only</button>
       <button type="button" class="btn btn-outline btn-sm" id="slmF-rest" onclick="setStaffLoadFilter('rest')">⏳ Not confirmed yet</button>
+      <button type="button" class="btn btn-outline btn-sm" id="slmF-confirmed" onclick="setStaffLoadFilter('confirmed')">✅ Confirmed only</button>
+      <button type="button" class="btn btn-outline btn-sm" id="slmF-closed" onclick="setStaffLoadFilter('closed')">🔒 Closed</button>
+      <button type="button" class="btn btn-outline btn-sm" id="slmF-all" onclick="setStaffLoadFilter('all')">All</button>
     </div>
     <div id="slmRemindAllWrap" style="margin-bottom:10px;"></div>
     <div id="slmList" style="max-height:55vh;overflow:auto;display:flex;flex-direction:column;gap:8px;"></div>
@@ -7646,13 +7648,18 @@ const heardHtml = hd ? `<div class="card">
 </div>
 <p style="font-size:11.5px;color:var(--muted);margin-top:6px;">Only "Spoke with our team" (or a staff link) can give a staff member the 20% source share. Older leads show "Not given".</p>
 </div>` : "";
-const flags = r.flags || [];
-window.__outFlags = {}; flags.forEach(f => { if (f.kind === "outreach") window.__outFlags[f.objRow] = f.out; });
-const flagIcon = k => ({ outnomatch: "📭", outreach: "📨", round: "🔁", rule: "⚖️", person: "🙅", pending: "⏳", suggestion: "💡", regs: "🧾", manual: "🧾", dispute: "⚠️", leadsrc: "📞", srcreq: "🔒", late: "⏰", close: "📅", unpaid: "💸", pcash: "💵" })[k] || "🚩";
+const flagsAll_ = r.flags || [];
+window.__outFlags = {}; flagsAll_.forEach(f => { if (f.kind === "outreach") window.__outFlags[f.objRow] = f.out; });
+// 21 Dec 2026: all "lead -> teachers" items are one line here; the details are on the "📤 Send lead to teachers" screen
+const outF_ = flagsAll_.filter(f => f.kind === "outreach" || f.kind === "outnomatch" || f.kind === "outnoreply");
+const flags = flagsAll_.filter(f => f.kind !== "outreach" && f.kind !== "outnomatch" && f.kind !== "outnoreply").concat(outF_.length ? [{ kind: "outboard", key: "outboard", canResolve: false,
+  title: outF_.length + " lead" + (outF_.length === 1 ? "" : "s") + " to send to teachers",
+  detail: outF_.slice(0, 4).map(f => f.title).join("\n") + (outF_.length > 4 ? "\n…and " + (outF_.length - 4) + " more" : "") + "\nOpen the screen: see the teachers, tick or add, and send." }] : []);
+const flagIcon = k => ({ outboard: "📤", payunlinked: "🔗", outnomatch: "📭", outreach: "📨", round: "🔁", rule: "⚖️", person: "🙅", pending: "⏳", suggestion: "💡", regs: "🧾", manual: "🧾", dispute: "⚠️", leadsrc: "📞", srcreq: "🔒", late: "⏰", close: "📅", unpaid: "💸", pcash: "💵" })[k] || "🚩";
 const flagsHtml = r.isDirector ? `<details class="card pol-alert" style="border:2px solid ${flags.length ? "#f87171" : "#86efac"};background:${flags.length ? "#fef2f2" : "#f0fdf4"};"${flags.length && flags.length <= 2 ? " open" : ""}>
 <summary class="pol-alert-s" style="color:${flags.length ? "#991b1b" : "#166534"};">🚩 Needs attention (${flags.length})${flags.length ? ` <span class="pol-alert-h">Tap to ${flags.length <= 2 ? "close" : "open"}</span>` : ""}</summary>
 ${r.rulesEdited ? `<div style="margin:6px 0 10px;padding:8px;border-radius:8px;background:#fff7ed;font-size:13px;">You changed the rules after the last agreement round. When you are ready, start a new round. Everyone (you too) will then answer again, once.<br><button type="button" class="btn btn-sm" style="margin-top:6px;background:#ea580c;color:#fff;" onclick="policyOpenRound()">🔁 Start new agreement round</button></div>` : ""}
-${flags.length ? (() => { const rowF_ = f => `<div style="padding:8px 0;border-top:1px solid #fecaca;font-size:13px;"><b>${flagIcon(f.kind)} ${esc(f.title)}</b><div style="white-space:pre-line;color:#334155;margin-top:2px;">${esc(f.detail)}</div><div style="margin-top:4px;display:flex;gap:6px;flex-wrap:wrap;">${f.kind === "rule" && f.ruleNo && f.key.indexOf("discuss|") === 0 ? `<button type="button" class="btn btn-outline btn-sm" onclick="policyRuleStatus('${esc(f.ruleNo)}','Agreed')">✅ Mark rule as agreed (final)</button>` : ""}${f.kind === "outnomatch" ? `<button type="button" class="btn btn-outline btn-sm" onclick="policyAdmin_({ op: 'outreachDecide', row: ${Number(f.objRow)}, decision: 'dismiss' }, '✓ Removed.')">✕ OK, remove</button>` : ""}${f.kind === "outreach" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyOutreach(${Number(f.objRow)},'send')">✅ Send</button><button type="button" class="btn btn-outline btn-sm" onclick="policyOutreach(${Number(f.objRow)},'edit')">✏️ Edit</button><button type="button" class="btn btn-red btn-sm" onclick="policyOutreach(${Number(f.objRow)},'skip')">⏭ Skip</button>` : ""}${f.kind === "srcreq" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyDecideSource(${Number(f.objRow)},'approve')">✅ Approve change</button><button type="button" class="btn btn-red btn-sm" onclick="policyDecideSource(${Number(f.objRow)},'reject')">❌ Keep old source</button>${f.leadId && (crmData.leads || []).some(x => String(x.id) === String(f.leadId)) ? `<button type="button" class="btn btn-primary btn-sm" onclick="openLeadModal('${esc(f.leadId)}')">📂 Open lead</button>` : ""}` : ""}${(f.kind === "dispute" && f.restoreTo && f.leadId) ? `<button type="button" class="btn btn-green btn-sm" data-to="${esc(f.restoreTo)}" onclick="policyDecideSource(${Number(f.objRow)},'restore',this.dataset.to)">↩ Put back ${esc(f.restoreTo)}</button>` : ""}${f.kind === "leadsrc" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyConfirmLeadSource('${esc(f.leadId)}','Confirmed')">Confirm source</button><button type="button" class="btn btn-red btn-sm" onclick="policyConfirmLeadSource('${esc(f.leadId)}','Rejected')">Remove source</button>` : ""}${f.kind === "manual" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyReviewManual('${esc(f.paymentId)}','Confirmed')">Confirm</button><button type="button" class="btn btn-red btn-sm" onclick="policyReviewManual('${esc(f.paymentId)}','Rejected')">Reject</button>` : ""}${f.kind === "pcash" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyReviewParentFee('${esc(f.entryId)}','Confirmed')">Confirm</button><button type="button" class="btn btn-red btn-sm" onclick="policyReviewParentFee('${esc(f.entryId)}','Rejected')">Reject</button>` : ""}${f.kind === "late" && f.lateKey ? `<button type="button" class="btn btn-outline btn-sm" onclick="policyExcuseLate('${esc(f.lateKey)}')">Excuse</button>` : ""}${f.kind === "close" && f.month ? `<button type="button" class="btn btn-primary btn-sm" onclick="policyCloseMonth('${esc(f.month)}')">Close ${esc(policyMonthName_(f.month))}</button>` : ""}${f.canResolve ? `<button type="button" class="btn btn-outline btn-sm" onclick="policyResolveFlag('${esc(f.key)}', this.dataset.title)" data-title="${esc(f.title)}">✔ Mark resolved</button>` : ""}</div></div>`; const late_ = flags.filter(f => f.kind === "late" && / was late on lead /.test(f.title || "")), other_ = flags.filter(f => late_.indexOf(f) === -1); const by_ = {}; late_.forEach(f => { const n = String(f.title).split(" was late on lead ")[0]; (by_[n] = by_[n] || []).push(f); }); const sumOf_ = n => other_.filter(f => f.kind === "late" && String(f.title || "").indexOf(n + " has ") === 0); const usedSum_ = [];
+${flags.length ? (() => { const rowF_ = f => `<div style="padding:8px 0;border-top:1px solid #fecaca;font-size:13px;"><b>${flagIcon(f.kind)} ${esc(f.title)}</b><div style="white-space:pre-line;color:#334155;margin-top:2px;">${esc(f.detail)}</div><div style="margin-top:4px;display:flex;gap:6px;flex-wrap:wrap;">${f.kind === "rule" && f.ruleNo && f.key.indexOf("discuss|") === 0 ? `<button type="button" class="btn btn-outline btn-sm" onclick="policyRuleStatus('${esc(f.ruleNo)}','Agreed')">✅ Mark rule as agreed (final)</button>` : ""}${f.kind === "outboard" ? `<button type="button" class="btn btn-green btn-sm" onclick="crmOutBoard_()">📤 Open</button>` : ""}${f.kind === "payunlinked" ? `<button type="button" class="btn btn-green btn-sm" onclick="crmPayLink_()">🔗 Open</button>` : ""}${f.kind === "outnomatch" ? `<button type="button" class="btn btn-outline btn-sm" onclick="policyAdmin_({ op: 'outreachDecide', row: ${Number(f.objRow)}, decision: 'dismiss' }, '✓ Removed.')">✕ OK, remove</button>` : ""}${f.kind === "outreach" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyOutreach(${Number(f.objRow)},'send')">✅ Send</button><button type="button" class="btn btn-outline btn-sm" onclick="policyOutreach(${Number(f.objRow)},'edit')">✏️ Edit</button><button type="button" class="btn btn-red btn-sm" onclick="policyOutreach(${Number(f.objRow)},'skip')">⏭ Skip</button>` : ""}${f.kind === "srcreq" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyDecideSource(${Number(f.objRow)},'approve')">✅ Approve change</button><button type="button" class="btn btn-red btn-sm" onclick="policyDecideSource(${Number(f.objRow)},'reject')">❌ Keep old source</button>${f.leadId && (crmData.leads || []).some(x => String(x.id) === String(f.leadId)) ? `<button type="button" class="btn btn-primary btn-sm" onclick="openLeadModal('${esc(f.leadId)}')">📂 Open lead</button>` : ""}` : ""}${(f.kind === "dispute" && f.restoreTo && f.leadId) ? `<button type="button" class="btn btn-green btn-sm" data-to="${esc(f.restoreTo)}" onclick="policyDecideSource(${Number(f.objRow)},'restore',this.dataset.to)">↩ Put back ${esc(f.restoreTo)}</button>` : ""}${f.kind === "leadsrc" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyConfirmLeadSource('${esc(f.leadId)}','Confirmed')">Confirm source</button><button type="button" class="btn btn-red btn-sm" onclick="policyConfirmLeadSource('${esc(f.leadId)}','Rejected')">Remove source</button>` : ""}${f.kind === "manual" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyReviewManual('${esc(f.paymentId)}','Confirmed')">Confirm</button><button type="button" class="btn btn-red btn-sm" onclick="policyReviewManual('${esc(f.paymentId)}','Rejected')">Reject</button>` : ""}${f.kind === "pcash" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyReviewParentFee('${esc(f.entryId)}','Confirmed')">Confirm</button><button type="button" class="btn btn-red btn-sm" onclick="policyReviewParentFee('${esc(f.entryId)}','Rejected')">Reject</button>` : ""}${f.kind === "late" && f.lateKey ? `<button type="button" class="btn btn-outline btn-sm" onclick="policyExcuseLate('${esc(f.lateKey)}')">Excuse</button>` : ""}${f.kind === "close" && f.month ? `<button type="button" class="btn btn-primary btn-sm" onclick="policyCloseMonth('${esc(f.month)}')">Close ${esc(policyMonthName_(f.month))}</button>` : ""}${f.canResolve ? `<button type="button" class="btn btn-outline btn-sm" onclick="policyResolveFlag('${esc(f.key)}', this.dataset.title)" data-title="${esc(f.title)}">✔ Mark resolved</button>` : ""}</div></div>`; const late_ = flags.filter(f => f.kind === "late" && / was late on lead /.test(f.title || "")), other_ = flags.filter(f => late_.indexOf(f) === -1); const by_ = {}; late_.forEach(f => { const n = String(f.title).split(" was late on lead ")[0]; (by_[n] = by_[n] || []).push(f); }); const sumOf_ = n => other_.filter(f => f.kind === "late" && String(f.title || "").indexOf(n + " has ") === 0); const usedSum_ = [];
  return other_.filter(f => f.kind !== "late").map(rowF_).join("") + Object.keys(by_).map(n => { if (by_[n].length === 1) return rowF_(by_[n][0]); const sm = sumOf_(n); sm.forEach(f => usedSum_.push(f)); return `<details class="pol-late-grp"><summary><span>⏰ <b>${esc(n)}</b> — ${by_[n].length} late marks</span><small>Tap to see all</small></summary>${sm.map(rowF_).join("")}${by_[n].map(rowF_).join("")}</details>`; }).join("") + other_.filter(f => f.kind === "late" && usedSum_.indexOf(f) === -1).map(rowF_).join(""); })() : `<p style="font-size:13px;color:#166534;">Nothing needs your attention right now. 👍</p>`}
 <p style="font-size:11.5px;color:var(--muted);margin-top:6px;">After you discuss and finalise a rule: edit its text in the StaffPolicy sheet if needed, mark it as agreed here, then start a new agreement round.</p>
 </details>` : "";
@@ -10337,7 +10344,7 @@ function isConfirmedForWorkload(l) {
 }
 function openStaffWorkload(name) {
   slmStaff = String(name || "");
-  slmFilter = "all";
+  slmFilter = "rest"; // 21 Dec 2026: active (not confirmed, not closed) first
   const m = document.getElementById("staffLoadModal");
   if (!m) return;
   document.getElementById("slmTitle").textContent = "👤 " + slmStaff + " — Tuitions";
@@ -10351,17 +10358,20 @@ function setStaffLoadFilter(f) {
 function renderStaffWorkload() {
   const mine = crmData.leads.filter(l => !isHiddenRecord(l) && l.assignedStaff === slmStaff);
   const conf = mine.filter(isConfirmedForWorkload);
-  const rest = mine.filter(l => !isConfirmedForWorkload(l));
+  const slmClosed_ = l => !isConfirmedForWorkload(l) && (l.status || "New Lead") === "Closed / Cancelled";
+  const closed = mine.filter(slmClosed_);
+  const rest = mine.filter(l => !isConfirmedForWorkload(l) && !slmClosed_(l)); // 21 Dec 2026: closed ones are no longer mixed in here
   document.getElementById("slmCounts").innerHTML = [
     ["Total allotted", mine.length, "#0f172a"],
+    ["Not confirmed yet", rest.length, "#b45309"],
     ["Confirmed", conf.length, "#15803d"],
-    ["Not confirmed yet", rest.length, "#b45309"]
+    ["Closed", closed.length, "#64748b"]
   ].map(c => `<div style="background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:8px;text-align:center;"><div style="font-size:20px;font-weight:800;color:${c[2]};">${c[1]}</div><div style="font-size:11.5px;color:var(--muted);">${c[0]}</div></div>`).join("");
-  ["all", "confirmed", "rest"].forEach(k => {
+  ["all", "confirmed", "rest", "closed"].forEach(k => {
     const b = document.getElementById("slmF-" + k);
     if (b) b.style.background = (slmFilter === k) ? "#dbeafe" : "";
   });
-  const rows = (slmFilter === "confirmed" ? conf : slmFilter === "rest" ? rest : mine)
+  const rows = (slmFilter === "confirmed" ? conf : slmFilter === "rest" ? rest : slmFilter === "closed" ? closed : mine)
     .slice().sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
   const wrap = document.getElementById("slmRemindAllWrap");
   if (wrap) {
@@ -10378,10 +10388,10 @@ function renderStaffWorkload() {
     const ok = isConfirmedForWorkload(l);
     const tut = l.assignedTutor ? esc(l.assignedTutor) : `<span style="color:#b91c1c;">No tutor yet</span>`;
     const cd = l.confirmedDate ? ` • Confirmed: ${esc(String(l.confirmedDate).slice(0, 10))}` : "";
-    return `<div role="button" tabindex="0" onclick="closeModal('staffLoadModal');openLeadModal(this.dataset.id)" data-id="${esc(String(l.id))}" style="border:1px solid var(--border);border-left:4px solid ${ok ? "#16a34a" : "#f59e0b"};border-radius:10px;padding:8px 10px;cursor:pointer;background:#fff;">
+    return `<div role="button" tabindex="0" onclick="closeModal('staffLoadModal');openLeadModal(this.dataset.id)" data-id="${esc(String(l.id))}" style="border:1px solid var(--border);border-left:4px solid ${ok ? "#16a34a" : slmClosed_(l) ? "#94a3b8" : "#f59e0b"};border-radius:10px;padding:8px 10px;cursor:pointer;background:#fff;">
       <div style="font-weight:800;font-size:13.5px;">${esc(l.name || "Parent")} <span style="font-weight:600;font-size:12px;color:var(--muted);">${esc(l.classExam || "")}${l.subjects ? " • " + esc(l.subjects) : ""}</span></div>
       <div style="font-size:12px;color:#334155;margin-top:2px;">🎓 ${tut} • <b>${esc(l.status || "New Lead")}</b>${cd}</div>
-      ${ok ? "" : `<button type="button" class="btn btn-outline btn-sm" style="margin-top:6px;" onclick="event.stopPropagation();remindStaffAbout(this.closest('[data-id]').dataset.id)">🔔 Remind ${esc(slmStaff.split(" ")[0])} on WhatsApp</button>`}
+      ${ok || slmClosed_(l) ? "" : `<button type="button" class="btn btn-outline btn-sm" style="margin-top:6px;" onclick="event.stopPropagation();remindStaffAbout(this.closest('[data-id]').dataset.id)">🔔 Remind ${esc(slmStaff.split(" ")[0])} on WhatsApp</button>`}
     </div>`;
   }).join("");
 }
@@ -10403,7 +10413,7 @@ function remindStaffAbout(leadId) {
   openWaChat(slmStaffPhone(), msg);
 }
 function remindStaffAll() {
-  const rest = crmData.leads.filter(l => !isHiddenRecord(l) && l.assignedStaff === slmStaff && !isConfirmedForWorkload(l));
+  const rest = crmData.leads.filter(l => !isHiddenRecord(l) && l.assignedStaff === slmStaff && !isConfirmedForWorkload(l) && (l.status || "New Lead") !== "Closed / Cancelled"); // 21 Dec 2026: closed tuitions are not in the reminder
   if (!rest.length) { toast("Nothing pending."); return; }
   const first = slmStaff.split(" ")[0];
   const shown = rest.slice(0, 12);
@@ -17533,5 +17543,366 @@ function crmSrcReasonSheet_(from, to) {
   setTimeout(wire, 1500);
 })();
 </script>
+<style id="outboard-css">
+/* 21 Dec 2026: "Send lead to teachers" screen + "Payments not joined" */
+.ob-top{font-size:12.5px;color:#475569;margin:0 0 8px;line-height:1.45}
+.ob-leg{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11.5px;color:#475569;margin-bottom:8px}
+.ob-card{border:1.5px solid #e2e8f0;border-radius:14px;padding:10px 12px;margin:0 0 12px;background:#fff}
+.ob-card.wait{border-color:#f59e0b;background:#fffbeb}
+.ob-card.nom{border-color:#f87171;background:#fef2f2}
+.ob-h{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.ob-h b{font-size:14px;color:#0f172a}
+.ob-st{font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:999px;background:#e2e8f0;color:#334155;white-space:nowrap}
+.ob-st.p{background:#fde68a;color:#78350f}.ob-st.s{background:#bbf7d0;color:#14532d}.ob-st.n{background:#fecaca;color:#7f1d1d}
+.ob-l{font-size:12.5px;color:#334155;margin-top:4px;line-height:1.5}
+.ob-sum{font-size:12.5px;color:#0f172a;background:#f1f5f9;border-radius:8px;padding:6px 8px;margin-top:8px}
+.ob-why{font-size:12px;color:#9a3412;background:#fff7ed;border:1px solid #fed7aa;border-radius:8px;padding:6px 8px;margin-top:6px}
+.ob-sec{font-size:12px;font-weight:800;color:#1e3a8a;margin:10px 0 4px}
+.ob-t{display:flex;gap:8px;align-items:flex-start;padding:7px 6px;border-top:1px solid #f1f5f9}
+.ob-t input{width:20px;height:20px;margin-top:2px;flex:0 0 auto}
+.ob-t .ob-tm{flex:1;min-width:0}
+.ob-t .ob-tn{font-size:13px;font-weight:700;color:#0f172a}
+.ob-t .ob-ts{font-size:11.5px;color:#64748b;margin-top:1px;word-break:break-word}
+.ob-b{display:inline-block;font-size:10.5px;font-weight:800;border-radius:6px;padding:1px 5px;margin-left:4px;vertical-align:1px}
+.ob-b.ok{background:#dcfce7;color:#166534}.ob-b.no{background:#fee2e2;color:#991b1b}.ob-b.gr{background:#e0e7ff;color:#3730a3}
+.ob-dl{font-size:11.5px;font-weight:700;margin-top:2px}
+.ob-act{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.ob-act .btn{flex:1 1 auto}
+.ob-srch{margin-top:8px}
+.ob-srch input{width:100%;box-sizing:border-box}
+.ob-res{border:1px solid #e2e8f0;border-radius:10px;margin-top:4px;overflow:hidden}
+.ob-res button{display:block;width:100%;text-align:left;background:#fff;border:0;border-top:1px solid #f1f5f9;padding:8px 10px;font-size:12.5px;cursor:pointer}
+.ob-res button:first-child{border-top:0}
+.ob-more summary{font-size:12px;font-weight:800;color:#1e3a8a;cursor:pointer;margin-top:10px}
+.pl-card{border:1.5px solid #e2e8f0;border-radius:12px;padding:10px;margin-bottom:10px;background:#fff}
+.pl-card b{font-size:14px}
+.pl-opt{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pl-opt label{font-size:12.5px;border:1px solid #cbd5e1;border-radius:999px;padding:4px 10px;cursor:pointer}
+.pl-pick{font-size:12.5px;margin-top:6px;color:#166534;font-weight:700}
+</style>
+<script id="outboard-js">
+/* 21 Dec 2026: Director screens
+   1) "📤 Send lead to teachers": each lead as a card, its teachers with ₹400 / documents badges, what happened
+      (sent ✓, delivered ✓✓, read 🔵, failed ❌, interested 🙋), the lead's shortlist, more matching teachers, and a search to add anyone.
+      Tick the teachers and press Send. Only teachers with WhatsApp consent can get the message.
+   2) "🔗 Payments not joined": money that came in without a lead. Join it to the right lead, or keep it aside (test / wrong). */
+(function () {
+  function isDir_() { return !!(currentUser && currentUser.role === "director"); }
+  function isStaff_() { return !!(currentUser && currentUser.name); } // 21 Dec 2026: coordinators can send their own leads
+  function shClose_() { var s = document.getElementById("crmPickSheet"); if (s) s.remove(); document.documentElement.classList.remove("crm-lock"); }
+  function e_(s) { return esc(String(s == null ? "" : s)); }
+  function last10_(p) { return String(p || "").replace(/\D/g, "").slice(-10); }
+  var OB = { items: [], leadId: "", picked: {} };
+
+  function badges_(t) {
+    if (t.missing) return '<span class="ob-b no">not in CRM</span>';
+    return '<span class="ob-b ' + (t.paid ? "ok" : "no") + '">₹400 ' + (t.paid ? "✓" : "✗") + '</span><span class="ob-b ' + (t.docs ? "ok" : "no") + '">Docs ' + (t.docs ? "✓" : "✗") + "</span>" +
+      (t.trusted ? '<span class="ob-b gr">⭐ Trusted</span>' : "") + (t.near ? '<span class="ob-b gr">' + e_(t.near) + "</span>" : "");
+  }
+  function state_(t) {
+    if (t.interested) return '<div class="ob-dl" style="color:#166534;">🙋 Interested (' + e_(t.interested) + ")</div>";
+    if (t.stop) return '<div class="ob-dl" style="color:#991b1b;">🚫 Wrote STOP</div>';
+    if (t.sentAt) {
+      var d = t.dlv === "read" ? '<span style="color:#1d4ed8;">🔵 Read</span>' : t.dlv === "delivered" ? '<span style="color:#166534;">✓✓ Delivered</span>' :
+        t.dlv === "failed" ? '<span style="color:#b91c1c;">❌ Not delivered' + (t.dlvDetail ? ": " + e_(t.dlvDetail) : "") + "</span>" : '<span style="color:#475569;">✓ Sent (no delivery report yet)</span>';
+      return '<div class="ob-dl">' + d + ' <span style="color:#94a3b8;font-weight:600;">· ' + e_(t.dlvAt || t.sentAt) + "</span></div>";
+    }
+    if (t.failed) return '<div class="ob-dl" style="color:#b91c1c;">❌ ' + e_(t.failed) + "</div>";
+    return "";
+  }
+  function row_(it, t, checked) {
+    var can = !t.sentAt && !t.missing && t.consent !== false;
+    var key = it.lead.id + "|" + t.id;
+    if (OB.picked[key] === undefined) OB.picked[key] = !!(checked && can);
+    var notes = [];
+    if (t.refused >= 3) notes.push("refused " + t.refused + "×");
+    if (t.running) notes.push(t.running + " tuition" + (t.running === 1 ? "" : "s") + " running");
+    if (t.consent === false) notes.push("no WhatsApp consent");
+    if (t.slStatus) notes.push("shortlist: " + t.slStatus);
+    // 21 Dec 2026: message went but no "Interested" yet -> one tap to call or WhatsApp the teacher
+    var follow = !!(t.sentAt && !t.interested && !t.stop && last10_(t.phone).length === 10);
+    var waTxt = "Namaste " + String(t.name || "").split(" ")[0] + " ji, Alenn Tuition Bureau se. Humne aapko " + (it.lead.cls || "") + " (" + (it.lead.subjects || "") + ", " + (it.lead.area || "") + ") ki tuition ka message bheja tha. Kya aap ye tuition le sakte hain?";
+    var followBtn = follow ? '<div style="display:flex;gap:6px;margin-top:5px;"><a class="btn btn-outline btn-sm" style="padding:3px 10px;font-size:11.5px;text-decoration:none;" href="tel:' + e_(last10_(t.phone)) + '" onclick="event.stopPropagation()">📞 Call</a><a class="btn btn-outline btn-sm" style="padding:3px 10px;font-size:11.5px;text-decoration:none;" target="_blank" rel="noopener" href="https://wa.me/91' + e_(last10_(t.phone)) + "?text=" + encodeURIComponent(waTxt) + '" onclick="event.stopPropagation()">💬 WhatsApp</a></div>' : "";
+    var consBtn = (t.consent === false && !t.missing && !t.sentAt && isDir_()) ? '<button type="button" class="btn btn-outline btn-sm" style="margin-top:4px;padding:3px 8px;font-size:11.5px;" data-obcons="' + e_(t.id) + '">✅ Teacher said yes: allow WhatsApp</button>' : "";
+    return '<label class="ob-t">' + (can ? '<input type="checkbox" data-ob="' + e_(key) + '"' + (OB.picked[key] ? " checked" : "") + ">" : '<span style="width:20px;flex:0 0 auto;text-align:center;">' + (t.sentAt ? "📨" : "–") + "</span>") +
+      '<span class="ob-tm"><span class="ob-tn">' + e_(t.name || "Teacher") + "</span>" + badges_(t) +
+      '<div class="ob-ts">' + [t.gender, t.area, t.subjects, t.classes].filter(Boolean).map(e_).join(" · ") + (t.phone && !follow ? ' · <a href="tel:' + e_(last10_(t.phone)) + '" onclick="event.stopPropagation()">📞 ' + e_(last10_(t.phone)) + "</a>" : "") + "</div>" +
+      (notes.length ? '<div class="ob-ts" style="color:#b45309;">' + e_(notes.join(" · ")) + "</div>" : "") + consBtn + state_(t) + followBtn + "</span></label>";
+  }
+  function stChip_(it) {
+    var s = String(it.status || "");
+    if (s === "Pending") return '<span class="ob-st p">⏳ Waiting for your OK</span>';
+    if (it.noreply) return '<span class="ob-st n">⏳ No reply in ' + e_(it.hours) + ' hrs</span>';
+    if (/^sent/i.test(s)) return '<span class="ob-st s">✅ Sent</span>';
+    if (/no match/i.test(s)) return '<span class="ob-st n">📭 No match</span>';
+    if (/waiting coordinator/i.test(s)) return '<span class="ob-st p">👤 Give a coordinator first</span>';
+    if (/failed/i.test(s)) return '<span class="ob-st n">❌ Not sent</span>';
+    if (s === "New") return '<span class="ob-st">🆕 Not sent yet</span>';
+    return '<span class="ob-st">' + e_(s || "-") + "</span>";
+  }
+  function card_(it, i) {
+    var L = it.lead, pend = it.status === "Pending";
+    var cls = pend || /waiting/i.test(it.status) ? "wait" : (it.noreply || /no match|failed/i.test(it.status) ? "nom" : "");
+    var h = '<div class="ob-card ' + cls + '" id="obc' + i + '"><div class="ob-h"><b>' + e_(L.id) + (L.parent ? " · " + e_(L.parent) : "") + "</b>" + stChip_(it) + "</div>" +
+      '<div class="ob-l">📚 ' + e_(L.cls || "-") + " · " + e_(L.subjects || "-") + "<br>📍 " + e_(L.area || "-") + " · 💰 " + e_(L.fee || "-") +
+      (L.gender && !/any/i.test(L.gender) ? " · 👤 " + e_(L.gender) : "") + "<br>🧑‍💼 Coordinator: <b>" + e_(L.coord || "Unassigned") + "</b>" + (L.tutor ? " · 🎓 Tutor given: " + e_(L.tutor) : "") + (it.when ? ' <span style="color:#94a3b8;">· ' + e_(it.when) + (it.by && /^sent/i.test(it.status) ? " · sent by " + e_(it.by) : "") + "</span>" : "") + "</div>" +
+      (it.why ? '<div class="ob-why">⚠️ ' + e_(it.why) + "</div>" : "") +
+      (it.noreply ? '<div class="ob-why">⏳ Nobody tapped Interested in ' + e_(it.hours) + ' hours. The next matching teachers are ticked below — check and press Send.</div>' : "");
+    if (it.teachers.length) {
+      var rk = function (t) { return t.interested ? 0 : t.dlv === "read" ? 1 : t.dlv === "delivered" ? 2 : t.sentAt && t.dlv !== "failed" ? 3 : (t.failed || t.dlv === "failed") ? 5 : 4; };
+      var sorted = it.teachers.slice().sort(function (a, b) { return rk(a) - rk(b); });
+      var nS = 0, nD = 0, nR = 0, nI = 0, nF = 0;
+      it.teachers.forEach(function (t) { if (t.sentAt) nS++; if (t.dlv === "delivered" || t.dlv === "read") nD++; if (t.dlv === "read") nR++; if (t.interested) nI++; if (t.dlv === "failed" || (!t.sentAt && t.failed)) nF++; });
+      h += nS ? '<div class="ob-sum">📊 ' + nS + " sent · " + nD + " delivered · " + nR + " read · <b>" + nI + " interested</b>" + (nF ? ' · <span style="color:#b91c1c;">' + nF + " not delivered</span>" : "") + "</div>" : "";
+      h += '<div class="ob-sec">👩‍🏫 Teachers for this lead (' + it.teachers.length + ")</div>" + sorted.map(function (t) { return row_(it, t, pend); }).join("");
+    }
+    if (it.shortlist.length) h += '<div class="ob-sec">⭐ Your shortlist</div>' + it.shortlist.map(function (t) { return row_(it, t, false); }).join("");
+    if (it.more.length) {
+      var autoTick = it.noreply || (it.status === "New" && !OB.pre); // next 5 ready to send
+      var nTick = 0;
+      var inner = it.more.map(function (t) { var tick = autoTick && t.consent !== false && nTick < 5; if (tick) nTick++; return row_(it, t, tick); }).join("");
+      h += (it.teachers.length && !it.noreply) ? '<details class="ob-more"><summary>➕ More matching teachers (' + it.more.length + ")</summary>" + inner + "</details>" : '<div class="ob-sec">💡 Matching teachers (' + it.more.length + ")</div>" + inner;
+    }
+    var added = (OB.added && OB.added[L.id]) || [];
+    if (added.length) h += '<div class="ob-sec">✋ Added by you</div>' + added.map(function (t) { return row_(it, t, true); }).join("");
+    if (it.open) h += '<div class="ob-srch"><input class="input" type="search" placeholder="🔍 Add any teacher: name or phone" data-obs="' + i + '" autocomplete="off"><div class="ob-res" id="obr' + i + '" hidden></div></div>';
+    h += '<div class="ob-act">' + (it.open ? '<button type="button" class="btn btn-green btn-sm" data-obsend="' + i + '">📤 Send to ticked (<span id="obn' + i + '">0</span>)</button>' : '<span style="font-size:12px;color:#64748b;">This lead is closed or a tutor is given.</span>') +
+      (pend && it.row && isDir_() ? '<button type="button" class="btn btn-outline btn-sm" data-obskip="' + i + '">Skip</button>' : "") +
+      ((/^no match$/i.test(it.status) || it.noreply) && it.row && isDir_() ? '<button type="button" class="btn btn-outline btn-sm" data-obseen="' + i + '">✕ OK, remove</button>' : "") + "</div></div>";
+    return h;
+  }
+  function count_(i) {
+    var it = OB.items[i]; if (!it) return 0;
+    var n = 0; Object.keys(OB.picked).forEach(function (k) { if (OB.picked[k] && k.indexOf(it.lead.id + "|") === 0) n++; });
+    var el = document.getElementById("obn" + i); if (el) el.textContent = n; return n;
+  }
+  function draw_() {
+    var box = document.getElementById("obBody"); if (!box) return;
+    if (!OB.items.length) { box.innerHTML = '<p style="font-size:13px;color:#166534;">Nothing to send right now. 👍 ' + (isDir_() ? "New leads appear here after a coordinator is given." : "Leads given to you appear here. You can also open a lead and tap “📤 Send this lead to teachers”.") + "</p>"; return; }
+    box.innerHTML = OB.items.map(card_).join("") + '<p id="obNone" style="display:none;font-size:13px;color:#64748b;"></p>';
+    OB.items.forEach(function (x, i) { count_(i); });
+    filter_();
+  }
+  // search: lead ID, parent, area, subject or a teacher's name
+  function filter_() {
+    var q = String((document.getElementById("obQ") || {}).value || "").toLowerCase().trim(), shown = 0;
+    OB.items.forEach(function (it, i) {
+      var el = document.getElementById("obc" + i); if (!el) return;
+      var L = it.lead, hay = [L.id, L.parent, L.area, L.subjects, L.cls, L.coord].concat(it.teachers.map(function (t) { return t.name; })).join(" ").toLowerCase();
+      var ok = !q || hay.indexOf(q) !== -1; el.style.display = ok ? "" : "none"; if (ok) shown++;
+    });
+    var n = document.getElementById("obNone");
+    if (n) { n.style.display = shown ? "none" : ""; n.innerHTML = shown ? "" : 'Not in the recent list. <button type="button" class="btn btn-outline btn-sm" id="obFind">🔍 Find lead ' + e_(q) + "</button>"; }
+  }
+  function tView_(t) {
+    var payOk = /^paid/i.test(String(t.payment || "").trim());
+    var d = String(t.docStatus || "").toLowerCase();
+    var docs = /verified|received|submitted|complete/.test(d) && !/partial|pending|reject|missing/.test(d);
+    return { id: String(t.id), name: t.name || "", phone: t.phone || "", area: t.area || "", subjects: t.subjects || "", classes: t.classes || "", gender: t.gender || "",
+      paid: payOk, docs: docs, consent: /^yes/i.test(String(t.waConsent || "").trim()), refused: Number(t.unconfirmedCount) || 0, running: Number(t.activeTuitionsCount) || 0 };
+  }
+  async function load_() {
+    var box = document.getElementById("obBody"); if (box) box.innerHTML = "⏳ Loading…";
+    var r = await postToBackend({ action: "staffPolicyAdmin", data: { op: "outreachBoard", leadId: OB.leadId || "" } });
+    if (!r || r.status !== "ok") { if (box) box.innerHTML = '<p style="color:#b91c1c;font-size:13px;">⚠ ' + e_((r && r.message) || "Could not load. Please try again.") + "</p>"; return; }
+    OB.items = r.items || []; OB.mode = r.mode || "";
+    var m = document.getElementById("obMode");
+    if (m && r.coordView) { m.innerHTML = "<b>Only the leads given to you are shown.</b>"; } else if (m) m.innerHTML = "Mode: <b>" + e_(OB.mode === "auto" ? "Auto (sends by itself)" : OB.mode === "approve" ? "You approve first" : "Off (nothing goes by itself)") + "</b>";
+    draw_();
+  }
+  window.crmOutBoard_ = function (leadId, preIds) {
+    if (!isStaff_()) { toast("Please log in first."); return; }
+    OB = { items: [], leadId: leadId || "", picked: {}, added: {}, pre: !!(preIds && preIds.length) };
+    (preIds || []).forEach(function (id) { OB.picked[leadId + "|" + id] = true; });
+    var sh = crmSheet_("📤 Send lead to teachers", '<p class="ob-top">Tick the teachers, then press <b>Send</b>. Only class, subjects, area and fee go — never the parent\'s name, phone or address. A teacher who taps Interested gets the coordinator\'s number. <span id="obMode"></span></p>' +
+      '<div class="ob-leg"><span>₹400 ✓ / Docs ✓ = ready</span><span>✓ Sent</span><span>✓✓ Delivered</span><span>🔵 Read</span><span>❌ Not delivered</span><span>🙋 Interested</span></div>' +
+      '<input id="obQ" class="input" type="search" autocomplete="off" style="width:100%;box-sizing:border-box;margin-bottom:8px;" placeholder="🔍 Search: Lead ID, parent, area, subject or teacher">' +
+      (leadId ? '<button type="button" class="btn btn-outline btn-sm" style="margin-bottom:8px;" id="obAll">📋 Show all leads</button>' : "") + '<div id="obBody"></div>');
+    var all = sh.querySelector("#obAll"); if (all) all.onclick = function () { OB.leadId = ""; this.remove(); load_(); };
+    sh.addEventListener("change", function (ev) {
+      var c = ev.target.closest("[data-ob]"); if (!c) return;
+      OB.picked[c.getAttribute("data-ob")] = c.checked;
+      var card = c.closest(".ob-card"); if (card) count_(Number(card.id.slice(3)));
+    });
+    sh.addEventListener("input", function (ev) {
+      if (ev.target.id === "obQ") { filter_(); return; }
+      var inp = ev.target.closest("[data-obs]"); if (!inp) return;
+      var i = Number(inp.getAttribute("data-obs")), it = OB.items[i], res = document.getElementById("obr" + i);
+      var q = String(inp.value || "").toLowerCase().trim();
+      if (!res) return;
+      if (q.length < 2) { res.hidden = true; res.innerHTML = ""; return; }
+      var qd = q.replace(/\D/g, "");
+      var hits = (crmData.tutors || []).filter(function (t) {
+        try { if (isHiddenRecord(t) || isTerminatedTutor(t)) return false; } catch (e) {}
+        return String(t.name || "").toLowerCase().indexOf(q) !== -1 || (qd.length >= 4 && last10_(t.phone).indexOf(qd) !== -1) || String(t.id) === q;
+      }).slice(0, 6);
+      res.hidden = false;
+      res.innerHTML = hits.length ? hits.map(function (t) { var v = tView_(t); return '<button type="button" data-obadd="' + i + '" data-tid="' + e_(t.id) + '"><b>' + e_(t.name || "Tutor") + "</b>" + badges_(v) + '<br><span style="color:#64748b;">' + e_([t.area, t.subjects].filter(Boolean).join(" · ")) + (v.consent ? "" : ' · <span style="color:#b91c1c;">no WhatsApp consent</span>') + "</span></button>"; }).join("") : '<div style="padding:8px 10px;font-size:12.5px;color:#64748b;">No teacher found.</div>';
+    });
+    sh.addEventListener("click", async function (ev) {
+      var b;
+      if (ev.target.id === "obFind") { OB.leadId = String((document.getElementById("obQ") || {}).value || "").trim(); load_(); return; }
+      if ((b = ev.target.closest("[data-obcons]"))) {
+        ev.preventDefault();
+        var cid = b.getAttribute("data-obcons");
+        var ct = (crmData.tutors || []).find(function (x) { return String(x.id) === String(cid); }) || {};
+        if (!await uiConfirm_("Has " + (ct.name || "this teacher") + " agreed to get tuition leads on WhatsApp?\n\nThis writes \"Yes\" (with today's date and your name) in the teacher's WhatsApp consent.")) return;
+        b.disabled = true;
+        var rc = await postToBackend({ action: "staffPolicyAdmin", data: { op: "outreachSetConsent", tutorId: cid, consent: "yes" } });
+        if (rc && rc.status === "ok") {
+          OB.items.forEach(function (it) { it.teachers.concat(it.shortlist, it.more, OB.added[it.lead.id] || []).forEach(function (t) { if (String(t.id) === String(cid)) t.consent = true; }); });
+          if (ct.id) ct.waConsent = "Yes";
+          toast("✅ WhatsApp consent saved. You can tick this teacher now."); draw_();
+        } else { toast("⚠ " + ((rc && rc.message) || "Could not save.")); b.disabled = false; }
+        return;
+      }
+      if ((b = ev.target.closest("[data-obadd]"))) {
+        var i = Number(b.getAttribute("data-obadd")), it = OB.items[i], tid = b.getAttribute("data-tid");
+        var t = (crmData.tutors || []).find(function (x) { return String(x.id) === String(tid); }); if (!t || !it) return;
+        var known = it.teachers.concat(it.shortlist, it.more, OB.added[it.lead.id] || []).some(function (x) { return String(x.id) === String(tid); });
+        if (!known) { OB.added[it.lead.id] = (OB.added[it.lead.id] || []).concat([tView_(t)]); }
+        OB.picked[it.lead.id + "|" + tid] = true;
+        draw_(); toast("✅ " + (t.name || "Teacher") + " added and ticked"); return;
+      }
+      if ((b = ev.target.closest("[data-obsend]"))) {
+        var it2 = OB.items[Number(b.getAttribute("data-obsend"))]; if (!it2) return;
+        var ids = Object.keys(OB.picked).filter(function (k) { return OB.picked[k] && k.indexOf(it2.lead.id + "|") === 0; }).map(function (k) { return k.slice(it2.lead.id.length + 1); });
+        if (!ids.length) { toast("⚠ Tick at least one teacher."); return; }
+        if (!it2.lead.coord || it2.lead.coord === "Unassigned") { toast("⚠ Give this lead to a coordinator first."); return; }
+        var names = ids.map(function (id) { var x = it2.teachers.concat(it2.shortlist, it2.more, OB.added[it2.lead.id] || []).find(function (y) { return String(y.id) === id; }); return x ? x.name : id; });
+        if (!await uiConfirm_("Send this lead to " + ids.length + " teacher(s) on WhatsApp?\n\n" + it2.lead.cls + " | " + it2.lead.subjects + " | " + it2.lead.area + " | " + it2.lead.fee + "\n\nTeachers: " + names.join(", ") + "\n\nNo parent name, phone or address goes. Interested teachers get " + it2.lead.coord + "'s number.")) return;
+        b.disabled = true; b.textContent = "⏳ Sending…";
+        var r = await postToBackend({ action: "staffPolicyAdmin", data: { op: "outreachSendList", leadId: it2.lead.id, ids: ids } });
+        toast((r && r.status === "ok" ? "✅ " : "⚠ ") + ((r && r.message) || "Could not send. Please try again."));
+        Object.keys(OB.picked).forEach(function (k) { if (k.indexOf(it2.lead.id + "|") === 0) delete OB.picked[k]; });
+        OB.added[it2.lead.id] = [];
+        try { loadStaffPolicies(false, true); } catch (e) {}
+        load_(); return;
+      }
+      if ((b = ev.target.closest("[data-obskip]"))) {
+        var it3 = OB.items[Number(b.getAttribute("data-obskip"))]; if (!it3) return;
+        if (!await uiConfirm_("Skip this lead? Nothing will be sent to the teachers.")) return;
+        await policyAdmin_({ op: "outreachDecide", row: it3.row, decision: "skip" }, "Skipped."); load_(); return;
+      }
+      if ((b = ev.target.closest("[data-obseen]"))) {
+        var it4 = OB.items[Number(b.getAttribute("data-obseen"))]; if (!it4) return;
+        await policyAdmin_({ op: "outreachDecide", row: it4.row, decision: "dismiss" }, "✓ Removed."); load_(); return;
+      }
+    });
+    load_();
+  };
+
+  /* ---------- 🔗 Payments not joined ---------- */
+  window.crmPayCard_ = function (r) { // kept for safety; not shown on the Money page any more (21 Dec 2026)
+    var n = ((r && r.unlinkedPays) || []).length;
+    if (!n) return "";
+    return '<div class="card" style="border:2px solid #f59e0b;background:#fffbeb;"><h3 style="font-size:15px;color:#92400e;">🔗 Payments not joined to a lead (' + n + ')</h3>' +
+      '<p style="font-size:12.5px;margin:4px 0 8px;">This money came in, but the CRM could not tell which lead it is for, so it is not counted in Money yet.</p>' +
+      '<button type="button" class="btn btn-green btn-sm" onclick="crmPayLink_()">🔗 Open and join</button></div>';
+  };
+  window.crmPayLink_ = async function () {
+    if (!isDir_()) return;
+    if (!staffPolicyCache || !Array.isArray(staffPolicyCache.unlinkedPays) || !window.__polAt || Date.now() - window.__polAt > 120000) {
+      toast("⏳ Loading payments…"); try { await loadStaffPolicies(true); } catch (e) {}
+    }
+    var list = (staffPolicyCache && staffPolicyCache.unlinkedPays) || [];
+    var pick = {};
+    var leadsBy_ = function (ph) { var p = last10_(ph); return p.length === 10 ? (crmData.leads || []).filter(function (l) { return last10_(l.phone) === p; }).slice(0, 3) : []; };
+    var leadLine_ = function (l) { return e_(l.id) + " · " + e_(l.name || "-") + " · " + e_(l.classExam || "") + (l.monthlyFee ? " · fee ₹" + e_(l.monthlyFee) : "") + " · " + e_(l.status || ""); };
+    var body = list.length ? list.map(function (x, i) {
+      var sug = x.byMobile && x.matchedId ? (crmData.leads || []).filter(function (l) { return String(l.id) === String(x.matchedId); }) : leadsBy_(x.phone);
+      if (sug.length) pick[i] = String(sug[0].id);
+      var isComm = /commission/i.test(x.purpose) || /commission/i.test(x.type);
+      return '<div class="pl-card" data-pl="' + i + '"><b>₹' + e_(x.amount) + "</b> · " + e_(x.date) + " · " + e_(x.purpose || "Payment") +
+        '<div style="font-size:12px;color:#64748b;margin-top:2px;">From: ' + e_(x.phone || "no phone") + " · " + e_(x.byMobile ? "joined by mobile to " + x.matchedId + " — please check" : x.type) + (x.matchedId && !x.byMobile ? " (" + e_(x.matchedId) + ")" : "") + "</div>" +
+        (sug.length ? '<div class="pl-opt">' + sug.map(function (l, k) { return '<label><input type="radio" name="plS' + i + '" value="' + e_(l.id) + '"' + (k === 0 ? " checked" : "") + "> " + leadLine_(l) + "</label>"; }).join("") + "</div>" : "") +
+        '<input class="input" type="search" style="margin-top:6px;width:100%;box-sizing:border-box;" placeholder="🔍 Find the lead: parent name, phone or Lead ID" data-plq="' + i + '"><div class="ob-res" id="plr' + i + '" hidden></div>' +
+        '<div class="pl-pick" id="plp' + i + '">' + (sug.length ? "Chosen: " + leadLine_(sug[0]) : "No lead chosen yet") + "</div>" +
+        '<div class="pl-opt"><label><input type="radio" name="plH' + i + '" value="fee"' + (isComm ? "" : " checked") + '> 👪 Parent paid tuition fee</label><label><input type="radio" name="plH' + i + '" value="commission"' + (isComm ? " checked" : "") + "> 🎓 Tutor paid our commission</label></div>" +
+        '<div class="ob-act"><button type="button" class="btn btn-green btn-sm" data-pljoin="' + i + '">🔗 Join to this lead</button><button type="button" class="btn btn-outline btn-sm" data-plign="' + i + '">❌ Cancel (test / wrong)</button></div></div>';
+    }).join("") : '<p style="font-size:13px;color:#166534;">Every payment is joined. 👍</p>';
+    var sh = crmSheet_("🔗 Payments to join", '<p class="ob-top">Join each payment to the right lead. It then counts in Money (once that tuition is <b>Tuition Confirmed</b>). Parent fee: our 50% commission is filled first; anything above it goes to <b>Tutor Payout Due</b>.</p>' + body);
+    sh.addEventListener("change", function (ev) {
+      var rd = ev.target.closest('input[type=radio][name^="plS"]'); if (!rd) return;
+      var i = Number(rd.name.slice(3)); pick[i] = rd.value;
+      var l = (crmData.leads || []).find(function (x) { return String(x.id) === rd.value; });
+      var p = document.getElementById("plp" + i); if (p && l) p.textContent = "Chosen: " + [l.id, l.name, l.classExam].filter(Boolean).join(" · ");
+    });
+    sh.addEventListener("input", function (ev) {
+      var q = ev.target.closest("[data-plq]"); if (!q) return;
+      var i = Number(q.getAttribute("data-plq")), res = document.getElementById("plr" + i), s = String(q.value || "").toLowerCase().trim(), sd = s.replace(/\D/g, "");
+      if (!res) return; if (s.length < 2) { res.hidden = true; return; }
+      var hits = (crmData.leads || []).filter(function (l) { return String(l.id).toLowerCase() === s || String(l.id).toLowerCase().indexOf(s) === 0 || String(l.name || "").toLowerCase().indexOf(s) !== -1 || (sd.length >= 4 && last10_(l.phone).indexOf(sd) !== -1); }).slice(0, 6);
+      res.hidden = false;
+      res.innerHTML = hits.length ? hits.map(function (l) { return '<button type="button" data-plset="' + i + '" data-lid="' + e_(l.id) + '">' + leadLine_(l) + "</button>"; }).join("") : '<div style="padding:8px 10px;font-size:12.5px;color:#64748b;">No lead found.</div>';
+    });
+    sh.addEventListener("click", async function (ev) {
+      var b;
+      if ((b = ev.target.closest("[data-plset]"))) {
+        var i = Number(b.getAttribute("data-plset")); pick[i] = b.getAttribute("data-lid");
+        var l = (crmData.leads || []).find(function (x) { return String(x.id) === pick[i]; });
+        var p = document.getElementById("plp" + i); if (p) p.textContent = "Chosen: " + (l ? [l.id, l.name, l.classExam].filter(Boolean).join(" · ") : pick[i]);
+        var res = document.getElementById("plr" + i); if (res) res.hidden = true; return;
+      }
+      if ((b = ev.target.closest("[data-pljoin]"))) {
+        var j = Number(b.getAttribute("data-pljoin")), x = list[j]; if (!x) return;
+        if (!pick[j]) { toast("⚠ Choose the lead first."); return; }
+        var hEl = sh.querySelector('input[name="plH' + j + '"]:checked'), how = hEl ? hEl.value : "fee";
+        if (!await uiConfirm_("Join ₹" + x.amount + " (" + x.date + ") to lead " + pick[j] + "?\n\n" + (how === "fee" ? "Parent paid tuition fee." : "Tutor paid our commission.") + "\nThe lead's commission status is updated.")) return;
+        b.disabled = true; b.textContent = "⏳ Joining…";
+        var r = await postToBackend({ action: "staffPolicyAdmin", data: { op: "linkPayment", paymentId: x.paymentId, leadId: pick[j], how: how } });
+        if (r && r.status === "ok") {
+          toast("✅ Joined. Commission: " + (r.commissionStatus || "-") + (r.tutorShare ? " · Tutor share ₹" + r.tutorShare + " added to Tutor Payout Due" : ""));
+          var c = sh.querySelector('[data-pl="' + j + '"]'); if (c) c.innerHTML = '<b>✅ ₹' + e_(x.amount) + " joined to " + e_(pick[j]) + "</b>";
+          try { loadStaffPolicies(false, true); } catch (e) {}
+        } else { toast("⚠ " + ((r && r.message) || "Could not join.")); b.disabled = false; b.textContent = "🔗 Join to this lead"; }
+        return;
+      }
+      if ((b = ev.target.closest("[data-plign]"))) {
+        var k = Number(b.getAttribute("data-plign")), y = list[k]; if (!y) return;
+        var why = await uiPrompt_("Cancel ₹" + y.amount + " (" + y.date + ")? It stays in the records with your reason and is not counted anywhere. It does not refund the money.\n\nReason:", "My own test payment", { title: "Cancel payment", ok: "Cancel it" });
+        if (why === null || why === false) return;
+        if (String(why).trim().length < 5) { toast("⚠ Write the reason."); return; }
+        var r2 = await postToBackend({ action: "staffPolicyAdmin", data: { op: "ignorePayment", paymentId: y.paymentId, reason: why } });
+        if (r2 && r2.status === "ok") { toast("✅ Cancelled. It shows under Cancelled entries in Money."); var c2 = sh.querySelector('[data-pl="' + k + '"]'); if (c2) c2.innerHTML = "<b>❌ ₹" + e_(y.amount) + " cancelled</b> · " + e_(why); try { loadStaffPolicies(false, true); } catch (e) {} }
+        else toast("⚠ " + ((r2 && r2.message) || "Could not save."));
+      }
+    });
+  };
+
+  /* lead card: Director can send the shortlist on WhatsApp in one tap */
+  try {
+    if (typeof crmShortRender_ === "function") {
+      var prevR_ = crmShortRender_;
+      crmShortRender_ = function () {
+        prevR_.apply(this, arguments);
+        try {
+          var l = activeLeadModalData, box = document.getElementById("lmShortBox");
+          if (!l || !box || box.querySelector(".ob-lmbtn")) return;
+          if (!isDir_() && !(currentUser && l.assignedStaff && l.assignedStaff === currentUser.name)) return; // coordinator: own leads only
+          var ids = crmShortGet_(l).map(function (e) { return e.tid; }).filter(Boolean);
+          box.insertAdjacentHTML("beforeend", '<button type="button" class="btn btn-green btn-sm ob-lmbtn" style="margin-top:8px;width:100%;">📤 Send this lead to teachers on WhatsApp' + (ids.length ? " (shortlist ticked)" : "") + "</button>");
+          box.querySelector(".ob-lmbtn").onclick = function () { crmOutBoard_(String(l.id), ids); };
+        } catch (e) {}
+      };
+    }
+  } catch (e) {}
+  /* ☰ More menu: "📤 Teacher messages" (Director only) */
+  try {
+    var menu = document.getElementById("crmQnMenu");
+    if (menu && !document.getElementById("crmQnOut")) {
+      menu.insertAdjacentHTML("beforeend", '<button type="button" id="crmQnOut" style="display:none;" onclick="crmQnMoreClose_();crmOutBoard_()"><span>📤</span>Teacher messages<small>Send leads</small></button>' +
+        '<button type="button" id="crmQnPay" style="display:none;" onclick="crmQnMoreClose_();crmPayLink_()"><span>🔗<b id="crmQnPayN" class="crm-qn-n" style="display:none;">0</b></span>Payments to join<small>Join or cancel</small></button>');
+      setInterval(function () {
+        var b = document.getElementById("crmQnOut"); if (b) b.style.display = isStaff_() ? "" : "none";
+        var p = document.getElementById("crmQnPay"), n = ((staffPolicyCache && staffPolicyCache.unlinkedPays) || []).length;
+        if (p) p.style.display = isDir_() ? "" : "none";
+        var pn = document.getElementById("crmQnPayN"); if (pn) { pn.textContent = n; pn.style.display = n ? "" : "none"; }
+      }, 1500);
+    }
+  } catch (e) {}
+})();
+</script>
+
 </body>
 </html>
