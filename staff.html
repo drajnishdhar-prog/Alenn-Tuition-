@@ -7309,11 +7309,14 @@ if (quiet === "tab") {
 const seq = ++policyLoadSeq_;
 const hasPage = !!(box && staffPolicyCache && box.childElementCount);
 if (box && !quiet && !hasPage) box.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);">⏳ Loading staff policies…</div>`;
-if (!quiet && hasPage) policyBusy_("⏳ Updating…");
-let r = policyTestOn_() ? await postToBackend({ action: "staffPolicyAdmin", data: { op: "testPage", test: true } }) : null;
+const busyMine_ = !quiet && hasPage; // 21 Dec 2026: this call switched the top bar on, so it must switch it off too
+if (busyMine_) policyBusy_("⏳ Updating…");
+let r;
+try {
+r = policyTestOn_() ? await postToBackend({ action: "staffPolicyAdmin", data: { op: "testPage", test: true } }) : null;
 if (!r || r.status !== "ok") { if (policyTestOn_()) { try { sessionStorage.removeItem("alennPolicyTest"); } catch (e) {} } r = await postToBackend({ action: "getStaffPolicies" }); }
-if (seq !== policyLoadSeq_) return (r && r.status === "ok") ? r : null; // a newer refresh is on its way and will draw
-if (!quiet && hasPage) policyBusy_("");
+} finally { if (busyMine_ && seq === policyLoadSeq_) policyBusy_(""); }
+if (seq !== policyLoadSeq_) { if (busyMine_ && !policySaving_) setTimeout(function () { if (!window.__polLoading_) policyBusy_(""); }, 50); return (r && r.status === "ok") ? r : null; } // a newer refresh is on its way and will draw
 if (!r || r.status !== "ok") {
 if (!quiet && box && !hasPage) box.innerHTML = `<div class="card" style="color:#991b1b;">⚠ ${esc((r && r.message) || "Could not load staff policies. Please try again.")}</div>`;
 else if (!quiet) toast("⚠ " + ((r && r.message) || "Could not refresh staff policies. Please try again."));
@@ -18120,6 +18123,46 @@ html.crm-compact .card.cc-open{box-shadow:0 0 0 2px #93c5fd}
     if (typeof openTutorModal === "function") { var _ot = openTutorModal; openTutorModal = window.openTutorModal = function (id) { var r = _ot.apply(this, arguments); recPut("T", id); return r; }; }
   } catch (e) {}
   setTimeout(recDraw, 800); setInterval(function () { if (!$("crmRecent") && recGet().length) recDraw(); }, 5000);
+
+  /* 21 Dec 2026: "Needs attention" — after Excuse / Resolve / Skip etc. is saved, that line goes away at once
+     (the full list still refreshes quietly behind, so nobody waits for it) */
+  var lastRow_ = null, lastRowAt_ = 0, doneRows_ = {};
+  var hideDone_ = function () {
+    var now = Date.now();
+    Object.keys(doneRows_).forEach(function (k) { if (now - doneRows_[k] > 90000) delete doneRows_[k]; });
+    if (!Object.keys(doneRows_).length) return;
+    [].forEach.call(document.querySelectorAll('#crmNeedsSheet div[style*="border-top:1px solid #fecaca"], #policyBox div[style*="border-top:1px solid #fecaca"]'), function (r) {
+      var b = r.querySelector("b"); if (b && doneRows_[b.textContent.trim()]) r.style.display = "none";
+    });
+  };
+  new MutationObserver(function () { if (Object.keys(doneRows_).length) hideDone_(); }).observe(document.body, { childList: true, subtree: true });
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest("button"); if (!b) return;
+    var row = b.closest('#crmNeedsSheet div[style*="border-top:1px solid #fecaca"], #policyBox div[style*="border-top:1px solid #fecaca"]');
+    if (row) { lastRow_ = row; lastRowAt_ = Date.now(); }
+  }, true);
+  try {
+    if (typeof policyAdmin_ === "function") {
+      var _pa = policyAdmin_;
+      policyAdmin_ = window.policyAdmin_ = async function (data, okMsg) {
+        var row = (lastRow_ && Date.now() - lastRowAt_ < 120000) ? lastRow_ : null; lastRow_ = null;
+        var ok = await _pa.apply(this, arguments);
+        if (ok && row && !/^(outreachEdit|setOutreachMode|setting|ruleStatus|openRound)$/.test(String((data && data.op) || ""))) {
+          try {
+            var tb = row.querySelector("b"); if (tb) doneRows_[tb.textContent.trim()] = Date.now(); // stays hidden if an older copy of the list is drawn again
+            if (!row.isConnected) { hideDone_(); return ok; }
+            var h = row.offsetHeight;
+            row.style.transition = "opacity .25s"; row.style.minHeight = h + "px";
+            row.innerHTML = '<div style="padding:6px 0;color:#166534;font-weight:800;">✓ Done</div>';
+            setTimeout(function () { row.style.opacity = "0"; }, 700);
+            setTimeout(function () { if (row.isConnected) row.remove(); }, 1000);
+            ["crmQnNeedsN"].forEach(function (id) { var n = $(id); if (n && Number(n.textContent) > 0) n.textContent = String(Number(n.textContent) - 1); });
+          } catch (e) {}
+        }
+        return ok;
+      };
+    }
+  } catch (e) {}
 
   // cards already on screen get the short line too
   setTimeout(function () { try { if (typeof currentUser !== "undefined" && currentUser && crmData && ((crmData.tutors || []).length || (crmData.leads || []).length)) { renderTutors(); renderLeads(); } } catch (e) {} }, 300);
