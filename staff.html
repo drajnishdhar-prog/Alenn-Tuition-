@@ -17545,6 +17545,7 @@ function crmSrcReasonSheet_(from, to) {
 </script>
 <style id="outboard-css">
 /* 21 Dec 2026: "Send lead to teachers" screen + "Payments not joined" */
+#crmPickSheet{z-index:9950}
 .ob-top{font-size:12.5px;color:#475569;margin:0 0 8px;line-height:1.45}
 .ob-leg{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11.5px;color:#475569;margin-bottom:8px}
 .ob-card{border:1.5px solid #e2e8f0;border-radius:14px;padding:10px 12px;margin:0 0 12px;background:#fff}
@@ -17589,6 +17590,19 @@ function crmSrcReasonSheet_(from, to) {
 (function () {
   function isDir_() { return !!(currentUser && currentUser.role === "director"); }
   function isStaff_() { return !!(currentUser && currentUser.name); } // 21 Dec 2026: coordinators can send their own leads
+  // 21 Dec 2026: these screens open from "Needs attention", which sits on top (z-index 9900). Hide it first,
+  // or the new screen opens behind it and "Open" looks like it does nothing.
+  function hideNeeds_() {
+    var n = document.getElementById("crmNeedsSheet");
+    if (n && n.style.display !== "none") { n.style.display = "none"; window.__obFromNeeds = true; }
+  }
+  // when that screen closes (✕ Close, tap outside or phone Back), "Needs attention" comes back
+  new MutationObserver(function () {
+    if (window.__obFromNeeds && !document.getElementById("crmPickSheet")) {
+      window.__obFromNeeds = false;
+      setTimeout(function () { var n = document.getElementById("crmNeedsSheet"); if (n && !document.getElementById("crmPickSheet")) { try { crmOpenNeeds_(); } catch (e) { n.style.display = "flex"; } } }, 120);
+    }
+  }).observe(document.body, { childList: true });
   function shClose_() { var s = document.getElementById("crmPickSheet"); if (s) s.remove(); document.documentElement.classList.remove("crm-lock"); }
   function e_(s) { return esc(String(s == null ? "" : s)); }
   function last10_(p) { return String(p || "").replace(/\D/g, "").slice(-10); }
@@ -17646,7 +17660,7 @@ function crmSrcReasonSheet_(from, to) {
     var h = '<div class="ob-card ' + cls + '" id="obc' + i + '"><div class="ob-h"><b>' + e_(L.id) + (L.parent ? " · " + e_(L.parent) : "") + "</b>" + stChip_(it) + "</div>" +
       '<div class="ob-l">📚 ' + e_(L.cls || "-") + " · " + e_(L.subjects || "-") + "<br>📍 " + e_(L.area || "-") + " · 💰 " + e_(L.fee || "-") +
       (L.gender && !/any/i.test(L.gender) ? " · 👤 " + e_(L.gender) : "") + "<br>🧑‍💼 Coordinator: <b>" + e_(L.coord || "Unassigned") + "</b>" + (L.tutor ? " · 🎓 Tutor given: " + e_(L.tutor) : "") + (it.when ? ' <span style="color:#94a3b8;">· ' + e_(it.when) + (it.by && /^sent/i.test(it.status) ? " · sent by " + e_(it.by) : "") + "</span>" : "") + "</div>" +
-      (it.why ? '<div class="ob-why">⚠️ ' + e_(it.why) + "</div>" : "") +
+      (it.why && /found only|no teacher|not taken/i.test(it.why) ? '<div class="ob-why">⚠️ ' + e_(it.why) + "</div>" : "") +
       (it.noreply ? '<div class="ob-why">⏳ Nobody tapped Interested in ' + e_(it.hours) + ' hours. The next matching teachers are ticked below — check and press Send.</div>' : "");
     if (it.teachers.length) {
       var rk = function (t) { return t.interested ? 0 : t.dlv === "read" ? 1 : t.dlv === "delivered" ? 2 : t.sentAt && t.dlv !== "failed" ? 3 : (t.failed || t.dlv === "failed") ? 5 : 4; };
@@ -17701,10 +17715,20 @@ function crmSrcReasonSheet_(from, to) {
     return { id: String(t.id), name: t.name || "", phone: t.phone || "", area: t.area || "", subjects: t.subjects || "", classes: t.classes || "", gender: t.gender || "",
       paid: payOk, docs: docs, consent: /^yes/i.test(String(t.waConsent || "").trim()), refused: Number(t.unconfirmedCount) || 0, running: Number(t.activeTuitionsCount) || 0 };
   }
-  async function load_() {
-    var box = document.getElementById("obBody"); if (box) box.innerHTML = "⏳ Loading…";
+  async function load_(tryNo) {
+    var my = OB.seq = (OB.seq || 0) + 1; // only the newest request may draw the screen
+    var box = document.getElementById("obBody"); if (box) box.innerHTML = tryNo ? "⏳ Trying again…" : "⏳ Loading…";
     var r = await postToBackend({ action: "staffPolicyAdmin", data: { op: "outreachBoard", leadId: OB.leadId || "" } });
-    if (!r || r.status !== "ok") { if (box) box.innerHTML = '<p style="color:#b91c1c;font-size:13px;">⚠ ' + e_((r && r.message) || "Could not load. Please try again.") + "</p>"; return; }
+    if (my !== OB.seq || !document.getElementById("obBody")) return; // a newer request started, or the screen was closed
+    if (!r || r.status !== "ok") {
+      var net = !r || r.status === "offline_queued";
+      if (net && !tryNo) { setTimeout(function () { if (my === OB.seq && document.getElementById("obBody")) load_(1); }, 1500); return; } // one automatic retry
+      var msg = net ? "The list did not reach your phone. Please check the internet and tap Try again." :
+        r.status === "auth_required" ? "Your login has expired. Please log in again." : (r.message || "The server did not send the list.");
+      box = document.getElementById("obBody");
+      if (box) { box.innerHTML = '<p style="color:#b91c1c;font-size:13px;margin:0 0 8px;">⚠ ' + e_(msg) + '</p><button type="button" class="btn btn-green btn-sm" id="obRetry">🔄 Try again</button>'; var rb = document.getElementById("obRetry"); if (rb) rb.onclick = function () { load_(); }; }
+      return;
+    }
     OB.items = r.items || []; OB.mode = r.mode || "";
     var m = document.getElementById("obMode");
     if (m && r.coordView) { m.innerHTML = "<b>Only the leads given to you are shown.</b>"; } else if (m) m.innerHTML = "Mode: <b>" + e_(OB.mode === "auto" ? "Auto (sends by itself)" : OB.mode === "approve" ? "You approve first" : "Off (nothing goes by itself)") + "</b>";
@@ -17712,6 +17736,11 @@ function crmSrcReasonSheet_(from, to) {
   }
   window.crmOutBoard_ = function (leadId, preIds) {
     if (!isStaff_()) { toast("Please log in first."); return; }
+    hideNeeds_();
+    // a second tap while this screen is already opening does nothing (no extra requests)
+    var open_ = document.getElementById("obBody");
+    if (open_ && window.__obOpenedAt && Date.now() - window.__obOpenedAt < 4000 && (OB.leadId || "") === (leadId || "")) return;
+    window.__obOpenedAt = Date.now();
     OB = { items: [], leadId: leadId || "", picked: {}, added: {}, pre: !!(preIds && preIds.length) };
     (preIds || []).forEach(function (id) { OB.picked[leadId + "|" + id] = true; });
     var sh = crmSheet_("📤 Send lead to teachers", '<p class="ob-top">Tick the teachers, then press <b>Send</b>. Only class, subjects, area and fee go — never the parent\'s name, phone or address. A teacher who taps Interested gets the coordinator\'s number. <span id="obMode"></span></p>' +
@@ -17802,6 +17831,9 @@ function crmSrcReasonSheet_(from, to) {
   };
   window.crmPayLink_ = async function () {
     if (!isDir_()) return;
+    hideNeeds_();
+    if (window.__plBusy) return; // already loading after an earlier tap
+    window.__plBusy = true; setTimeout(function () { window.__plBusy = false; }, 15000);
     if (!staffPolicyCache || !Array.isArray(staffPolicyCache.unlinkedPays) || !window.__polAt || Date.now() - window.__polAt > 120000) {
       toast("⏳ Loading payments…"); try { await loadStaffPolicies(true); } catch (e) {}
     }
@@ -17809,18 +17841,32 @@ function crmSrcReasonSheet_(from, to) {
     var pick = {};
     var leadsBy_ = function (ph) { var p = last10_(ph); return p.length === 10 ? (crmData.leads || []).filter(function (l) { return last10_(l.phone) === p; }).slice(0, 3) : []; };
     var leadLine_ = function (l) { return e_(l.id) + " · " + e_(l.name || "-") + " · " + e_(l.classExam || "") + (l.monthlyFee ? " · fee ₹" + e_(l.monthlyFee) : "") + " · " + e_(l.status || ""); };
+    // 21 Dec 2026: a teacher's mobile -> that teacher's tuitions (the payment is most likely our commission)
+    var tutorLeads_ = function (ph) {
+      var p = last10_(ph); if (p.length !== 10) return null;
+      var t = (crmData.tutors || []).find(function (x) { return last10_(x.phone) === p; }); if (!t) return null;
+      var ls = (crmData.leads || []).filter(function (l) { return String(l.assignedTutorId || "") === String(t.id) && !/closed|cancel/i.test(String(l.status || "")); }).slice(0, 4);
+      return { t: t, leads: ls };
+    };
     var body = list.length ? list.map(function (x, i) {
       var sug = x.byMobile && x.matchedId ? (crmData.leads || []).filter(function (l) { return String(l.id) === String(x.matchedId); }) : leadsBy_(x.phone);
+      var tm = null;
+      if (!sug.length) { tm = tutorLeads_(x.phone); if (tm && tm.leads.length) sug = tm.leads; }
       if (sug.length) pick[i] = String(sug[0].id);
-      var isComm = /commission/i.test(x.purpose) || /commission/i.test(x.type);
+      var isComm = /commission/i.test(x.purpose) || /commission/i.test(x.type) || !!(tm && tm.leads.length);
+      var hint = sug.length === 1 ? '<div class="pl-pick" style="color:#1d4ed8;">💡 Match found' + (tm ? " (teacher " + e_(tm.t.name || "") + "'s mobile)" : " (same mobile)") + ': check and tap “✅ Yes, join”.</div>' :
+        sug.length > 1 ? '<div class="pl-pick" style="color:#b45309;">💡 ' + sug.length + " possible leads" + (tm ? " of teacher " + e_(tm.t.name || "") : "") + ": choose one.</div>" :
+        (tm ? '<div class="pl-pick" style="color:#64748b;">This mobile is teacher ' + e_(tm.t.name || "") + "'s, but no tuition is given to them yet. Find the lead below, or Cancel if it was a test.</div>" :
+        '<div class="pl-pick" style="color:#64748b;">No lead or teacher has this mobile. Find the lead below, or Cancel if it was a test.</div>');
       return '<div class="pl-card" data-pl="' + i + '"><b>₹' + e_(x.amount) + "</b> · " + e_(x.date) + " · " + e_(x.purpose || "Payment") +
         '<div style="font-size:12px;color:#64748b;margin-top:2px;">From: ' + e_(x.phone || "no phone") + " · " + e_(x.byMobile ? "joined by mobile to " + x.matchedId + " — please check" : x.type) + (x.matchedId && !x.byMobile ? " (" + e_(x.matchedId) + ")" : "") + "</div>" +
-        (sug.length ? '<div class="pl-opt">' + sug.map(function (l, k) { return '<label><input type="radio" name="plS' + i + '" value="' + e_(l.id) + '"' + (k === 0 ? " checked" : "") + "> " + leadLine_(l) + "</label>"; }).join("") + "</div>" : "") +
+        hint + (sug.length ? '<div class="pl-opt">' + sug.map(function (l, k) { return '<label><input type="radio" name="plS' + i + '" value="' + e_(l.id) + '"' + (k === 0 ? " checked" : "") + "> " + leadLine_(l) + "</label>"; }).join("") + "</div>" : "") +
         '<input class="input" type="search" style="margin-top:6px;width:100%;box-sizing:border-box;" placeholder="🔍 Find the lead: parent name, phone or Lead ID" data-plq="' + i + '"><div class="ob-res" id="plr' + i + '" hidden></div>' +
         '<div class="pl-pick" id="plp' + i + '">' + (sug.length ? "Chosen: " + leadLine_(sug[0]) : "No lead chosen yet") + "</div>" +
         '<div class="pl-opt"><label><input type="radio" name="plH' + i + '" value="fee"' + (isComm ? "" : " checked") + '> 👪 Parent paid tuition fee</label><label><input type="radio" name="plH' + i + '" value="commission"' + (isComm ? " checked" : "") + "> 🎓 Tutor paid our commission</label></div>" +
-        '<div class="ob-act"><button type="button" class="btn btn-green btn-sm" data-pljoin="' + i + '">🔗 Join to this lead</button><button type="button" class="btn btn-outline btn-sm" data-plign="' + i + '">❌ Cancel (test / wrong)</button></div></div>';
+        '<div class="ob-act"><button type="button" class="btn btn-green btn-sm" data-pljoin="' + i + '">' + (sug.length === 1 ? "✅ Yes, join" : "🔗 Join to this lead") + '</button><button type="button" class="btn btn-outline btn-sm" data-plign="' + i + '">❌ Cancel (test / wrong)</button></div></div>';
     }).join("") : '<p style="font-size:13px;color:#166534;">Every payment is joined. 👍</p>';
+    window.__plBusy = false;
     var sh = crmSheet_("🔗 Payments to join", '<p class="ob-top">Join each payment to the right lead. It then counts in Money (once that tuition is <b>Tuition Confirmed</b>). Parent fee: our 50% commission is filled first; anything above it goes to <b>Tutor Payout Due</b>.</p>' + body);
     sh.addEventListener("change", function (ev) {
       var rd = ev.target.closest('input[type=radio][name^="plS"]'); if (!rd) return;
@@ -17901,6 +17947,182 @@ function crmSrcReasonSheet_(from, to) {
       }, 1500);
     }
   } catch (e) {}
+})();
+</script>
+
+<style id="crm-tidy-css">
+/* 21 Dec 2026 (Director asked): (1) search stays on top while scrolling, (2) "Compact list" switch, (3) count boxes inside "📊 Summary" */
+/* Tutors: status chips and All / 24 Hours / 7 Days / 30 Days each in one line you can slide; dates are out of "More filters" */
+#tdTabs,#tdRange,#leadRange,#leadsQuickChips{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+#tdTabs::-webkit-scrollbar,#tdRange::-webkit-scrollbar,#leadRange::-webkit-scrollbar,#leadsQuickChips::-webkit-scrollbar{display:none}
+#leadsQuickChips{display:flex;gap:6px}
+#tdTabs>*,#tdRange>*,#leadRange>*,#leadsQuickChips>*{flex:0 0 auto!important;white-space:nowrap}
+#tdRange{margin:0 0 8px!important}
+/* "✔ Paid & Docs OK" shows the same tutors as "✅ Fully Ready" at the top, so it is hidden (kept in the page) */
+#panel-tutors button.chip[onclick="quickFilterTutors('paidVerified')"]{display:none!important}
+#crmGS.cs-stick{position:sticky;z-index:45;background:rgba(241,245,249,.96);backdrop-filter:blur(6px);padding:4px 0 6px;margin-bottom:6px}
+#crmKpiBox{margin:0 0 10px;border:1px solid #e2e8f0;border-radius:14px;background:#fff;padding:0 10px}
+#crmKpiBox>summary{list-style:none;cursor:pointer;padding:9px 2px;font-size:13px;font-weight:800;color:#1e3a8a;display:flex;justify-content:space-between;gap:8px}
+#crmKpiBox>summary::-webkit-details-marker{display:none}
+#crmKpiBox>summary small{font-weight:600;color:#64748b}
+#crmKpiBox[open]>summary{border-bottom:1px solid #f1f5f9;margin-bottom:10px}
+#crmKpiBox .crm-kpi{margin-bottom:10px!important}
+#crmKpiBox .crm-kpi-badges{margin:0 0 10px!important}
+.cc-sw{display:flex;justify-content:flex-end;margin:-14px 0 -24px;position:relative;z-index:2;pointer-events:none}
+.cc-sw button{pointer-events:auto}
+.cc-sw.cc-sw-in{margin:0;display:inline-flex;align-items:center}
+.cc-sw.cc-sw-in button{padding:6px 10px}
+.cc-sw button{font:700 12px inherit;font-family:inherit;border:1px solid #cbd5e1;background:#fff;color:#1e293b;border-radius:999px;padding:4px 10px;cursor:pointer}
+html.crm-compact .cc-sw button{background:#1e3a8a;color:#fff;border-color:#1e3a8a}
+.crm-recent{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:6px;align-items:center}
+.crm-recent::-webkit-scrollbar{display:none}
+.crm-recent .cr-l{font-size:11.5px;color:#64748b;font-weight:700;flex:0 0 auto}
+.crm-recent button{flex:0 0 auto;white-space:nowrap;font:700 12px inherit;font-family:inherit;border:1px solid #cbd5e1;background:#fff;color:#1e293b;border-radius:999px;padding:4px 10px;cursor:pointer}
+.cc-meta{display:none}
+html.crm-compact .cc-meta{display:block;font-size:12.5px;color:#475569;margin:2px 0 6px;line-height:1.45}
+html.crm-compact .cc-hint{display:inline}
+.cc-hint{display:none;color:#94a3b8;font-size:11.5px}
+/* compact: tutor card */
+html.crm-compact .card.tc2:not(.cc-open) .tc2-badges,
+html.crm-compact .card.tc2:not(.cc-open) .tc2-facts2,
+html.crm-compact .card.tc2:not(.cc-open) .tc2-fold,
+html.crm-compact .card.tc2:not(.cc-open) .tc2-match,
+html.crm-compact .card.tc2:not(.cc-open) .cc-hide{display:none!important}
+html.crm-compact .card.tc2:not(.cc-open) .tc2-st small{display:none}
+/* compact: parent card */
+html.crm-compact .card.lc2:not(.cc-open) .lc2-facts,
+html.crm-compact .card.lc2:not(.cc-open) .lc2-earn,
+html.crm-compact .card.lc2:not(.cc-open) .lc2-sl,
+html.crm-compact .card.lc2:not(.cc-open) .lc2-more,
+html.crm-compact .card.lc2:not(.cc-open) .lc2-notes,
+html.crm-compact .card.lc2:not(.cc-open) .cc-hide{display:none!important}
+html.crm-compact .card.tc2,html.crm-compact .card.lc2{padding-top:12px;padding-bottom:12px;margin-bottom:10px}
+html.crm-compact .card.cc-open{box-shadow:0 0 0 2px #93c5fd}
+</style>
+<script id="crm-tidy-js">
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var lsGet = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  var lsSet = function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} };
+  var e_ = function (s) { try { return esc(String(s == null ? "" : s)); } catch (e) { return String(s || ""); } };
+
+  /* (1) global search stays right under the Parents / Tutors / Money bar */
+  function stick() {
+    var gs = $("crmGS"), nav = $("crmQnav"); if (!gs || !nav) return;
+    var top = (parseFloat(getComputedStyle(nav).top) || 0) + nav.offsetHeight + 4;
+    gs.classList.add("cs-stick"); gs.style.top = top + "px";
+  }
+  stick(); window.addEventListener("resize", stick); setTimeout(stick, 1500); setTimeout(stick, 4000);
+
+  /* dates (All / 24 Hours / 7 Days / 30 Days) come out of "More filters", right under the status chips */
+  try {
+    var tb = $("tdTabs"), rg = $("tdRange"), ri = $("tdRangeInfo");
+    if (tb && rg) { tb.after(rg); if (ri) rg.after(ri); }
+  } catch (e) {}
+
+  /* (3) count boxes and badges go inside one "📊 Summary" line (tap to open) */
+  try {
+    var kpi = document.querySelector(".crm-kpi"), bad = document.querySelector(".crm-kpi-badges");
+    if (kpi && !$("crmKpiBox")) {
+      var d = document.createElement("details"); d.id = "crmKpiBox";
+      d.innerHTML = '<summary><span>📊 Summary</span><small id="crmKpiSum">tap to open</small></summary>';
+      kpi.parentNode.insertBefore(d, kpi); d.appendChild(kpi); if (bad) d.appendChild(bad);
+      if (lsGet("alenn_kpi_open") === "1") d.open = true;
+      d.addEventListener("toggle", function () { lsSet("alenn_kpi_open", d.open ? "1" : "0"); });
+      var sum = function () {
+        var t = ($("kpiTutors") || {}).textContent || "0", l = ($("kpiLeads") || {}).textContent || "0", c = ($("kpiCommDue") || {}).textContent || "0";
+        var s = $("crmKpiSum"); if (s) s.textContent = t + " tutors · " + l + " parents" + (c !== "0" ? " · " + c + " comm due" : "") + (d.open ? "" : " ▾");
+      };
+      sum(); setInterval(sum, 2000);
+    }
+  } catch (e) {}
+
+  /* (2) "Compact list": each tutor / parent in 2–3 lines; tap a card to see all of it */
+  function applyCompact(on) { document.documentElement.classList.toggle("crm-compact", !!on); [].forEach.call(document.querySelectorAll(".cc-sw button"), function (b) { b.textContent = on ? "▤ Compact list: ON" : "▤ Compact list"; }); }
+  function addSwitch(beforeId) {
+    var at = $(beforeId); if (!at || at.previousElementSibling && at.previousElementSibling.classList.contains("cc-sw")) return;
+    var w = document.createElement("div"); w.className = "cc-sw";
+    w.innerHTML = '<button type="button">▤ Compact list</button>';
+    w.firstChild.onclick = function () { var on = !document.documentElement.classList.contains("crm-compact"); lsSet("alenn_crm_compact", on ? "1" : "0"); document.querySelectorAll(".card.cc-open").forEach(function (c) { c.classList.remove("cc-open"); }); applyCompact(on); };
+    at.parentNode.insertBefore(w, at);
+  }
+  addSwitch("tutorsCountBar");
+  // parents: the switch sits next to "☰ List / ▥ Columns" (the count line there is longer)
+  try {
+    var vt = $("leadViewToggle");
+    if (vt && !vt.querySelector(".cc-sw")) { var w2 = document.createElement("span"); w2.className = "cc-sw cc-sw-in"; w2.innerHTML = '<button type="button">▤ Compact list</button>'; vt.appendChild(w2);
+      w2.firstChild.onclick = function () { var on = !document.documentElement.classList.contains("crm-compact"); lsSet("alenn_crm_compact", on ? "1" : "0"); document.querySelectorAll(".card.cc-open").forEach(function (c) { c.classList.remove("cc-open"); }); applyCompact(on); }; }
+  } catch (e) {}
+  applyCompact(lsGet("alenn_crm_compact") === "1");
+  // one short line under the name (shown only in compact mode)
+  var metaAfterHead = function (h, txt) {
+    if (!txt) return h;
+    var tp = document.createElement("template"); tp.innerHTML = h.trim();
+    var card = tp.content.firstElementChild; if (!card) return h;
+    var head = card.firstElementChild;
+    var m = '<div class="cc-meta">' + txt + ' <span class="cc-hint">· tap for all details</span></div>';
+    if (head) head.insertAdjacentHTML("afterend", m); else card.insertAdjacentHTML("afterbegin", m);
+    // the "tuitions / History" row of a tutor card is hidden in compact mode
+    [].forEach.call(card.querySelectorAll("div"), function (x) { if (/^\s*📘\s*\d+\s*tuition/.test(x.textContent || "") && x.querySelector("button") && !x.querySelector(".tc2-main")) x.classList.add("cc-hide"); });
+    return tp.innerHTML;
+  };
+  if (typeof tutorCardHtml === "function") {
+    var _t = tutorCardHtml;
+    tutorCardHtml = function (t) {
+      var h = _t.apply(this, arguments);
+      try { h = metaAfterHead(h, [t.area ? "📍 " + e_(t.area) : "", t.subjects ? "📚 " + e_(t.subjects) : "", t.classes ? "🎓 " + e_(t.classes) : ""].filter(Boolean).join(" · ")); } catch (e) {}
+      return h;
+    };
+  }
+  if (typeof leadCardHtml === "function") {
+    var _l = leadCardHtml;
+    leadCardHtml = function (l) {
+      var h = _l.apply(this, arguments);
+      try { h = metaAfterHead(h, [l.classExam ? "🎓 " + e_(l.specificClass || l.classExam) : "", l.subjects ? "📚 " + e_(l.subjects) : ""].filter(Boolean).join(" · ")); } catch (e) {}
+      return h;
+    };
+  }
+  // tap on an empty part of a card opens / closes it (buttons, links and fields keep working as before)
+  document.addEventListener("click", function (ev) {
+    if (!document.documentElement.classList.contains("crm-compact")) return;
+    var card = ev.target.closest("#tutorsList .card.tc2, #leadsList .card.lc2, #trustedList .card.tc2"); if (!card) return;
+    if (ev.target.closest("button, a, input, select, textarea, label, summary, details")) return;
+    card.classList.toggle("cc-open");
+  });
+  /* "🕘 Recently opened": the last 5 parents / tutors you opened, one tap to open again (kept on this phone only) */
+  var REC_K = "alenn_crm_recent";
+  var recGet = function () { try { return JSON.parse(lsGet(REC_K) || "[]") || []; } catch (e) { return []; } };
+  var recPut = function (kind, id) {
+    try {
+      id = String(id || ""); if (!id) return;
+      var x = kind === "L" ? (crmData.leads || []).find(function (l) { return String(l.id) === id; }) : (crmData.tutors || []).find(function (t) { return String(t.id) === id; });
+      if (!x) return;
+      var a = recGet().filter(function (r) { return !(r.k === kind && r.id === id); });
+      a.unshift({ k: kind, id: id, n: String(x.name || (kind === "L" ? "Parent" : "Tutor")).slice(0, 24) });
+      lsSet(REC_K, JSON.stringify(a.slice(0, 5))); recDraw();
+    } catch (e) {}
+  };
+  var recDraw = function () {
+    var gs = $("crmGS"); if (!gs) return;
+    var bar = $("crmRecent");
+    var a = recGet().filter(function (r) { return r.k === "L" ? (crmData.leads || []).some(function (l) { return String(l.id) === r.id; }) : (crmData.tutors || []).some(function (t) { return String(t.id) === r.id; }); });
+    if (!a.length) { if (bar) bar.remove(); return; }
+    if (!bar) { bar = document.createElement("div"); bar.id = "crmRecent"; bar.className = "crm-recent"; gs.appendChild(bar); }
+    bar.innerHTML = '<span class="cr-l">🕘 Recent:</span>' + a.map(function (r) { return '<button type="button" data-rk="' + r.k + '" data-rid="' + e_(r.id) + '">' + (r.k === "L" ? "👪 " : "🎓 ") + e_(r.n) + "</button>"; }).join("");
+  };
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest("#crmRecent button[data-rid]"); if (!b) return;
+    var id = b.getAttribute("data-rid");
+    if (b.getAttribute("data-rk") === "L") openLeadModal(id); else openTutorModal(id);
+  });
+  try {
+    if (typeof openLeadModal === "function") { var _ol = openLeadModal; openLeadModal = window.openLeadModal = function (id) { var r = _ol.apply(this, arguments); recPut("L", id); return r; }; }
+    if (typeof openTutorModal === "function") { var _ot = openTutorModal; openTutorModal = window.openTutorModal = function (id) { var r = _ot.apply(this, arguments); recPut("T", id); return r; }; }
+  } catch (e) {}
+  setTimeout(recDraw, 800); setInterval(function () { if (!$("crmRecent") && recGet().length) recDraw(); }, 5000);
+
+  // cards already on screen get the short line too
+  setTimeout(function () { try { if (typeof currentUser !== "undefined" && currentUser && crmData && ((crmData.tutors || []).length || (crmData.leads || []).length)) { renderTutors(); renderLeads(); } } catch (e) {} }, 300);
 })();
 </script>
 
