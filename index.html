@@ -2285,6 +2285,10 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
       <div class="field">
         <label for="inqPhone">Phone / WhatsApp Number <span class="req">*</span></label>
         <input id="inqPhone" type="tel" class="input" required placeholder="e.g., 9876543210" aria-label="Parent or Student Phone or WhatsApp Number">
+        <label class="lc-same" for="inqWaSame"><input type="checkbox" id="inqWaSame" checked> This number is also on WhatsApp</label>
+        <div id="inqWaBox" hidden>
+          <input id="inqWa" type="tel" inputmode="numeric" class="input" maxlength="16" autocomplete="off" placeholder="WhatsApp number (leave empty if you don't use it)" aria-label="WhatsApp number, if different">
+        </div>
       </div>
       <div class="field">
         <label for="inqEmail">Parent Email (Recommended)</label>
@@ -2356,6 +2360,11 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
         </div>
       </div>
 <div class="fm-sec"><span class="n">3</span><div><b>Tuition Preferences</b><small>Where, when and how would you like the classes?</small></div></div>
+      <div class="lc-box" id="inqLocBox">
+        <button type="button" class="lc-btn" id="inqLocBtn">📍 Use my current location</button>
+        <small id="inqLocNote" aria-live="polite">Optional. Tap only if you are at home now. It is used once, so the tutor can find your home. No tracking.</small>
+        <div class="lc-near" id="inqLocNear" hidden></div>
+      </div>
       <div class="field loc-box">
         <label for="inqArea">Locality / Area in Varanasi <span class="req">*</span></label>
         <input id="inqArea" class="input" required autocomplete="off" placeholder="🔍 Search area (e.g., Lanka, Sigra, Pandeypur, Shivpur)..."
@@ -2364,7 +2373,9 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
       </div>
       <div class="field">
         <label for="inqAddress">Full Home Address <span class="req">*</span></label>
-        <textarea id="inqAddress" class="input" rows="2" required minlength="10" maxlength="300" placeholder="House No., Street / Gali, Colony, nearby Landmark (e.g., H.No. 12, Gali 3, Nirala Nagar, near Shiv Mandir)" aria-label="Full Home Address"></textarea>
+        <textarea id="inqAddress" class="input" rows="2" required minlength="10" maxlength="300" placeholder="House No., Street / Gali, Colony (e.g., H.No. 12, Gali 3, Nirala Nagar)" aria-label="Full Home Address"></textarea>
+        <label for="inqLandmark" class="lc-lm">Nearby landmark <span class="fm-opt">(optional)</span></label>
+        <input id="inqLandmark" class="input" maxlength="60" autocomplete="off" placeholder="e.g., near Shiv Mandir" aria-label="Nearby landmark">
         <small style="display:block;font-size:12px;color:var(--muted);margin-top:4px;">🔒 Shared only with your coordinator and the matched tutor, so the tutor can reach your home easily.</small>
       </div>
       <div>
@@ -4335,13 +4346,15 @@ e.preventDefault();
 const _ecp = exactClassProblem();
 if (_ecp) { toast("⚠ " + _ecp); document.getElementById("inqSpecificClass").focus(); return; }
 const _addr = (document.getElementById("inqAddress")?.value || "").trim();
-if (_addr.length < 10) { toast("⚠ Please write your full home address (house no., colony, landmark)."); document.getElementById("inqAddress")?.focus(); return; }
+if (_addr.length < 10) { toast("⚠ Please write your full home address (house no., gali, colony)."); document.getElementById("inqAddress")?.focus(); return; }
 const rawPhone = document.getElementById("inqPhone").value.trim();
 if (!cleanWaPhone(rawPhone)) {
 toast("⚠ Please enter a valid 10-digit Phone / WhatsApp number.");
 document.getElementById("inqPhone").focus();
 return;
 }
+const _ex = window.alennInqExtra_ ? window.alennInqExtra_(_addr.replace(/\s+/g, " ")) : { address: _addr.replace(/\s+/g, " "), notes: "" };
+if (_ex.error) { toast("⚠ " + _ex.error); document.getElementById("inqWa")?.focus(); return; }
 const btn = document.getElementById("inqSubmitBtn");
 btn.disabled = true; btn.textContent = "⏳ Submitting Inquiry...";
 const lead = {
@@ -4355,12 +4368,12 @@ specificClass: document.getElementById("inqSpecificClass").value.trim(),
 board: document.getElementById("inqBoard").value,
 subjects: document.getElementById("inqSubjects").value.trim(),
 area: document.getElementById("inqArea").value.trim(),
-address: (document.getElementById("inqAddress")?.value || "").replace(/\s+/g, " ").trim(),
+address: _ex.address,
 mode: document.getElementById("inqMode").value,
 genderPref: document.getElementById("inqGender").value,
 timing: document.getElementById("inqTiming").value,
 budget: document.getElementById("inqBudget").value,
-notes: (document.getElementById("inqNotes").value.trim() ? document.getElementById("inqNotes").value.trim() + " | " : "") + "Free Demo Policy accepted on " + new Date().toISOString().slice(0, 10),
+notes: (document.getElementById("inqNotes").value.trim() ? document.getElementById("inqNotes").value.trim() + " | " : "") + (_ex.notes ? _ex.notes + " | " : "") + "Free Demo Policy accepted on " + new Date().toISOString().slice(0, 10),
 parentEmail: (document.getElementById("inqEmail")?.value || "").trim().toLowerCase(),
 assignedStaff: "Unassigned",
 assignedTutor: "",
@@ -8911,6 +8924,66 @@ function payChooser_() {
 try { window.alennSmartForm({"form": "inquiryForm", "cls": "inqClass", "exact": "inqSpecificClass", "subj": "inqSubjects", "subjChips": "inqSubjChips", "budget": "inqBudget", "timing": "inqTiming", "notes": "inqNotes", "timeBefore": "inqHeard", "feeChips": true, "feeLine": true, "badges": true, "mode": "inqMode", "school": "inqSchool", "name": "inqName", "area": "inqArea", "trust": "✅ 1st Demo Class is Free · No registration fee for parents · 24–48 Hours Response Time"}); } catch (e) {}
 try { window.alennSmartTutor({"form": "tutorForm", "classes": "tutClasses", "subjects": "tutSubjects", "slots": "tutSlots", "slotChips": true}); } catch (e) {}
 } if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go(); })();
+</script>
+<style id="inq-loc-css">
+.lc-same{display:flex!important;align-items:center;gap:8px;min-height:40px;margin:4px 0 0!important;font-weight:600!important;font-size:13.5px!important;color:#334155;cursor:pointer}.lc-same input{width:18px;height:18px;margin:0;accent-color:#1d4ed8;flex:0 0 auto}
+.lc-box{margin:0 0 12px}.lc-btn{width:100%;min-height:46px;border:1.5px solid #bfdbfe;border-radius:12px;background:#eff6ff;color:#1d4ed8;font-family:inherit;font-weight:700;font-size:14.5px;cursor:pointer}.lc-btn[disabled]{opacity:.7}.lc-btn.ok{border-color:#86efac;background:#f0fdf4;color:#166534}
+.lc-box small{display:block;margin-top:5px;font-size:12.5px;line-height:1.45;color:#475569}.lc-box small.warn{color:#92400e}.lc-box small button{border:0;background:none;padding:6px 4px;color:#1d4ed8;font-family:inherit;font-size:12.5px;font-weight:700;text-decoration:underline;cursor:pointer}
+.lc-near{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}.lc-near[hidden]{display:none}.lc-near b{flex:1 1 100%;font-size:13px;color:#0f172a}.lc-near button{min-height:42px;padding:0 14px;border:1.5px solid #cbd5e1;border-radius:999px;background:#fff;color:#0f172a;font-family:inherit;font-weight:700;font-size:13.5px;cursor:pointer}.lc-near button.on{border-color:#1d4ed8;background:#1d4ed8;color:#fff}
+.lc-lm{margin-top:10px!important}
+</style>
+<script id="inq-loc-js">
+/* 23 Dec 2026: parent form. (1) WhatsApp number if it is not the same. (2) "Use my current location": one reading, only on tap.
+   The place is worked out on this phone from the small list below; nothing is sent to any map company. A Google Maps link is saved with the address.
+   The points in AREAS are approximate, so the form offers the 4 nearest names and the parent taps the right one. */
+(function () {
+  var AREAS = { "Lanka": [25.2785, 83.0015], "Assi": [25.289, 83.0065], "Nagwa": [25.2815, 83.008], "Samne Ghat": [25.269, 83.013], "Bhagwanpur": [25.27, 83.006], "Durgakund": [25.2885, 82.999], "Sankat Mochan": [25.2815, 82.9995], "Ravindrapuri": [25.2945, 82.999], "Shivala": [25.296, 83.006], "Bhadaini": [25.2925, 83.0065], "Bhelupur": [25.2985, 82.9985], "Khojwa": [25.2945, 82.989], "Kamachha": [25.303, 82.996], "Sonarpura": [25.301, 83.006], "Mahmoorganj": [25.304, 82.983], "Rathyatra": [25.306, 82.992], "Gurubagh": [25.308, 82.997], "Luxa": [25.3095, 82.9995], "Sigra": [25.3112, 82.9891], "Godowlia": [25.3095, 83.0065], "Chetganj": [25.318, 82.9995], "Lahurabir": [25.3205, 82.9995], "Maldahiya": [25.3205, 82.9925], "Chowk": [25.3135, 83.011], "Maidagin": [25.3185, 83.0135], "Nadesar": [25.3315, 82.9885], "Cantonment (Cantt)": [25.3373, 82.9796], "Bhojubeer": [25.35, 82.979], "Orderly Bazar": [25.346, 82.985], "Shivpur": [25.356, 82.962], "Pandeypur": [25.348, 83.0], "Paharia": [25.357, 83.011], "Ashapur": [25.365, 83.019], "Sarnath": [25.376, 83.023], "Chota Lalpur": [25.364, 82.988], "Jaitpura": [25.324, 83.012], "Alaipura": [25.329, 83.017], "Rajghat": [25.326, 83.033], "Lahartara": [25.314, 82.967], "Manduadih": [25.3, 82.97], "DLW / BLW Colony": [25.289, 82.96], "Chitaipur": [25.274, 82.977], "Sundarpur": [25.279, 82.986], "Susuwahi": [25.253, 82.979], "Karaundi": [25.269, 82.98], "Dafi": [25.247, 83.008], "Ramnagar": [25.269, 83.03], "Parao": [25.306, 83.043], "Mughalsarai (DDU Nagar)": [25.283, 83.119], "Rohania": [25.265, 82.913], "Lohta": [25.306, 82.929], "Babatpur": [25.45, 82.859], "Harhua": [25.401, 82.906], "Tarna": [25.375, 82.935] };
+  var CITY = [25.3176, 82.9739], pos = null, $ = function (id) { return document.getElementById(id); };
+  var IDLE = "Optional. Tap only if you are at home now. It is used once, so the tutor can find your home. No tracking.";
+  function km(a, b) { var r = Math.PI / 180, x = (b[1] - a[1]) * r * Math.cos((a[0] + b[0]) / 2 * r), y = (b[0] - a[0]) * r; return Math.sqrt(x * x + y * y) * 6371; }
+  function note(t, warn) { var n = $("inqLocNote"); n.textContent = t; n.className = warn ? "warn" : ""; }
+  function clear(msg, warn) { pos = null; var b = $("inqLocBtn"); b.disabled = false; b.className = "lc-btn"; b.textContent = "📍 Use my current location"; $("inqLocNear").hidden = true; $("inqLocNear").innerHTML = ""; note(msg || IDLE, warn); }
+  function nearest(p) { return Object.keys(AREAS).map(function (k) { return [k, km(p, AREAS[k])]; }).filter(function (x) { return x[1] <= 3; }).sort(function (a, b) { return a[1] - b[1]; }).slice(0, 4).map(function (x) { return x[0]; }); }
+  function got(g) {
+    var p = [g.coords.latitude, g.coords.longitude];
+    if (km(p, CITY) > 45) return clear("You seem to be outside Varanasi, so no location was added. Please write the home address below.", true);
+    if (g.coords.accuracy > 500) return clear("The phone could not find the exact place. Turn on GPS and tap again, or write the address below.", true);
+    pos = p[0].toFixed(5) + "," + p[1].toFixed(5);
+    var b = $("inqLocBtn"); b.disabled = false; b.className = "lc-btn ok"; b.textContent = "✅ Location added";
+    note("Please also write your house number and gali below."); var rm = document.createElement("button"); rm.type = "button"; rm.textContent = "Remove location"; rm.onclick = function () { clear(); }; $("inqLocNote").appendChild(rm);
+    var n = nearest(p), box = $("inqLocNear"), area = $("inqArea"); box.innerHTML = ""; box.hidden = !n.length; if (!n.length) return;
+    var h = document.createElement("b"); h.textContent = "Tap your area:"; box.appendChild(h);
+    n.forEach(function (a) { var c = document.createElement("button"); c.type = "button"; c.textContent = a; if (area.value.trim().toLowerCase() === a.toLowerCase()) c.className = "on";
+      c.onclick = function () { area.value = a; ["input", "change", "blur"].forEach(function (t) { area.dispatchEvent(new Event(t, { bubbles: true })); }); var d = $("inqLocDrop"); if (d) d.classList.remove("open"); [].forEach.call(box.querySelectorAll("button"), function (x) { x.className = x === c ? "on" : ""; }); };
+      box.appendChild(c); });
+  }
+  // called on submit: puts landmark and map link with the address (or in notes when the address is long)
+  window.alennInqExtra_ = function (addr) {
+    var o = { address: addr, notes: "" }, notes = [], lm = $("inqLandmark").value.replace(/\s+/g, " ").trim(), map = pos ? "Map: https://maps.google.com/?q=" + pos : "";
+    if (lm) { if ((o.address + ", Landmark: " + lm).length <= 300) o.address += ", Landmark: " + lm; else notes.push("Landmark: " + lm); }
+    if (map) { if ((o.address + " | " + map).length <= 300) o.address += " | " + map; else notes.push(map); }
+    if (!$("inqWaSame").checked) {
+      var raw = $("inqWa").value.trim(), w = raw ? cleanWaPhone(raw) : "";
+      if (raw && !/^[6-9]\d{9}$/.test(w)) return { error: "Please enter a valid 10-digit WhatsApp number, or leave it empty." };
+      if (!raw) notes.push("WhatsApp: not on this phone number"); else if (w !== cleanWaPhone($("inqPhone").value)) notes.push("WhatsApp number: " + w);
+    }
+    o.notes = notes.join(" | "); return o;
+  };
+  function init() {
+    var b = $("inqLocBtn"), same = $("inqWaSame"), f = $("inquiryForm"); if (!b || !same || !f) return;
+    if (!navigator.geolocation) $("inqLocBox").hidden = true;
+    b.addEventListener("click", function () {
+      if (pos || b.disabled) return;
+      b.disabled = true; b.textContent = "⏳ Finding your location…"; note("Your phone may ask for permission. Tap Allow.");
+      navigator.geolocation.getCurrentPosition(got, function (e) { clear(e && e.code === 1 ? "No problem. Please write your area and address below." : "Location not found. Please write your area and address below.", true); }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
+    });
+    var wa = function () { $("inqWaBox").hidden = same.checked; if (same.checked) $("inqWa").value = ""; };
+    same.addEventListener("change", function () { wa(); if (!same.checked) $("inqWa").focus(); });
+    f.addEventListener("reset", function () { setTimeout(function () { wa(); clear(); }, 0); });
+    wa();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
 </script>
 <script id="parent-steps-js">
 /* 18 Dec 2026: stepwise PARENT inquiry form (home page only). Nothing is removed or renamed: the same fields are only HIDDEN until they are needed.
