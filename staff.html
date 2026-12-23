@@ -597,6 +597,36 @@ body.crm-open footer{display:none!important}
 #policyBox .pol-net-big{font-size:24px;font-weight:800;color:#0b1530}
 #policyBox .pol-net.neg .pol-net-big{color:#b91c1c}
 #policyBox .pol-net{margin-bottom:10px}
+#policyBox .mchk>summary{min-height:34px;display:flex;align-items:center;cursor:pointer;margin:0}
+/* Money: only the first page has the boxes on top; an open form has nothing else around it */
+#crmDashboard[data-tab="policies"][data-ptab="money"][data-mpane]:not([data-mpane="sum"]):not([data-mpane="earn"]):not([data-mpane=""]) #crmMyBar{display:none!important}
+#crmDashboard[data-entv] #policyBox .pol-msub{display:none!important}body:has(#crmDashboard[data-tab="policies"][data-mpane="ent"]) #toTopBtn{display:none!important}
+.ent-pick h3{margin:14px 2px 8px;font-size:15px;color:#14296b}.ent-pick .tl-b{min-height:62px;margin-bottom:8px}.ent-pick .tl-b small em{font-style:normal;font-weight:700;color:#92400e}.ent-pick[hidden],.ent-h[hidden],.ent-p[hidden],.ent-p [data-el][hidden],.exp-row[hidden]{display:none!important}
+.ent-rare>summary{min-height:44px;display:flex;align-items:center;font-size:14px;font-weight:700;color:#475569;cursor:pointer}
+#policyBox .ent-p>.card details[id^="ent"]>summary{display:none}#policyBox .ent-p details[id^="ent"]{margin:0!important}.ent-p .exp-form{padding:0;border:0;background:transparent;margin-top:0}
+.sel-hid{display:none!important}
+.xp-ch{display:flex;flex-wrap:wrap;gap:8px}.xp-ch[hidden]{display:none}.xp-ch button{min-height:42px;padding:0 14px;border:1.5px solid #cbd5e1;border-radius:999px;background:#fff;color:#0f172a;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}.xp-ch button.on{border-color:#1d4ed8;background:#1d4ed8;color:#fff}
+.xp-r{display:grid;gap:8px}.xp-r>button{position:relative;min-height:54px;padding:8px 14px 8px 44px;border:1.5px solid #cbd5e1;border-radius:14px;background:#fff;color:#0f172a;text-align:left;font-family:inherit;cursor:pointer}.xp-r>button b{display:block;font-size:14.5px}.xp-r>button small{font-size:12.5px;color:#475569;line-height:1.4}
+.xp-r>button::before{content:"";position:absolute;left:14px;top:50%;width:18px;height:18px;margin-top:-10px;border:2px solid #94a3b8;border-radius:50%;box-sizing:border-box;background:#fff}.xp-r>button.on{border-color:#1d4ed8;background:#eff6ff}.xp-r>button.on::before{border:6px solid #1d4ed8}
+.xp-l{margin:14px 0 8px;font-size:14px;font-weight:700;color:#14296b}.xp-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.xp-2 label{font-size:13px;font-weight:700;color:#334155}.xp-2 .input{margin-top:5px;width:100%;box-sizing:border-box;min-height:50px}.xp-amt{font-size:20px!important;font-weight:700}
+#xpOther{margin-top:8px;width:100%;box-sizing:border-box}
+.xp-seg{display:grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:12px;background:#e6ecf5}.xp-seg button{min-height:38px;border:0;border-radius:9px;background:transparent;color:#475569;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer}.xp-seg button.on{background:#fff;color:#14296b;box-shadow:0 1px 3px rgba(15,23,42,.18)}
+.xp-warn{margin-top:10px;padding:11px 12px;border:1px solid #fcd34d;border-radius:14px;background:#fffbeb;color:#78350f;font-size:13.5px;line-height:1.45}.xp-warn b{display:block}.xp-warn div{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}.xp-warn button{min-height:42px;padding:0 14px;border:1.5px solid #b45309;border-radius:12px;background:#fff;color:#92400e;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer}.xp-warn button:first-child,.xp-warn button.on{background:#92400e;color:#fff}
+.xp-more{margin-top:12px}.xp-more>summary{min-height:42px;display:flex;align-items:center;font-size:13.5px;font-weight:700;color:#1d4ed8;cursor:pointer}.xp-more .input{width:100%;box-sizing:border-box;margin-top:8px}.xp-more .exp-bill{display:flex;align-items:center;justify-content:center;min-height:48px;border:1.5px dashed #93c5fd;border-radius:12px;background:#eff6ff;color:#1e40af;font-size:13.5px;font-weight:700;cursor:pointer}.xp-more .exp-file{position:absolute;width:1px;height:1px;opacity:0}.xp-bn{margin-top:6px;font-size:12.5px;color:#475569}.xp-more .exp-row{margin-bottom:10px}
+.xp-res{margin-top:12px;padding:10px 12px;border-radius:14px;background:#f1f5f9;font-size:13.5px}.xp-res[hidden]{display:none}.xp-res strong{display:block;margin-bottom:4px;color:#14296b}.xp-res div{display:flex;align-items:baseline;gap:6px;padding:3px 0}.xp-res span{flex:1;color:#334155}.xp-res i{font-style:normal;color:#64748b}.xp-res b{font-variant-numeric:tabular-nums;white-space:nowrap}.xp-res .dn{color:#b91c1c}
+.xp-bar{position:sticky;bottom:-1px;margin:10px -2px 0;padding:8px 0 calc(4px + env(safe-area-inset-bottom));background:linear-gradient(rgba(255,255,255,0),#fff 22%)}.xp-bar .stp-ok{margin:0;min-height:52px;font-size:16px}.xp-bar .stp-ok.wait{background:#e2e8f0!important;color:#334155!important;box-shadow:none!important}
+.xp-sum{display:grid;gap:3px;margin:4px 0 10px;padding:10px 12px;border-radius:14px;background:#fff;border:1px solid #e2e8f0;font-size:13.5px;color:#334155}.xp-sum>b{font-size:15px;color:#0f172a}.pol-xrow.saving{opacity:.6}
+.lk-l{margin-top:6px;border:1px solid #cbd5e1;border-radius:12px;background:#fff;overflow:hidden}.lk-l[hidden]{display:none}.lk-l button{display:block;width:100%;min-height:48px;padding:7px 12px;border:0;border-top:1px solid #e2e8f0;background:#fff;text-align:left;font-family:inherit;color:#0f172a;cursor:pointer}.lk-l button:first-child{border-top:0}.lk-l b{display:block;font-size:14px}.lk-l small{font-size:12.5px;color:#475569}.lk-ok{margin-top:5px;font-size:13px;font-weight:700;color:#166534}.lk-ok:empty{display:none}
+.tmc{display:grid;gap:10px;margin:10px 0}@media (min-width:900px){.tmc{grid-template-columns:1fr 1fr}}.tmc-p{padding:12px;border:1px solid #dbe3ef;border-radius:16px;background:#fff}.tmc-p.me{background:#fffbeb;border-color:#fcd34d}.tmc-h{display:flex;align-items:center;gap:8px;font-size:15px;color:#14296b}.tmc-h span{padding:1px 9px;border-radius:999px;background:#fde68a;color:#78350f;font-size:12px;font-weight:700}
+.tmc-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:9px 0}.tmc-g div{min-width:0}.tmc-g small{display:block;font-size:12.5px;color:#475569}.tmc-g b{font-size:16.5px;color:#0f172a}.tmc-g i{font-style:normal;font-size:12px;font-weight:500;color:#64748b}.tmc-g .due b{color:#b45309}.tmc-p p{margin:0;font-size:12.5px;line-height:1.45;color:#475569}.tmc-p .w{margin-top:6px;color:#92400e}
+.how>summary::after,.xp-more>summary::after,.ent-rare>summary::after{content:"";width:7px;height:7px;margin:-4px 0 0 9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}.how[open]>summary::after,.xp-more[open]>summary::after,.ent-rare[open]>summary::after{margin-top:4px;transform:rotate(225deg)}.how>summary,.xp-more>summary,.ent-rare>summary{list-style:none}.tl-h button{white-space:nowrap}.xp-bar .stp-ok{font-weight:700}.how{margin:8px 0}.how>summary{min-height:38px;display:flex;align-items:center;font-size:13px;font-weight:700;color:#1d4ed8;cursor:pointer}.how p,.how li{font-size:13px;line-height:1.5;color:#475569}.how ul{margin:0 0 0 18px}
+/* Money: three lines on top */
+#crmDashboard[data-tab="policies"][data-ptab="money"] #crmMyBar{display:flex;flex-direction:column}#crmDashboard[data-tab="policies"][data-ptab="money"] #crmMyBar .crm-money{order:-1;margin-bottom:10px}
+.mny,.mny-more{grid-column:1/-1}.mny{border:1px solid #cbd5e1;border-radius:18px;background:#fff;overflow:hidden}
+.mny-l{display:flex;align-items:center;gap:10px;width:100%;min-height:60px;padding:11px 14px;border:0;border-top:1px solid #e2e8f0;background:#fff;color:#0f172a;text-align:left;font-family:inherit;cursor:pointer}.mny-l:first-child{border-top:0}
+.mny-l span{flex:1;min-width:0;font-size:14.5px;font-weight:700}.mny-l small{display:block;margin-top:2px;font-size:12.5px;font-weight:500;line-height:1.4;color:#475569}.mny-l>b{font-size:20px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}.mny-l i{font-style:normal;color:#64748b}
+.mny-l.neg{background:#fef2f2}.mny-l.neg>b{color:#b91c1c}.mny-l.pos>b{color:#15803d}.mny-l:focus-visible{outline:3px solid #93c5fd;outline-offset:-3px}
+.mny-more>summary{min-height:38px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#1d4ed8;cursor:pointer}.mny-more>div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #policyBox .pol-owe{margin:8px 0 2px;padding:9px 11px;border-radius:12px;background:#fff;border:1px solid #fca5a5}#policyBox .pol-owe b{display:block;font-size:13.5px;color:#7f1d1d}#policyBox .pol-owe span{font-size:13px;color:#334155;line-height:1.45}
 #policyBox .pol-walk{margin-top:8px;padding:2px 11px 4px;border-radius:12px;background:#fff}#policyBox .pol-walk .pol-frow{padding:9px 0;font-size:13.5px}#policyBox .pol-walk .pol-frow:first-child{border-top:0}#policyBox .pol-walk .pol-frow small{font-size:12px;line-height:1.4}#policyBox .pol-walk .pol-frow>b{white-space:nowrap;font-variant-numeric:tabular-nums}
 #policyBox .pol-walk .big{border-top:1.5px solid #cbd5e1;font-size:15px}#policyBox .pol-walk .up{color:#15803d}#policyBox .pol-walk .dn{color:#b91c1c}#policyBox .pol-walk-n{margin:8px 2px 0;font-size:12.5px;line-height:1.45;color:#475569}
@@ -812,7 +842,7 @@ body.pol-gated .pol-gate-bar span{display:block;font-size:12.5px;opacity:.9;marg
 .crm-clr{margin-left:8px;border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;color:#334155;cursor:pointer}
 .crm-today{display:grid;gap:8px}.crm-today h3{font-size:16px;margin:0 0 2px}.crm-trow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:11px 12px;font-size:14px;color:#0b1530;cursor:pointer}.crm-trow b{margin-left:auto;font-size:17px}.crm-trow.warn{border-color:#fcd34d;background:#fffbeb}.crm-trow small{display:block;font-size:11.5px;color:#64748b}.crm-tlead{font-size:12.5px;color:#334155;padding:6px 2px;border-top:1px solid #f1f5f9;cursor:pointer}
 @media (max-width:899px){#crmTabsOld{display:none!important}}
-@media (min-width:900px){.crm-money{grid-template-columns:repeat(7,minmax(0,1fr))}.crm-qnav{max-width:760px}}
+@media (min-width:900px){.crm-money{grid-template-columns:repeat(4,minmax(0,1fr))}.crm-qnav{max-width:760px}}
 body.pol-gated .crm-qnav{display:none}
 </style>
 <style id="crm-clean-12dec">
@@ -3597,10 +3627,12 @@ renderStaffPolicies_(r);
 ex_.forEach(x => { if (x[1]) policyRestoreUi_(x[0], x[1], !resetForms); });
 if (["panel-settings", "panel-today"].some(id => { const p = document.getElementById(id); return p && p.style.display !== "none"; })) { window.scrollTo(0, y_); if (/^fcNote_/.test(foc_ || "")) document.getElementById(foc_)?.focus({ preventScroll: true }); }
 if (ui) policyRestoreUi_(box, ui, !resetForms); else policyShowBillName_();
+try { policyEntApply_(); } catch (e) {}
 try { policyShowSplitSaved_(); } catch (e) {}
 }
 return r;
 }
+renderStaffPolicies_ = (f => function () { const x = f.apply(this, arguments); try { policyEntApply_(); } catch (e) {} return x; })(renderStaffPolicies_);
 function checkPolicyConsentQuietly_() { loadStaffPolicies(true); }
 // 12 Dec 2026 (B1): after login, a coordinator who has not answered the open agreement round sees only the rules
 // page until the answer is saved. The Director is never blocked. Nothing else changes.
@@ -3732,11 +3764,6 @@ let staffTopHtml = "";
 if (me2 && !r.isDirector) {
 staffTopHtml = `<div class="card pol-mhero">
 <h3 style="font-size:15px;color:#0b1530;">💰 My money — ${esc(monthLabel)}</h3>
-<div class="pol-mtop three">
-<div class="pol-mbox c1"><span>💵 Earned this month</span><b>${policyRupees_(led.earnedMonth)}</b></div>
-<div class="pol-mbox c2"><span>📥 Received this month</span><b>${policyRupees_(led.paidMonth)}</b></div>
-<div class="pol-mbox c4"><span>⏳ Still to receive (all months)</span><b>${policyRupees_(Math.max(0, led.pending))}</b></div>
-</div>
 <p style="font-size:12.5px;margin:0;">${led.pending > 0 && led.oldestUnpaid ? `Oldest unpaid earning is from ${esc(led.oldestUnpaid)}.` : "Nothing is waiting to be paid. 👍"}${r.myStrikes ? ` <span style="color:#b45309;">⏰ Late marks this month: ${r.myStrikes}${r.myStrikes >= 3 ? " (three in a month, Rule 14)" : ""}.</span>` : ""}</p>
 <p style="font-size:11.5px;color:var(--muted);margin-top:4px;">The working for every rupee is in “My leads”, “My registrations” and “My ledger” below.</p>
 </div>`;
@@ -3773,42 +3800,28 @@ const boardHtml = `<div class="card" id="polBoardCard" style="border:1.5px solid
 ${top ? `<p style="font-size:13.5px;font-weight:700;color:#92400e;margin:4px 0 8px;">⭐ Top coordinator this month: ${esc(top.name)}</p>` : `<p style="font-size:12.5px;color:#92400e;margin:4px 0 8px;">No confirmed tuitions yet this month. The first one takes the top spot!</p>`}
 <div class="pol-bgrid">${board.map((x, i) => `<div class="pol-bcard${x.name === r.viewer ? " you" : ""}"><div class="pol-brank">${medal(i)} ${x.rank}</div><div class="pol-bname">${esc(x.name)}${x.name === r.viewer ? " (you)" : ""}</div><div class="pol-bbig"><b>${x.confirmed || 0}</b><small>Confirmed</small></div><div class="pol-bchips"><span>Leads assigned <b>${x.assigned || 0}</b></span><span>Conversion <b>${x.assigned ? x.conversion + "%" : "-"}</b></span><span>Registrations <b>${x.regs || 0}</b></span><span>Leads brought <b>${x.leadsBrought || 0}</b></span>${showAmt ? `<span>Earned <b>${policyRupees_(x.earned)}</b></span>` : ""}</div></div>`).join("")}</div>
 </div>
-<p style="font-size:11.5px;color:var(--muted);margin-top:6px;">Pick a month above to see an earlier month (closed months; the Director also sees last month before it is closed). "Confirmed" counts leads assigned in that month that became a confirmed tuition. Rank is by confirmed, then conversion %, then ₹400 registrations completed.${r.isDirector ? " Amounts are shown to you only; coordinators see counts. To show amounts to everyone, turn on “Show everyone's earnings” in Settings below." : " Only counts are shown here; each person's earnings stay private."}</p>
+<details class="how"><summary>How the ranking works</summary><p style="font-size:11.5px;color:var(--muted);margin-top:6px;">Pick a month above to see an earlier month (closed months; the Director also sees last month before it is closed). "Confirmed" counts leads assigned in that month that became a confirmed tuition. Rank is by confirmed, then conversion %, then ₹400 registrations completed.${r.isDirector ? " Amounts are shown to you only; coordinators see counts. To show amounts to everyone, turn on “Show everyone's earnings” in Settings below." : " Only counts are shown here; each person's earnings stay private."}</p></details>
 </div>`;
 // 12 Dec 2026: Team earnings and "Earned, paid and pending" in ONE table (same figures as before, one row per person)
 const ltByName = {}; (r.ledgerTotals || []).forEach(x => { if (x && x.name) ltByName[x.name] = x; });
 const teamHtml = r.isDirector && r.team ? `<div class="card pol-mcard" id="polTeamCard">
 <h3 style="font-size:15px;">👑 Team earnings — earned, paid and pending (Director only)</h3>
-<p style="font-size:12.5px;color:var(--muted);margin:2px 0 4px;">Shares of the 85% left after the 15% fund: Director 40%, setter 40%, lead source 20% (source counted only after the parent form is in the CRM and the lead is allotted). "Earned" = commission collected.</p>
-<p style="font-size:12px;color:var(--muted);margin:0 0 8px;">In the Rahul Sir row, "Earned" is your share. Nobody pays it to you separately, so Paid and Pending show "-". Swipe the table sideways on a phone; the name column stays in place.</p>
-<div class="pol-utbl-wrap"><table class="pol-utbl"><thead><tr><th>Staff</th><th>Target</th><th>Confirmed<small>month / all</small></th><th>Leads brought<small>all time</small></th><th>Earned<small>this month</small></th><th>Earned<small>all time</small></th><th>Coming</th><th>Paid</th><th>Pending</th></tr></thead><tbody>
-${r.team.map(x => { const lt = ltByName[x.name] || null; const isR = x.name === "Rahul Sir"; const ledE = lt ? Math.round(Number(lt.earned || 0)) : null; const allE = Math.round(Number(x.all.earnedDue || 0)); return `<tr class="${isR ? "me" : ""}"><td><b>${esc(x.name)}</b>${isR ? `<small>👑 Your share</small>` : ""}</td><td>${x.target || "-"}</td><td>${x.month.confirmed} / ${x.all.confirmed}</td><td>${x.all.leadsBrought}</td><td><b>${policyRupees_(x.month.earnedDue)}</b></td><td>${policyRupees_(x.all.earnedDue)}${lt && ledE !== allE ? `<small>Ledger: ${policyRupees_(lt.earned)}</small>` : ""}</td><td>${policyRupees_(x.all.expected)}</td><td>${isR || !lt ? "-" : policyRupees_(lt.paid)}</td><td class="pend">${isR || !lt ? "-" : `<b>${policyRupees_(lt.pending)}</b>`}</td></tr>${(x.all.feeMissing || x.all.partial) ? `<tr class="warn"><td colspan="9"><span class="pol-pwarn">${esc(x.name)}: ${x.all.feeMissing ? x.all.feeMissing + " confirmed lead(s) have no monthly fee. " : ""}${x.all.partial ? x.all.partial + " lead(s) partly collected (not counted yet)." : ""}</span></td></tr>` : ""}`; }).join("")}
-</tbody></table></div>
+<div class="tmc">${r.team.map(x => { const lt = ltByName[x.name] || null, isR = x.name === "Rahul Sir", ledE = lt ? Math.round(Number(lt.earned || 0)) : null, allE = Math.round(Number(x.all.earnedDue || 0)), c = (k, v, cl) => `<div class="${cl || ""}"><small>${k}</small><b>${v}</b></div>`; return `<div class="tmc-p${isR ? " me" : ""}"><div class="tmc-h"><b>${esc(x.name)}</b>${isR ? "<span>You</span>" : ""}</div><div class="tmc-g">${c("Earned this month", policyRupees_(x.month.earnedDue))}${c("Coming", policyRupees_(x.all.expected))}${isR || !lt ? "" : c("Paid", policyRupees_(lt.paid)) + c("Still to pay", policyRupees_(lt.pending), Number(lt.pending || 0) > 0 ? "due" : "")}${c("Earned all time", policyRupees_(x.all.earnedDue) + (lt && ledE !== allE ? ` <i>(ledger ${policyRupees_(lt.earned)})</i>` : ""))}</div><p>Confirmed ${x.month.confirmed} this month, ${x.all.confirmed} in all · Leads brought ${x.all.leadsBrought}${x.target ? " · Target " + (typeof x.target === "object" ? x.target.need || "-" : x.target) : ""}</p>${(x.all.feeMissing || x.all.partial) ? `<p class="w">${x.all.feeMissing ? x.all.feeMissing + " confirmed lead(s) have no monthly fee. " : ""}${x.all.partial ? x.all.partial + " lead(s) partly collected (not counted yet)." : ""}</p>` : ""}</div>`; }).join("")}</div>
+<details class="how"><summary>How this is worked out</summary><p>Shares of the 85% left after the 15% fund: Director 40%, setter 40%, lead source 20% (source counted only after the parent form is in the CRM and the lead is allotted). "Earned" = commission collected. Your own share is not paid to you separately, so it has no Paid or Still to pay.</p></details>
 ${r.notTagged ? `<p style="font-size:12.5px;color:#b45309;margin-top:8px;">${r.notTagged} lead(s) have no Lead Source yet. Open each lead and choose it.</p>` : ""}
 ${r.ledgerTotals ? policyMarkPaidForm_(todayIso) : ""}
 </div>` : "";
 const sm = r.summary || null;
 const expRows = (sm && sm.expenses) || [];
 const monthName_ = m => { try { const p = String(m).split("-"); return new Date(+p[0], +p[1] - 1, 1).toLocaleString("en-IN", { month: "long", year: "numeric" }); } catch (e) { return m; } };
-const expTable = list => list.length ? `<div class="pol-xlist">${list.map(x => `<div class="pol-xrow"><div class="pol-xmain"><b>${esc(x.item)}</b>${x.note ? `<small>${esc(x.note)}</small>` : ""}<small>${esc(x.date)} · Paid from: ${esc(x.from)}</small></div><div class="pol-xamt">${policyRupees_(x.amount)}${x.hasBill ? `<button type="button" class="btn btn-outline btn-sm" onclick="policyViewBill('${esc(x.id)}')">View bill</button>` : `<span class="pol-xnob">No bill</span>`}</div></div>`).join("")}</div>` : `<p style="font-size:12.5px;color:var(--muted);margin:4px 0;">No expenses entered.</p>`;
+const expWho_ = x => /own pocket/i.test(x.from || "") ? (x.person || (/^Director/.test(x.from) ? "Rahul Sir" : String(x.from).replace(/\s*\(own pocket\)/i, ""))) + ", own pocket" : x.from === "Reserve" ? "the 5% reserve" : "the bureau's 10% fund";
+const expTable = list => list.length ? `<div class="xp-sum"><b>Total spent: ${policyRupees_(list.filter(x => !x.payback).reduce((a, x) => a + Number(x.amount || 0), 0))}</b>${(() => { const o = {}; list.filter(x => !x.payback).forEach(x => { const k = expWho_(x); o[k] = (o[k] || 0) + Number(x.amount || 0); }); return Object.keys(o).map(k => `<span>${/own pocket/.test(k) ? "Paid by" : "From"} ${esc(k)}: <b>${policyRupees_(o[k])}</b></span>`).join(""); })()}</div><div class="pol-xlist">${list.map(x => `<div class="pol-xrow${x.saving ? " saving" : ""}"><div class="pol-xmain"><b>${esc(x.item)}</b>${x.note ? `<small>${esc(x.note)}</small>` : ""}<small>${esc(String(x.date || "").split("-").reverse().join("-"))} · ${x.payback ? "Paid back to " + esc(x.person || "Rahul Sir") : (/own pocket/i.test(x.from || "") ? "Paid by " : "Paid from ") + esc(expWho_(x))}</small></div><div class="pol-xamt">${policyRupees_(x.amount)}${x.saving ? `<span class="pol-xnob">Saving…</span>` : (x.hasBill ? `<button type="button" class="btn btn-outline btn-sm" onclick="policyViewBill('${esc(x.id)}')">View bill</button>` : `<span class="pol-xnob">No bill</span>`) + (r.isDirector && x.id && !x.payback && !(r.closedMonths || []).some(c => c.month === x.month) ? `<button type="button" class="btn btn-outline btn-sm" onclick="crmExpense_('${esc(x.id)}')">Change</button>` : "")}</div></div>`).join("")}</div>` : `<p style="font-size:12.5px;color:var(--muted);margin:4px 0;">No expenses entered.</p>`;
 const dirB = (sm && sm.director) || null;
 const fundShort = sm && sm.expenseFundBalance < 0;
 const payBackNow = (sm && dirB) ? Math.max(0, Math.min(sm.expenseFundBalance, dirB.remaining)) : 0;
 window.policyPayBackMax_ = payBackNow;
 const expToday = new Date(Date.now() + 5.5 * 3600 * 1000).toISOString().slice(0, 10);
-const expenseForm = r.isDirector ? `<details style="margin-top:10px;" ${expRows.length ? "" : "open"}><summary style="font-size:13.5px;font-weight:700;cursor:pointer;color:#1e40af;">➕ Add an expense (takes 30 seconds)</summary>
-<div class="exp-form">
-<div class="exp-row exp-full"><label for="expItem">What was it for?</label><select id="expItem" class="input" onchange="document.getElementById('expItemOther').style.display=this.value==='Other'?'block':'none';if(/^Paying back/.test(this.value)){const f=document.getElementById('expFrom');if(f)f.value='Expense Fund';}policyExpWho_();"><option>Mobile recharges</option><option>Website hosting</option><option>Domain</option><option>Tools / subscriptions</option><option>Printing / posters</option><option>Travel</option><option value="${esc("Paying back the Director's earlier spending")}">Paying back the Director (from the Expense Fund)</option><option value="${esc("Paying back a coordinator's earlier spending")}">Paying back a coordinator (from the Expense Fund)</option><option>Other</option></select><input id="expItemOther" class="input" placeholder="Write what it was for" style="display:none;margin-top:6px;"></div>
-<div class="exp-row"><label for="expAmount">Amount (₹)</label><input id="expAmount" class="input" type="number" inputmode="decimal" min="1" placeholder="e.g. 599"></div>
-<div class="exp-row"><label for="expDate">Date</label><input id="expDate" class="input" type="date" value="${expToday}"></div>
-<div class="exp-row exp-full"><label for="expFrom">Paid from</label><select id="expFrom" class="input" onchange="policyExpWho_()"><option>Expense Fund</option><option>Reserve</option><option>Director paid from own pocket</option><option>Coordinator paid from own pocket</option></select></div>
-<div class="exp-row exp-full" id="expWhoRow" style="display:none;"><label for="expWho" id="expWhoLbl">Which coordinator?</label><select id="expWho" class="input"><option value="">Choose</option>${["Amar Srivastava", "Rishikesh Pandey", "Vaibhav Mishra"].map(n => `<option>${esc(n)}</option>`).join("")}</select></div>
-<div class="exp-row exp-full"><label for="expBill">Bill or receipt (optional)</label><label class="exp-bill" for="expBill">📷 Add a photo or PDF of the bill</label><input id="expBill" class="exp-file" type="file" accept="image/*,application/pdf" onchange="policyBillPicked_(this)"><div id="expBillName" style="font-size:12px;color:#15803d;font-weight:700;margin-top:5px;"></div></div>
-<div class="exp-row exp-full"><label for="expNote">Note (optional)</label><input id="expNote" class="input" maxlength="200" placeholder="e.g. 8 numbers, December"></div>
-</div>
-<button type="button" class="btn btn-primary exp-save" id="expSaveBtn" onclick="policyAddExpense()">Save expense</button>
-<p style="font-size:11.5px;color:var(--muted);margin-top:6px;">The 10% and 5% are worked out automatically from what comes in. You only enter what was spent. Everyone in the team can see this list and open the bill. If you paid from your own pocket because the fund was short, choose "Director paid from own pocket"; it is added to what the fund owes you. If a coordinator paid from their own pocket, choose "Coordinator paid from own pocket" and their name; it shows in "Director &amp; investor money" until it is paid back.</p>
-</details>` : "";
+const expenseForm = r.isDirector ? `<button type="button" class="btn btn-primary exp-save" onclick="crmExpense_()">＋ Add an expense</button>` : "";
 // 11 Dec 2026 (clear fund view): same numbers as before, set out as "came in / went where / what is left".
 const fundMonthExp = expRows.filter(x => x.month === (sm && sm.month));
 const fundSpentFromFund = fundMonthExp.filter(x => x.from === "Expense Fund").reduce((a, x) => a + Number(x.amount || 0), 0);
@@ -3840,8 +3853,9 @@ const summaryHtml = sm ? `<div class="card" style="border:1.5px solid #93c5fd;ba
 <div class="pol-fcard pol-net ${polNet < 0 ? "neg" : "pos"}">
 <div class="pol-fcard-h">⚖️ Net bureau balance<small>The one figure to look at. Every share of 10% and 5% goes here.</small></div>
 <div class="pol-net-big">${polSignedRs0_(polNet)}</div>
-<div class="pol-net-tag">${polNet < 0 ? `🔻 In minus: the bureau has no savings yet. ${policyRupees_(-polNet)} more must come in first.` : "✅ In plus: everybody is paid back or covered. This much is the bureau's own money."}</div>
+<div class="pol-net-tag">${polNet < 0 ? `🔻 In minus: the bureau has no savings yet.` : "✅ In plus: everybody is paid back or covered. This much is the bureau's own money."}</div>
 ${polOwed ? `<div class="pol-owe"><b>🤝 To be paid back first: ${policyRupees_(polOwed)}</b><span>${polOwedNames}</span></div>` : ""}
+${moneyNet_(sm).fund < 0 ? `<div class="pol-owe"><b>🧰 Fund short: ${policyRupees_(-moneyNet_(sm).fund)}</b><span>More was spent from the fund than came in. If somebody paid it from their own pocket, that expense should say so.</span></div>` : ""}
 <div class="pol-walk">
 <div class="pol-frow"><span>Before ${esc(monthName_(sm.month).split(" ")[0])}</span><b>${polSignedRs0_(polNetBefore)}</b></div>
 <div class="pol-frow"><span>➕ Came in this month<small>10%: ${policyRupees_(sm.expenseFundIn)} · 5%: ${policyRupees_(sm.reserveIn)}</small></span><b class="up">+${policyRupees_(polMonthIn)}</b></div>
@@ -3858,11 +3872,10 @@ ${polMonthBack ? `<p class="pol-walk-n">Paid back this month: ${polBy_(polBackRo
 <div><span>🧰 To the Expense Fund (10%)</span><b>${policyRupees_(sm.expenseFundIn)}</b>${polNet < 0 ? "<small>Not savings yet: goes to the minus first</small>" : ""}</div>
 <div><span>🛟 To the Reserve (5%)</span><b>${policyRupees_(sm.reserveIn)}</b>${polNet < 0 ? "<small>Not savings yet: goes to the minus first</small>" : ""}</div>
 <div><span>👥 Shared by the team (85%)</span><b>${policyRupees_(sm.toStaff)}</b><small>Each person's own share is shown in "${r.isDirector ? "Team earnings" : "My Money"}"</small></div>
-${dirTeamRow ? `<div class="dir"><span>👑 Your share in this (Director, this month)</span><b>${policyRupees_(dirTeamRow.month.earnedDue)}</b><small>Full details: Team earnings table, Rahul Sir row. Only you see this.</small></div>` : ""}
 </div>
 </div>
-${(r.isDirector && sm.reconcile) ? `<div class="pol-fsum" data-msec="sum"${mh("sum")} style="margin-top:10px;border:1.5px solid ${sm.reconcile.ok ? "#86efac" : "#fcd34d"};background:${sm.reconcile.ok ? "#f0fdf4" : "#fffbeb"};">
-<div class="pol-fsum-h">🧮 Month check (only you see this)</div>
+${(r.isDirector && sm.reconcile) ? `<details class="pol-fsum mchk"${sm.reconcile.ok ? "" : " open"} data-msec="sum"${mh("sum")} style="margin-top:10px;border:1.5px solid ${sm.reconcile.ok ? "#86efac" : "#fcd34d"};background:${sm.reconcile.ok ? "#f0fdf4" : "#fffbeb"};">
+<summary class="pol-fsum-h">🧮 Month check: ${sm.reconcile.ok ? "✅ everything matches" : "⚠️ " + esc(sm.reconcile.status)}</summary>
 <div class="pol-frow"><span>💵 Money counted in</span><b>${policyRupees_(sm.reconcile.inflow)}</b></div>
 ${sm.reconcile.gateway ? `<div class="pol-frow"><span>➖ PhonePe / Razorpay charge taken out first</span><b>${policyRupees_(sm.reconcile.gateway)}</b></div>` : ""}
 <div class="pol-frow"><span>🧰🛟 Expense Fund + Reserve</span><b>${policyRupees_(sm.reconcile.funds)}</b></div>
@@ -3870,7 +3883,7 @@ ${sm.reconcile.gateway ? `<div class="pol-frow"><span>➖ PhonePe / Razorpay cha
 <div class="pol-frow big"><span>${sm.reconcile.ok ? "✅ Everything matches" : "⚠️ " + esc(sm.reconcile.status)}</span><b>${sm.reconcile.ok ? "" : policyRupees_(Math.abs(sm.reconcile.diff))}</b></div>
 ${sm.reconcile.items.length ? `<div style="font-size:12.5px;color:#475569;margin-top:6px;">Please look at:${sm.reconcile.items.map(it => `<div>• <b>${it.count}</b> ${esc(it.text)}</div>`).join("")}</div>` : (sm.reconcile.ok ? "" : `<div style="font-size:12.5px;color:#475569;margin-top:6px;">No known cause found in the lists. Compare with the Team earnings table.</div>`)}
 <div style="font-size:11.5px;color:#64748b;margin-top:6px;">Read-only check. It changes no figure. A difference of up to ₹5 is only rounding.</div>
-</div>` : ""}
+</details>` : ""}
 <div class="pol-fgrid" data-msec="fund"${mh("fund")}>
 <div class="pol-fcard pol-liab">
 <div class="pol-fcard-h">🤝 Director &amp; investor money<small>Paid from their own pocket, to be paid back from the Expense Fund</small></div>
@@ -3914,7 +3927,7 @@ ${expenseForm}
 </div>` : "";
 const regsHtml = r.isDirector && r.regs ? `<div class="card">
 <details id="entRegList"><summary style="font-size:14px;font-weight:700;cursor:pointer;">🧾 ₹400 registrations and renewals (Director only) · ${r.regs.length}${r.regs.some(g => g.pending || g.dispute) ? ` <span class="badge b-amber">${r.regs.filter(g => g.pending || g.dispute).length} to check</span>` : ""}</summary>
-<p style="font-size:12.5px;color:var(--muted);margin:2px 0 8px;">From the Payments sheet (PhonePe fills it automatically). Split: 15% fund, then ₹170 Director and ₹170 whoever completed it (all to you if you did it). Choose "Completed by" so the right person gets the share. Gateway charge: enter the exact charge from PhonePe if you know it${r.settings && r.settings.gatewayPct ? `; otherwise ${esc(r.settings.gatewayPct)}% is used` : ""}. It is taken out only from the date set in Settings below (now: <b>${r.settings && r.settings.deductGateway ? "Yes" : "No"}</b>). A mistaken entry is cancelled with a reason, never deleted.</p>
+<details class="how"><summary>How this list works</summary><p style="font-size:12.5px;color:var(--muted);margin:2px 0 8px;">From the Payments sheet (PhonePe fills it automatically). Split: 15% fund, then ₹170 Director and ₹170 whoever completed it (all to you if you did it). Choose "Completed by" so the right person gets the share. Gateway charge: enter the exact charge from PhonePe if you know it${r.settings && r.settings.gatewayPct ? `; otherwise ${esc(r.settings.gatewayPct)}% is used` : ""}. It is taken out only from the date set in Settings below (now: <b>${r.settings && r.settings.deductGateway ? "Yes" : "No"}</b>). A mistaken entry is cancelled with a reason, never deleted.</p></details>
 ${r.regs.length ? `<div class="pol-rglist">${r.regs.map(g => `<div class="pol-rg${g.dispute ? " disp" : g.pending ? " pend" : ""}">
 <div class="pol-rg-top"><b>${esc(g.tutorName || g.tutorId)}</b><span class="pol-rg-amt">${policyRupees_(g.amount)}${g.renewal ? " · renewal" : ""}</span></div>
 <div class="pol-rg-meta">${esc(g.date)} · <span class="pol-rg-badge ${g.kind === "Manual" ? "cash" : "online"}">${g.kind === "Manual" ? "Cash / direct UPI" : "Online"}</span>${g.tutorPhone ? " · " + esc(g.tutorPhone) : ""}</div>
@@ -4025,28 +4038,23 @@ const polSignedRs_ = n => n < 0 ? "−" + policyRupees_(-n) : policyRupees_(n);
 // 23 Dec 2026: Expense Fund (minus) and Reserve (plus) side by side looked like money was saved. Now one net figure, and beside it what must still be paid back.
 // Same formula as "Net bureau balance" in Fund & expenses; no amount, rule or entry is changed.
 const polOwedOthers = polContrib.filter(c => c.name !== "Rahul Sir" && Number(c.remaining || 0) > 0), polDir = polContrib.find(c => c.name === "Rahul Sir") || null;
-const moneyTopHtml = r.isDirector && sm ? `<div class="pol-mtop three">
-<div class="pol-mbox ${polNet < 0 ? "cn" : "c2"}" role="button" tabindex="0" onclick="policyMoneyPane_('fund')"><span>⚖️ Net bureau balance</span><b>${polSignedRs_(polNet)}</b><small>${polNet < 0 ? "In minus: no savings yet" : "In plus"} · tap for details</small></div>
-<div class="pol-mbox c3" role="button" tabindex="0" onclick="policyMoneyPane_('fund')"><span>🤝 To pay back to ${polOwedOthers.length ? "Director and team" : "Director"}</span><b>${policyRupees_(polOwed)}</b><small>${polOwedOthers.length ? esc((polDir && polDir.remaining ? ["Director " + policyRupees_(polDir.remaining)] : []).concat(polOwedOthers.map(c => c.name.split(" ")[0] + " " + policyRupees_(c.remaining))).join(" · ")) : polDir ? `Put in ${policyRupees_(polDir.earlier + polDir.paid)} · got back ${policyRupees_(polDir.paidBack)}` : "No own-pocket money entered"}</small></div>
-<div class="pol-mbox c4"><span>👑 Your share this month</span><b>${dirTeamRow ? policyRupees_(dirTeamRow.month.earnedDue) : "-"}</b><small>Earned (collected)</small></div>
-</div>` : "";
+const moneyTopHtml = ""; // 23 Dec 2026: these figures are the three lines on top of Money
 const closedList = r.closedMonths || [];
 const prevM = sm ? sm.prevMonth : "";
 const monthHtml = `<div class="card pol-mcard">
 <h3 style="font-size:15px;">📅 Monthly reports (Rule 5)</h3>
-<div class="pol-mexp"><div class="pol-mexp-t">ℹ️ What does closing a month mean?</div><ul>
+<details class="how"><summary>What does closing a month mean?</summary><ul>
 <li><b>Closing a month</b> saves that month's figures for good.</li>
 <li><b>When:</b> close the previous month on the 1st to 5th of the next month, after all its payments are entered.</li>
 <li><b>After closing:</b> a closed month's figures are saved and do not change. A late correction shows in the current month with a note.</li>
-</ul></div>
+</ul></details>
 <div class="pol-mrow"><button type="button" class="pol-btn soft" onclick="policyShowReport('${esc(r.month)}')">📄 ${esc(monthLabel)} report (so far)</button>${r.isDirector && prevM && r.prevMonthOpen ? `<button type="button" class="pol-btn primary" onclick="policyCloseMonth('${esc(prevM)}')">🔒 Close ${esc(policyMonthName_(prevM))} (final)</button>` : ""}</div>
 ${closedList.length ? `<div class="pol-mchips">${closedList.map(c => `<button type="button" class="pol-mchip" title="Open this month's report" onclick="policyShowReport('${esc(c.month)}')">✅ Closed: ${esc(c.label)} <span>📄 Report</span></button>`).join("")}</div>` : ""}
 ${r.isDirector && closedList.length ? `<details class="pol-set-edit"><summary>↩ Reopen a closed month</summary><div class="pol-set-act"><label class="pol-set-f"><span>Month</span><select id="reopenMonth" class="input">${closedList.map(c => `<option value="${esc(c.month)}">${esc(c.label)}</option>`).join("")}</select></label><button type="button" class="pol-btn soft" onclick="policyReopenMonth()">Reopen (with a reason)</button></div></details>` : ""}
 </div>`;
 const pp = r.parentPays || [], pc = r.parentCash || [], cx = r.cancelled || [];
 const cashHtml = r.isDirector ? `<div class="card">
-<h3 style="font-size:15px;">💵 Cash and direct UPI payments (Director only)</h3>
-<details id="entCash"><summary style="font-size:13.5px;font-weight:700;cursor:pointer;color:#1e40af;">➕ Record a cash / direct UPI payment</summary>
+<details id="entCash" data-el="cash"><summary style="font-size:13.5px;font-weight:700;cursor:pointer;color:#1e40af;">➕ Record a cash / direct UPI payment</summary>
 <div class="exp-form">
 ${policyFld_("cashPayer", "Who paid?", `<select id="cashPayer" class="input" onchange="document.getElementById('cashParentBox').style.display=this.value==='parent'?'':'none';document.getElementById('cashTutorBox').style.display=this.value==='tutor'?'':'none';"><option value="parent">Parent (tuition commission)</option><option value="tutor">Tutor (₹400 registration / renewal)</option></select>`, { req: 1, full: 1, hint: "Parent = tuition commission. Tutor = ₹400 registration or renewal." })}
 ${policyFld_("cashAmount", "Amount (₹)", `<input id="cashAmount" class="input" inputmode="decimal" placeholder="Amount (₹)">`, { req: 1, hint: "The amount you received." })}
@@ -4065,31 +4073,30 @@ ${policyFld_("cashTutorBy", "Completed by", `<select id="cashTutorBy" class="inp
 </div>
 <p class="pol-reqnote"><span class="pol-req">*</span> Required. You will see everything once more before it is saved.</p>
 <button type="button" class="btn btn-green exp-save" onclick="policyRecordCash()">Save payment</button>
-<p style="font-size:11.5px;color:var(--muted);margin-top:4px;">No PhonePe charge applies to cash. The normal split is used. A parent's payment updates the lead's commission status (Collected when it covers half the monthly fee). A wrong entry is cancelled with a reason; nothing is deleted.</p>
+<details class="how"><summary>What happens after saving</summary><p style="font-size:11.5px;color:var(--muted);margin-top:4px;">No PhonePe charge applies to cash. The normal split is used. A parent's payment updates the lead's commission status (Collected when it covers half the monthly fee). A wrong entry is cancelled with a reason; nothing is deleted.</p></details>
 </details>
-${pp.length || pc.length ? `<h4 style="font-size:13.5px;margin:10px 0 4px;">Parent fee payments</h4><div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:12.5px;"><thead><tr style="background:#f8fafc;text-align:left;"><th style="padding:5px;">Date</th><th style="padding:5px;">Lead</th><th style="padding:5px;">Amount</th><th style="padding:5px;">How</th><th style="padding:5px;">PhonePe charge (₹)</th><th style="padding:5px;"></th></tr></thead><tbody>
+<div data-el="fees">${pp.length || pc.length ? `<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:12.5px;"><thead><tr style="background:#f8fafc;text-align:left;"><th style="padding:5px;">Date</th><th style="padding:5px;">Lead</th><th style="padding:5px;">Amount</th><th style="padding:5px;">How</th><th style="padding:5px;">PhonePe charge (₹)</th><th style="padding:5px;"></th></tr></thead><tbody>
 ${pp.map(x => `<tr style="${x.cancelled ? "opacity:.55;" : ""}"><td style="padding:5px;">${esc(x.date)}</td><td style="padding:5px;">${esc(x.leadId)}</td><td style="padding:5px;">${policyRupees_(x.amount)}</td><td style="padding:5px;">Online</td><td style="padding:5px;">${x.cancelled ? "-" : `<input class="input" style="width:80px;" inputmode="decimal" value="${x.chargeKnown ? esc(x.charge) : ""}" placeholder="${x.chargeKnown ? "" : esc(x.charge || "")}" onchange="policySetCharge('${esc(x.paymentId)}', this.value)">`}</td><td style="padding:5px;">${x.cancelled ? "Cancelled" : `<button type="button" class="btn btn-outline btn-sm" onclick="policyCancel('online','${esc(x.paymentId)}')">Cancel</button>`}</td></tr>`).join("")}
 ${pc.map(x => `<tr style="${x.cancelled || x.rejected ? "opacity:.55;" : x.pending ? "background:#fffbeb;" : ""}"><td style="padding:5px;">${esc(x.date)}</td><td style="padding:5px;">${esc(x.leadId)}${x.parent ? "<br><span style='color:var(--muted)'>" + esc(x.parent) + "</span>" : ""}</td><td style="padding:5px;">${policyRupees_(x.amount)}</td><td style="padding:5px;">${esc(x.how)} · ${esc(x.collectedBy || "-")}</td><td style="padding:5px;">-</td><td style="padding:5px;">${x.cancelled ? "Cancelled" : x.pending ? `<div style="font-size:11px;color:#b45309;font-weight:700;margin-bottom:3px;">⏳ Entered by ${esc(x.by || "-")}, waiting for you</div><div style="display:flex;gap:4px;"><button type="button" class="btn btn-green btn-sm" onclick="policyReviewParentFee('${esc(x.entryId)}','Confirmed')">Confirm</button><button type="button" class="btn btn-red btn-sm" onclick="policyReviewParentFee('${esc(x.entryId)}','Rejected')">Reject</button></div>` : x.rejected ? "Rejected" : `<button type="button" class="btn btn-outline btn-sm" onclick="policyCancel('parentcash','${esc(x.entryId)}')">Cancel</button>`}</td></tr>`).join("")}
-</tbody></table></div>` : ""}
-${cx.length ? `<details style="margin-top:8px;"><summary style="font-size:13px;font-weight:700;cursor:pointer;">Cancelled entries (${cx.length})</summary><ul style="margin:6px 0 0 18px;font-size:12.5px;line-height:1.55;">${cx.map(x => `<li>${esc(x.date)} · ${esc(x.who)} · ${policyRupees_(x.amount)} · cancelled by ${esc(x.by || "-")} ${esc(x.at || "")}. Reason: ${esc(x.reason || "-")}</li>`).join("")}</ul></details>` : ""}
+</tbody></table></div>` : "<p class=\"ff-note\">No parent payment yet.</p>"}</div>
+<div data-el="cancel">${cx.length ? `<details open style="margin-top:8px;"><summary style="font-size:13px;font-weight:700;cursor:pointer;">Cancelled entries (${cx.length})</summary><ul style="margin:6px 0 0 18px;font-size:12.5px;line-height:1.55;">${cx.map(x => `<li>${esc(x.date)} · ${esc(x.who)} · ${policyRupees_(x.amount)} · cancelled by ${esc(x.by || "-")} ${esc(x.at || "")}. Reason: ${esc(x.reason || "-")}</li>`).join("")}</ul></details>` : "<p class=\"ff-note\">No cancelled entries.</p>"}</div>
 </div>` : "";
 const splitTypes = ["Staff taught another's lead", "Director taught (exempt)", "Helper", "Director intervened", "Director set it alone", "Normal"];
 const ls = r.leadSplits || [], adj = r.adjustments || [];
 const splitsHtml = r.isDirector ? `<div class="card">
-<h3 style="font-size:15px;">🔀 Special splits and adjustments (Director only)</h3>
-<details id="entSplit"><summary style="font-size:13.5px;font-weight:700;cursor:pointer;color:#1e40af;">➕ Set a special split for a lead (Rules 8, 9, 10, 16, 18)</summary>
+<div data-el="split"><details id="entSplit"><summary style="font-size:13.5px;font-weight:700;cursor:pointer;color:#1e40af;">➕ Set a special split for a lead (Rules 8, 9, 10, 16, 18)</summary>
 <div class="exp-form">
 ${policyFld_("splLead", "Lead ID", `<input id="splLead" class="input" maxlength="40" placeholder="Lead ID">`, { req: 1 })}
-${policyFld_("splType", "Type of split", `<select id="splType" class="input">${splitTypes.map(t => `<option>${esc(t)}</option>`).join("")}</select>`, { req: 1, hint: "What each one does is written below." })}
-${policyFld_("splHelper", "Helper / teacher", `<select id="splHelper" class="input"><option value="">Helper / teacher (if needed)</option>${["Rahul Sir", "Amar Srivastava", "Rishikesh Pandey", "Vaibhav Mishra"].map(n => `<option>${esc(n)}</option>`).join("")}</select>`, { hint: "Only if this split needs one." })}
-${policyFld_("splRate", "Rate %", `<input id="splRate" class="input" inputmode="decimal" placeholder="Rate % (only for staff teaching, e.g. 30)">`, { hint: "Only for staff teaching, e.g. 30." })}
+${policyFld_("splType", "Type of split", `<select id="splType" class="input">${splitTypes.map(t => `<option>${esc(t)}</option>`).join("")}</select>`, { req: 1, })}
+${policyFld_("splHelper", "Helper / teacher", `<select id="splHelper" class="input"><option value="">Helper / teacher (if needed)</option>${["Rahul Sir", "Amar Srivastava", "Rishikesh Pandey", "Vaibhav Mishra"].map(n => `<option>${esc(n)}</option>`).join("")}</select>`, { })}
+${policyFld_("splRate", "Rate %", `<input id="splRate" class="input" inputmode="decimal" placeholder="e.g. 30">`, { hint: "For example 30." })}
 ${policyFld_("splReason", "Reason", `<input id="splReason" class="input" maxlength="300" placeholder="Reason (everyone sees it in the working line)">`, { req: 1, full: 1, hint: "Everyone sees it in the working line." })}
 </div>
 <button type="button" class="btn btn-primary exp-save" onclick="policySetLeadSplit()">Save split</button>
-<p style="font-size:11.5px;color:var(--muted);margin-top:4px;">Staff taught another's lead: they pay the rate; 15% fund, 85% to the lead source, Director 0. Director taught: no commission. Helper: setter's 40% becomes 20% + 20%. Director intervened: 20% of the setter's 40% goes to the Director. Director set it alone: the setter's 40% goes to the Director. "Normal" removes a special split.</p>
+<details class="how"><summary>The rules in full</summary><p style="font-size:11.5px;color:var(--muted);margin-top:4px;">Staff taught another's lead: they pay the rate; 15% fund, 85% to the lead source, Director 0. Director taught: no commission. Helper: setter's 40% becomes 20% + 20%. Director intervened: 20% of the setter's 40% goes to the Director. Director set it alone: the setter's 40% goes to the Director. "Normal" removes a special split.</p></details>
 </details>
 ${ls.length ? `<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px;"><thead><tr style="background:#f8fafc;text-align:left;"><th style="padding:5px;">Lead</th><th style="padding:5px;">Split</th><th style="padding:5px;">Reason</th><th style="padding:5px;">Set</th></tr></thead><tbody>${ls.slice().reverse().map(x => `<tr data-spl="${esc(x.leadId)}"><td style="padding:5px;">${esc(x.leadId)}</td><td style="padding:5px;">${esc(x.type)}${x.helper ? " · " + esc(x.helper) : ""}${x.rate ? " · " + esc(x.rate) + "%" : ""}</td><td style="padding:5px;">${esc(x.reason || "")}</td><td style="padding:5px;font-size:11px;">${esc(x.by || "")} ${esc(x.at || "")}</td></tr>`).join("")}</tbody></table></div>` : ""}
-<details id="entAdj" style="margin-top:8px;"><summary style="font-size:13.5px;font-weight:700;cursor:pointer;color:#1e40af;">➕ Add a plus / minus adjustment (Rules 4, 5, 15)</summary>
+</div><div data-el="adj"><details id="entAdj"><summary style="font-size:13.5px;font-weight:700;cursor:pointer;color:#1e40af;">➕ Add a plus / minus adjustment (Rules 4, 5, 15)</summary>
 <div class="exp-form">
 ${policyFld_("adjStaff", "Staff member", `<select id="adjStaff" class="input"><option value="">Staff member</option>${["Rahul Sir", "Amar Srivastava", "Rishikesh Pandey", "Vaibhav Mishra"].map(n => `<option>${esc(n)}</option>`).join("")}</select>`, { req: 1 })}
 ${policyFld_("adjAmount", "Amount (₹)", `<input id="adjAmount" class="input" inputmode="decimal" placeholder="Amount (₹), minus to take away, e.g. -170">`, { req: 1, hint: "Put a minus to take away, e.g. -170." })}
@@ -4102,7 +4109,7 @@ ${policyFld_("adjReason", "Reason", `<input id="adjReason" class="input" maxleng
 <p style="font-size:11.5px;color:var(--muted);margin-top:4px;">Example, Rule 15: −₹340 for the coordinator, and the opposite +₹340 to the lead source.</p>
 </details>
 ${adj.length ? `<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px;"><thead><tr style="background:#f8fafc;text-align:left;"><th style="padding:5px;">When</th><th style="padding:5px;">Staff</th><th style="padding:5px;text-align:right;">Amount</th><th style="padding:5px;">Reason</th><th style="padding:5px;"></th></tr></thead><tbody>${adj.map(x => `<tr style="${x.cancelled ? "opacity:.55;" : ""}"><td style="padding:5px;font-size:11px;">${esc(x.at || "")}</td><td style="padding:5px;">${esc(x.staff)}</td><td style="padding:5px;text-align:right;">${policyRupees_(x.amount)}</td><td style="padding:5px;">${x.rule ? "Rule " + esc(x.rule) + ": " : ""}${esc(x.reason || "")}${x.cancelled ? `<br><i>Cancelled: ${esc(x.cancelReason)}</i>` : ""}</td><td style="padding:5px;">${x.cancelled ? "" : `<button type="button" class="btn btn-outline btn-sm" onclick="policyCancel('adjustment','${esc(x.id)}')">Cancel</button>`}</td></tr>`).join("")}</tbody></table></div>` : ""}
-</div>` : "";
+</div></div>` : "";
 const inForce = r.inForce;
 const inForceHtml = inForce
 ? `<div style="margin:0 0 10px;padding:8px;border-radius:8px;background:#ecfdf5;font-size:12.5px;">✅ <b>Version in force:</b> round ${esc(inForce.version)}, agreed by all four (last answer ${esc(inForce.date || "-")}).${inForce.isOpenRound ? " This is the version shown below." : ` The rules below are a newer round that not everyone has agreed to yet.${(inForce.rules || []).length ? `<details style="margin-top:4px;"><summary style="cursor:pointer;color:#065f46;">Read the version in force</summary><ul style="margin:4px 0 0 18px;">${inForce.rules.map(x => `<li style="white-space:pre-line;"><b>${esc(x.section)}</b>: ${esc(x.rule)}</li>`).join("")}</ul></details>` : ""}`}</div>`
@@ -4144,16 +4151,10 @@ const stalledHtml = stl.length ? `<details class="card pol-alert" style="border:
 // 11 Dec 2026 (clean layout): the page is split into tabs, so the rules and your answer are easy to find.
 // Only the arrangement changed; every section, rule and button is the same as before.
 // 12 Dec 2026 (Rahul's pick 15): four big buttons; a tap opens only that form.
-const entryPickHtml = r.isDirector ? `<div class="card pol-mcard"><h3 style="font-size:15px;">➕ What do you want to enter?</h3><p style="font-size:12px;color:var(--muted);margin:2px 0 10px;">Tap one. Only that form opens.</p><div class="pol-egrid">
-<button type="button" class="pol-ebtn" data-ent="cash" onclick="policyEntryPick_('cash')"><span class="pol-eic">💵</span><b>Parent fee</b><small>Cash / UPI</small></button>
-<button type="button" class="pol-ebtn" data-ent="reg" onclick="policyEntryPick_('reg')"><span class="pol-eic">🧾</span><b>Tutor ₹400</b><small>Cash / UPI</small></button>
-<button type="button" class="pol-ebtn" data-ent="split" onclick="policyEntryPick_('split')"><span class="pol-eic">🔀</span><b>Special split</b><small>For one lead</small></button>
-<button type="button" class="pol-ebtn" data-ent="adj" onclick="policyEntryPick_('adj')"><span class="pol-eic">➕➖</span><b>Adjustment</b><small>Plus or minus</small></button>
-<button type="button" class="pol-ebtn" data-ent="regs" onclick="policyEntryPick_('regs')"><span class="pol-eic">📋</span><b>₹400 list</b><small>Check &amp; cancel</small></button>
-</div></div>` : `<div class="card pol-mcard"><h3 style="font-size:15px;">➕ What do you want to enter?</h3><p style="font-size:12px;color:var(--muted);margin:2px 0 10px;">Tap one. Only that form opens.</p><div class="pol-egrid two">
-<button type="button" class="pol-ebtn" data-ent="reg" onclick="policyEntryPick_('reg')"><span class="pol-eic">🧾</span><b>Add ₹400 tutor registration</b><small>Cash / UPI</small></button>
-<button type="button" class="pol-ebtn" data-ent="fee" onclick="policyEntryPick_('fee')"><span class="pol-eic">💵</span><b>Add parent tuition fee</b><small>Cash / UPI / bank</small></button>
-</div></div>`;
+const entB_ = (k, t, d) => `<button type="button" class="tl-b" data-ent="${k}" onclick="policyEntryPick_('${k}')"><span><b>${t}</b><small>${d}</small></span><svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>`;
+const entPend_ = r.isDirector ? (r.parentCash || []).filter(x => x.pending && !x.cancelled && !x.rejected).length : 0, entPendR_ = r.isDirector ? (r.regs || []).filter(x => x.pending && !x.cancelled).length : 0;
+const entryPickHtml = `<div class="ent-pick"><h3>Add</h3>${r.isDirector ? entB_("exp", "Expense", "Recharge, website, posters or a pay-back") + entB_("cash", "Parent fee", "Paid by cash or direct UPI") + entB_("reg", "Tutor ₹400", "Paid by cash or direct UPI") : entB_("fee", "Parent fee", "Paid to you by cash, UPI or bank") + entB_("reg", "Tutor ₹400", "Paid to you by cash or direct UPI")}
+${r.isDirector ? `<h3>See</h3>` + entB_("fees", "Parent fees list", entPend_ ? `<em>${entPend_} waiting for your OK</em>` : "Every parent payment") + entB_("regs", "Tutor ₹400 list", entPendR_ ? `<em>${entPendR_} waiting for your OK</em>` : "Every registration and renewal") + entB_("cancel", "Cancelled entries", (r.cancelled || []).length + " so far") + `<details class="ent-rare"><summary>Rarely used</summary>${entB_("split", "Special split for one lead", "When the normal 40 / 40 / 20 does not apply")}${entB_("adj", "Plus or minus for a person", "Correct somebody's earnings")}${entB_("heard", "Lead sources", "Where parents and tutors come from")}</details>` : ""}</div>`;
 // 12 Dec 2026 (B2): a coordinator can enter a parent's fee; it counts only after the Director confirms it.
 const myFees = r.myParentFees || [];
 const myLeadIds = (r.myLeads || []).map(x => x.id).filter(Boolean);
@@ -4171,7 +4172,8 @@ ${policyFld_("feeNote", "Note / receipt reference", `<input id="feeNote" class="
 <button type="button" class="btn btn-green exp-save" onclick="policyAddParentFee()">Save parent fee</button>
 ${myFees.length ? `<h4 style="font-size:13.5px;margin:12px 0 4px;">My parent fee entries</h4><div class="pol-xlist">${myFees.map(x => `<div class="pol-xrow"><div class="pol-xmain"><b>Lead ${esc(x.leadId)}</b>${x.parent ? `<small>${esc(x.parent)}</small>` : ""}<small>${esc(x.date)} · ${esc(x.how || "")}</small></div><div class="pol-xamt">${policyRupees_(x.amount)}<span class="badge ${x.pending ? "b-amber" : x.rejected || x.cancelled ? "b-red" : "b-green"}">${x.pending ? "⏳ Waiting for Director" : x.rejected ? "Rejected" : x.cancelled ? "Cancelled" : "✅ Confirmed"}</span></div></div>`).join("")}</div>` : ""}
 </details></div>` : "";
-const polEntries = `${entryPickHtml}${cashHtml}${feeHtml}${regsHtml}${splitsHtml}${manualHtml}${heardHtml}`.trim();
+const entP_ = (k, h) => h ? `<div class="ent-p" data-ep="${k}">${h}</div>` : "";
+const polEntries = `${entryPickHtml}<div class="ent-h" hidden></div>${entP_("cash fees cancel", cashHtml)}${entP_("fee", feeHtml)}${entP_("regs", regsHtml)}${entP_("split adj", splitsHtml)}${entP_("reg", manualHtml)}${entP_("heard", heardHtml)}`.trim();
 const polTabs = [
 { k: "rules", t: "📜 Rules & Consent", d: !answered && r.roundOpen },
 { k: "money", t: r.isDirector ? "💰 Money & Fund" : "💰 My Money" }
@@ -4252,13 +4254,20 @@ function policyPaneShows_(secs, k) {
   const a = String(secs).split(" ");
   return a.indexOf(k) !== -1 || (k === "bur" && (a.indexOf("sum") !== -1 || a.indexOf("fund") !== -1));
 }
-function policyMoneyPane_(k) {
+function policyMoneyPane_(k, byPop) {
+const was = (() => { const o = document.querySelector("#policyBox .pol-msub-b.on"); return o ? o.dataset.pane : ""; })(), home = k === "sum" || k === "earn";
 try { sessionStorage.setItem("alennMoneyPane", k); } catch (e) {}
+if (k !== "ent" || !byPop) policyEntV_ = "";
 const box = document.getElementById("policyBox"); if (!box) return;
 box.querySelectorAll(".pol-msub-b").forEach(b => b.classList.toggle("on", b.dataset.pane === k));
 box.querySelectorAll("[data-msec]").forEach(el => { el.hidden = !policyPaneShows_(el.dataset.msec, k); });
-const sub = box.querySelector(".pol-msub");
-if (sub) { const top = sub.getBoundingClientRect().top + window.scrollY - 120; if (window.scrollY > top) window.scrollTo({ top: Math.max(0, top), behavior: "smooth" }); }
+if (!byPop && k !== was && window.__crmTab === "policies") try { // 23 Dec 2026: Back from a Money page goes to the first Money page, then to where you came from
+  const st = Object.assign({}, history.state || {}, { crmTab: "policies", mPane: home ? "" : k, entV: "" });
+  if (window.__mReplace || home || (history.state && history.state.mPane)) history.replaceState(st, "", location.href); else history.pushState(st, "", location.href);
+} catch (e) {}
+if (k !== "ent") window.__mReplace = false;
+policyEntApply_();
+if (!byPop && k !== was) window.scrollTo(0, 0);
 }
 function policyShowTab_(k) {
 window.policyTab_ = k; try { sessionStorage.setItem("alennPolicyTab", k); } catch (e) {}
@@ -4423,28 +4432,102 @@ const sm = staffPolicyCache && staffPolicyCache.summary; if (!sm) return 0;
 const c = (sm.contributors || []).find(x => x.name === name);
 return Math.max(0, Math.min(Number(sm.expenseFundBalance || 0), c ? Number(c.remaining || 0) : 0));
 }
-async function policyAddExpense() {
-const v = id => (document.getElementById(id)?.value || "").trim();
-let item = v("expItem"); if (item === "Other") item = v("expItemOther");
-const d = { op: "addExpense", item: item, amount: v("expAmount"), date: v("expDate"), paidFrom: v("expFrom"), note: v("expNote") };
-// 12 Dec 2026: whose own pocket / which coordinator is paid back
-const needWho = d.paidFrom === "Coordinator paid from own pocket" || /coordinator/i.test(d.item) && /^Paying back/i.test(d.item);
-if (needWho) { d.person = v("expWho"); if (!d.person) { toast("⚠ Choose which coordinator."); return; } }
-if (!d.item || !d.amount || !d.date) { toast("⚠ Fill what it was for, the amount and the date."); return; }
-if (/^Paying back/i.test(d.item) && d.paidFrom !== "Expense Fund") { const fe = document.getElementById("expFrom"); if (fe) fe.value = "Expense Fund"; d.paidFrom = "Expense Fund"; toast("ℹ A pay-back always comes from the Expense Fund, so \"Paid from\" is set to Expense Fund."); }
-const f = document.getElementById("expBill")?.files?.[0] || window.policyExpBillFile_ || null;
-if (f) {
-if (/^image\//.test(f.type)) d.bill = await policyCompressImage_(f);
-else if (f.type === "application/pdf") { if (f.size > 5 * 1024 * 1024) { toast("⚠ The PDF is too big (5 MB at most)."); return; } d.bill = await policyReadFile_(f); }
-else { toast("⚠ The bill must be a photo or a PDF."); return; }
-if (!d.bill) { toast("⚠ Could not read the bill file."); return; }
-} else if (!await uiConfirm_("Save without a bill?\n\nEveryone will see \"No bill\" next to it.")) return;
-const pbMax = d.person ? policyPayBackMaxFor_(d.person) : (window.policyPayBackMax_ || 0);
-if (/^Paying back/.test(d.item) && Number(d.amount) > pbMax && !await uiConfirm_(`The Expense Fund has only ₹${pbMax} spare for paying ${d.person || "you"} back. Save ₹${d.amount} anyway?\n\nThe fund will show as short.`)) return;
-const btn = document.getElementById("expSaveBtn"); if (btn) { btn.disabled = true; btn.textContent = "Saving…"; }
-const ok = await policyAdmin_(d, "✅ Expense saved.");
-if (!ok && btn) { btn.disabled = false; btn.textContent = "Save expense"; }
+/* 23 Dec 2026 (Director asked): Add expense. "Whose money paid it?" has no ready-made answer, so it cannot be saved wrong by mistake; the result is shown before saving.
+   The new line shows at once with "Saving…"; if the server does not accept it, it is taken away and the form comes back as it was. */
+const EXP_FROM_ = { me: "Director paid from own pocket", co: "Coordinator paid from own pocket", fund: "Expense Fund", res: "Reserve" };
+function expEffect_(sm, e, sign) { // the same sums as the server: own pocket adds to what is owed; fund / reserve goes down; a pay-back lowers both
+  const c = JSON.parse(JSON.stringify(sm.contributors || [])), a = Number(e.amount || 0) * sign;
+  const who = n => { let x = c.find(y => y.name === n); if (!x) { x = { name: n, role: n === "Rahul Sir" ? "Director" : "Coordinator", earlier: 0, paid: 0, paidBack: 0, remaining: 0 }; c.push(x); } return x; };
+  let ef = Number(sm.expenseFundBalance || 0), rs = Number(sm.reserveBalance || 0);
+  if (e.k === "me" || e.k === "co") { const x = who(e.k === "me" ? "Rahul Sir" : e.person); x.paid += a; x.remaining = Math.max(0, x.remaining + a); }
+  else if (e.k === "res") rs -= a; else ef -= a;
+  if (e.payback) { const x = who(e.person); x.paidBack += a; x.remaining = Math.max(0, x.remaining - a); }
+  return Object.assign({}, sm, { expenseFundBalance: ef, reserveBalance: rs, contributors: c });
 }
+function expKind_(x) { return /own pocket/i.test(x.from || "") ? ((x.person || "Rahul Sir") === "Rahul Sir" ? "me" : "co") : x.from === "Reserve" ? "res" : "fund"; }
+function crmExpense_(id, draft) {
+  const r = staffPolicyCache, sm = r && r.summary; if (!r || !r.isDirector || !sm) { toast("⏳ Money is still loading. Try again in a moment."); return; }
+  const old = id ? (sm.expenses || []).find(x => x.id === id) : null; if (id && !old) { toast("⚠ Entry not found. Please refresh."); return; }
+  const base = old ? expEffect_(sm, { k: expKind_(old), person: old.person, amount: old.amount }, -1) : sm, E = policyEsc_, R = policyRupees_, today = crmTodayIso_();
+  const st = Object.assign({ mode: "exp", item: old ? old.item : "", amount: old ? String(old.amount) : "", date: old ? old.date : today, k: old ? expKind_(old) : "", person: old && expKind_(old) === "co" ? old.person : "", note: old ? old.note || "" : "", bill: null, sure: false }, draft || {});
+  const items = ["Mobile recharges", "Website hosting", "Domain", "Tools / subscriptions", "Printing / posters", "Travel"]; (sm.expenses || []).forEach(x => { if (!x.payback && x.item && items.indexOf(x.item) < 0 && items.length < 10) items.push(x.item); });
+  const CO = ["Amar Srivastava", "Rishikesh Pandey", "Vaibhav Mishra"], owedTo = (base.contributors || []).filter(c => Number(c.remaining || 0) > 0);
+  const sh = crmSheet_(old ? "Change expense" : "Add expense", `<div class="xp">
+${old ? "" : `<div class="xp-seg"><button type="button" data-mode="exp">New expense</button><button type="button" data-mode="back">Pay somebody back</button></div>`}
+<div class="xp-2"><label>Amount (₹)<input class="input xp-amt" id="xpAmt" inputmode="decimal" autocomplete="off" placeholder="e.g. 599"></label><label>Date<input class="input" type="date" id="xpDate" max="${today}"></label></div>
+<div data-m="exp"><div class="xp-l">What was it for?</div><div class="xp-ch" id="xpItems">${items.map(x => `<button type="button" data-v="${E(x)}">${E(x)}</button>`).join("")}<button type="button" data-v="*">Other</button></div><input class="input" id="xpOther" maxlength="120" placeholder="Write what it was for" hidden>
+<div class="xp-l">Whose money paid it?</div><div class="xp-r" id="xpFrom">
+<button type="button" data-k="me"><b>Rahul Sir, own pocket</b><small>The bureau will owe you this money</small></button>
+<button type="button" data-k="co"><b>A coordinator, own pocket</b><small>The bureau will owe him this money</small></button>
+<div class="xp-ch" id="xpCo" hidden>${CO.map(n => `<button type="button" data-v="${E(n)}">${E(n)}</button>`).join("")}</div>
+<button type="button" data-k="fund"><b>Bureau's 10% fund</b><small id="xpFundT"></small></button>
+<button type="button" data-k="res"><b>Bureau's 5% reserve</b><small id="xpResT"></small></button></div>
+<div class="xp-warn" id="xpWarn" hidden></div></div>
+<div data-m="back"><div class="xp-l">Whom are you paying back?</div>${owedTo.length ? `<div class="xp-r" id="xpBack">${owedTo.map(c => `<button type="button" data-v="${E(c.name)}"><b>${E(c.name)}</b><small>Still to be paid back: ${R(c.remaining)}</small></button>`).join("")}</div>` : `<p class="ff-note">Nobody has to be paid back.</p>`}<p class="ff-note">This money goes out of the bureau's fund. The net stays the same.</p></div>
+<details class="xp-more"${st.note || st.bill ? " open" : ""}><summary>${old ? "Note" : "Bill and note"} (optional)</summary>${old ? "" : `<label class="exp-bill" for="xpBill">📷 Add a photo or PDF of the bill</label><input id="xpBill" class="exp-file" type="file" accept="image/*,application/pdf"><div class="xp-bn" id="xpBn"></div>`}<input class="input" id="xpNote" maxlength="200" placeholder="e.g. 8 numbers, December" aria-label="Note"></details>
+<div class="xp-res" id="xpRes" aria-live="polite"></div></div><div class="xp-bar"><button type="button" class="stp-ok" id="xpSave">Save</button></div>`);
+  sh.classList.add("xp-sheet"); new MutationObserver((m, o) => { if (!sh.querySelector(".xp")) { sh.classList.remove("xp-sheet"); o.disconnect(); } }).observe(sh, { childList: true, subtree: true });
+  const $q = q => sh.querySelector(q), amt = () => Math.round((Number(String(st.amount).replace(/[^\d.]/g, "")) || 0) * 100) / 100;
+  const cur = () => st.mode === "back" ? { k: "fund", payback: true, person: st.person, amount: amt() } : { k: st.k, person: st.k === "me" ? "Rahul Sir" : st.person, amount: amt() };
+  const short = () => st.mode === "exp" && (st.k === "fund" || st.k === "res") && amt() > Math.max(0, Number(st.k === "fund" ? base.expenseFundBalance : base.reserveBalance) || 0);
+  const miss = () => !amt() ? "Write the amount" : !st.date ? "Choose the date" : st.mode === "back" ? (!st.person ? "Choose the person" : "") : !st.item ? "Choose what it was for" : !st.k ? "Choose whose money paid it" : st.k === "co" && !st.person ? "Choose the coordinator" : short() && !st.sure ? "Check whose money it was" : "";
+  const draw = () => {
+    sh.querySelectorAll("[data-mode]").forEach(b => b.classList.toggle("on", b.dataset.mode === st.mode)); sh.querySelectorAll("[data-m]").forEach(d => { d.hidden = d.dataset.m !== st.mode; });
+    const known = items.indexOf(st.item) > -1, oth = st.other || (st.item && !known);
+    sh.querySelectorAll("#xpItems button").forEach(b => b.classList.toggle("on", b.dataset.v === "*" ? !!oth : !oth && b.dataset.v === st.item)); $q("#xpOther").hidden = !oth;
+    sh.querySelectorAll("#xpFrom>[data-k]").forEach(b => { const on = b.dataset.k === st.k; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+    $q("#xpCo").hidden = st.k !== "co"; sh.querySelectorAll("#xpCo button,#xpBack button").forEach(b => b.classList.toggle("on", b.dataset.v === st.person));
+    const f = Number(base.expenseFundBalance || 0), v = Number(base.reserveBalance || 0); $q("#xpFundT").textContent = f > 0 ? "In the fund now: " + R(f) : "The fund is empty now"; $q("#xpResT").textContent = v > 0 ? "In the reserve now: " + R(v) : "The reserve is empty now";
+    const w = $q("#xpWarn"), sho = short(); w.hidden = !sho;
+    if (sho) w.innerHTML = `<b>${st.k === "fund" ? "The fund" : "The reserve"} does not have ${R(amt())}.</b> If you paid it yourself, choose your own pocket.<div><button type="button" data-fix="me">I paid it myself</button><button type="button" data-fix="sure" class="${st.sure ? "on" : ""}">${st.sure ? "✓ " : ""}It was bureau money</button></div>`;
+    const c = cur(), ready = c.amount && (st.mode === "back" ? st.person : st.k && (st.k !== "co" || st.person)), res = $q("#xpRes"); res.hidden = !ready;
+    if (ready) {
+      const n0 = moneyNet_(sm), n1s = expEffect_(base, c, 1), n1 = moneyNet_(n1s), own = c.k === "me" || c.k === "co" || c.payback, rem = (x, n) => Number(((x.contributors || []).find(y => y.name === n) || {}).remaining || 0), line = (l, a, b, neg) => `<div><span>${l}</span><b>${a}</b><i>→</i><b class="${neg ? "dn" : ""}">${b}</b></div>`, sg = n => (n < 0 ? "−" : "") + R(Math.abs(n));
+      res.innerHTML = "<strong>After saving</strong>" + (own ? line("To pay back " + E(c.person), R(rem(sm, c.person)), R(rem(n1s, c.person))) : "") + (!own && old && expKind_(old) !== c.k && /^(me|co)$/.test(expKind_(old)) ? line("To pay back " + E(old.person || "Rahul Sir"), R(rem(sm, old.person || "Rahul Sir")), R(rem(n1s, old.person || "Rahul Sir"))) : "") + (!own || c.payback || (old && /^(fund|res)$/.test(expKind_(old))) ? line("In the fund and reserve", sg(n0.fund), sg(n1.fund), n1.fund < 0) : "") + line("Bureau net", n0.text, n1.text, n1.net < 0);
+    }
+    const m = miss(), b = $q("#xpSave"); b.textContent = m || (old ? "Save change" : "Save " + R(amt())); b.classList.toggle("wait", !!m);
+  };
+  $q("#xpAmt").value = st.amount; $q("#xpDate").value = st.date; $q("#xpNote").value = st.note; if (st.item && items.indexOf(st.item) < 0) $q("#xpOther").value = st.item;
+  $q("#xpAmt").oninput = function () { st.amount = this.value; st.sure = false; draw(); }; $q("#xpDate").onchange = function () { st.date = this.value; draw(); }; $q("#xpNote").oninput = function () { st.note = this.value; }; $q("#xpOther").oninput = function () { st.item = this.value.trim(); draw(); };
+  const bill = $q("#xpBill"), bn = () => { const e = $q("#xpBn"); if (e) e.textContent = st.bill ? "📎 " + st.bill.name : "Without a bill, everyone sees \"No bill\" on this line."; }; if (bill) bill.onchange = function () { st.bill = this.files[0] || null; bn(); }; bn();
+  sh.querySelector(".xp").onclick = e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.mode) { st.mode = b.dataset.mode; st.person = ""; } else if (b.dataset.fix === "me") { st.k = "me"; st.sure = false; } else if (b.dataset.fix === "sure") st.sure = !st.sure;
+    else if (b.dataset.k) { st.k = b.dataset.k; st.sure = false; if (st.k !== "co") st.person = ""; }
+    else if (b.closest("#xpItems")) { st.other = b.dataset.v === "*"; st.item = st.other ? $q("#xpOther").value.trim() : b.dataset.v; if (st.other) setTimeout(() => $q("#xpOther").focus(), 30); }
+    else if (b.closest("#xpCo,#xpBack")) st.person = b.dataset.v; else return;
+    draw();
+  };
+  $q("#xpSave").onclick = async () => {
+    const m = miss(); if (m) { toast("⚠ " + m); return; }
+    if (policySaving_) { toast("⏳ Still saving the last change, one moment…"); return; }
+    const c = cur(), item = st.mode === "back" ? (st.person === "Rahul Sir" ? "Paying back the Director's earlier spending" : "Paying back a coordinator's earlier spending") : st.item;
+    if (st.mode === "back" && c.amount > policyPayBackMaxFor_(st.person) && !await uiConfirm_(`The fund has only ₹${policyPayBackMaxFor_(st.person)} for paying ${st.person} back. Save ₹${c.amount} anyway?\n\nThe fund will show as short.`)) return;
+    const d = { op: old ? "editExpense" : "addExpense", item: item, amount: String(c.amount), date: st.date, paidFrom: st.mode === "back" ? "Expense Fund" : EXP_FROM_[st.k], note: st.note.trim() }; if (st.mode === "back" || st.k === "co") d.person = st.person; if (old) d.entryId = old.id;
+    if (st.bill) { if (/^image\//.test(st.bill.type)) d.bill = await policyCompressImage_(st.bill); else if (st.bill.type === "application/pdf") { if (st.bill.size > 5 * 1024 * 1024) { toast("⚠ The PDF is too big (5 MB at most)."); return; } d.bill = await policyReadFile_(st.bill); } if (!d.bill) { toast("⚠ The bill must be a photo or a PDF."); return; } }
+    sh.remove(); document.documentElement.classList.remove("crm-lock");
+    expSave_(d, old, c, st);
+  };
+  draw(); if (!old && !draft) setTimeout(() => { try { $q("#xpAmt").focus(); } catch (e) {} }, 60);
+}
+async function expSave_(d, old, c, st) {
+  if (policyTestOn_() && staffPolicyCache && staffPolicyCache.isDirector) d.test = true;
+  const before = staffPolicyCache, sm = before.summary, base = old ? expEffect_(sm, { k: expKind_(old), person: old.person, amount: old.amount }, -1) : sm;
+  const row = { id: old ? old.id : "", date: d.date, month: d.date.slice(0, 7), item: d.item, amount: c.amount, from: c.k === "me" ? "Director (own pocket)" : c.k === "co" ? c.person + " (own pocket)" : c.k === "res" ? "Reserve" : "Expense Fund", payback: !!c.payback, person: c.k === "me" ? "Rahul Sir" : c.person || "", note: d.note, hasBill: old ? old.hasBill : !!d.bill, saving: true };
+  const now = Object.assign({}, before, { summary: Object.assign(expEffect_(base, c, 1), { expenses: [row].concat((sm.expenses || []).filter(x => !old || x.id !== old.id)).sort((a, b) => String(b.date).localeCompare(String(a.date))) }) });
+  const show = x => { staffPolicyCache = x; const y = window.scrollY; try { renderStaffPolicies_(x); crmMyBar_(); } catch (e) {} window.scrollTo(0, y); };
+  policySaving_ = true; show(now); toast("⏳ Saving ₹" + c.amount + "…");
+  let res = null; try { res = await postToBackend({ action: "staffPolicyAdmin", data: d }); } finally { policySaving_ = false; }
+  if (res && res.status === "ok") { toast(old ? "✅ Expense changed" : "✅ Expense saved: ₹" + c.amount); loadStaffPolicies(true, true); return; }
+  if (staffPolicyCache === now) show(before);
+  if (res && res.status === "offline_queued") { // no answer: it may or may not be in the sheet, so look before asking again
+    const f = await loadStaffPolicies(true, true); const got = f && f.summary && (f.summary.expenses || []).some(x => x.date === row.date && Number(x.amount) === Number(row.amount) && x.item === row.item && x.from === row.from && (old || !(sm.expenses || []).some(y => y.id === x.id)));
+    if (got) { toast("✅ Expense saved"); return; }
+    toast("⚠ No internet answer. It is not saved. Please press Save again."); if (!$_sheetOpen_()) crmExpense_(old ? old.id : "", st); return;
+  }
+  toast("⚠ " + ((res && res.message) || "Could not save. Please try again.")); if (!$_sheetOpen_()) crmExpense_(old ? old.id : "", st);
+}
+function $_sheetOpen_() { return !!document.getElementById("crmPickSheet"); }
 async function policyViewBill(id) {
 const w = window.open("", "_blank");
 if (w) w.document.write("<p style='font-family:sans-serif'>Opening the bill…</p>");
@@ -4753,13 +4836,63 @@ function policyFld_(id, label, inner, o) {
   o = o || {};
   return `<div class="exp-row${o.full ? " exp-full" : ""}"><label for="${id}">${label}${o.req ? ' <span class="pol-req" title="Required">*</span>' : ""}</label>${inner}${o.hint ? `<small class="pol-hint">${o.hint}</small>` : ""}</div>`;
 }
+const ENT_T_ = { cash: "Parent fee", fee: "Parent fee", reg: "Tutor ₹400", split: "Special split", adj: "Plus or minus", regs: "Tutor ₹400 list", fees: "Parent fees list", cancel: "Cancelled entries", heard: "Lead sources" };
+let policyEntV_ = "";
 function policyEntryPick_(k) {
-  const map = { cash: "entCash", reg: "entReg", split: "entSplit", adj: "entAdj", fee: "entFee", regs: "entRegList" };
-  Object.keys(map).forEach(x => { const d = document.getElementById(map[x]); if (d) { d.open = x === k; const c = d.closest(".pol-entcard"); if (c) c.classList.toggle("show", x === k); } });
-  document.querySelectorAll("#policyBox .pol-ebtn").forEach(b => b.classList.toggle("on", b.dataset.ent === k));
-  if (k === "cash") { const p = document.getElementById("cashPayer"); if (p && p.value !== "parent") { p.value = "parent"; if (p.onchange) p.onchange(); } }
-  const d = document.getElementById(map[k]);
-  if (d) { try { d.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {} }
+  if (k === "exp") { crmExpense_(); return; }
+  if (!ENT_T_[k]) k = "";
+  try { const st = Object.assign({}, history.state || {}, { crmTab: "policies", mPane: "ent", entV: k }); if (k && (window.__mReplace || (history.state && history.state.entV))) history.replaceState(st, "", location.href); else if (k) history.pushState(st, "", location.href); } catch (e) {}
+  window.__mReplace = false; policyEntV_ = k; policyEntApply_(true); window.scrollTo(0, 0);
+}
+function policyEntBack_() { if (history.state && history.state.entV) { history.back(); return; } policyEntV_ = ""; policyEntApply_(); }
+function policyEntApply_(fresh) {
+  const box = document.getElementById("policyBox"), d = document.getElementById("crmDashboard"); if (!box || !d) return;
+  let pane = ""; const on = box.querySelector(".pol-msub-b.on"); if (on) pane = on.dataset.pane; d.setAttribute("data-mpane", pane);
+  const v = pane === "ent" ? policyEntV_ : ""; if (v) d.setAttribute("data-entv", v); else d.removeAttribute("data-entv");
+  const pick = box.querySelector(".ent-pick"), h = box.querySelector(".ent-h"); if (!pick || !h) return;
+  pick.hidden = !!v; h.hidden = !v; h.innerHTML = v ? `<div class="tl-h"><button type="button" onclick="policyEntBack_()"><svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button><h3>${policyEsc_(ENT_T_[v])}</h3></div>` : "";
+  box.querySelectorAll(".ent-p").forEach(p => { const has = !!v && p.dataset.ep.split(" ").indexOf(v) > -1; p.hidden = !has; if (!has) return; p.querySelectorAll("[data-el]").forEach(e => { e.hidden = e.dataset.el !== v; }); const c = p.querySelector(".pol-entcard"); if (c) c.classList.add("show"); });
+  const det = { cash: "entCash", reg: "entReg", split: "entSplit", adj: "entAdj", fee: "entFee", regs: "entRegList" }[v], x = det && document.getElementById(det); if (x) x.open = true;
+  if (fresh && v === "cash") { const p = document.getElementById("cashPayer"); if (p && p.value !== "parent") { p.value = "parent"; if (p.onchange) p.onchange(); } }
+  try { policyFormNice_(); } catch (e) {}
+}
+/* forms: short choices are buttons, a lead or a tutor is found by name, extra boxes are folded, "special split" says in words what each kind does */
+const SPLIT_SAY_ = { "Staff taught another's lead": "He pays the rate below. 15% goes to the fund, the rest to the lead source.", "Director taught (exempt)": "You teach this lead yourself. No commission.", "Helper": "The setter's 40% is shared: 20% setter, 20% helper.", "Director intervened": "Half of the setter's 40% comes to you.", "Director set it alone": "The setter's whole 40% comes to you.", "Normal": "Takes away a special split set earlier." };
+function policyFormNice_() {
+  const $ = id => document.getElementById(id);
+  ["cashPayer", "cashHow", "cashBy", "cashTutorType", "cashTutorBy", "mrHow", "mrType", "mrBy", "feeHow", "splType", "splHelper", "adjStaff", "adjGiveTo"].forEach(id => {
+    const el = $(id); if (!el) return; let g = el.nextElementSibling && el.nextElementSibling.classList.contains("sel-ch") ? el.nextElementSibling : null; const big = id === "splType";
+    if (!g) {
+      g = document.createElement("div"); g.className = "sel-ch" + (big ? " xp-r" : " xp-ch"); el.classList.add("sel-hid"); el.after(g);
+      g.innerHTML = [].slice.call(el.options).filter(o => o.value || !/^(splHelper|mrBy|adjStaff|adjGiveTo)$/.test(id)).map(o => { const t = o.textContent.replace(/^(Collected|Completed) by /, "").replace(/ \(tuition commission\)| \(₹400 registration \/ renewal\)/, ""); return `<button type="button" data-v="${policyEsc_(o.value)}">${big ? `<b>${policyEsc_(t)}</b><small>${policyEsc_(SPLIT_SAY_[o.value] || "")}</small>` : policyEsc_(t)}</button>`; }).join("");
+      g.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; el.value = id === "adjGiveTo" && el.value === b.dataset.v ? "" : b.dataset.v; if (el.onchange) el.onchange(); el.dispatchEvent(new Event("change", { bubbles: true })); mark(); });
+      el.addEventListener("change", () => mark());
+    }
+    const mark = () => { [].forEach.call(g.children, b => b.classList.toggle("on", b.dataset.v === el.value)); if (id === "splType") { const wr = q => $(q) && $(q).closest(".exp-row"), he = wr("splHelper"), ra = wr("splRate"); if (he) { he.hidden = !/^(Staff taught|Helper)/.test(el.value); he.querySelector("label").firstChild.textContent = /^Staff/.test(el.value) ? "Who taught it?" : "Who helped?"; } if (ra) ra.hidden = !/^Staff taught/.test(el.value); if (he && he.hidden && $("splHelper").value) { $("splHelper").value = ""; } if (ra && ra.hidden) $("splRate").value = ""; } };
+    mark();
+  });
+  const look = (id, kind, fill) => {
+    const el = $(id); if (!el || el.dataset.lk) return; el.dataset.lk = "1"; el.removeAttribute("list"); el.autocomplete = "off"; el.placeholder = kind === "l" ? "Type the parent's name or phone" : "Type the tutor's name or phone";
+    const lb = el.closest(".exp-row") && el.closest(".exp-row").querySelector("label"); if (lb && kind === "l") lb.firstChild.textContent = "Which parent? "; const hint = el.parentNode.querySelector(".pol-hint"); if (hint) hint.textContent = "";
+    const b = document.createElement("div"); b.className = "lk-l"; b.hidden = true; el.after(b); const say = document.createElement("div"); say.className = "lk-ok"; b.after(say);
+    const pool = () => kind === "t" ? (crmData.tutors || []).filter(t => !isHiddenRecord(t)) : (crmData.leads || []).filter(l => !isHiddenRecord(l) && (currentUser.role === "director" || l.assignedStaff === currentUser.name));
+    const run = () => { const q = el.value.trim().toLowerCase(), qd = q.replace(/\D/g, ""); say.textContent = ""; if (q.length < 2) { b.hidden = true; return; }
+      const a = pool().filter(o => (String(o.name || "") + " " + String(o.id || "")).toLowerCase().includes(q) || (qd.length > 3 && String(o.phone || "").replace(/\D/g, "").includes(qd))).slice(0, 6);
+      b.hidden = !a.length; b.innerHTML = a.map(o => `<button type="button" data-id="${policyEsc_(o.id)}"><b>${policyEsc_(o.name || "-")}</b><small>${policyEsc_((kind === "t" ? [o.phone, o.area] : [o.specificClass || o.classExam, o.area, o.status]).filter(Boolean).join(" · "))}</small></button>`).join(""); };
+    el.addEventListener("input", run); if (kind === "l") el.addEventListener("change", () => setTimeout(() => { const v = el.value.trim(), q = v.toLowerCase(); if (!v || say.textContent || pool().some(o => String(o.id) === v)) return; const a = pool().filter(o => String(o.name || "").trim().toLowerCase() === q || cleanWaPhone(o.phone || "") === v.replace(/\D/g, "")); if (a.length === 1) { fill(el, a[0]); b.hidden = true; say.textContent = "✓ " + (a[0].name || ""); } }, 250)); b.addEventListener("click", e => { const x = e.target.closest("button"); if (!x) return; const o = pool().find(y => String(y.id) === x.dataset.id); if (!o) return; fill(el, o); b.hidden = true; say.textContent = "✓ " + (o.name || "") + (kind === "t" ? " · " + (o.phone || "") : " · " + [o.specificClass || o.classExam, o.area].filter(Boolean).join(" · ")); });
+  };
+  const L = (el, o) => { el.value = o.id; }, T = (p, i) => (el, o) => { el.value = o.name || ""; if ($(p)) $(p).value = cleanWaPhone(o.phone || ""); if ($(i)) $(i).value = o.id || ""; };
+  look("cashLead", "l", L); look("feeLead", "l", L); look("splLead", "l", L); look("mrName", "t", T("mrPhone", "mrTutorId")); look("cashTutorName", "t", T("cashTutorPhone", "cashTutorId"));
+  // plus / minus: two buttons instead of typing a minus sign
+  const am = $("adjAmount"); if (am && !am.dataset.pm) {
+    am.dataset.pm = "1"; am.placeholder = "e.g. 170"; const h = am.parentNode.querySelector(".pol-hint"); if (h) h.textContent = "";
+    const g = document.createElement("div"); g.className = "xp-ch"; g.style.marginBottom = "8px"; g.innerHTML = '<button type="button" data-s="">Give (+)</button><button type="button" data-s="-">Take away (−)</button>'; am.before(g);
+    let sg = am.value.trim().charAt(0) === "-" ? "-" : ""; const mk = () => [].forEach.call(g.children, b => b.classList.toggle("on", b.dataset.s === sg)), fix = () => { const n = am.value.replace(/[^\d.]/g, ""); am.value = n ? sg + n : ""; mk(); };
+    g.onclick = e => { const b = e.target.closest("button"); if (!b) return; sg = b.dataset.s; fix(); }; am.addEventListener("input", () => { if (am.value.trim().charAt(0) === "-") sg = "-"; fix(); }); mk();
+  }
+  const pr = $("cashPayer") && $("cashPayer").closest(".exp-row"); if (pr && $("cashParentBox") && !pr.parentNode.contains($("cashParentBox"))) { [$("cashTutorBox"), $("cashParentBox")].forEach(x => { x.classList.add("exp-full"); x.style.marginTop = "0"; pr.after(x); }); }
+  const fold = (first, ids) => { const f = $(first); if (!f) return; const form = f.closest(".exp-form"); if (!form || form.querySelector(":scope > .xp-more")) return; const d = document.createElement("details"); d.className = "xp-more exp-full"; d.innerHTML = "<summary>More (optional)</summary>"; ids.forEach(i => { const r = $(i) && $(i).closest(".exp-row"); if (r) d.append(r); }); form.append(d); };
+  fold("mrName", ["mrTutorId", "mrHeard", "mrNote"]); fold("cashAmount", ["cashNote"]); fold("feeAmount", ["feeNote"]); fold("cashTutorName", ["cashTutorId"]); fold("adjStaff", ["adjRule", "adjRelated", "adjGiveTo"]);
 }
 function policyEsc_(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 function policyGroupStatus_(g) {
@@ -4898,6 +5031,7 @@ window.addEventListener("popstate", ev => {
     if (moved) { window.__crmPopping = true; try { switchCrmTab(tab); } finally { window.__crmPopping = false; } }
     const want = (ev.state && ev.state.crmTools) || "", was = crmToolsNow_;
     crmToolsShow_(want);
+    if (tab === "policies" && window.policyTab_ === "money" && document.querySelector("#policyBox .pol-msub-b")) { const mp = (ev.state && ev.state.mPane) || (staffPolicyCache && staffPolicyCache.isDirector ? "sum" : "earn"), ev0 = (ev.state && ev.state.entV) || ""; policyEntV_ = mp === "ent" ? ev0 : ""; policyMoneyPane_(mp, true); }
     const cc = (ev.state && ev.state.ccOpen) || "", old = crmCardOpen_;
     if (cc !== old) {
       const el = old && !moved ? [].slice.call(document.querySelectorAll("#crmDashboard .card[data-cid]")).find(c => c.dataset.cid === old) : null, t0 = el ? el.getBoundingClientRect().top : 0;
@@ -4911,11 +5045,14 @@ window.addEventListener("popstate", ev => {
   } catch (e) { window.__crmPopping = false; }
 });
 function crmGo_(tab) {
+  policyEntV_ = ""; // a Money form left open does not come up again by itself
+  if (tab === "policies") policyEntApply_();
   switchCrmTab(tab);
   const q = document.getElementById("crmQnav");
   if (q) { const y = q.getBoundingClientRect().top + window.scrollY - 64; if (window.scrollY > y + 4 || window.scrollY < y - 400) window.scrollTo({ top: Math.max(0, y), behavior: "smooth" }); }
 }
 function crmEntry_(k) {
+  window.__mReplace = window.__crmTab !== "policies";
   const m = document.getElementById("crmEntMenu"); if (m) m.open = false;
   // 14 Dec 2026: Entries now live inside Money (the "🧾 Entries" part).
   try { sessionStorage.setItem("alennPolicyTab", "money"); sessionStorage.setItem("alennMoneyPane", "ent"); } catch (e) {}
@@ -5033,6 +5170,7 @@ function crmNewLeadsToday_() {
   try { resetLeadFilters(); const s0 = document.getElementById("leadStatusFilter"); if (s0) s0.value = ""; setLeadRange("1d"); } catch (e) {}
 }
 function crmMoneyCard_(pane, anchor) {
+  window.__mReplace = window.__crmTab !== "policies";
   try { sessionStorage.setItem("alennPolicyTab", "money"); sessionStorage.setItem("alennMoneyPane", pane); } catch (e) {}
   window.policyTab_ = "money";
   crmGo_("policies");
@@ -5060,6 +5198,8 @@ function crmGoPolicies_() {
   setTimeout(() => { try { if (document.querySelector("#policyBox .pol-tab[data-tab='rules']")) policyShowTab_("rules"); } catch (e) {} }, 120);
 }
 function crmGoMoney_() {
+  try { sessionStorage.removeItem("alennMoneyPane"); } catch (e) {} policyEntV_ = "";
+  if (staffPolicyCache && document.querySelector("#policyBox .pol-msub-b")) policyMoneyPane_(staffPolicyCache.isDirector ? "sum" : "earn", true);
   try { sessionStorage.setItem("alennPolicyTab", "money"); } catch (e) {}
   window.policyTab_ = "money";
   crmGo_("policies");
@@ -5226,6 +5366,16 @@ function crmAlertsSync_() {
   const qn = document.getElementById("crmQnavAlertN"); if (qn) { qn.textContent = fresh.length; qn.style.display = fresh.length ? "" : "none"; }
 }
 function crmTodayIso_() { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+// 23 Dec 2026 (Director asked): Money opens with three lines. The first says in words what the minus is made of. Same formula as the Net bureau balance card.
+function moneyNet_(sm) {
+  const c = Array.isArray(sm.contributors) ? sm.contributors : sm.director && sm.director.remaining ? [{ name: "Rahul Sir", remaining: sm.director.remaining }] : [];
+  const owe = c.filter(x => Number(x.remaining || 0) > 0), owed = owe.reduce((t, x) => t + Number(x.remaining), 0), fund = Math.round(Number(sm.expenseFundBalance || 0) + Number(sm.reserveBalance || 0));
+  const R = n => "₹" + Math.round(Math.abs(n)).toLocaleString("en-IN"), net = Math.round(fund - owed), why = [];
+  if (owed) why.push("To pay back: " + owe.map(x => x.name + " " + R(x.remaining)).join(", "));
+  if (fund < 0) why.push("Fund short: " + R(fund) + " (spent more than came in)"); else if (fund > 0 && owed) why.push("In the fund: " + R(fund));
+  return { net, owed, fund, text: (net < 0 ? "−" : "") + R(net), why: why.length ? why : [net > 0 ? "The bureau's own money" : "Nothing to pay back"] };
+}
+function moneyLine_(cls, label, subs, val, fn) { return `<button type="button" class="mny-l ${cls}" onclick="event.stopPropagation();${fn}"><span>${label}${subs.map(x => `<small>${esc(x)}</small>`).join("")}</span><b>${val}</b><i>›</i></button>`; }
 function crmMyBar_() {
   const box = document.getElementById("crmMyBar"); if (!box || !currentUser) return;
   const isDir = currentUser.role === "director", me = currentUser.name;
@@ -5236,8 +5386,10 @@ function crmMyBar_() {
   const mine = isDir ? leads : leads.filter(l => l.assignedStaff === me || l.leadBy === me);
   const newToday = mine.filter(l => String(l.createdAt || "").slice(0, 10) === today).length;
   const r = (typeof staffPolicyCache !== "undefined") ? staffPolicyCache : null;
-  let cards = "";
+  let cards = "", lines = "", more = "";
+  const newBox = `<div class="crm-mc today" role="button" tabindex="0" onclick="event.stopPropagation();crmNewLeadsToday_();" title="Open the new parent leads"><span>🆕 New leads today</span><b>${newToday}</b></div>`;
   if (r && r.status === "ok") {
+    const nt = r.summary ? moneyNet_(r.summary) : null, netLine = nt ? moneyLine_(nt.net < 0 ? "neg" : "pos", "⚖️ Bureau net", nt.why, nt.text, `crmMoneyCard_('${isDir ? "fund" : "bur"}','.pol-net')`) : "";
     if (isDir) {
       const sm = r.summary || {};
       const t = (r.team || []);
@@ -5247,21 +5399,25 @@ function crmMyBar_() {
       const todayIn = (r.parentPays || []).filter(x => x.date === today).reduce((a, x) => a + Number(x.amount || 0), 0)
         + (r.parentCash || []).filter(x => x.date === today && !x.cancelled && !x.pending && !x.rejected).reduce((a, x) => a + Number(x.amount || 0), 0)
         + (r.regs || []).filter(x => x.date === today && !x.pending && !x.cancelled).reduce((a, x) => a + Number(x.amount || 0), 0);
-      cards = `<div class="crm-mc today" role="button" tabindex="0" onclick="event.stopPropagation();crmMoneyCard_('sum','.pol-mtop');"><span>Today in</span><b>${R(todayIn)}</b></div><div class="crm-mc" role="button" tabindex="0" onclick="event.stopPropagation();crmMoneyCard_('sum','.pol-mtop');"><span>Collected this month</span><b>${R(sm.totalCollection)}</b></div><div class="crm-mc" role="button" tabindex="0" onclick="event.stopPropagation();crmMoneyCard_('team','#polTeamCard');"><span>Team earned (month)</span><b>${R(earnedM)}</b></div><div class="crm-mc" role="button" tabindex="0" onclick="event.stopPropagation();crmMoneyCard_('team','#polTeamCard');"><span>Coming (confirmed)</span><b>${R(coming)}</b></div><div class="crm-mc warn" role="button" tabindex="0" onclick="event.stopPropagation();crmMoneyCard_('team','#polTeamCard');"><span>Staff to be paid</span><b>${R(pend)}</b></div>`;
+      const mineM = Number((((t.find(x => x.name === "Rahul Sir") || {}).month) || {}).earnedDue || 0);
+      lines = netLine + moneyLine_("", "👥 Team earned this month", ["Coordinators only, without your share"], R(earnedM - mineM), "crmMoneyCard_('team','#polTeamCard')") + moneyLine_("", "👑 You earned this month", [], R(mineM), "crmMoneyCard_('team','#polTeamCard')");
+      cards = `<div class="crm-mc today" role="button" tabindex="0" onclick="event.stopPropagation();crmMoneyCard_('sum','.pol-fsum');"><span>Today in</span><b>${R(todayIn)}</b></div><div class="crm-mc" role="button" tabindex="0" onclick="event.stopPropagation();crmMoneyCard_('sum','.pol-fsum');"><span>Collected this month</span><b>${R(sm.totalCollection)}</b></div><div class="crm-mc" role="button" tabindex="0" onclick="event.stopPropagation();crmMoneyCard_('team','#polTeamCard');"><span>Coming (confirmed)</span><b>${R(coming)}</b></div><div class="crm-mc warn" role="button" tabindex="0" onclick="event.stopPropagation();crmMoneyCard_('team','#polTeamCard');"><span>Staff to be paid</span><b>${R(pend)}</b></div>`;
+      more = newBox + `<div class="crm-mc" role="button" tabindex="0" onclick="event.stopPropagation();crmMoneyCard_('team','#polTeamCard');"><span>Everybody earned (you + team)</span><b>${R(earnedM)}</b></div>`;
     } else {
       const m = r.me || {}, lg = r.myLedger || {};
       const lbl = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
       const todayEarned = (lg.lines || []).filter(x => String(x.when || "").indexOf(lbl) === 0 && !/cancel/i.test(x.status || "")).reduce((a, x) => a + Number(x.amount || 0), 0);
-      cards = `<div class="crm-mc today" role="button" tabindex="0" onclick="event.stopPropagation();crmMoneyCard_('earn','#polMyLedger');"><span>Earned today</span><b>${R(todayEarned)}</b></div><div class="crm-mc" role="button" tabindex="0" onclick="event.stopPropagation();crmMoneyCard_('earn','.pol-mhero');"><span>Earned this month</span><b>${R((m.month || {}).earnedDue)}</b></div><div class="crm-mc" role="button" tabindex="0" onclick="event.stopPropagation();crmMoneyCard_('earn','.pol-mhero');"><span>Coming (confirmed)</span><b>${R((m.all || {}).expected)}</b></div><div class="crm-mc ok" role="button" tabindex="0" onclick="event.stopPropagation();crmMoneyCard_('earn','#polMyLedger');"><span>Received</span><b>${R(lg.paid)}</b></div><div class="crm-mc warn" role="button" tabindex="0" onclick="event.stopPropagation();crmMoneyCard_('earn','.pol-mhero');"><span>Still to receive</span><b>${R(lg.pending)}</b></div>`;
+      lines = moneyLine_("", "💰 You earned this month", ["Received this month: " + R(lg.paidMonth)], R((m.month || {}).earnedDue), "crmMoneyCard_('earn','#polMyLedger')") + moneyLine_("", "⏳ Still to receive", ["All months"], R(Math.max(0, Number(lg.pending || 0))), "crmMoneyCard_('earn','#polMyLedger')") + netLine;
+      cards = `<div class="crm-mc today" role="button" tabindex="0" onclick="event.stopPropagation();crmMoneyCard_('earn','#polMyLedger');"><span>Earned today</span><b>${R(todayEarned)}</b></div><div class="crm-mc" role="button" tabindex="0" onclick="event.stopPropagation();crmMoneyCard_('earn','.pol-mhero');"><span>Coming (confirmed)</span><b>${R((m.all || {}).expected)}</b></div><div class="crm-mc ok" role="button" tabindex="0" onclick="event.stopPropagation();crmMoneyCard_('earn','#polMyLedger');"><span>Received (all time)</span><b>${R(lg.paid)}</b></div>` + newBox;
     }
   } else {
     cards = `<div class="crm-mc"><span>Money</span><b>Loading…</b></div>`;
     if (!window.__crmMoneyAsked && typeof loadStaffPolicies === "function") { window.__crmMoneyAsked = true; try { loadStaffPolicies(true); } catch (e) {} }
   }
-  box.innerHTML = `<div class="crm-links"><details class="crm-ent" id="crmEntMenu"><summary class="crm-lk ent">➕ Entry</summary><div class="crm-ent-menu"><button type="button" onclick="crmEntry_('reg')">🧾 Tutor ₹400 registration<small>cash / UPI</small></button><button type="button" onclick="crmEntry_('${isDir ? "cash" : "fee"}')">💵 Parent tuition fee<small>cash / UPI / bank</small></button></div></details>${code ? `<button type="button" class="crm-lk parent" onclick="policyCopyLink_(this,'https://mytuitiontutor.com/?ref=${code}#book-free-demo')">📋 Parent link</button><button type="button" class="crm-lk tutor" onclick="policyCopyLink_(this,'https://mytuitiontutor.com/?ref=${code}#tutor-registration')">📋 Tutor link</button>` : ""}</div>
+  box.innerHTML = `<div class="crm-links"><details class="crm-ent" id="crmEntMenu"><summary class="crm-lk ent">➕ Entry</summary><div class="crm-ent-menu">${isDir ? `<button type="button" onclick="document.getElementById('crmEntMenu').open=false;crmExpense_()">💸 Bureau expense<small>recharge, website…</small></button>` : ""}<button type="button" onclick="crmEntry_('reg')">🧾 Tutor ₹400 registration<small>cash / UPI</small></button><button type="button" onclick="crmEntry_('${isDir ? "cash" : "fee"}')">💵 Parent tuition fee<small>cash / UPI / bank</small></button></div></details>${code ? `<button type="button" class="crm-lk parent" onclick="policyCopyLink_(this,'https://mytuitiontutor.com/?ref=${code}#book-free-demo')">📋 Parent link</button><button type="button" class="crm-lk tutor" onclick="policyCopyLink_(this,'https://mytuitiontutor.com/?ref=${code}#tutor-registration')">📋 Tutor link</button>` : ""}</div>
 <div class="crm-money">
-<div class="crm-mc today" role="button" tabindex="0" onclick="event.stopPropagation();crmNewLeadsToday_();" title="Open the new parent leads"><span>🆕 New leads today</span><b>${newToday}</b></div>${cards}
-<div class="crm-mc-more" role="button" tabindex="0" onclick="crmGoMoney_();" title="Open the full money details">${isDir ? "Team money" : "My Money"} ›</div></div>`;
+${lines ? `<div class="mny">${lines}</div>` : ""}${cards}
+${more ? `<details class="mny-more"${window.__mnyMore ? " open" : ""} ontoggle="window.__mnyMore=this.open"><summary>More</summary><div>${more}</div></details>` : ""}</div>`;
 }
 /* 14 Dec 2026: Parents opens on "Active" (not confirmed, not closed). Confirmed, Closed and All are one tap away; the status buttons below work as before. */
 function leadIsActive_(l) { return !leadIsConfirmed(l) && (l.status || "New Lead") !== "Closed / Cancelled"; }
