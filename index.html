@@ -855,6 +855,9 @@ details.ab-sn-group>summary.ab-sn-h::after{content:"+";font-size:1.15rem;font-we
 details.ab-sn-group[open]>summary.ab-sn-h::after{content:"\2212"}
 details.ab-sn-group>.ab-sn-row{padding:0 0 12px}
 </style><!-- /ab:fold -->
+<style id="tp-avail-css">
+.tpv{margin:12px 0;padding:12px;border:1.5px solid #86efac;border-radius:14px;background:#f0fdf4}.tpv[hidden]{display:none}.tpv.full{border-color:#cbd5e1;background:#f8fafc}.tpv-q{font-size:14.5px;font-weight:700;color:#0f172a;margin-bottom:8px}.tpv-b{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tpv-b button{min-height:48px;padding:6px 8px;border:1.5px solid #cbd5e1;border-radius:12px;background:#fff;color:#334155;font-family:inherit;font-size:13.5px;font-weight:700;line-height:1.25;cursor:pointer}.tpv-b button.on{border-color:#15803d;background:#15803d;color:#fff}.tpv.full .tpv-b button.on{border-color:#475569;background:#475569}.tpv p{margin:8px 0 0;font-size:12.5px;line-height:1.45;color:#475569}
+</style>
 <style id="fc-contact-css">
 /* 12 Dec 2026: one clean Contact Us card in the footer; footer hidden inside the Staff CRM */
 footer .fc-contact{max-width:760px;margin:14px auto 8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:12px;text-align:left}
@@ -874,7 +877,7 @@ footer .fc-mrow .fc-txt small{font-size:10px;color:#94a3b8}
 footer .fc-mrow .fc-txt b{color:#93c5fd;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 footer .fc-contact .fc-row2{margin:10px 0 0}
 @media (max-width:560px){footer .fc-mails{grid-template-columns:1fr}}
-@media (max-width:360px){footer .fc-two{grid-template-columns:1fr}}
+@media (max-width:374px){footer .fc-two{gap:7px}footer .fc-two .fc-btn{padding:10px 7px;gap:6px}footer .fc-two .fc-btn .fc-ico{width:24px;height:24px;font-size:12px}footer .fc-two .fc-txt b{font-size:12px;white-space:nowrap;letter-spacing:-.3px}footer .fc-two .fc-txt em{font-size:10px;white-space:normal;line-height:1.2}}@media (max-width:339px){footer .fc-two .fc-btn .fc-ico{display:none}}
 body.crm-open footer{display:none!important}
 </style>
 <style id="crm-ux-12dec">
@@ -2874,6 +2877,7 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
           <button type="button" class="btn btn-outline btn-sm" onclick="tpLogout()">🔄 Switch / Close Profile</button>
         </div>
 
+        <div id="tpAvailBox" class="tpv" hidden></div>
         <div id="tpStatusBadges" style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;"></div>
         <div id="tpCurrentSummary" class="tp-readonly-grid"></div>
 
@@ -5213,6 +5217,7 @@ document.getElementById("tpCurrentSummary").innerHTML = `
     <div><b>📚 Subjects:</b><br>${esc(t.subjects || "Not Set")}</div>
     <div><b>🏍️ Conveyance:</b><br>${esc(t.vehicle || "Not Set")}</div>
   `;
+try { renderTutorAvail_(t, isLocked); } catch (e) {}
 renderSelfStrikeTracker(t);
 renderSelfAssignedTuitions();
 try { renderTutorStrength(t, { paid, verified, vm, isLocked }); } catch (e) { /* never block the portal */ }
@@ -5256,6 +5261,22 @@ setSelectValueWithFallback("tpVehicle", t.vehicle || "Yes, I have a Two-Wheeler"
 document.getElementById("tpExp").value = t.experience || "";
 document.getElementById("tpQual").value = t.qualification || "";
 document.getElementById("tpUpdateNote").value = "";
+}
+function renderTutorAvail_(t, locked) {
+  const box = document.getElementById("tpAvailBox"); if (!box) return; box.hidden = !!locked; if (locked) return;
+  const full = /^full/i.test(String(t.availability || "").trim()), d = String(t.availability || "").match(/\((\d{4})-(\d{2})-(\d{2})/);
+  box.className = "tpv" + (full ? " full" : "");
+  box.innerHTML = `<div class="tpv-q">Can you take a new tuition now?</div><div class="tpv-b"><button type="button" class="${full ? "" : "on"}" aria-pressed="${!full}" onclick="setTutorAvail_(false)">Available for new tuition</button><button type="button" class="${full ? "on" : ""}" aria-pressed="${full}" onclick="setTutorAvail_(true)">Full right now</button></div><p>${full ? `You will not get new tuition messages${d ? ` (since ${d[3]}-${d[2]}-${d[1]})` : ""}. Tap "Available" when you have time again.` : "We send you tuitions near your area. If your time is full, tap \"Full right now\"."}</p>`;
+}
+let tpAvailBusy_ = false;
+async function setTutorAvail_(full) {
+  const t = activeSelfTutor; if (!t || tpAvailBusy_ || /^full/i.test(String(t.availability || "").trim()) === full) return;
+  const was = t.availability || "", day = new Date(Date.now() + 5.5 * 3600 * 1000).toISOString().slice(0, 10);
+  tpAvailBusy_ = true; t.availability = (full ? "Full" : "Available") + " (" + day + ", by tutor)"; renderTutorAvail_(t); toast("⏳ Saving…");
+  let r = null; try { r = await postToBackend({ action: "setTutorAvailability", data: { full: full } }); } catch (e) {} tpAvailBusy_ = false;
+  if (r && r.status === "ok") { if (r.availability) t.availability = r.availability; toast(full ? "✅ Saved. No new tuition messages for now." : "✅ Saved. You are available for new tuitions."); return; }
+  if (r && r.status === "offline_queued") { toast("⏳ No internet. It will be saved when you are online."); return; }
+  t.availability = was; if (activeSelfTutor === t) renderTutorAvail_(t); toast("⚠ " + ((r && r.message) || "Could not save. Please try again."));
 }
 function openSelfDocEmail() {
 if (!activeSelfTutor) return;
