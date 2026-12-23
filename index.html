@@ -2400,7 +2400,7 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
           </select>
         </div>
         <div class="field">
-          <label for="inqBudget">Fee Preference <span class="fm-opt">(optional — monthly / per-class)</span></label>
+          <label for="inqBudget">Your budget for the tutor <span class="fm-opt">(one amount, or discuss on call)</span></label>
           <select id="inqBudget" class="input" aria-label="Budget Preference">
             <option>Discuss on Call</option>
             <optgroup label="📅 Monthly Tuition Budget (Class-Wise)">
@@ -7688,7 +7688,7 @@ if(tt){var chk=function(){var end=document.documentElement.scrollHeight-(window.
     else if(/Class 6/i.test(v)) t="₹3,000 – ₹5,000 / month";
     else if(/Class 1 to 5|Pre-Primary/i.test(v)) t="₹2,000 – ₹3,500 / month";
     h.style.display=t?"block":"none";
-    h.textContent=t?("Usual range for this class: "+t+". Choose any option below, or Discuss on Call."):"";
+    h.textContent=t?("Usual range for this class: "+t+". Write one amount below, or tap Discuss on call."):"";
   }
   function init(){
     pills(); subj(); perClass();
@@ -8075,6 +8075,19 @@ function payChooser_() {
 [data-sf] .sf-unit{display:inline-flex;margin-left:8px;border:1px solid #6ee7b7;border-radius:999px;overflow:hidden;vertical-align:middle}
 [data-sf] .sf-unit button{border:0;background:#fff;color:#047857;font:700 11.5px inherit;font-family:inherit;padding:3px 9px;cursor:pointer}
 [data-sf] .sf-unit button.on{background:#047857;color:#fff}
+[data-sf] .sf-bud{display:grid;gap:9px;margin:4px 0 2px;padding:12px;border:1px solid #cfe0d8;border-radius:14px;background:#f7fbf9}
+[data-sf] .sf-bud-ref{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:13px;line-height:1.45;color:#14532d}[data-sf] .sf-bud-ref small{color:#475569}[data-sf] .sf-bud-ref .sf-unit{margin-left:0}
+[data-sf] .sf-bud-ref .sf-unit button{min-height:32px;padding:4px 12px;font-size:12.5px}
+[data-sf] .sf-bud-in{display:flex;align-items:center;gap:8px;min-height:52px;padding:0 14px;border:1.5px solid #94a3b8;border-radius:12px;background:#fff}
+[data-sf] .sf-bud-in:focus-within{border-color:#1d4ed8;box-shadow:0 0 0 3px rgba(29,78,216,.15)}
+[data-sf] .sf-bud-in>span{font-size:20px;font-weight:700;color:#0f172a}[data-sf] .sf-bud-in>em{font-style:normal;font-size:13px;font-weight:600;color:#475569;white-space:nowrap}
+[data-sf] .sf-bud-in input{flex:1;min-width:0;width:100%;height:48px;margin:0;padding:0!important;border:0!important;outline:0!important;box-shadow:none!important;background:none!important;font-family:inherit;font-weight:700;font-size:19px;color:#0f172a}
+[data-sf] .sf-bud-in input::placeholder{font-size:15px;font-weight:500;color:#64748b}
+[data-sf] .sf-bud-sug{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}[data-sf] .sf-bud-sug:empty{display:none}
+[data-sf] .sf-bud-sug button,[data-sf] .sf-bud-call{min-height:44px;padding:0 6px;border:1px solid #cbd5e1;border-radius:11px;background:#fff;color:#0f172a;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer}
+[data-sf] .sf-bud-sug button.on,[data-sf] .sf-bud-call.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+@media(max-width:370px){[data-sf] .sf-bud-sug{grid-template-columns:1fr 1fr}}
+[data-sf] .sf-bud-hint{font-size:12.5px;line-height:1.45;color:#475569}
 [data-sf] .sf-linkbtn{border:0;background:none;color:#1d4ed8;font:600 12px inherit;font-family:inherit;text-decoration:underline;cursor:pointer;padding:2px 0}
 [data-sf] .sf-badges{display:flex;flex-wrap:wrap;gap:6px}
 [data-sf] .sf-badges span{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;color:#047857}
@@ -8281,52 +8294,60 @@ function payChooser_() {
     function modeName() { var t = String((($("mode") || {}).value) || ""); return /group/i.test(t) ? "Small Group" : /hybrid/i.test(t) ? "Hybrid" : /online/i.test(t) ? "Online" : "Home"; }
     function setBudget(want) {
       var b = $("budget"); if (!b) return;
-      [].filter.call(b.options, function (o) { return /^≈ /.test(o.value) && o.value !== want; }).forEach(function (o) { o.parentNode.removeChild(o); });
+      [].filter.call(b.options, function (o) { return (/^≈ /.test(o.value) || o.getAttribute("data-sf-own")) && o.value !== want; }).forEach(function (o) { o.parentNode.removeChild(o); });
       var has = [].some.call(b.options, function (o) { return o.value === want; });
-      if (!has) { var o = document.createElement("option"); o.textContent = want; b.appendChild(o); }
+      if (!has) { var o = document.createElement("option"); o.textContent = want; o.setAttribute("data-sf-own", "1"); b.appendChild(o); }
       if (b.value !== want) b.value = want;
       b.setAttribute("data-sf-shown", b.value);
     }
-    // One short fee line for the chosen class only (monthly, or per class), worked out from Class + Mode + Days + Hours.
+    // 23 Dec 2026: the parent writes ONE amount (or taps a suggestion, or "Discuss on call"). The usual fee is shown only as a guide.
+    // Before this, the usual range (e.g. ₹2,800 – ₹4,900) was sent by itself, even when the parent had not chosen anything.
+    function rupee(x) { return "₹" + Number(x).toLocaleString("en-IN"); }
+    function feeRef() {
+      var g0 = g1(), gk = (g0 === "c1112" && st.stream) ? st.stream : g0, mk = MONOF[gk];
+      if (!mk) return null;
+      var unit = (st.feeUnit === "class" && RATE[gk]) ? "class" : "month", d = parseInt(st.days, 10) || 0, hf = HF[st.hours] || 1, mf = modeFactor(), hrs = st.hours || "1 hour";
+      var r100 = function (x) { return Math.round(x / 100) * 100; }, k = unit === "month" ? (d ? Math.min(d, 5) / 5 : 1) * hf * mf : hf * mf, src = unit === "month" ? MON[mk] : RATE[gk];
+      return { unit: unit, per: !!RATE[gk], lo: r100(src[0] * k), hi: r100(src[1] * k),
+        plan: unit === "month" ? (d ? d + " days a week" : "5–6 days a week") + ", " + hrs + " a day" + (mf < 1 ? ", " + modeName() : "") : hrs + " class" + (mf < 1 ? ", " + modeName() : "") };
+    }
     function renderFeeLine() {
       var b = $("budget"); if (!b) return;
       var box = el("fees");
-      if (!box) { box = document.createElement("div"); box.id = P + "fees"; box.className = "sf-fees sf-feeline-box"; b.parentNode.insertBefore(box, b); b.style.display = "none"; }
-      var g0 = g1(), gk = (g0 === "c1112" && st.stream) ? st.stream : g0, mk = MONOF[gk];
-      if (!mk) {
-        setBudget("Discuss on Call");
-        box.innerHTML = '<span class="sf-lbl">' + (g0 ? "Fee for this will be explained by our coordinator on the call." : "Choose the class above to see the usual fee.") + "</span>";
-        return;
+      if (!box) {
+        box = document.createElement("div"); box.id = P + "fees"; box.className = "sf-bud";
+        box.innerHTML = '<div class="sf-bud-ref" id="' + P + 'ref"></div>' +
+          '<div class="sf-bud-in"><span aria-hidden="true">₹</span><input type="text" inputmode="numeric" autocomplete="off" maxlength="8" id="' + P + 'amt" placeholder="e.g. 3,000" aria-label="Your budget in rupees"><em id="' + P + 'per">per month</em></div>' +
+          '<div class="sf-bud-sug" id="' + P + 'sug"></div>' +
+          '<button type="button" class="sf-bud-call" id="' + P + 'call" data-sfa="fee" data-v="Discuss on Call">💬 Discuss on call</button>' +
+          '<small class="sf-bud-hint" id="' + P + 'fhint" role="status"></small>';
+        b.parentNode.insertBefore(box, b); b.style.display = "none";
+        var lb = form.querySelector('label[for="' + b.id + '"]'); if (lb) lb.setAttribute("for", P + "amt");
+        var inp = el("amt");
+        inp.addEventListener("input", function () { st.amt = Number(inp.value.replace(/[^\d]/g, "").slice(0, 6)) || 0; if (st.amt) st.feeCall = false; renderFeeLine(); });
+        inp.addEventListener("blur", function () { inp.value = st.amt ? Number(st.amt).toLocaleString("en-IN") : ""; });
       }
-      var unit = (st.feeUnit === "class" && RATE[gk]) ? "class" : "month";
-      var d = parseInt(st.days, 10) || 0, hf = HF[st.hours] || 1, mf = modeFactor();
-      var r100 = function (x) { return Math.round(x / 100) * 100; };
-      var f = function (x) { return "₹" + x.toLocaleString("en-IN"); };
-      var lo, hi, line, want;
-      var hrs = st.hours || "1 hour";
-      if (unit === "month") {
-        var df = d ? Math.min(d, 5) / 5 : 1;
-        lo = r100(MON[mk][0] * df * hf * mf); hi = r100(MON[mk][1] * df * hf * mf);
-        var plan = (d ? d + " days a week" : "5–6 days a week") + ", " + hrs + " a day" + (mf < 1 ? ", " + modeName() : "");
-        line = f(lo) + " – " + f(hi) + " / month";
-        var plain = (mf === 1 && !d && hf === 1);
-        var fk = { pre: "pre", c15: "c15", c68: "c68", c910: "c910", c1112: "c1112", neet: "nj", jee: "nj", crash: "nj" }[gk === "pcm" || gk === "pcb" || gk === "com" || gk === "arts" ? "c1112" : gk];
-        want = (plain && fk && F[fk]) ? F[fk] : "≈ " + line + " (" + plan.replace(/ a week/, "/week").replace(/ a day/, "") + ")";
-        line = '<b>' + line + '</b> <small>(for ' + E(plan) + ")</small>";
-      } else {
-        lo = r100(RATE[gk][0] * hf * mf); hi = r100(RATE[gk][1] * hf * mf);
-        var plan2 = hrs + " class" + (mf < 1 ? ", " + modeName() : "");
-        line = f(lo) + " – " + f(hi) + " / class";
-        want = "≈ " + line + " (" + plan2 + ")";
-        line = '<b>' + line + '</b> <small>(for ' + E(plan2) + ")</small>";
+      var r = feeRef(), unit = r ? r.unit : "month", a = Number(st.amt) || 0, min = unit === "class" ? 50 : 300, okAmt = a >= min && a <= 200000;
+      setBudget(!st.feeCall && okAmt ? rupee(a) + (unit === "class" ? " / class" : " / month") : "Discuss on Call");
+      var h = r ? '<span>Usual fee for this class: <b>' + rupee(r.lo) + " – " + rupee(r.hi) + " / " + r.unit + "</b> <small>(" + E(r.plan) + ")</small></span>" +
+          (r.per ? '<span class="sf-unit"><button type="button" class="' + (unit === "month" ? "on" : "") + '" data-sfa="feeunit" data-v="month">Monthly</button><button type="button" class="' + (unit === "class" ? "on" : "") + '" data-sfa="feeunit" data-v="class">Per class</button></span>' : "")
+        : "<span>" + (g1() ? "The fee for this is decided with our coordinator. You can still write your budget." : "Choose the class above to see the usual fee.") + "</span>";
+      if (el("ref").getAttribute("data-h") !== h) { el("ref").setAttribute("data-h", h); el("ref").innerHTML = h; }
+      var sug = "";
+      if (r) {
+        var step = r.hi >= 1500 ? 100 : 50, rd = function (x) { return Math.round(x / step) * step; }, list = [r.lo, rd(r.lo + (r.hi - r.lo) / 3), rd(r.lo + (r.hi - r.lo) * 2 / 3), r.hi].filter(function (x, i, z) { return z.indexOf(x) === i; });
+        sug = list.map(function (x) { return '<button type="button" class="' + (!st.feeCall && a === x ? "on" : "") + '" aria-pressed="' + (!st.feeCall && a === x) + '" data-sfa="amt" data-v="' + x + '">' + rupee(x) + "</button>"; }).join("");
       }
-      if (st.feeCall) want = "Discuss on Call";
-      setBudget(want);
-      box.innerHTML = st.feeCall
-        ? '<div class="sf-feeline">💬 Fee: you will discuss it with our coordinator on the call. <button type="button" class="sf-linkbtn" data-sfa="fee" data-v="Show">Show the usual fee</button></div>'
-        : '<div class="sf-feeline">💰 <b>Usual fee:</b> ' + line +
-          (RATE[gk] ? '<span class="sf-unit"><button type="button" class="' + (unit === "month" ? "on" : "") + '" data-sfa="feeunit" data-v="month">Monthly</button><button type="button" class="' + (unit === "class" ? "on" : "") + '" data-sfa="feeunit" data-v="class">Per class</button></span>' : "") +
-          '<small class="sf-feenote">The final fee is fixed after talking with you.</small> <button type="button" class="sf-linkbtn" data-sfa="fee" data-v="Discuss on Call">I will discuss on call</button></div>';
+      if (el("sug").getAttribute("data-h") !== sug) { el("sug").setAttribute("data-h", sug); el("sug").innerHTML = sug; }
+      el("per").textContent = unit === "class" ? "per class" : "per month";
+      el("call").className = "sf-bud-call" + (st.feeCall ? " on" : ""); el("call").setAttribute("aria-pressed", !!st.feeCall);
+      var ip = el("amt"); if (document.activeElement !== ip) ip.value = !st.feeCall && a ? a.toLocaleString("en-IN") : "";
+      var hint = st.feeCall ? "No problem. Our coordinator will discuss the fee with you on the call."
+        : a && !okAmt ? "Please check the amount."
+        : a && r && a < r.lo * 0.75 ? "Noted. This is below the usual fee, so finding the right teacher may take a little longer. Our coordinator will help you."
+        : a ? "Good. The teacher will see this one amount. The final fee is fixed after talking with you."
+        : "Write the amount you can comfortably pay, or tap Discuss on call.";
+      if (el("fhint").textContent !== hint) el("fhint").textContent = hint;
     }
     function renderFeeChips() {
       var b = $("budget"); if (!b || !cfg.feeChips) return;
@@ -8433,6 +8454,7 @@ function payChooser_() {
       var t = [st.hours ? st.hours + " / day" : "", st.start ? "start ~" + st.start : "", st.days].filter(Boolean).join(" · ");
       if (t) p.push("Class time: " + t);
       var es = estimate(); if (es && !$("budget")) p.push("Fee estimate shown: " + es.text.replace(/^≈ /, ""));
+      if (cfg.feeLine) { var fr = feeRef(); if (fr) p.push("Usual fee shown: " + rupee(fr.lo) + " – " + rupee(fr.hi) + " / " + fr.unit); if (st.amt && $("budget") && $("budget").value === "Discuss on Call" && !st.feeCall) p.push("Budget written: " + st.amt); }
       return p.join(" | ");
     }
     form.alennSmartExtras = extras;
@@ -8533,8 +8555,9 @@ function payChooser_() {
       else if (a === "k2cls") { if (st.k2cls !== v) { st.k2cls = v; el("k2subj").value = ""; } renderKid2(); }
       else if (a === "s2") { toggleIn(el("k2subj"), v); renderKid2(); }
       else if (a === "k2how") { st.k2how = st.k2how === v ? "" : v; renderKid2(); }
-      else if (a === "feeunit") { st.feeUnit = v; renderFeeLine(); }
-      else if (a === "fee" && cfg.feeLine) { st.feeCall = (v === "Discuss on Call"); renderFeeLine(); }
+      else if (a === "feeunit") { if ((st.feeUnit || "month") !== v) st.amt = 0; st.feeUnit = v; renderFeeLine(); }
+      else if (a === "fee" && cfg.feeLine) { st.feeCall = !st.feeCall; if (st.feeCall) st.amt = 0; renderFeeLine(); }
+      else if (a === "amt") { st.amt = Number(v); st.feeCall = false; renderFeeLine(); }
       else if (a === "fee") { var bs = $("budget"); if (bs) { bs.value = v; try { bs.dispatchEvent(new Event("change", { bubbles: true })); } catch (x) {} renderFeeChips(); } }
       else if (a === "hours" || a === "start" || a === "days") { st[a] = st[a] === v ? "" : v; renderTime(); renderEstimate(); }
       else if (a === "goal") { var gi = st.goals.indexOf(v); if (gi > -1) st.goals.splice(gi, 1); else st.goals.push(v); renderGoals(); }
@@ -8570,7 +8593,7 @@ function payChooser_() {
     var nmI = $("name"); if (nmI) nmI.addEventListener("change", function () { autoKid2("name"); });
     var k2 = el("k2subj"); if (k2) k2.addEventListener("input", function () { if (st.k2cls) el("k2chips").innerHTML = chipsHtml(SUBJ[groupOfExact(st.k2cls)] || [], k2.value, "s2"); });
     var si = $("subj"); if (si && cfg.subjChips) si.addEventListener("input", function () { renderSubjects(); });
-    form.addEventListener("reset", function () { setTimeout(function () { st = { stream: "", kid2: false, k2cls: "", k2how: "", hours: "", start: "", days: "", goals: [], feeUnit: "month", feeCall: false }; if (el("k2subj")) el("k2subj").value = ""; renderAll(); }, 0); });
+    form.addEventListener("reset", function () { setTimeout(function () { st = { stream: "", kid2: false, k2cls: "", k2how: "", hours: "", start: "", days: "", goals: [], feeUnit: "month", feeCall: false, amt: 0 }; if (el("k2subj")) el("k2subj").value = ""; renderAll(); }, 0); });
     var lastSig = null;
     setInterval(function () {
       var sig = (($("cls") || {}).value || "") + "|" + (($("exact") || {}).value || "") + "|" + (($("timing") || {}).value || "");

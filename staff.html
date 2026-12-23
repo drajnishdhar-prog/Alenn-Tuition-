@@ -205,113 +205,115 @@ footer a{color: #93c5fd;font-weight: 600}
 .exp-save{width:100%;margin-top:10px;padding:12px;font-size:14.5px}
 @media (max-width:480px){.exp-form{grid-template-columns:1fr;padding:10px}}
 /* 11 Dec 2026: staff policies page layout: tabs, readable rules, nothing spills over on phones */
-#policyBox{overflow-wrap:anywhere}
-#policyBox .card{padding:16px}
-#policyBox h3{line-height:1.35}
+:is(#policyBox,.polx){overflow-wrap:anywhere}
+:is(#policyBox,.polx) .card{padding:16px}
+:is(#policyBox,.polx) h3{line-height:1.35}
 #policyBox .pol-tabs{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 0 10px;margin-bottom:4px}
 #policyBox .pol-tabs::-webkit-scrollbar{display:none}
 #policyBox .pol-tab{flex:0 0 auto;border:1.5px solid #cbd5e1;background:#fff;color:#334155;border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
 #policyBox .pol-tab.on{background:#1e40af;border-color:#1e40af;color:#fff}
-#policyBox .pol-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ef4444;margin-left:4px;vertical-align:middle}
-#policyBox .pol-sec[hidden]{display:none}
-#policyBox .pol-group{margin-bottom:14px}
-#policyBox .pol-rules{list-style:none;margin:0;padding:0;font-size:13.5px;line-height:1.6}
-#policyBox .pol-rule{background:#fff;border:1px solid #e2e8f0;border-left:4px solid #22c55e;border-radius:10px;padding:10px 12px;margin:0 0 8px}
-#policyBox .pol-rule.pol-discuss{border-left-color:#f59e0b;background:#fffdf5}
-#policyBox .pol-rule .btn{margin-top:6px}
+:is(#policyBox,.polx) .pol-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ef4444;margin-left:4px;vertical-align:middle}
+:is(#policyBox,.polx) .pol-sec[hidden]{display:none}
+:is(#policyBox,.polx) .pol-group{margin-bottom:14px}
+:is(#policyBox,.polx) .pol-rules{list-style:none;margin:0;padding:0;font-size:13.5px;line-height:1.6}
+:is(#policyBox,.polx) .pol-rule{background:#fff;border:1px solid #e2e8f0;border-left:4px solid #22c55e;border-radius:10px;padding:10px 12px;margin:0 0 8px}
+:is(#policyBox,.polx) .pol-rule.pol-discuss{border-left-color:#f59e0b;background:#fffdf5}
+:is(#policyBox,.polx) .pol-rule .btn{margin-top:6px}
 /* 12 Dec 2026: clearer rule cards (Rahul's picks 1, 2, 4, 5) */
-#policyBox .pol-set{border:1px solid #e2e8f0;border-radius:14px;padding:12px 13px;margin:0 0 10px;background:linear-gradient(180deg,#ffffff,#f8fafc);box-shadow:0 1px 3px rgba(15,23,42,.06)}
-#policyBox .pol-set-tip{font-size:12px;color:var(--muted);flex:1 1 180px}
-#policyBox .pol-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:8px 16px;border-radius:12px;font-size:13.5px;font-weight:700;cursor:pointer;border:1px solid transparent;transition:transform .08s,box-shadow .15s,background .15s}
-#policyBox .pol-btn:active{transform:scale(.97)}
-#policyBox .pol-btn.primary{background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;box-shadow:0 3px 10px rgba(29,78,216,.28)}
-#policyBox .pol-btn.soft{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8}
-#policyBox .pol-btn.violet{background:linear-gradient(135deg,#7c3aed,#6d28d9);color:#fff;box-shadow:0 3px 10px rgba(109,40,217,.25)}
-#policyBox .pol-lgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
-#policyBox .pol-lcard{border:1px solid #e2e8f0;border-radius:14px;padding:12px;background:linear-gradient(180deg,#ffffff,#f8fafc);box-shadow:0 1px 3px rgba(15,23,42,.06)}
-#policyBox .pol-lhead{display:flex;align-items:center;gap:9px;margin-bottom:8px;font-size:14.5px;color:var(--navy)}
-#policyBox .pol-avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#1d4ed8,#0b1530);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
-#policyBox .pol-lrow{border-top:1px dashed #e2e8f0;padding-top:8px;margin-top:8px}
-#policyBox .pol-lhead+.pol-lrow{border-top:0;margin-top:0;padding-top:0}
-#policyBox .pol-lmeta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;margin-bottom:5px}
-#policyBox .pol-lmeta small{font-size:11.5px;color:var(--muted)}
-#policyBox .pol-ltag{font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px}
-#policyBox .pol-ltag.parent{background:#dbeafe;color:#1e40af}
-#policyBox .pol-ltag.tutor{background:#dcfce7;color:#166534}
-#policyBox .pol-lurl{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;color:#334155;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:6px 8px;word-break:break-all;margin-bottom:7px}
-#policyBox .pol-copy{width:100%;min-height:40px;border:0;border-radius:10px;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;font-size:13.5px;font-weight:700;cursor:pointer;box-shadow:0 3px 10px rgba(29,78,216,.25);transition:transform .08s,background .2s}
-#policyBox .pol-copy:active{transform:scale(.98)}
-#policyBox .pol-copy.done{background:linear-gradient(135deg,#16a34a,#15803d);box-shadow:0 3px 10px rgba(22,163,74,.25)}
-#policyBox .pol-set-top{display:flex;align-items:flex-start;gap:10px}
-#policyBox .pol-set-txt{flex:1;min-width:0}
-#policyBox .pol-set-name{font-weight:700;color:var(--navy);font-size:14px;line-height:1.35}
-#policyBox .pol-set-help{font-size:12.5px;color:#475569;line-height:1.5;margin-top:3px}
-#policyBox .pol-set-hist{font-size:11.5px;color:var(--muted);margin-top:6px}
-#policyBox .pol-set-note{font-size:13px;color:#166534;background:#f0fdf4;border-radius:8px;padding:6px 9px;margin-top:7px}
-#policyBox .pol-set-act{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;margin-top:9px}
-#policyBox .pol-set-f{display:flex;flex-direction:column;gap:3px;font-size:11.5px;color:var(--muted);font-weight:600;flex:1 1 150px;max-width:240px}
-#policyBox .pol-set-f .input{width:100%}
-#policyBox .pol-set-foot{font-size:12px;color:#475569;background:#f8fafc;border-radius:8px;padding:7px 9px;margin-top:2px}
-#policyBox .pol-state{flex:0 0 auto;font-size:12px;font-weight:800;border-radius:999px;padding:4px 10px;white-space:nowrap}
-#policyBox .pol-state.on{background:#dcfce7;color:#166534}
-#policyBox .pol-state.off{background:#f1f5f9;color:#475569}
-#policyBox .pol-state.val{background:#eff6ff;color:#1e3a8a}
-#policyBox .pol-state.dec{background:#dcfce7;color:#166534}
-#policyBox .pol-state.test{background:#ede9fe;color:#5b21b6}
-#policyBox .pol-switch{flex:0 0 auto;position:relative;display:inline-flex;align-items:center;width:74px;height:32px;border-radius:999px;border:0;background:#cbd5e1;cursor:pointer;padding:0;transition:background .2s}
-#policyBox .pol-switch.on{background:#16a34a}
-#policyBox .pol-knob{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .2s}
-#policyBox .pol-switch.on .pol-knob{left:45px}
-#policyBox .pol-switch-t{position:absolute;right:11px;font-size:12px;font-weight:800;color:#334155}
-#policyBox .pol-switch.on .pol-switch-t{right:auto;left:11px;color:#fff}
-#policyBox .pol-mtop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 12px}
-#policyBox .pol-mtop.three{grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0}
-#policyBox .pol-mbox{border-radius:14px;padding:12px 14px;color:#fff;box-shadow:0 6px 16px rgba(11,21,48,.14);display:flex;flex-direction:column;gap:3px;min-width:0}
-#policyBox .pol-mbox span{font-size:12px;font-weight:600;opacity:.95}
-#policyBox .pol-mbox b{font-size:21px;font-weight:800;letter-spacing:-.3px;line-height:1.2;word-break:break-word}
-#policyBox .pol-mbox b.neg{color:#fecaca}
-#policyBox .pol-mbox small{font-size:11px;opacity:.85}
-#policyBox .pol-mbox.c1{background:linear-gradient(135deg,#0b1530,#1d4ed8)}
-#policyBox .pol-mbox.c2{background:linear-gradient(135deg,#0f766e,#14b8a6)}
-#policyBox .pol-mbox.c3{background:linear-gradient(135deg,#5b21b6,#8b5cf6)}
-#policyBox .pol-mbox.c4{background:linear-gradient(135deg,#b45309,#f59e0b)}
-#policyBox .pol-mhero{border:0;background:linear-gradient(180deg,#eef2ff,#fff);box-shadow:0 6px 20px rgba(11,21,48,.08)}
-#policyBox .pol-mcard{border:1px solid #e2e8f0;box-shadow:0 4px 14px rgba(11,21,48,.06)}
-#policyBox .pol-pwarn{margin-top:8px;font-size:11.5px;color:#b45309;background:#fff7ed;border-radius:8px;padding:6px 8px}
-#policyBox .pol-bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
-#policyBox .pol-bcard{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 10px;background:#fff;border:1px solid #fde68a;border-radius:12px;padding:10px 12px}
-#policyBox .pol-bcard.you{border:2px solid #f59e0b;background:#fef3c7}
-#policyBox .pol-brank{font-weight:800;font-size:15px;white-space:nowrap}
-#policyBox .pol-bname{font-weight:700;font-size:13.5px;min-width:0}
-#policyBox .pol-bbig{text-align:center;line-height:1}
-#policyBox .pol-bbig b{font-size:20px;color:#92400e;display:block}
-#policyBox .pol-bbig small{font-size:10px;color:var(--muted)}
-#policyBox .pol-bchips{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px}
-#policyBox .pol-bchips span{font-size:11px;background:#fffbeb;border:1px solid #fde68a;border-radius:999px;padding:2px 8px;color:#78350f}
-#policyBox .pol-xlist{display:flex;flex-direction:column;gap:6px;margin-top:4px}
-#policyBox .pol-xrow{display:flex;gap:10px;justify-content:space-between;align-items:center;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:8px 10px}
-#policyBox .pol-xmain{min-width:0;font-size:13px}
-#policyBox .pol-xmain small{display:block;font-size:11.5px;color:var(--muted)}
-#policyBox .pol-xamt{text-align:right;font-weight:800;font-size:14px;display:flex;flex-direction:column;align-items:flex-end;gap:4px;white-space:nowrap}
-#policyBox .pol-xnob{font-size:11px;color:#b45309;font-weight:600}
-#policyBox .pol-mexp{background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:10px 12px;margin:6px 0 10px;font-size:12.5px;color:#1e3a8a}
-#policyBox .pol-mexp-t{font-weight:800;margin-bottom:4px}
-#policyBox .pol-mexp ul{margin:0 0 0 18px;line-height:1.6}
-#policyBox .pol-mrow{display:flex;flex-wrap:wrap;gap:8px}
-#policyBox .pol-mchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-#policyBox .pol-mchip{border:1px solid #86efac;background:#f0fdf4;color:#166534;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit}
-#policyBox .pol-mchip span{font-weight:600;color:#15803d;margin-left:4px;opacity:.85}
-#policyBox .pol-egrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-#policyBox .pol-ebtn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 8px;border:1.5px solid #c7d2fe;border-radius:14px;background:#fff;cursor:pointer;font-family:inherit;color:#0b1530;transition:background .15s,border-color .15s}
-#policyBox .pol-ebtn:hover{background:#f8fafc}
-#policyBox .pol-ebtn .pol-eic{font-size:24px;line-height:1.2}
-#policyBox .pol-ebtn b{font-size:13.5px}
-#policyBox .pol-ebtn small{font-size:11.5px;color:var(--muted)}
-#policyBox .pol-ebtn.on{border-color:var(--primary);background:#eff6ff;box-shadow:0 0 0 3px rgba(29,78,216,.15)}
-#policyBox .pol-req{color:#dc2626;font-weight:800}
-#policyBox .pol-hint{display:block;font-size:11px;color:var(--muted);margin-top:3px;font-weight:400}
-#policyBox .pol-reqnote{font-size:11.5px;color:var(--muted);margin:8px 0 0}
-@media (max-width:640px){#policyBox .pol-mtop{grid-template-columns:repeat(2,minmax(0,1fr))}#policyBox .pol-mtop.three{grid-template-columns:1fr 1fr}#policyBox .pol-mtop.three .pol-mbox:last-child{grid-column:1/-1}#policyBox .pol-mbox b{font-size:18px}#policyBox .pol-egrid{grid-template-columns:1fr 1fr}}
+:is(#policyBox,.polx) .pol-set{border:1px solid #e2e8f0;border-radius:14px;padding:12px 13px;margin:0 0 10px;background:linear-gradient(180deg,#ffffff,#f8fafc);box-shadow:0 1px 3px rgba(15,23,42,.06)}
+:is(#policyBox,.polx) .pol-set-tip{font-size:12px;color:var(--muted);flex:1 1 180px}
+:is(#policyBox,.polx) .pol-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:8px 16px;border-radius:12px;font-size:13.5px;font-weight:700;cursor:pointer;border:1px solid transparent;transition:transform .08s,box-shadow .15s,background .15s}
+:is(#policyBox,.polx) .pol-btn:active{transform:scale(.97)}
+:is(#policyBox,.polx) .pol-btn.primary{background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;box-shadow:0 3px 10px rgba(29,78,216,.28)}
+:is(#policyBox,.polx) .pol-btn.soft{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8}
+:is(#policyBox,.polx) .pol-btn.violet{background:linear-gradient(135deg,#7c3aed,#6d28d9);color:#fff;box-shadow:0 3px 10px rgba(109,40,217,.25)}
+:is(#policyBox,.polx) .pol-lgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
+:is(#policyBox,.polx) .pol-lcard{border:1px solid #e2e8f0;border-radius:14px;padding:12px;background:linear-gradient(180deg,#ffffff,#f8fafc);box-shadow:0 1px 3px rgba(15,23,42,.06)}
+:is(#policyBox,.polx) .pol-lhead{display:flex;align-items:center;gap:9px;margin-bottom:8px;font-size:14.5px;color:var(--navy)}
+:is(#policyBox,.polx) .pol-avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#1d4ed8,#0b1530);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
+:is(#policyBox,.polx) .pol-lrow{border-top:1px dashed #e2e8f0;padding-top:8px;margin-top:8px}
+:is(#policyBox,.polx) .pol-lhead+.pol-lrow{border-top:0;margin-top:0;padding-top:0}
+:is(#policyBox,.polx) .pol-lmeta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;margin-bottom:5px}
+:is(#policyBox,.polx) .pol-lmeta small{font-size:11.5px;color:var(--muted)}
+:is(#policyBox,.polx) .pol-ltag{font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px}
+:is(#policyBox,.polx) .pol-ltag.parent{background:#dbeafe;color:#1e40af}
+:is(#policyBox,.polx) .pol-ltag.tutor{background:#dcfce7;color:#166534}
+:is(#policyBox,.polx) .pol-lurl{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;color:#334155;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:6px 8px;word-break:break-all;margin-bottom:7px}
+:is(#policyBox,.polx) .pol-copy{width:100%;min-height:40px;border:0;border-radius:10px;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;font-size:13.5px;font-weight:700;cursor:pointer;box-shadow:0 3px 10px rgba(29,78,216,.25);transition:transform .08s,background .2s}
+:is(#policyBox,.polx) .pol-copy:active{transform:scale(.98)}
+:is(#policyBox,.polx) .pol-copy.done{background:linear-gradient(135deg,#16a34a,#15803d);box-shadow:0 3px 10px rgba(22,163,74,.25)}
+:is(#policyBox,.polx) .pol-set-top{display:flex;align-items:flex-start;gap:10px}
+:is(#policyBox,.polx) .pol-set-txt{flex:1;min-width:0}
+:is(#policyBox,.polx) .pol-set-name{font-weight:700;color:var(--navy);font-size:14px;line-height:1.35}
+:is(#policyBox,.polx) .pol-set-help{font-size:12.5px;color:#475569;line-height:1.5;margin-top:3px}
+:is(#policyBox,.polx) .pol-set-hist{font-size:11.5px;color:var(--muted);margin-top:6px}
+:is(#policyBox,.polx) .pol-set-note{font-size:13px;color:#166534;background:#f0fdf4;border-radius:8px;padding:6px 9px;margin-top:7px}
+:is(#policyBox,.polx) .pol-set-act{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;margin-top:9px}
+:is(#policyBox,.polx) .pol-set-f{display:flex;flex-direction:column;gap:3px;font-size:11.5px;color:var(--muted);font-weight:600;flex:1 1 150px;max-width:240px}
+:is(#policyBox,.polx) .pol-set-f .input{width:100%}
+:is(#policyBox,.polx) .pol-set-foot{font-size:12px;color:#475569;background:#f8fafc;border-radius:8px;padding:7px 9px;margin-top:2px}
+:is(#policyBox,.polx) .pol-state{flex:0 0 auto;font-size:12px;font-weight:800;border-radius:999px;padding:4px 10px;white-space:nowrap}
+:is(#policyBox,.polx) .pol-state.on{background:#dcfce7;color:#166534}
+:is(#policyBox,.polx) .pol-state.off{background:#f1f5f9;color:#475569}
+:is(#policyBox,.polx) .pol-state.val{background:#eff6ff;color:#1e3a8a}
+:is(#policyBox,.polx) .pol-state.dec{background:#dcfce7;color:#166534}
+:is(#policyBox,.polx) .pol-state.test{background:#ede9fe;color:#5b21b6}
+:is(#policyBox,.polx) .pol-switch{flex:0 0 auto;position:relative;display:inline-flex;align-items:center;width:74px;height:32px;border-radius:999px;border:0;background:#cbd5e1;cursor:pointer;padding:0;transition:background .2s}
+:is(#policyBox,.polx) .pol-switch.on{background:#16a34a}
+:is(#policyBox,.polx) .pol-knob{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .2s}
+:is(#policyBox,.polx) .pol-switch.on .pol-knob{left:45px}
+:is(#policyBox,.polx) .pol-switch-t{position:absolute;right:11px;font-size:12px;font-weight:800;color:#334155}
+:is(#policyBox,.polx) .pol-switch.on .pol-switch-t{right:auto;left:11px;color:#fff}
+:is(#policyBox,.polx) .pol-mtop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 12px}
+:is(#policyBox,.polx) .pol-mtop.three{grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0}
+:is(#policyBox,.polx) .pol-mbox{border-radius:14px;padding:12px 14px;color:#fff;box-shadow:0 6px 16px rgba(11,21,48,.14);display:flex;flex-direction:column;gap:3px;min-width:0}
+:is(#policyBox,.polx) .pol-mbox span{font-size:12px;font-weight:600;opacity:.95}
+:is(#policyBox,.polx) .pol-mbox b{font-size:21px;font-weight:800;letter-spacing:-.3px;line-height:1.2;word-break:break-word}
+:is(#policyBox,.polx) .pol-mbox b.neg{color:#fecaca}
+:is(#policyBox,.polx) .pol-mbox small{font-size:11px;opacity:.85}
+:is(#policyBox,.polx) .pol-mbox.c1{background:linear-gradient(135deg,#0b1530,#1d4ed8)}
+:is(#policyBox,.polx) .pol-mbox.c2{background:linear-gradient(135deg,#0f766e,#14b8a6)}
+:is(#policyBox,.polx) .pol-mbox.c3{background:linear-gradient(135deg,#5b21b6,#8b5cf6)}
+.pol-mbox.cn{background:linear-gradient(135deg,#7f1d1d,#b91c1c)}
+.pol-mbox[role=button]{cursor:pointer}
+:is(#policyBox,.polx) .pol-mbox.c4{background:linear-gradient(135deg,#b45309,#f59e0b)}
+:is(#policyBox,.polx) .pol-mhero{border:0;background:linear-gradient(180deg,#eef2ff,#fff);box-shadow:0 6px 20px rgba(11,21,48,.08)}
+:is(#policyBox,.polx) .pol-mcard{border:1px solid #e2e8f0;box-shadow:0 4px 14px rgba(11,21,48,.06)}
+:is(#policyBox,.polx) .pol-pwarn{margin-top:8px;font-size:11.5px;color:#b45309;background:#fff7ed;border-radius:8px;padding:6px 8px}
+:is(#policyBox,.polx) .pol-bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+:is(#policyBox,.polx) .pol-bcard{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 10px;background:#fff;border:1px solid #fde68a;border-radius:12px;padding:10px 12px}
+:is(#policyBox,.polx) .pol-bcard.you{border:2px solid #f59e0b;background:#fef3c7}
+:is(#policyBox,.polx) .pol-brank{font-weight:800;font-size:15px;white-space:nowrap}
+:is(#policyBox,.polx) .pol-bname{font-weight:700;font-size:13.5px;min-width:0}
+:is(#policyBox,.polx) .pol-bbig{text-align:center;line-height:1}
+:is(#policyBox,.polx) .pol-bbig b{font-size:20px;color:#92400e;display:block}
+:is(#policyBox,.polx) .pol-bbig small{font-size:10px;color:var(--muted)}
+:is(#policyBox,.polx) .pol-bchips{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px}
+:is(#policyBox,.polx) .pol-bchips span{font-size:11px;background:#fffbeb;border:1px solid #fde68a;border-radius:999px;padding:2px 8px;color:#78350f}
+:is(#policyBox,.polx) .pol-xlist{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+:is(#policyBox,.polx) .pol-xrow{display:flex;gap:10px;justify-content:space-between;align-items:center;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:8px 10px}
+:is(#policyBox,.polx) .pol-xmain{min-width:0;font-size:13px}
+:is(#policyBox,.polx) .pol-xmain small{display:block;font-size:11.5px;color:var(--muted)}
+:is(#policyBox,.polx) .pol-xamt{text-align:right;font-weight:800;font-size:14px;display:flex;flex-direction:column;align-items:flex-end;gap:4px;white-space:nowrap}
+:is(#policyBox,.polx) .pol-xnob{font-size:11px;color:#b45309;font-weight:600}
+:is(#policyBox,.polx) .pol-mexp{background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:10px 12px;margin:6px 0 10px;font-size:12.5px;color:#1e3a8a}
+:is(#policyBox,.polx) .pol-mexp-t{font-weight:800;margin-bottom:4px}
+:is(#policyBox,.polx) .pol-mexp ul{margin:0 0 0 18px;line-height:1.6}
+:is(#policyBox,.polx) .pol-mrow{display:flex;flex-wrap:wrap;gap:8px}
+:is(#policyBox,.polx) .pol-mchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+:is(#policyBox,.polx) .pol-mchip{border:1px solid #86efac;background:#f0fdf4;color:#166534;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit}
+:is(#policyBox,.polx) .pol-mchip span{font-weight:600;color:#15803d;margin-left:4px;opacity:.85}
+:is(#policyBox,.polx) .pol-egrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+:is(#policyBox,.polx) .pol-ebtn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 8px;border:1.5px solid #c7d2fe;border-radius:14px;background:#fff;cursor:pointer;font-family:inherit;color:#0b1530;transition:background .15s,border-color .15s}
+:is(#policyBox,.polx) .pol-ebtn:hover{background:#f8fafc}
+:is(#policyBox,.polx) .pol-ebtn .pol-eic{font-size:24px;line-height:1.2}
+:is(#policyBox,.polx) .pol-ebtn b{font-size:13.5px}
+:is(#policyBox,.polx) .pol-ebtn small{font-size:11.5px;color:var(--muted)}
+:is(#policyBox,.polx) .pol-ebtn.on{border-color:var(--primary);background:#eff6ff;box-shadow:0 0 0 3px rgba(29,78,216,.15)}
+:is(#policyBox,.polx) .pol-req{color:#dc2626;font-weight:800}
+:is(#policyBox,.polx) .pol-hint{display:block;font-size:11px;color:var(--muted);margin-top:3px;font-weight:400}
+:is(#policyBox,.polx) .pol-reqnote{font-size:11.5px;color:var(--muted);margin:8px 0 0}
+@media (max-width:640px){:is(#policyBox,.polx) .pol-mtop{grid-template-columns:repeat(2,minmax(0,1fr))}:is(#policyBox,.polx) .pol-mtop.three{grid-template-columns:1fr 1fr}:is(#policyBox,.polx) .pol-mtop.three .pol-mbox:last-child{grid-column:1/-1}:is(#policyBox,.polx) .pol-mbox b{font-size:18px}:is(#policyBox,.polx) .pol-egrid{grid-template-columns:1fr 1fr}}
 .pol-modal-nl{display:block;font-size:12.5px;font-weight:700;color:#334155;margin:10px 0 4px}
 .pol-modal-note{width:100%}
 .pol-modal{position:fixed;inset:0;z-index:10000;background:rgba(11,21,48,.55);display:flex;align-items:center;justify-content:center;padding:16px;animation:polFade .15s ease-out}
@@ -323,52 +325,52 @@ footer a{color: #93c5fd;font-weight: 600}
 .pol-modal-body p{margin:0 0 8px}
 .pol-modal-btns{display:flex;gap:8px;justify-content:flex-end;padding:10px 16px 16px;flex-wrap:wrap}
 .pol-modal-btns .btn{min-width:110px}
-#policyBox .pol-setgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin-bottom:10px}
-#policyBox .pol-setgrid .pol-set{margin:0}
-#policyBox .pol-set-edit{margin-top:8px}
-#policyBox .pol-set-edit>summary{display:inline-flex;align-items:center;gap:4px;cursor:pointer;list-style:none;font-size:12.5px;font-weight:700;color:#1d4ed8;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:6px 12px}
-#policyBox .pol-set-edit>summary::-webkit-details-marker{display:none}
-#policyBox .pol-set-edit[open]>summary{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
-#policyBox .pol-lrow{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 10px}
-#policyBox .pol-lrow .pol-lmeta{margin:0}
-#policyBox .pol-lrow .pol-copy{width:auto;min-height:36px;padding:0 14px;font-size:13px}
-#policyBox .pol-lrow .pol-lurl{grid-column:1 / -1;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:4px 8px;color:#64748b;background:#f8fafc}
-@media (max-width:560px){#policyBox .pol-lmeta small{display:none}#policyBox .pol-setgrid,#policyBox .pol-lgrid{grid-template-columns:1fr}}
+:is(#policyBox,.polx) .pol-setgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin-bottom:10px}
+:is(#policyBox,.polx) .pol-setgrid .pol-set{margin:0}
+:is(#policyBox,.polx) .pol-set-edit{margin-top:8px}
+:is(#policyBox,.polx) .pol-set-edit>summary{display:inline-flex;align-items:center;gap:4px;cursor:pointer;list-style:none;font-size:12.5px;font-weight:700;color:#1d4ed8;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:6px 12px}
+:is(#policyBox,.polx) .pol-set-edit>summary::-webkit-details-marker{display:none}
+:is(#policyBox,.polx) .pol-set-edit[open]>summary{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
+:is(#policyBox,.polx) .pol-lrow{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 10px}
+:is(#policyBox,.polx) .pol-lrow .pol-lmeta{margin:0}
+:is(#policyBox,.polx) .pol-lrow .pol-copy{width:auto;min-height:36px;padding:0 14px;font-size:13px}
+:is(#policyBox,.polx) .pol-lrow .pol-lurl{grid-column:1 / -1;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:4px 8px;color:#64748b;background:#f8fafc}
+@media (max-width:560px){:is(#policyBox,.polx) .pol-lmeta small{display:none}:is(#policyBox,.polx) .pol-setgrid,:is(#policyBox,.polx) .pol-lgrid{grid-template-columns:1fr}}
 @keyframes polFade{from{opacity:0}to{opacity:1}}
 @keyframes polPop{from{transform:translateY(8px) scale(.97);opacity:0}to{transform:none;opacity:1}}
-#policyBox .pol-rhead{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;padding:4px 0 8px;border-bottom:2px solid #e2e8f0;margin-bottom:8px}
-#policyBox .pol-rno{flex:0 0 auto;min-width:34px;height:34px;padding:0 6px;border-radius:999px;background:var(--navy);color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center}
-#policyBox .pol-rtitle{flex:1 1 180px;color:var(--navy);font-size:14.5px;font-weight:700;line-height:1.35}
-#policyBox .pol-chip{flex:0 0 auto;font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
-#policyBox .pol-chip.ok{background:#dcfce7;color:#166534}
-#policyBox .pol-chip.disc{background:#fef3c7;color:#92400e}
-#policyBox .pol-rbar{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:8px 10px;margin:0 0 12px}
-#policyBox .pol-filter{display:flex;flex-wrap:wrap;gap:6px}
-#policyBox .pol-fbtn{border:1px solid #cbd5e1;background:#fff;color:#334155;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:600;cursor:pointer}
-#policyBox .pol-fbtn.on{background:var(--navy);border-color:var(--navy);color:#fff}
-#policyBox .pol-jbtn{min-width:30px;height:28px;border:1px solid #cbd5e1;background:#fff;color:var(--navy);border-radius:8px;font-size:12.5px;font-weight:700;cursor:pointer;padding:0 6px}
-#policyBox .pol-jbtn.disc{background:#fef3c7;border-color:#f59e0b;color:#92400e}
-#policyBox .pol-group.pol-flash .pol-rule{box-shadow:0 0 0 3px #93c5fd}
-#policyBox .pol-vbar{display:flex;height:9px;border-radius:999px;overflow:hidden;background:#e2e8f0;margin:2px 0 5px}
-#policyBox .pol-vbar span{display:block;height:100%}
-#policyBox .pol-vbar .va{background:#22c55e}
-#policyBox .pol-vbar .vd{background:#ef4444}
-#policyBox .pol-vbar .vp{background:#cbd5e1}
-#policyBox .pol-box{border-left:4px solid;border-radius:8px;padding:6px 9px;margin-top:6px;font-size:12.5px;line-height:1.5;white-space:normal}
-#policyBox .pol-box-h{display:block;font-weight:800;font-size:11.5px;letter-spacing:.3px;margin-bottom:2px}
-#policyBox .pol-ex{background:#ecfdf5;border-color:#10b981;color:#065f46}
-#policyBox .pol-dec{background:#eff6ff;border-color:#3b82f6;color:#1e3a8a}
-#policyBox .btn{white-space:normal;max-width:100%}
-#policyBox table{min-width:0}
-#policyBox td,#policyBox th{vertical-align:top}
-#policyBox .kpi-card{min-width:0;padding:12px}
-#policyBox .kpi-card .num{font-size:clamp(17px,5.2vw,24px);overflow-wrap:anywhere;line-height:1.2}
-#policyBox .kpi-card .lbl{line-height:1.35;margin-top:3px}
-#policyBox select.input{text-overflow:ellipsis}
-#policyBox .fund-pos{color:#15803d}#policyBox .fund-neg{color:#b91c1c}
-#policyBox .fund-tag{display:inline-block;font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;margin-left:4px}
-#policyBox .fund-tag.pos{background:#dcfce7;color:#166534}#policyBox .fund-tag.neg{background:#fee2e2;color:#991b1b}
-@media (max-width:560px){#policyBox .grid-2{grid-template-columns:1fr}#policyBox .card{padding:13px}#policyBox .pol-rule{padding:9px 10px}}
+:is(#policyBox,.polx) .pol-rhead{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;padding:4px 0 8px;border-bottom:2px solid #e2e8f0;margin-bottom:8px}
+:is(#policyBox,.polx) .pol-rno{flex:0 0 auto;min-width:34px;height:34px;padding:0 6px;border-radius:999px;background:var(--navy);color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center}
+:is(#policyBox,.polx) .pol-rtitle{flex:1 1 180px;color:var(--navy);font-size:14.5px;font-weight:700;line-height:1.35}
+:is(#policyBox,.polx) .pol-chip{flex:0 0 auto;font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
+:is(#policyBox,.polx) .pol-chip.ok{background:#dcfce7;color:#166534}
+:is(#policyBox,.polx) .pol-chip.disc{background:#fef3c7;color:#92400e}
+:is(#policyBox,.polx) .pol-rbar{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:8px 10px;margin:0 0 12px}
+:is(#policyBox,.polx) .pol-filter{display:flex;flex-wrap:wrap;gap:6px}
+:is(#policyBox,.polx) .pol-fbtn{border:1px solid #cbd5e1;background:#fff;color:#334155;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:600;cursor:pointer}
+:is(#policyBox,.polx) .pol-fbtn.on{background:var(--navy);border-color:var(--navy);color:#fff}
+:is(#policyBox,.polx) .pol-jbtn{min-width:30px;height:28px;border:1px solid #cbd5e1;background:#fff;color:var(--navy);border-radius:8px;font-size:12.5px;font-weight:700;cursor:pointer;padding:0 6px}
+:is(#policyBox,.polx) .pol-jbtn.disc{background:#fef3c7;border-color:#f59e0b;color:#92400e}
+:is(#policyBox,.polx) .pol-group.pol-flash .pol-rule{box-shadow:0 0 0 3px #93c5fd}
+:is(#policyBox,.polx) .pol-vbar{display:flex;height:9px;border-radius:999px;overflow:hidden;background:#e2e8f0;margin:2px 0 5px}
+:is(#policyBox,.polx) .pol-vbar span{display:block;height:100%}
+:is(#policyBox,.polx) .pol-vbar .va{background:#22c55e}
+:is(#policyBox,.polx) .pol-vbar .vd{background:#ef4444}
+:is(#policyBox,.polx) .pol-vbar .vp{background:#cbd5e1}
+:is(#policyBox,.polx) .pol-box{border-left:4px solid;border-radius:8px;padding:6px 9px;margin-top:6px;font-size:12.5px;line-height:1.5;white-space:normal}
+:is(#policyBox,.polx) .pol-box-h{display:block;font-weight:800;font-size:11.5px;letter-spacing:.3px;margin-bottom:2px}
+:is(#policyBox,.polx) .pol-ex{background:#ecfdf5;border-color:#10b981;color:#065f46}
+:is(#policyBox,.polx) .pol-dec{background:#eff6ff;border-color:#3b82f6;color:#1e3a8a}
+:is(#policyBox,.polx) .btn{white-space:normal;max-width:100%}
+:is(#policyBox,.polx) table{min-width:0}
+:is(#policyBox,.polx) td,:is(#policyBox,.polx) th{vertical-align:top}
+:is(#policyBox,.polx) .kpi-card{min-width:0;padding:12px}
+:is(#policyBox,.polx) .kpi-card .num{font-size:clamp(17px,5.2vw,24px);overflow-wrap:anywhere;line-height:1.2}
+:is(#policyBox,.polx) .kpi-card .lbl{line-height:1.35;margin-top:3px}
+:is(#policyBox,.polx) select.input{text-overflow:ellipsis}
+:is(#policyBox,.polx) .fund-pos{color:#15803d}:is(#policyBox,.polx) .fund-neg{color:#b91c1c}
+:is(#policyBox,.polx) .fund-tag{display:inline-block;font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;margin-left:4px}
+:is(#policyBox,.polx) .fund-tag.pos{background:#dcfce7;color:#166534}:is(#policyBox,.polx) .fund-tag.neg{background:#fee2e2;color:#991b1b}
+@media (max-width:560px){:is(#policyBox,.polx) .grid-2{grid-template-columns:1fr}:is(#policyBox,.polx) .card{padding:13px}:is(#policyBox,.polx) .pol-rule{padding:9px 10px}}
 .drawer-item.parent-item{background: #eff6ff;border-color: #93c5fd;color: #1e40af}
 .crm-parent-fb-box{background: #fefce8;border: 1.5px solid #facc15;border-radius: 12px;padding: 10px 12px;margin: 8px 0 10px;font-size: 12.5px;color: #713f12}
 .crm-parent-fb-box.urgent{background: #fef2f2;border-color: #f87171;color: #991b1b}
@@ -523,22 +525,22 @@ body.crm-open footer{display:none!important}
 /* 12 Dec 2026: CRM look only (Gemini list, group A + B). No data or formula changes. */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
 /* compact alerts */
-#policyBox details.pol-alert{padding:12px 14px}
-#policyBox .pol-alert-s{list-style:none;cursor:pointer;font-size:14.5px;font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-#policyBox .pol-alert-s::-webkit-details-marker{display:none}
-#policyBox .pol-alert-s::after{content:"▾";margin-left:auto;font-size:14px;transition:transform .2s}
-#policyBox details.pol-alert[open]>.pol-alert-s::after{transform:rotate(180deg)}
-#policyBox .pol-alert-h{font-size:11px;font-weight:600;opacity:.7}
-#policyBox details.pol-alert[open] .pol-alert-h{display:none}
-#policyBox details.pol-alert[open]>.pol-alert-s{margin-bottom:6px}
+:is(#policyBox,.polx) details.pol-alert{padding:12px 14px}
+:is(#policyBox,.polx) .pol-alert-s{list-style:none;cursor:pointer;font-size:14.5px;font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+:is(#policyBox,.polx) .pol-alert-s::-webkit-details-marker{display:none}
+:is(#policyBox,.polx) .pol-alert-s::after{content:"▾";margin-left:auto;font-size:14px;transition:transform .2s}
+:is(#policyBox,.polx) details.pol-alert[open]>.pol-alert-s::after{transform:rotate(180deg)}
+:is(#policyBox,.polx) .pol-alert-h{font-size:11px;font-weight:600;opacity:.7}
+:is(#policyBox,.polx) details.pol-alert[open] .pol-alert-h{display:none}
+:is(#policyBox,.polx) details.pol-alert[open]>.pol-alert-s{margin-bottom:6px}
 /* quick share bar */
-#policyBox .pol-qs{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:8px 10px;margin:0 0 10px;box-shadow:0 1px 3px rgba(15,23,42,.05)}
-#policyBox .pol-qs-t{font-size:12.5px;font-weight:800;color:#0b2253;margin-right:auto}
-#policyBox .pol-qs-b{border:0;border-radius:10px;padding:9px 12px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;color:#fff;min-height:40px}
-#policyBox .pol-qs-b.parent{background:#1d4ed8}
-#policyBox .pol-qs-b.tutor{background:#15803d}
-#policyBox .pol-qs-b.done{background:#0f766e}
-@media (max-width:480px){#policyBox .pol-qs-t{width:100%}#policyBox .pol-qs-b{flex:1}}
+:is(#policyBox,.polx) .pol-qs{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:8px 10px;margin:0 0 10px;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+:is(#policyBox,.polx) .pol-qs-t{font-size:12.5px;font-weight:800;color:#0b2253;margin-right:auto}
+:is(#policyBox,.polx) .pol-qs-b{border:0;border-radius:10px;padding:9px 12px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;color:#fff;min-height:40px}
+:is(#policyBox,.polx) .pol-qs-b.parent{background:#1d4ed8}
+:is(#policyBox,.polx) .pol-qs-b.tutor{background:#15803d}
+:is(#policyBox,.polx) .pol-qs-b.done{background:#0f766e}
+@media (max-width:480px){:is(#policyBox,.polx) .pol-qs-t{width:100%}:is(#policyBox,.polx) .pol-qs-b{flex:1}}
 /* rules as tap-to-open cards; sticky filter bar */
 #policyBox .pol-rbar{position:sticky;top:64px;z-index:5;box-shadow:0 4px 10px -6px rgba(15,23,42,.25)}
 #policyBox details.pol-acc{border:1px solid #e2e8f0;border-radius:12px;background:#fff;margin:0 0 8px;padding:0}
@@ -950,6 +952,7 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
             <p id="crmSyncStatus" style="font-size:12px;color:#bfdbfe;">Ready to sync with Google Sheets</p>
           </div>
         </div>
+        <button type="button" id="crmFindBtn" aria-label="Search tutor or parent" title="Search tutor or parent" onclick="crmFindOpen_()"><svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg></button>
       </div>
       <!-- 12 Dec 2026: quick bar (stays on top while scrolling), my links & money, all alerts in one line -->
       <nav id="crmQnav" class="crm-qnav" aria-label="CRM sections">
@@ -962,24 +965,34 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
         <div class="crm-qn-more2" id="crmQnMore">
           <button type="button" id="crmQnMoreBtn" onclick="crmQnMoreToggle_(event)"><span><svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><b id="crmQnMoreN" class="crm-qn-n" style="display:none;">0</b></span>More</button>
           <div class="crm-qn-menu" id="crmQnMenu" hidden>
-            <button type="button" data-t="alerts" onclick="crmQnMoreClose_();crmGoAlerts_()"><span>🔔<b id="crmQnavAlertN" class="crm-qn-n" style="display:none;">0</b></span>Alerts<small>New updates</small></button>
-            <button type="button" data-t="flagged" onclick="crmQnMoreClose_();crmGo_('flagged')"><span>🚩</span>Flagged<small>Kept aside</small></button>
-            <button type="button" data-t="policies" onclick="crmQnMoreClose_();crmGoPolicies_()"><span>📜</span>Policies<small>Rules</small></button>
-            <button type="button" data-t="howto" onclick="crmQnMoreClose_();crmHowTo_()"><span>❓</span>How it works<small>Simple steps</small></button>
-            <button type="button" data-t="areas" id="crmQnAreas" style="display:none;" onclick="crmQnMoreClose_();crmAreaEdit_()"><span>📍</span>Nearby areas<small>Tutor matching</small></button>
-            <div class="qm-g" onclick="if(event.target.closest('button'))crmQnMoreClose_()">
-                <button type="button" data-t="trusted" onclick="crmGo_('trusted')">⭐ Trusted Tutors</button>
-                <button type="button" data-t="commissions" onclick="crmGo_('commissions')">💰 50% Commission Reminders</button>
-                <button type="button" data-t="renewals" onclick="crmGo_('renewals')">⏰ 365d Renewal Alerts</button>
-                <button type="button" data-t="settings" id="crmQnSettings" style="display:none;" onclick="crmGo_('settings')">⚙️ Director Settings</button>
-                <button type="button" id="crmQnUnlock" style="display:none;" onclick="crmUnlockLogins_()">🔓 Unlock a coordinator's login</button>
-                <button type="button" onclick="navigateTo('home')" title="Back to Website">← Website</button>
-                <button onclick="syncFromSheet()">🔄 Sync Sheet</button>
-                <button id="btnScanDocs" onclick="scanVerificationDocsNow()">📧 Scan Gmail Docs</button>
-                <button id="btnCheckDuplicates" onclick="checkCrmDuplicates()">🔍 Check Duplicates</button>
-                <button id="btnExportCsv" onclick="exportCsv()">⬇ Export CSV</button>
-                <button class="qm-out" onclick="logoutCrm()">Logout</button>
-            </div>
+            <section><h4>Every day</h4><div>
+              <button type="button" id="crmQnOut" style="display:none;" data-i="📤" title="Send leads to teachers and see answers" onclick="crmQnMoreClose_();crmOutBoard_()">Teacher messages</button>
+              <button type="button" id="crmQnPay" style="display:none;" data-i="🔗" title="Payments to join or cancel" onclick="crmQnMoreClose_();crmPayLink_()">Payments to join<b id="crmQnPayN" class="crm-qn-n" style="display:none;">0</b></button>
+              <button type="button" data-t="alerts" data-i="🔔" title="New updates" onclick="crmQnMoreClose_();crmGoAlerts_()">Alerts<b id="crmQnavAlertN" class="crm-qn-n" style="display:none;">0</b></button>
+              <button type="button" data-t="flagged" data-i="🚩" title="Leads and tutors kept aside" onclick="crmQnMoreClose_();crmGo_('flagged')">Flagged</button>
+            </div></section>
+            <section><h4>Tutors and fees</h4><div>
+              <button type="button" data-t="trusted" data-i="⭐" title="Trusted Tutors" onclick="crmQnMoreClose_();crmGo_('trusted')">Trusted tutors</button>
+              <button type="button" data-t="commissions" data-i="💰" title="50% Commission Reminders" onclick="crmQnMoreClose_();crmGo_('commissions')">50% fee reminders</button>
+              <button type="button" data-t="renewals" data-i="⏰" title="365d Renewal Alerts" onclick="crmQnMoreClose_();crmGo_('renewals')">365-day renewals</button>
+            </div></section>
+            <section><h4>Director</h4><div>
+              <button type="button" data-t="settings" id="crmQnSettings" style="display:none;" data-i="⚙️" title="Director Settings: money settings, form links, passwords, activity log" onclick="crmQnMoreClose_();crmGo_('settings')">Director settings</button>
+              <button type="button" id="crmQnUnlock" style="display:none;" data-i="🔓" title="Unlock a coordinator's login" onclick="crmQnMoreClose_();crmUnlockLogins_()">Unlock a login</button>
+              <button type="button" data-t="areas" id="crmQnAreas" style="display:none;" data-i="📍" title="Nearby areas for tutor matching" onclick="crmQnMoreClose_();crmAreaEdit_()">Nearby areas</button>
+            </div></section>
+            <section><h4>Sheet and files</h4><div>
+              <button type="button" data-i="🔄" title="Sync Sheet" onclick="crmQnMoreClose_();syncFromSheet()">Sync sheet</button>
+              <button type="button" id="btnScanDocs" data-i="📧" title="Scan Gmail Docs" onclick="crmQnMoreClose_();scanVerificationDocsNow()">Scan Gmail docs</button>
+              <button type="button" id="btnCheckDuplicates" data-i="🔍" title="Check Duplicates" onclick="crmQnMoreClose_();checkCrmDuplicates()">Check duplicates</button>
+              <button type="button" id="btnExportCsv" data-i="⬇️" title="Export CSV" onclick="crmQnMoreClose_();exportCsv()">Export CSV</button>
+            </div></section>
+            <section><h4>Rules and help</h4><div>
+              <button type="button" data-t="policies" data-i="📜" title="Rules and your answer" onclick="crmQnMoreClose_();crmGoPolicies_()">Policies</button>
+              <button type="button" data-t="howto" data-i="❓" title="Simple steps" onclick="crmQnMoreClose_();crmHowTo_()">How it works</button>
+              <button type="button" data-i="🌐" title="Back to Website" onclick="crmQnMoreClose_();navigateTo('home')">Website</button>
+            </div></section>
+            <button type="button" class="qm-out" onclick="crmQnMoreClose_();logoutCrm()">Logout</button>
           </div>
         </div>
       </nav>
@@ -1269,7 +1282,7 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
         </div>
       </div>
       <!-- TAB: 50% COMMISSION REMINDERS -->
-      <div id="panel-today" style="display:none;"><div class="card"><div id="crmTodayBox" class="crm-today"></div></div></div>
+      <div id="panel-today" style="display:none;"><div id="polWorkTop" class="polx"></div><div class="card"><div id="crmTodayBox" class="crm-today"></div></div><div id="polWorkEnd" class="polx"></div><div id="crmTodayMonth"></div></div>
       <div id="panel-commissions" style="display:none;">
         <div class="card" style="background:#fefce8;border-color:#facc15;">
           <h3 style="font-size:16px;">💰 50% First-Month Commission Tracker (5-Day Advance Coordinator Reminders)</h3>
@@ -1292,6 +1305,7 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
       </div>
       <!-- TAB: DIRECTOR SETTINGS -->
       <div id="panel-settings" style="display:none;">
+        <div id="polSetBox" class="polx"></div>
         <div class="card">
           <h3 style="margin-bottom:8px;">🕵️ Activity Log (who did what)</h3>
           <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">Last 150 events: logins, wrong passwords, and every change made by staff. Director only.</p>
@@ -3201,6 +3215,8 @@ document.querySelectorAll(".modal-bg.open").forEach(x => x.classList.remove("ope
 const o = document.getElementById("flaggedOthersBox");
 if (o) o.innerHTML = "";
 try { crmMyLeadsHide_(); } catch (e2) {}
+["policyBox", "polSetBox", "polWorkTop", "polWorkEnd", "crmTodayMonth"].forEach(id => { const x = document.getElementById(id); if (x) x.innerHTML = ""; });
+staffPolicyCache = null; window.__polAt = 0; policyLoadSeq_++; // the next person on this phone starts clean
 } catch (e) {}
 }
 function logoutCrm() {
@@ -3560,7 +3576,10 @@ try { crmMyBar_(); } catch (e) {}
 try { if (document.getElementById("crmDashboard")?.getAttribute("data-tab") === "today") crmTodayRender_(); } catch (e) {}
 if (box) {
 const ui = box.childElementCount ? policyUiState_(box) : null;
+const ex_ = ["polSetBox", "polWorkTop", "polWorkEnd"].map(id => document.getElementById(id)).filter(Boolean).map(el => [el, el.childElementCount ? policyUiState_(el) : null]), y_ = window.scrollY, foc_ = document.activeElement && document.activeElement.id;
 renderStaffPolicies_(r);
+ex_.forEach(x => { if (x[1]) policyRestoreUi_(x[0], x[1], !resetForms); });
+if (["panel-settings", "panel-today"].some(id => { const p = document.getElementById(id); return p && p.style.display !== "none"; })) { window.scrollTo(0, y_); if (/^fcNote_/.test(foc_ || "")) document.getElementById(foc_)?.focus({ preventScroll: true }); }
 if (ui) policyRestoreUi_(box, ui, !resetForms); else policyShowBillName_();
 try { policyShowSplitSaved_(); } catch (e) {}
 }
@@ -3595,7 +3614,26 @@ function crmNeedsSync_() {
   if (b) b.style.display = isDir ? "" : "none";
   if (n) { n.textContent = c; n.style.display = c ? "" : "none"; }
   const body = document.getElementById("crmNeedsBody");
-  if (body && document.getElementById("crmNeedsSheet") && document.getElementById("crmNeedsSheet").style.display !== "none") body.innerHTML = crmNeedsHtml_();
+  if (body && document.getElementById("crmNeedsSheet") && document.getElementById("crmNeedsSheet").style.display !== "none") crmNeedsDraw_();
+}
+// 23 Dec 2026: the list used to be drawn again on every quiet refresh, even while a finger was on a button, so that tap was lost and open groups closed.
+// Now it is drawn only when something really changed, never under a finger, and open groups and the scroll place stay as they were.
+let crmNeedsLast_ = "", crmNeedsTimer_ = 0, crmNeedsDown_ = false, crmNeedsUpAt_ = 0;
+["pointerdown", "touchstart"].forEach(t => document.addEventListener(t, e => { if (e.target.closest && e.target.closest("#crmNeedsSheet")) crmNeedsDown_ = true; }, { capture: true, passive: true }));
+["pointerup", "pointercancel", "touchend", "touchcancel"].forEach(t => document.addEventListener(t, () => { if (crmNeedsDown_) { crmNeedsDown_ = false; crmNeedsUpAt_ = Date.now(); } }, { capture: true, passive: true }));
+function crmNeedsDraw_(now) {
+  clearTimeout(crmNeedsTimer_);
+  const body = document.getElementById("crmNeedsBody"), sh = document.getElementById("crmNeedsSheet"); if (!body || !sh) return;
+  if (!now && (crmNeedsDown_ || Date.now() - crmNeedsUpAt_ < 400)) { crmNeedsTimer_ = setTimeout(() => crmNeedsDraw_(), 300); return; }
+  const html = crmNeedsHtml_();
+  if (html === crmNeedsLast_ && body.childElementCount) return;
+  const key = d => { const s = d.querySelector("summary"); return ((s && (s.querySelector("b") || s).textContent) || "").trim(); };
+  const open = {}; if (!now) body.querySelectorAll("details details").forEach(d => { if (d.open) open[key(d)] = 1; });
+  const box = sh.firstElementChild, y = box ? box.scrollTop : 0;
+  crmNeedsLast_ = html; body.innerHTML = html;
+  body.querySelectorAll("details details").forEach(d => { if (open[key(d)]) d.open = true; });
+  if (box && !now) box.scrollTop = y;
+  try { if (window.crmNeedsBusy_) crmNeedsBusy_(); } catch (e) {}
 }
 function crmNeedsHtml_() {
   const html = String(window.__polFlagsHtml || "");
@@ -3613,7 +3651,7 @@ async function crmOpenNeeds_() {
     document.body.appendChild(sh);
   }
   sh.style.display = "flex";
-  document.getElementById("crmNeedsBody").innerHTML = crmNeedsHtml_();
+  crmNeedsDraw_(true);
   if (!window.__polFlagsHtml) { try { const box = document.getElementById("policyBox"); if (staffPolicyCache && box && !box.childElementCount) renderStaffPolicies_(staffPolicyCache); } catch (e) {} }
   loadStaffPolicies(true); // refresh quietly in the background
 }
@@ -3766,6 +3804,7 @@ const dirTeamRow = r.isDirector && r.team ? r.team.find(x => x.name === "Rahul S
 const polContrib = (sm && Array.isArray(sm.contributors)) ? sm.contributors : ((sm && dirB && (dirB.earlier || dirB.ownPocket || dirB.paidBack)) ? [{ name: "Rahul Sir", role: "Director", earlier: dirB.earlier, paid: dirB.ownPocket, paidBack: dirB.paidBack, remaining: dirB.remaining }] : []);
 const polOwed = polContrib.reduce((t, c) => t + Number(c.remaining || 0), 0);
 const polNet = sm ? Math.round(Number(sm.expenseFundBalance || 0) + Number(sm.reserveBalance || 0) - polOwed) : 0;
+const polSignedRs0_ = n => Number(n) < 0 ? "−" + policyRupees_(-n) : policyRupees_(n);
 const fundSign = (n, plus, minus) => `<b class="${n < 0 ? "fund-neg" : "fund-pos"}">${n < 0 ? "−" + policyRupees_(-n) : "+" + policyRupees_(n)}</b> <span class="fund-tag ${n < 0 ? "neg" : "pos"}">${n < 0 ? minus : plus}</span>`;
 let polPane = ""; try { polPane = sessionStorage.getItem("alennMoneyPane") || ""; } catch (e) {}
 try { if (sessionStorage.getItem("alennPolicyTab") === "entries") { polPane = "ent"; sessionStorage.setItem("alennPolicyTab", "money"); sessionStorage.setItem("alennMoneyPane", "ent"); } } catch (e) {}
@@ -3795,29 +3834,32 @@ ${sm.reconcile.items.length ? `<div style="font-size:12.5px;color:#475569;margin
 <div style="font-size:11.5px;color:#64748b;margin-top:6px;">Read-only check. It changes no figure. A difference of up to ₹5 is only rounding.</div>
 </div>` : ""}
 <div class="pol-fgrid" data-msec="fund"${mh("fund")}>
+<div class="pol-fcard pol-net ${polNet < 0 ? "neg" : "pos"}">
+<div class="pol-fcard-h">⚖️ 2. Net bureau balance<small>Fund money first pays back what anyone paid from their own pocket. Until then the fund stays in minus.</small></div>
+<div class="pol-net-big">${polNet < 0 ? "−" + policyRupees_(-polNet) : policyRupees_(polNet)}</div>
+<div class="pol-net-tag">${polNet < 0 ? "🔻 Net negative: the bureau is running partly on Director / investor money" : "✅ Net surplus: the funds cover everything owed"}</div>
+<div class="pol-frow"><span>🧰 Expense Fund</span><b>${polSignedRs0_(sm.expenseFundBalance)}</b></div>
+<div class="pol-frow"><span>🛟 Reserve (5% kept aside)</span><b>${polSignedRs0_(sm.reserveBalance)}</b></div>
+<div class="pol-frow"><span>🤝 Still to be paid back${polOwed ? `<small>${polContrib.filter(c => Number(c.remaining || 0) > 0).map(c => esc(c.name) + " " + policyRupees_(c.remaining)).join(" · ")}</small>` : ""}</span><b>${polOwed ? "−" + policyRupees_(polOwed) : policyRupees_(0)}</b></div>
+<div class="pol-frow big"><span>Net</span><b>${polSignedRs0_(polNet)}</b></div>
+</div>
 <div class="pol-fcard">
-<div class="pol-fcard-h">🧰 2. Expense Fund<small>Updates as soon as an expense is added</small></div>
+<div class="pol-fcard-h">🧰 3. Expense Fund<small>Updates as soon as an expense is added</small></div>
 <div class="pol-frow"><span>➕ Came in this month</span><b>${policyRupees_(sm.expenseFundIn)}</b></div>
 <div class="pol-frow"><span>➖ Spent this month${fundMonthExp.some(x => x.payback && x.from === "Expense Fund") ? "<small>Includes paying back</small>" : ""}</span><b>${policyRupees_(fundSpentFromFund)}</b></div>
 <div class="pol-frow"><span>Net this month</span><span>${fundSign(fundNetMonth, "saved", "short")}</span></div>
 <div class="pol-frow big"><span>Balance now (all time)</span><span>${fundSign(sm.expenseFundBalance, "in plus", "in minus")}</span></div>
 </div>
 <div class="pol-fcard">
-<div class="pol-fcard-h">🛟 3. Reserve<small>For emergencies</small></div>
+<div class="pol-fcard-h">🛟 4. Reserve<small>${polNet < 0 ? "Not free to use yet: people must be paid back first" : "For emergencies · already counted in the net balance"}</small></div>
 <div class="pol-frow"><span>➕ Came in this month</span><b>${policyRupees_(sm.reserveIn)}</b></div>
 <div class="pol-frow"><span>➖ Spent this month</span><b>${policyRupees_(fundSpentFromReserve)}</b></div>
 <div class="pol-frow"><span>Net this month</span><span>${fundSign(reserveNetMonth, "saved", "short")}</span></div>
-<div class="pol-frow big"><span>Balance now</span><span>${fundSign(sm.reserveBalance, "in plus", "in minus")}</span></div>
+<div class="pol-frow big"><span>Balance now</span><span>${polNet < 0 && sm.reserveBalance >= 0 ? `<b>${policyRupees_(sm.reserveBalance)}</b> <span class="fund-tag neg">not free yet</span>` : fundSign(sm.reserveBalance, "kept aside", "in minus")}</span></div>
 </div>
 <div class="pol-fcard pol-liab">
-<div class="pol-fcard-h">🤝 4. Director &amp; investor money<small>Paid from their own pocket, to be paid back from the Expense Fund</small></div>
+<div class="pol-fcard-h">🤝 5. Director &amp; investor money<small>Paid from their own pocket, to be paid back from the Expense Fund</small></div>
 ${polContrib.length ? polContrib.map(c => `<div class="pol-lb"><div class="pol-lb-n"><b>${esc(c.name)}</b><span>${esc(c.role)}</span></div><div class="pol-lb-f"><div><span>Paid / invested</span><b>${policyRupees_(c.earlier + c.paid)}</b></div><div><span>Paid back</span><b>${policyRupees_(c.paidBack)}</b></div><div class="owed"><span>Still owed</span><b>${policyRupees_(c.remaining)}</b></div></div></div>`).join("") : `<p style="font-size:12.5px;color:var(--muted);margin:4px 0;">Nobody has paid bureau expenses from their own pocket. 👍</p>`}
-</div>
-<div class="pol-fcard pol-net ${polNet < 0 ? "neg" : "pos"}">
-<div class="pol-fcard-h">⚖️ Net bureau position<small>Expense Fund + Reserve − money still owed to the Director / investors</small></div>
-<div class="pol-net-big">${polNet < 0 ? "−" + policyRupees_(-polNet) : policyRupees_(polNet)}</div>
-<div class="pol-net-tag">${polNet < 0 ? "🔻 Net negative: the bureau is running partly on Director / investor money" : "✅ Net surplus: the funds cover everything owed"}</div>
-<p style="font-size:11.5px;color:#475569;margin:6px 0 0;">${policyRupees_(sm.expenseFundBalance)} + ${policyRupees_(sm.reserveBalance)} − ${policyRupees_(polOwed)} still owed. A small plus in the Expense Fund is not profit while money is still owed.</p>
 </div>
 </div>
 <div data-msec="fund"${mh("fund")}>
@@ -3891,7 +3933,7 @@ const flagIcon = k => ({ outcallb: "📞", outboard: "📤", payunlinked: "🔗"
 const flagsHtml = r.isDirector ? `<details class="card pol-alert" style="border:2px solid ${flags.length ? "#f87171" : "#86efac"};background:${flags.length ? "#fef2f2" : "#f0fdf4"};"${flags.length && flags.length <= 2 ? " open" : ""}>
 <summary class="pol-alert-s" style="color:${flags.length ? "#991b1b" : "#166534"};">🚩 Needs attention (${flags.length})${flags.length ? ` <span class="pol-alert-h">Tap to ${flags.length <= 2 ? "close" : "open"}</span>` : ""}</summary>
 ${r.rulesEdited ? `<div style="margin:6px 0 10px;padding:8px;border-radius:8px;background:#fff7ed;font-size:13px;">You changed the rules after the last agreement round. When you are ready, start a new round. Everyone (you too) will then answer again, once.<br><button type="button" class="btn btn-sm" style="margin-top:6px;background:#ea580c;color:#fff;" onclick="policyOpenRound()">🔁 Start new agreement round</button></div>` : ""}
-${flags.length ? (() => { const rowF_ = f => `<div style="padding:8px 0;border-top:1px solid #fecaca;font-size:13px;"><b>${flagIcon(f.kind)} ${esc(f.title)}</b><div style="white-space:pre-line;color:#334155;margin-top:2px;">${esc(f.detail)}</div><div style="margin-top:4px;display:flex;gap:6px;flex-wrap:wrap;">${f.kind === "rule" && f.ruleNo && f.key.indexOf("discuss|") === 0 ? `<button type="button" class="btn btn-outline btn-sm" onclick="policyRuleStatus('${esc(f.ruleNo)}','Agreed')">✅ Mark rule as agreed (final)</button>` : ""}${f.kind === "outcallb" ? `<button type="button" class="btn btn-green btn-sm" onclick="crmOutBoard_('', null, 'sent')">📞 Open and call</button>` : ""}${f.kind === "outboard" ? `<button type="button" class="btn btn-green btn-sm" onclick="crmOutBoard_()">📤 Open</button>` : ""}${f.kind === "payunlinked" ? `<button type="button" class="btn btn-green btn-sm" onclick="crmPayLink_()">🔗 Open</button>` : ""}${f.kind === "outnomatch" ? `<button type="button" class="btn btn-outline btn-sm" onclick="policyAdmin_({ op: 'outreachDecide', row: ${Number(f.objRow)}, decision: 'dismiss' }, '✓ Removed.')">✕ OK, remove</button>` : ""}${f.kind === "outreach" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyOutreach(${Number(f.objRow)},'send')">✅ Send</button><button type="button" class="btn btn-outline btn-sm" onclick="policyOutreach(${Number(f.objRow)},'edit')">✏️ Edit</button><button type="button" class="btn btn-red btn-sm" onclick="policyOutreach(${Number(f.objRow)},'skip')">⏭ Skip</button>` : ""}${f.kind === "srcreq" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyDecideSource(${Number(f.objRow)},'approve')">✅ Approve change</button><button type="button" class="btn btn-red btn-sm" onclick="policyDecideSource(${Number(f.objRow)},'reject')">❌ Keep old source</button>${f.leadId && (crmData.leads || []).some(x => String(x.id) === String(f.leadId)) ? `<button type="button" class="btn btn-primary btn-sm" onclick="openLeadModal('${esc(f.leadId)}')">📂 Open lead</button>` : ""}` : ""}${(f.kind === "dispute" && f.restoreTo && f.leadId) ? `<button type="button" class="btn btn-green btn-sm" data-to="${esc(f.restoreTo)}" onclick="policyDecideSource(${Number(f.objRow)},'restore',this.dataset.to)">↩ Put back ${esc(f.restoreTo)}</button>` : ""}${f.kind === "leadsrc" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyConfirmLeadSource('${esc(f.leadId)}','Confirmed')">Confirm source</button><button type="button" class="btn btn-red btn-sm" onclick="policyConfirmLeadSource('${esc(f.leadId)}','Rejected')">Remove source</button>` : ""}${f.kind === "manual" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyReviewManual('${esc(f.paymentId)}','Confirmed')">Confirm</button><button type="button" class="btn btn-red btn-sm" onclick="policyReviewManual('${esc(f.paymentId)}','Rejected')">Reject</button>` : ""}${f.kind === "pcash" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyReviewParentFee('${esc(f.entryId)}','Confirmed')">Confirm</button><button type="button" class="btn btn-red btn-sm" onclick="policyReviewParentFee('${esc(f.entryId)}','Rejected')">Reject</button>` : ""}${f.kind === "late" && f.lateKey ? `<button type="button" class="btn btn-outline btn-sm" onclick="policyExcuseLate('${esc(f.lateKey)}')">Excuse</button>` : ""}${f.kind === "close" && f.month ? `<button type="button" class="btn btn-primary btn-sm" onclick="policyCloseMonth('${esc(f.month)}')">Close ${esc(policyMonthName_(f.month))}</button>` : ""}${f.canResolve ? `<button type="button" class="btn btn-outline btn-sm" onclick="policyResolveFlag('${esc(f.key)}', this.dataset.title)" data-title="${esc(f.title)}">✔ Mark resolved</button>` : ""}</div></div>`; const late_ = flags.filter(f => f.kind === "late" && / was late on lead /.test(f.title || "")), other_ = flags.filter(f => late_.indexOf(f) === -1); const by_ = {}; late_.forEach(f => { const n = String(f.title).split(" was late on lead ")[0]; (by_[n] = by_[n] || []).push(f); }); const sumOf_ = n => other_.filter(f => f.kind === "late" && String(f.title || "").indexOf(n + " has ") === 0); const usedSum_ = [];
+${flags.length ? (() => { const rowF_ = f => `<div style="padding:8px 0;border-top:1px solid #fecaca;font-size:13px;"><b>${flagIcon(f.kind)} ${esc(f.title)}</b><div style="white-space:pre-line;color:#334155;margin-top:2px;">${esc(String(f.detail || "").replace("in Settings on the policies page", "in More > Director Settings"))}</div><div style="margin-top:4px;display:flex;gap:6px;flex-wrap:wrap;">${f.kind === "rule" && f.ruleNo && f.key.indexOf("discuss|") === 0 ? `<button type="button" class="btn btn-outline btn-sm" onclick="policyRuleStatus('${esc(f.ruleNo)}','Agreed')">✅ Mark rule as agreed (final)</button>` : ""}${f.kind === "outcallb" ? `<button type="button" class="btn btn-green btn-sm" onclick="crmOutBoard_('', null, 'sent')">📞 Open and call</button>` : ""}${f.kind === "outboard" ? `<button type="button" class="btn btn-green btn-sm" onclick="crmOutBoard_()">📤 Open</button>` : ""}${f.kind === "payunlinked" ? `<button type="button" class="btn btn-green btn-sm" onclick="crmPayLink_()">🔗 Open</button>` : ""}${f.kind === "outnomatch" ? `<button type="button" class="btn btn-outline btn-sm" onclick="policyAdmin_({ op: 'outreachDecide', row: ${Number(f.objRow)}, decision: 'dismiss' }, '✓ Removed.')">✕ OK, remove</button>` : ""}${f.kind === "outreach" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyOutreach(${Number(f.objRow)},'send')">✅ Send</button><button type="button" class="btn btn-outline btn-sm" onclick="policyOutreach(${Number(f.objRow)},'edit')">✏️ Edit</button><button type="button" class="btn btn-red btn-sm" onclick="policyOutreach(${Number(f.objRow)},'skip')">⏭ Skip</button>` : ""}${f.kind === "srcreq" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyDecideSource(${Number(f.objRow)},'approve')">✅ Approve change</button><button type="button" class="btn btn-red btn-sm" onclick="policyDecideSource(${Number(f.objRow)},'reject')">❌ Keep old source</button>${f.leadId && (crmData.leads || []).some(x => String(x.id) === String(f.leadId)) ? `<button type="button" class="btn btn-primary btn-sm" onclick="openLeadModal('${esc(f.leadId)}')">📂 Open lead</button>` : ""}` : ""}${(f.kind === "dispute" && f.restoreTo && f.leadId) ? `<button type="button" class="btn btn-green btn-sm" data-to="${esc(f.restoreTo)}" onclick="policyDecideSource(${Number(f.objRow)},'restore',this.dataset.to)">↩ Put back ${esc(f.restoreTo)}</button>` : ""}${f.kind === "leadsrc" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyConfirmLeadSource('${esc(f.leadId)}','Confirmed')">Confirm source</button><button type="button" class="btn btn-red btn-sm" onclick="policyConfirmLeadSource('${esc(f.leadId)}','Rejected')">Remove source</button>` : ""}${f.kind === "manual" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyReviewManual('${esc(f.paymentId)}','Confirmed')">Confirm</button><button type="button" class="btn btn-red btn-sm" onclick="policyReviewManual('${esc(f.paymentId)}','Rejected')">Reject</button>` : ""}${f.kind === "pcash" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyReviewParentFee('${esc(f.entryId)}','Confirmed')">Confirm</button><button type="button" class="btn btn-red btn-sm" onclick="policyReviewParentFee('${esc(f.entryId)}','Rejected')">Reject</button>` : ""}${f.kind === "late" && f.lateKey ? `<button type="button" class="btn btn-outline btn-sm" onclick="policyExcuseLate('${esc(f.lateKey)}')">Excuse</button>` : ""}${f.kind === "close" && f.month ? `<button type="button" class="btn btn-primary btn-sm" onclick="policyCloseMonth('${esc(f.month)}')">Close ${esc(policyMonthName_(f.month))}</button>` : ""}${f.canResolve ? `<button type="button" class="btn btn-outline btn-sm" onclick="policyResolveFlag('${esc(f.key)}', this.dataset.title)" data-title="${esc(f.title)}">✔ Mark resolved</button>` : ""}</div></div>`; const late_ = flags.filter(f => f.kind === "late" && / was late on lead /.test(f.title || "")), other_ = flags.filter(f => late_.indexOf(f) === -1); const by_ = {}; late_.forEach(f => { const n = String(f.title).split(" was late on lead ")[0]; (by_[n] = by_[n] || []).push(f); }); const sumOf_ = n => other_.filter(f => f.kind === "late" && String(f.title || "").indexOf(n + " has ") === 0); const usedSum_ = [];
  return other_.filter(f => f.kind !== "late").map(rowF_).join("") + Object.keys(by_).map(n => { if (by_[n].length === 1) return rowF_(by_[n][0]); const sm = sumOf_(n); sm.forEach(f => usedSum_.push(f)); return `<details class="pol-late-grp"><summary><span>⏰ <b>${esc(n)}</b> — ${by_[n].length} late marks</span><small>Tap to see all</small></summary>${sm.map(rowF_).join("")}${by_[n].map(rowF_).join("")}</details>`; }).join("") + other_.filter(f => f.kind === "late" && usedSum_.indexOf(f) === -1).map(rowF_).join(""); })() : `<p style="font-size:13px;color:#166534;">Nothing needs your attention right now. 👍</p>`}
 <p style="font-size:11.5px;color:var(--muted);margin-top:6px;">After you discuss and finalise a rule: edit its text in the StaffPolicy sheet if needed, mark it as agreed here, then start a new agreement round.</p>
 </details>` : "";
@@ -3905,7 +3947,7 @@ const histLine2 = (k, fmt) => { const a = ((st.hist && st.hist[k]) || []).slice(
 const setChip = on => `<span class="pol-state ${on ? "on" : "off"}">${on ? "● On" : "○ Off"}</span>`;
 const setSwitch = (key, on, label) => `<button type="button" class="pol-switch${on ? " on" : ""}" role="switch" aria-checked="${on ? "true" : "false"}" aria-label="${esc(label)}" onclick="policySetPlain('${key}', ${on ? "false" : "true"})"><span class="pol-knob"></span><span class="pol-switch-t">${on ? "On" : "Off"}</span></button>`;
 const settingsHtml = r.isDirector ? `<div class="card">
-<h3 style="font-size:15px;">⚙️ Settings (Director only)</h3>
+<h3 style="font-size:15px;">⚙️ Money &amp; staff settings</h3>
 <p style="font-size:12px;color:var(--muted);margin:2px 0 10px;">Each change asks you to confirm before it is saved.</p>
 <div class="pol-setgrid">
 <div class="pol-set">
@@ -3943,10 +3985,12 @@ const settingsHtml = r.isDirector ? `<div class="card">
 </div>` : "";
 // 12 Dec 2026 (Rahul's pick 1): four summary boxes on top of Money & Fund. Same figures as the fund box below.
 const polSignedRs_ = n => n < 0 ? "−" + policyRupees_(-n) : policyRupees_(n);
-const moneyTopHtml = r.isDirector && sm ? `<div class="pol-mtop">
-<div class="pol-mbox c1"><span>💵 Collection this month</span><b>${policyRupees_(sm.totalCollection)}</b><small>${esc(monthLabel)}</small></div>
-<div class="pol-mbox c2"><span>🧰 Expense Fund balance</span><b class="${sm.expenseFundBalance < 0 ? "neg" : ""}">${polSignedRs_(sm.expenseFundBalance)}</b><small>All time</small></div>
-<div class="pol-mbox c3"><span>🛟 Reserve balance</span><b class="${sm.reserveBalance < 0 ? "neg" : ""}">${polSignedRs_(sm.reserveBalance)}</b><small>All time</small></div>
+// 23 Dec 2026: Expense Fund (minus) and Reserve (plus) side by side looked like money was saved. Now one net figure, and beside it what must still be paid back.
+// Same formula as "Net bureau balance" in Fund & expenses; no amount, rule or entry is changed.
+const polOwedOthers = polContrib.filter(c => c.name !== "Rahul Sir" && Number(c.remaining || 0) > 0), polDir = polContrib.find(c => c.name === "Rahul Sir") || null;
+const moneyTopHtml = r.isDirector && sm ? `<div class="pol-mtop three">
+<div class="pol-mbox ${polNet < 0 ? "cn" : "c2"}" role="button" tabindex="0" onclick="policyMoneyPane_('fund')"><span>⚖️ Net bureau balance</span><b>${polSignedRs_(polNet)}</b><small>${polNet < 0 ? "In minus" : "In plus"} · tap for details</small></div>
+<div class="pol-mbox c3" role="button" tabindex="0" onclick="policyMoneyPane_('fund')"><span>🤝 To pay back to ${polOwedOthers.length ? "Director and team" : "Director"}</span><b>${policyRupees_(polOwed)}</b><small>${polOwedOthers.length ? esc((polDir && polDir.remaining ? ["Director " + policyRupees_(polDir.remaining)] : []).concat(polOwedOthers.map(c => c.name.split(" ")[0] + " " + policyRupees_(c.remaining))).join(" · ")) : polDir ? `Put in ${policyRupees_(polDir.earlier + polDir.paid)} · got back ${policyRupees_(polDir.paidBack)}` : "No own-pocket money entered"}</small></div>
 <div class="pol-mbox c4"><span>👑 Your share this month</span><b>${dirTeamRow ? policyRupees_(dirTeamRow.month.earnedDue) : "-"}</b><small>Earned (collected)</small></div>
 </div>` : "";
 const closedList = r.closedMonths || [];
@@ -4093,8 +4137,7 @@ ${myFees.length ? `<h4 style="font-size:13.5px;margin:12px 0 4px;">My parent fee
 const polEntries = `${entryPickHtml}${cashHtml}${feeHtml}${regsHtml}${splitsHtml}${manualHtml}${heardHtml}`.trim();
 const polTabs = [
 { k: "rules", t: "📜 Rules & Consent", d: !answered && r.roundOpen },
-{ k: "money", t: r.isDirector ? "💰 Money & Fund" : "💰 My Money" },
-{ k: "more", t: r.isDirector ? "🔗 Links & Settings" : "🔗 Form Links" }
+{ k: "money", t: r.isDirector ? "💰 Money & Fund" : "💰 My Money" }
 ];
 let polTab = window.policyTab_ || ""; try { polTab = sessionStorage.getItem("alennPolicyTab") || polTab; } catch (e) {}
 if (!polTabs.some(x => x.k === polTab)) polTab = (!answered && r.roundOpen) ? "rules" : "money";
@@ -4107,10 +4150,6 @@ ${gateOn ? `<div class="pol-gate-bar"><div><b>🔒 Please answer the staff rules
 <!-- 13 Dec 2026: the copy-link bar is now only in the top row (Add entry / Parent link / Tutor link) -->
 <div class="pol-tabs" role="tablist">${polTabs.map(x => `<button type="button" role="tab" class="pol-tab${x.k === polTab ? " on" : ""}" data-tab="${x.k}" onclick="policyShowTab_('${x.k}')">${x.t}${x.d ? ' <span class="pol-dot" title="Your answer is pending"></span>' : ""}</button>`).join("")}</div>
 ${testBanner}
-<div class="pol-alerts">
-${fcHtml}
-${stalledHtml}
-</div>
 <div ${polSec("money")}>
 ${r.isDirector ? `<div class="pol-msub" role="tablist">${[["sum", "📊 Summary"], ["fund", "🧰 Fund &amp; expenses"], ["team", "👥 Team"], ["month", "🗓️ Monthly"], ...(polEntries ? [["ent", "🧾 Entries"]] : [])].map(x => `<button type="button" class="pol-msub-b${x[0] === polPane ? " on" : ""}" data-pane="${x[0]}" onclick="policyMoneyPane_('${x[0]}')">${x[1]}</button>`).join("")}</div>
 <div data-msec="sum"${mh("sum")}>${moneyTopHtml}</div>
@@ -4145,15 +4184,19 @@ ${policyTotalsLine(r.voteTotals)}
 <h3 style="font-size:15px;">💡 Suggestions from the team (anonymous)</h3>
 ${sugHtml}
 </div>
-</div>
-<div ${polSec("more")}>
-${settingsHtml}
+</div>`;
+// 23 Dec 2026: Policies holds only the rules and the answers. The Director's settings and all staff form links are in Director Settings; the two lead lists are on Today.
+const setBox = document.getElementById("polSetBox");
+if (setBox) setBox.innerHTML = r.isDirector ? `${testBanner}${settingsHtml}
 <div class="card">
-<h3 style="font-size:15px;">🔗 Staff form link${r.isDirector ? "s" : ""}</h3>
+<h3 style="font-size:15px;">🔗 Staff form links</h3>
 <p style="font-size:12.5px;color:#475569;margin:2px 0 10px;line-height:1.5;">Send the parent link to a parent who called you: the lead's source is filled in automatically. Send the tutor link to a tutor you are registering: the form shows your name under "Who from our team helped you?".</p>
 <div class="pol-lgrid">${linksHtml}</div>
-</div>
-</div>`;
+</div>` : "";
+const run_ = !!(fc && fc.on && (fc.running || []).length);
+const wTop = document.getElementById("polWorkTop"), wEnd = document.getElementById("polWorkEnd");
+if (wTop) wTop.innerHTML = run_ ? fcHtml : "";
+if (wEnd) wEnd.innerHTML = stalledHtml + (run_ ? "" : fcHtml);
 }
 function policyMarkPaidForm_(todayIso) {
 return `<details style="margin-top:8px;"><summary style="font-size:13.5px;font-weight:700;cursor:pointer;">✅ Mark a payment as paid</summary>
@@ -4946,6 +4989,17 @@ document.addEventListener("click", e => {
   }
   if (!e.target.closest("#crmGS")) res.hidden = true;
 });
+// 23 Dec 2026: the search box is always there on Parents and Tutors; on other pages the 🔍 button opens it. "Recent" shows only after a tap on the box.
+function crmFindOpen_() {
+  const d = document.getElementById("crmDashboard"), i = document.getElementById("crmGSearch"); if (!d || !i) return;
+  if (d.classList.contains("gs-open")) { crmFindClose_(); return; }
+  d.classList.add("gs-open"); i.focus();
+}
+function crmFindClose_() {
+  document.getElementById("crmDashboard")?.classList.remove("gs-open"); document.getElementById("crmGS")?.classList.remove("gs-on");
+}
+document.addEventListener("focusin", e => { if (e.target.id === "crmGSearch") document.getElementById("crmGS").classList.add("gs-on"); });
+document.addEventListener("click", e => { if (e.target.closest && !e.target.closest("#crmGS,#crmFindBtn")) crmFindClose_(); });
 function crmGoAlerts_() {
   const b = document.getElementById("crmAlertsBox");
   if (!b || !window.__crmAlertsOnN) { toast("✅ No alerts right now."); return; }
@@ -5073,6 +5127,26 @@ function crmMyBar_() {
 }
 /* 14 Dec 2026: Parents opens on "Active" (not confirmed, not closed). Confirmed, Closed and All are one tap away; the status buttons below work as before. */
 function leadIsActive_(l) { return !leadIsConfirmed(l) && (l.status || "New Lead") !== "Closed / Cancelled"; }
+// 23 Dec 2026: what a teacher is told. The final fee if it is fixed, else the parent's one amount. A range (₹2,800 – ₹4,900) is never sent.
+function leadFeeForTutor_(l, fee) {
+  const f = String(fee === undefined ? (l.monthlyFee || "") : fee).trim(); if (f) return "₹" + f + "/month";
+  const b = String(l.budget || "").replace(/^≈\s*/, "").replace(/\s*\(.*\)\s*$/, "").trim();
+  return !b || /discuss/i.test(b) || (b.replace(/,/g, "").match(/\d{3,6}/g) || []).length !== 1 ? "Discuss with Coordinator" : b;
+}
+function leadsStuckNew_(pool) { return (pool || []).filter(l => (l.status || "New Lead") === "New Lead" && String(l.assignedTutor || "").trim() && !isHiddenRecord(l)); }
+async function leadsMoveStuck_() {
+  const isDir = currentUser?.role === "director", list = leadsStuckNew_((crmData.leads || []).filter(l => isDir || l.assignedStaff === currentUser?.name));
+  if (!list.length) { toast("Nothing to move."); return; }
+  const ok = await policyConfirm_({ icon: "📅", title: "Move to Demo scheduled?", lines: list.slice(0, 12).map(l => `<b>${policyEsc_(l.name || "Parent")}</b> · ${policyEsc_(l.assignedTutor)}${l.demoDate ? " · demo " + policyEsc_(policyDmy_(String(l.demoDate).slice(0, 10))) : " · no demo date yet"}`).concat(list.length > 12 ? ["and " + (list.length - 12) + " more"] : []), ok: "Move", cancel: "Cancel" });
+  if (!ok) return;
+  let bad = 0;
+  for (const l of list) {
+    l.status = "Demo Scheduled";
+    try { const r = await postToBackend({ action: "updateLead", data: prepareLeadPayload(l) }); if (r && r.status && r.status !== "ok") { bad++; l.status = "New Lead"; } } catch (e) { bad++; l.status = "New Lead"; }
+  }
+  saveLocalCrm(); refreshCrmUI();
+  toast(bad ? "⚠ " + bad + " could not be saved. Please try again." : "✅ Moved " + list.length + " to Demo scheduled.");
+}
 function leadQuickChips_(pool, parked, statusF) {
   const box = document.getElementById("leadsQuickChips"); if (!box) return;
   const c = st => pool.filter(l => (l.status || "New Lead") === st).length;
@@ -5081,7 +5155,8 @@ function leadQuickChips_(pool, parked, statusF) {
   // 23 Dec 2026: the four daily-work buttons in front; tap the same one again to go back to Active
   const tile = (v, label, icon, col) => { const n = c(v), on = statusF === v; return `<button type="button" class="wk-t${on ? " on" : ""}${n ? "" : " zero"}" aria-pressed="${on}" style="--wk:${col}" onclick="const s=document.getElementById('leadStatusFilter');if(s){s.value='${on ? "ACTIVE" : v}';renderLeads();}"><span class="wk-n">${icon}${n}</span><span class="wk-l">${label}</span></button>`; };
   const more = (nt || statusF === "NEEDTUTOR" ? chip("NEEDTUTOR", "New tutor needed", nt, "red") : "") + (hold || statusF === "Demo On Hold" ? chip("Demo On Hold", "Demo on hold", hold) : "") + (decl || statusF === "Demo Declined / Rejected" ? chip("Demo Declined / Rejected", "Demo declined", decl) : "");
-  box.innerHTML = `<div class="wk">` + tile("New Lead", "New / to assign", `<svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="3.500"/><path d="M3.500 20c.6-3.600 3.200-5.500 6.500-5.500 1.600 0 3 .4 4.100 1.300M18 14v6M15 17h6"/></svg>`, "#1d4ed8") + tile("Demo Scheduled", "Demo scheduled", `<svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.500" width="16" height="15" rx="2.500"/><path d="M4 10.500h16M8.500 3.500v4M15.500 3.500v4"/></svg>`, "#7c3aed") + tile("Demo Completed", "Demo done", `<svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.300 2.800 2.700L16 9.500"/></svg>`, "#15803d") + tile("Payment Pending", "Payment pending", `<svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.500"/><path d="M3 10.500h18M7 15h4"/></svg>`, "#b45309") + `</div>` +
+  const stuck = leadsStuckNew_(pool);
+  box.innerHTML = (stuck.length ? `<div class="lq-stuck"><span><b>${stuck.length} lead${stuck.length === 1 ? " has" : "s have"} a tutor but ${stuck.length === 1 ? "is" : "are"} still in New</b><small>${esc(stuck.slice(0, 3).map(l => l.name || "Parent").join(", "))}${stuck.length > 3 ? " +" + (stuck.length - 3) : ""}</small></span><button type="button" onclick="leadsMoveStuck_()">Move to Demo scheduled</button></div>` : "") + `<div class="wk">` + tile("New Lead", "New / to assign", `<svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="3.500"/><path d="M3.500 20c.6-3.600 3.200-5.500 6.500-5.500 1.600 0 3 .4 4.100 1.300M18 14v6M15 17h6"/></svg>`, "#1d4ed8") + tile("Demo Scheduled", "Demo scheduled", `<svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.500" width="16" height="15" rx="2.500"/><path d="M4 10.500h16M8.500 3.500v4M15.500 3.500v4"/></svg>`, "#7c3aed") + tile("Demo Completed", "Demo done", `<svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.300 2.800 2.700L16 9.500"/></svg>`, "#15803d") + tile("Payment Pending", "Payment pending", `<svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.500"/><path d="M3 10.500h18M7 15h4"/></svg>`, "#b45309") + `</div>` +
     (more ? `<div class="wk-more">${more}</div>` : "") +
     `<div class="lq-main">` + chip("ACTIVE", "Active", pool.filter(leadIsActive_).length, "big", true) + chip("CONFIRMED", "Confirmed", pool.filter(leadIsConfirmed).length, "big") + chip("Closed / Cancelled", "Closed", c("Closed / Cancelled"), "big") + chip("", "All", pool.length, "big") +
     (parked ? `<button type="button" class="crm-lq-c big fl" title="Flagged (kept aside)" aria-label="Flagged, kept aside: ${parked}" onclick="crmGo_('flagged')"><svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><b>${parked}</b></button>` : "") + `</div>`;
@@ -5107,12 +5182,21 @@ document.getElementById("ctab-" + t)?.classList.toggle("active", t === tab);
 const panel = document.getElementById("panel-" + t);
 if (panel) panel.style.display = (t === tab) ? "block" : "none";
 });
+if (tab === "leads" && leadBoardWho_ && !window.__crmPopping) { leadBoardWho_ = ""; try { if (history.state && history.state.lbWho) history.replaceState(Object.assign({}, history.state, { lbWho: "" }), "", location.href); } catch (e) {} renderLeads(); }
+try { if (tab !== document.getElementById("crmDashboard")?.getAttribute("data-tab")) crmFindClose_(); } catch (e) {}
 if (tab === "policies") loadStaffPolicies("tab");
-if (tab === "today") { try { crmTodayRender_(); if (typeof loadStaffPolicies === "function" && !(typeof staffPolicyCache !== "undefined" && staffPolicyCache)) loadStaffPolicies(true); } catch (e) {} }
+if (tab === "today") { try { crmTodayRender_(); if (typeof loadStaffPolicies === "function") loadStaffPolicies((typeof staffPolicyCache !== "undefined" && staffPolicyCache) ? "tab" : true); } catch (e) {} }
+if (tab === "settings") policySetLoad_();
 try { document.getElementById("crmDashboard")?.classList.toggle("on-policies", tab === "policies"); document.getElementById("crmDashboard")?.setAttribute("data-tab", tab); } catch (e) {}
 // 13 Dec 2026: Alerts is its own page (only the alerts show); leaving it closes the alerts bar again unless something is new.
 try { document.getElementById("crmDashboard")?.classList.toggle("on-alerts", tab === "alerts"); if (tab !== "alerts" && window.crmAlertsReveal_) { window.crmAlertsReveal_ = false; crmAlertsSync_(); } } catch (e) {}
 try { crmQnavSync_(tab); } catch (e) {}
+}
+async function policySetLoad_() {
+  const b = document.getElementById("polSetBox"); if (!b) return;
+  if (!b.childElementCount) b.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);">⏳ Loading settings…</div>`;
+  let r = null; try { r = await loadStaffPolicies("tab"); } catch (e) {}
+  if (!r && !b.querySelector(".pol-setgrid")) b.innerHTML = `<div class="card" style="color:#991b1b;">⚠ Could not load these settings. <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('polSetBox').innerHTML='';policySetLoad_()">Try again</button></div>`;
 }
 function filterPendingTutorReports() {
 switchCrmTab("leads");
@@ -5797,10 +5881,11 @@ return !q || hay.includes(q);
 });
 const bar = document.getElementById("leadsCountBar");
 const nonDefaultView = !!(q || areaF || flagF || marketF || sf || onlyPendingReports || leadRange !== "all" || statusF !== "ACTIVE");
-const actNote = statusF === "ACTIVE" ? (q ? ` <span class="lq-note">· searching in all leads</span>` : (leadView === "board" ? ` <span class="lq-note">· board shows all leads</span>` : "")) : "";
+const actNote = statusF === "ACTIVE" ? (q ? ` <span class="lq-note">· searching in all leads</span>` : (leadView === "board" ? ` <span class="lq-note">· all leads</span>` : "")) : "";
 if (bar) bar.innerHTML = `<span><b>${list.length}</b> of ${visiblePool.length - parkedCount} leads${actNote}</span>${nonDefaultView ? crmClearBtn_("resetLeadFilters") : ""}` + (statusF === "Closed / Cancelled" ? crmCloseReasonSummary_(list) : "");
 const el = document.getElementById("leadsList");
-if (!list.length) {
+leadBoardSync_();
+if (!list.length && !(leadView === "board" && isDir)) {
 el.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);">${statusF === "ACTIVE" && !nonDefaultView ? "🎉 No active leads right now. Confirmed and Closed leads are under their buttons above." : "No tuition leads match current filters."}</div>`;
 return;
 }
@@ -5808,11 +5893,35 @@ if (leadView === "board") { el.innerHTML = leadBoardHtml(list, isDir); return; }
 // High Priority / Payment Due first so they are seen first
 const prio = l => /high priority/i.test(getNormalizedFlag(l)) ? 0 : leadNeedsTutor_(l) ? 0.5 : /payment due/i.test(getNormalizedFlag(l)) ? 1 : 2; // 18 Dec 2026: demo-fail leads (new tutor needed) come right after High Priority
 const sorted = list.slice().sort((x, y) => prio(x) - prio(y));
+if (statusF === "Demo Scheduled") { el.innerHTML = leadDemoView_(sorted, isDir && !sf); return; }
+leadDemoWho_ = "";
 el.innerHTML = sorted.map(leadCardHtml).join("");
+}
+// 23 Dec 2026: "Demo scheduled" is in working order (today, result due, upcoming, no date). The Director also sees the count of each person; a tap shows only that person's demos.
+let leadDemoWho_ = "";
+function leadDemoKind_(l, today) {
+  const v = String(l.demoDate || ""), m = v.match(/^(\d{2})-(\d{2})-(\d{4})/), d = m ? m[3] + "-" + m[2] + "-" + m[1] : v.slice(0, 10);
+  return !d ? [3, ""] : d === today ? [0, String(l.demoTime || "")] : d < today ? [1, d] : [2, d];
+}
+function leadDemoView_(list, byPerson) {
+  const today = crmTodayIso_(), rows = list.map(l => ({ l, k: leadDemoKind_(l, today), o: l.assignedStaff || "Unassigned" }));
+  rows.sort((a, b) => a.k[0] - b.k[0] || a.k[1].localeCompare(b.k[1]));
+  const cards = a => a.map(x => leadCardHtml(x.l)).join("");
+  if (!byPerson) return cards(rows);
+  const order = ["Rahul Sir", "Vaibhav Mishra", "Amar Srivastava", "Rishikesh Pandey"];
+  rows.forEach(x => { if (order.indexOf(x.o) === -1) order.push(x.o); });
+  if (leadDemoWho_ && order.indexOf(leadDemoWho_) === -1) leadDemoWho_ = "";
+  const sub = a => { const n = i => a.filter(x => x.k[0] === i).length; return [[0, "today"], [1, "result due"], [2, "upcoming"], [3, "no date"]].map(p => n(p[0]) ? n(p[0]) + " " + p[1] : "").filter(Boolean).join(" · ") || "none"; };
+  const tile = (who, label, a) => `<button type="button" class="dm-t${leadDemoWho_ === who ? " on" : ""}${a.length ? "" : " zero"}" aria-pressed="${leadDemoWho_ === who}" data-who="${esc(who)}" onclick="leadDemoWho_=this.dataset.who;renderLeads()"><b>${a.length}</b><span>${esc(label)}</span><small>${sub(a)}</small></button>`;
+  const of = o => rows.filter(x => x.o === o);
+  // the counts sit right under the four work buttons, so no scrolling is needed
+  const wk = document.querySelector("#leadsQuickChips .wk"), who = `<div class="dm-who">${tile("", "Total", rows)}${order.map(o => tile(o, o, of(o))).join("")}</div>`;
+  if (wk) wk.insertAdjacentHTML("afterend", who);
+  return (wk ? "" : who) + (leadDemoWho_ ? cards(of(leadDemoWho_)) || `<div class="card" style="text-align:center;color:var(--muted);">No demo scheduled for ${esc(leadDemoWho_)}.</div>` : order.filter(o => of(o).length).map(o => `<h4 class="dm-h">${esc(o)} <b>${of(o).length}</b></h4>` + cards(of(o))).join(""));
 }
 let leadView = "list";
 function setLeadView(v) {
-  leadView = v;
+  leadView = v; leadBoardWho_ = "";
   const a = document.getElementById("lvBtn-list"), b = document.getElementById("lvBtn-board");
   if (a) a.className = "btn btn-sm " + (v === "list" ? "btn-primary" : "btn-outline");
   if (b) b.className = "btn btn-sm " + (v === "board" ? "btn-primary" : "btn-outline");
@@ -5827,52 +5936,87 @@ function leadDemoRejected(l) {
 function leadIsConfirmed(l) { return l.status === "Tuition Confirmed" || l.status === "Payment Pending"; }
 function leadBoardCardHtml(l) {
   const tut = resolveAssignedTutor(l);
-  const tName = tut && (tut.name || tut.label) ? esc(tut.name || tut.label) : `<span style="color:#b91c1c;font-weight:700;">No tutor yet</span>`;
-  const created = l.createdAt ? `📅 Lead: ${esc(String(l.createdAt).slice(0, 10))}` : "";
+  const tName = tut && (tut.name || tut.label) ? esc(tut.name || tut.label) : `<span class="lb-red">No tutor yet</span>`;
+  const day = v => esc(policyDmy_(String(v || "").slice(0, 10)));
+  const created = l.createdAt ? `📅 Lead: ${day(l.createdAt)}` : "";
   let coordLine = "";
   if (l.assignedStaff && l.assignedStaff !== "Unassigned") {
     if (l.staffAssignedDate) {
       const days = Math.floor((Date.now() - new Date(l.staffAssignedDate + "T00:00:00").getTime()) / 86400000);
-      coordLine = `<div style="font-size:11.5px;color:#334155;margin-top:2px;">👤 Given to coordinator: <b>${esc(l.staffAssignedDate)}</b>${isNaN(days) ? "" : " (" + (days <= 0 ? "today" : days + " days ago") + ")"}</div>`;
+      coordLine = `<div class="lb-s">👤 Given to coordinator: <b>${day(l.staffAssignedDate)}</b>${isNaN(days) ? "" : " (" + (days <= 0 ? "today" : days + (days === 1 ? " day ago" : " days ago")) + ")"}</div>`;
     } else {
-      coordLine = `<div style="font-size:11.5px;color:#94a3b8;margin-top:2px;">👤 Given to coordinator: date not recorded (older lead)</div>`;
+      coordLine = `<div class="lb-s">👤 Given to coordinator: date not recorded (older lead)</div>`;
     }
-  }
-  const allotted = l.assignedDate ? ` • 🎓 Allotted: ${esc(l.assignedDate)}` : "";
-  return `<div class="card" style="margin:0 0 8px;padding:10px;cursor:pointer;" onclick="openLeadModal('${esc(l.id)}')">
-    <div style="font-weight:800;font-size:13.5px;">${esc(l.name || "Parent")}</div>
-    <div style="font-size:12px;color:#334155;">${esc(l.classExam || "")}${l.subjects ? " • " + esc(l.subjects) : ""}</div>
-    <div style="font-size:12px;color:#334155;">📍 ${esc(l.area || "-")}</div>
-    <div style="font-size:12px;margin-top:2px;">🎓 ${tName} • <b>${esc(l.status || "New Lead")}</b></div>
-    ${leadDemoRejected(l) ? `<div style="font-size:11.5px;font-weight:800;color:#b91c1c;margin-top:3px;">🔁 Demo rejected — assign a new tutor</div>` : ""}
+  } else coordLine = `<div class="lb-s lb-amb">🕳 Unassigned</div>`;
+  const allotted = l.assignedDate ? ` · 🎓 Allotted: ${day(l.assignedDate)}` : "";
+  return `<div class="card lbk" role="button" tabindex="0" onclick="openLeadModal('${esc(l.id)}')">
+    <div class="lbk-h"><b>${esc(l.name || "Parent")}</b><span class="lb-st">${esc(l.status || "New Lead")}</span></div>
+    <div class="lbk-t">${esc(l.classExam || "")}${l.subjects ? " · " + esc(l.subjects) : ""}</div>
+    <div class="lbk-t">📍 ${esc(l.area || "-")} · 🎓 ${tName}</div>
+    ${leadDemoRejected(l) ? `<div class="lbk-t lb-red">🔁 Demo rejected: assign a new tutor</div>` : ""}
     ${coordLine}
-    <div style="font-size:11px;color:#64748b;margin-top:2px;">${created}${allotted}</div>
+    <div class="lb-s">${created}${allotted}</div>
   </div>`;
+}
+// 23 Dec 2026: "Columns" no longer scrolls sideways. The Director first sees one row per person; a tap opens that person's own page.
+// Pending, payment pending and confirmed leads are in separate parts; closed leads stay folded until tapped. A coordinator sees his own page directly.
+let leadBoardWho_ = "";
+const leadBoardOpen_ = {};
+function leadBoardParts_(items) {
+  const closed = items.filter(l => l.status === "Closed / Cancelled"), pay = items.filter(l => l.status === "Payment Pending"), conf = items.filter(l => l.status === "Tuition Confirmed");
+  const pend = items.filter(l => !leadIsConfirmed(l) && l.status !== "Closed / Cancelled");
+  return { pend: pend.filter(leadDemoRejected).concat(pend.filter(l => !leadDemoRejected(l))), pay, conf, closed };
 }
 function leadBoardHtml(list, isDir) {
   const sorted = list.slice().sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
-  let cols;
-  if (isDir) {
-    const order = ["Unassigned", "Rahul Sir", "Vaibhav Mishra", "Amar Srivastava", "Rishikesh Pandey"];
-    sorted.forEach(l => { const o = l.assignedStaff || "Unassigned"; if (order.indexOf(o) === -1) order.push(o); });
-    cols = order.map(o => ({ title: o === "Unassigned" ? "🕳 Unassigned" : "👤 " + o, items: sorted.filter(l => (l.assignedStaff || "Unassigned") === o), warn: o === "Unassigned" }));
-  } else {
-    cols = [
-      { title: "🔁 Demo Rejected — New Tutor", items: sorted.filter(leadDemoRejected), warn: true },
-      { title: "⏳ Not Confirmed", items: sorted.filter(l => !leadIsConfirmed(l) && l.status !== "Closed / Cancelled" && !leadDemoRejected(l)), warn: true },
-      { title: "✅ Confirmed", items: sorted.filter(leadIsConfirmed) },
-      { title: "❌ Closed / Cancelled", items: sorted.filter(l => l.status === "Closed / Cancelled") }
-    ];
-  }
-  return `<div style="display:flex;gap:10px;overflow-x:auto;align-items:flex-start;padding-bottom:8px;">` + cols.map(c => {
-    const conf = c.items.filter(leadIsConfirmed).length;
-    const sub = isDir ? `<div style="font-size:11px;color:#64748b;">${conf} confirmed • ${c.items.length - conf} pending</div>` : "";
-    return `<div style="flex:0 0 260px;min-width:260px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:8px;">
-      <div style="font-weight:800;font-size:13.5px;margin-bottom:6px;${c.warn ? "color:#b45309;" : ""}">${c.title} (${c.items.length})${sub}</div>
-      ${c.items.length ? c.items.map(leadBoardCardHtml).join("") : `<div style="font-size:12px;color:#94a3b8;text-align:center;padding:10px;">—</div>`}
-    </div>`;
+  if (isDir && !leadBoardWho_) return leadBoardPeople_(sorted);
+  const items = isDir ? sorted.filter(l => (l.assignedStaff || "Unassigned") === leadBoardWho_) : sorted;
+  const p = leadBoardParts_(items);
+  const part = (k, title, arr, open, empty) => {
+    if (!arr.length && !empty) return "";
+    const on = k in leadBoardOpen_ ? leadBoardOpen_[k] : open;
+    return `<details class="lb-part ${k}"${on ? " open" : ""} ontoggle="leadBoardOpen_['${k}']=this.open"><summary><span>${title}</span><b>${arr.length}</b><i>${k === "closed" ? "Tap to open" : ""}</i></summary><div class="lb-grid">${arr.length ? arr.map(leadBoardCardHtml).join("") : `<p class="lb-none">${empty}</p>`}</div></details>`;
+  };
+  const body = part("pend", "Pending", p.pend, true, "No pending leads.") + part("pay", "Payment pending", p.pay, true, "") + part("conf", "Confirmed", p.conf, true, "No confirmed leads.") + part("closed", "Closed", p.closed, false, "");
+  if (!isDir) return body;
+  const n = document.getElementById("leadFiltersN"), filt = (n && n.textContent) || (document.getElementById("leadSearch") || {}).value || leadRange !== "all" || (document.getElementById("leadStatusFilter") || {}).value !== "ACTIVE";
+  return `<div class="lb-head"><button type="button" onclick="leadBoardBack_()">‹ Back</button><h3>${esc(leadBoardWho_)}</h3><span>${items.length} lead${items.length === 1 ? "" : "s"}</span></div>` +
+    (filt ? `<div class="lb-filt">Filters are on, so some leads may be hidden. <button type="button" onclick="resetLeadFilters()">Clear filters</button></div>` : "") + body;
+}
+function leadBoardPeople_(sorted) {
+  const only = (document.getElementById("leadStaffFilter") || {}).value || "";
+  const order = ["Rahul Sir", "Vaibhav Mishra", "Amar Srivastava", "Rishikesh Pandey"];
+  sorted.forEach(l => { const o = l.assignedStaff || "Unassigned"; if (o !== "Unassigned" && order.indexOf(o) === -1) order.push(o); });
+  if (sorted.some(l => (l.assignedStaff || "Unassigned") === "Unassigned")) order.unshift("Unassigned"); else order.push("Unassigned");
+  return `<div class="lb-people">` + order.filter(o => !only || o === only).map(o => {
+    const p = leadBoardParts_(sorted.filter(l => (l.assignedStaff || "Unassigned") === o)), un = o === "Unassigned";
+    return `<button type="button" class="lb-person${un ? " un" : ""}" onclick="leadBoardOpenWho_(this.dataset.who)" data-who="${esc(o)}"><span class="lb-av">${un ? "?" : esc(o.charAt(0))}</span><span class="lb-nm"><b>${esc(o)}</b><small>${p.pend.length} pending${p.pay.length ? ` · ${p.pay.length} payment pending` : ""} · ${p.conf.length} confirmed${p.closed.length ? ` · ${p.closed.length} closed` : ""}</small></span><i>›</i></button>`;
   }).join("") + `</div>`;
 }
+function leadBoardTop_() {
+  const q = document.getElementById("crmQnav"); if (!q) return;
+  const y = q.getBoundingClientRect().top + window.scrollY - 64; if (window.scrollY > y) window.scrollTo(0, Math.max(0, y));
+}
+function leadBoardSync_() {
+  const d = document.getElementById("crmDashboard"); if (d) d.classList.toggle("lb-page", !!(leadBoardWho_ && leadView === "board" && currentUser?.role === "director"));
+}
+function leadBoardOpenWho_(who) {
+  window.__lbY = window.scrollY;
+  leadBoardWho_ = who; delete leadBoardOpen_.closed;
+  try { history.pushState(Object.assign({}, history.state || {}, { crmTab: "leads", lbWho: who }), "", location.href); } catch (e) {}
+  renderLeads(); leadBoardTop_();
+}
+function leadBoardBack_() {
+  if (history.state && history.state.lbWho) { history.back(); return; }
+  leadBoardWho_ = ""; renderLeads();
+}
+window.addEventListener("popstate", ev => {
+  if (leadView !== "board" || currentUser?.role !== "director") return;
+  const who = (ev.state && ev.state.lbWho) || "";
+  if (who === leadBoardWho_) return;
+  leadBoardWho_ = who;
+  if (document.getElementById("crmDashboard")?.getAttribute("data-tab") === "leads") { renderLeads(); if (!who) window.scrollTo(0, window.__lbY || 0); }
+});
 function renderFlaggedSection() {
 const isDir = currentUser?.role === "director";
 const fType = document.getElementById("flaggedTypeFilter")?.value || "";
@@ -6921,6 +7065,17 @@ l.assignedDate = (assignDateEl && assignDateEl.value) ? assignDateEl.value : (l.
 l.assignedDate = "";
 }
 l.status = document.getElementById("lmStatus").value;
+// 23 Dec 2026: a tutor chosen here and saved now moves the lead to "Demo Scheduled" by itself. Before, only the blue "Fix the demo" button did that; the plain Save kept it in "New".
+// A status picked by hand is never touched.
+let movedDemo_ = "";
+if (nextTutorLabel && l.status === prevStatus && !reopenLead_) {
+const demoNow_ = document.getElementById("lmDemoDate")?.value || "";
+const tutorNew_ = nextTutorLabel !== prevTutorLabel || (!!prevTutorId && !!nextTutorId && String(prevTutorId) !== String(nextTutorId));
+if (prevStatus === "New Lead" || (prevStatus === "Demo Declined / Rejected" && tutorNew_) || (prevStatus === "Demo On Hold" && (tutorNew_ || (demoNow_ >= today && demoNow_ !== String(l.demoDate || "").slice(0, 10))))) {
+l.status = "Demo Scheduled";
+movedDemo_ = demoNow_ ? "✅ Saved. The lead is now in Demo scheduled." : "✅ Saved. The lead is now in Demo scheduled. Please set the demo date too.";
+}
+}
 if (closeWhy_) { l.closeReason = closeWhy_; l.closedAt = today; }
 l.confirmedDate = document.getElementById("lmConfirmedDate").value || ((l.status === "Tuition Confirmed" || l.status === "Payment Pending") ? today : "");
 if (document.getElementById("lmAddress")) l.address = document.getElementById("lmAddress").value.replace(/\s+/g, " ").trim();
@@ -6964,7 +7119,7 @@ saveLocalCrm();
 closeModal("leadModal");
 refreshCrmUI();
 if (!window._deferLeadBackendPost) await postToBackend({ action: "updateLead", data: prepareLeadPayload(l) });
-toast(reopenLead_ ? "✅ Lead brought back to Active (Demo Scheduled)." : tutorChanged || staffChanged
+toast(movedDemo_ ? movedDemo_ : reopenLead_ ? "✅ Lead brought back to Active (Demo Scheduled)." : tutorChanged || staffChanged
 ? "✅ Updated! Previous record safely archived in History."
 : "✅ Tuition assignment & verification saved!");
 }
@@ -7442,7 +7597,7 @@ toast("ℹ Scan triggered. Syncing latest Google Sheet...");
 toast("⚠ Syncing latest Google Sheet data...");
 }
 await syncFromSheet();
-if (btn) { btn.disabled = false; btn.textContent = "📧 Scan Gmail Docs"; }
+if (btn) { btn.disabled = false; btn.textContent = "Scan Gmail docs"; }
 }
 function buildParentAssignmentWaPayload(overrideLeadId) {
 const id = overrideLeadId || document.getElementById("lmId")?.value;
@@ -8445,9 +8600,7 @@ const classLabel = l.specificClass ? `${l.classExam} (${l.specificClass})` : (l.
 const demoLine = (demoDate || demoTime)
 ? `${demoDate || "TBD"}${demoTime ? " at " + demoTime : ""}`
 : (l.timing || "As discussed");
-const feeLine = monthlyFee
-? `₹${monthlyFee}/month`
-: (l.budget && l.budget !== "Discuss on Call" ? l.budget : "Discuss with Coordinator");
+const feeLine = leadFeeForTutor_(l, monthlyFee);
 const parentPhoneClean = cleanWaPhone(l.phone || "");
 const tutorPortalUrl = (OFFICIAL_PAYMENT_CONFIG.websiteUrl || "https://mytuitiontutor.com").replace(/\/+$/, "") + "/#update-tutor-profile";
 const msg =
@@ -8709,7 +8862,7 @@ report = json;
 }
 } catch (_) {}
 if (!report) report = computeLocalDuplicateReport();
-if (btn) { btn.disabled = false; btn.textContent = "🔍 Check Duplicates"; }
+if (btn) { btn.disabled = false; btn.textContent = "Check duplicates"; }
 let modal = document.getElementById("crmDuplicateModal");
 if (!modal) {
 modal = document.createElement("div");
@@ -9520,7 +9673,7 @@ html.crm-lock,html.crm-lock body{overflow:hidden!important;overscroll-behavior:n
 #policyBox details.pol-group{margin-bottom:6px!important;border-radius:14px!important}
 #policyBox details.pol-group>summary{padding:10px 12px!important;display:flex!important;align-items:center;gap:6px}
 #policyBox details.pol-group>summary .pol-rhead{flex:1;min-width:0}
-#policyBox .pol-rhead{display:grid!important;grid-template-columns:30px 1fr auto;align-items:center;gap:8px}
+#policyBox .pol-rhead{display:grid!important;grid-template-columns:30px 1fr auto auto;align-items:center;gap:8px}
 #policyBox .pol-rno{width:30px!important;height:30px!important;min-width:30px!important;font-size:13px!important;display:flex;align-items:center;justify-content:center}
 #policyBox .pol-rtitle{font-size:14px!important;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #policyBox .pol-chip{font-size:11px!important;padding:3px 8px!important;white-space:nowrap}
@@ -9889,7 +10042,9 @@ function crmLeadCardTidy_(h, l) {
         ["📍", "Address", l.address], ["📞", "Phone", l.phone], ["✉️", "Email", l.parentEmail]
       ].filter(r => String(r[2] || "").trim());
       const g = document.createElement("div"); g.className = "lc2-facts";
-      g.innerHTML = rows.map(r => `<div><span>${r[0]} ${r[1]}</span><b>${esc(r[2])}</b></div>`).join("");
+      const canFee = leadIsActive_(l) && currentUser && (currentUser.role === "director" || l.assignedStaff === currentUser.name);
+      if (canFee && !fee) rows.splice(rows.findIndex(r => r[1] === "Address" || r[1] === "Phone" || r[1] === "Email"), 0, ["💵", "Final fee", "Not fixed yet"]);
+      g.innerHTML = rows.map(r => { const ff = canFee && (r[1] === "Fee" || r[1] === "Final fee"); return `<div${ff ? ' class="ff-row"' : ""}><span>${r[0]} ${ff ? "Final fee" : r[1]}</span><b>${esc(ff && fee ? "₹" + Number(l.monthlyFee || 0).toLocaleString("en-IN") + " / month (50%: ₹" + Math.round(Number(l.monthlyFee || 0) * 0.5).toLocaleString("en-IN") + ")" : r[2])}</b>${ff ? `<button type="button" class="ff-btn" onclick="crmFinalFee_('${esc(String(l.id))}')">${fee ? "Change" : "Set fee"}</button>` : ""}</div>`; }).join("");
       if (old.length) { old[0].before(g); old.forEach(o => o.remove()); }
       l = Object.assign({}, l, { parentEmail: "", classTiming: "", demoDate: "", demoTime: "" }); // already shown above
     }
@@ -10323,7 +10478,7 @@ function crmTutorLastContact_(t) {
           card.innerHTML = `<div class="mym-h">📈 ${isDir ? "Team" : "My"} month — ${esc(mm)}</div>${ms && !isDir ? `<div class="mym-win">🎉 Well done! ${ms === 1 ? "Your first tuition" : ms + " tuitions"} confirmed this month.</div>` : ""}<div class="mym-bar"><i style="width:${pct}%"></i></div><div class="mym-cmp">${esc(cmp)}${streak ? ` · 🔥 ${streak} day${streak === 1 ? "" : "s"} on time` : ""}</div><div class="mym-g">
             <button type="button" onclick="crmTodayLeads_('ACTIVE')"><b>${got}</b><span>leads received</span></button>
             <button type="button" onclick="crmTodayLeads_('CONFIRMED')"><b>${conf.length}</b><span>tuitions confirmed</span></button>
-            <button type="button" onclick="crmGo_('money')"><b>${rup(col)}</b><span>fee collected</span></button>
+            <button type="button" onclick="crmGoMoney_()"><b>${rup(col)}</b><span>fee collected</span></button>
             <button type="button" class="${dueN ? "due" : ""}" onclick="crmTodayLeads_('CONFIRMED')"><b>${rup(due)}</b><span>fee still to come${dueN ? " (" + dueN + ")" : ""}</span></button></div>
             <div class="mym-earn"><div>💰 <b>${isDir ? "Your share" : "Your earning"} (confirmed): ~${rup(earned)}</b></div>${maybe ? `<div class="mym-maybe">✨ If your ${maybeN} pending tuition${maybeN === 1 ? "" : "s"} confirm: <b>+~${rup(maybe)}</b></div>` : ""}<small>Estimate only — the final amount is in Money after the fee comes in.</small></div>
             ${praise ? `<div class="mym-ph">👏 Team this month — tap to praise on WhatsApp</div>${praise}` : ""}`;
@@ -10978,16 +11133,17 @@ function crmSrcReasonSheet_(from, to) {
     return { at: d, what: what, late: late > 0 ? h : -1, cls: late > 0 ? "late" : df === 0 ? "today" : "soon",
       when: late > 0 ? (h > 47 ? Math.floor(h / 24) + " days late" : h > 0 ? h + (h === 1 ? " hour" : " hours") + " late" : "Due now") : (df === 0 ? "Today " : df === 1 ? "Tomorrow " : d.toLocaleDateString("en-GB", { day: "2-digit", month: "short" }) + ", ") + tm };
   };
-  function nextSave(l, line, cb, msg) {
+  function nextSave(l, line, cb, msg, keepNext) {
     var who = (currentUser && currentUser.name) || "Staff", n0 = new Date();
     l.notes = (l.notes ? String(l.notes).replace(/\s+$/, "") + "\n" : "") + ("0" + n0.getDate()).slice(-2) + "-" + ("0" + (n0.getMonth() + 1)).slice(-2) + "-" + n0.getFullYear() + " " + line + (cb ? " · " + fmt(cb) : "") + " (" + who + ")";
-    l.callBackAt = cb ? isoLocal(cb) : "";
+    if (!keepNext) l.callBackAt = cb ? isoLocal(cb) : "";
     var n = $("lmNotes"); if (n && activeLeadModalData && String(activeLeadModalData.id) === String(l.id)) n.value = l.notes;
     try { saveLocalCrm(); } catch (e) {}
     try { postToBackend({ action: "updateLead", data: prepareLeadPayload(l) }); } catch (e) {}
     try { renderLeads(); } catch (e) {}
     try { if ($("crmDashboard").getAttribute("data-tab") === "today") crmTodayRender_(); } catch (e) {}
     toast(msg);
+    if (window.__noNext) { window.__noNext = false; setTimeout(function () { try { if (!$("crmPickSheet") && crmNoNextLeft_()) crmNoNext_(); } catch (e) {} }, 700); }
   }
   window.crmNextDate_ = function (id) {
     var l = (crmData.leads || []).find(function (x) { return String(x.id) === String(id); }); if (!l) return;
@@ -11010,6 +11166,26 @@ function crmSrcReasonSheet_(from, to) {
       if (!when || isNaN(when)) { toast("⚠ Choose the date and time"); return; }
       if (when <= new Date()) { toast("⚠ This time has passed. Choose a later time."); return; }
       shut(); nextSave(l, "📅 Next: " + w, when, "✅ Next date saved: " + w);
+    };
+  };
+  // 23 Dec 2026: Final fee = the one monthly amount agreed with the parent. Teachers see only this on WhatsApp. It is the same "Monthly fee" box of the lead, so nothing has to be typed twice later.
+  window.crmFinalFee_ = function (id) {
+    var l = (crmData.leads || []).find(function (x) { return String(x.id) === String(id); }); if (!l) return;
+    var old = Number(String(l.monthlyFee || "").replace(/[^\d.]/g, "")) || 0, b = String(l.budget || ""), nums = (b.replace(/,/g, "").match(/\d{3,6}/g) || []).map(Number), one = nums.length === 1 && !/class/i.test(b.replace(/\(.*\)/, "")) ? nums[0] : 0;
+    var rs = function (n) { return "₹" + Number(n).toLocaleString("en-IN"); };
+    var sh = crmSheet_("Final fee", '<p class="nd-p"><b>' + esc(l.name || "Parent") + "</b> · " + esc([l.specificClass || l.classExam, l.area].filter(Boolean).join(" · ")) + "</p>" +
+      '<div class="ff-info">' + (one ? "Parent can pay <b>" + rs(one) + " / month</b>" : b && !/discuss/i.test(b) ? (nums.length > 1 ? "Usual fee shown on the form: <b>" : "Parent's budget: <b>") + esc(b.replace(/^≈\s*/, "")) + "</b>" : "The parent chose <b>Discuss on call</b>") + "</div>" +
+      '<label class="nd-l" for="ffAmt">Monthly fee agreed with the parent (₹)</label><input class="input" id="ffAmt" type="number" inputmode="numeric" min="300" max="200000" step="100" placeholder="e.g. 2500" value="' + (old || one || "") + '">' +
+      '<p class="ff-note">Teachers see only this one amount on WhatsApp, not a range.</p><button type="button" class="stp-ok" id="ffOk">Save final fee</button>');
+    var i = sh.querySelector("#ffAmt"); try { i.focus(); i.select(); } catch (e) {}
+    sh.querySelector("#ffOk").onclick = function () {
+      var v = Math.round(Number(i.value));
+      if (!(v >= 300 && v <= 200000)) { toast("⚠ Write the monthly fee, for example 2500"); i.focus(); return; }
+      sh.remove(); document.documentElement.classList.remove("crm-lock");
+      if (v === old) { toast("The fee is already " + rs(v)); return; }
+      l.monthlyFee = String(v); l.feeConfirmed = false;
+      var f = $("lmMonthlyFee"); if (f && activeLeadModalData && String(activeLeadModalData.id) === String(l.id)) f.value = l.monthlyFee;
+      nextSave(l, "💵 Final fee: " + rs(v) + " / month" + (old ? " (was " + rs(old) + ")" : ""), null, "✅ Final fee saved: " + rs(v) + " / month", true);
     };
   };
   // Director: one line in "Needs attention" for all leads whose next date passed 2+ hours ago
@@ -11738,9 +11914,7 @@ function crmSrcReasonSheet_(from, to) {
   /* ☰ More menu: "📤 Teacher messages" (Director only) */
   try {
     var menu = document.getElementById("crmQnMenu");
-    if (menu && !document.getElementById("crmQnOut")) {
-      menu.insertAdjacentHTML("afterbegin", '<button type="button" id="crmQnOut" style="display:none;" onclick="crmQnMoreClose_();crmOutBoard_()"><span>📤</span>Teacher messages<small>Send leads, see answers</small></button>' +
-        '<button type="button" id="crmQnPay" style="display:none;" onclick="crmQnMoreClose_();crmPayLink_()"><span>🔗<b id="crmQnPayN" class="crm-qn-n" style="display:none;">0</b></span>Payments to join<small>Join or cancel</small></button>');
+    if (menu) {
       setInterval(function () {
         var b = document.getElementById("crmQnOut"); if (b) b.style.display = isStaff_() ? "" : "none";
         var p = document.getElementById("crmQnPay"), n = ((staffPolicyCache && staffPolicyCache.unlinkedPays) || []).length;
@@ -11900,12 +12074,21 @@ html.crm-compact .card.cc-open{box-shadow:0 0 0 2px #93c5fd}
 /* 1. alerts only on Today (and the Alerts page); elsewhere the red number on More */
 #crmDashboard[data-tab]:not([data-tab="today"]):not([data-tab="alerts"])>#crmAlertsBox{display:none!important}
 /* 2. one menu */
-.crm-qn-menu{width:min(340px,calc(100vw - 32px));box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;border-radius:18px;padding:8px}
-.crm-qn-menu>button{padding:7px 8px;font-weight:700}
-.qm-g{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px;padding-top:10px;border-top:1px solid #e2e8f0}
-.qm-g button{min-height:46px;padding:6px 10px;border-radius:12px;background:#f1f5f9;font-size:13px;line-height:1.25;font-weight:700}
-.qm-g button.on{background:#14296b;color:#fff}
-.qm-g .qm-out{grid-column:1/-1;background:#fef2f2;color:#b91c1c;text-align:center}
+/* More: small groups with a heading, one look for every button */
+#crmQnMenu{width:min(356px,calc(100vw - 24px));box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;border-radius:18px;padding:10px 10px 8px;display:block}
+#crmQnMenu[hidden]{display:none}
+#crmQnMenu section:not(:has(button:not([style*="display: none"]):not([style*="display:none"]))){display:none}
+#crmQnMenu h4{margin:0 0 4px 4px;font-size:11.5px;line-height:1.3;font-weight:700;color:#64748b;letter-spacing:0;text-transform:none}
+#crmQnMenu section{margin:0 0 8px}
+#crmQnMenu section>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#crmQnMenu section button{position:relative;min-width:0;min-height:70px;padding:7px 3px 6px;border:1px solid #e6ebf3;border-radius:12px;background:#f8fafc;color:#0f172a;font-size:11.5px;line-height:1.2;font-weight:600;text-align:center;overflow-wrap:break-word}
+#crmQnMenu section button:not([style*="display: none"]):not([style*="display:none"]){display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px}
+#crmQnMenu section button::before{content:attr(data-i);font-size:20px;line-height:26px;height:26px}
+#crmQnMenu section button.on{background:#14296b;border-color:#14296b;color:#fff}
+#crmQnMenu section button:disabled{opacity:.6}
+#crmQnMenu section .crm-qn-n{position:absolute;top:3px;right:10px}
+#crmQnMenu .qm-out{display:block;width:100%;min-height:44px;border-radius:12px;background:#fef2f2;color:#b91c1c;text-align:center;font-size:13.5px;font-weight:700}
+@media(hover:hover){#crmQnMenu section button:not(.on):hover{background:#eff6ff}}
 /* 6 + 7. parent card: actions under the name, next date */
 #view-crm .lc2-main{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:7px!important;margin:8px 0 10px!important}
 #view-crm .lc2-main>a,#view-crm .lc2-main>button{flex-direction:column;gap:2px;min-height:54px;padding:6px 2px!important;font-size:12.5px!important;width:auto!important}
@@ -11915,10 +12098,83 @@ html.crm-compact .card.cc-open{box-shadow:0 0 0 2px #93c5fd}
 .lc2-due span{font-weight:800;white-space:nowrap}.lc2-due b{font-weight:600;color:#334155;min-width:0;overflow-wrap:anywhere}
 .lc2-due.today{border-color:#fcd34d;background:#fffbeb;color:#92400e}.lc2-due.late{border-color:#fca5a5;background:#fef2f2;color:#b91c1c}
 .nd-p{font-size:13.5px;color:#475569;margin:0 0 8px}.nd-l{font-size:13px;font-weight:800;color:#0f172a;margin:14px 0 0}
-#ndW button,#ndT button{min-height:42px;padding:0 14px;font-size:13.5px}.nd-dt{display:grid;grid-template-columns:1.4fr 1fr;gap:8px}#ndOk{background:#1d4ed8!important;box-shadow:none}#btnExportCsv{align-items:center}#ndNote,.nd-dt .input{width:100%;box-sizing:border-box;margin-top:8px;font-size:16px;min-height:46px}
+#ndW button,#ndT button{min-height:42px;padding:0 14px;font-size:13.5px}.nd-dt{display:grid;grid-template-columns:1.4fr 1fr;gap:8px}#ndOk{background:#1d4ed8!important;box-shadow:none}#ndNote,.nd-dt .input{width:100%;box-sizing:border-box;margin-top:8px;font-size:16px;min-height:46px}
 .nd-cur{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:#f5f3ff;border:1px solid #c4b5fd}.nd-cur>div{flex:1;min-width:0}.nd-cur b{display:block;font-size:14px;color:#0f172a}.nd-cur small{font-size:12.5px;font-weight:700;color:#5b21b6}
 .nd-cur.late{background:#fef2f2;border-color:#fca5a5}.nd-cur.late small{color:#b91c1c}.nd-cur.today{background:#fffbeb;border-color:#fcd34d}.nd-cur.today small{color:#92400e}
 .nd-cur button{min-height:42px;padding:0 16px;border:0;border-radius:12px;background:#15803d;color:#fff;font:700 14px inherit;font-family:inherit;cursor:pointer}
+#crmTodayBox .crm-tlead:has(.tl-rem){flex-wrap:wrap}
+.tl-rem{flex:1 1 100%;min-height:42px;border:1px solid #c4b5fd;border-radius:12px;background:#f5f3ff;color:#5b21b6;font-family:inherit;font-weight:700;font-size:13.5px;cursor:pointer}.tl-rem.ok{border-color:#86efac;background:#f0fdf4;color:#166534}
+.nn-r{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #e2e8f0}.nn-r button{flex:0 0 auto;min-height:42px;padding:0 14px;border:0;border-radius:12px;background:#1d4ed8;color:#fff;font-family:inherit;font-weight:700;font-size:13.5px;cursor:pointer}
+.nn-no{margin:8px 0 4px;padding:10px 12px;border-radius:12px;background:#fef2f2;color:#991b1b;font-size:13.5px}
+.lq-stuck{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:10px 12px;border:1px solid #fcd34d;border-radius:14px;background:#fffbeb;color:#78350f}
+.lq-stuck span{flex:1;min-width:0}.lq-stuck b{display:block;font-size:13.5px;line-height:1.35}.lq-stuck small{display:block;font-size:12.5px;line-height:1.4}
+.lq-stuck button{flex:0 0 auto;max-width:44%;min-height:42px;padding:6px 12px;border:0;border-radius:12px;background:#92400e;color:#fff;font-weight:700;font-size:13px;line-height:1.25;font-family:inherit;cursor:pointer}
+.dm-who{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:7px;margin:8px 0 4px;padding:8px;border-radius:16px;background:#ede9fe}
+.dm-t{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:1px 8px;min-height:54px;padding:6px 10px;border:1px solid #dbe3ef;border-radius:12px;background:#fff;color:#0f172a;font-family:inherit;text-align:left;cursor:pointer}
+.dm-t b{grid-row:1/3;font-size:22px;font-weight:800;color:#6d28d9;font-variant-numeric:tabular-nums}.dm-t span{font-size:13.5px;font-weight:700;line-height:1.25}.dm-t small{font-size:11.5px;line-height:1.3;color:#475569}
+.dm-t.zero b{color:#64748b}.dm-t.on{background:#14296b;border-color:#14296b;color:#fff}.dm-t.on b,.dm-t.on small{color:#fff}
+.dm-t:first-child{grid-column:1/-1}
+.dm-h{margin:14px 2px 8px;font-size:15.5px;color:#14296b}.dm-h b{display:inline-block;min-width:24px;margin-left:4px;padding:1px 8px;border-radius:999px;background:#ede9fe;color:#5b21b6;font-size:13px;text-align:center}
+.lc2-facts>div.ff-row{grid-template-columns:96px 1fr auto;align-items:center}.ff-btn{margin-left:auto;min-height:34px;padding:0 12px;border:1px solid #86efac;border-radius:10px;background:#f0fdf4;color:#166534;font-weight:700;font-size:12.5px;font-family:inherit;cursor:pointer;white-space:nowrap}
+.ff-info{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:#f0fdf4;border:1px solid #bbf7d0;color:#14532d;font-size:13.5px;line-height:1.5}
+#ffAmt{width:100%;box-sizing:border-box;min-height:50px;font-size:20px;font-weight:700}.ff-note{margin:8px 0 12px;font-size:12.5px;color:#475569}
+/* Columns: one row per person, then that person's own page */
+#crmDashboard.lb-page[data-tab="leads"] #panel-leads>*:not(#leadsList):not(#crmWaDispatchBanner),#crmDashboard.lb-page[data-tab="leads"]>:is(#crmMyBar,#crmKpiBox,#directorTeamCard){display:none!important}
+.lb-people{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px}
+.lb-person{display:flex;align-items:center;gap:12px;width:100%;min-height:68px;padding:10px 14px;border:1px solid #dbe3ef;border-radius:16px;background:#fff;color:#0f172a;font-family:inherit;text-align:left;cursor:pointer}
+.lb-person:active{background:#eff6ff}
+.lb-person .lb-av{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:#14296b;color:#fff;font-size:17px;font-weight:800}
+.lb-person .lb-nm{flex:1;min-width:0}.lb-person .lb-nm b{display:block;font-size:15.5px;line-height:1.3}.lb-person .lb-nm small{display:block;margin-top:2px;font-size:12.5px;line-height:1.4;color:#475569}
+.lb-person i{font-style:normal;font-size:24px;color:#64748b}
+.lb-person.un{border-color:#fcd34d;background:#fffbeb}.lb-person.un .lb-av{background:#b45309}
+.lb-head{display:flex;align-items:center;gap:10px;margin:2px 0 10px}
+.lb-head button{min-height:42px;padding:0 14px;border:1px solid #cbd5e1;border-radius:12px;background:#fff;color:#14296b;font-weight:700;font-size:14px;font-family:inherit;cursor:pointer;white-space:nowrap}
+.lb-head h3{flex:1;min-width:0;margin:0;font-size:18px;line-height:1.25;color:#0b1530}.lb-head span{font-size:13px;color:#475569;white-space:nowrap}
+.lb-filt{margin:0 0 10px;padding:9px 12px;border:1px solid #fcd34d;border-radius:12px;background:#fffbeb;color:#78350f;font-size:13px}
+.lb-filt button{min-height:36px;padding:0 12px;margin-left:4px;border:0;border-radius:10px;background:#92400e;color:#fff;font-weight:700;font-size:12.5px;font-family:inherit;cursor:pointer}
+.lb-part{margin:0 0 12px}
+.lb-part>summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;background:#e6ecf5;color:#14296b;font-size:14.5px;font-weight:700;cursor:pointer;list-style:none}
+.lb-part>summary::-webkit-details-marker{display:none}
+.lb-part>summary b{font-size:14.5px;font-weight:800}.lb-part>summary i{margin-left:auto;font-style:normal;font-size:12px;font-weight:600;color:#475569}
+.lb-part>summary::after{content:"▾";font-size:15px}.lb-part[open]>summary::after{transform:rotate(180deg)}
+.lb-part[open]>summary i{display:none}.lb-part[open]>summary::after{margin-left:auto}
+.lb-part.pend>summary{background:#fef3c7;color:#78350f}.lb-part.pay>summary{background:#ffedd5;color:#9a3412}.lb-part.conf>summary{background:#dcfce7;color:#166534}.lb-part.closed>summary{background:#fff;border:1px solid #cbd5e1;color:#334155}
+.lb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px;margin-top:8px}
+.lb-none{margin:4px 0;padding:8px 4px;font-size:13px;color:#64748b}
+.card.lbk{margin:0;padding:12px 14px;cursor:pointer;min-width:0;overflow-wrap:anywhere}
+.lbk-h{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.lbk-h b{font-size:15.5px;line-height:1.3}
+.lb-st{flex:0 0 auto;max-width:55%;padding:3px 9px;border-radius:999px;background:#eff6ff;color:#1e40af;font-size:11.5px;font-weight:700;text-align:right}
+.lbk-t{margin-top:3px;font-size:13px;line-height:1.45;color:#334155}.lb-s{margin-top:3px;font-size:12px;line-height:1.45;color:#475569}.lb-red{color:#b91c1c;font-weight:700}.lb-amb{color:#92400e;font-weight:700}
+/* Policies = rules and answers only */
+#policyBox .pol-tabs{display:none!important}
+/* every page starts with its own work */
+#crmDashboard:not([data-tab="leads"]):not([data-tab="tutors"])>#crmKpiBox{display:none!important}
+#crmDashboard:not([data-tab="leads"]):not([data-tab="tutors"]):not([data-tab="policies"][data-ptab="money"])>#crmMyBar{display:none!important}
+#crmDashboard[data-tab="policies"] #crmMyBar :is(.crm-lk.parent,.crm-lk.tutor,.crm-lk.ll){display:none!important}
+#crmDashboard[data-tab="policies"] #crmMyBar .crm-links{grid-template-columns:1fr!important}
+#crmTodayBox .crm-tlead{flex-wrap:nowrap;gap:10px;padding:8px 4px}
+.tl-tx{flex:1;min-width:0}.tl-tx b{display:block;font-size:14px;line-height:1.35;color:#0f172a}.tl-tx small{display:block;font-size:12.5px;line-height:1.4;color:#475569}
+#crmTodayBox .tl-act{flex:0 0 auto;margin:0}#crmTodayBox .tl-act a{width:42px;height:38px}
+.mym-fold{margin:0 0 10px;border:1px solid #c7d2fe;border-radius:16px;background:#fff}
+.mym-fold>summary{display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 14px;cursor:pointer;list-style:none}
+.mym-fold>summary::-webkit-details-marker{display:none}
+.mym-fold>summary span{flex:1;min-width:0}.mym-fold>summary b{display:block;font-size:14.5px;color:#1e1b4b}.mym-fold>summary small{display:block;font-size:12.5px;color:#475569}
+.mym-fold>summary::after{content:"▾";color:#475569}
+:is(#polWorkTop,#polWorkEnd) .pol-alert-s{flex-wrap:nowrap}:is(#polWorkTop,#polWorkEnd) .pol-alert-h{display:none}
+#crmMyBar .crm-lk.ent{display:flex;align-items:center;justify-content:center}.mym-fold[open]>summary::after{transform:rotate(180deg)}
+.mym-fold .mym{margin:0 8px 8px}
+#crmDashboard:not([data-tab="leads"]):not([data-tab="tutors"]):not(.gs-open)>#crmGS{display:none!important}
+.crm-hero{position:relative}
+#crmFindBtn{position:absolute;right:12px;top:50%;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid rgba(255,255,255,.35);border-radius:14px;background:rgba(255,255,255,.14);color:#fff;cursor:pointer}
+#crmFindBtn .nv{width:22px;height:22px}
+#crmDashboard[data-tab="leads"] #crmFindBtn,#crmDashboard[data-tab="tutors"] #crmFindBtn{display:none}
+#crmGS:not(.gs-on) #crmRecent,#crmGS:has(#crmGSRes:not([hidden])) #crmRecent{display:none}
+/* Action list: a tap is felt at once and saving is shown on the line */
+body.crm-open button{touch-action:manipulation}
+#crmNeedsSheet button{min-height:40px}
+#crmNeedsSheet button:active{transform:scale(.97);filter:brightness(.88)}
+#crmNeedsSheet .nd-save{opacity:.55;pointer-events:none}
+#crmNeedsSheet .nd-save::after{content:"⏳ Saving…";display:block;margin-top:6px;font-size:13px;font-weight:800;color:#1d4ed8}
 /* inside Filters: even two columns */
 .fnd details .grid-2{grid-template-columns:1fr}
 .fnd .lead-fdr>div>select.input{flex:1 1 calc(50% - 4px);width:calc(50% - 4px)!important;min-width:0}
@@ -12046,9 +12302,26 @@ html.crm-compact .card.cc-open{box-shadow:0 0 0 2px #93c5fd}
     if (typeof openTutorModal === "function") { var _ot = openTutorModal; openTutorModal = window.openTutorModal = function (id) { var r = _ot.apply(this, arguments); recPut("T", id); return r; }; }
   } catch (e) {}
   setTimeout(recDraw, 800); setInterval(function () { if (!$("crmRecent") && recGet().length) recDraw(); }, 5000);
+  /* 23 Dec 2026: a lead / tutor opened from "Needs attention" comes in front; the list comes back when it is closed */
+  try {
+    var fromNeeds_ = "";
+    ["openLeadModal", "openTutorModal"].forEach(function (fn, i) {
+      var f0 = window[fn], mid = i ? "tutorModal" : "leadModal", M = $(mid); if (typeof f0 !== "function" || !M) return;
+      var f1 = function () { var n = $("crmNeedsSheet"); if (n && n.style.display !== "none") { n.style.display = "none"; fromNeeds_ = mid; } return f0.apply(this, arguments); };
+      if (i) openTutorModal = window.openTutorModal = f1; else openLeadModal = window.openLeadModal = f1;
+      new MutationObserver(function () {
+        if (fromNeeds_ !== mid || M.classList.contains("open")) return;
+        setTimeout(function () { if (fromNeeds_ !== mid || M.classList.contains("open")) return; fromNeeds_ = ""; if (currentUser && currentUser.role === "director") crmOpenNeeds_(); }, 150);
+      }).observe(M, { attributes: true, attributeFilter: ["class"] });
+    });
+  } catch (e) {}
   /* 21 Dec 2026: "Needs attention" — after Excuse / Resolve / Skip etc. is saved, that line goes away at once
      (the full list still refreshes quietly behind, so nobody waits for it) */
   var lastRow_ = null, lastRowAt_ = 0, doneRows_ = {};
+  var busyRows_ = {}, rowKey_ = function (r) { var b = r.querySelector("b"); return b ? b.textContent.trim() : ""; };
+  window.crmNeedsBusy_ = function () {
+    [].forEach.call(document.querySelectorAll('#crmNeedsSheet div[style*="border-top:1px solid #fecaca"]'), function (r) { r.classList.toggle("nd-save", !!busyRows_[rowKey_(r)]); });
+  };
   var hideDone_ = function () {
     var now = Date.now();
     Object.keys(doneRows_).forEach(function (k) { if (now - doneRows_[k] > 90000) delete doneRows_[k]; });
@@ -12068,7 +12341,14 @@ html.crm-compact .card.cc-open{box-shadow:0 0 0 2px #93c5fd}
       var _pa = policyAdmin_;
       policyAdmin_ = window.policyAdmin_ = async function (data, okMsg) {
         var row = (lastRow_ && Date.now() - lastRowAt_ < 120000) ? lastRow_ : null; lastRow_ = null;
-        var ok = await _pa.apply(this, arguments);
+        var rk = row && row.closest("#crmNeedsSheet") ? rowKey_(row) : "", ok = false;
+        if (rk) {
+          if (busyRows_[rk]) return false; // the same line is already being saved
+          busyRows_[rk] = 1; crmNeedsBusy_();
+          try { for (var w8 = 0; policySaving_ && w8 < 300; w8++) await new Promise(function (r) { setTimeout(r, 200); }); ok = await _pa.apply(this, arguments); }
+          finally { delete busyRows_[rk]; crmNeedsBusy_(); }
+          if (!row.isConnected) [].forEach.call(document.querySelectorAll('#crmNeedsSheet div[style*="border-top:1px solid #fecaca"]'), function (x) { if (rowKey_(x) === rk) row = x; });
+        } else ok = await _pa.apply(this, arguments);
         if (ok && row && !/^(outreachEdit|setOutreachMode|setting|ruleStatus|openRound)$/.test(String((data && data.op) || ""))) {
           try {
             var tb = row.querySelector("b"); if (tb) doneRows_[tb.textContent.trim()] = Date.now(); // stays hidden if an older copy of the list is drawn again
@@ -12085,6 +12365,90 @@ html.crm-compact .card.cc-open{box-shadow:0 0 0 2px #93c5fd}
       };
     }
   } catch (e) {}
+  var isoDay_ = function (v) { v = String(v || ""); var m = v.match(/^(\d{2})-(\d{2})-(\d{4})/); return m ? m[3] + "-" + m[2] + "-" + m[1] : v.slice(0, 10); };
+  var noNext_ = function () {
+    if (!currentUser) return []; var dir = currentUser.role === "director", td = crmTodayIso_();
+    return (crmData.leads || []).filter(function (l) {
+      if (isHiddenRecord(l) || !leadIsActive_(l) || l.callBackAt || (l.status === "Demo Scheduled" && isoDay_(l.demoDate) >= td)) return false;
+      if (/suspicious|fraud|blacklist|unresponsive|bypass/i.test(getNormalizedFlag(l))) return false;
+      return dir || l.assignedStaff === currentUser.name;
+    }).sort(function (a, b) { return String(b.createdAt || "").localeCompare(String(a.createdAt || "")); });
+  };
+  window.crmNoNextLeft_ = function () { return noNext_().length; };
+  window.crmNoNext_ = function () {
+    var a = noNext_(), dir = currentUser && currentUser.role === "director";
+    if (!a.length) { toast("✅ Every lead has a next step."); return; }
+    var sh = crmSheet_("No next date (" + a.length + ")", '<p class="ff-note" style="margin-top:0">Tap a lead to choose what to do next and when. It then shows on Today on that day.</p>' + a.map(function (l) {
+      return '<div class="nn-r"><span class="tl-tx"><b>' + e_(l.name || "Parent") + "</b><small>" + e_([l.specificClass || l.classExam, l.area, l.status || "New Lead"].filter(Boolean).join(" · ")) + (dir ? "<br>" + e_(l.assignedStaff || "Unassigned") : "") + '</small></span><button type="button" data-id="' + e_(l.id) + '">Set date</button></div>'; }).join(""));
+    sh.onclick = function (ev) { var b = ev.target.closest(".nn-r button"); if (!b) return; window.__noNext = true; sh.onclick = null; crmNextDate_(b.dataset.id); };
+  };
+  var REM_K = "alenn_demo_rem", remAll_ = function () { try { return JSON.parse(lsGet(REM_K) || "{}") || {}; } catch (e) { return {}; } };
+  var remGet_ = function (id) { return remAll_()[crmTodayIso_() + "|" + id] || {}; };
+  var remSet_ = function (id, k) { var a = remAll_(), t = crmTodayIso_(), n = {}; Object.keys(a).forEach(function (x) { if (x.indexOf(t) === 0) n[x] = a[x]; }); var q = t + "|" + id; n[q] = n[q] || {}; n[q][k] = 1; lsSet(REM_K, JSON.stringify(n)); };
+  window.crmDemoRemind_ = function (id) {
+    var l = (crmData.leads || []).find(function (x) { return String(x.id) === String(id); }); if (!l) return;
+    var t = resolveAssignedTutor(l) || {}, tn = String(t.name || l.assignedTutor || "").replace(/\s*\(.*$/, "").trim(), tp = cleanWaPhone(l.assignedTutorPhone || t.phone || ""), pp = cleanWaPhone(l.phone || "");
+    var co = resolveStaffName(l.assignedStaff || (currentUser && currentUser.name) || ""), cp = ""; try { cp = cleanWaPhone(getStaffPhones()[co] || ""); } catch (e) {}
+    var when = "today" + (l.demoTime ? " at " + l.demoTime : ""), cls = [l.specificClass || l.classExam, l.subjects].filter(Boolean).join(", ");
+    var help = co && co !== "Unassigned" ? "\nFor any problem, please call your coordinator " + co + (cp ? " on " + cp : "") + "." : "";
+    var pm = "Namaste " + (l.name || "") + " ji 🙏\nA reminder: your free demo class is " + when + "." + (tn ? "\n• Tutor: " + tn : "") + "\n• Class: " + cls + "\nPlease keep the books ready." + help + "\n— Alenn Tuition Bureau";
+    var tm = "Namaste " + (tn || "Sir/Madam") + " 🙏\nA reminder: your demo class is " + when + ".\n• Student: " + cls + "\n• Area: " + (l.area || "-") + (l.address ? "\n• Address: " + l.address : "") + "\nPlease reach 5 minutes early." + help + "\n— Alenn Tuition Bureau";
+    var g = remGet_(id), one = function (k, ph, txt, who, name) {
+      return (ph ? '<a class="stp-wa" data-rk="' + k + '" target="_blank" rel="noopener" href="https://wa.me/91' + ph + "?text=" + encodeURIComponent(txt) + '">' + (g[k] ? "✓ Opened · open again: " : "💬 ") + who + (name ? " (" + e_(name) + ")" : "") + "</a>" : '<div class="nn-no">' + who + ": " + (k === "t" && !tn ? "no tutor on this lead yet" : "no WhatsApp number saved") + "</div>") + '<div class="stp-pre">' + e_(txt) + "</div>"; };
+    var sh = crmSheet_("🔔 Demo reminder", '<p class="ff-note" style="margin-top:0">Tap to open WhatsApp with the message ready, then press Send.</p>' + one("p", pp, pm, "Message the parent", l.name) + one("t", tp, tm, "Message the teacher", tn));
+    [].forEach.call(sh.querySelectorAll("a[data-rk]"), function (a) { a.addEventListener("click", function () { remSet_(id, a.dataset.rk); if (!/^✓/.test(a.textContent)) a.textContent = "✓ Opened · open again: " + a.textContent.replace(/^💬\s*/, ""); try { crmTodayRender_(); } catch (e) {} }); });
+  };
+  /* 23 Dec 2026: Today shows the lead work first, in the order it should be done; the month (with Praise) is one line at the end */
+  if (typeof crmTodayRender_ === "function") {
+    var _td = crmTodayRender_, ORD_ = [/New leads/, /Waiting for your Accept/, /Interested teachers/, /Demos today/, /new tutor needed/i, /Demo feedback due/, /No next date/, /Source change/, /ending tuitions/, /50% commission/, /Upcoming demos/, /Money entries/, /confirmed today/, /Money earned/, /renewals/i, /Alerts/];
+    crmTodayRender_ = function () {
+      var r0 = _td.apply(this, arguments);
+      try {
+        var box = $("crmTodayBox"), mb = $("crmTodayMonth"); if (!box || !mb) return r0;
+        if (!currentUser) { mb.innerHTML = ""; return r0; }
+        // every running lead needs a next step: a next date, or a demo that is still to come
+        var nn = noNext_();
+        if (nn.length) { var nb = document.createElement("button"); nb.type = "button"; nb.className = "crm-trow warn"; nb.setAttribute("onclick", "crmNoNext_()"); nb.innerHTML = "<span>🗓️</span><span>No next date<small>set the next step, so no lead is forgotten</small></span><b>" + nn.length + "</b>"; box.append(nb); }
+        // a) order of work; each row keeps its own list of leads
+        var h3 = box.querySelector("h3"), grp = [];
+        [].forEach.call(box.querySelectorAll(":scope > .crm-trow"), function (r, i) {
+          var g = [r], x = r.nextElementSibling; while (x && x.tagName === "DIV" && !x.className) { g.push(x); x = x.nextElementSibling; }
+          var o = ORD_.findIndex(function (re) { return re.test((r.querySelectorAll("span")[1] || r).textContent); });
+          grp.push({ g: g, o: o < 0 ? ORD_.length : o, i: i });
+        });
+        grp.sort(function (a, b) { return a.o - b.o || a.i - b.i; });
+        var at = h3 || null; grp.forEach(function (x) { x.g.forEach(function (n) { if (at) at.after(n); else box.prepend(n); at = n; }); });
+        // the alerts box is on this page already, so the "Alerts" line is not shown a second time
+        [].forEach.call(box.querySelectorAll('.crm-trow[onclick^="crmGoAlerts_"]:not(.crm-zero)'), function (x) { var ab = $("crmAlertsBox"); x.style.display = ab && ab.style.display !== "none" ? "none" : ""; });
+        // b) one lead = one line: name and details on the left, Call and WhatsApp on the right
+        [].forEach.call(box.querySelectorAll(".crm-tlead"), function (el) {
+          var act = el.querySelector(".tl-act"), b = el.querySelector("b"); if (!act || !b || el.querySelector(".tl-tx")) return;
+          var t = ""; for (var n = b.nextSibling; n && n !== act; n = n.nextSibling) t += n.textContent;
+          var s = document.createElement("span"); s.className = "tl-tx"; s.innerHTML = "<b></b><small></small>";
+          s.firstChild.textContent = b.textContent; s.lastChild.textContent = t.replace(/^[\s·]+/, "");
+          el.textContent = ""; el.append(s, act);
+        });
+        // demo day: ready WhatsApp reminder for the parent and the teacher
+        [].forEach.call(box.querySelectorAll(":scope > .crm-trow"), function (r) {
+          if (!/^\s*Demos today/.test((r.querySelectorAll("span")[1] || r).textContent)) return;
+          for (var x = r.nextElementSibling; x && x.tagName === "DIV" && !x.className; x = x.nextElementSibling) [].forEach.call(x.querySelectorAll(".crm-tlead"), function (el) {
+            var m = String(el.getAttribute("onclick") || "").match(/crmTodayOpenLead_\('([^']+)'\)/); if (!m || el.querySelector(".tl-rem")) return;
+            var g = remGet_(m[1]), b = document.createElement("button"); b.type = "button"; b.className = "tl-rem" + (g.p && g.t ? " ok" : ""); b.textContent = g.p && g.t ? "✓ Reminder opened for both" : g.p ? "🔔 Remind the teacher too" : g.t ? "🔔 Remind the parent too" : "🔔 Send demo reminder";
+            b.addEventListener("click", function (ev) { ev.stopPropagation(); crmDemoRemind_(m[1]); }); el.append(b);
+          });
+        });
+        // c) the month
+        var m = box.querySelector(".mym"), was = mb.querySelector("details"), open = !!(was && was.open); mb.innerHTML = "";
+        if (m) {
+          var v = [].map.call(m.querySelectorAll(".mym-g b"), function (x) { return x.textContent; }), hd = m.querySelector(".mym-h"), d = document.createElement("details");
+          d.className = "mym-fold"; d.open = open;
+          d.innerHTML = "<summary><span><b></b><small>" + e_(v[0] || "0") + " leads · " + e_(v[1] || "0") + " confirmed</small></span></summary>"; d.querySelector("b").textContent = hd ? hd.textContent : "This month";
+          if (hd) hd.remove(); d.append(m); mb.append(d);
+        }
+      } catch (e) {}
+      return r0;
+    };
+  }
   // cards already on screen get the short line too
   setTimeout(function () { try { if (typeof currentUser !== "undefined" && currentUser && crmData && ((crmData.tutors || []).length || (crmData.leads || []).length)) { renderTutors(); renderLeads(); } } catch (e) {} }, 300);
 })();
