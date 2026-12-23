@@ -7655,14 +7655,16 @@ const flagsAll_ = r.flags || [];
 window.__outFlags = {}; flagsAll_.forEach(f => { if (f.kind === "outreach") window.__outFlags[f.objRow] = f.out; });
 // 21 Dec 2026: all "lead -> teachers" items are one line here; the details are on the "📤 Send lead to teachers" screen
 const outF_ = flagsAll_.filter(f => f.kind === "outreach" || f.kind === "outnomatch" || f.kind === "outnoreply");
-const flags = flagsAll_.filter(f => f.kind !== "outreach" && f.kind !== "outnomatch" && f.kind !== "outnoreply").concat(outF_.length ? [{ kind: "outboard", key: "outboard", canResolve: false,
+const outC_ = flagsAll_.filter(f => f.kind === "outcall"); // interested teacher, nobody called in 2 hours: one line for all
+const flags = (outC_.length ? [{ kind: "outcallb", key: "outcallb", canResolve: false, title: outC_.length + " lead" + (outC_.length === 1 ? "" : "s") + ": interested teacher not called yet",
+  detail: outC_.slice(0, 4).map(f => f.leadId + ": " + f.detail).join("\n") + (outC_.length > 4 ? "\n…and " + (outC_.length - 4) + " more" : "") }] : []).concat(flagsAll_.filter(f => f.kind !== "outreach" && f.kind !== "outnomatch" && f.kind !== "outnoreply" && f.kind !== "outcall")).concat(outF_.length ? [{ kind: "outboard", key: "outboard", canResolve: false,
   title: outF_.length + " lead" + (outF_.length === 1 ? "" : "s") + " to send to teachers",
   detail: outF_.slice(0, 4).map(f => f.title).join("\n") + (outF_.length > 4 ? "\n…and " + (outF_.length - 4) + " more" : "") + "\nOpen the screen: see the teachers, tick or add, and send." }] : []);
-const flagIcon = k => ({ outboard: "📤", payunlinked: "🔗", outnomatch: "📭", outreach: "📨", round: "🔁", rule: "⚖️", person: "🙅", pending: "⏳", suggestion: "💡", regs: "🧾", manual: "🧾", dispute: "⚠️", leadsrc: "📞", srcreq: "🔒", late: "⏰", close: "📅", unpaid: "💸", pcash: "💵" })[k] || "🚩";
+const flagIcon = k => ({ outcallb: "📞", outboard: "📤", payunlinked: "🔗", outnomatch: "📭", outreach: "📨", round: "🔁", rule: "⚖️", person: "🙅", pending: "⏳", suggestion: "💡", regs: "🧾", manual: "🧾", dispute: "⚠️", leadsrc: "📞", srcreq: "🔒", late: "⏰", close: "📅", unpaid: "💸", pcash: "💵" })[k] || "🚩";
 const flagsHtml = r.isDirector ? `<details class="card pol-alert" style="border:2px solid ${flags.length ? "#f87171" : "#86efac"};background:${flags.length ? "#fef2f2" : "#f0fdf4"};"${flags.length && flags.length <= 2 ? " open" : ""}>
 <summary class="pol-alert-s" style="color:${flags.length ? "#991b1b" : "#166534"};">🚩 Needs attention (${flags.length})${flags.length ? ` <span class="pol-alert-h">Tap to ${flags.length <= 2 ? "close" : "open"}</span>` : ""}</summary>
 ${r.rulesEdited ? `<div style="margin:6px 0 10px;padding:8px;border-radius:8px;background:#fff7ed;font-size:13px;">You changed the rules after the last agreement round. When you are ready, start a new round. Everyone (you too) will then answer again, once.<br><button type="button" class="btn btn-sm" style="margin-top:6px;background:#ea580c;color:#fff;" onclick="policyOpenRound()">🔁 Start new agreement round</button></div>` : ""}
-${flags.length ? (() => { const rowF_ = f => `<div style="padding:8px 0;border-top:1px solid #fecaca;font-size:13px;"><b>${flagIcon(f.kind)} ${esc(f.title)}</b><div style="white-space:pre-line;color:#334155;margin-top:2px;">${esc(f.detail)}</div><div style="margin-top:4px;display:flex;gap:6px;flex-wrap:wrap;">${f.kind === "rule" && f.ruleNo && f.key.indexOf("discuss|") === 0 ? `<button type="button" class="btn btn-outline btn-sm" onclick="policyRuleStatus('${esc(f.ruleNo)}','Agreed')">✅ Mark rule as agreed (final)</button>` : ""}${f.kind === "outboard" ? `<button type="button" class="btn btn-green btn-sm" onclick="crmOutBoard_()">📤 Open</button>` : ""}${f.kind === "payunlinked" ? `<button type="button" class="btn btn-green btn-sm" onclick="crmPayLink_()">🔗 Open</button>` : ""}${f.kind === "outnomatch" ? `<button type="button" class="btn btn-outline btn-sm" onclick="policyAdmin_({ op: 'outreachDecide', row: ${Number(f.objRow)}, decision: 'dismiss' }, '✓ Removed.')">✕ OK, remove</button>` : ""}${f.kind === "outreach" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyOutreach(${Number(f.objRow)},'send')">✅ Send</button><button type="button" class="btn btn-outline btn-sm" onclick="policyOutreach(${Number(f.objRow)},'edit')">✏️ Edit</button><button type="button" class="btn btn-red btn-sm" onclick="policyOutreach(${Number(f.objRow)},'skip')">⏭ Skip</button>` : ""}${f.kind === "srcreq" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyDecideSource(${Number(f.objRow)},'approve')">✅ Approve change</button><button type="button" class="btn btn-red btn-sm" onclick="policyDecideSource(${Number(f.objRow)},'reject')">❌ Keep old source</button>${f.leadId && (crmData.leads || []).some(x => String(x.id) === String(f.leadId)) ? `<button type="button" class="btn btn-primary btn-sm" onclick="openLeadModal('${esc(f.leadId)}')">📂 Open lead</button>` : ""}` : ""}${(f.kind === "dispute" && f.restoreTo && f.leadId) ? `<button type="button" class="btn btn-green btn-sm" data-to="${esc(f.restoreTo)}" onclick="policyDecideSource(${Number(f.objRow)},'restore',this.dataset.to)">↩ Put back ${esc(f.restoreTo)}</button>` : ""}${f.kind === "leadsrc" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyConfirmLeadSource('${esc(f.leadId)}','Confirmed')">Confirm source</button><button type="button" class="btn btn-red btn-sm" onclick="policyConfirmLeadSource('${esc(f.leadId)}','Rejected')">Remove source</button>` : ""}${f.kind === "manual" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyReviewManual('${esc(f.paymentId)}','Confirmed')">Confirm</button><button type="button" class="btn btn-red btn-sm" onclick="policyReviewManual('${esc(f.paymentId)}','Rejected')">Reject</button>` : ""}${f.kind === "pcash" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyReviewParentFee('${esc(f.entryId)}','Confirmed')">Confirm</button><button type="button" class="btn btn-red btn-sm" onclick="policyReviewParentFee('${esc(f.entryId)}','Rejected')">Reject</button>` : ""}${f.kind === "late" && f.lateKey ? `<button type="button" class="btn btn-outline btn-sm" onclick="policyExcuseLate('${esc(f.lateKey)}')">Excuse</button>` : ""}${f.kind === "close" && f.month ? `<button type="button" class="btn btn-primary btn-sm" onclick="policyCloseMonth('${esc(f.month)}')">Close ${esc(policyMonthName_(f.month))}</button>` : ""}${f.canResolve ? `<button type="button" class="btn btn-outline btn-sm" onclick="policyResolveFlag('${esc(f.key)}', this.dataset.title)" data-title="${esc(f.title)}">✔ Mark resolved</button>` : ""}</div></div>`; const late_ = flags.filter(f => f.kind === "late" && / was late on lead /.test(f.title || "")), other_ = flags.filter(f => late_.indexOf(f) === -1); const by_ = {}; late_.forEach(f => { const n = String(f.title).split(" was late on lead ")[0]; (by_[n] = by_[n] || []).push(f); }); const sumOf_ = n => other_.filter(f => f.kind === "late" && String(f.title || "").indexOf(n + " has ") === 0); const usedSum_ = [];
+${flags.length ? (() => { const rowF_ = f => `<div style="padding:8px 0;border-top:1px solid #fecaca;font-size:13px;"><b>${flagIcon(f.kind)} ${esc(f.title)}</b><div style="white-space:pre-line;color:#334155;margin-top:2px;">${esc(f.detail)}</div><div style="margin-top:4px;display:flex;gap:6px;flex-wrap:wrap;">${f.kind === "rule" && f.ruleNo && f.key.indexOf("discuss|") === 0 ? `<button type="button" class="btn btn-outline btn-sm" onclick="policyRuleStatus('${esc(f.ruleNo)}','Agreed')">✅ Mark rule as agreed (final)</button>` : ""}${f.kind === "outcallb" ? `<button type="button" class="btn btn-green btn-sm" onclick="crmOutBoard_('', null, 'sent')">📞 Open and call</button>` : ""}${f.kind === "outboard" ? `<button type="button" class="btn btn-green btn-sm" onclick="crmOutBoard_()">📤 Open</button>` : ""}${f.kind === "payunlinked" ? `<button type="button" class="btn btn-green btn-sm" onclick="crmPayLink_()">🔗 Open</button>` : ""}${f.kind === "outnomatch" ? `<button type="button" class="btn btn-outline btn-sm" onclick="policyAdmin_({ op: 'outreachDecide', row: ${Number(f.objRow)}, decision: 'dismiss' }, '✓ Removed.')">✕ OK, remove</button>` : ""}${f.kind === "outreach" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyOutreach(${Number(f.objRow)},'send')">✅ Send</button><button type="button" class="btn btn-outline btn-sm" onclick="policyOutreach(${Number(f.objRow)},'edit')">✏️ Edit</button><button type="button" class="btn btn-red btn-sm" onclick="policyOutreach(${Number(f.objRow)},'skip')">⏭ Skip</button>` : ""}${f.kind === "srcreq" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyDecideSource(${Number(f.objRow)},'approve')">✅ Approve change</button><button type="button" class="btn btn-red btn-sm" onclick="policyDecideSource(${Number(f.objRow)},'reject')">❌ Keep old source</button>${f.leadId && (crmData.leads || []).some(x => String(x.id) === String(f.leadId)) ? `<button type="button" class="btn btn-primary btn-sm" onclick="openLeadModal('${esc(f.leadId)}')">📂 Open lead</button>` : ""}` : ""}${(f.kind === "dispute" && f.restoreTo && f.leadId) ? `<button type="button" class="btn btn-green btn-sm" data-to="${esc(f.restoreTo)}" onclick="policyDecideSource(${Number(f.objRow)},'restore',this.dataset.to)">↩ Put back ${esc(f.restoreTo)}</button>` : ""}${f.kind === "leadsrc" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyConfirmLeadSource('${esc(f.leadId)}','Confirmed')">Confirm source</button><button type="button" class="btn btn-red btn-sm" onclick="policyConfirmLeadSource('${esc(f.leadId)}','Rejected')">Remove source</button>` : ""}${f.kind === "manual" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyReviewManual('${esc(f.paymentId)}','Confirmed')">Confirm</button><button type="button" class="btn btn-red btn-sm" onclick="policyReviewManual('${esc(f.paymentId)}','Rejected')">Reject</button>` : ""}${f.kind === "pcash" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyReviewParentFee('${esc(f.entryId)}','Confirmed')">Confirm</button><button type="button" class="btn btn-red btn-sm" onclick="policyReviewParentFee('${esc(f.entryId)}','Rejected')">Reject</button>` : ""}${f.kind === "late" && f.lateKey ? `<button type="button" class="btn btn-outline btn-sm" onclick="policyExcuseLate('${esc(f.lateKey)}')">Excuse</button>` : ""}${f.kind === "close" && f.month ? `<button type="button" class="btn btn-primary btn-sm" onclick="policyCloseMonth('${esc(f.month)}')">Close ${esc(policyMonthName_(f.month))}</button>` : ""}${f.canResolve ? `<button type="button" class="btn btn-outline btn-sm" onclick="policyResolveFlag('${esc(f.key)}', this.dataset.title)" data-title="${esc(f.title)}">✔ Mark resolved</button>` : ""}</div></div>`; const late_ = flags.filter(f => f.kind === "late" && / was late on lead /.test(f.title || "")), other_ = flags.filter(f => late_.indexOf(f) === -1); const by_ = {}; late_.forEach(f => { const n = String(f.title).split(" was late on lead ")[0]; (by_[n] = by_[n] || []).push(f); }); const sumOf_ = n => other_.filter(f => f.kind === "late" && String(f.title || "").indexOf(n + " has ") === 0); const usedSum_ = [];
  return other_.filter(f => f.kind !== "late").map(rowF_).join("") + Object.keys(by_).map(n => { if (by_[n].length === 1) return rowF_(by_[n][0]); const sm = sumOf_(n); sm.forEach(f => usedSum_.push(f)); return `<details class="pol-late-grp"><summary><span>⏰ <b>${esc(n)}</b> — ${by_[n].length} late marks</span><small>Tap to see all</small></summary>${sm.map(rowF_).join("")}${by_[n].map(rowF_).join("")}</details>`; }).join("") + other_.filter(f => f.kind === "late" && usedSum_.indexOf(f) === -1).map(rowF_).join(""); })() : `<p style="font-size:13px;color:#166534;">Nothing needs your attention right now. 👍</p>`}
 <p style="font-size:11.5px;color:var(--muted);margin-top:6px;">After you discuss and finalise a rule: edit its text in the StaffPolicy sheet if needed, mark it as agreed here, then start a new agreement round.</p>
 </details>` : "";
@@ -8638,6 +8640,7 @@ function crmTodayRenderStaff_(box) {
     + row(newL.length ? "warn" : "", "🆕", "New leads given to you", givenToday ? givenToday + " given today" : "waiting for your call", newL.length, "crmTodayLeads_('New Lead')")
     + list(newL, l => lead(l, l.staffAssignedDate ? (day(l.staffAssignedDate) === today ? "today" : "given " + day(l.staffAssignedDate)) : ""))
     + (waitN === null ? "" : row(waitN.length ? "warn" : "", "✅", "Waiting for your Accept / first call", "tap to open My leads", waitN.length, "crmMoneyCard_('earn','#polMyLeads')"))
+    + (window.crmTmWaitN_ && crmTmWaitN_() ? row("warn", "📞", "Interested teachers to call", "waiting 2 hours or more", crmTmWaitN_(), "crmOutBoard_('', null, 'sent')") : "")
     + row(demoToday.length ? "warn" : "", "📅", "Demos today", demos.length + " scheduled in all", demoToday.length, "crmTodayLeads_('Demo Scheduled')")
     + list(demoToday, l => lead(l, l.demoTime))
     + row(dueComm.length ? "warn" : "", "💰", "50% commission reminders", "tuitions ready for commission collection", dueComm.length, "crmGo_('commissions')")
@@ -17549,6 +17552,108 @@ function crmSrcReasonSheet_(from, to) {
 <style id="outboard-css">
 /* 21 Dec 2026: "Send lead to teachers" screen + "Payments not joined" */
 #crmPickSheet{z-index:9950}
+/* 22 Dec 2026: "Teacher messages" — full page, 4 tabs, one clear sentence per lead, one Send bar at the bottom */
+.toast{z-index:10060!important}
+#securityPinModal{z-index:10020!important}
+#crmPickSheet.tm-page{background:#eef2f9;align-items:stretch}
+.tm{width:100%;max-width:760px;height:100vh;height:100dvh;display:flex;flex-direction:column;background:#eef2f9;color:#0f172a}
+.tm *{box-sizing:border-box}
+.tm svg{width:1em;height:1em;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.14em}
+.tm button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tm button:focus-visible,.tm a:focus-visible,.tm input:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.tm-hd{background:#14296b;color:#fff;padding:14px 16px 0;flex:0 0 auto}
+.tm-hd1{display:flex;align-items:center;gap:10px}
+.tm-hd1 h4{margin:0;font-size:19px;font-weight:800;letter-spacing:-.01em;flex:1;color:#fff}
+.tm-ib{width:40px;height:40px;border-radius:12px;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:19px;display:grid;place-items:center}
+.tm-ib:active{background:rgba(255,255,255,.28)}
+.tm-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:12px}
+.tm-tab{border:0;background:transparent;color:#c7d2fe;padding:8px 2px 10px;border-radius:12px 12px 0 0;text-align:center;font-size:12.5px;font-weight:700;line-height:1.25}
+.tm-tab b{display:block;font-size:21px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
+.tm-tab.on{background:#eef2f9;color:#1e3a8a}.tm-tab.on b{color:#14296b}
+.tm-bd{flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;padding:14px 12px 28px;-webkit-overflow-scrolling:touch}
+.tm-q{position:relative;margin-bottom:12px}
+.tm-q svg{position:absolute;left:14px;top:14px;font-size:18px;color:#64748b}
+.tm-q input{width:100%;height:46px;border:1px solid #d5ddec;border-radius:14px;background:#fff;padding:0 14px 0 42px;font-size:15px;font-family:inherit;color:#0f172a}
+.tm-help{background:#fff;border-radius:16px;padding:14px 16px;margin-bottom:12px;font-size:13.5px;line-height:1.55;color:#334155}
+.tm-help ol{margin:6px 0 10px;padding-left:20px}.tm-help li{margin:3px 0}
+.tm-cons{background:#fff7e6;border:1px solid #f6d79a;border-radius:16px;padding:14px 16px;margin-bottom:12px;font-size:14px;line-height:1.45;color:#6b4100}
+.tm-cons b{display:block;font-size:15.5px;color:#4a2d00;margin-bottom:2px}
+.tm-b{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:0 16px;border-radius:12px;border:0;font-size:14px;font-weight:800;text-decoration:none;white-space:nowrap}
+.tm-b svg{font-size:17px}
+.tm-b:active{transform:translateY(1px)}
+.tm-b.pri{background:#1d4ed8;color:#fff}.tm-b.wa{background:#15803d;color:#fff}.tm-b.am{background:#b45309;color:#fff}
+.tm-b.gh{background:#eaf0fd;color:#1e3a8a}.tm-b.ln{background:#fff;color:#334155;border:1px solid #cbd5e1}
+.tm-b[disabled]{opacity:.55}
+.tm-cons .tm-b{margin-top:10px;width:100%}
+.tm-c{background:#fff;border-radius:18px;margin-bottom:12px;box-shadow:0 1px 2px rgba(15,23,42,.06),0 6px 18px -10px rgba(15,23,42,.18);overflow:hidden}
+.tm-ch{display:block;width:100%;border:0;background:transparent;text-align:left;padding:15px 16px 14px;color:inherit}
+.tm-r1{display:flex;gap:10px;align-items:flex-start}
+.tm-r1 strong{flex:1;font-size:16.5px;font-weight:800;line-height:1.3;color:#0f172a}
+.tm-chev{font-size:20px;color:#64748b;transition:transform .18s;margin-top:1px}
+.tm-c.open .tm-chev{transform:rotate(180deg)}
+.tm-mt{font-size:13.5px;color:#475569;line-height:1.5;margin-top:3px}
+.tm-mt em{font-style:normal;color:#0f172a;font-weight:700}
+.tm-say{display:flex;gap:9px;align-items:flex-start;margin-top:11px;padding:10px 12px;border-radius:12px;font-size:14px;font-weight:700;line-height:1.4;background:#eef2f9;color:#334155}
+.tm-say svg{font-size:18px;margin-top:1px}
+.tm-say.g{background:#e7f6ec;color:#14532d}.tm-say.a{background:#fff3dc;color:#7a4300}.tm-say.r{background:#fdecec;color:#8f1d1d}.tm-say.b{background:#e8effe;color:#1e3a8a}
+.tm-fn{display:grid;grid-template-columns:repeat(4,1fr);margin-top:12px;border-top:1px solid #e8edf5;padding-top:11px}
+.tm-fn span{text-align:center;font-size:12px;font-weight:600;color:#64748b;border-left:1px solid #e8edf5}
+.tm-fn span:first-child{border-left:0}
+.tm-fn b{display:block;font-size:20px;font-weight:800;color:#0f172a;font-variant-numeric:tabular-nums;line-height:1.2}
+.tm-fn .i b,.tm-fn .i{color:#15803d}
+.tm-in{border-top:1px solid #e8edf5;padding:2px 16px 16px}
+.tm-g{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:14px;font-weight:800;color:#14296b;margin:16px 0 2px}
+.tm-g small{font-size:12.5px;font-weight:600;color:#64748b}
+.tm-t{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid #eef2f7}
+.tm-t:last-child{border-bottom:0}
+.tm-t.pick{cursor:pointer}
+.tm-ck{width:26px;height:26px;border-radius:8px;border:2px solid #94a3b8;background:#fff;color:transparent;display:grid;place-items:center;flex:0 0 auto;font-size:17px;margin-top:1px}
+.tm-t.sel .tm-ck{background:#15803d;border-color:#15803d;color:#fff}
+.tm-t.sel{background:linear-gradient(90deg,#f0faf3,#fff);margin:0 -16px;padding-left:16px;padding-right:16px}
+.tm-av{width:36px;height:36px;border-radius:50%;background:#e8effe;color:#1e3a8a;display:grid;place-items:center;font-weight:800;font-size:14px;flex:0 0 auto}
+.tm-tm{flex:1;min-width:0}
+.tm-n{font-size:15px;font-weight:800;line-height:1.35}
+.tm-d{font-size:13px;color:#52607a;line-height:1.45;margin-top:2px;overflow-wrap:anywhere}
+.tm-ps{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tm-p{font-size:12px;font-weight:700;border-radius:7px;padding:2px 8px;background:#eef2f7;color:#475569}
+.tm-p.ok{background:#e2f5e8;color:#166534}.tm-p.no{background:#fdecec;color:#991b1b}
+.tm-s{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;margin-top:7px;color:#475569}
+.tm-s svg{font-size:17px}.tm-s small{font-weight:600;font-size:12.5px;color:#64748b}
+.tm-s.g{color:#15803d}.tm-s.b{color:#1d4ed8}.tm-s.r{color:#b91c1c}
+.tm-ac{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.tm-ac .tm-b{min-height:38px;padding:0 14px;font-size:13.5px}
+.tm-ac .tm-demo{flex:1 1 100%;min-height:44px;font-size:15px}
+.tm-dot{display:block;width:max-content;margin:3px auto 0;background:#dc2626;color:#fff;border-radius:99px;padding:1px 8px;font-size:11px;font-weight:800;font-style:normal}
+#tmGo b.call{background:#dc2626;color:#fff}
+.tm-tag{display:inline-flex;align-items:center;gap:4px;margin-left:8px;padding:2px 9px;border-radius:99px;background:#14296b;color:#fff;font-size:11.5px;font-weight:800;vertical-align:2px;white-space:nowrap}
+.tm-tag.me{background:#15803d}.tm-tag svg,.tm-ch2 .on svg{fill:currentColor}
+.tm-ch2{display:flex;gap:8px;margin-top:8px}
+.tm-ch2 button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:1px solid #cbd5e1;border-radius:99px;background:#fff;color:#334155;font-size:13px;font-weight:700}
+.tm-ch2 button.on{background:#e2f5e8;border-color:#15803d;color:#166534}
+.tm-add{margin-top:16px}.tm-add input{width:100%;height:44px;border:1px solid #cbd5e1;border-radius:12px;padding:0 14px;font-size:14.5px;font-family:inherit}
+.tm-res{border:1px solid #d5ddec;border-radius:12px;margin-top:6px;overflow:hidden}
+.tm-res button{display:block;width:100%;text-align:left;background:#fff;border:0;border-top:1px solid #eef2f7;padding:11px 14px;font-size:14px;color:#0f172a}
+.tm-res button:first-child{border-top:0}.tm-res small{display:block;color:#64748b;font-size:12.5px}
+.tm-res p{margin:0;padding:11px 14px;font-size:13.5px;color:#64748b}
+.tm-ft{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.tm-ft .tm-b{flex:1 1 auto;min-height:40px;font-size:13.5px}
+.tm-id{font-size:12px;color:#64748b;margin-top:12px}
+.tm-e{text-align:center;padding:44px 20px;color:#475569;font-size:14.5px;line-height:1.5}
+.tm-e svg{font-size:38px;color:#94a3b8;stroke-width:1.6}.tm-e b{display:block;font-size:17px;color:#0f172a;margin:10px 0 3px}
+.tm-bar{flex:0 0 auto;background:#fff;border-top:1px solid #dbe3ef;box-shadow:0 -8px 24px -12px rgba(15,23,42,.25);padding:11px 14px calc(11px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px}
+.tm-bar[hidden]{display:none}
+.tm-bar div{flex:1;min-width:0;font-size:12.5px;color:#475569;line-height:1.35}
+.tm-bar div b{display:block;font-size:15.5px;color:#0f172a}
+.tm-bar div span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tm-bar .tm-b{min-height:50px;padding:0 20px;font-size:15.5px}
+.tm-sk{height:128px;border-radius:18px;background:#fff;margin-bottom:12px;animation:tmSk 1.1s ease-in-out infinite alternate}
+@keyframes tmSk{to{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.tm-sk{animation:none}.tm-chev{transition:none}}
+#tmGo{display:flex;align-items:center;gap:13px;width:100%;border:0;border-radius:18px;background:#14296b;color:#fff;padding:14px 16px;margin:0 0 12px;text-align:left;font-family:inherit;cursor:pointer;box-shadow:0 8px 20px -10px rgba(20,41,107,.6)}
+#tmGo svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+#tmGo span{flex:1;font-size:16px;font-weight:800;line-height:1.3}#tmGo small{display:block;font-size:13px;font-weight:600;color:#c7d2fe}
+#tmGo b{background:#fbbf24;color:#3b2500;border-radius:999px;font-size:13.5px;padding:5px 12px;font-weight:800;white-space:nowrap}
+#tmGo b[hidden]{display:none}
 .ob-top{font-size:12.5px;color:#475569;margin:0 0 8px;line-height:1.45}
 .ob-leg{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11.5px;color:#475569;margin-bottom:8px}
 .ob-card{border:1.5px solid #e2e8f0;border-radius:14px;padding:10px 12px;margin:0 0 12px;background:#fff}
@@ -17609,220 +17714,437 @@ function crmSrcReasonSheet_(from, to) {
   function shClose_() { var s = document.getElementById("crmPickSheet"); if (s) s.remove(); document.documentElement.classList.remove("crm-lock"); }
   function e_(s) { return esc(String(s == null ? "" : s)); }
   function last10_(p) { return String(p || "").replace(/\D/g, "").slice(-10); }
-  var OB = { items: [], leadId: "", picked: {} };
+  var OB = { items: [], leadId: "", picked: {}, preset: {}, added: {}, q: "", tab: "", open: "" };
 
-  function badges_(t) {
-    if (t.missing) return '<span class="ob-b no">not in CRM</span>';
-    return '<span class="ob-b ' + (t.paid ? "ok" : "no") + '">₹400 ' + (t.paid ? "✓" : "✗") + '</span><span class="ob-b ' + (t.docs ? "ok" : "no") + '">Docs ' + (t.docs ? "✓" : "✗") + "</span>" +
-      (t.trusted ? '<span class="ob-b gr">⭐ Trusted</span>' : "") + (t.near ? '<span class="ob-b gr">' + e_(t.near) + "</span>" : "");
-  }
-  function state_(t) {
-    if (t.interested) return '<div class="ob-dl" style="color:#166534;">🙋 Interested (' + e_(t.interested) + ")</div>";
-    if (t.stop) return '<div class="ob-dl" style="color:#991b1b;">🚫 Wrote STOP</div>';
-    if (t.sentAt) {
-      var d = t.dlv === "read" ? '<span style="color:#1d4ed8;">🔵 Read</span>' : t.dlv === "delivered" ? '<span style="color:#166534;">✓✓ Delivered</span>' :
-        t.dlv === "failed" ? '<span style="color:#b91c1c;">❌ Not delivered' + (t.dlvDetail ? ": " + e_(t.dlvDetail) : "") + "</span>" : '<span style="color:#475569;">✓ Sent (no delivery report yet)</span>';
-      return '<div class="ob-dl">' + d + ' <span style="color:#94a3b8;font-weight:600;">· ' + e_(t.dlvAt || t.sentAt) + "</span></div>";
-    }
-    if (t.failed) return '<div class="ob-dl" style="color:#b91c1c;">❌ ' + e_(t.failed) + "</div>";
-    return "";
-  }
-  function row_(it, t, checked) {
-    var can = !t.sentAt && !t.missing && t.consent !== false;
-    var key = it.lead.id + "|" + t.id;
-    if (OB.picked[key] === undefined) OB.picked[key] = !!(checked && can);
-    var notes = [];
-    if (t.refused >= 3) notes.push("refused " + t.refused + "×");
-    if (t.running) notes.push(t.running + " tuition" + (t.running === 1 ? "" : "s") + " running");
-    if (t.consent === false) notes.push("no WhatsApp consent");
-    if (t.slStatus) notes.push("shortlist: " + t.slStatus);
-    // 21 Dec 2026: message went but no "Interested" yet -> one tap to call or WhatsApp the teacher
-    var follow = !!(t.sentAt && !t.interested && !t.stop && last10_(t.phone).length === 10);
-    var waTxt = "Namaste " + String(t.name || "").split(" ")[0] + " ji, Alenn Tuition Bureau se. Humne aapko " + (it.lead.cls || "") + " (" + (it.lead.subjects || "") + ", " + (it.lead.area || "") + ") ki tuition ka message bheja tha. Kya aap ye tuition le sakte hain?";
-    var followBtn = follow ? '<div style="display:flex;gap:6px;margin-top:5px;"><a class="btn btn-outline btn-sm" style="padding:3px 10px;font-size:11.5px;text-decoration:none;" href="tel:' + e_(last10_(t.phone)) + '" onclick="event.stopPropagation()">📞 Call</a><a class="btn btn-outline btn-sm" style="padding:3px 10px;font-size:11.5px;text-decoration:none;" target="_blank" rel="noopener" href="https://wa.me/91' + e_(last10_(t.phone)) + "?text=" + encodeURIComponent(waTxt) + '" onclick="event.stopPropagation()">💬 WhatsApp</a></div>' : "";
-    var consBtn = (t.consent === false && !t.missing && !t.sentAt && isDir_()) ? '<button type="button" class="btn btn-outline btn-sm" style="margin-top:4px;padding:3px 8px;font-size:11.5px;" data-obcons="' + e_(t.id) + '">✅ Teacher said yes: allow WhatsApp</button>' : "";
-    return '<label class="ob-t">' + (can ? '<input type="checkbox" data-ob="' + e_(key) + '"' + (OB.picked[key] ? " checked" : "") + ">" : '<span style="width:20px;flex:0 0 auto;text-align:center;">' + (t.sentAt ? "📨" : "–") + "</span>") +
-      '<span class="ob-tm"><span class="ob-tn">' + e_(t.name || "Teacher") + "</span>" + badges_(t) +
-      '<div class="ob-ts">' + [t.gender, t.area, t.subjects, t.classes].filter(Boolean).map(e_).join(" · ") + (t.phone && !follow ? ' · <a href="tel:' + e_(last10_(t.phone)) + '" onclick="event.stopPropagation()">📞 ' + e_(last10_(t.phone)) + "</a>" : "") + "</div>" +
-      (notes.length ? '<div class="ob-ts" style="color:#b45309;">' + e_(notes.join(" · ")) + "</div>" : "") + consBtn + state_(t) + followBtn + "</span></label>";
-  }
-  function stChip_(it) {
-    var s = String(it.status || "");
-    if (s === "Pending") return '<span class="ob-st p">⏳ Waiting for your OK</span>';
-    if (it.noreply) return '<span class="ob-st n">⏳ No reply in ' + e_(it.hours) + ' hrs</span>';
-    if (/^sent/i.test(s)) return '<span class="ob-st s">✅ Sent</span>';
-    if (/no match/i.test(s)) return '<span class="ob-st n">📭 No match</span>';
-    if (/waiting coordinator/i.test(s)) return '<span class="ob-st p">👤 Give a coordinator first</span>';
-    if (/failed/i.test(s)) return '<span class="ob-st n">❌ Not sent</span>';
-    if (s === "New") return '<span class="ob-st">🆕 Not sent yet</span>';
-    return '<span class="ob-st">' + e_(s || "-") + "</span>";
-  }
-  function card_(it, i) {
-    var L = it.lead, pend = it.status === "Pending";
-    var cls = pend || /waiting/i.test(it.status) ? "wait" : (it.noreply || /no match|failed/i.test(it.status) ? "nom" : "");
-    var h = '<div class="ob-card ' + cls + '" id="obc' + i + '"><div class="ob-h"><b>' + e_(L.id) + (L.parent ? " · " + e_(L.parent) : "") + "</b>" + stChip_(it) + "</div>" +
-      '<div class="ob-l">📚 ' + e_(L.cls || "-") + " · " + e_(L.subjects || "-") + "<br>📍 " + e_(L.area || "-") + " · 💰 " + e_(L.fee || "-") +
-      (L.gender && !/any/i.test(L.gender) ? " · 👤 " + e_(L.gender) : "") + "<br>🧑‍💼 Coordinator: <b>" + e_(L.coord || "Unassigned") + "</b>" + (L.tutor ? " · 🎓 Tutor given: " + e_(L.tutor) : "") + (it.when ? ' <span style="color:#94a3b8;">· ' + e_(it.when) + (it.by && /^sent/i.test(it.status) ? " · sent by " + e_(it.by) : "") + "</span>" : "") + "</div>" +
-      (it.why && /found only|no teacher|not taken/i.test(it.why) ? '<div class="ob-why">⚠️ ' + e_(it.why) + "</div>" : "") +
-      (it.noreply ? '<div class="ob-why">⏳ Nobody tapped Interested in ' + e_(it.hours) + ' hours. The next matching teachers are ticked below — check and press Send.</div>' : "");
-    if (it.teachers.length) {
-      var rk = function (t) { return t.interested ? 0 : t.dlv === "read" ? 1 : t.dlv === "delivered" ? 2 : t.sentAt && t.dlv !== "failed" ? 3 : (t.failed || t.dlv === "failed") ? 5 : 4; };
-      var sorted = it.teachers.slice().sort(function (a, b) { return rk(a) - rk(b); });
-      var nS = 0, nD = 0, nR = 0, nI = 0, nF = 0;
-      it.teachers.forEach(function (t) { if (t.sentAt) nS++; if (t.dlv === "delivered" || t.dlv === "read") nD++; if (t.dlv === "read") nR++; if (t.interested) nI++; if (t.dlv === "failed" || (!t.sentAt && t.failed)) nF++; });
-      h += nS ? '<div class="ob-sum">📊 ' + nS + " sent · " + nD + " delivered · " + nR + " read · <b>" + nI + " interested</b>" + (nF ? ' · <span style="color:#b91c1c;">' + nF + " not delivered</span>" : "") + "</div>" : "";
-      h += '<div class="ob-sec">👩‍🏫 Teachers for this lead (' + it.teachers.length + ")</div>" + sorted.map(function (t) { return row_(it, t, pend); }).join("");
-    }
-    if (it.shortlist.length) h += '<div class="ob-sec">⭐ Your shortlist</div>' + it.shortlist.map(function (t) { return row_(it, t, false); }).join("");
-    if (it.more.length) {
-      var autoTick = it.noreply || (it.status === "New" && !OB.pre); // next 5 ready to send
-      var nTick = 0;
-      var inner = it.more.map(function (t) { var tick = autoTick && t.consent !== false && nTick < 5; if (tick) nTick++; return row_(it, t, tick); }).join("");
-      h += (it.teachers.length && !it.noreply) ? '<details class="ob-more"><summary>➕ More matching teachers (' + it.more.length + ")</summary>" + inner + "</details>" : '<div class="ob-sec">💡 Matching teachers (' + it.more.length + ")</div>" + inner;
-    }
-    var added = (OB.added && OB.added[L.id]) || [];
-    if (added.length) h += '<div class="ob-sec">✋ Added by you</div>' + added.map(function (t) { return row_(it, t, true); }).join("");
-    if (it.open) h += '<div class="ob-srch"><input class="input" type="search" placeholder="🔍 Add any teacher: name or phone" data-obs="' + i + '" autocomplete="off"><div class="ob-res" id="obr' + i + '" hidden></div></div>';
-    h += '<div class="ob-act">' + (it.open ? '<button type="button" class="btn btn-green btn-sm" data-obsend="' + i + '">📤 Send to ticked (<span id="obn' + i + '">0</span>)</button>' : '<span style="font-size:12px;color:#64748b;">This lead is closed or a tutor is given.</span>') +
-      (pend && it.row && isDir_() ? '<button type="button" class="btn btn-outline btn-sm" data-obskip="' + i + '">Skip</button>' : "") +
-      ((/^no match$/i.test(it.status) || it.noreply) && it.row && isDir_() ? '<button type="button" class="btn btn-outline btn-sm" data-obseen="' + i + '">✕ OK, remove</button>' : "") + "</div></div>";
-    return h;
-  }
-  function count_(i) {
-    var it = OB.items[i]; if (!it) return 0;
-    var n = 0; Object.keys(OB.picked).forEach(function (k) { if (OB.picked[k] && k.indexOf(it.lead.id + "|") === 0) n++; });
-    var el = document.getElementById("obn" + i); if (el) el.textContent = n; return n;
-  }
-  function draw_() {
-    var box = document.getElementById("obBody"); if (!box) return;
-    if (!OB.items.length) { box.innerHTML = '<p style="font-size:13px;color:#166534;">Nothing to send right now. 👍 ' + (isDir_() ? "New leads appear here after a coordinator is given." : "Leads given to you appear here. You can also open a lead and tap “📤 Send this lead to teachers”.") + "</p>"; return; }
-    box.innerHTML = OB.items.map(card_).join("") + '<p id="obNone" style="display:none;font-size:13px;color:#64748b;"></p>';
-    OB.items.forEach(function (x, i) { count_(i); });
-    filter_();
-  }
-  // search: lead ID, parent, area, subject or a teacher's name
-  function filter_() {
-    var q = String((document.getElementById("obQ") || {}).value || "").toLowerCase().trim(), shown = 0;
-    OB.items.forEach(function (it, i) {
-      var el = document.getElementById("obc" + i); if (!el) return;
-      var L = it.lead, hay = [L.id, L.parent, L.area, L.subjects, L.cls, L.coord].concat(it.teachers.map(function (t) { return t.name; })).join(" ").toLowerCase();
-      var ok = !q || hay.indexOf(q) !== -1; el.style.display = ok ? "" : "none"; if (ok) shown++;
-    });
-    var n = document.getElementById("obNone");
-    if (n) { n.style.display = shown ? "none" : ""; n.innerHTML = shown ? "" : 'Not in the recent list. <button type="button" class="btn btn-outline btn-sm" id="obFind">🔍 Find lead ' + e_(q) + "</button>"; }
+  /* ---------- 📤 Teacher messages (22 Dec 2026: new layout; what goes to a teacher and who may send is unchanged) ---------- */
+  var IC = { x: '<path d="M6 6l12 12M18 6L6 18"/>', help: '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 1 1 3.4 2.6c-.8.4-1 .9-1 1.7M12 16.8v.1"/>', srch: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
+    chev: '<path d="M6 9l6 6 6-6"/>', send: '<path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/>', tick: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', two: '<path d="M2 12.5l4.5 4.5L15 8M11 16l1 1 9.5-9.5"/>', warn: '<path d="M12 4l9 16H3zM12 10v4.5M12 17.2v.1"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5.5l3.5 2"/>', user: '<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.8-4 3.700-6 7.500-6s6.700 2 7.500 6"/>', hand: '<path d="M7 11v9H4v-9zM7 11l4-8c1.700 0 2.500 1 2.300 2.600L12.800 9H19a1.800 1.800 0 0 1 1.800 2.200l-1.500 7A2.200 2.200 0 0 1 17.200 20H7"/>',
+    call: '<path d="M5 3.500h3.500l1.500 4.500-2 1.500a12 12 0 0 0 6 6l1.500-2 4.500 1.500V18.500a2 2 0 0 1-2.200 2A16.500 16.500 0 0 1 3 5.700a2 2 0 0 1 2-2.200z"/>', chat: '<path d="M4 20l1.300-4A8 8 0 1 1 8.200 19z"/>', box: '<path d="M4 13l2.500-8h11L20 13v6H4zM4 13h5l1 2.500h4L15 13h5"/>' };
+  IC.star = '<path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L12 16.900l-5.200 2.800 1-5.900L3.500 9.700l5.900-.8z"/>';
+  IC.cal = '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 2.800v4M16 2.800v4M9 15l2 2 4-4"/>';
+  function ic_(n) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + IC[n] + "</svg>"; }
+  function shortT_(s) { return String(s || "").replace(/^'/, "").replace(/ 20\d\d,/, ","); }
+  function pl_(n, w) { return n + " " + w + (n === 1 ? "" : "s"); }
+  function badges_(t) { // small text used in the "add a teacher" results
+    return (t.paid ? "₹400 paid" : "₹400 due") + " · " + (t.docs ? "Documents OK" : "Documents due");
   }
   function tView_(t) {
-    var payOk = /^paid/i.test(String(t.payment || "").trim());
-    var d = String(t.docStatus || "").toLowerCase();
-    var docs = /verified|received|submitted|complete/.test(d) && !/partial|pending|reject|missing/.test(d);
+    var d = String(t.docStatus || "").toLowerCase(), c = String(t.waConsent || "").replace(/^[^A-Za-z\u0900-\u097f]+/, "");
     return { id: String(t.id), name: t.name || "", phone: t.phone || "", area: t.area || "", subjects: t.subjects || "", classes: t.classes || "", gender: t.gender || "",
-      paid: payOk, docs: docs, consent: /^yes/i.test(String(t.waConsent || "").trim()), refused: Number(t.unconfirmedCount) || 0, running: Number(t.activeTuitionsCount) || 0 };
+      paid: /^paid/i.test(String(t.payment || "").trim()), docs: /verified|received|submitted|complete/.test(d) && !/partial|pending|reject|missing/.test(d),
+      consent: /^(yes|y|true|haan|haa|ha|हाँ|हां)(?![a-z])/i.test(c), stopped: /^(no|false|stop)/i.test(c), refused: Number(t.unconfirmedCount) || 0, running: Number(t.activeTuitionsCount) || 0 };
+  }
+  // which tab a lead belongs to
+  function tab_(it) {
+    var s = String(it.status || "");
+    // a teacher is waiting for a call, or tapped Interested in the last 7 days: stays under Sent until the lead gets a teacher
+    if (it.open && it.status !== "Pending" && (it.callH || (!/waiting|failed|sending/i.test(s) && it.teachers.some(function (t) { return t.interested && Date.now() - when_(t.interested) < 604800000 && when_(t.interested) < 9e15; })))) return "sent";
+    if (!it.open || (it.ageH > 168 && it.status !== "New") || /seen|skipped|replaced/i.test(s)) return "old";
+    if (it.status === "Pending" || s === "New" || it.noreply || /waiting|failed|sending/i.test(s)) return "todo";
+    if (/no match/i.test(s)) return it.more.length ? "todo" : "none";
+    return "sent";
+  }
+  function nums_(it) {
+    var n = { s: 0, d: 0, r: 0, i: 0, f: 0 };
+    it.teachers.forEach(function (t) {
+      if (t.sentAt) n.s++;
+      if (t.interested) n.i++;
+      if (t.interested || t.dlv === "read") n.r++; // a teacher who answered has read it
+      if (t.interested || t.dlv === "read" || t.dlv === "delivered") n.d++;
+      if (t.dlv === "failed" || (!t.sentAt && t.failed)) n.f++;
+    });
+    return n;
+  }
+  function pool_(it) { return it.teachers.concat(it.shortlist, it.more, it.blocked || [], OB.added[it.lead.id] || []); }
+  function canPick_(t) { return !t.sentAt && !t.missing && t.consent !== false && t.usable !== false; }
+  function noCoord_(it) { return !it.lead.coord || it.lead.coord === "Unassigned"; }
+  // teachers ticked for you when a card is opened: the prepared five, or the next five that match
+  function preset_(it) {
+    var L = it.lead.id; if (OB.preset[L]) return; OB.preset[L] = 1;
+    var set = function (t) { var k = L + "|" + t.id; if (OB.picked[k] === undefined) OB.picked[k] = true; };
+    if (tab_(it) !== "todo" || OB.pre) return;
+    var a = it.teachers.filter(canPick_);
+    if (it.status === "Pending" && a.length) { a.forEach(set); return; }
+    it.more.filter(canPick_).slice(0, 5).forEach(set);
+  }
+  function picks_(it) { var ids = {}; return pool_(it).filter(function (t) { if (ids[t.id] || !canPick_(t) || !OB.picked[it.lead.id + "|" + t.id]) return false; ids[t.id] = 1; return true; }); }
+
+  /* 23 Dec 2026: many teachers interested in one lead. The best match comes on top by the same rules as sending (same area first,
+     then subject/class, ₹400 and documents, parents' opinion; refused 3+ times or already busy go lower; equal = who replied first).
+     Staff can overrule it: "First choice" or "Not suitable". The choice is kept in the lead's own shortlist (field "pick"), nothing is deleted. */
+  function lead_(id) { return (crmData.leads || []).find(function (x) { return String(x.id) === String(id); }); }
+  function callMap_(id) { var l = lead_(id), m = {}; if (l) crmShortGet_(l).forEach(function (e) { if (e && e.called) m[String(e.tid)] = e.called; }); return m; }
+  function pickMap_(id) { var l = lead_(id), m = {}; if (l) crmShortGet_(l).forEach(function (e) { if (e && e.pick) m[String(e.tid)] = e.pick; }); return m; }
+  function when_(s) { var d = Date.parse(String(s || "").replace(/^'/, "").replace(",", "")); return isNaN(d) ? 9e15 : d; }
+  function ranked_(it) {
+    var l = lead_(it.lead.id), pm = pickMap_(it.lead.id), cm = callMap_(it.lead.id), a = it.teachers.filter(function (t) { return t.interested; }), had = {};
+    if (l) { try { parseAssignmentHistory(l.assignmentHistory).forEach(function (h) { if (h && h.tutorId && /tutor|demo failed/i.test(h.type || "")) had[String(h.tutorId)] = 1; }); } catch (e) {} }
+    var first = Math.min.apply(null, a.map(function (t) { return when_(t.interested); }).concat(9e15));
+    a.forEach(function (t, i) {
+      var ct = (crmData.tutors || []).find(function (x) { return String(x.id) === String(t.id); }), sc = 0;
+      if (l && ct) { sc = crmMatchScore_(ct, l); if (sc > -99) t.near = t.near || (crmMatchScore_.tier === 2 ? "Same area" : crmMatchScore_.tier === 1 ? "Nearby" : ""); }
+      sc += (t.paid ? 2 : 0) + (t.docs ? 2 : 0) + (t.trusted ? 1 : 0) - (t.refused >= 3 ? 8 : 0) - (t.running >= 5 ? 6 : t.running >= 3 ? 3 : 0);
+      t.had = !!had[String(t.id)]; if (t.had) sc -= 60;
+      if (t.missing || t.stop) sc -= 200;
+      t.tag = ""; t.top = t.many = false; t.called = cm[String(t.id)] || "";
+      t.pick = pm[String(t.id)] || ""; t._s = sc + (t.pick === "first" ? 1000 : t.pick === "no" ? -1000 : 0); t._i = i;
+      t.firstReply = a.length > 1 && when_(t.interested) === first && first < 9e15;
+    });
+    a.sort(function (x, y) { return y._s - x._s || when_(x.interested) - when_(y.interested) || x._i - y._i; });
+    var good = a.filter(function (t) { return t.pick !== "no"; });
+    good.forEach(function (t, i) { t.top = i === 0; t.many = good.length > 1; t.tag = t.pick === "first" ? "First choice" : i === 0 && good.length > 1 && !t.had && !t.missing && !t.stop ? "Best match" : ""; });
+    return { good: good, no: a.filter(function (t) { return t.pick === "no"; }) };
+  }
+  // after a call or a choice on this phone: is a teacher of this lead still waiting for a call? (same rule as the server)
+  function reWait_(it) {
+    var rest = ranked_(it).good.filter(function (t) { return !t.had && !t.stop && !t.missing; }), h = 0;
+    if (!rest.some(function (t) { return t.called || t.pick === "first"; })) rest.forEach(function (t) { var x = (Date.now() - when_(t.interested)) / 3600000; if (x > h && x <= 168) h = x; });
+    var was = it.callH; it.callH = it.open && h >= 2 ? Math.floor(h) : 0; tell_();
+    if (was && !it.callH && isDir_()) setTimeout(function () { try { loadStaffPolicies(true, true); } catch (e) {} }, 3000); // "Needs attention" drops the line too
+  }
+  // leads still waiting for a call; a lead that got a teacher or a demo in the meantime is left out at once
+  function waitN_() {
+    var w = window.__tmWait; if (!w || !currentUser || w.who !== currentUser.name) return 0;
+    return w.leads.filter(function (id) { var l = lead_(id); return !l || (!String(l.assignedTutor || "").trim() && /^(new|new lead)?$/i.test(String(l.status || "").trim())); }).length;
+  }
+  window.crmTmWaitN_ = waitN_;
+  function tell_() { // numbers on the Parents button and the coordinator's Today page
+    var on = OB.items.filter(function (x) { return x.callH && x.open; }).map(function (x) { return x.lead.id; }), w = window.__tmWait;
+    if (OB.leadId) { // only one lead is loaded: change only that one in the list
+      if (!w) return; w.leads = w.leads.filter(function (id) { return id !== OB.leadId; }).concat(on); badge_();
+    } else { window.__tmWait = { who: currentUser && currentUser.name, leads: on }; badge_(count_().todo); }
+    try { crmTodayRender_(); } catch (e) {}
+  }
+  // Call / WhatsApp tapped for an interested teacher: noted with the time, so nobody is reminded again
+  function touch_(leadId, tid, it) {
+    var l = lead_(leadId); if (!l) return;
+    var t = (crmData.tutors || []).find(function (x) { return String(x.id) === String(tid); }) || {}, list = crmShortGet_(l).slice(), e = list.filter(function (x) { return String(x.tid) === String(tid); })[0];
+    if (!e) { e = { tid: String(tid), name: t.name || "", phone: t.phone || "", status: "Interested", by: "WhatsApp reply", at: nowStampStr() }; list.push(e); }
+    var d = new Date(Date.now() + 19800000), hh = d.getUTCHours(), p2 = function (n) { return ("0" + n).slice(-2); };
+    e.called = p2(d.getUTCDate()) + " " + "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ")[d.getUTCMonth()] + " " + d.getUTCFullYear() + ", " + p2(hh % 12 || 12) + ":" + p2(d.getUTCMinutes()) + (hh > 11 ? " PM" : " AM");
+    e.calledBy = (currentUser && currentUser.name) || "Staff"; l.shortlist = list; EDIT[String(leadId)] = Date.now();
+    try { saveLocalCrm(); } catch (x) {}
+    try { postToBackend({ action: "staffPolicyAdmin", data: { op: "outreachTouch", leadId: String(leadId), tutorId: String(tid), name: e.name, phone: e.phone } }); } catch (x) {}
+    setTimeout(function () { it = it || find_(leadId); if (it) reWait_(it); if (document.getElementById("obBody")) draw_(); }, 500); // later, so the phone / WhatsApp link opens first
+  }
+  var EDIT = {}, _tap = crmTap_;
+  crmTap_ = function (tid) { // the same note when Call / WhatsApp is tapped on the lead card's Shortlist
+    var r = _tap.apply(this, arguments);
+    try { var l = activeLeadModalData; if (l && crmShortGet_(l).some(function (e) { return String(e.tid) === String(tid) && e.status === "Interested"; })) touch_(String(l.id), tid); } catch (e) {}
+    return r;
+  };
+  function setPick_(tid, v) {
+    var it = find_(OB.open), l = it && lead_(it.lead.id); if (!l) { toast("⚠ This lead is not on your phone yet. Tap Sync, then try again."); return; }
+    var list = crmShortGet_(l).slice(), me = (currentUser && currentUser.name) || "Staff", nm = "";
+    it.teachers.forEach(function (t) { // every interested teacher stays on the lead's shortlist
+      if (String(t.id) === String(tid)) nm = t.name;
+      if (t.interested && !t.missing && !list.some(function (e) { return String(e.tid) === String(t.id); })) list.push({ tid: String(t.id), name: t.name || "", phone: t.phone || "", status: "Interested", by: "WhatsApp reply", at: nowStampStr() });
+    });
+    list.forEach(function (e) {
+      if (String(e.tid) === String(tid)) { if (v) e.pick = v; else delete e.pick; e.updBy = me; e.updAt = nowStampStr(); }
+      else if (v === "first" && e.pick === "first") delete e.pick; // only one first choice
+    });
+    l.shortlist = list; EDIT[String(l.id)] = Date.now(); reWait_(it);
+    crmShortSave_(l, v === "first" ? "✅ " + nm + " is your first choice" : v === "no" ? "✅ " + nm + " moved to Not suitable" : "✅ Changed");
+    draw_();
+  }
+
+  // the same choice is shown on the lead card's Shortlist
+  var _slr = crmShortRender_;
+  crmShortRender_ = function () {
+    var r = _slr.apply(this, arguments);
+    try { var l = activeLeadModalData, pm = l ? pickMap_(l.id) : {}; [].forEach.call(document.querySelectorAll("#lmShortBox .sl-row"), function (row) {
+      var b = row.querySelector('[onclick*="crmShortAssign_("]'), m = b && (b.getAttribute("onclick").match(/crmShortAssign_\('([^']+)'/) || [])[1], n = row.querySelector(".sl-top b");
+      if (m && n && pm[m] && !row.querySelector(".tm-tag")) n.insertAdjacentHTML("beforeend", '<span class="tm-tag' + (pm[m] === "first" ? " me" : "") + '" style="' + (pm[m] === "no" ? "background:#64748b" : "") + '">' + (pm[m] === "first" ? "First choice" : "Not suitable") + "</span>");
+    }); } catch (e) {}
+    return r;
+  };
+
+  function say_(it) { // one plain sentence: what is the position of this lead
+    var n = nums_(it), t = tab_(it), L = it.lead, r = function (c, i, x) { return '<div class="tm-say ' + c + '">' + ic_(i) + "<span>" + x + "</span></div>"; };
+    if (t === "old") {
+      if (it.gone) return r("", "box", "This lead was deleted.");
+      if (L.tutor) return r("g", "tick", "Tutor given: " + e_(String(L.tutor).split("(")[0].trim()));
+      if (!it.open) return r("", "box", "Lead closed.");
+      return r("", "clock", n.s ? "Sent to " + pl_(n.s, "teacher") + (n.i ? ", " + n.i + " interested" : "") + ". Older than 7 days or removed from the list." : "Not sent. Older than 7 days or removed from the list.");
+    }
+    if (it.callH) return r("r", "call", "A teacher tapped Interested " + (it.callH > 47 ? Math.floor(it.callH / 24) + " days" : pl_(it.callH, "hour")) + " ago. Nobody has called yet.");
+    if (noCoord_(it) && t !== "sent") return r("a", "user", "Give this lead to a coordinator first, then send.");
+    if (it.noreply) return r("r", "clock", "Sent to " + pl_(n.s, "teacher") + ". Nobody answered in " + (it.hours > 47 ? Math.floor(it.hours / 24) + " days" : it.hours + " hours") + "." + (it.more.length ? " Send to the next ones." : ""));
+    if (/failed/i.test(it.status)) return r("r", "warn", "The message did not go. Open and send again.");
+    if (t === "todo") { var c = it.status === "Pending" ? it.teachers.filter(canPick_).length : it.more.length; return c ? r("b", "send", pl_(c, "teacher") + " ready. Check and send.") : r("a", "warn", "No teacher is ready yet. Open to add one."); }
+    if (t === "none") return it.nBlocked ? r("a", "warn", pl_(it.nBlocked, "teacher") + (it.nBlocked === 1 ? " matches" : " match") + ", but WhatsApp is not allowed for " + (it.nBlocked === 1 ? "this teacher." : "them.")) : r("a", "warn", "No matching teacher in this area for this class and subject.");
+    if (n.i) { var R = ranked_(it), g0 = R.good[0];
+      if (!g0) return r("a", "warn", "Interested, but marked not suitable." + (it.more.length ? " Send to more teachers." : ""));
+      if (g0.pick === "first") return r("g", "star", "Your first choice: " + e_(g0.name) + ". Call, then fix the demo.");
+      if (R.good.length > 1) return r("g", "hand", R.good.length + " teachers are interested. The best match is on top.");
+      n.i = 1; }
+    return n.i ? r("g", "hand", pl_(n.i, "teacher") + (n.i === 1 ? " is" : " are") + " interested. Call, then fix the demo.") : r("", "clock", "Sent to " + pl_(n.s, "teacher") + ". Waiting for an answer.");
+  }
+  function row_(it, t) {
+    var L = it.lead, k = L.id + "|" + t.id, can = it.open && canPick_(t), sel = can && !!OB.picked[k], ph = last10_(t.phone);
+    var st = "", s = function (c, i, x, w) { return '<div class="tm-s ' + c + '">' + ic_(i) + "<span>" + x + (w ? " <small>" + e_(shortT_(w)) + "</small>" : "") + "</span></div>"; };
+    if (t.interested) st = s("g", "hand", "Interested", t.interested) + (t.called ? s("b", "call", "Contacted", t.called) : "");
+    else if (t.stop || t.stopped) st = s("r", "x", "Wrote STOP. No messages go.", "");
+    else if (t.sentAt) st = t.dlv === "read" ? s("b", "two", "Read, no answer yet", t.dlvAt) : t.dlv === "delivered" ? s("", "two", "Delivered, not read yet", t.dlvAt) :
+      t.dlv === "failed" ? s("r", "warn", "Not delivered" + (t.dlvDetail ? ": " + e_(t.dlvDetail) : ""), "") : s("", "tick", "Sent. No delivery report", t.sentAt);
+    else if (t.failed) st = s("r", "warn", e_(t.failed), "");
+    var wt = "Namaste " + String(t.name || "").split(" ")[0] + " ji, Alenn Tuition Bureau se. " + (t.sentAt || t.interested ? "Humne aapko " : "") + (L.cls || "") + " (" + (L.subjects || "") + ", " + (L.area || "") + ") ki tuition " + (t.sentAt || t.interested ? "ka message bheja tha. " : "hai. ") + "Kya aap ye tuition le sakte hain?";
+    var act = "", tc = ' data-tmcall="' + e_(t.id) + '"';
+    if (t.consent === false && !t.stopped && !t.stop && !t.missing) act += isDir_() ? '<button type="button" class="tm-b am" data-tmyes="' + e_(t.id) + '">' + ic_("tick") + "Allow WhatsApp</button>" : '<span class="tm-p no">WhatsApp not allowed: ask the Director</span>';
+    var no = t.pick === "no", ask = t.interested && it.open && !t.missing && !!lead_(L.id);
+    if (t.interested && it.open && !t.missing && !t.stop && !no) act += '<button type="button" class="tm-b ' + (t.top ? "am" : "ln") + ' tm-demo" data-tmdemo="' + e_(t.id) + '">' + ic_("cal") + "Fix demo</button>";
+    if ((t.sentAt || t.interested) && ph.length === 10 && it.open) act += '<a class="tm-b pri"' + (t.interested ? tc : "") + ' href="tel:' + ph + '">' + ic_("call") + 'Call</a><a class="tm-b wa"' + (t.interested ? tc : "") + ' target="_blank" rel="noopener" href="https://wa.me/91' + ph + "?text=" + encodeURIComponent(wt) + '">' + ic_("chat") + "WhatsApp</a>";
+    var ch = !ask ? "" : no ? '<div class="tm-ch2"><button type="button" data-tmpick="" data-tid="' + e_(t.id) + '">Bring back</button></div>' :
+      '<div class="tm-ch2">' + (t.many || t.pick === "first" ? '<button type="button" class="' + (t.pick === "first" ? "on" : "") + '" aria-pressed="' + (t.pick === "first") + '" data-tmpick="' + (t.pick === "first" ? "" : "first") + '" data-tid="' + e_(t.id) + '">' + ic_("star") + "First choice</button>" : "") + '<button type="button" data-tmpick="no" data-tid="' + e_(t.id) + '">' + ic_("x") + "Not suitable</button></div>";
+    var p = function (c, x) { return '<span class="tm-p ' + c + '">' + x + "</span>"; };
+    return '<div class="tm-t' + (can ? " pick" : "") + (sel ? " sel" : "") + '"' + (can ? ' data-tmk="' + e_(k) + '" role="checkbox" tabindex="0" aria-checked="' + sel + '"' : "") + ">" +
+      (can ? '<span class="tm-ck">' + ic_("tick") + "</span>" : '<span class="tm-av">' + e_(String(t.name || "T").trim().charAt(0).toUpperCase()) + "</span>") +
+      '<div class="tm-tm"><div class="tm-n">' + e_(t.name || "Teacher") + (t.interested && t.tag ? '<span class="tm-tag' + (t.pick === "first" ? " me" : "") + '">' + ic_("star") + t.tag + "</span>" : "") + "</div>" +
+      '<div class="tm-d">' + (t.missing ? "Not in the CRM any more" : [t.subjects, t.classes].filter(Boolean).map(e_).join(" · ") + "<br>" + [t.area, t.gender].filter(Boolean).map(e_).join(" · ")) + "</div>" +
+      (t.missing ? "" : '<div class="tm-ps">' + p(t.paid ? "ok" : "no", t.paid ? "₹400 paid" : "₹400 due") + p(t.docs ? "ok" : "no", t.docs ? "Documents OK" : "Documents due") + (t.trusted ? p("ok", "Trusted") : "") + (t.near ? p(t.interested && t.near === "Same area" ? "ok" : "", e_(t.near)) : "") + (t.interested && t.firstReply ? p("", "Replied first") : "") + (t.interested && t.had ? p("no", "Had this tuition before") : "") + (t.running ? p("", pl_(t.running, "tuition") + " running") : "") + (t.refused >= 3 ? p("no", "Refused " + t.refused + " times") : "") + "</div>") +
+      st + (act ? '<div class="tm-ac">' + act + "</div>" : "") + ch + "</div></div>";
+  }
+  function card_(it) {
+    var L = it.lead, open = OB.open === L.id, n = nums_(it), t = tab_(it);
+    if (open) preset_(it);
+    var h = '<section class="tm-c' + (open ? " open" : "") + '" data-tml="' + e_(L.id) + '"><button type="button" class="tm-ch" data-tmo="' + e_(L.id) + '" aria-expanded="' + open + '">' +
+      '<div class="tm-r1"><strong>' + e_(L.cls || "-") + " · " + e_(L.subjects || "-") + '</strong><span class="tm-chev">' + ic_("chev") + "</span></div>" +
+      '<div class="tm-mt">' + e_(L.area || "-") + (L.fee && !/discuss/i.test(L.fee) ? " · " + e_(L.fee) : "") + (L.gender && !/any|no pref/i.test(L.gender) ? " · " + e_(L.gender.replace(/ preferred/i, "")) : "") + "</div>" +
+      '<div class="tm-mt">' + (L.parent ? "Parent <em>" + e_(L.parent) + "</em> · " : "") + "Coordinator <em>" + e_(L.coord || "Unassigned") + "</em></div>" + say_(it) +
+      (n.s ? '<div class="tm-fn"><span><b>' + n.s + "</b>Sent</span><span><b>" + n.d + "</b>Delivered</span><span><b>" + n.r + '</b>Read</span><span class="i"><b>' + n.i + "</b>Interested</span></div>" : "") + "</button>";
+    if (!open) return h + "</section>";
+    var g = function (title, note, arr) { return arr.length ? '<div class="tm-g"><span>' + title + " (" + arr.length + ")</span>" + (note ? "<small>" + note + "</small>" : "") + "</div>" + arr.map(function (x) { return row_(it, x); }).join("") : ""; };
+    var used = {}, take = function (arr, f) { return arr.filter(function (x) { if (used[x.id] || (f && !f(x))) return false; used[x.id] = 1; return true; }); };
+    var rk = function (x) { return x.dlv === "read" ? 0 : x.dlv === "delivered" ? 1 : x.dlv === "failed" ? 3 : 2; };
+    h += '<div class="tm-in">';
+    var R = ranked_(it);
+    h += g("Interested", R.good.length > 1 ? "Best on top" : "Call first", take(R.good));
+    h += g("Messaged", "", take(it.teachers, function (x) { return x.sentAt && !x.interested; }).sort(function (a, b) { return rk(a) - rk(b); }));
+    h += g("Not suitable", "", take(R.no));
+    if (it.open) {
+      h += g("Added by you", "", take(OB.added[L.id] || []));
+      h += g("Chosen for this lead", "Tap to tick or untick", take(it.teachers));
+      h += g("Your shortlist", "Tap to tick", take(it.shortlist));
+      h += g(n.s ? "More matching teachers" : "Matching teachers", "Tap to tick", take(it.more));
+      h += g("Match, but WhatsApp not allowed", "", take(it.blocked || []));
+      if (it.nBlocked > (it.blocked || []).length) h += '<div class="tm-mt">and ' + (it.nBlocked - it.blocked.length) + " more</div>";
+      if (it.why && t === "none") h += '<div class="tm-mt" style="margin-top:12px;">' + e_(it.why) + "</div>";
+      h += '<div class="tm-add"><div class="tm-g" style="margin-top:0;"><span>Add another teacher</span></div><input type="search" autocomplete="off" placeholder="Type a name or phone number" data-tms="' + e_(L.id) + '"><div class="tm-res" hidden></div></div>';
+    }
+    h += '<div class="tm-ft">' + (it.gone ? "" : '<button type="button" class="tm-b gh" data-tmlead="' + e_(L.id) + '">Open parent card</button>') +
+      (it.row && isDir_() && t !== "old" && (it.status === "Pending" || /^no match$/i.test(it.status) || it.noreply) ? '<button type="button" class="tm-b ln" data-tmrm="' + e_(L.id) + '">' + (it.status === "Pending" ? "Do not send" : "Remove from list") + "</button>" : "") + "</div>";
+    return h + '<div class="tm-id">' + e_(L.id) + (it.sentAt && it.by ? " · sent by " + e_(it.by) + ", " + e_(shortT_(it.sentAt)) : "") + "</div></div></section>";
+  }
+  function find_(id) { return OB.items.filter(function (x) { return x.lead.id === id; })[0]; }
+  function count_() { var c = { todo: 0, sent: 0, none: 0, old: 0 }; OB.items.forEach(function (x) { c[tab_(x)]++; }); return c; }
+  function bar_() {
+    var b = document.getElementById("tmBar"), it = OB.open && find_(OB.open); if (!b) return;
+    var p = it && it.open && document.querySelector('.tm-c[data-tml="' + (window.CSS && CSS.escape ? CSS.escape(it.lead.id) : it.lead.id) + '"]') ? picks_(it) : [];
+    b.hidden = !p.length; if (!p.length) { b.innerHTML = ""; return; }
+    b.innerHTML = "<div><b>" + pl_(p.length, "teacher") + " ticked</b><span>" + e_(p.map(function (x) { return String(x.name).split(" ")[0]; }).join(", ")) + '</span></div><button type="button" class="tm-b wa" id="tmSend"' + (OB.busy ? " disabled" : "") + ">" + ic_("send") + (OB.busy ? "Sending…" : "Send") + "</button>";
+  }
+  function draw_() {
+    var bd = document.getElementById("obBody"); if (!bd) return; var scr = bd.parentNode;
+    var c = count_(), one = OB.leadId && OB.items.length === 1, q = OB.q.toLowerCase().trim(), top = scr.scrollTop;
+    if (!OB.tab) OB.tab = c.todo ? "todo" : c.sent ? "sent" : c.none ? "none" : "todo";
+    var tabs = document.getElementById("tmTabs");
+    var wn = waitN_();
+    tabs.innerHTML = [["todo", "To send"], ["sent", "Sent"], ["none", "No teacher"], ["old", "Old"]].map(function (x) { return '<button type="button" role="tab" class="tm-tab' + (!one && !q && OB.tab === x[0] ? " on" : "") + '" aria-selected="' + (OB.tab === x[0]) + '" data-tmt="' + x[0] + '"><b>' + (one ? "·" : c[x[0]]) + "</b>" + x[1] + (x[0] === "sent" && wn && !one ? '<i class="tm-dot">' + wn + " to call</i>" : "") + "</button>"; }).join("");
+    var list = OB.items.filter(function (it) {
+      if (one) return true;
+      if (!q) return tab_(it) === OB.tab;
+      var L = it.lead; return [L.id, L.parent, L.area, L.subjects, L.cls, L.coord].concat(it.teachers.map(function (t) { return t.name; })).join(" ").toLowerCase().indexOf(q) !== -1;
+    });
+    if (!q && OB.tab === "sent" && !one) list = list.slice().sort(function (a, b) { return (b.sortH || 0) - (a.sortH || 0) || (nums_(b).i ? 1 : 0) - (nums_(a).i ? 1 : 0); });
+    var h = "";
+    if (OB.help) h += '<div class="tm-help"><b>How it works</b><ol><li>Tap a lead. Matching teachers are ticked for you.</li><li>Tick or untick, or add another teacher.</li><li>Tap <b>Send</b>. The answers show on the same card.</li><li>Many interested? The best match is on top: same area, right subject and class, ₹400 paid, documents OK. You decide: tap <b>First choice</b> or <b>Not suitable</b>, then <b>Fix demo</b>.</li><li>If nobody calls an interested teacher in 2 hours, the lead turns red and shows "to call".</li></ol>The teacher sees only class, subjects, area and fee, never the parent\'s name, phone or address. A teacher who taps Interested gets the coordinator\'s number.<br><br>' +
+      (OB.coordView ? "You see only the leads given to you." : "Sending: <b>" + (OB.mode === "auto" ? "automatic" : OB.mode === "approve" ? "you approve each lead first" : "only when you press Send") + "</b>.") + "</div>";
+    if (OB.noConsent && isDir_() && !q && (one || OB.tab === "todo" || OB.tab === "none")) h += '<div class="tm-cons"><b>' + pl_(OB.noConsent, "teacher") + " cannot get messages</b>WhatsApp is not allowed for them in the CRM" + (OB.usable ? " (out of " + OB.usable + ")" : "") + '. If they have already said yes to you, allow all of them once. It stays.<button type="button" class="tm-b am" id="tmAll">' + ic_("tick") + "Allow WhatsApp for all " + OB.noConsent + "</button></div>";
+    if (!list.length) {
+      var em = q ? ["Nothing found", "Check the spelling, or search the full Lead ID."] : { todo: ["All done", "No lead is waiting to be sent."], sent: ["Nothing sent in the last 7 days", "Leads you send appear here with the answers."], none: ["Every lead has a matching teacher", ""], old: ["Nothing here", "Closed leads and leads older than 7 days come here."] }[OB.tab];
+      h += '<div class="tm-e">' + ic_(q ? "srch" : OB.tab === "todo" ? "tick" : "box") + "<b>" + em[0] + "</b>" + em[1] + (q ? '<br><button type="button" class="tm-b gh" id="tmFind" style="margin-top:14px;">Find lead ' + e_(OB.q.trim()) + "</button>" : "") + "</div>";
+    }
+    bd.innerHTML = h + list.map(card_).join("") + (one ? '<button type="button" class="tm-b ln" id="tmShowAll" style="width:100%;">Show all leads</button>' : "");
+    scr.scrollTop = top; bar_();
+  }
+  function take_(r, fresh) {
+    if (fresh) (r.items || []).forEach(function (it) { // the newest marks from the Sheet (a colleague may have called), unless this phone changed them just now
+      var l = lead_(it.lead.id); if (l && it.slRaw && Date.now() - (EDIT[it.lead.id] || 0) > 90000) l.shortlist = it.slRaw;
+    });
+    OB.items = r.items || []; OB.mode = r.mode || ""; OB.coordView = !!r.coordView; OB.noConsent = Number(r.noConsent) || 0; OB.usable = Number(r.usable) || 0;
+    OB.items.forEach(function (it) { it.sortH = OB.open === it.lead.id && it.sortH === undefined ? 1e6 : it.callH; it.more = it.more || []; it.shortlist = it.shortlist || []; it.teachers = it.teachers || []; it.blocked = it.blocked || []; it.nBlocked = it.nBlocked || it.blocked.length; if (it.ageH === undefined) it.ageH = 0; });
+    if (!OB.leadId) { window.__tmCache = { who: currentUser && currentUser.name, at: Date.now(), r: r }; tell_(); }
+  }
+  function badge_(n) {
+    var b = document.querySelector("#tmGo b"), w = waitN_(); if (!b) return;
+    if (n === undefined) n = Number(b.getAttribute("data-n")) || 0; b.setAttribute("data-n", n);
+    b.hidden = !n && !w; b.classList.toggle("call", !!w); b.textContent = [w ? w + " to call" : "", n ? n + " to send" : ""].filter(Boolean).join(" · ");
   }
   async function load_(tryNo) {
-    var my = OB.seq = (OB.seq || 0) + 1; // only the newest request may draw the screen
-    var box = document.getElementById("obBody"); if (box) box.innerHTML = tryNo ? "⏳ Trying again…" : "⏳ Loading…";
+    var my = OB.seq = (OB.seq || 0) + 1, had = OB.items.length > 0; // only the newest request may draw the screen
+    var bd = document.getElementById("obBody"); if (bd && !had) bd.innerHTML = '<div class="tm-sk"></div><div class="tm-sk"></div><div class="tm-sk"></div>';
     var r = await postToBackend({ action: "staffPolicyAdmin", data: { op: "outreachBoard", leadId: OB.leadId || "" } });
     if (my !== OB.seq || !document.getElementById("obBody")) return; // a newer request started, or the screen was closed
     if (!r || r.status !== "ok") {
       var net = !r || r.status === "offline_queued";
       if (net && !tryNo) { setTimeout(function () { if (my === OB.seq && document.getElementById("obBody")) load_(1); }, 1500); return; } // one automatic retry
-      var msg = net ? "The list did not reach your phone. Please check the internet and tap Try again." :
-        r.status === "auth_required" ? "Your login has expired. Please log in again." : (r.message || "The server did not send the list.");
-      box = document.getElementById("obBody");
-      if (box) { box.innerHTML = '<p style="color:#b91c1c;font-size:13px;margin:0 0 8px;">⚠ ' + e_(msg) + '</p><button type="button" class="btn btn-green btn-sm" id="obRetry">🔄 Try again</button>'; var rb = document.getElementById("obRetry"); if (rb) rb.onclick = function () { load_(); }; }
+      var msg = net ? "The list did not reach your phone. Check the internet and try again." : r.status === "auth_required" ? "Your login has expired. Please log in again." : (r.message || "The server did not send the list.");
+      if (had) { toast("⚠ " + msg); return; }
+      document.getElementById("obBody").innerHTML = '<div class="tm-e">' + ic_("warn") + "<b>Could not load</b>" + e_(msg) + '<br><button type="button" class="tm-b pri" id="obRetry" style="margin-top:14px;">Try again</button></div>';
+      document.getElementById("obRetry").onclick = function () { load_(); };
       return;
     }
-    OB.items = r.items || []; OB.mode = r.mode || "";
-    var m = document.getElementById("obMode");
-    if (m && r.coordView) { m.innerHTML = "<b>Only the leads given to you are shown.</b>"; } else if (m) m.innerHTML = "Mode: <b>" + e_(OB.mode === "auto" ? "Auto (sends by itself)" : OB.mode === "approve" ? "You approve first" : "Off (nothing goes by itself)") + "</b>";
+    take_(r, true);
+    OB.items.forEach(function (it) { if (Date.now() - (EDIT[it.lead.id] || 0) < 90000) reWait_(it); });
+    if (OB.leadId && OB.items[0]) OB.open = OB.items[0].lead.id;
+    var a = document.activeElement; if (a && a.getAttribute && a.getAttribute("data-tms") && a.value) return; // typing a teacher's name: do not redraw under the finger
     draw_();
   }
-  window.crmOutBoard_ = function (leadId, preIds) {
+  async function send_() {
+    var it = find_(OB.open); if (!it || OB.busy) return;
+    var p = picks_(it), L = it.lead; if (!p.length) return;
+    if (noCoord_(it)) { toast("⚠ Give this lead to a coordinator first."); return; }
+    if (!await uiConfirm_("Send to " + pl_(p.length, "teacher") + " on WhatsApp?\n\n" + p.map(function (x) { return x.name; }).join(", ") + "\n\n" + L.cls + " · " + L.subjects + " · " + L.area + " · " + L.fee + "\n\nThe parent's name and phone do not go. Interested teachers get " + L.coord + "'s number.", { icon: "📤", ok: "Send", danger: false })) return;
+    OB.busy = true; bar_();
+    var r = await postToBackend({ action: "staffPolicyAdmin", data: { op: "outreachSendList", leadId: L.id, ids: p.map(function (x) { return String(x.id); }) } });
+    OB.busy = false;
+    var ok = r && r.status === "ok";
+    toast((ok ? "✅ " : "⚠ ") + ((r && r.message) || "Could not send. Please try again."));
+    if (ok) { Object.keys(OB.picked).forEach(function (k) { if (k.indexOf(L.id + "|") === 0) OB.picked[k] = false; }); OB.added[L.id] = []; if (r.sent) OB.tab = "sent"; try { loadStaffPolicies(true, true); } catch (e) {} }
+    bar_(); load_();
+  }
+  async function allow_(id, btn) {
+    var ct = (crmData.tutors || []).find(function (x) { return String(x.id) === String(id); }) || {}, nm = ct.name || ""; if (!nm) OB.items.forEach(function (it) { pool_(it).forEach(function (t) { if (String(t.id) === String(id)) nm = t.name; }); }); nm = nm || "this teacher";
+    if (!await uiConfirm_("Allow WhatsApp for " + nm + "?\n\nDo this only if " + nm + " has said yes to getting tuition leads on WhatsApp. It stays until the teacher writes STOP.", { icon: "✅", ok: "Yes, allow", danger: false })) return;
+    btn.disabled = true; btn.textContent = "Saving…";
+    var r = await postToBackend({ action: "staffPolicyAdmin", data: { op: "outreachSetConsent", tutorId: id, consent: "yes" } });
+    if (!r || r.status !== "ok") { toast("⚠ " + ((r && r.message) || "Could not save. Please try again.")); draw_(); return; }
+    if (ct.id) ct.waConsent = "Yes";
+    OB.items.forEach(function (it) { pool_(it).forEach(function (t) { if (String(t.id) === String(id)) t.consent = true; });
+      it.blocked = it.blocked.filter(function (t) { if (String(t.id) !== String(id)) return true; it.more.unshift(t); if (it.nBlocked) it.nBlocked--; return false; }); });
+    if (OB.noConsent) OB.noConsent--;
+    var o = find_(OB.open), t0 = o && pool_(o).filter(function (t) { return String(t.id) === String(id); })[0];
+    if (o && t0 && !t0.sentAt) OB.picked[o.lead.id + "|" + id] = true;
+    toast("✅ " + nm + ": WhatsApp allowed"); draw_();
+  }
+  /* 23 Dec 2026: "Fix demo" on an interested teacher. It only does the taps for you: opens the parent's lead card, picks this
+     teacher (same as 🎯 Assign) and opens the existing "📅 Fix the demo" box. Nothing is saved until the date and time are filled there. */
+  async function demo_(tid) {
+    var it = find_(OB.open), t = it && pool_(it).filter(function (x) { return String(x.id) === String(tid); })[0]; if (!t) return;
+    var id = it.lead.id, l = (crmData.leads || []).find(function (x) { return String(x.id) === id; });
+    if (!l || !(crmData.tutors || []).some(function (x) { return String(x.id) === String(tid); })) { toast("⚠ This lead or teacher is not on your phone yet. Tap Sync, then try again."); return; }
+    if (String(l.assignedTutor || "").trim()) { toast("⚠ This lead already has a teacher: " + String(l.assignedTutor).split("(")[0].trim()); return; }
+    var others = it.teachers.filter(function (x) { return x.interested && String(x.id) !== String(tid); }), due = [t.paid ? "" : "₹400", t.docs ? "" : "documents"].filter(Boolean).join(" and ");
+    if (others.length || due) {
+      if (!await uiConfirm_("Fix the demo with " + t.name + "?" + (due ? "\n\nStill pending from this teacher: " + due + "." : "") + (others.length ? "\n\nWhen you save, " + others.map(function (x) { return x.name; }).join(", ") + " will be told on WhatsApp that the tuition has gone to another teacher." : ""), { icon: "📅", ok: "Continue", danger: false })) return;
+    }
+    window.__obFromNeeds = false; shClose_();
+    var on = function (m) { var e = document.getElementById(m); return !!(e && e.classList.contains("open")); };
+    setTimeout(function () {
+      openLeadModal(id);
+      setTimeout(function () {
+        if (!on("leadModal") || String((document.getElementById("lmId") || {}).value) !== id) return;
+        crmShortAssign_(tid);
+        var s = document.getElementById("lmTutor"), o = s && s.options[s.selectedIndex];
+        if (!o || String((o.dataset || {}).tid || "") !== String(tid)) return; // the card says why it could not be picked
+        crmStepGo_();
+        var f = document.querySelector("#crmPickSheet #stpD"); if (!f) return;
+        f.closest(".stp-f").insertAdjacentHTML("afterbegin", '<div style="background:#e7f6ec;color:#14532d;border-radius:10px;padding:10px 12px;font-size:14px;font-weight:700;line-height:1.45;">Teacher: ' + e_(t.name) + "<br>Parent: " + e_(l.name || "-") + "</div>");
+        toast("📅 Choose the demo date and time, then save.");
+      }, 450);
+    }, 250);
+  }
+  function allowAll_() {
+    requestDirectorPin({ title: "Allow WhatsApp for all", desc: "This sets WhatsApp to <b>Yes</b> for <b>" + OB.noConsent + "</b> active teachers. Do it only if they have agreed to get tuition leads on WhatsApp. Teachers who wrote STOP are not changed.", confirmLabel: "Allow for all",
+      onVerified: async function () {
+        var b = document.getElementById("tmAll"); if (b) { b.disabled = true; b.textContent = "Saving…"; }
+        var r = await postToBackend({ action: "staffPolicyAdmin", data: { op: "outreachConsentAll" } });
+        if (r && r.status === "ok") { toast("✅ WhatsApp allowed for " + pl_(r.set, "teacher") + (r.stopped ? ". " + r.stopped + " wrote STOP, not changed" : "")); (crmData.tutors || []).forEach(function (t) { if (!String(t.waConsent || "").trim()) t.waConsent = "Yes"; }); load_(); }
+        else { toast("⚠ " + ((r && r.message) || "Could not save. Please try again.")); draw_(); }
+      } });
+  }
+  window.crmOutBoard_ = function (leadId, preIds, tab) {
     if (!isStaff_()) { toast("Please log in first."); return; }
     hideNeeds_();
     // a second tap while this screen is already opening does nothing (no extra requests)
-    var open_ = document.getElementById("obBody");
-    if (open_ && window.__obOpenedAt && Date.now() - window.__obOpenedAt < 4000 && (OB.leadId || "") === (leadId || "")) return;
+    if (document.getElementById("obBody") && window.__obOpenedAt && Date.now() - window.__obOpenedAt < 4000 && (OB.leadId || "") === (leadId || "")) return;
     window.__obOpenedAt = Date.now();
-    OB = { items: [], leadId: leadId || "", picked: {}, added: {}, pre: !!(preIds && preIds.length) };
+    OB = { items: [], leadId: leadId || "", picked: {}, preset: {}, added: {}, pre: !!(preIds && preIds.length), q: "", tab: tab || "", open: leadId || "", seq: (OB.seq || 0) + 1 };
     (preIds || []).forEach(function (id) { OB.picked[leadId + "|" + id] = true; });
-    var sh = crmSheet_("📤 Send lead to teachers", '<p class="ob-top">Tick the teachers, then press <b>Send</b>. Only class, subjects, area and fee go — never the parent\'s name, phone or address. A teacher who taps Interested gets the coordinator\'s number. <span id="obMode"></span></p>' +
-      '<div class="ob-leg"><span>₹400 ✓ / Docs ✓ = ready</span><span>✓ Sent</span><span>✓✓ Delivered</span><span>🔵 Read</span><span>❌ Not delivered</span><span>🙋 Interested</span></div>' +
-      '<input id="obQ" class="input" type="search" autocomplete="off" style="width:100%;box-sizing:border-box;margin-bottom:8px;" placeholder="🔍 Search: Lead ID, parent, area, subject or teacher">' +
-      (leadId ? '<button type="button" class="btn btn-outline btn-sm" style="margin-bottom:8px;" id="obAll">📋 Show all leads</button>' : "") + '<div id="obBody"></div>');
-    var all = sh.querySelector("#obAll"); if (all) all.onclick = function () { OB.leadId = ""; this.remove(); load_(); };
-    sh.addEventListener("change", function (ev) {
-      var c = ev.target.closest("[data-ob]"); if (!c) return;
-      OB.picked[c.getAttribute("data-ob")] = c.checked;
-      var card = c.closest(".ob-card"); if (card) count_(Number(card.id.slice(3)));
-    });
+    var old = document.getElementById("crmPickSheet"); if (old) old.remove();
+    var sh = crmSheet_("", ""); sh.classList.add("tm-page");
+    sh.innerHTML = '<div class="tm" role="dialog" aria-label="Teacher messages"><header class="tm-hd"><div class="tm-hd1"><h4>Teacher messages</h4><button type="button" class="tm-ib" id="tmHelp" aria-label="How it works">' + ic_("help") + '</button><button type="button" class="tm-ib" data-x="1" aria-label="Close">' + ic_("x") + '</button></div><div class="tm-tabs" id="tmTabs" role="tablist"></div></header>' +
+      '<div class="tm-bd"><div class="tm-q">' + ic_("srch") + '<input id="obQ" type="search" autocomplete="off" placeholder="Search parent, area, teacher or Lead ID"></div><div id="obBody"></div></div><div class="tm-bar" id="tmBar" hidden></div></div>';
     sh.addEventListener("input", function (ev) {
-      if (ev.target.id === "obQ") { filter_(); return; }
-      var inp = ev.target.closest("[data-obs]"); if (!inp) return;
-      var i = Number(inp.getAttribute("data-obs")), it = OB.items[i], res = document.getElementById("obr" + i);
-      var q = String(inp.value || "").toLowerCase().trim();
-      if (!res) return;
+      if (ev.target.id === "obQ") { OB.q = ev.target.value; draw_(); return; }
+      var id = ev.target.getAttribute("data-tms"); if (!id) return;
+      var res = ev.target.nextElementSibling, q = ev.target.value.toLowerCase().trim(), qd = q.replace(/\D/g, "");
       if (q.length < 2) { res.hidden = true; res.innerHTML = ""; return; }
-      var qd = q.replace(/\D/g, "");
       var hits = (crmData.tutors || []).filter(function (t) {
         try { if (isHiddenRecord(t) || isTerminatedTutor(t)) return false; } catch (e) {}
-        return String(t.name || "").toLowerCase().indexOf(q) !== -1 || (qd.length >= 4 && last10_(t.phone).indexOf(qd) !== -1) || String(t.id) === q;
+        return String(t.name || "").toLowerCase().indexOf(q) !== -1 || (qd.length >= 4 && last10_(t.phone).indexOf(qd) !== -1) || String(t.id).toLowerCase() === q;
       }).slice(0, 6);
       res.hidden = false;
-      res.innerHTML = hits.length ? hits.map(function (t) { var v = tView_(t); return '<button type="button" data-obadd="' + i + '" data-tid="' + e_(t.id) + '"><b>' + e_(t.name || "Tutor") + "</b>" + badges_(v) + '<br><span style="color:#64748b;">' + e_([t.area, t.subjects].filter(Boolean).join(" · ")) + (v.consent ? "" : ' · <span style="color:#b91c1c;">no WhatsApp consent</span>') + "</span></button>"; }).join("") : '<div style="padding:8px 10px;font-size:12.5px;color:#64748b;">No teacher found.</div>';
+      res.innerHTML = hits.length ? hits.map(function (t) { var v = tView_(t); return '<button type="button" data-tmadd="' + e_(id) + '" data-tid="' + e_(t.id) + '"><b>' + e_(t.name || "Tutor") + "</b><small>" + e_([t.area, t.subjects].filter(Boolean).join(" · ")) + "<br>" + badges_(v) + (v.consent ? "" : " · WhatsApp not allowed") + "</small></button>"; }).join("") : "<p>No teacher found.</p>";
     });
+    var pick = function (el) { var k = el.getAttribute("data-tmk"); OB.picked[k] = !OB.picked[k]; el.classList.toggle("sel", OB.picked[k]); el.setAttribute("aria-checked", OB.picked[k]); bar_(); };
+    sh.addEventListener("keydown", function (ev) { var r = ev.target.getAttribute && ev.target.getAttribute("data-tmk"); if (r && (ev.key === " " || ev.key === "Enter")) { ev.preventDefault(); pick(ev.target); } });
     sh.addEventListener("click", async function (ev) {
-      var b;
-      if (ev.target.id === "obFind") { OB.leadId = String((document.getElementById("obQ") || {}).value || "").trim(); load_(); return; }
-      if ((b = ev.target.closest("[data-obcons]"))) {
-        ev.preventDefault();
-        var cid = b.getAttribute("data-obcons");
-        var ct = (crmData.tutors || []).find(function (x) { return String(x.id) === String(cid); }) || {};
-        if (!await uiConfirm_("Has " + (ct.name || "this teacher") + " agreed to get tuition leads on WhatsApp?\n\nThis writes \"Yes\" (with today's date and your name) in the teacher's WhatsApp consent.")) return;
-        b.disabled = true;
-        var rc = await postToBackend({ action: "staffPolicyAdmin", data: { op: "outreachSetConsent", tutorId: cid, consent: "yes" } });
-        if (rc && rc.status === "ok") {
-          OB.items.forEach(function (it) { it.teachers.concat(it.shortlist, it.more, OB.added[it.lead.id] || []).forEach(function (t) { if (String(t.id) === String(cid)) t.consent = true; }); });
-          if (ct.id) ct.waConsent = "Yes";
-          toast("✅ WhatsApp consent saved. You can tick this teacher now."); draw_();
-        } else { toast("⚠ " + ((rc && rc.message) || "Could not save.")); b.disabled = false; }
-        return;
+      var T = ev.target, b, g = function (s) { return T.closest(s); };
+      if ((b = g("[data-tmt]"))) { OB.tab = b.getAttribute("data-tmt"); OB.q = ""; document.getElementById("obQ").value = ""; OB.open = ""; if (OB.leadId) { OB.leadId = ""; OB.items = []; draw_(); load_(); } else draw_(); sh.querySelector(".tm-bd").scrollTop = 0; return; }
+      if (g("#tmHelp")) { OB.help = !OB.help; draw_(); if (OB.help) sh.querySelector(".tm-bd").scrollTop = 0; return; }
+      if (g("#tmAll")) { allowAll_(); return; }
+      if (g("#tmSend")) { send_(); return; }
+      if (g("#tmShowAll")) { OB.leadId = ""; OB.open = ""; OB.items = []; OB.tab = ""; load_(); return; }
+      if (g("#tmFind")) { OB.leadId = OB.q.trim().toUpperCase(); OB.q = ""; document.getElementById("obQ").value = ""; OB.items = []; load_(); return; }
+      if ((b = g("[data-tmyes]"))) { allow_(b.getAttribute("data-tmyes"), b); return; }
+      if ((b = g("[data-tmo]"))) {
+        var id = b.getAttribute("data-tmo"); OB.open = OB.open === id ? "" : id; draw_();
+        var c = sh.querySelector(".tm-c.open"); if (c) c.scrollIntoView({ block: "start" }); return;
       }
-      if ((b = ev.target.closest("[data-obadd]"))) {
-        var i = Number(b.getAttribute("data-obadd")), it = OB.items[i], tid = b.getAttribute("data-tid");
-        var t = (crmData.tutors || []).find(function (x) { return String(x.id) === String(tid); }); if (!t || !it) return;
-        var known = it.teachers.concat(it.shortlist, it.more, OB.added[it.lead.id] || []).some(function (x) { return String(x.id) === String(tid); });
-        if (!known) { OB.added[it.lead.id] = (OB.added[it.lead.id] || []).concat([tView_(t)]); }
-        OB.picked[it.lead.id + "|" + tid] = true;
-        draw_(); toast("✅ " + (t.name || "Teacher") + " added and ticked"); return;
+      if ((b = g("[data-tmadd]"))) {
+        var it = find_(b.getAttribute("data-tmadd")), tid = b.getAttribute("data-tid"), t = (crmData.tutors || []).find(function (x) { return String(x.id) === tid; }); if (!it || !t) return;
+        var known = pool_(it).filter(function (x) { return String(x.id) === tid; })[0];
+        if (known && known.sentAt) { toast("This lead was already sent to " + (t.name || "this teacher") + "."); return; }
+        if (!known) { known = tView_(t); OB.added[it.lead.id] = (OB.added[it.lead.id] || []).concat([known]); }
+        OB.picked[it.lead.id + "|" + tid] = true; draw_();
+        toast(known.consent === false ? "⚠ " + (t.name || "Teacher") + " added. Allow WhatsApp first." : "✅ " + (t.name || "Teacher") + " added and ticked"); return;
       }
-      if ((b = ev.target.closest("[data-obsend]"))) {
-        var it2 = OB.items[Number(b.getAttribute("data-obsend"))]; if (!it2) return;
-        var ids = Object.keys(OB.picked).filter(function (k) { return OB.picked[k] && k.indexOf(it2.lead.id + "|") === 0; }).map(function (k) { return k.slice(it2.lead.id.length + 1); });
-        if (!ids.length) { toast("⚠ Tick at least one teacher."); return; }
-        if (!it2.lead.coord || it2.lead.coord === "Unassigned") { toast("⚠ Give this lead to a coordinator first."); return; }
-        var names = ids.map(function (id) { var x = it2.teachers.concat(it2.shortlist, it2.more, OB.added[it2.lead.id] || []).find(function (y) { return String(y.id) === id; }); return x ? x.name : id; });
-        if (!await uiConfirm_("Send this lead to " + ids.length + " teacher(s) on WhatsApp?\n\n" + it2.lead.cls + " | " + it2.lead.subjects + " | " + it2.lead.area + " | " + it2.lead.fee + "\n\nTeachers: " + names.join(", ") + "\n\nNo parent name, phone or address goes. Interested teachers get " + it2.lead.coord + "'s number.")) return;
-        b.disabled = true; b.textContent = "⏳ Sending…";
-        var r = await postToBackend({ action: "staffPolicyAdmin", data: { op: "outreachSendList", leadId: it2.lead.id, ids: ids } });
-        toast((r && r.status === "ok" ? "✅ " : "⚠ ") + ((r && r.message) || "Could not send. Please try again."));
-        Object.keys(OB.picked).forEach(function (k) { if (k.indexOf(it2.lead.id + "|") === 0) delete OB.picked[k]; });
-        OB.added[it2.lead.id] = [];
-        try { loadStaffPolicies(false, true); } catch (e) {}
-        load_(); return;
+      if ((b = g("[data-tmcall]"))) { touch_(OB.open, b.getAttribute("data-tmcall")); return; } // the link itself still opens
+      if ((b = g("[data-tmpick]"))) { setPick_(b.getAttribute("data-tid"), b.getAttribute("data-tmpick")); return; }
+      if ((b = g("[data-tmdemo]"))) { demo_(b.getAttribute("data-tmdemo")); return; }
+      if ((b = g("[data-tmlead]"))) { var lid = b.getAttribute("data-tmlead"); window.__obFromNeeds = false; shClose_(); setTimeout(function () { openLeadModal(lid); }, 250); return; }
+      if ((b = g("[data-tmrm]"))) {
+        var x = find_(b.getAttribute("data-tmrm")); if (!x) return; var sk = x.status === "Pending";
+        if (!await uiConfirm_(sk ? "Do not send this lead?\n\nNothing goes to the teachers. You can still send it later from the parent card." : "Remove this lead from the list?\n\nIt moves to Old. The parent's lead is not changed.", { ok: sk ? "Do not send" : "Remove" })) return;
+        b.disabled = true; await policyAdmin_({ op: "outreachDecide", row: x.row, decision: sk ? "skip" : "dismiss" }, sk ? "Not sent" : "Moved to Old"); OB.open = ""; load_(); return;
       }
-      if ((b = ev.target.closest("[data-obskip]"))) {
-        var it3 = OB.items[Number(b.getAttribute("data-obskip"))]; if (!it3) return;
-        if (!await uiConfirm_("Skip this lead? Nothing will be sent to the teachers.")) return;
-        await policyAdmin_({ op: "outreachDecide", row: it3.row, decision: "skip" }, "Skipped."); load_(); return;
-      }
-      if ((b = ev.target.closest("[data-obseen]"))) {
-        var it4 = OB.items[Number(b.getAttribute("data-obseen"))]; if (!it4) return;
-        await policyAdmin_({ op: "outreachDecide", row: it4.row, decision: "dismiss" }, "✓ Removed."); load_(); return;
-      }
+      if ((b = g("[data-tmk]")) && !g("a,button")) pick(b);
     });
+    var ca = window.__tmCache;
+    if (!leadId && ca && ca.who === currentUser.name && Date.now() - ca.at < 600000) { take_(ca.r); OB.quick = true; draw_(); } else draw0_();
     load_();
   };
+  function draw0_() { document.getElementById("tmTabs").innerHTML = ["To send", "Sent", "No teacher", "Old"].map(function (x) { return '<button type="button" class="tm-tab"><b>·</b>' + x + "</button>"; }).join(""); }
+  /* the button at the top of the Parents tab, with the number waiting; the list is fetched quietly once after login so the page opens at once */
+  try {
+    var pn = document.getElementById("panel-leads");
+    if (pn && !document.getElementById("tmGo")) {
+      pn.insertAdjacentHTML("afterbegin", '<button type="button" id="tmGo">' + ic_("send") + "<span>Send leads to teachers<small>Messages and answers</small></span><b hidden></b></button>");
+      document.getElementById("tmGo").onclick = function () { crmOutBoard_(); };
+      var asked = "";
+      setInterval(async function () {
+        var d = document.getElementById("crmDashboard"); if (window.__tmWait && !document.hidden) badge_();
+        if (!isStaff_() || document.hidden || !d || d.style.display === "none" || asked === currentUser.name || !(crmData.leads || []).length || document.getElementById("obBody")) return;
+        var who = asked = currentUser.name; badge_(0);
+        var r = await postToBackend({ action: "staffPolicyAdmin", data: { op: "outreachBoard", leadId: "" } });
+        if (!r || r.status !== "ok" || !currentUser || currentUser.name !== who || document.getElementById("obBody")) return;
+        OB = { items: [], leadId: "", picked: {}, preset: {}, added: {}, q: "", tab: "", open: "", seq: OB.seq || 0 }; take_(r, true);
+      }, 9000);
+    }
+  } catch (e) {}
 
   /* ---------- 🔗 Payments not joined ---------- */
   window.crmPayCard_ = function (r) { // kept for safety; not shown on the Money page any more (21 Dec 2026)
@@ -17930,7 +18252,7 @@ function crmSrcReasonSheet_(from, to) {
           if (!l || !box || box.querySelector(".ob-lmbtn")) return;
           if (!isDir_() && !(currentUser && l.assignedStaff && l.assignedStaff === currentUser.name)) return; // coordinator: own leads only
           var ids = crmShortGet_(l).map(function (e) { return e.tid; }).filter(Boolean);
-          box.insertAdjacentHTML("beforeend", '<button type="button" class="btn btn-green btn-sm ob-lmbtn" style="margin-top:8px;width:100%;">📤 Send this lead to teachers on WhatsApp' + (ids.length ? " (shortlist ticked)" : "") + "</button>");
+          box.insertAdjacentHTML("beforeend", '<button type="button" class="btn btn-green btn-sm ob-lmbtn" style="margin-top:8px;width:100%;">📤 Send to teachers on WhatsApp' + (ids.length ? " (shortlist ticked)" : "") + "</button>");
           box.querySelector(".ob-lmbtn").onclick = function () { crmOutBoard_(String(l.id), ids); };
         } catch (e) {}
       };
@@ -17940,7 +18262,7 @@ function crmSrcReasonSheet_(from, to) {
   try {
     var menu = document.getElementById("crmQnMenu");
     if (menu && !document.getElementById("crmQnOut")) {
-      menu.insertAdjacentHTML("beforeend", '<button type="button" id="crmQnOut" style="display:none;" onclick="crmQnMoreClose_();crmOutBoard_()"><span>📤</span>Teacher messages<small>Send leads</small></button>' +
+      menu.insertAdjacentHTML("afterbegin", '<button type="button" id="crmQnOut" style="display:none;" onclick="crmQnMoreClose_();crmOutBoard_()"><span>📤</span>Teacher messages<small>Send leads, see answers</small></button>' +
         '<button type="button" id="crmQnPay" style="display:none;" onclick="crmQnMoreClose_();crmPayLink_()"><span>🔗<b id="crmQnPayN" class="crm-qn-n" style="display:none;">0</b></span>Payments to join<small>Join or cancel</small></button>');
       setInterval(function () {
         var b = document.getElementById("crmQnOut"); if (b) b.style.display = isStaff_() ? "" : "none";
