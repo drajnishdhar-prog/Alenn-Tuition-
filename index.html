@@ -1192,6 +1192,7 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
 @keyframes polBusy{0%{transform:translateX(-100%)}100%{transform:translateX(300%)}}
 </style>
 <style id="demo-once">/* 15 Dec 2026: Free Demo shows once: the bottom bar has it, so the header copy is hidden */.top-actions .btn-demo-sm{display:none!important}</style>
+<style>#nsBar{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:99990;max-width:520px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:12px 12px 12px 16px;border-radius:16px;background:#7f1d1d;color:#fff;box-shadow:0 10px 30px rgba(15,23,42,.35)}#nsBar div{flex:1;min-width:0}#nsBar b{display:block;font-size:15px;overflow-wrap:anywhere}#nsBar small{display:block;font-size:13px;color:#fecaca}#nsBar button{min-height:44px;border:0;border-radius:12px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}#nsBar .ns-y{padding:0 14px;background:#fff;color:#7f1d1d;white-space:nowrap}#nsBar .ns-x{width:40px;background:transparent;color:#fff}</style>
 </head>
 <body data-ab-faq="off">
 
@@ -1206,10 +1207,16 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
       <p>NEET UG • IIT-JEE • BOARDS • VARANASI</p>
     </div>
   </div>
-  <nav class="top-nav-links" aria-label="Dedicated Varanasi Tuition Pages">
-    <a class="top-nav-pill" href="https://mytuitiontutor.com/varanasi-tuition-bureau.html" title="Varanasi Tuition Bureau — Verified Home Tutors">🏛️ Tuition Bureau</a>
-    <a class="top-nav-pill portal-pill" href="https://mytuitiontutor.com/varanasi-tuition-portal.html" title="Varanasi Tuition Portal — Parent, Student &amp; Tutor Hub">🌐 Tuition Portal</a>
+  <nav class="wd wd-nav" aria-label="Main pages">
+    <button type="button" class="n-neet" onclick="navigateTo('neet')">NEET UG</button>
+    <button type="button" class="n-jee" onclick="navigateTo('jee')">IIT-JEE</button>
+    <button type="button" onclick="navigateTo('board12')">Class 11–12</button>
+    <button type="button" onclick="navigateTo('board10')">Class 9–10</button>
+    <button type="button" onclick="navigateTo('school')">Nursery–8</button>
+    <button type="button" onclick="navigateTo('parent-portal')">Parent Portal</button>
+    <button type="button" onclick="navigateTo('tutor')">Become a Tutor</button>
   </nav>
+  <a class="wd wd-tel ab-call" href="tel:+919919666650" aria-label="Call +91 99196 66650">📞 99196 66650</a>
   <div class="top-actions">
     <button class="btn-demo-sm ab-demo" onclick="openInquiry('Header Free Demo')">Free Demo</button>
     <button class="btn-menu" onclick="toggleDrawer(true)" aria-label="Menu">☰</button>
@@ -1272,7 +1279,7 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
       <div>
         <span class="pill pill-dark">🔥 NEET UG & IIT-JEE 1-ON-1 RANK BOOSTER SPECIALISTS</span>
       </div>
-      <h2>Best Verified 1-on-1 NEET, IIT-JEE, Board & Home Tutors in Varanasi</h2>
+      <h2>Best <span class="hl">Verified <span style="white-space:nowrap">1-on-1</span></span> NEET, <span style="white-space:nowrap">IIT-JEE,</span> Board & Home Tutors in Varanasi</h2>
       <p class="hero-desc" id="heroDesc">Crack NEET UG, IIT-JEE (Mains & Advanced) & Class 9–12 Boards with dedicated 1-on-1 Science, Commerce, Arts/Humanities, Psychology & Extracurricular specialists — plus background-verified Male & Female home tutors for Nursery to Class 12 across all 150+ Varanasi localities. First trial demo class free.</p>
       <button type="button" class="hero-more" id="heroMoreBtn" aria-controls="heroDesc" aria-expanded="false" onclick="toggleHeroDesc()">Read more ▾</button>
 
@@ -1305,6 +1312,12 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
         <button type="button" class="chip" onclick="homeQuickSubject('Dance')">💃 Dance</button>
       </div>
 
+      <div class="wd hero-side" aria-label="Why parents choose us">
+        <div class="hs-g"><b>4.9</b><div><span class="hs-st" role="img" aria-label="4.9 out of 5 stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.6 1.1 6.45L12 17.45 6.2 20.5l1.1-6.45-4.7-4.6 6.5-.95z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.6 1.1 6.45L12 17.45 6.2 20.5l1.1-6.45-4.7-4.6 6.5-.95z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.6 1.1 6.45L12 17.45 6.2 20.5l1.1-6.45-4.7-4.6 6.5-.95z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.6 1.1 6.45L12 17.45 6.2 20.5l1.1-6.45-4.7-4.6 6.5-.95z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.6 1.1 6.45L12 17.45 6.2 20.5l1.1-6.45-4.7-4.6 6.5-.95z"/></svg></span><span>on Google, 1,300+ reviews</span></div></div>
+        <div><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 8.2-7 10-4-1.8-7-5.4-7-10V6z"/><path d="M8.8 12l2.3 2.3 4.2-4.4"/></svg></i><div><b>100% verified tutors</b><span>Aadhaar and degree checked</span></div></div>
+        <div><i aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M9 15l2 2 4-4"/></svg></i><div><b>First demo class free</b><span>45–60 min, continue only if you like it</span></div></div>
+        <div><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.3A7 7 0 0 0 5 9.7C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.6"/></svg></i><div><b>150+ localities</b><span>All over Varanasi, at your home</span></div></div>
+      </div>
       <div class="grid-2 home-cats" style="margin-bottom:14px;">
         <button class="btn btn-red" onclick="navigateTo('neet')">🩺 Explore NEET UG</button>
         <button class="btn btn-primary" onclick="navigateTo('jee')">⚡ Explore IIT-JEE</button>
@@ -1455,7 +1468,89 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
     </div>
 
     <!-- DEDICATED PORTALS CTA -->
-    <div class="card" style="background:linear-gradient(135deg,#eff6ff,#f8fafc);border-color:#bfdbfe;text-align:center;">
+    <div id="officeSection" class="card office-compact">
+      <div style="text-align:center;margin-bottom:12px;">
+        <span class="badge b-green">✔ VERIFIED GOOGLE BUSINESS PROFILE • VARANASI</span>
+        <h3 style="margin-top:6px;">Our Office & Verified Google Reviews</h3>
+      </div>
+      <iframe id="officeMapFrame" title="Alenn Tuition Bureau Varanasi Map" style="width:100%;height:64px;border:0;border-radius:12px;margin-bottom:8px;" loading="lazy" referrerpolicy="no-referrer-when-downgrade" data-src="https://maps.google.com/maps?q=Nirala%20Nagar%20Shivpurawa%20Mahmoorganj%20Varanasi%20221010&t=&z=14&ie=UTF8&iwloc=&output=embed"></iframe>
+      <div class="office-tiles">
+        <p class="ot"><span class="ot-ico">📍</span><span><b>Address:</b> Nirala Nagar, Shivpurawa, Mahmoorganj, Varanasi, Uttar Pradesh 221010</span></p>
+        <p class="ot"><span class="ot-ico">🕒</span><span><b>Support Hours:</b> Monday – Sunday, 7:00 AM – 9:30 PM</span></p>
+        <p class="ot"><span class="ot-ico">📞</span><span><b>Phone / WhatsApp:</b> +91 99196 66650 / +91 99199 91185</span></p>
+      </div>
+      <p style="font-size:13px;margin:0 0 12px;padding:8px 12px;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;line-height:1.5;">🗓️ <b>Our services are fully online / by phone.</b> We meet at the office by appointment only — please call or WhatsApp us before visiting.</p>
+      <p style="font-size:14px;margin-bottom:12px;"><a href="https://share.google/z2l7px6tb2f9FLRxZ" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;"><b>⭐ 4.9 on Google</b> · <b>1,300+ reviews</b> from Varanasi parents &amp; students</a></p>
+      <div class="grid-2 office-btns">
+        <a class="btn btn-navy" href="https://share.google/z2l7px6tb2f9FLRxZ" target="_blank" rel="noopener">⭐ View Google Profile & Reviews</a>
+        <a class="btn btn-outline" href="https://g.page/r/CZIg0AgxXFCiEAE/review" target="_blank" rel="noopener">✍️ Write a Google Review</a>
+        <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&query=Nirala+Nagar+Shivpurawa+Mahmoorganj+Varanasi+221010" target="_blank" rel="noopener">🗺️ Get Directions on Google Maps</a>
+      </div>
+    </div>
+
+    <!-- ==================== PAYMENT HUB ==================== -->
+    <div id="aboutSection" class="card about-compact">
+      <div style="text-align:center;margin-bottom:12px;">
+        <span class="badge b-blue">ℹ️ ABOUT US</span>
+        <h3 style="margin-top:6px;">About Alenn Tuition Bureau</h3>
+      </div>
+      <p style="font-size:13.5px;margin-bottom:10px;">Alenn Tuition Bureau is an independent home-tutor placement service in Varanasi, operated by <b>R.D. Sir</b>. We connect parents and students with independent, Aadhaar- and degree-verified tutors for school boards, NEET, IIT-JEE and more. We are not affiliated with any coaching institute or educational brand.</p>
+      <details class="more-box">
+        <summary>🧭 How it works (3 steps)</summary>
+        <div class="grid-2" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:10px 0 4px;">
+        <div class="policy-pill"><b>1. Tell us your need</b>Share class, subject and area through the form, a call or WhatsApp.</div>
+        <div class="policy-pill"><b>2. Free demo class</b>We match a verified tutor and arrange a free trial demo. Parents pay nothing for it.</div>
+        <div class="policy-pill"><b>3. Continue if you are happy</b>Regular classes start only after you confirm. A replacement tutor is arranged if you are not satisfied.</div>
+        </div>
+      </details>
+      <details class="more-box">
+        <summary>💰 How we earn</summary>
+        <p style="font-size:13px;margin:8px 0 2px;"><b>How we earn:</b> Tutors pay a one-time ₹400 registration fee (₹400 yearly renewal) and 50% of the first month's fee on each confirmed tuition. From the second month, the full fee goes to the tutor. Our payment and refund rules are published in our <a href="#policy-terms" onclick="openPolicy('terms'); return false;">Terms &amp; Conditions</a> and <a href="#policy-refund" onclick="openPolicy('refund'); return false;">Refund &amp; Cancellation Policy</a>.</p>
+      </details>
+      <details class="more-box">
+        <summary>📍 Contact</summary>
+        <p style="font-size:13px;margin:8px 0 2px;"><b>Contact:</b> Nirala Nagar, Shivpurawa, Mahmoorganj, Varanasi 221010 • <a href="tel:+919919666650">+91 99196 66650</a> • <a href="https://wa.me/919919991185">WhatsApp +91 99199 91185</a> • <a href="mailto:arrpteacher@gmail.com">arrpteacher@gmail.com</a></p>
+      </details>
+    </div>
+
+    <!-- ABOUT US -->
+    <div class="card area-card">
+      <div style="text-align:center;">
+        <span class="sec-tag">Varanasi Service Coverage • 150+ Areas</span>
+        <h3 style="margin:6px 0 4px;">Find a Verified Home Tutor in Your Varanasi Area</h3>
+        <p style="font-size:12.5px;color:var(--muted);">Tap a major Varanasi locality directly or select any surrounding area from the dropdown below.</p>
+      </div>
+
+      <div class="area-finder-box" style="margin-top:12px;">
+        <div style="font-size:13px;font-weight:800;color:var(--navy);margin-bottom:8px;">🗺️ Find Your Area</div>
+        <input id="homeAreaSearch" class="input" placeholder="🔍 Type your area (e.g., Assi, Susuwahi, Nadesar)..." oninput="renderHomeAreaCluster()" aria-label="Search Varanasi Locality" autocomplete="off" style="margin-bottom:10px;">
+        <input type="hidden" id="homeZoneSelect" value="ALL">
+        <div class="zone-row zone-scroll"><button type="button" class="zone-chip on" data-zone="ALL" onclick="setHomeZone('ALL')"><b>🗺️ All Areas</b></button><button type="button" class="zone-chip" data-zone="SOUTH" onclick="setHomeZone('SOUTH')"><b>South</b><small>Lanka · Assi · Durgakund</small></button><button type="button" class="zone-chip" data-zone="CENTRAL" onclick="setHomeZone('CENTRAL')"><b>Central</b><small>Sigra · Bhelupur · DLW</small></button><button type="button" class="zone-chip" data-zone="OLD" onclick="setHomeZone('OLD')"><b>Old City</b><small>Godowlia · Chowk · Maidagin</small></button><button type="button" class="zone-chip" data-zone="NORTH" onclick="setHomeZone('NORTH')"><b>North</b><small>Cantt · Pandeypur · Shivpur</small></button><button type="button" class="zone-chip" data-zone="OUTER" onclick="setHomeZone('OUTER')"><b>Outer</b><small>Ramnagar · Rohania · Babatpur</small></button></div>
+        <div id="homeAreaMatches" class="area-quick-list" style="display:none;"></div>
+        <button type="button" class="btn btn-primary ab-demo" style="width:100%;margin-top:12px;" onclick="bookFromAreaDropdown()">🎯 Book Free Demo in Area →</button>
+      </div>
+      <div class="major-loc-grid loc-scroll">
+        <button type="button" class="major-loc-btn" onclick="openInquiry('Locality: Lanka / BHU Gate','Lanka / BHU Gate')"><span>📍 Lanka / BHU</span><span>→</span></button>
+        <button type="button" class="major-loc-btn" onclick="openInquiry('Locality: Durgakund','Durgakund')"><span>📍 Durgakund</span><span>→</span></button>
+        <button type="button" class="major-loc-btn" onclick="openInquiry('Locality: Sigra','Sigra')"><span>📍 Sigra</span><span>→</span></button>
+        <button type="button" class="major-loc-btn" onclick="openInquiry('Locality: Mahmoorganj','Mahmoorganj')"><span>📍 Mahmoorganj</span><span>→</span></button>
+        <button type="button" class="major-loc-btn" onclick="openInquiry('Locality: Pandeypur','Pandeypur')"><span>📍 Pandeypur</span><span>→</span></button>
+        <button type="button" class="major-loc-btn" onclick="openInquiry('Locality: Paharia','Paharia')"><span>📍 Paharia</span><span>→</span></button>
+        <button type="button" class="major-loc-btn" onclick="openInquiry('Locality: Shivpur','Shivpur')"><span>📍 Shivpur</span><span>→</span></button>
+        <button type="button" class="major-loc-btn" onclick="openInquiry('Locality: Kajjakpura','Kajjakpura')"><span>📍 Kajjakpura</span><span>→</span></button>
+        <button type="button" class="major-loc-btn" onclick="openInquiry('Locality: Ravindrapuri','Ravindrapuri')"><span>📍 Ravindrapuri</span><span>→</span></button>
+        <button type="button" class="major-loc-btn" onclick="openInquiry('Locality: Bhagwanpur','Bhagwanpur')"><span>📍 Bhagwanpur</span><span>→</span></button>
+        <button type="button" class="major-loc-btn" onclick="openInquiry('Locality: DLW / BLW','DLW / BLW')"><span>📍 DLW / BLW</span><span>→</span></button>
+        <button type="button" class="major-loc-btn" onclick="openInquiry('Locality: Sarnath','Sarnath')"><span>📍 Sarnath</span><span>→</span></button>
+      </div>
+      <details class="more-box area-guides">
+        <summary>📖 Area Guides — fees, schools &amp; colonies near you</summary>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;"><a href="/home-tutor-lanka-varanasi.html" style="display:block;padding:9px 10px;border:1px solid #bfdbfe;border-radius:10px;background:#eff6ff;color:#1d4ed8;font-weight:700;font-size:13px;text-decoration:none;">📍 Lanka &amp; BHU →</a><a href="/home-tutors-in-durgakund.html" style="display:block;padding:9px 10px;border:1px solid #bfdbfe;border-radius:10px;background:#eff6ff;color:#1d4ed8;font-weight:700;font-size:13px;text-decoration:none;">📍 Durgakund &amp; Bhelupur →</a><a href="/home-tutors-in-bhelupur.html" style="display:block;padding:9px 10px;border:1px solid #bfdbfe;border-radius:10px;background:#eff6ff;color:#1d4ed8;font-weight:700;font-size:13px;text-decoration:none;">📍 Bhelupur &amp; Sonarpura →</a><a href="/home-tutors-in-sigra.html" style="display:block;padding:9px 10px;border:1px solid #bfdbfe;border-radius:10px;background:#eff6ff;color:#1d4ed8;font-weight:700;font-size:13px;text-decoration:none;">📍 Sigra &amp; Mahmoorganj →</a><a href="/home-tutors-in-dlw-chitaipur.html" style="display:block;padding:9px 10px;border:1px solid #bfdbfe;border-radius:10px;background:#eff6ff;color:#1d4ed8;font-weight:700;font-size:13px;text-decoration:none;">📍 DLW &amp; Chitaipur →</a><a href="/home-tutors-in-susuwahi-akhari.html" style="display:block;padding:9px 10px;border:1px solid #bfdbfe;border-radius:10px;background:#eff6ff;color:#1d4ed8;font-weight:700;font-size:13px;text-decoration:none;">📍 Susuwahi &amp; Akhari →</a><a href="/home-tutors-in-shivpur-cantt.html" style="display:block;padding:9px 10px;border:1px solid #bfdbfe;border-radius:10px;background:#eff6ff;color:#1d4ed8;font-weight:700;font-size:13px;text-decoration:none;">📍 Shivpur &amp; Cantt →</a><a href="/home-tutors-in-pandeypur-sarnath.html" style="display:block;padding:9px 10px;border:1px solid #bfdbfe;border-radius:10px;background:#eff6ff;color:#1d4ed8;font-weight:700;font-size:13px;text-decoration:none;">📍 Pandeypur &amp; Sarnath →</a><a href="/home-tutors-in-ramnagar-padao.html" style="display:block;padding:9px 10px;border:1px solid #bfdbfe;border-radius:10px;background:#eff6ff;color:#1d4ed8;font-weight:700;font-size:13px;text-decoration:none;">📍 Ramnagar &amp; Padao →</a><a href="/board-exam-tuition-varanasi.html" style="display:block;padding:9px 10px;border:1px solid #bfdbfe;border-radius:10px;background:#eff6ff;color:#1d4ed8;font-weight:700;font-size:13px;text-decoration:none;">🎓 Class 10 &amp; 12 Board Exams →</a><a href="/parent-guides-varanasi.html" style="display:block;padding:9px 10px;border:1px solid #bfdbfe;border-radius:10px;background:#eff6ff;color:#1d4ed8;font-weight:700;font-size:13px;text-decoration:none;">📘 Parent Guides (fees, demo, board plan) →</a><a href="/tutor-jobs-varanasi.html" style="display:block;padding:9px 10px;border:1px solid #bfdbfe;border-radius:10px;background:#eff6ff;color:#1d4ed8;font-weight:700;font-size:13px;text-decoration:none;">👩‍🏫 Tutor Jobs in Varanasi →</a></div>
+      </details>
+    </div>
+
+    <!-- OFFICE & GOOGLE BUSINESS PROFILE -->
+    <div class="card reg-card" style="background:linear-gradient(135deg,#eff6ff,#f8fafc);border-color:#bfdbfe;text-align:center;">
       <span class="sec-tag">Dedicated Registration Portals</span>
       <h3 style="margin:8px 0 6px;">Ready to Book a Free Demo or Join as a Verified Tutor?</h3>
       <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">Clean, distraction-free registration pages with instant Varanasi locality search & direct CRM sync.</p>
@@ -1467,7 +1562,7 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
       <button class="btn btn-outline link-row" style="margin-top:8px;border-color:#93c5fd;background:#eff6ff;" onclick="navigateTo('parent-portal')">🏡 Already Submitted an Inquiry? Open Parent Portal (Track Tutors, Feedback & Fees) →</button>
     </div>
 
-    <!-- ==================== PAYMENT HUB ==================== -->
+    <!-- MAJOR VARANASI AREAS (VISIBLE FOR SEO) + COMPACT DROPDOWN FOR ALL 150+ AREAS -->
     <div id="paymentHub" class="card pay-compact" style="border:2px solid #bfdbfe;">
       <div style="text-align:center;">
         <span class="badge b-amber">🔒 100% SECURE PAYMENTS • PHONEPE • RAZORPAY • PAYTM • GPAY</span>
@@ -1573,88 +1668,6 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
       <div style="margin-top:12px;">
         <a class="btn btn-green ab-wa" href="https://wa.me/919919991185?text=Hello%20Alenn%20Tuition%20Bureau,%20I%20am%20sharing%20my%20payment%20screenshot%20for%20digital%20receipt." target="_blank" rel="noopener">💬 Send Payment Screenshot (+91 99199 91185)</a>
       </div>
-    </div>
-
-    <!-- ABOUT US -->
-    <div id="aboutSection" class="card about-compact">
-      <div style="text-align:center;margin-bottom:12px;">
-        <span class="badge b-blue">ℹ️ ABOUT US</span>
-        <h3 style="margin-top:6px;">About Alenn Tuition Bureau</h3>
-      </div>
-      <p style="font-size:13.5px;margin-bottom:10px;">Alenn Tuition Bureau is an independent home-tutor placement service in Varanasi, operated by <b>R.D. Sir</b>. We connect parents and students with independent, Aadhaar- and degree-verified tutors for school boards, NEET, IIT-JEE and more. We are not affiliated with any coaching institute or educational brand.</p>
-      <details class="more-box">
-        <summary>🧭 How it works (3 steps)</summary>
-        <div class="grid-2" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:10px 0 4px;">
-        <div class="policy-pill"><b>1. Tell us your need</b>Share class, subject and area through the form, a call or WhatsApp.</div>
-        <div class="policy-pill"><b>2. Free demo class</b>We match a verified tutor and arrange a free trial demo. Parents pay nothing for it.</div>
-        <div class="policy-pill"><b>3. Continue if you are happy</b>Regular classes start only after you confirm. A replacement tutor is arranged if you are not satisfied.</div>
-        </div>
-      </details>
-      <details class="more-box">
-        <summary>💰 How we earn</summary>
-        <p style="font-size:13px;margin:8px 0 2px;"><b>How we earn:</b> Tutors pay a one-time ₹400 registration fee (₹400 yearly renewal) and 50% of the first month's fee on each confirmed tuition. From the second month, the full fee goes to the tutor. Our payment and refund rules are published in our <a href="#policy-terms" onclick="openPolicy('terms'); return false;">Terms &amp; Conditions</a> and <a href="#policy-refund" onclick="openPolicy('refund'); return false;">Refund &amp; Cancellation Policy</a>.</p>
-      </details>
-      <details class="more-box">
-        <summary>📍 Contact</summary>
-        <p style="font-size:13px;margin:8px 0 2px;"><b>Contact:</b> Nirala Nagar, Shivpurawa, Mahmoorganj, Varanasi 221010 • <a href="tel:+919919666650">+91 99196 66650</a> • <a href="https://wa.me/919919991185">WhatsApp +91 99199 91185</a> • <a href="mailto:arrpteacher@gmail.com">arrpteacher@gmail.com</a></p>
-      </details>
-    </div>
-
-    <!-- OFFICE & GOOGLE BUSINESS PROFILE -->
-    <div id="officeSection" class="card office-compact">
-      <div style="text-align:center;margin-bottom:12px;">
-        <span class="badge b-green">✔ VERIFIED GOOGLE BUSINESS PROFILE • VARANASI</span>
-        <h3 style="margin-top:6px;">Our Office & Verified Google Reviews</h3>
-      </div>
-      <iframe id="officeMapFrame" title="Alenn Tuition Bureau Varanasi Map" style="width:100%;height:64px;border:0;border-radius:12px;margin-bottom:8px;" loading="lazy" referrerpolicy="no-referrer-when-downgrade" data-src="https://maps.google.com/maps?q=Nirala%20Nagar%20Shivpurawa%20Mahmoorganj%20Varanasi%20221010&t=&z=14&ie=UTF8&iwloc=&output=embed"></iframe>
-      <div class="office-tiles">
-        <p class="ot"><span class="ot-ico">📍</span><span><b>Address:</b> Nirala Nagar, Shivpurawa, Mahmoorganj, Varanasi, Uttar Pradesh 221010</span></p>
-        <p class="ot"><span class="ot-ico">🕒</span><span><b>Support Hours:</b> Monday – Sunday, 7:00 AM – 9:30 PM</span></p>
-        <p class="ot"><span class="ot-ico">📞</span><span><b>Phone / WhatsApp:</b> +91 99196 66650 / +91 99199 91185</span></p>
-      </div>
-      <p style="font-size:13px;margin:0 0 12px;padding:8px 12px;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;line-height:1.5;">🗓️ <b>Our services are fully online / by phone.</b> We meet at the office by appointment only — please call or WhatsApp us before visiting.</p>
-      <p style="font-size:14px;margin-bottom:12px;"><a href="https://share.google/z2l7px6tb2f9FLRxZ" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;"><b>⭐ 4.9 on Google</b> · <b>1,300+ reviews</b> from Varanasi parents &amp; students</a></p>
-      <div class="grid-2 office-btns">
-        <a class="btn btn-navy" href="https://share.google/z2l7px6tb2f9FLRxZ" target="_blank" rel="noopener">⭐ View Google Profile & Reviews</a>
-        <a class="btn btn-outline" href="https://g.page/r/CZIg0AgxXFCiEAE/review" target="_blank" rel="noopener">✍️ Write a Google Review</a>
-        <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&query=Nirala+Nagar+Shivpurawa+Mahmoorganj+Varanasi+221010" target="_blank" rel="noopener">🗺️ Get Directions on Google Maps</a>
-      </div>
-    </div>
-
-    <!-- MAJOR VARANASI AREAS (VISIBLE FOR SEO) + COMPACT DROPDOWN FOR ALL 150+ AREAS -->
-    <div class="card">
-      <div style="text-align:center;">
-        <span class="sec-tag">Varanasi Service Coverage • 150+ Areas</span>
-        <h3 style="margin:6px 0 4px;">Find a Verified Home Tutor in Your Varanasi Area</h3>
-        <p style="font-size:12.5px;color:var(--muted);">Tap a major Varanasi locality directly or select any surrounding area from the dropdown below.</p>
-      </div>
-
-      <div class="area-finder-box" style="margin-top:12px;">
-        <div style="font-size:13px;font-weight:800;color:var(--navy);margin-bottom:8px;">🗺️ Find Your Area</div>
-        <input id="homeAreaSearch" class="input" placeholder="🔍 Type your area (e.g., Assi, Susuwahi, Nadesar)..." oninput="renderHomeAreaCluster()" aria-label="Search Varanasi Locality" autocomplete="off" style="margin-bottom:10px;">
-        <input type="hidden" id="homeZoneSelect" value="ALL">
-        <div class="zone-row zone-scroll"><button type="button" class="zone-chip on" data-zone="ALL" onclick="setHomeZone('ALL')"><b>🗺️ All Areas</b></button><button type="button" class="zone-chip" data-zone="SOUTH" onclick="setHomeZone('SOUTH')"><b>South</b><small>Lanka · Assi · Durgakund</small></button><button type="button" class="zone-chip" data-zone="CENTRAL" onclick="setHomeZone('CENTRAL')"><b>Central</b><small>Sigra · Bhelupur · DLW</small></button><button type="button" class="zone-chip" data-zone="OLD" onclick="setHomeZone('OLD')"><b>Old City</b><small>Godowlia · Chowk · Maidagin</small></button><button type="button" class="zone-chip" data-zone="NORTH" onclick="setHomeZone('NORTH')"><b>North</b><small>Cantt · Pandeypur · Shivpur</small></button><button type="button" class="zone-chip" data-zone="OUTER" onclick="setHomeZone('OUTER')"><b>Outer</b><small>Ramnagar · Rohania · Babatpur</small></button></div>
-        <div id="homeAreaMatches" class="area-quick-list" style="display:none;"></div>
-        <button type="button" class="btn btn-primary ab-demo" style="width:100%;margin-top:12px;" onclick="bookFromAreaDropdown()">🎯 Book Free Demo in Area →</button>
-      </div>
-      <div class="major-loc-grid loc-scroll">
-        <button type="button" class="major-loc-btn" onclick="openInquiry('Locality: Lanka / BHU Gate','Lanka / BHU Gate')"><span>📍 Lanka / BHU</span><span>→</span></button>
-        <button type="button" class="major-loc-btn" onclick="openInquiry('Locality: Durgakund','Durgakund')"><span>📍 Durgakund</span><span>→</span></button>
-        <button type="button" class="major-loc-btn" onclick="openInquiry('Locality: Sigra','Sigra')"><span>📍 Sigra</span><span>→</span></button>
-        <button type="button" class="major-loc-btn" onclick="openInquiry('Locality: Mahmoorganj','Mahmoorganj')"><span>📍 Mahmoorganj</span><span>→</span></button>
-        <button type="button" class="major-loc-btn" onclick="openInquiry('Locality: Pandeypur','Pandeypur')"><span>📍 Pandeypur</span><span>→</span></button>
-        <button type="button" class="major-loc-btn" onclick="openInquiry('Locality: Paharia','Paharia')"><span>📍 Paharia</span><span>→</span></button>
-        <button type="button" class="major-loc-btn" onclick="openInquiry('Locality: Shivpur','Shivpur')"><span>📍 Shivpur</span><span>→</span></button>
-        <button type="button" class="major-loc-btn" onclick="openInquiry('Locality: Kajjakpura','Kajjakpura')"><span>📍 Kajjakpura</span><span>→</span></button>
-        <button type="button" class="major-loc-btn" onclick="openInquiry('Locality: Ravindrapuri','Ravindrapuri')"><span>📍 Ravindrapuri</span><span>→</span></button>
-        <button type="button" class="major-loc-btn" onclick="openInquiry('Locality: Bhagwanpur','Bhagwanpur')"><span>📍 Bhagwanpur</span><span>→</span></button>
-        <button type="button" class="major-loc-btn" onclick="openInquiry('Locality: DLW / BLW','DLW / BLW')"><span>📍 DLW / BLW</span><span>→</span></button>
-        <button type="button" class="major-loc-btn" onclick="openInquiry('Locality: Sarnath','Sarnath')"><span>📍 Sarnath</span><span>→</span></button>
-      </div>
-      <details class="more-box area-guides">
-        <summary>📖 Area Guides — fees, schools &amp; colonies near you</summary>
-        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;"><a href="/home-tutor-lanka-varanasi.html" style="display:block;padding:9px 10px;border:1px solid #bfdbfe;border-radius:10px;background:#eff6ff;color:#1d4ed8;font-weight:700;font-size:13px;text-decoration:none;">📍 Lanka &amp; BHU →</a><a href="/home-tutors-in-durgakund.html" style="display:block;padding:9px 10px;border:1px solid #bfdbfe;border-radius:10px;background:#eff6ff;color:#1d4ed8;font-weight:700;font-size:13px;text-decoration:none;">📍 Durgakund &amp; Bhelupur →</a><a href="/home-tutors-in-bhelupur.html" style="display:block;padding:9px 10px;border:1px solid #bfdbfe;border-radius:10px;background:#eff6ff;color:#1d4ed8;font-weight:700;font-size:13px;text-decoration:none;">📍 Bhelupur &amp; Sonarpura →</a><a href="/home-tutors-in-sigra.html" style="display:block;padding:9px 10px;border:1px solid #bfdbfe;border-radius:10px;background:#eff6ff;color:#1d4ed8;font-weight:700;font-size:13px;text-decoration:none;">📍 Sigra &amp; Mahmoorganj →</a><a href="/home-tutors-in-dlw-chitaipur.html" style="display:block;padding:9px 10px;border:1px solid #bfdbfe;border-radius:10px;background:#eff6ff;color:#1d4ed8;font-weight:700;font-size:13px;text-decoration:none;">📍 DLW &amp; Chitaipur →</a><a href="/home-tutors-in-susuwahi-akhari.html" style="display:block;padding:9px 10px;border:1px solid #bfdbfe;border-radius:10px;background:#eff6ff;color:#1d4ed8;font-weight:700;font-size:13px;text-decoration:none;">📍 Susuwahi &amp; Akhari →</a><a href="/home-tutors-in-shivpur-cantt.html" style="display:block;padding:9px 10px;border:1px solid #bfdbfe;border-radius:10px;background:#eff6ff;color:#1d4ed8;font-weight:700;font-size:13px;text-decoration:none;">📍 Shivpur &amp; Cantt →</a><a href="/home-tutors-in-pandeypur-sarnath.html" style="display:block;padding:9px 10px;border:1px solid #bfdbfe;border-radius:10px;background:#eff6ff;color:#1d4ed8;font-weight:700;font-size:13px;text-decoration:none;">📍 Pandeypur &amp; Sarnath →</a><a href="/home-tutors-in-ramnagar-padao.html" style="display:block;padding:9px 10px;border:1px solid #bfdbfe;border-radius:10px;background:#eff6ff;color:#1d4ed8;font-weight:700;font-size:13px;text-decoration:none;">📍 Ramnagar &amp; Padao →</a><a href="/board-exam-tuition-varanasi.html" style="display:block;padding:9px 10px;border:1px solid #bfdbfe;border-radius:10px;background:#eff6ff;color:#1d4ed8;font-weight:700;font-size:13px;text-decoration:none;">🎓 Class 10 &amp; 12 Board Exams →</a><a href="/parent-guides-varanasi.html" style="display:block;padding:9px 10px;border:1px solid #bfdbfe;border-radius:10px;background:#eff6ff;color:#1d4ed8;font-weight:700;font-size:13px;text-decoration:none;">📘 Parent Guides (fees, demo, board plan) →</a><a href="/tutor-jobs-varanasi.html" style="display:block;padding:9px 10px;border:1px solid #bfdbfe;border-radius:10px;background:#eff6ff;color:#1d4ed8;font-weight:700;font-size:13px;text-decoration:none;">👩‍🏫 Tutor Jobs in Varanasi →</a></div>
-      </details>
     </div>
 
     <!-- SCHOOLS & FAQS -->
@@ -2572,6 +2585,8 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
         <div class="field">
           <label for="tutPhone">WhatsApp / Mobile Number <span class="req">*</span></label>
           <input id="tutPhone" type="tel" class="input" required placeholder="e.g., 9876543210" oninput="updateTutorMailSync()" aria-label="Tutor WhatsApp or Mobile Number">
+          <label class="lc-same" for="tutWaSame"><input type="checkbox" id="tutWaSame" checked onchange="var b=document.getElementById('tutWaBox');b.hidden=this.checked;if(this.checked)document.getElementById('tutWa').value='';else document.getElementById('tutWa').focus();"> This number is also on WhatsApp</label>
+          <div id="tutWaBox" hidden><input id="tutWa" type="tel" inputmode="numeric" class="input" maxlength="16" autocomplete="off" placeholder="WhatsApp number (leave empty if you don't use it)" aria-label="WhatsApp number, if different"></div>
         </div>
         <div class="field">
           <label for="tutEmail">Email ID (for Auto Doc Verification) <span class="req">*</span></label>
@@ -3334,6 +3349,7 @@ try {
 
  
 function toast(msg) {
+if (window.__nsAt && Date.now() - window.__nsAt < 1500 && !/^(⚠|❌|🔒|⏳)/.test(String(msg))) return; // the change was not saved: no "Saved" message
 const el = document.getElementById("toast");
 if (!el) return;
 el.textContent = msg; el.style.display = "block";
@@ -3778,12 +3794,13 @@ demo: `
 privacy: `
       ${navBar}
       <h3>🔒 Privacy Policy — Alenn Tuition Bureau</h3>
-      <div class="policy-meta">Effective Date: January 2026 • Last Updated: November 2026 • Applies to mytuitiontutor.com & Varanasi Operations</div>
+      <div class="policy-meta">Effective Date: January 2026 • Last Updated: December 2026 • Applies to mytuitiontutor.com & Varanasi Operations</div>
       <p>Alenn Tuition Bureau ("we", "our", "Bureau"), located at Nirala Nagar, Shivpurawa, Mahmoorganj, Varanasi, Uttar Pradesh 221010, respects the privacy of parents, students, and registered tutors. This Privacy Policy explains how we collect, use, store, share, and protect your personal information.</p>
 
       <div class="policy-section-title">1. Information We Collect</div>
       <ul class="checklist">
         <li>👨‍👩‍👧 <b>Parent & Student Inquiries:</b> Name, phone/WhatsApp number, Varanasi locality/address, student class/board/exam target, subjects required, preferred timing, tuition mode, tutor gender preference, and budget range.</li>
+        <li>📝 <b>Unfinished Forms:</b> If you write your name and phone number in a form but do not submit it, we save what you have filled so far, so that our team can call you and help you finish it. Your own phone or computer also keeps it for 7 days. You can ask us to delete it anytime.</li>
         <li>🎓 <b>Tutor Registration & Verification Records:</b> Full name, phone/WhatsApp number, email address, gender, educational qualifications, teaching experience, conveyance details, preferred Varanasi localities, expected fees, plus mandatory verification documents (Aadhaar Front & Back, recent selfie photo, 10th/12th/Graduation/PG marksheets, and current local Varanasi residence proof) submitted to <b>hometuition34@gmail.com</b>.</li>
         <li>💳 <b>Payment & Billing Records:</b> Transaction reference IDs, payment screenshots, payment dates, and receipt details for registration fees, annual renewals, tuition fees, or placement commissions. We do <b>not</b> store your debit/credit card numbers, CVV, or UPI PINs on our servers.</li>
       </ul>
@@ -4325,7 +4342,50 @@ async function parentStepUpVerify() {
     }
   } catch (_) { setStepUpMsg("Could not reach the server. Please try again.", true); }
 }
+function nsWho_() { return (getStaffToken() || "") + "|" + (portalAuthToken || ""); }
+function nsRefresh_() {}
+/* 24 Dec 2026: "CRM is busy". The server says busy BEFORE it does anything, so asking again is safe: 2 more tries by itself.
+   If a change is still not saved (busy or no internet), a bar says so and "Try again" sends the same change again. */
+const NS_ACTS_ = ["updateLead", "updateTutor"], nsNew_ = {}, nsLost_ = {};
+function nsKey_(p) { return p.action + "|" + String((p.data && p.data.id) || p.id || ""); }
 async function postToBackend(payload) {
+  const own = payload && NS_ACTS_.indexOf(payload.action) !== -1, key = own ? nsKey_(payload) : "", who = nsWho_();
+  if (/^(unlock|verifyStaffLogin|verifyLoginOtp|verifyActionPin|logout)/.test(String(payload && payload.action))) return postOnce_(payload); // login, PIN and code: exactly as before
+  if (own) nsNew_[key] = payload;
+  let r;
+  for (let n = 0; ; n++) {
+    // a newer change of the same record was made while waiting: send the newest details, never the older ones
+    const p = n && own && nsNew_[key] !== payload && nsNew_[key].data ? { ...payload, data: nsNew_[key].data } : payload;
+    r = await postOnce_({ ...p, tryNo: n });
+    if (!r || !r.busy || n >= 2 || who !== nsWho_()) break;
+    if (own && !n) toast("⏳ Busy. Saving again…");
+    await new Promise(ok => setTimeout(ok, 2500 * (n + 1)));
+  }
+  if (own) {
+    if (r && !r.viewOnly && ["ok", "duplicate", "auth_required", "stepup"].indexOf(r.status) === -1) {
+      if (nsNew_[key] === payload || !nsLost_[key]) nsLost_[key] = { p: nsNew_[key] === payload ? payload : { ...payload, data: nsNew_[key].data }, who: who };
+      window.__nsAt = Date.now(); nsBar_(r.busy ? "The CRM is busy." : r.status === "offline_queued" ? "Check the internet." : String(r.message || "").slice(0, 120));
+    } else if (r && r.status === "ok" && nsLost_[key]) { delete nsLost_[key]; nsBar_(); }
+  }
+  return r;
+}
+function nsBar_(why) {
+  let b = document.getElementById("nsBar"); const n = Object.keys(nsLost_).length;
+  if (!n) { if (b) b.remove(); return; }
+  if (!b) { b = document.createElement("div"); b.id = "nsBar"; b.setAttribute("role", "alert"); document.body.appendChild(b); }
+  const names = Object.keys(nsLost_).map(k => { const d = nsLost_[k].p.data; return d && d.name ? String(d.name) : ""; }).filter(Boolean).slice(0, 2).join(", ");
+  b.innerHTML = '<div><b></b><small></small></div><button type="button" class="ns-y">Try again</button><button type="button" class="ns-x" aria-label="Close">✕</button>';
+  b.querySelector("b").textContent = "Not saved" + (names ? ": " + names : ""); b.querySelector("small").textContent = why || "Please try again.";
+  b.querySelector(".ns-y").onclick = nsAgain_;
+  b.querySelector(".ns-x").onclick = function () { Object.keys(nsLost_).forEach(k => delete nsLost_[k]); nsBar_(); nsRefresh_(); };
+}
+async function nsAgain_() {
+  const b = document.querySelector("#nsBar .ns-y"); if (b) { b.disabled = true; b.textContent = "Saving…"; }
+  const ks = Object.keys(nsLost_); let sent = 0;
+  for (const k of ks) { const x = nsLost_[k]; if (!x) continue; if (x.who !== nsWho_()) { delete nsLost_[k]; continue; } const r = await postToBackend(x.p); if (r && r.status === "ok") sent++; }
+  if (!Object.keys(nsLost_).length) { nsBar_(); if (sent) { window.__nsAt = 0; toast("✅ Saved."); nsRefresh_(); } }
+}
+async function postOnce_(payload) {
 try {
 const body = { ...payload };
 const staffTok = getStaffToken();
@@ -4414,11 +4474,13 @@ flagReason: "",
 flaggedBy: "",
 hidden: false
 };
-const __inqPayload = { action: "addLead", pageUrl: window.location.href, data: prepareLeadPayload(lead), ...__botSig() };
+const __inqPayload = { action: "addLead", pageUrl: window.location.href, data: prepareLeadPayload(lead), ...__botSig(), ...(window.alennDraftSig_ ? alennDraftSig_("inq") : {}) };
+if (window.alennDraftHold_) alennDraftHold_("inq", true);
 let inqRes = await postToBackend(__inqPayload);
 // 18 Dec 2026: never lose a lead. If the server did not confirm, keep it safely on this phone and send it again by itself.
 let __inqQueued = false;
-if (inqRes && inqRes.status === "error" && inqRes.message && !/too many|try again later/i.test(inqRes.message)) {
+if (inqRes && inqRes.status === "error" && inqRes.message && !/too many|try again|server error/i.test(inqRes.message)) {
+if (window.alennDraftHold_) alennDraftHold_("inq", false);
 btn.disabled = false; btn.textContent = "🚀 Submit Tutor Inquiry (Free Demo)";
 toast("⚠ " + inqRes.message);
 return;
@@ -4443,9 +4505,11 @@ if (pEl) pEl.value = ex.phone || lead.phone;
 if (kEl) kEl.value = ex.id || "";
 if (typeof onParentPhoneInput === "function") onParentPhoneInput(true);
 }
+if (window.alennDraftDone_) alennDraftDone_("inq");
 toast("ℹ️ Duplicate inquiry prevented — use the Lead ID from your confirmation message.");
 return;
 }
+if (window.alennDraftDone_) alennDraftDone_("inq");
 lastSubmittedLead = lead;
 crmData.leads.unshift(lead);
 saveLocalCrm();
@@ -4493,7 +4557,8 @@ const q = alennLeadQueueGet_(), keep = [];
 for (const it of q) {
 if (!it || !it.payload || Date.now() - (it.t || 0) > 14 * 864e5) continue;
 const r = await postToBackend(it.payload);
-const done = r && (r.status === "ok" || r.status === "duplicate" || (r.status === "error" && r.message && !/too many|try again later/i.test(r.message)));
+const done = r && (r.status === "ok" || r.status === "duplicate" || (r.status === "error" && r.message && !/too many|try again|server error/i.test(r.message)));
+if (done && it.payload.action === "addTutor") tutorSentLater_(it.payload.data, r);
 if (!done) keep.push(it);
 }
 const latest = alennLeadQueueGet_().filter(x => !q.some(y => y.payload && x.payload && y.payload.data && x.payload.data && y.payload.data.id === x.payload.data.id));
@@ -4573,6 +4638,12 @@ toast("⚠ Please enter a valid 10-digit WhatsApp / Mobile number.");
 document.getElementById("tutPhone").focus();
 return;
 }
+const waSame_ = document.getElementById("tutWaSame"), waRaw_ = waSame_ && !waSame_.checked ? document.getElementById("tutWa").value.trim() : "", waNo_ = waRaw_ ? cleanWaPhone(waRaw_) : "";
+if (waRaw_ && !/^[6-9]\d{9}$/.test(waNo_)) {
+toast("⚠ Please enter a valid 10-digit WhatsApp number, or leave it empty.");
+document.getElementById("tutWa").focus();
+return;
+}
 if (!document.getElementById("tutAgreePolicy").checked) {
 toast("Please accept the non-refundable ₹400 fee, 50% commission & 3-rejection termination policy first.");
 return;
@@ -4587,6 +4658,7 @@ paidDate: "",
 validUntil: "",
 ...v,
 policyAccepted: "Yes (₹400 Non-Refundable Reg/Renew + 50% 1st Month Comm + 3-Rejection Termination)",
+waPhone: waSame_ && !waSame_.checked ? (waNo_ ? (waNo_ === cleanWaPhone(v.phone) ? "" : waNo_) : "None") : "",
 waConsent: (document.getElementById("tutWaConsent") && document.getElementById("tutWaConsent").checked) ? "Yes" : "",
 payment: "Unpaid",
 docStatus: "Pending",
@@ -4606,7 +4678,9 @@ flagReason: "",
 flaggedBy: "",
 hidden: false
 };
-const tutRes = await postToBackend({ action: "addTutor", pageUrl: window.location.href, data: tutor, ...__botSig() });
+const __tutPayload = { action: "addTutor", pageUrl: window.location.href, data: tutor, ...__botSig(), ...(window.alennDraftSig_ ? alennDraftSig_("tut") : {}) };
+if (window.alennDraftHold_) alennDraftHold_("tut", true);
+const tutRes = await postToBackend(__tutPayload);
 if (tutRes && tutRes.status === "duplicate" && tutRes.existingTutor) {
 btn.disabled = false; btn.textContent = "✅ Submit Application & Proceed to Payment / Docs →";
 const ex = tutRes.existingTutor;
@@ -4621,14 +4695,37 @@ const kEl = document.getElementById("tpVerifyKey");
 if (pEl) pEl.value = ex.phone || tutor.phone;
 if (kEl) kEl.value = ex.email || ex.id || tutor.email;
 }
+if (window.alennDraftDone_) alennDraftDone_("tut");
 toast("ℹ️ Duplicate tutor registration prevented.");
 return;
 }
+if (!tutRes || (tutRes.status !== "ok" && tutRes.status !== "duplicate")) { // not saved: never show "sent"
+btn.disabled = false; btn.textContent = "✅ Submit Application & Proceed to Payment / Docs →";
+if (tutRes && tutRes.status === "error" && !tutRes.busy && tutRes.message && !/too many|try again|server error/i.test(tutRes.message)) { if (window.alennDraftHold_) alennDraftHold_("tut", false); toast("⚠ " + tutRes.message); return; }
+alennQueueLead_(__tutPayload); // no internet or server busy: the form is safe on this phone and goes by itself, like the parent form
+if (window.alennDraftDone_) alennDraftDone_("tut");
+if (window.alennFormNote_) alennFormNote_("tut", "wait", "📶 Your form is safe on this phone", "The internet is slow or off. It will be sent by itself: keep this page open, or open this website again later. The payment step opens after that.", [["Send now", "fd-go", function () { alennFlushLeadQueue_(); }]]).scrollIntoView({ block: "center" });
+document.getElementById("tutorForm").hidden = true;
+return;
+}
+tutorDone_(tutor);
+}
+// a teacher form that was waiting on this phone has reached the CRM now
+function tutorSentLater_(t, r) {
+document.getElementById("tutorForm").hidden = false; const n = document.getElementById("fdNote-tut"); if (n) n.remove();
+if (r.status === "error") { toast("⚠ " + r.message); return; }
+if (r.status === "duplicate") { toast("ℹ️ You are already registered. Please use Update Existing Tutor Profile."); return; }
+const on = document.querySelector(".view.active");
+if (on && /^view-(tutor|home)$/.test(on.id)) tutorDone_(t); else toast("✅ Your teacher form has been sent. Open Register as Tutor for the payment step.");
+}
+function tutorDone_(tutor) {
+const btn = document.getElementById("tutSubmitBtn");
+if (window.alennDraftDone_) alennDraftDone_("tut");
 lastSubmittedTutor = tutor;
 crmData.tutors.unshift(tutor);
 saveLocalCrm();
 btn.disabled = false; btn.textContent = "✅ Submit Application & Proceed to Payment / Docs →";
-document.getElementById("tutorForm").reset();
+document.getElementById("tutorForm").reset(); if (document.getElementById("tutWaBox")) document.getElementById("tutWaBox").hidden = true;
 updateTutorMailSync();
 document.getElementById("tutSuccessSummary").innerHTML = `
     <div><b>Tutor ID:</b> ${esc(tutor.id)}</div>
@@ -5341,6 +5438,7 @@ saveLocalCrm();
 const res = await postToBackend({ action: "updateTutor", data: updated });
 btn.disabled = false;
 btn.textContent = "💾 Save & Update My Profile";
+if (!res || res.status !== "ok") return; // not saved: the bar with "Try again" is on the screen
 renderSelfTutorPortal();
 const waUpdateMsg = `Hello Alenn Tuition Bureau, I have updated my Tutor Profile (${updated.id}).\nName: ${updated.name}\nPhone: ${updated.phone}\nNew Fees Range: ${updated.feesRange || "Flexible"}\nNew Timing: ${updated.preferredTiming}\nBase Area: ${updated.area}\nSubjects: ${updated.subjects}\nClasses: ${updated.classes}\nSlots: ${updated.slots}`;
 const banner = document.getElementById("tpSavedBanner");
@@ -8522,6 +8620,10 @@ function payChooser_() {
       return p.join(" | ");
     }
     form.alennSmartExtras = extras;
+    form.alennState = {
+      get: function () { var o = {}; ["stream", "kid2", "k2cls", "k2how", "hours", "start", "days", "feeUnit", "feeCall", "amt"].forEach(function (k) { if (st[k]) o[k] = st[k]; }); if (st.goals.length) o.goals = st.goals.slice(); var s = el("k2subj") ? el("k2subj").value.trim() : ""; if (st.kid2 && s) o.k2subj = s; return Object.keys(o).length ? o : null; },
+      set: function (o) { Object.keys(o || {}).forEach(function (k) { if (k !== "k2subj") st[k] = o[k]; }); if (!Array.isArray(st.goals)) st.goals = []; if (el("k2subj")) el("k2subj").value = o.k2subj || ""; renderAll(); }
+    };
     form.alennGroup = g1;
 
     // Just before the form is sent: put the extras into the normal fields, then put the boxes back.
@@ -8934,6 +9036,15 @@ function payChooser_() {
       if (lab) lab.innerHTML = 'Your teaching preferences <span class="req">*</span> <small style="font-weight:400;color:var(--muted);">(filled from your choices above — add a note if you like)</small>';
     }
 
+    form.alennState = {
+      get: function () { var o = {}; ["mode", "perweek", "dur"].forEach(function (k) { if (pick[k]) o[k] = pick[k]; }); if (pick.areas.length) o.areas = pick.areas.slice(); if (pickDays.length) o.d = pickDays.slice(); if (feeType) o.fee = feeType; return Object.keys(o).length ? o : null; },
+      set: function (o) {
+        var own = String(slots.value || ""), fee = feeSel ? feeSel.value : "";
+        pick = { areas: Array.isArray(o.areas) ? o.areas.slice() : [], mode: o.mode || "", perweek: o.perweek || "", dur: o.dur || "" }; pickDays = Array.isArray(o.d) ? o.d.slice() : []; feeType = o.fee || "";
+        if (modeSel) modeSel.value = pick.mode; if (perSel) perSel.value = pick.perweek; if (durSel) durSel.value = pick.dur;
+        applyMode(); paintDays(); if (feeType) { paintFee(); if (feeSel && fee) feeSel.value = fee; } slots.value = own; writeSlots(); pickers.forEach(function (p) { p.renderTags(); });
+      }
+    };
     form.addEventListener("submit", function () { pickers.forEach(function (p) { p.normalize(); }); }, true);
     form.addEventListener("reset", function () { setTimeout(function () {
       pick = { areas: [], mode: "", perweek: "", dur: "" }; pickDays = []; feeType = "";
@@ -9315,6 +9426,234 @@ document.querySelectorAll("#view-home p.pp-desc").forEach(function(p){
  btn.addEventListener("click",function(){var o=p.classList.contains("open");btn.textContent=o?"✕ Close":"ⓘ Details";btn.classList.toggle("on",o);});
 });}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(go,0)});else setTimeout(go,0);})();
+</script>
+<style id="fd-css">
+.fd-say{display:block;margin-top:4px;font-size:12.5px;line-height:1.4;color:#475569}
+.fd-box{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:11px 12px 11px 14px;border:1px solid #bfdbfe;border-radius:14px;background:#eff6ff;color:#0f2a5f;font-size:13.5px;line-height:1.45}
+.fd-box>div{flex:1;min-width:0}.fd-box b{display:block;font-size:14.5px}.fd-box small{display:block;font-size:12.5px;color:#475569;overflow-wrap:anywhere}
+.fd-box button{min-height:42px;border-radius:11px;font-family:inherit;font-weight:700;font-size:13.5px;cursor:pointer;white-space:nowrap}
+.fd-box .fd-go{padding:0 14px;border:0;background:#1d4ed8;color:#fff}.fd-box .fd-lt{padding:0 8px;border:0;background:none;color:#1d4ed8}
+.fd-box.wait{border-color:#fcd34d;background:#fffbeb;color:#713f12}.fd-box.wait small{color:#78350f}.fd-box.call{border-color:#86efac;background:#f0fdf4;color:#14532d}
+#fdHome{box-shadow:0 8px 22px -14px rgba(29,78,216,.6)}
+</style>
+<script id="fd-js">
+/* 24 Dec 2026: a form that is not finished is not lost.
+   1) What is typed stays on this phone for 7 days ("Continue your form"). The policy tick is never kept: it is ticked again.
+   2) Once the name and a full number are there, name, number and the filled details go to the CRM list "Forms not finished" (not a lead, no message is sent).
+   3) ?form=... opens the same half-filled form from a link: for the parent / teacher, or for a coordinator who fills it on a call. */
+(function () {
+  var F = {
+    inq: { form: "inquiryForm", kind: "parent", view: "inquiry", box: "inqWaBox", ids: "inqName inqPhone inqWa inqEmail inqClass inqSpecificClass inqBoard inqSubjects inqArea inqAddress inqLandmark inqMode inqGender inqTiming inqHeard inqHeardStaff inqHeardName inqSchool inqNotes".split(" ") },
+    tut: { form: "tutorForm", kind: "tutor", view: "tutor", box: "tutWaBox", ids: "tutName tutPhone tutWa tutEmail tutGender tutQual tutExp tutClasses tutSubjects tutArea tutAddress tutVehicle tutFeesRange tutPrefTiming tutSlots tutHeard tutHeardStaff tutHeardName tutHeardPhone".split(" ") }
+  };
+  var $ = function (i) { return document.getElementById(i); }, DAYS = 7, fill = null, CUR = {}, ready = false;
+  function rd(k) { try { var o = JSON.parse(localStorage.getItem("alennForm_" + k) || "null"); if (o && Date.now() - o.t < DAYS * 864e5) return o; localStorage.removeItem("alennForm_" + k); } catch (e) {} return null; }
+  function wr(k, o) { try { if (o) localStorage.setItem("alennForm_" + k, JSON.stringify(o)); else localStorage.removeItem("alennForm_" + k); } catch (e) {} }
+  function newKey() { var a = "", c = "abcdefghijklmnopqrstuvwxyz0123456789", r = new Uint8Array(24); try { crypto.getRandomValues(r); } catch (e) { for (var j = 0; j < 24; j++) r[j] = Math.random() * 256; } for (var i = 0; i < 24; i++) a += c[r[i] % 36]; return a; }
+  function read(k) {
+    var x = F[k], o = {}, f = $(x.form);
+    x.ids.forEach(function (i) { var e = $(i), v = e && !e.disabled ? String(e.value || "").trim() : ""; if (v) o[i] = v.slice(0, 500); });
+    var s = $(k + "WaSame"); if (s && !s.checked) o._wa = "0";
+    try { var st = f.alennState && f.alennState.get(); if (st) o._s = JSON.stringify(st); } catch (e) {}
+    return o;
+  }
+  function started(k, o) { return ["Name", "Phone", "Email", "Class", "SpecificClass", "Subjects", "Classes", "Address", "Qual"].some(function (n) { return !!o[k + n]; }); }
+  function put(k, o) {
+    var x = F[k], f = $(x.form), fire = function (e, t) { try { e.dispatchEvent(new Event(t, { bubbles: true })); } catch (er) {} };
+    x.ids.forEach(function (i) {
+      var e = $(i); if (!e || e.disabled || o[i] === undefined || /Heard(Staff|Name|Phone)$/.test(i)) return;
+      if (e.tagName === "SELECT" && ![].some.call(e.options, function (q) { return q.value === o[i]; })) return;
+      e.value = o[i];
+    });
+    if (k === "inq") try { syncClassSearch(); } catch (e) {}
+    try { if (o._s && f.alennState) f.alennState.set(JSON.parse(o._s)); } catch (e) {}
+    x.ids.forEach(function (i) { var e = $(i); if (!e || e.disabled || o[i] === undefined || /Name$/.test(i)) return; if (/Classes$|tutSubjects/.test(i)) fire(e, "blur"); else if (!/Area$/.test(i)) fire(e, "change"); });
+    ["HeardStaff", "HeardName", "HeardPhone"].forEach(function (n) { var e = $(k + n); if (e && !e.disabled && o[k + n] !== undefined) e.value = o[k + n]; });
+    if (o[k + "FeesRange"]) $(k + "FeesRange").value = o[k + "FeesRange"];
+    var s = $(k + "WaSame"); if (s) { s.checked = o._wa !== "0"; $(x.box).hidden = s.checked; if (o._wa === "0") $(k + "Wa").value = o[k + "Wa"] || ""; }
+    try { if (k === "tut") updateTutorMailSync(); } catch (e) {}
+    [].forEach.call(f.querySelectorAll(".loc-drop.open,.tsp-drop.open"), function (d) { d.classList.remove("open"); });
+  }
+  function ready4(k, o) { return String(o[k + "Name"] || "").trim().length > 1 && /^[6-9]\d{9}$/.test(cleanWaPhone(o[k + "Phone"] || "")) || /^\+(?!91)\d[\d\s-]{7,}/.test(o[k + "Phone"] || "") && !!o[k + "Name"]; }
+  function payload(k, o) { var src = ""; try { src = sessionStorage.getItem("alennStaffRef") || ""; } catch (e) {} return Object.assign({ action: "saveFormDraft", data: { key: CUR[k].key, kind: F[k].kind, src: src, fields: o } }, typeof __botSig === "function" ? __botSig() : {}); }
+  function send(k, bye) {
+    var c = CUR[k], o = read(k), j = JSON.stringify(o); if (!c || c.stop || !ready4(k, o) || c.sent === j || c.n >= 25) return;
+    c.n++;
+    if (bye) { var b = JSON.stringify(payload(k, o)), ok = false; try { ok = navigator.sendBeacon(getScriptUrl(), new Blob([b], { type: "text/plain;charset=utf-8" })); } catch (e) {} if (!ok) try { fetch(getScriptUrl(), { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: b }); } catch (e) {} c.sent = j; return; }
+    if (c.busy) return; c.busy = true;
+    postToBackend(payload(k, o)).then(function (r) { c.busy = false; if (r && r.status === "ok") c.sent = j; if (r && r.done && fill && fill.k === k) c.stop = true; }, function () { c.busy = false; });
+  }
+  function keep(k) {
+    var c = CUR[k]; if (!ready || !c || c.stop) return; var o = read(k), j = JSON.stringify(o);
+    if (j === c.seen) return; c.seen = j; c.at = Date.now();
+    if (fill && fill.k === k && fill.call) return; // a coordinator's own phone does not keep the parent's details
+    if (started(k, o)) wr(k, { t: Date.now(), key: c.key, f: o }); else wr(k, null);
+  }
+  function done(k) { wr(k, null); CUR[k] = { key: newKey(), n: 0, seen: "", sent: "", at: 0 }; if (fill && fill.k === k) fill = null; var n = $("fdNote-" + k); if (n) n.remove(); home(); }
+  function box(cls, id, html) { var d = document.createElement("div"); d.className = "fd-box " + cls; d.id = id; d.setAttribute("role", "status"); d.innerHTML = html; return d; }
+  function note(k, cls, title, text, btns) {
+    var f = $(F[k].form), old = $("fdNote-" + k); if (old) old.remove();
+    var d = box(cls, "fdNote-" + k, "<div><b></b><small></small></div>"); d.querySelector("b").textContent = title; d.querySelector("small").textContent = text;
+    (btns || []).forEach(function (b) { var e = document.createElement("button"); e.type = "button"; e.className = b[1]; e.textContent = b[0]; e.onclick = b[2]; d.appendChild(e); });
+    f.parentNode.insertBefore(d, f); return d;
+  }
+  function again(k) { $(F[k].form).reset(); wr(k, null); CUR[k].seen = ""; CUR[k].key = newKey(); var n = $("fdNote-" + k); if (n) n.remove(); home(); }
+  function top(k) { var n = $("fdNote-" + k); if (n) window.scrollTo(0, Math.max(0, n.getBoundingClientRect().top + scrollY - 84)); }
+  function filled(k) { note(k, "", "Your earlier details are filled in", "Please complete the rest and submit.", [["Start again", "fd-lt", function () { again(k); }]]); }
+  function home() {
+    var old = $("fdHome"), h = $("view-home"); if (old) old.remove(); if (!h || fill) return;
+    var a = ["inq", "tut"].map(function (k) { return [k, rd(k)]; }).filter(function (x) { return x[1] && started(x[0], x[1].f); }).sort(function (x, y) { return y[1].t - x[1].t; })[0]; if (!a) return;
+    var k = a[0], o = a[1].f, d = box("", "fdHome", "<div><b></b><small></small></div>");
+    d.querySelector("b").textContent = k === "inq" ? "Your free demo form is not finished" : "Your teacher form is not finished";
+    d.querySelector("small").textContent = [o[k + "Name"], o.inqSpecificClass || o.inqClass || o.tutClasses, o[k + "Area"]].filter(Boolean).join(" · ").slice(0, 80);
+    var g = document.createElement("button"); g.type = "button"; g.className = "fd-go"; g.textContent = "Continue"; g.onclick = function () { navigateTo(F[k].view); setTimeout(function () { top(k); }, 60); }; d.appendChild(g);
+    var x = document.createElement("button"); x.type = "button"; x.className = "fd-lt"; x.setAttribute("aria-label", "Remove this form"); x.textContent = "✕"; x.onclick = function () { again(k); }; d.appendChild(x);
+    h.insertBefore(d, h.firstChild);
+  }
+  // used by the two submit functions
+  window.alennDraftSig_ = function (k) { var o = CUR[k] ? { draftKey: CUR[k].key } : {}; if (fill && fill.k === k) o.fillToken = fill.token; return o; };
+  window.alennDraftDone_ = done;
+  window.alennDraftHold_ = function (k, on) { if (CUR[k]) CUR[k].stop = !!on; };
+  window.alennFormNote_ = note;
+
+  function fromLink(tok) {
+    var dead = function (t) { toast(t); };
+    postToBackend({ action: "getFormDraft", data: { token: tok } }).then(function (r) {
+      if (r && r.status === "done") return dead("✅ This form is already submitted. Thank you.");
+      if (!r || r.status === "gone") return dead("⚠ This link is not valid any more. Please fill the form once again.");
+      if (r.status !== "ok") return dead("⚠ Could not open your form. Please check the internet and open the link again.");
+      var k = r.kind === "tutor" ? "tut" : "inq"; fill = { k: k, token: tok, call: !!r.call };
+      try { if (r.src && LEAD_REF_CODES[r.src]) sessionStorage.setItem("alennStaffRef", r.src); else if (r.call || !r.src) sessionStorage.removeItem("alennStaffRef"); sessionStorage.removeItem("alennStaffTry"); } catch (e) {}
+      $(F[k].form).reset(); CUR[k].key = r.key; navigateTo(F[k].view);
+      setTimeout(function () {
+        put(k, r.fields || {}); CUR[k].seen = JSON.stringify(read(k)); CUR[k].sent = CUR[k].seen;
+        if (r.call) note(k, "call", "On call with " + r.name, k === "inq" ? "Ask what is missing and fill it here. Read the policy points to the parent, and tick the box only after they say yes." : "Ask what is missing and fill it here. Read the terms to the teacher, and tick the box only after they say yes.");
+        else filled(k);
+        home(); top(k);
+      }, 350);
+    });
+  }
+  function init() {
+    ["inq", "tut"].forEach(function (k) {
+      var f = $(F[k].form); if (!f) return; var s = rd(k), p = $(k + "Phone");
+      CUR[k] = { key: s ? s.key : newKey(), n: 0, seen: "", sent: "", at: 0 };
+      var n = document.createElement("small"); n.className = "fd-say"; n.textContent = "We may call you on this number to help you finish this form."; p.parentNode.appendChild(n);
+      f.addEventListener("input", function () { clearTimeout(CUR[k].w); CUR[k].w = setTimeout(function () { keep(k); }, 500); });
+      p.addEventListener("blur", function () { setTimeout(function () { keep(k); send(k); }, 300); });
+    });
+    var tok = ""; try { tok = new URLSearchParams(location.search).get("form") || ""; } catch (e) {}
+    setTimeout(function () {
+      if (!/^[a-z0-9]{30,40}$/.test(tok)) ["inq", "tut"].forEach(function (k) { var s = CUR[k] && rd(k); if (s && started(k, s.f) && !started(k, read(k))) { put(k, s.f); CUR[k].seen = JSON.stringify(read(k)); filled(k); } });
+      ready = true; home(); if (/^[a-z0-9]{30,40}$/.test(tok)) fromLink(tok);
+    }, 500);
+    // the chips do not send an event of their own, so look every 3 seconds; send when nothing changed for 30 seconds
+    setInterval(function () { ["inq", "tut"].forEach(function (k) { if (!CUR[k] || CUR[k].stop) return; keep(k); if (CUR[k].at && Date.now() - CUR[k].at > 30000) { CUR[k].at = 0; send(k); } }); }, 3000);
+    var bye = function () { ["inq", "tut"].forEach(function (k) { if (CUR[k] && ready) { keep(k); send(k, true); } }); };
+    document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") bye(); }); addEventListener("pagehide", bye);
+    var nav = window.navigateTo; if (typeof nav === "function") window.navigateTo = function (v) { ["inq", "tut"].forEach(function (k) { if (CUR[k] && ready && v !== F[k].view) { keep(k); send(k); } }); var r = nav.apply(this, arguments); if (v === "home") home(); return r; };
+    addEventListener("popstate", function () { setTimeout(function () { ["inq", "tut"].forEach(function (k) { keep(k); }); home(); }, 60); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(init, 0); }); else setTimeout(init, 0);
+})();
+</script>
+<style id="wide-2412">
+.wd{display:none}.top-nav-links{display:none!important}
+/* IIT-JEE as strong as NEET, on every screen */
+#view-home .home-cats .btn-primary{background:linear-gradient(135deg,#2563eb,#1e40af);border:1.5px solid #93c5fd;box-shadow:0 8px 20px -8px rgba(37,99,235,.95)}#view-home .home-cats .btn-red{border:1.5px solid #fca5a5;box-shadow:0 8px 20px -8px rgba(220,38,38,.9)}
+.prog-tabs button.jee:not(.on){background:#1d4ed8;border-color:#1d4ed8;color:#fff;opacity:1}.prog-tabs button.neet:not(.on){background:#dc2626;border-color:#dc2626;color:#fff}
+.prog-tabs button.on{box-shadow:0 0 0 3px #fff,0 0 0 5px currentColor!important}.prog-tabs button.on.neet{box-shadow:0 0 0 2px #fff,0 0 0 5px #fca5a5!important}.prog-tabs button.on.jee{box-shadow:0 0 0 2px #fff,0 0 0 5px #93c5fd!important}
+#toTopBtn.show{opacity:.88}#payCardFee{order:-1}.prog-tabs button{font-weight:800!important;font-size:16px!important}#aboutSection .ab-contact{display:none}
+/* phone */
+@media(max-width:759px){
+#view-home>.card:last-of-type{margin-bottom:16px}#toTopBtn{width:40px!important;height:40px!important;font-size:16px!important;right:10px!important}#toTopBtn.dn{visibility:hidden}
+#view-home .home-chips{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+
+.pay-fb{display:block;width:100%;padding:18px 16px 16px;border:0;border-radius:18px;background:linear-gradient(150deg,#2e1065 0%,#5f259f 60%,#7c3aed 100%);color:#fff;text-align:left;font-family:inherit;cursor:pointer;box-shadow:0 14px 28px -14px rgba(95,37,159,.8)}
+.pay-fb .pb-t{display:flex;align-items:center;gap:11px}.pay-fb .pb-t i{flex:0 0 42px;height:42px;display:grid;place-items:center;border-radius:13px;background:rgba(255,255,255,.16);font-style:normal;font-size:21px}.pay-fb .pb-t b{display:block;font-size:18px;line-height:1.25}.pay-fb .pb-t small{display:block;margin-top:2px;font-size:13px;color:#ede9fe}
+.pay-fb .pb-m{display:flex;gap:6px;margin:14px 0}.pay-fb .pb-m span{flex:1 1 0;min-height:32px;display:flex;align-items:center;justify-content:center;border-radius:9px;background:#fff;font-size:12.5px;font-weight:800;color:#1f2937}.pay-fb .pb-m span:nth-child(1){color:#5f259f}.pay-fb .pb-m span:nth-child(2){color:#166534}.pay-fb .pb-m span:nth-child(3){color:#075985}
+.pay-fb .pb-go{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:14px;background:#fde047;color:#2e1065;font-size:16.5px;font-weight:800}
+#paymentHub.pf{padding:0!important;border:0!important;background:none!important;box-shadow:none!important}#paymentHub.pf>*:not(.pay-fb){display:none!important}#paymentHub:not(.pf)>.pay-fb{margin-bottom:14px;padding:12px 14px;box-shadow:none}#paymentHub:not(.pf) .pay-fb :is(.pb-m,.pb-t small){display:none}#paymentHub:not(.pf) .pay-fb{display:flex;align-items:center;justify-content:space-between;gap:10px}#paymentHub:not(.pf) .pb-go{min-height:38px;padding:0 14px;font-size:13.5px;background:rgba(255,255,255,.18);color:#fff}#paymentHub:not(.pf)>div:has(>h3){display:none}
+#view-home .course-tiles .card>p:last-child{font-size:0!important;margin-top:auto!important}#view-home .course-tiles .card>p:last-child::after{content:"Open →";font-size:13.5px}#view-home .course-tiles .card{display:flex;flex-direction:column;align-items:flex-start}
+}
+@media(min-width:760px){.pay-fb{display:none}
+.bottom-bar{left:50%!important;right:auto!important;bottom:16px!important;width:min(560px,92vw)!important;transform:translateX(-50%);border:1px solid #dbe3ef!important;border-radius:20px!important;box-shadow:0 14px 34px -12px rgba(15,23,42,.45)!important;padding:8px!important}.bottom-bar.bb-hide{transform:translate(-50%,160%)!important}
+#view-home .trust-strip .trust-row{flex-wrap:wrap!important;justify-content:center!important;overflow:visible!important}#view-home .zone-scroll,#view-home .loc-scroll,#view-home .home-chips{flex-wrap:wrap!important;overflow:visible!important}
+#view-home .course-tiles{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(min-width:900px){footer .foot-groups{grid-template-columns:repeat(3,minmax(0,1fr))!important}footer .fgrp:first-child{grid-column:span 2}footer .fgrp:first-child .fgrp-links{display:grid!important;grid-template-columns:1fr 1fr;gap:8px 18px}}
+/* laptop and tablet lying down */
+@media(min-width:1000px){
+.wd.wd-nav{display:flex}.wd.wd-tel{display:inline-flex}.wd.hero-side{display:grid}
+:root{--side:max(24px,calc((100vw - 1240px)/2))}
+.topbar{padding:12px var(--side)!important;gap:14px}.topbar .brand{flex:0 0 auto}.topbar h1{font-size:18px}.wd-nav{align-items:center;gap:2px;margin-left:auto}.wd-nav button{min-height:42px;padding:0 11px;border:0;border-radius:10px;background:none;color:#1e293b;font-family:inherit;font-size:14.5px;font-weight:700;white-space:nowrap;cursor:pointer}.wd-nav button:hover{background:#eff6ff;color:#1d4ed8}.wd-nav .n-neet{color:#b91c1c}.wd-nav .n-jee{color:#1d4ed8}
+.topbar .wd-tel{align-items:center;min-height:42px;padding:0 12px;border:1.5px solid #bfdbfe;border-radius:12px;background:#fff!important;color:#1d4ed8!important;font-size:14.5px;font-weight:800;text-decoration:none;white-space:nowrap}
+.topbar .btn-demo-sm{display:inline-flex!important;align-items:center;min-height:42px;padding:0 18px!important;border-radius:12px!important;font-size:14.5px!important;white-space:nowrap}
+.bottom-bar{left:auto!important;right:24px!important;bottom:24px!important;width:auto!important;transform:none!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;max-width:none!important;display:flex!important;backdrop-filter:none!important}body{padding-bottom:0!important}.bottom-bar .bb-call,.bottom-bar .bb-demo{display:none!important}.bottom-bar .bb-wa{min-height:52px;padding:0 22px!important;border-radius:999px!important;font-size:15.5px;box-shadow:0 12px 28px -10px rgba(21,128,61,.9)}.bottom-bar.bb-hide{transform:translateY(160%)!important}
+#toTopBtn{right:28px!important;bottom:92px!important}
+body:has(#view-home.active) .wrap{max-width:1288px;padding:24px 24px 48px}
+#view-home{--gap:22px}
+/* hero */
+#view-home .hero{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);column-gap:44px;align-items:center;padding:36px 48px 34px;text-align:left;border-radius:28px;margin-bottom:var(--gap)}
+#view-home .hero>*{grid-column:1}#view-home .hero .pill{margin:0;font-size:12.5px}#view-home .hero h2{font-size:clamp(30px,2.75vw,39px);line-height:1.16;letter-spacing:-.6px;margin:14px 0 12px;text-wrap:balance}#view-home .hero p.hero-desc{margin:0 0 18px;max-width:none;font-size:16px;line-height:1.6}#view-home .hero form{margin:0 0 16px!important;padding:18px!important}#view-home .hero form>div:first-child{font-size:16px!important}#view-home .hero form .input{min-height:50px;font-size:16px}#view-home .hero form .btn{min-height:52px;font-size:16px}
+#view-home .hero .home-chips{grid-column:1/-1;justify-content:flex-start;align-items:center;margin-bottom:0!important}
+#view-home .hero{position:relative;isolation:isolate;background:radial-gradient(620px 420px at 88% 8%,rgba(59,130,246,.55),transparent 70%),radial-gradient(560px 460px at 4% 104%,rgba(124,58,237,.38),transparent 70%),linear-gradient(140deg,#070f2b,#10236a 58%,#1a3fb0)!important;box-shadow:0 30px 60px -34px rgba(16,35,106,.85)}
+#view-home .hero:before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(760px 420px at 70% 20%,#000,transparent 75%);mask-image:radial-gradient(760px 420px at 70% 20%,#000,transparent 75%);pointer-events:none}
+#view-home .hero h2 .hl{background:linear-gradient(92deg,#fde68a,#fbbf24 55%,#fdba74);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.1em}#view-home .hero form .loc-drop{min-width:350px}
+#view-home .hero form.home-search{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0;padding:7px!important;border:0!important;border-radius:18px!important;background:#fff!important;box-shadow:0 18px 40px -22px rgba(2,6,23,.9)}#view-home .hero form.home-search>div:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0!important}
+#view-home .hero form .hs-fields{margin:0!important;gap:0!important}#view-home .hero form .hs-fields .loc-box+.loc-box{border-left:1px solid #dbe3ef}#view-home .hero form .hs-fields .input{height:54px;border:0!important;border-radius:12px;background:transparent;box-shadow:none}#view-home .hero form .hs-fields .input:focus{background:#eff6ff}
+#view-home .hero form .btn{width:auto!important;min-height:54px;padding:0 22px;border-radius:13px;white-space:nowrap}
+#view-home .hero .home-chips .chip{border:1px solid rgba(255,255,255,.24)!important;background:rgba(255,255,255,.09)!important;color:#fff!important}#view-home .hero .home-chips .chip:hover{background:rgba(255,255,255,.2)!important}
+#view-home .hero .hero-side{grid-column:2;grid-row:1/5;grid-template-columns:minmax(0,1fr);gap:0;align-self:center;padding:8px 22px;border-radius:26px;background:#fff;color:#0f172a;box-shadow:0 34px 60px -30px rgba(2,6,23,.9)}.hero-side>div{display:flex;align-items:center;gap:14px;padding:15px 0;border-top:1px solid #e8edf5}.hero-side>div:first-child{border-top:0}.hero-side b{display:block;font-size:16.5px;line-height:1.3;color:#0f172a}.hero-side span{display:block;margin-top:2px;font-size:14px;line-height:1.4;color:#475569}
+.hero-side i{flex:0 0 46px;height:46px;display:grid;place-items:center;border-radius:14px;background:#e8efff}.hero-side>div:nth-child(2) i{background:#dcfce7;color:#15803d}.hero-side>div:nth-child(3) i{background:#fee2e2;color:#dc2626}.hero-side>div:nth-child(4) i{color:#1d4ed8}.hero-side i svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.hero-side .hs-g b{font-size:50px;line-height:1;letter-spacing:-2px;color:#14296b}.hero-side .hs-st{display:flex;gap:2px;margin:0 0 3px}.hs-st svg{width:21px;height:21px;fill:#f59e0b}
+#view-home .home-cats{grid-column:1/-1!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:12px!important;margin:18px 0 0!important}#view-home .home-cats .btn{min-height:60px;padding:8px 6px;font-size:14.5px}
+#view-home .trust-strip,#view-home .hub-more>summary{display:none!important}
+/* page rhythm */
+#view-home>.card,#view-home>.hub-strip,#view-home>.course-tiles{margin-bottom:var(--gap)!important}#view-home>.card{padding:32px!important;border-radius:22px}
+#view-home .sec-head{margin:46px 0 20px}#view-home .sec-head h3,#view-home>.card>div:first-child>h3,#view-home .reg-card>h3{font-size:28px!important;letter-spacing:-.3px;line-height:1.25}#view-home .sec-head p{font-size:16px}
+#view-home>.card p:not(.ot),#view-home .hub-in p,#view-home .checklist li,#view-home details.more-box p,.steps-txt{font-size:15px!important;line-height:1.6}#view-home details.more-box>summary{font-size:15px;padding:14px 16px}#view-home .btn{font-size:15px}
+#view-home .hub-pill{padding:18px 20px!important}#view-home .hub-pill .hp-cta{font-size:17px!important}#view-home .hub-more{border:0!important;background:none!important;margin:14px 0 0!important}#view-home .hub-more>div{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:0!important}#view-home .hub-in{padding:0 20px!important;border:0!important}#view-home .hub-in .badge{display:none}#view-home .hub-in h3{margin-top:0}
+/* NEET and IIT-JEE side by side */
+#view-home .prog-tabs{display:none}#view-home .prog-duo{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);margin-bottom:var(--gap)}#view-home .prog-duo .prog-card{display:flex!important;flex-direction:column;margin:0!important;padding:28px!important;border-radius:22px;border-top:5px solid #dc2626}#view-home .prog-duo .prog-card+.prog-card{border-top-color:#1d4ed8}#view-home .prog-card h3{font-size:23px!important}#view-home .prog-card>*{align-self:stretch}#view-home .prog-card>.badge{align-self:flex-start}#view-home .prog-card>.more-box{flex:1}#view-home .prog-card .btn{min-height:52px;font-size:15px}
+.steps-line i{width:58px!important;height:58px!important;font-size:24px!important}.steps-line:before{top:29px!important}.steps-line b{font-size:16px!important}.steps-txt{max-width:760px;margin:14px auto 0!important;text-align:center}
+#view-home .course-tiles{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:18px!important}#view-home .course-tiles .card{display:flex;flex-direction:column;align-items:flex-start;margin:0!important;padding:22px!important;border-radius:20px;transition:transform .15s,box-shadow .15s}#view-home .course-tiles .card:hover{transform:translateY(-3px);box-shadow:0 14px 30px -14px rgba(29,78,216,.35)}#view-home .course-tiles h4{font-size:18px;line-height:1.35}#view-home .course-tiles .card>p{font-size:14.5px!important}#view-home .course-tiles .card>p:last-child{margin-top:auto!important;padding-top:12px}
+/* two cards in a row */
+#view-home .duo{display:grid;gap:var(--gap);margin-bottom:var(--gap);align-items:stretch}#view-home .duo>.card{margin:0!important;padding:30px!important;border-radius:22px}#view-home .duo.d-off{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}#view-home .duo.d-pay{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}#view-home .duo h3{font-size:25px!important;line-height:1.25}#view-home .duo p:not(.ot){font-size:15px!important;line-height:1.6}
+#officeSection .office-tiles{display:block!important;padding:8px 16px!important}#officeSection .office-tiles .ot{font-size:15px!important;padding:10px 0!important}#officeSection .office-btns{grid-template-columns:1fr 1fr!important}#officeSection .office-btns .btn:first-child{grid-column:1/-1}
+#aboutSection .more-box .grid-2{grid-template-columns:1fr!important}#aboutSection .policy-pill{font-size:14.5px}
+.reg-card{display:flex;flex-direction:column;justify-content:center}.reg-card .grid-2{grid-template-columns:1fr!important}.reg-card .btn{min-height:52px;font-size:15px}
+.area-card{text-align:left}.area-card .loc-scroll{justify-content:center;margin-top:16px}.area-card .area-finder-box{padding:20px!important}.area-card .zone-scroll{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))}.area-card .zone-chip{min-width:0;width:100%;white-space:normal}.area-card .area-guides>div{grid-template-columns:repeat(6,minmax(0,1fr))!important}.area-card .area-guides a{font-size:14px!important}
+#homeFaqList{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;align-items:start}#homeFaqList .faq-item{margin:0!important}#homeFaqList .faq-item summary{font-size:15px}#homeFaqList>*:not(.faq-item){grid-column:1/-1}#homeFaqList+*{margin-top:12px}
+/* footer */
+footer{padding:44px var(--side) 32px!important;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:28px 48px;text-align:left!important;border-radius:0!important;margin:0!important;max-width:none!important}footer .fc-brand{align-self:center;margin:0!important;max-width:none!important;padding:0!important;border:0!important;background:none!important;text-align:left!important}footer .fc-brand h3{font-size:24px;margin-bottom:12px!important}footer .fc-brand p{font-size:15px!important;line-height:1.6}footer .fc-contact{grid-column:2;grid-row:1;margin:0!important;max-width:none!important;width:100%}
+footer .foot-groups{grid-column:1/-1;grid-row:2;max-width:none!important;margin:0!important;padding-top:28px;border-top:1px solid rgba(255,255,255,.14);grid-template-columns:2.2fr 1.1fr 1.35fr 1fr 1.05fr 1.2fr!important;gap:26px!important}footer .fgrp{border:0!important;background:none!important;border-radius:0!important}footer .fgrp:first-child{grid-column:auto}footer .fgrp summary{padding:0 0 12px!important;font-size:15px!important}footer .fgrp-links{padding:0!important;gap:10px 18px!important}footer .fgrp-links a{font-size:14px!important;line-height:1.45}footer .fc-copy{grid-column:1/-1;margin:0!important;text-align:center;font-size:13px!important}
+}
+@media(min-width:1000px) and (max-width:1379px){.wd.wd-tel{display:none}.wd-nav button{padding:0 9px}}
+@media(min-width:1000px) and (max-width:1199px){.wd-nav button:nth-child(5),.wd-nav button:nth-child(7){display:none}.wd-nav button{padding:0 8px;font-size:13.5px}#view-home .hero{padding:40px 36px 34px;column-gap:28px;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)!important}#view-home .hero .hero-side{padding:6px 16px}.hero-side>div{gap:11px;padding:12px 0}.hero-side .hs-g b{font-size:42px}.hero-side b{font-size:15.5px}.hero-side span{font-size:13.5px}#view-home .hero form.home-search{grid-template-columns:minmax(0,1fr)}#view-home .hero form .btn{width:100%!important;margin-top:7px}#view-home .home-cats .btn{font-size:13px}#view-home .course-tiles{grid-template-columns:repeat(2,minmax(0,1fr))!important}footer .foot-groups{grid-template-columns:2fr 1fr 1.2fr!important}footer{grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:28px 32px}}
+</style>
+<script id="wide-2412-js">
+(function () {
+  function run() {
+    var H = document.getElementById("view-home"); if (!H || H.__wide) return; H.__wide = 1;
+    var pair = function (cls, a, b) { if (!a || !b || a.nextElementSibling !== b) return; var d = document.createElement("div"); d.className = cls; a.parentNode.insertBefore(d, a); d.appendChild(a); d.appendChild(b); };
+    var c = H.querySelectorAll(".prog-card"); if (c.length === 2) pair("prog-duo", c[0], c[1]);
+    var P = document.getElementById("paymentHub");
+    pair("duo d-off", document.getElementById("officeSection"), document.getElementById("aboutSection")); pair("duo d-pay", H.querySelector(".reg-card"), P);
+    [].forEach.call(document.querySelectorAll("#aboutSection details"), function (d) { if (/Contact/.test(d.querySelector("summary").textContent)) d.classList.add("ab-contact"); });
+    // one thing once: the 3 steps are already on the page, area guides open on a tap
+    setTimeout(function () { [].forEach.call(document.querySelectorAll("#aboutSection details, #view-home .area-guides, #view-home .schools-box"), function (d) { d.removeAttribute("open"); }); }, 0);
+    // phone: the big payment part is one line until it is needed; every pay link opens it
+    if (P) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "pay-fb"; b.setAttribute("aria-expanded", "false");
+      b.innerHTML = '<span class="pb-t"><i>🔒</i><span><b>Pay fees securely online</b><small>Tuition fee or ₹400 teacher registration</small></span></span><span class="pb-m"><span>PhonePe</span><span>GPay</span><span>Paytm</span><span>Cards</span></span><span class="pb-go">Pay now</span>'; P.insertBefore(b, P.firstChild);
+      var set = function (open) { P.classList.toggle("pf", !open); b.setAttribute("aria-expanded", String(open)); b.querySelector(".pb-go").textContent = open ? "Close" : "Pay now"; }; set(false); b.onclick = function () { set(P.classList.contains("pf")); };
+      ["scrollToPay_", "scrollToSection"].forEach(function (n) { var o = window[n]; if (typeof o !== "function") return; window[n] = function (x) { if (n === "scrollToPay_" || x === "paymentHub") set(true); return o.apply(this, arguments); }; });
+      if (/^#(paymenthub|pay)\b/i.test(location.hash) || /[?&#]tab=pay\b/i.test(location.href)) set(true);
+    }
+    // the round arrow shows only while going up, so it does not sit on buttons
+    var y = scrollY, t = document.getElementById("toTopBtn"); if (t) addEventListener("scroll", function () { t.classList.toggle("dn", scrollY >= y); y = scrollY; }, { passive: true });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
+})();
 </script>
 </body>
 </html>
