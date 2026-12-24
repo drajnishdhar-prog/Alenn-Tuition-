@@ -622,6 +622,8 @@ body.crm-open footer{display:none!important}
 #crmQnMenu .qg-sync{display:flex!important;align-items:center;gap:12px;width:100%;min-height:54px;margin:0 0 9px;padding:7px 14px;border:0;border-radius:14px;background:#14296b;color:#fff;font-family:inherit;text-align:left;cursor:pointer}.qg-sync .nv{width:24px;height:24px;flex:none}#crmQnMenu .qg-sync>span{display:block;width:auto;height:auto;background:transparent;border-radius:0;flex:1;min-width:0;font-size:inherit;line-height:1.3;text-align:left}#crmQnMenu .qg-sync:hover,#crmQnMenu .qg-sync:active{background:#1e3a8a}.qg-sync b{display:block;font-size:15px}.qg-sync small{display:block;margin:0!important;font-size:12.5px!important;font-weight:500!important;color:#dbeafe!important}.qg-sync.go .nv{animation:qgspin .9s linear infinite}@keyframes qgspin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.qg-sync.go .nv{animation:none}}
 #crmQnMenu .qg{margin:0;border-top:1px solid #e8edf5}#crmQnMenu section.qg>button.qg-h.qg-h:not([style*="display: none"]):not([style*="display:none"]){display:flex!important;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;width:100%;min-height:50px;padding:5px 26px 5px 6px;border:0;border-radius:0;background:transparent;text-align:left;position:relative}#crmQnMenu section button.qg-h::before{display:none}#crmQnMenu .qg:not(:has(>div>button:not([style*="display: none"]):not([style*="display:none"]))){display:none}.qg-h i{font-style:normal;font-size:20px;width:26px;text-align:center}.qg-h b{display:block;font-size:14px;color:#0f172a}.qg-h small{display:block;font-size:12px;font-weight:500;color:#64748b}
 .qg-h::after{content:"";position:absolute;right:10px;top:50%;width:7px;height:7px;margin-top:-6px;border:solid #64748b;border-width:0 2px 2px 0;transform:rotate(45deg)}.qg.open .qg-h::after{margin-top:-1px;transform:rotate(225deg)}#crmQnMenu .qg>div{display:none}#crmQnMenu .qg.open>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0 0 10px}#crmQnMenu .qg-top>div{gap:7px;grid-template-columns:repeat(auto-fit,minmax(70px,1fr))}#crmQnMenu .qg-top button{background:#eff6ff;border-color:#bfdbfe}#crmQnMenu .qm-out{margin-top:4px;min-height:42px}
+.tmx{padding:11px 0;border-bottom:1px solid #e2e8f0}.tmx-t{display:flex;align-items:flex-start;gap:11px}.tmx-t b{display:block;font-size:14.5px;color:#0f172a}.tmx-t small{font-size:12.5px;line-height:1.45;color:#475569;word-break:break-word}.tmx-b{display:flex;flex-wrap:wrap;gap:8px;margin:9px 0 0}.tmx-b .btn-sm{min-height:40px}.tmx.off .tmx-t{opacity:.75}#teamCard>.exp-save{margin-top:12px}#teamCard .tm-fix{margin-top:8px}#teamCard .how{margin:8px 0 0}#teamCard .pol-avatar{flex:0 0 36px;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#e0e7ff;color:#1e3a8a;font-weight:800;font-size:15px}
+.tmx-f{display:block;margin-top:12px;font-size:13.5px;font-weight:700;color:#334155}.tmx-f .input{margin-top:5px;width:100%;box-sizing:border-box;min-height:48px}.tmx-u{margin:8px 0 0 18px;font-size:13.5px;line-height:1.6;color:#334155}.tmx-pre{white-space:pre-wrap;word-break:break-word;margin:10px 0;padding:12px;border-radius:12px;background:#f1f5f9;color:#0f172a;font-family:inherit;font-size:13px;line-height:1.55}
 .qm-ver{margin:10px 0 0;text-align:center;font-size:12px;color:#64748b}
 .pbk-p{padding:10px 0;border-bottom:1px solid #e2e8f0}.pbk-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 10px;font-size:14.5px}.pbk-h .due{font-weight:700;color:#b45309;font-size:14px}.pbk-h .ok{font-weight:700;color:#166534;font-size:13.5px}.pbk-bar{height:8px;margin:8px 0 6px;border-radius:9px;background:#fde68a;overflow:hidden}.pbk-bar i{display:block;height:100%;background:#16a34a}.pbk-n{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;font-size:13px;color:#475569}.pbk-n b{color:#0f172a}.pbk-p .exp-save{margin-top:10px}
 .pbk-f{display:flex;justify-content:space-between;padding:10px 0 2px;font-size:14px;color:#334155}.pbk-f b{font-size:15.5px;color:#0f172a}.pbk-f .dn{color:#b91c1c}.pbk-l{margin-top:10px;font-size:13px;color:#334155}.pbk-l div{display:flex;justify-content:space-between;padding:4px 0}.how ol{margin:0 0 6px 18px;padding:0}.how ol li{margin-bottom:5px}
@@ -1016,7 +1018,7 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
             <button type="button" class="qg-sync" id="crmQnSync" title="Sync Sheet" onclick="crmQnSync_()"><svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.500 12a7.500 7.500 0 1 1-2.200-5.300M19.500 4v4h-4"/></svg><span><b>Sync sheet</b><small id="crmQnSyncT" aria-live="polite">Bring the latest data from the sheet</small></span></button>
 <section class="qg-top"><div><button type="button" id="crmQnOut" style="display:none;" data-i="📤" title="Send leads to teachers and see answers" onclick="crmQnMoreClose_();crmOutBoard_()">Teacher messages</button><button type="button" id="crmQnPay" style="display:none;" data-i="🔗" title="Payments to join or cancel" onclick="crmQnMoreClose_();crmPayLink_()">Payments to join<b id="crmQnPayN" class="crm-qn-n" style="display:none;">0</b></button><button type="button" data-t="alerts" data-i="🔔" title="New updates" onclick="crmQnMoreClose_();crmGoAlerts_()">Alerts<b id="crmQnavAlertN" class="crm-qn-n" style="display:none;">0</b></button><button type="button" data-t="commissions" data-i="💰" title="50% Commission Reminders" onclick="crmQnMoreClose_();crmGo_('commissions')">50% fee reminders</button></div></section>
 <section class="qg" data-g="t"><button type="button" class="qg-h" data-noguard aria-expanded="false" onclick="crmQnGroup_(this)"><i>🎓</i><span><b>Tutors</b><small>Trusted, 365-day renewals, Flagged</small></span></button><div><button type="button" data-t="trusted" data-i="⭐" title="Trusted Tutors" onclick="crmQnMoreClose_();crmGo_('trusted')">Trusted tutors</button><button type="button" data-t="renewals" data-i="⏰" title="365d Renewal Alerts" onclick="crmQnMoreClose_();crmGo_('renewals')">365-day renewals</button><button type="button" data-t="flagged" data-i="🚩" title="Leads and tutors kept aside" onclick="crmQnMoreClose_();crmGo_('flagged')">Flagged</button></div></section><section class="qg" data-g="d"><button type="button" class="qg-h" data-noguard aria-expanded="false" onclick="crmQnGroup_(this)"><i>⚙️</i><span><b>Director</b><small>Settings, unlock a login, nearby areas</small></span></button><div><button type="button" data-t="settings" id="crmQnSettings" style="display:none;" data-i="⚙️" title="Director Settings: money settings, form links, passwords, activity log" onclick="crmQnMoreClose_();crmGo_('settings')">Director settings</button><button type="button" id="crmQnUnlock" style="display:none;" data-i="🔓" title="Unlock a coordinator's login" onclick="crmQnMoreClose_();crmUnlockLogins_()">Unlock a login</button><button type="button" data-t="areas" id="crmQnAreas" style="display:none;" data-i="📍" title="Nearby areas for tutor matching" onclick="crmQnMoreClose_();crmAreaEdit_()">Nearby areas</button></div></section><section class="qg" data-g="f"><button type="button" class="qg-h" data-noguard aria-expanded="false" onclick="crmQnGroup_(this)"><i>🗂️</i><span><b>Sheet and files</b><small>Gmail docs, duplicates, Export CSV</small></span></button><div><button type="button" id="btnScanDocs" data-i="📧" title="Scan Gmail Docs" onclick="crmQnMoreClose_();scanVerificationDocsNow()">Scan Gmail docs</button><button type="button" id="btnCheckDuplicates" data-i="🔍" title="Check Duplicates" onclick="crmQnMoreClose_();checkCrmDuplicates()">Check duplicates</button><button type="button" id="btnExportCsv" data-i="⬇️" title="Export CSV" onclick="crmQnMoreClose_();exportCsv()">Export CSV</button></div></section><section class="qg" data-g="h"><button type="button" class="qg-h" data-noguard aria-expanded="false" onclick="crmQnGroup_(this)"><i>❓</i><span><b>Rules and help</b><small>Policies, How it works, Website</small></span></button><div><button type="button" data-t="policies" data-i="📜" title="Rules and your answer" onclick="crmQnMoreClose_();crmGoPolicies_()">Policies</button><button type="button" data-t="howto" data-i="❓" title="Simple steps" onclick="crmQnMoreClose_();crmHowTo_()">How it works</button><button type="button" data-i="🌐" title="Back to Website" onclick="crmQnMoreClose_();navigateTo('home')">Website</button></div></section><button type="button" class="qm-out" onclick="crmQnMoreClose_();logoutCrm()">Logout</button>
-            <p class="qm-ver">CRM version: 23 Dec 2026, 11 PM</p>
+            <p class="qm-ver">CRM version: 24 Dec 2026</p>
           </div>
         </div>
       </nav>
@@ -1356,6 +1358,7 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
           </div>
           <button class="btn btn-primary" onclick="saveBackendConfig()">💾 Save Backend Settings</button>
         </div>
+        <div class="card" id="teamCard"></div>
         <div class="card">
           <h3 style="margin-bottom:8px;">🔐 Manage Staff Login Passwords</h3>
           <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">Change login passwords for any coordinator or Director account.</p>
@@ -2108,6 +2111,16 @@ document.addEventListener("click",function(e){var sm=e.target.closest&&e.target.
 </div>
 <script>
 const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw7WY8EktIWrZ4Hsb0EutM7wx_f4JCFqHIO0dETa3yAoA3oi3Ec6wSxOOXJK6aNnMLA0A/exec";
+/* 23 Dec 2026: coordinators added in Director settings. TEAM_ comes from the server with every sync; until somebody is added it changes nothing.
+   {id, name, active, partner}: partner = Amar / Rishikesh / Vaibhav. A person who left stays in old records but is not offered for new work. */
+var TEAM_ = []; try { TEAM_ = JSON.parse(localStorage.getItem("alennTeam") || "[]") || []; } catch (e) { TEAM_ = []; }
+if (!Array.isArray(TEAM_)) TEAM_ = [];
+function teamX_(all) { return TEAM_.filter(function (x) { return !x.partner && (all || x.active); }).map(function (x) { return x.name; }); }
+function teamLeft_() { return TEAM_.filter(function (x) { return !x.active; }).map(function (x) { return x.name; }); }
+function teamList_(base, all) { var gone = teamLeft_(); return (all ? base : base.filter(function (n) { return gone.indexOf(n) === -1; })).concat(teamX_(all)); }
+function teamA_(all) { return teamList_(["Rahul Sir", "Amar Srivastava", "Rishikesh Pandey", "Vaibhav Mishra"], all); }
+function teamB_(all) { return teamList_(["Rahul Sir", "Vaibhav Mishra", "Amar Srivastava", "Rishikesh Pandey"], all); }
+function teamRe_(tag) { return new RegExp(tag + ":(" + Object.keys(LEAD_REF_CODES).join("|") + ")\\b", "i"); }
 const DEFAULT_STAFF = {
 rahul: { id: "rahul", name: "Rahul Sir", role: "director", pass: "" },
 vaibhav: { id: "vaibhav", name: "Vaibhav Mishra", role: "staff", pass: "" },
@@ -3315,6 +3328,7 @@ const res = await fetch(getScriptUrl() + "?action=getAll" + roleQs + authQs());
 const json = await res.json();
 if (json && json.status === "auth_required") { handleStaffSessionExpired(); return; }
 if (json && Array.isArray(json.tutors)) {
+if (Array.isArray(json.team)) teamSet_(json.team);
 if (json.staffPhones && typeof syncStaffPhonesFromBackend === "function") syncStaffPhonesFromBackend(json.staffPhones);
 if (json.paymentConfig && typeof syncPaymentConfigFromBackend === "function") syncPaymentConfigFromBackend(json.paymentConfig);
 if (json.docBridgeUrl) sessionStorage.setItem("alenn_doc_bridge_url", String(json.docBridgeUrl).trim());
@@ -3429,6 +3443,7 @@ statusEl.textContent = "⚠ Offline/Cached mode (" + crmData.tutors.length + " T
    CRM server (getStaffPolicies) only for a logged-in staff session. */
 let staffPolicyCache = null;
 const LEAD_REF_CODES = { rahul: "Rahul Sir", amar: "Amar Srivastava", rishikesh: "Rishikesh Pandey", vaibhav: "Vaibhav Mishra" };
+TEAM_.forEach(x => { if (!x.partner) LEAD_REF_CODES[x.id] = x.name; });
 (function captureStaffRef_() {
 try {
 const ref = new URLSearchParams(window.location.search).get("ref");
@@ -3455,7 +3470,7 @@ return { text: text, code: code };
 }
 function effectiveLeadBy(l) {
 if (l && l.leadBy) return l.leadBy;
-const m = String((l && l.source) || "").match(/ref:(rahul|amar|rishikesh|vaibhav)\b/i);
+const m = String((l && l.source) || "").match(teamRe_("ref"));
 return m ? LEAD_REF_CODES[m[1].toLowerCase()] : "";
 }
 // 16 Dec 2026: read-only line under "Lead Source" showing what the parent's own form said. Shows only; saves nothing.
@@ -3468,8 +3483,8 @@ const nm = c => LEAD_REF_CODES[String(c || "").toLowerCase()] || "";
 const page = src.split(" | ")[0].trim();
 const hm = src.match(/heard:\s*([^|]*)/i); const heard = hm ? hm[1].trim() : "";
 const nt = src.match(/note:\s*([^|]*)/i); const note = nt ? nt[1].trim() : "";
-const rf = src.match(/ref:(rahul|amar|rishikesh|vaibhav)\b/i); const ref = rf ? nm(rf[1]) : "";
-const lk = src.match(/link:(rahul|amar|rishikesh|vaibhav)\b/i); const link = lk ? nm(lk[1]) : "";
+const rf = src.match(teamRe_("ref")); const ref = rf ? nm(rf[1]) : "";
+const lk = src.match(teamRe_("link")); const link = lk ? nm(lk[1]) : "";
 const rows = [];
 rows.push("📝 <b>Parent's form:</b> " + esc(page || "Website"));
 rows.push("How they heard: " + (heard ? "<b>" + esc(heard) + "</b>" : "<i>not answered</i>") + (note ? " · Note: " + esc(note) : ""));
@@ -3748,7 +3763,7 @@ const ledgerList = lines => (lines || []).length ? `<div style="overflow-x:auto;
 const monthLabel = (() => { try { const [y, m] = String(r.month).split("-"); return new Date(+y, +m - 1, 1).toLocaleString("en-IN", { month: "long", year: "numeric" }); } catch (e) { return r.month; } })();
 const myRegs = r.myRegs || [];
 const myRegHtml = (!r.isDirector && myRegs.length) ? `<details style="margin-top:6px;" open><summary style="font-size:13px;font-weight:700;cursor:pointer;">🧾 My ₹400 registrations (${myRegs.length})</summary><div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px;"><thead><tr style="text-align:left;"><th style="padding:5px;">Tutor</th><th style="padding:5px;">Date</th><th style="padding:5px;">Type</th><th style="padding:5px;">Status</th><th style="padding:5px;text-align:right;">My share</th></tr></thead><tbody>${myRegs.map(x => `<tr><td style="padding:5px;">${esc(x.tutorName || "-")}</td><td style="padding:5px;">${esc(x.date)}</td><td style="padding:5px;">${x.renewal ? "Renewal" : "Registration"}${x.kind === "Manual" ? " (cash/UPI)" : ""}</td><td style="padding:5px;font-size:11.5px;">${esc(x.state || "")}</td><td style="padding:5px;text-align:right;">${x.claimable ? `<button type="button" class="btn btn-outline btn-sm" onclick="policyClaimReg('${esc(x.paymentId)}')">I completed this</button>` : policyRupees_(x.myShare)}</td></tr>${x.calc ? `<tr><td colspan="5" style="padding:0 5px 6px;font-size:11px;color:#475569;">🧮 ${esc(x.calc)}</td></tr>` : ""}`).join("")}</tbody></table></div><p style="font-size:11.5px;color:var(--muted);">Your share counts when the tutor's form names you, or the Director confirms it. "I completed this" can be pressed only once; if it does not match the tutor's form, the Director decides.</p></details>` : "";
-const staffOpts = sel => ["", "Rahul Sir", "Amar Srivastava", "Rishikesh Pandey", "Vaibhav Mishra"].map(n => `<option value="${esc(n)}"${n === sel ? " selected" : ""}>${n ? esc(n) : "Not set"}</option>`).join("");
+const staffOpts = sel => [""].concat(teamA_(), sel && teamA_().indexOf(sel) === -1 ? [sel] : []).map(n => `<option value="${esc(n)}"${n === sel ? " selected" : ""}>${n ? esc(n) : "Not set"}</option>`).join("");
 let perfHtml = "";
 let staffTopHtml = "";
 if (me2 && !r.isDirector) {
@@ -3836,7 +3851,7 @@ const polSignedRs0_ = n => Number(n) < 0 ? "−" + policyRupees_(-n) : policyRup
 const fundSign = (n, plus, minus) => `<b class="${n < 0 ? "fund-neg" : "fund-pos"}">${n < 0 ? "−" + policyRupees_(-n) : "+" + policyRupees_(n)}</b> <span class="fund-tag ${n < 0 ? "neg" : "pos"}">${n < 0 ? minus : plus}</span>`;
 let polPane = ""; try { polPane = sessionStorage.getItem("alennMoneyPane") || ""; } catch (e) {}
 try { if (sessionStorage.getItem("alennPolicyTab") === "entries") { polPane = "ent"; sessionStorage.setItem("alennPolicyTab", "money"); sessionStorage.setItem("alennMoneyPane", "ent"); } } catch (e) {}
-if ((r.isDirector ? ["sum", "fund", "team", "month", "ent"] : ["earn", "board", "bur", "month", "ent"]).indexOf(polPane) === -1) polPane = r.isDirector ? "sum" : "earn";
+if ((r.isDirector ? ["sum", "fund", "team", "month", "ent"] : r.staffOnly ? ["earn", "ent"] : ["earn", "board", "bur", "month", "ent"]).indexOf(polPane) === -1) polPane = r.isDirector ? "sum" : "earn";
 const mh = secs => policyPaneShows_(secs, polPane) ? "" : " hidden";
 const summaryHtml = sm ? `<div class="card" style="border:1.5px solid #93c5fd;background:#eff6ff;">
 <h3 style="font-size:15px;color:#1e40af;">📊 Bureau fund — ${esc(monthLabel)}</h3>
@@ -3937,10 +3952,10 @@ ${policyFld_("mrDate", "Date paid", `<input id="mrDate" class="input" type="date
 ${policyFld_("mrHow", "Paid by", `<select id="mrHow" class="input"><option>Cash</option><option>UPI to bureau number</option><option>Bank transfer</option><option>Other</option></select>`)}
 ${policyFld_("mrType", "Type", `<select id="mrType" class="input"><option value="">Registration</option><option value="1">Renewal</option></select>`)}
 ${policyFld_("mrAmount", "Amount (₹)", `<input id="mrAmount" class="input" inputmode="numeric" value="400" placeholder="Amount (₹)">`, { req: 1, hint: "Usually ₹400." })}
-${r.isDirector ? policyFld_("mrCol", "Who took the money?", `<select id="mrCol" class="input"><option value=""></option>${["Rahul Sir", "Amar Srivastava", "Rishikesh Pandey", "Vaibhav Mishra"].map(n => `<option>${esc(n)}</option>`).join("")}</select>`, { full: 1 }) : ""}
+${r.isDirector ? policyFld_("mrCol", "Who took the money?", `<select id="mrCol" class="input"><option value=""></option>${teamA_().map(n => `<option>${esc(n)}</option>`).join("")}</select>`, { full: 1 }) : ""}
 ${r.isDirector ? policyFld_("mrBy", "Completed by", `<select id="mrBy" class="input">${staffOpts("Rahul Sir")}</select>`) : ""}
 ${policyFld_("mrHeard", "How did the tutor hear about us? (optional)", `<select id="mrHeard" class="input" onchange="heardFromToggle_('mr')"><option value="">Choose (optional)</option><option value="staff">Spoke with someone from our team</option><option value="tutor">A tutor referred</option><option value="parent">A parent referred</option><option value="friend">A friend told</option><option value="google">Google / website</option><option value="social">WhatsApp / Facebook / Instagram</option><option value="poster">Poster / pamphlet</option><option value="other">Other</option></select>
-<select id="mrHeardStaff" class="input" style="display:none;margin-top:6px;"><option value="">Who?</option><option value="rahul">Rahul Sir</option><option value="amar">Amar</option><option value="vaibhav">Vaibhav</option><option value="rishikesh">Rishikesh</option></select>
+<select id="mrHeardStaff" class="input" style="display:none;margin-top:6px;"><option value="">Who?</option><option value="rahul">Rahul Sir</option><option value="amar">Amar</option><option value="vaibhav">Vaibhav</option><option value="rishikesh">Rishikesh</option>${TEAM_.filter(x => !x.partner && x.active).map(x => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join("")}</select>
 <input id="mrHeardName" class="input" maxlength="120" placeholder="Or write it in your own words (optional)" style="margin-top:6px;">`, { full: 1 })}
 ${policyFld_("mrNote", "Note", `<input id="mrNote" class="input" maxlength="200" placeholder="Note (optional), for example receipt number">`, { full: 1, hint: "Optional." })}
 </div>
@@ -4047,7 +4062,7 @@ ${policyFld_("cashPayer", "Who paid?", `<select id="cashPayer" class="input" onc
 ${policyFld_("cashAmount", "Amount (₹)", `<input id="cashAmount" class="input" inputmode="decimal" placeholder="Amount (₹)">`, { req: 1, hint: "The amount you received." })}
 ${policyFld_("cashDate", "Date paid", `<input id="cashDate" class="input" type="date" value="${todayIso}" max="${todayIso}">`, { req: 1 })}
 ${policyFld_("cashHow", "Paid by", `<select id="cashHow" class="input"><option>Cash</option><option>UPI direct</option></select>`)}
-${policyFld_("cashBy", "Collected by", `<select id="cashBy" class="input">${["Rahul Sir", "Amar Srivastava", "Rishikesh Pandey", "Vaibhav Mishra"].map(n => `<option value="${esc(n)}">Collected by ${esc(n)}</option>`).join("")}</select>`)}
+${policyFld_("cashBy", "Collected by", `<select id="cashBy" class="input">${teamA_().map(n => `<option value="${esc(n)}">Collected by ${esc(n)}</option>`).join("")}</select>`)}
 ${policyFld_("cashNote", "Note", `<input id="cashNote" class="input" maxlength="200" placeholder="Note (optional)">`, { full: 1, hint: "Optional." })}
 </div>
 <div id="cashParentBox" class="exp-form" style="margin-top:8px;">${policyFld_("cashLead", "Lead ID", `<input id="cashLead" class="input" maxlength="40" placeholder="Lead ID (for example LD-1234)">`, { req: 1, full: 1, hint: "From the lead's card in the CRM." })}</div>
@@ -4056,7 +4071,7 @@ ${policyFld_("cashTutorName", "Tutor's name", `<input id="cashTutorName" class="
 ${policyFld_("cashTutorPhone", "Tutor's phone", `<input id="cashTutorPhone" class="input" inputmode="numeric" maxlength="10" placeholder="Tutor's 10-digit phone">`, { req: 1, hint: "10 digits." })}
 ${policyFld_("cashTutorId", "Tutor ID", `<input id="cashTutorId" class="input" maxlength="40" placeholder="Tutor ID (if known)">`, { hint: "If known." })}
 ${policyFld_("cashTutorType", "Type", `<select id="cashTutorType" class="input"><option value="">Registration</option><option value="1">Renewal</option></select>`)}
-${policyFld_("cashTutorBy", "Completed by", `<select id="cashTutorBy" class="input">${["Rahul Sir", "Amar Srivastava", "Rishikesh Pandey", "Vaibhav Mishra"].map(n => `<option value="${esc(n)}">Completed by ${esc(n)}</option>`).join("")}</select>`, { full: 1 })}
+${policyFld_("cashTutorBy", "Completed by", `<select id="cashTutorBy" class="input">${teamA_().map(n => `<option value="${esc(n)}">Completed by ${esc(n)}</option>`).join("")}</select>`, { full: 1 })}
 </div>
 <p class="pol-reqnote"><span class="pol-req">*</span> Required. You will see everything once more before it is saved.</p>
 <button type="button" class="btn btn-green exp-save" onclick="policyRecordCash()">Save payment</button>
@@ -4072,7 +4087,7 @@ const splitsHtml = r.isDirector ? `<div class="card">
 <div class="exp-form">
 ${policyFld_("splLead", "Lead ID", `<input id="splLead" class="input" maxlength="40" placeholder="Lead ID">`, { req: 1 })}
 ${policyFld_("splType", "Type of split", `<select id="splType" class="input">${splitTypes.map(t => `<option>${esc(t)}</option>`).join("")}</select>`, { req: 1, })}
-${policyFld_("splHelper", "Helper / teacher", `<select id="splHelper" class="input"><option value="">Helper / teacher (if needed)</option>${["Rahul Sir", "Amar Srivastava", "Rishikesh Pandey", "Vaibhav Mishra"].map(n => `<option>${esc(n)}</option>`).join("")}</select>`, { })}
+${policyFld_("splHelper", "Helper / teacher", `<select id="splHelper" class="input"><option value="">Helper / teacher (if needed)</option>${teamA_().map(n => `<option>${esc(n)}</option>`).join("")}</select>`, { })}
 ${policyFld_("splRate", "Rate %", `<input id="splRate" class="input" inputmode="decimal" placeholder="e.g. 30">`, { hint: "For example 30." })}
 ${policyFld_("splReason", "Reason", `<input id="splReason" class="input" maxlength="300" placeholder="Reason (everyone sees it in the working line)">`, { req: 1, full: 1, hint: "Everyone sees it in the working line." })}
 </div>
@@ -4082,11 +4097,11 @@ ${policyFld_("splReason", "Reason", `<input id="splReason" class="input" maxleng
 ${ls.length ? `<div class="xp-l">Special splits set so far</div><div class="pol-rglist thin">${ls.slice().reverse().map(x => `<div class="pol-rg" data-spl="${esc(x.leadId)}"><b>${esc(polLeadNm_(x.leadId) || x.leadId)}</b><div class="pol-rg-meta">${esc(x.type)}${x.helper ? " · " + esc(x.helper) : ""}${x.rate ? " · " + esc(x.rate) + "%" : ""}</div><div class="pol-rg-meta">${esc(x.reason || "")}</div><div class="pol-rg-meta">${esc(x.leadId)} · ${esc(x.by || "")} ${esc(x.at || "")}</div></div>`).join("")}</div>` : ""}
 </div><div data-el="adj"><details id="entAdj"><summary style="font-size:13.5px;font-weight:700;cursor:pointer;color:#1e40af;">➕ Add a plus / minus adjustment (Rules 4, 5, 15)</summary>
 <div class="exp-form">
-${policyFld_("adjStaff", "Staff member", `<select id="adjStaff" class="input"><option value="">Staff member</option>${["Rahul Sir", "Amar Srivastava", "Rishikesh Pandey", "Vaibhav Mishra"].map(n => `<option>${esc(n)}</option>`).join("")}</select>`, { req: 1 })}
+${policyFld_("adjStaff", "Staff member", `<select id="adjStaff" class="input"><option value="">Staff member</option>${teamA_(true).map(n => `<option>${esc(n)}</option>`).join("")}</select>`, { req: 1 })}
 ${policyFld_("adjAmount", "Amount (₹)", `<input id="adjAmount" class="input" inputmode="decimal" placeholder="Amount (₹), minus to take away, e.g. -170">`, { req: 1, hint: "Put a minus to take away, e.g. -170." })}
 ${policyFld_("adjRule", "Under which rule?", `<select id="adjRule" class="input"><option value="">No rule</option>${(r.rules || []).slice().sort((a, b) => (/^(4|5|15)$/.test(b.no) - /^(4|5|15)$/.test(a.no)) || a.no - b.no).map(x => `<option value="${esc(x.no)}">Rule ${esc(x.no)}: ${esc(String(x.section || "").replace(/^\d+[.)]\s*/, "").slice(0, 50))}</option>`).join("")}</select>`)}
 ${policyFld_("adjRelated", "Lead / tutor", `<input id="adjRelated" class="input" maxlength="80" placeholder="Lead / tutor (optional)">`, { hint: "Optional." })}
-${policyFld_("adjGiveTo", "Give the opposite amount to", `<select id="adjGiveTo" class="input"><option value="">Also give the opposite amount to (optional)</option>${["Rahul Sir", "Amar Srivastava", "Rishikesh Pandey", "Vaibhav Mishra"].map(n => `<option>${esc(n)}</option>`).join("")}</select>`, { full: 1, hint: "Optional." })}
+${policyFld_("adjGiveTo", "Give the opposite amount to", `<select id="adjGiveTo" class="input"><option value="">Also give the opposite amount to (optional)</option>${teamA_(true).map(n => `<option>${esc(n)}</option>`).join("")}</select>`, { full: 1, hint: "Optional." })}
 ${policyFld_("adjReason", "Reason", `<input id="adjReason" class="input" maxlength="300" placeholder="Reason (the person sees it in their ledger)">`, { req: 1, full: 1, hint: "The person sees it in their ledger." })}
 </div>
 <button type="button" class="btn btn-primary exp-save" onclick="policyAddAdjustment()">Save adjustment</button>
@@ -4099,7 +4114,7 @@ const inForceHtml = inForce
 ? `<div style="margin:0 0 10px;padding:8px;border-radius:8px;background:#ecfdf5;font-size:12.5px;">✅ <b>Version in force:</b> round ${esc(inForce.version)}, agreed by all four (last answer ${esc(inForce.date || "-")}).${inForce.isOpenRound ? " This is the version shown below." : ` The rules below are a newer round that not everyone has agreed to yet.${(inForce.rules || []).length ? `<details style="margin-top:4px;"><summary style="cursor:pointer;color:#065f46;">Read the version in force</summary><ul style="margin:4px 0 0 18px;">${inForce.rules.map(x => `<li style="white-space:pre-line;"><b>${esc(x.section)}</b>: ${esc(x.rule)}</li>`).join("")}</ul></details>` : ""}`}</div>`
 : `<div style="margin:0 0 10px;padding:8px;border-radius:8px;background:#fffbeb;font-size:12.5px;">⏳ No version has been agreed by all four yet. Until everyone agrees, rules marked “Under discussion” are not final.</div>`;
 const codeOf = name => Object.keys(LEAD_REF_CODES).find(k => LEAD_REF_CODES[k] === name);
-const linkNames = r.isDirector ? Object.values(LEAD_REF_CODES) : [r.viewer];
+const linkNames = r.isDirector ? Object.values(LEAD_REF_CODES).filter(n => teamLeft_().indexOf(n) === -1) : [r.viewer];
 const myCode = codeOf(r.viewer);
 const linksHtml = linkNames.map(n => {
 const code = codeOf(n);
@@ -4161,7 +4176,8 @@ const polEntries = `${entryPickHtml}<div class="ent-h" hidden></div>${entP_("cas
 const polTabs = [
 { k: "rules", t: "📜 Rules & Consent", d: !answered && r.roundOpen },
 { k: "money", t: r.isDirector ? "💰 Money & Fund" : "💰 My Money" }
-];
+].filter(x => !r.staffOnly || x.k === "money");
+teamStaffOnly_(!!r.staffOnly);
 let polTab = window.policyTab_ || ""; try { polTab = sessionStorage.getItem("alennPolicyTab") || polTab; } catch (e) {}
 if (!polTabs.some(x => x.k === polTab)) polTab = (!answered && r.roundOpen) ? "rules" : "money";
 const polSec = k => `class="pol-sec" data-sec="${k}"${k === polTab ? "" : " hidden"}`;
@@ -4180,14 +4196,14 @@ ${r.isDirector ? `<div class="pol-msub" role="tablist">${[["sum", "📊 Summary"
 <div data-msec="sum"${mh("sum")}>${heardHtml}</div>
 <div data-msec="team"${mh("team")}>${teamHtml}${payHtml}</div>
 <div data-msec="month"${mh("month")}>${monthHtml}</div>
-<div data-msec="ent"${mh("ent")}>${polEntries}</div>` : `<div class="pol-msub" role="tablist">${[["earn", "💰 My earnings"], ["board", "🏅 Leaderboard"], ["bur", "📊 Bureau fund"], ["month", "🗓️ Monthly"], ...(polEntries ? [["ent", "🧾 Entries"]] : [])].map(x => `<button type="button" class="pol-msub-b${x[0] === polPane ? " on" : ""}" data-pane="${x[0]}" onclick="policyMoneyPane_('${x[0]}')">${x[1]}</button>`).join("")}</div>
+<div data-msec="ent"${mh("ent")}>${polEntries}</div>` : `<div class="pol-msub" role="tablist">${[["earn", "💰 My earnings"], ["board", "🏅 Leaderboard"], ["bur", "📊 Bureau fund"], ["month", "🗓️ Monthly"], ...(polEntries ? [["ent", "🧾 Entries"]] : [])].filter(x => !r.staffOnly || x[0] === "earn" || x[0] === "ent").map(x => `<button type="button" class="pol-msub-b${x[0] === polPane ? " on" : ""}" data-pane="${x[0]}" onclick="policyMoneyPane_('${x[0]}')">${x[1]}</button>`).join("")}</div>
 <div data-msec="earn"${mh("earn")}>${staffTopHtml}${perfHtml}</div>
-<div data-msec="board"${mh("board")}>${boardHtml}</div>
+${r.staffOnly ? "" : `<div data-msec="board"${mh("board")}>${boardHtml}</div>
 <div data-msec="bur"${mh("bur")}>${teamHtml}${payHtml}${summaryHtml}</div>
-<div data-msec="month"${mh("month")}>${monthHtml}</div>
+<div data-msec="month"${mh("month")}>${monthHtml}</div>`}
 <div data-msec="ent"${mh("ent")}>${polEntries}</div>`}
 </div>
-<div ${polSec("rules")}>
+${r.staffOnly ? "" : `<div ${polSec("rules")}>
 <div class="card">
 <h3 style="font-size:16px;">📜 Policies for Staff — Income Distribution &amp; Rules</h3>
 <p style="font-size:12px;color:var(--muted);margin:2px 0 10px;">Agreement round <b>${esc(r.version)}</b> (started ${esc(r.versionSince || "-")}). Only logged-in staff can see this page.</p>
@@ -4208,7 +4224,7 @@ ${policyTotalsLine(r.voteTotals)}
 <h3 style="font-size:15px;">💡 Suggestions from the team (anonymous)</h3>
 ${sugHtml}
 </div>
-</div>`;
+</div>`}`;
 // 23 Dec 2026: Policies holds only the rules and the answers. The Director's settings and all staff form links are in Director Settings; the two lead lists are on Today.
 const setBox = document.getElementById("polSetBox");
 if (setBox) setBox.innerHTML = r.isDirector ? `${testBanner}${settingsHtml}
@@ -4225,7 +4241,7 @@ if (wEnd) wEnd.innerHTML = stalledHtml + (run_ ? "" : fcHtml);
 function policyMarkPaidForm_(todayIso) {
 return `<details style="margin-top:8px;"><summary style="font-size:13.5px;font-weight:700;cursor:pointer;">✅ Mark a payment as paid</summary>
 <div class="grid-2" style="margin-top:6px;">
-<select id="payStaff" class="input"><option value="">Choose coordinator</option><option>Amar Srivastava</option><option>Rishikesh Pandey</option><option>Vaibhav Mishra</option></select>
+<select id="payStaff" class="input"><option value="">Choose coordinator</option>${teamA_(true).slice(1).map(n => `<option>${esc(n)}</option>`).join("")}</select>
 <input id="payAmount" class="input" inputmode="decimal" placeholder="Amount paid (₹)">
 <input id="payRef" class="input" maxlength="60" placeholder="UPI transaction ID / reference">
 <input id="payDate" class="input" type="date" value="${todayIso}">
@@ -4451,7 +4467,7 @@ function crmExpense_(id, draft) {
   const st = Object.assign({ mode: "exp", item: old ? old.item : "", amount: old ? String(old.amount) : "", date: old ? old.date : today, k: old ? expKind_(old) : "", person: old && expKind_(old) === "co" ? old.person : "", note: old ? old.note || "" : "", bill: null, sure: false }, draft || {});
   const items = ["Mobile recharges", "Website hosting", "Domain", "Tools / subscriptions", "Printing / posters", "Travel"]; (sm.expenses || []).forEach(x => { if (!x.payback && x.item && items.indexOf(x.item) < 0 && items.length < 10) items.push(x.item); });
   const mon = today.slice(0, 7), same = old ? [] : (() => { const seen = {}, now = {}; (sm.expenses || []).forEach(x => { if (x.month === mon && !x.payback) now[x.item + "|" + x.amount] = 1; }); return (sm.expenses || []).filter(x => x.month === sm.prevMonth && !x.payback && !now[x.item + "|" + x.amount] && !seen[x.item + "|" + x.amount] && (seen[x.item + "|" + x.amount] = 1)).slice(0, 8); })();
-  const CO = ["Amar Srivastava", "Rishikesh Pandey", "Vaibhav Mishra"], owedTo = (base.contributors || []).filter(c => Number(c.remaining || 0) > 0);
+  const CO = teamA_().slice(1).concat(old && old.person && expKind_(old) === "co" && teamA_().indexOf(old.person) === -1 ? [old.person] : []), owedTo = (base.contributors || []).filter(c => Number(c.remaining || 0) > 0);
   const sh = crmSheet_(old ? "Change expense" : "Add expense", `<div class="xp">
 ${old ? "" : `<div class="xp-seg"><button type="button" data-mode="exp">New expense</button><button type="button" data-mode="back">Pay somebody back</button></div>`}
 ${same.length ? `<div data-m="exp"><div class="xp-l">Same as last month</div><div class="xp-ch" id="xpSame">${same.map((x, i) => `<button type="button" data-i="${i}">${E(x.item)} · ${R(x.amount)}</button>`).join("")}</div></div>` : ""}<div class="xp-2"><label>Amount (₹)<input class="input xp-amt" id="xpAmt" inputmode="decimal" autocomplete="off" placeholder="e.g. 599"></label><label>Date<input class="input" type="date" id="xpDate" max="${today}"></label></div>
@@ -4642,7 +4658,7 @@ async function policyEditManual(btn) {
 const d = btn.dataset, E = policyEsc_;
 const how = ["Cash", "UPI to bureau number", "Bank transfer", "Other", "Teacher profile"];
 if (d.how && how.indexOf(d.how) === -1) how.push(d.how);
-const staffs = ["Rahul Sir", "Amar Srivastava", "Rishikesh Pandey", "Vaibhav Mishra"];
+const staffs = teamA_(); if (d.by && staffs.indexOf(d.by) === -1) staffs.push(d.by);
 const ov = document.createElement("div");
 ov.style.cssText = "position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;";
 ov.innerHTML = '<div style="background:#fff;border-radius:16px;max-width:420px;width:100%;max-height:92vh;overflow:auto;padding:16px;box-shadow:0 20px 50px rgba(0,0,0,.3);">' +
@@ -5623,7 +5639,7 @@ banner.textContent = `⏰ Renewal Alert: ${renewList.length} tutor(s) expiring w
 banner.style.display = "none";
 }
 if (isDir) {
-const names = ["Rahul Sir","Vaibhav Mishra","Amar Srivastava","Rishikesh Pandey"];
+const names = teamB_(); teamLeft_().forEach(n => { if (activeLeads.some(l => l.assignedStaff === n)) names.push(n); });
 document.getElementById("staffSummaryGrid").innerHTML = names.map(n => {
 const cnt = activeLeads.filter(l => l.assignedStaff === n).length;
 const confirmed = activeLeads.filter(l => l.assignedStaff === n && (l.status === "Tuition Confirmed" || l.status === "Payment Pending")).length;
@@ -5872,8 +5888,7 @@ async function tutorAvailTap_(id) {
   t.availability = (f ? "Full" : "Available") + " (" + d + ", by " + ((currentUser && currentUser.name) || "staff") + ")"; paint(); toast("⏳ Saving…");
   const r = await postToBackend({ action: "setTutorAvailability", id: t.id, data: { id: t.id, full: f } });
   if (r && r.status === "ok") { if (r.availability) t.availability = r.availability; toast(f ? "✅ Marked Full right now" : "✅ Marked Available"); return; }
-  if (r && r.status === "offline_queued") { toast("⏳ No internet. It is saved when you are online."); return; }
-  t.availability = was; paint(); toast("⚠ " + ((r && r.message) || "Could not save. Please try again."));
+  t.availability = was; paint(); toast("⚠ " + ((r && r.message) || "Not saved. Check the internet and try again."));
 }
 function tutorBucket(t) {
   const paid = isRegActiveTutor(t);
@@ -6261,7 +6276,7 @@ return;
 }
 if (leadView === "board") { el.innerHTML = leadBoardHtml(list, isDir); return; }
 // High Priority / Payment Due first so they are seen first
-const prio = l => /high priority/i.test(getNormalizedFlag(l)) ? 0 : leadNeedsTutor_(l) ? 0.5 : /payment due/i.test(getNormalizedFlag(l)) ? 1 : 2; // 18 Dec 2026: demo-fail leads (new tutor needed) come right after High Priority
+const prio = l => /high priority/i.test(getNormalizedFlag(l)) ? 0 : typeof leadNeedsTutor_ === "function" && leadNeedsTutor_(l) ? 0.5 : /payment due/i.test(getNormalizedFlag(l)) ? 1 : 2; // 18 Dec 2026: demo-fail leads (new tutor needed) come right after High Priority
 const sorted = list.slice().sort((x, y) => prio(x) - prio(y));
 if (statusF === "Demo Scheduled") { el.innerHTML = leadDemoView_(sorted, isDir && !sf); return; }
 leadDemoWho_ = "";
@@ -6278,7 +6293,7 @@ function leadDemoView_(list, byPerson) {
   rows.sort((a, b) => a.k[0] - b.k[0] || a.k[1].localeCompare(b.k[1]));
   const cards = a => a.map(x => leadCardHtml(x.l)).join("");
   if (!byPerson) return cards(rows);
-  const order = ["Rahul Sir", "Vaibhav Mishra", "Amar Srivastava", "Rishikesh Pandey"];
+  const order = teamB_();
   rows.forEach(x => { if (order.indexOf(x.o) === -1) order.push(x.o); });
   if (leadDemoWho_ && order.indexOf(leadDemoWho_) === -1) leadDemoWho_ = "";
   const sub = a => { const n = i => a.filter(x => x.k[0] === i).length; return [[0, "today"], [1, "result due"], [2, "upcoming"], [3, "no date"]].map(p => n(p[0]) ? n(p[0]) + " " + p[1] : "").filter(Boolean).join(" · ") || "none"; };
@@ -6355,7 +6370,7 @@ function leadBoardHtml(list, isDir) {
 }
 function leadBoardPeople_(sorted) {
   const only = (document.getElementById("leadStaffFilter") || {}).value || "";
-  const order = ["Rahul Sir", "Vaibhav Mishra", "Amar Srivastava", "Rishikesh Pandey"];
+  const order = teamB_();
   sorted.forEach(l => { const o = l.assignedStaff || "Unassigned"; if (o !== "Unassigned" && order.indexOf(o) === -1) order.push(o); });
   if (sorted.some(l => (l.assignedStaff || "Unassigned") === "Unassigned")) order.unshift("Unassigned"); else order.push("Unassigned");
   return `<div class="lb-people">` + order.filter(o => !only || o === only).map(o => {
@@ -7743,6 +7758,8 @@ const s = String(rawName || "").trim();
 if (!s) return "Unassigned";
 const low = s.toLowerCase().replace(/\s+/g, " ");
 if (low === "unassigned" || low === "none" || low === "-") return "Unassigned";
+const added = TEAM_.find(x => !x.partner && (low === String(x.name).toLowerCase() || low === x.id));
+if (added) return added.name;
 if (low === "rahul" || low === "rahul sir" || low === "director" || low.startsWith("rahul")) return "Rahul Sir";
 if (low === "vaibhav" || low === "vaibhav mishra" || low.startsWith("vaibhav")) return "Vaibhav Mishra";
 if (low === "amar" || low === "amar srivastava" || low === "amar shrivastava" || low.startsWith("amar")) return "Amar Srivastava";
@@ -7808,6 +7825,7 @@ localStorage.setItem("alenn_staff_phones_v2", "1");
 }
 }
 } catch {}
+teamLeft_().forEach(n => { delete merged[n]; });
 return merged;
 }
 function getCoordinatorContact(staffName, leadObj) {
@@ -8384,6 +8402,7 @@ data: prepareLeadPayload(l)
 const _origPopulateDirectorSettings = populateDirectorSettings;
 populateDirectorSettings = function() {
 _origPopulateDirectorSettings();
+teamCard_();
 const phones = getStaffPhones();
 const editor = document.getElementById("staffPhoneEditor");
 if (editor) {
@@ -8394,8 +8413,79 @@ editor.innerHTML = Object.keys(DEFAULT_STAFF_PHONES).map(name => `
       </div>`).join("");
 }
 };
+/* ---- 23 Dec 2026: Coordinators (Director only): add, change, "left the bureau", bring back. Nothing is ever deleted. ---- */
+function teamSet_(list) {
+  const slim = (list || []).filter(x => x && x.id && x.name).map(x => ({ id: String(x.id), name: String(x.name), active: !!x.active, partner: !!x.partner })), full = (list || []).filter(x => x && x.id && x.name);
+  const same = JSON.stringify(full) === JSON.stringify(TEAM_);
+  TEAM_ = full; try { localStorage.setItem("alennTeam", JSON.stringify(slim)); } catch (e) {}
+  TEAM_.forEach(x => { if (!x.partner) LEAD_REF_CODES[x.id] = x.name; });
+  teamPaint_(); if (!same) teamCard_();
+}
+function teamPaint_() { // the lists that are written in the page: added people come after the old names; people who left cannot be chosen any more, but an old record still shows them
+  ["leadStaffFilter", "tmStaff", "lmStaff", "lmLeadBy", "heCoordinator"].forEach(id => {
+    const el = document.getElementById(id); if (!el) return; const keep = el.value, filt = id === "leadStaffFilter";
+    el.querySelectorAll("option[data-team]").forEach(o => o.remove());
+    TEAM_.filter(x => x.partner).forEach(x => { const o = [].find.call(el.options, y => y.value === x.name); if (o) { o.textContent = x.name + (x.active ? "" : " (left)"); o.hidden = o.disabled = !x.active && !filt; } });
+    const olds = [].filter.call(el.options, o => /^(Amar Srivastava|Rishikesh Pandey|Vaibhav Mishra)$/.test(o.value)); let at = olds[olds.length - 1];
+    TEAM_.filter(x => !x.partner).forEach(x => { [].filter.call(el.options, o => o.value === x.name).forEach(o => o.remove()); const o = document.createElement("option"); o.value = x.name; o.textContent = x.name + (x.active ? "" : " (left)"); o.dataset.team = "1"; if (!x.active && !filt) o.hidden = o.disabled = true; if (at) at.after(o); else el.appendChild(o); at = o; });
+    if (keep && el.value !== keep) el.value = keep;
+  });
+  const row = document.querySelector("#lmTaughtPick .tp-row"); if (row) {
+    row.querySelectorAll("[data-team]").forEach(b => b.remove()); const gone = teamLeft_(), bs = [].slice.call(row.children);
+    bs.forEach(b => { if (/^leadTaughtBy_/.test(b.getAttribute("onclick") || "")) b.hidden = gone.indexOf(b.textContent.trim()) > -1; });
+    teamX_().forEach(n => { const b = document.createElement("button"); b.type = "button"; b.className = "btn btn-outline btn-sm"; b.dataset.team = "1"; b.textContent = n; b.onclick = () => leadTaughtBy_(n); row.insertBefore(b, bs[bs.length - 1]); });
+  }
+}
+function teamStaffOnly_(on) { const b = document.querySelector('#crmQnMenu [data-t="policies"]'); if (b) b.style.display = on ? "none" : ""; const t = b && b.closest(".qg") && b.closest(".qg").querySelector(".qg-h small"); if (t) t.textContent = on ? "How it works, Website" : "Policies, How it works, Website"; }
+function teamOpenLeads_(n) { return (crmData.leads || []).filter(l => !isHiddenRecord(l) && l.assignedStaff === n && leadIsActive_(l)).map(l => String(l.id)); }
+function teamCard_() {
+  const box = document.getElementById("teamCard"); if (!box || !currentUser || currentUser.role !== "director") { if (box) box.innerHTML = ""; return; }
+  const E = esc, dmy = d => String(d || "").split("-").reverse().join("-"), base = TEAM_.some(x => x.partner) ? [] : [["amar", "Amar Srivastava"], ["rishikesh", "Rishikesh Pandey"], ["vaibhav", "Vaibhav Mishra"]].map(x => ({ id: x[0], name: x[1], active: true, partner: true }));
+  const all = base.concat(TEAM_), now = all.filter(x => x.active), gone = all.filter(x => !x.active);
+  const row = x => { const n = teamOpenLeads_(x.name).length;
+    return `<div class="tmx${x.active ? "" : " off"}"><div class="tmx-t"><span class="pol-avatar">${E(x.name.charAt(0).toUpperCase())}</span><div><b>${E(x.name)}</b><small>${x.active ? (x.partner ? "Partner" : "Staff" + (x.addedAt ? " since " + dmy(x.addedAt) : "")) : "Left" + (x.leftAt ? " on " + dmy(x.leftAt) : "")}${x.phone ? " · " + E(x.phone) : ""}${x.email ? "<br>" + E(x.email) : ""}</small></div></div>
+${!x.active && n ? `<button type="button" class="tm-fix" onclick="crmLeadsSheet_('Open leads of ${E(x.name)}', teamOpenLeads_('${E(x.name)}'))">⚠ ${n} open lead${n === 1 ? "" : "s"} still in this name <b>Open</b></button>` : ""}
+${x.active ? (x.partner ? "" : `<div class="tmx-b"><button type="button" class="btn btn-outline btn-sm" onclick="teamForm_('edit','${E(x.id)}')">Change</button><button type="button" class="btn btn-outline btn-sm" onclick="teamDone_('${E(x.id)}')">Login steps</button><button type="button" class="btn btn-outline btn-sm" onclick="teamForm_('leave','${E(x.id)}')">Left the bureau</button></div>`) : `<div class="tmx-b"><button type="button" class="btn btn-outline btn-sm" onclick="teamForm_('back','${E(x.id)}')">Bring back</button></div>`}</div>`; };
+  box.innerHTML = `<h3 style="margin-bottom:4px;">👥 Coordinators</h3><p style="font-size:12.5px;color:#475569;margin-bottom:10px;">A new coordinator is staff: own leads and own earnings. The bureau fund, the monthly report and the rules are not shown to him.</p>${now.map(row).join("")}<button type="button" class="btn btn-primary exp-save" onclick="teamForm_('add')">＋ Add a coordinator</button><details class="how"><summary>If a partner leaves (rarely used)</summary><div class="tmx-b">${now.filter(x => x.partner).map(x => `<button type="button" class="btn btn-outline btn-sm" onclick="teamForm_('leave','${E(x.id)}')">${E(x.name)} left</button>`).join("")}</div></details>${gone.length ? `<details class="how"><summary>Left the bureau (${gone.length})</summary>${gone.map(row).join("")}</details>` : ""}`;
+}
+function teamForm_(mode, id, was) {
+  const x = TEAM_.find(y => y.id === id) || (id ? { id, name: LEAD_REF_CODES[id], active: true, partner: true } : {}), E = esc, v = was || {}, n = mode === "leave" ? teamOpenLeads_(x.name).length : 0, full = mode !== "leave" && !x.partner;
+  const f = (i, l, a) => `<label class="tmx-f">${l}<input class="input" id="tx${i}" autocomplete="off" ${a}></label>`;
+  const sh = crmSheet_({ add: "Add a coordinator", edit: "Change " + E(x.name || ""), leave: E(x.name || "") + " left the bureau", back: "Bring back " + E(x.name || "") }[mode], `<div class="xp">
+${mode === "leave" ? `<ul class="tmx-u"><li>The login closes at once, on every phone.</li><li>Old leads, earnings and money still to be paid stay. Nothing is deleted.</li><li>The name is not offered for new leads.</li><li>You can bring the person back later.</li></ul>${n ? `<div class="xp-warn"><b>${n} open lead${n === 1 ? " is" : "s are"} in this name.</b> Give ${n === 1 ? "it" : "them"} to somebody else after this. The list is shown next to the name.</div>` : ""}${x.partner ? f("Conf", "Type the full name to be sure: <b>" + E(x.name) + "</b>", 'placeholder="' + E(x.name) + '"') : ""}` : ""}
+${mode === "add" ? f("Name", "Full name (in English)", 'maxlength="40" placeholder="e.g. Sonu Verma"') + `<p class="ff-note">Please check the spelling. The name cannot be changed later, because all figures are kept under it.</p>` : ""}
+${full ? f("Phone", "WhatsApp number", 'inputmode="numeric" maxlength="14" placeholder="10 digits"') + f("Mail", "Email (the login code is sent here)", 'type="email" inputmode="email" placeholder="name@gmail.com"') + f("Pass", mode === "edit" ? "New password (only if you want to change it)" : "Password for the login (at least 8 characters)", 'maxlength="60" autocapitalize="off" spellcheck="false" placeholder="' + (mode === "edit" ? "Leave empty to keep the old one" : "Tell it to the coordinator yourself") + '"') : ""}
+${mode === "back" && x.partner ? `<p class="ff-note">The old password works again. Nothing else changes.</p>` : ""}
+${f("Pin", "Your Director PIN", 'type="password" placeholder="Needed to save"')}<div class="xp-warn" id="txErr" hidden></div></div><div class="xp-bar"><button type="button" class="stp-ok" id="txSave">${{ add: "Add coordinator", edit: "Save change", leave: "Close the login", back: "Bring back" }[mode]}</button></div>`);
+  const g = i => { const e = sh.querySelector("#tx" + i); return e ? e.value.trim() : ""; }, set = (i, val) => { const e = sh.querySelector("#tx" + i); if (e && val) e.value = val; };
+  set("Name", v.name); set("Phone", v.phone || (mode !== "add" ? x.phone : "")); set("Mail", v.email || (mode !== "add" ? x.email : "")); set("Pass", v.pass); set("Conf", v.confirmName);
+  const err = m => { const e = sh.querySelector("#txErr"); e.hidden = !m; e.textContent = m || ""; if (m) e.scrollIntoView({ block: "nearest" }); };
+  const btn = sh.querySelector("#txSave"), label = btn.textContent; let busy = false;
+  btn.onclick = async () => {
+    if (busy) return; const d = { mode, uid: x.id || "", name: g("Name").replace(/\s+/g, " "), phone: g("Phone").replace(/\D/g, "").slice(-10), email: g("Mail"), pass: g("Pass"), confirmName: g("Conf") }, pin = g("Pin");
+    if (mode === "add" && !/^[A-Za-z][A-Za-z .]{2,38}$/.test(d.name)) return err("Write the full name in English letters.");
+    if (full && !/^[6-9]\d{9}$/.test(d.phone)) return err("Enter the 10-digit WhatsApp number.");
+    if (full && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) return err("Enter the email. The login code is sent there.");
+    if (full && (mode !== "edit" ? d.pass.length < 8 : d.pass && d.pass.length < 8)) return err("The password must have at least 8 characters.");
+    if (mode === "leave" && x.partner && d.confirmName.toLowerCase().replace(/\s+/g, " ") !== String(x.name).toLowerCase()) return err("Type the full name exactly: " + x.name);
+    if (!pin) return err("Enter your Director PIN.");
+    err(""); busy = true; btn.textContent = "Saving…"; btn.classList.add("wait");
+    const r = await postToBackend({ action: "saveCoordinator", currentPin: pin, data: d }); busy = false; btn.textContent = label; btn.classList.remove("wait");
+    if (!r || r.status !== "ok") { err(!r || r.status === "offline_queued" ? "Not saved. Check the internet and try again." : r.status === "unauthorized" ? "The PIN is not correct." : r.status === "ignored" || r.status === "forbidden" ? (r.message || "Not allowed.") : r.message || "Could not save. Please try again."); return; }
+    if (r.team) teamSet_(r.team); if (r.staffPhones) syncStaffPhonesFromBackend(r.staffPhones);
+    teamCard_(); try { refreshCrmUI(); } catch (e) {} try { loadStaffPolicies(true, true); } catch (e) {}
+    if (mode === "add" || (mode === "back" && !x.partner)) teamDone_(r.id, true); else { sh.remove(); document.documentElement.classList.remove("crm-lock"); }
+    toast({ add: "✅ Coordinator added", edit: "✅ Saved", leave: "✅ Login closed", back: "✅ Login is open again" }[mode]);
+  };
+}
+function teamDone_(id, fresh) { // what to tell the new coordinator; the PIN and the password are never written here
+  const x = TEAM_.find(y => y.id === id); if (!x) return; const txt = `Hello ${x.name}, your Alenn CRM login:\n1. Open https://mytuitiontutor.com/staff.html\n2. Enter the Portal PIN (I will tell you)\n3. Choose your name: ${x.name}\n4. Enter your password (I will tell you)\n5. Enter the 6-digit code that comes to your email\n\nYour own parent link:\nhttps://mytuitiontutor.com/?ref=${x.id}#book-free-demo\nYour own tutor link:\nhttps://mytuitiontutor.com/?ref=${x.id}#tutor-registration`;
+  const sh = crmSheet_(fresh ? "✅ " + esc(x.name) + " is added" : "Login steps for " + esc(x.name), `<p class="ff-note">Send these steps. Tell the Portal PIN and the password yourself, not in the same message.</p><pre class="tmx-pre">${esc(txt)}</pre><button type="button" class="stp-ok" id="txCopy">Copy the steps</button>${x.phone ? `<a class="btn btn-outline exp-save" style="margin-top:8px;" target="_blank" rel="noopener" href="https://wa.me/91${esc(x.phone)}?text=${encodeURIComponent(txt)}">💬 Send on WhatsApp</a>` : ""}`);
+  sh.querySelector("#txCopy").onclick = async function () { try { await navigator.clipboard.writeText(txt); this.textContent = "✓ Copied"; } catch (e) { toast("Press and hold the text to copy it."); } };
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", teamPaint_); else teamPaint_();
 async function saveStaffPhones() {
-const next = {};
+const next = {}, was_ = getStaffPhones(); teamX_().forEach(n => { if (was_[n]) next[n] = was_[n]; });
 Object.keys(DEFAULT_STAFF_PHONES).forEach(name => {
 const val = document.getElementById("sphone-" + safeDomId(name))?.value.trim();
 next[name] = cleanWaPhone(val) || DEFAULT_STAFF_PHONES[name];
@@ -9308,7 +9398,7 @@ e.target.click();
    ⭐ NEW FEATURES (Nov 2026): Recommended Tutors • Open Tuitions for Tutors •
    Google Sign-In • 1-Tap Feedback / Fee Follow-ups • Demo Time Fix • Home Search
    ===================================================================== */
-const NF_STAFF_NAMES = ["Rahul Sir", "Vaibhav Mishra", "Amar Srivastava", "Rishikesh Pandey"];
+
 function nfParseArr(raw) {
   if (Array.isArray(raw)) return raw;
   try { const v = JSON.parse(raw || "[]"); return Array.isArray(v) ? v : []; } catch { return []; }
@@ -9368,7 +9458,7 @@ function nfCandidateRow(l, label, tutorId, name, at, note) {
   const t = crmData.tutors.find(x => String(x.id) === String(tutorId)) || {};
   const selId = "nfAssignStaff-" + safeDomId(l.id) + "-" + safeDomId(tutorId);
   const current = l.assignedStaff && l.assignedStaff !== "Unassigned" ? l.assignedStaff : "";
-  const opts = NF_STAFF_NAMES.map(n => `<option value="${esc(n)}" ${n === current ? "selected" : ""}>${esc(n)}</option>`).join("");
+  const opts = teamB_().concat(current && current !== "Unassigned" && teamB_().indexOf(current) === -1 ? [current] : []).map(n => `<option value="${esc(n)}" ${n === current ? "selected" : ""}>${esc(n)}</option>`).join("");
   return `
     <div style="background:#fffbeb;border:1.5px solid #fcd34d;border-radius:12px;padding:8px 10px;margin-top:8px;font-size:12.5px;">
       <b>${label}:</b> ${esc(t.name || name || tutorId)} ${t.phone ? "(" + esc(t.phone) + ")" : ""}${t.area ? " • " + esc(t.area) : ""}
@@ -10389,7 +10479,7 @@ async function crmDemoFail_() {
 })();
 /* ---- 19 Dec 2026: Parent card — main actions in front, the rest in one "More" drawer (nothing removed) ---- */
 /* 23 Dec 2026 (Director asked): the Notes column is read as (a) form details and (b) dated notes with the name. Nothing is changed in the sheet; this is only a clear way to read it. */
-const NOTE_WHO_ = /\s*\((Rahul Sir|Amar Srivastava|Rishikesh Pandey|Vaibhav Mishra|Staff)\)\s*$/;
+function noteWho_() { return new RegExp("\\s*\\((" + teamA_(true).concat("Staff").map(n => n.replace(/[.]/g, "\\.")).join("|") + ")\\)\\s*$"); }
 const NOTE_KINDS_ = [
   [/^📞 Parent called \(talked\):?\s*/, "Talked", "talk"], [/^📞 Parent called:?\s*/, "Talked", "talk"], [/^📵 Parent did not answer\s*/, "No answer", "na"],
   [/^🔁 Parent asked to call back:?\s*/, "Call back later", "later"], [/^🚫 Wrong number \/ switched off:?\s*/, "Wrong number / off", "na"],
@@ -10401,12 +10491,12 @@ function leadNotes_(notes) {
     const x = raw.trim(); if (!x) return;
     const m = x.match(/^(\d{2})-(\d{2})-(\d{4})\s+(.+)$/);
     if (m) {
-      let t = m[4], who = "", cb = ""; const w = t.match(NOTE_WHO_); if (w) { who = w[1]; t = t.slice(0, w.index); }
+      let t = m[4], who = "", cb = ""; const w = t.match(noteWho_()); if (w) { who = w[1]; t = t.slice(0, w.index); }
       const c = t.match(/ · call back (\d\d-\d\d .*)$/); if (c) { cb = c[1]; t = t.slice(0, c.index); }
       const k = NOTE_KINDS_.find(z => z[0].test(t));
       list.push({ d: m[3] + "-" + m[2] + "-" + m[1], who, cb, lab: k ? k[1] : "Note", k: k ? k[2] : "note", t: (k ? t.replace(k[0], "") : t).trim() }); return;
     }
-    if (list.length) { const z = list[list.length - 1], w = x.match(NOTE_WHO_); if (w && !z.who) z.who = w[1]; z.t = (z.t + " " + (w ? x.slice(0, w.index) : x)).trim(); return; }
+    if (list.length) { const z = list[list.length - 1], w = x.match(noteWho_()); if (w && !z.who) z.who = w[1]; z.t = (z.t + " " + (w ? x.slice(0, w.index) : x)).trim(); return; }
     x.split(/\s*\|\s*/).filter(Boolean).forEach(q => {
       const c = q.match(/^(Free Demo Policy accepted on [\d-]+)\s*(.*)$/);
       if (c) { form.push(c[1]); if (c[2]) free += (free ? " · " : "") + c[2]; } else { form.push(q); if (!F.test(q)) free += (free ? " · " : "") + q; }
@@ -12953,7 +13043,7 @@ body.crm-open button{touch-action:manipulation}
     if (all) {
       var b = document.createElement("div"); b.id = "crmDoneBar"; b.className = "td-bar";
       b.innerHTML = "<b>" + w.done + " of " + all + " leads done today</b><span>" + (w.left ? w.left + " left" : "All done 👍") + '</span><i role="img" aria-label="' + w.done + " of " + all + ' done"><u style="width:' + Math.round(w.done * 100 / all) + '%"></u></i>' +
-        (dir ? "<p>" + ["Rahul Sir", "Vaibhav Mishra", "Amar Srivastava", "Rishikesh Pandey"].map(function (n) { var p = todayWork_(n); return p.left + p.done ? "<span><b>" + e_(n) + "</b> " + p.done + " done · " + p.left + " left</span>" : ""; }).join("") + "</p>" : "");
+        (dir ? "<p>" + teamB_().map(function (n) { var p = todayWork_(n); return p.left + p.done ? "<span><b>" + e_(n) + "</b> " + p.done + " done · " + p.left + " left</span>" : ""; }).join("") + "</p>" : "");
       box.prepend(b);
     }
     if (w.items.length) {

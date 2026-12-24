@@ -5275,8 +5275,7 @@ async function setTutorAvail_(full) {
   tpAvailBusy_ = true; t.availability = (full ? "Full" : "Available") + " (" + day + ", by tutor)"; renderTutorAvail_(t); toast("⏳ Saving…");
   let r = null; try { r = await postToBackend({ action: "setTutorAvailability", data: { full: full } }); } catch (e) {} tpAvailBusy_ = false;
   if (r && r.status === "ok") { if (r.availability) t.availability = r.availability; toast(full ? "✅ Saved. No new tuition messages for now." : "✅ Saved. You are available for new tuitions."); return; }
-  if (r && r.status === "offline_queued") { toast("⏳ No internet. It will be saved when you are online."); return; }
-  t.availability = was; if (activeSelfTutor === t) renderTutorAvail_(t); toast("⚠ " + ((r && r.message) || "Could not save. Please try again."));
+  t.availability = was; if (activeSelfTutor === t) renderTutorAvail_(t); toast("⚠ " + ((r && r.message) || "Not saved. Check the internet and try again."));
 }
 function openSelfDocEmail() {
 if (!activeSelfTutor) return;
@@ -5417,8 +5416,29 @@ const LEAD_REF_CODES = { rahul: "Rahul Sir", amar: "Amar Srivastava", rishikesh:
 try {
 const ref = new URLSearchParams(window.location.search).get("ref");
 if (ref && LEAD_REF_CODES[String(ref).toLowerCase()]) sessionStorage.setItem("alennStaffRef", String(ref).toLowerCase());
+else if (ref && /^[a-z]{2,12}\d{0,2}$/i.test(ref)) sessionStorage.setItem("alennStaffTry", String(ref).toLowerCase()); // a newer staff link: used only after the server has confirmed the code (teamWeb_)
 } catch (e) {}
 })();
+/* 23 Dec 2026: the public list of coordinators comes with getConfig. Nothing changes on this page until somebody is added or has left. */
+function teamWeb_(list) {
+  if (!Array.isArray(list)) return;
+  teamNames_(list.filter(function (x) { return x && !x.partner; }).map(function (x) { return x.name; }));
+  list.forEach(function (x) {
+    if (!x || !x.id || !x.name) return;
+    if (!x.partner) LEAD_REF_CODES[x.id] = x.name;
+    ["inqHeardStaff", "tutHeardStaff"].forEach(function (id) {
+      var el = document.getElementById(id); if (!el) return; var o = [].filter.call(el.options, function (y) { return y.value === x.id; })[0];
+      if (!x.active) { if (o && el.value !== x.id) o.remove(); return; }
+      if (!o) { o = document.createElement("option"); o.value = x.id; o.textContent = x.name; el.appendChild(o); }
+    });
+  });
+  try {
+    var t = sessionStorage.getItem("alennStaffTry") || "";
+    if (t && LEAD_REF_CODES[t] && !sessionStorage.getItem("alennStaffRef")) { sessionStorage.setItem("alennStaffRef", t); prefillHeardRun_(); }
+    if (t) sessionStorage.removeItem("alennStaffTry");
+    if (window.alennRefLockApply) window.alennRefLockApply();
+  } catch (e) {}
+}
 
 const HEARD_LABELS_ = { staff: "Staff", tutor: "Tutor referral", parent: "Parent referral", friend: "Friend", google: "Google / website", social: "WhatsApp / Facebook / Instagram", poster: "Poster / pamphlet", other: "Other" };
 
@@ -5467,8 +5487,9 @@ let out = h.text || (link ? "Staff: " + (LEAD_REF_CODES[link] || link) : "");
 if (link && link !== h.code) out += (out ? " | " : "") + "link:" + link;
 return out;
 }
+let prefillHeardRun_ = () => {};
 (function prefillHeardFromRef_() {
-const run = () => {
+const run = prefillHeardRun_ = () => {
 let link = "";
 try { link = sessionStorage.getItem("alennStaffRef") || ""; } catch (e) {}
 if (!link) return;
@@ -5814,10 +5835,17 @@ const DEFAULT_STAFF_PHONES = {
 "Amar Srivastava": "9919666650",
 "Rishikesh Pandey": "9919991157"
 };
+function teamNames_(add) { // full names of the coordinators added in the CRM, as the server sends them
+  let l = []; try { l = JSON.parse(localStorage.getItem("alennTeamWeb") || "[]"); } catch (e) {} if (!Array.isArray(l)) l = [];
+  const n = (add || []).filter(x => typeof x === "string" && x && !DEFAULT_STAFF_PHONES[x] && l.indexOf(x) === -1);
+  if (n.length) { l = l.concat(n).slice(-60); try { localStorage.setItem("alennTeamWeb", JSON.stringify(l)); } catch (e) {} }
+  return l;
+}
 function resolveStaffName(rawName) {
 const s = String(rawName || "").trim();
 if (!s) return "Unassigned";
 const low = s.toLowerCase().replace(/\s+/g, " ");
+const extra_ = teamNames_().find(n => n.toLowerCase() === low); if (extra_) return extra_;
 if (low === "unassigned" || low === "none" || low === "-") return "Unassigned";
 if (low === "rahul" || low === "rahul sir" || low === "director" || low.startsWith("rahul")) return "Rahul Sir";
 if (low === "vaibhav" || low === "vaibhav mishra" || low.startsWith("vaibhav")) return "Vaibhav Mishra";
@@ -5847,6 +5875,7 @@ if (cfg.upiAccountName) OFFICIAL_PAYMENT_CONFIG.upiAccountName = String(cfg.upiA
 }
 function syncStaffPhonesFromBackend(serverMap) {
 if (!serverMap || typeof serverMap !== "object") return;
+teamNames_(Object.keys(serverMap));
 const merged = { ...DEFAULT_STAFF_PHONES };
 Object.keys(serverMap).forEach(k => {
 const canonical = resolveStaffName(k);
@@ -7358,6 +7387,7 @@ function nfRenderGoogleButton(containerId, mode, text) {
 }
 async function initGoogleSignIn() {
   const cfg = await nfApiGet("action=getConfig");
+  try { teamWeb_(cfg && cfg.team); } catch (e) {}
   nfGoogleClientId = cfg?.paymentConfig?.googleClientId || "";
   if (!nfGoogleClientId) return;
   const s = document.createElement("script");
@@ -8037,7 +8067,7 @@ function payChooser_() {
 /* 16 Dec 2026: a staff link (?ref=...) fills "How did you hear about us?" with that staff member and the parent
    cannot change it. Only the parent forms are locked; the Director can still change the Lead Source in the CRM. */
 (function () {
-  var CODES = { rahul: "Rahul Sir", amar: "Amar Srivastava", rishikesh: "Rishikesh Pandey", vaibhav: "Vaibhav Mishra" };
+  var CODES = LEAD_REF_CODES; // the same list, with the coordinators added later
   var PX = ["inq", "lp", "pf", "p", "pSrc", "inqSrc"];
   function link() { try { var l = String(sessionStorage.getItem("alennStaffRef") || "").toLowerCase(); return CODES[l] ? l : ""; } catch (e) { return ""; } }
   function apply() {
