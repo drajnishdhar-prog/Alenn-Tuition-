@@ -1159,6 +1159,7 @@ textarea.pf-in{min-height:56px;resize:vertical}
         </div>
         <div class="form-group">
           <label class="form-label" for="subjectsNeeded">Subjects &amp; Tutor Preference *</label>
+          <div id="s24Subj" class="chip-wrap"></div>
           <input type="text" id="subjectsNeeded" class="form-control" placeholder="e.g. Maths &amp; Science, Female tutor preferred, Evening 5 PM" required />
         </div>
         <div class="form-group">
@@ -1442,7 +1443,7 @@ textarea.pf-in{min-height:56px;resize:vertical}
 <!-- Alenn (StaffPolicy): "How did you hear about us?" works the same as on the main page. A staff link like ?ref=amar fills it in. -->
 <script>
 (function () {
-  var CODES = { rahul: "Rahul Sir", amar: "Amar Srivastava", rishikesh: "Rishikesh Pandey", vaibhav: "Vaibhav Mishra" };
+  var CODES = window.ALENN_CODES = window.ALENN_CODES || { rahul: "Rahul Sir", amar: "Amar Srivastava", rishikesh: "Rishikesh Pandey", vaibhav: "Vaibhav Mishra" };
   var LABELS = { staff: "Staff", tutor: "Tutor referral", parent: "Parent referral", friend: "Friend", google: "Google / website", social: "WhatsApp / Facebook / Instagram", poster: "Poster / pamphlet", other: "Other" };
   function el(id) { return document.getElementById(id); }
   function link() { try { return sessionStorage.getItem("alennStaffRef") || ""; } catch (e) { return ""; } }
@@ -1454,6 +1455,7 @@ textarea.pf-in{min-height:56px;resize:vertical}
     var v = (el(px + "Heard") || {}).value || "";
     var st = el(px + "HeardStaff"), nm = el(px + "HeardName");
     if (st) st.style.display = v === "staff" ? "block" : "none";
+    if (nm) nm.style.display = ["tutor", "parent", "friend", "other"].indexOf(v) > -1 || nm.value.trim() ? "block" : "none"; // the writing box opens only when it is needed
     if (nm) nm.placeholder = (v === "tutor" || v === "parent" || v === "friend") ? "Their name (optional)" : v === "other" ? "Please tell us (optional)" : "Or write it yourself, e.g. I got the number from … (optional)";
   };
   function parts(px) {
@@ -1550,7 +1552,7 @@ textarea.pf-in{min-height:56px;resize:vertical}
 /* 16 Dec 2026: a staff link (?ref=...) fills "How did you hear about us?" with that staff member and the parent
    cannot change it. Only the parent forms are locked; the Director can still change the Lead Source in the CRM. */
 (function () {
-  var CODES = { rahul: "Rahul Sir", amar: "Amar Srivastava", rishikesh: "Rishikesh Pandey", vaibhav: "Vaibhav Mishra" };
+  var CODES = window.ALENN_CODES = window.ALENN_CODES || { rahul: "Rahul Sir", amar: "Amar Srivastava", rishikesh: "Rishikesh Pandey", vaibhav: "Vaibhav Mishra" };
   var PX = ["inq", "lp", "pf", "p", "pSrc", "inqSrc"];
   function link() { try { var l = String(sessionStorage.getItem("alennStaffRef") || "").toLowerCase(); return CODES[l] ? l : ""; } catch (e) { return ""; } }
   function apply() {
@@ -2189,6 +2191,16 @@ textarea.pf-in{min-height:56px;resize:vertical}
     var $ = function (k) { return cfg[k] ? document.getElementById(cfg[k]) : null; };
     var form = $("form"); if (!form || form.getAttribute("data-sf")) return null;
     form.setAttribute("data-sf", "1");
+    // 18 Dec 2026: typing another subject after tapping a chip starts a NEW item after ", " (before: "All SubjectsHindi")
+    (function () {
+      var si = $("subj"); if (!si || si.getAttribute("data-sfc")) return; si.setAttribute("data-sfc", "1");
+      var toEnd = function () { try { var L = si.value.length; si.setSelectionRange(L, L); } catch (e) {} };
+      si.addEventListener("focus", function () {
+        if (si.value.trim() && !/,\s*$/.test(si.value)) si.value = si.value.replace(/\s+$/, "") + ", ";
+        toEnd(); setTimeout(toEnd, 0); setTimeout(toEnd, 60);
+      });
+      si.addEventListener("blur", function () { var v = si.value.replace(/[\s,]+$/, ""); if (v !== si.value) { si.value = v; try { si.dispatchEvent(new Event("input", { bubbles: true })); } catch (e) {} } });
+    })();
     var P = cfg.form + "-sf-";
     var st = { stream: "", kid2: false, k2cls: "", k2how: "", hours: "", start: "", days: "", goals: [] };
     function g1() { return groupOfClass(($("cls") || {}).value || "", ($("exact") || {}).value || ""); }
@@ -2284,13 +2296,14 @@ textarea.pf-in{min-height:56px;resize:vertical}
     }
     function renderTime() {
       if (!el("hours")) return;
-      el("hours").innerHTML = pickHtml(HOURS, st.hours, "hours");
+      var row_ = function (k, h) { var b = el(k); var long = /Morning/.test(h); b.classList.toggle("s24-row", !long); if (long) { b.innerHTML = h; return; } b.innerHTML = h.replace(/>(✓ )?(\d) days \/ week</g, ' aria-label="$2 days a week">$2<').replace(/>(✓ )?([\d.]+) hours?</g, ">$2 hr<").replace(/>✓ /g, ">"); };
+      row_("hours", pickHtml(HOURS, st.hours, "hours"));
       var so = startList(); if (st.start && so.indexOf(st.start) === -1) st.start = "";
       // start time and days show after the hours are chosen, so the form stays short
       el("startwrap").style.display = (so.length && st.hours) ? "block" : "none";
       el("dayswrap").style.display = st.hours ? "block" : "none";
-      el("start").innerHTML = pickHtml(so, st.start, "start");
-      el("days").innerHTML = pickHtml(DAYS, st.days, "days");
+      row_("start", pickHtml(so, st.start, "start"));
+      row_("days", pickHtml(DAYS, st.days, "days"));
     }
     function goalList() {
       var g = g1();
@@ -2484,12 +2497,10 @@ textarea.pf-in{min-height:56px;resize:vertical}
   };
 })();
 
-/* 16 Dec 2026: easier TEACHER forms. Nothing is removed; tap buttons only fill the same boxes.
-   - Classes you teach: tap one or more (they fill the "Classes" box).
-   - Subjects: buttons for the classes you tapped, most-asked first (they fill the "Subjects" box).
-   - (Home page only) Areas you can travel to, teaching mode, days and time: tap buttons; they fill the
-     "Slots" box on its first line, and the teacher can still type anything below it.
-   TO CHANGE LATER: edit T_CLASSES, T_SUBJ, T_AREAS, T_MODE, T_DAYS, T_TIME below. */
+/* 17 Dec 2026: cleaner TEACHER forms. Nothing is removed: the same boxes (Classes, Subjects, Preferred Areas / Slots) are still filled and sent the same way.
+   - Classes, Subjects and extra Areas: type a few letters → matching suggestions appear → tap one → it becomes a small tag (tap ✕ to remove).
+   - Teaching mode and days: two small drop-downs. Everything is written into the same "Slots" box (first line starting with ✔), and the teacher can still type a note below it.
+   TO CHANGE LATER: edit T_CLASSES, T_SUBJ, T_SUBJ_MORE, T_AREAS, T_MODE, T_DAYS below. */
 (function () {
   var T_CLASSES = ["Nursery – UKG", "Class 1–5", "Class 6–8", "Class 9–10", "Class 11–12 Science", "Class 11–12 Commerce", "Class 11–12 Arts", "NEET UG", "IIT-JEE", "CUET / NDA / CHS", "Spoken English", "Dance / Music / Art"];
   var T_SUBJ = {
@@ -2506,23 +2517,37 @@ textarea.pf-in{min-height:56px;resize:vertical}
     "Spoken English": ["Spoken English", "Grammar", "Personality Development"],
     "Dance / Music / Art": ["Dance", "Music / Singing", "Drawing / Art", "Guitar / Keyboard"]
   };
+  var T_SUBJ_MORE = ["Statistics", "Environmental Science", "Home Science", "Physical Education", "Coding / Programming", "Python", "Abacus", "Vedic Maths", "French", "German", "Spanish", "IELTS / TOEFL", "Handwriting", "Phonics", "Yoga", "Painting", "Tabla / Harmonium", "Fashion / Stitching", "SSC / Banking", "Law / CLAT", "Philosophy", "Home Science", "Hindi Literature", "English Literature", "Sanskrit Grammar", "Accounts (Class 11–12)", "Maths (Olympiad)", "Science (Olympiad)"];
   var T_DEFAULT = ["Maths", "Science", "Physics", "Chemistry", "Biology", "English", "Hindi", "Accountancy", "Economics"];
   var T_AREAS = ["Lanka / BHU", "Assi / Durgakund", "Bhelupur", "Sigra", "Mahmoorganj", "Rathyatra", "Nadesar / Cantt", "Shivpur", "Pandeypur", "Sarnath", "Chitaipur / DLW", "Susuwahi / Akhari", "Ramnagar / Padao", "Godowlia / Chowk", "Lahartara", "Sundarpur"];
-  var T_MODE = ["Home 1-on-1", "Small group", "Online"];
+  var T_MODE = ["Home 1-on-1", "Home 1-on-1 + Online", "Small group", "Online only", "Home, Group and Online (all)"];
   var T_DAYS = ["Mon–Sat", "All 7 days", "Weekends only"];
-  var T_TIME = ["Morning", "Afternoon", "Evening"];
 
   function E(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function list(v) { return String(v || "").split(/\s*,\s*/).filter(Boolean); }
-  function has(v, x) { return list(v).some(function (p) { return p.toLowerCase() === x.toLowerCase(); }); }
-  function toggle(inp, x) {
-    var a = list(inp.value);
-    if (has(inp.value, x)) a = a.filter(function (p) { return p.toLowerCase() !== x.toLowerCase(); }); else a.push(x);
-    inp.value = a.join(", ");
-    try { inp.dispatchEvent(new Event("input", { bubbles: true })); } catch (e) {}
-  }
-  function chips(arr, inp, act) {
-    return arr.map(function (x) { var on = inp && has(inp.value, x); return '<button type="button" class="chip' + (on ? " on" : "") + '" data-tsa="' + act + '" data-v="' + E(x) + '">' + (on ? "✓ " : "+ ") + E(x) + "</button>"; }).join("");
+  function uniq(a) { var o = [], s = {}; a.forEach(function (x) { var k = String(x).toLowerCase(); if (x && !s[k]) { s[k] = 1; o.push(x); } }); return o; }
+  function has(arr, x) { return arr.some(function (p) { return p.toLowerCase() === String(x).toLowerCase(); }); }
+
+  if (!document.getElementById("tsp-css")) {
+    var st = document.createElement("style"); st.id = "tsp-css";
+    st.textContent =
+      ".tsp-wrap{position:relative}" +
+      ".tsp-drop{display:none;position:static;margin-top:4px;background:#fff;border:1.5px solid #1d4ed8;border-radius:12px;max-height:180px;overflow-y:auto;box-shadow:0 4px 12px rgba(15,23,42,.10);-webkit-overflow-scrolling:touch}" +
+      ".tsp-drop.open{display:block}" +
+      ".tsp-opt{padding:11px 14px;font-size:14px;color:#0f172a;border-bottom:1px solid #f1f5f9;cursor:pointer}" +
+      ".tsp-opt:last-child{border-bottom:0}.tsp-opt:active,.tsp-opt:hover{background:#eff6ff}" +
+      ".tsp-opt small{color:#64748b;font-size:11px;margin-left:6px}" +
+      ".tsp-hint{padding:9px 14px;font-size:12.5px;color:#64748b;background:#f8fafc}" +
+      ".tsp-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}" +
+      ".tsp-tag{display:inline-flex;align-items:center;gap:6px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;border-radius:999px;padding:4px 6px 4px 11px;font-size:13px;font-weight:600}" +
+      ".tsp-tag button{border:0;background:#dbeafe;color:#1e3a8a;border-radius:50%;width:20px;height:20px;line-height:18px;padding:0;font-size:13px;cursor:pointer}" +
+      ".ts-pills{display:flex;flex-wrap:wrap;gap:6px}" +
+      ".ts-pills button{border:1.5px solid #cbd5e1;background:#fff;color:#334155;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:700;cursor:pointer}" +
+      ".ts-pills button.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff}" +
+      ".tsp-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}" +
+      ".tsp-pair label{display:block;font-size:12.5px;font-weight:600;color:#475569;margin-bottom:3px}" +
+      "@media(max-width:380px){.tsp-pair{grid-template-columns:1fr}}";
+    document.head.appendChild(st);
   }
 
   window.alennSmartTutor = function (cfg) {
@@ -2531,36 +2556,113 @@ textarea.pf-in{min-height:56px;resize:vertical}
     form.setAttribute("data-ts", "1"); form.setAttribute("data-sf", "1");
     var P = cfg.form + "-ts-";
     var cls = $("classes"), sub = $("subjects"), slots = $("slots");
-    var pick = { areas: [], mode: [], days: [], time: [] };
-    function box(after, id, label) {
-      var d = document.createElement("div"); d.className = "ts-box";
-      d.innerHTML = (label ? '<span class="sf-lbl">' + label + "</span>" : "") + '<div id="' + P + id + '" class="chip-wrap"></div>';
-      after.parentNode.insertBefore(d, after.nextSibling); return d;
+    var pick = { areas: [], mode: "", perweek: "", dur: "" };
+    var pickers = [];
+
+    function localities() {
+      var base = [];
+      try { if (typeof LOCALITIES !== "undefined" && LOCALITIES.length) base = LOCALITIES.slice(); } catch (e) {}
+      return uniq(T_AREAS.concat(base.sort(function (a, b) { return a.localeCompare(b); })));
     }
-    if (cls) box(cls, "cls", "Tap the classes you teach (you can choose more than one):");
-    if (sub) box(sub, "sub", "Tap the subjects you teach:");
-    if (slots && cfg.slotChips) {
-      var d = document.createElement("div"); d.className = "ts-box";
-      d.innerHTML = '<span class="sf-lbl">Areas you can travel to (tap all that apply):</span><div id="' + P + 'areas" class="chip-wrap"></div>' +
-        '<span class="sf-lbl">Teaching mode:</span><div id="' + P + 'mode" class="chip-wrap"></div>' +
-        '<span class="sf-lbl">Days:</span><div id="' + P + 'days" class="chip-wrap"></div>';
-      slots.parentNode.insertBefore(d, slots);
+    function subjOptions() {
+      var first = [];
+      if (cls) list(cls.value).forEach(function (c) { (T_SUBJ[c] || []).forEach(function (x) { first.push(x); }); });
+      var all = [];
+      T_CLASSES.forEach(function (c) { (T_SUBJ[c] || []).forEach(function (x) { all.push(x); }); });
+      return uniq(first.concat(cfg.subjDefault || [], all, T_SUBJ_MORE, T_DEFAULT));
     }
-    if (cfg.docsNote) {
-      var sb = form.querySelector("[type=submit]");
-      if (sb) { var n = document.createElement("div"); n.className = "ts-docs"; n.innerHTML = cfg.docsNote; sb.parentNode.insertBefore(n, sb); }
+
+    // One reusable "type → suggestions → tap → tag" picker.
+    // opts: {input, tagsHost, getList(), setList(arr), options(), hint, text (true = the real input holds the comma list)}
+    function makePicker(o) {
+      var inp = o.input;
+      var wrap = document.createElement("div"); wrap.className = "tsp-wrap";
+      inp.parentNode.insertBefore(wrap, inp); wrap.appendChild(inp);
+      var drop = document.createElement("div"); drop.className = "tsp-drop"; wrap.appendChild(drop);
+      var tags = document.createElement("div"); tags.className = "tsp-tags"; wrap.parentNode.insertBefore(tags, wrap.nextSibling);
+      inp.setAttribute("autocomplete", "off"); inp.setAttribute("autocapitalize", "words");
+      if (o.placeholder) inp.placeholder = o.placeholder;
+      function token() { var v = String(inp.value || ""); return o.text ? v.slice(v.lastIndexOf(",") + 1).trim() : v.trim(); }
+      function renderTags() {
+        var a = o.getList();
+        tags.innerHTML = a.map(function (x, i) { return '<span class="tsp-tag">' + E(x) + '<button type="button" data-i="' + i + '" aria-label="Remove ' + E(x) + '">✕</button></span>'; }).join("");
+      }
+      function show() {
+        var t = token().toLowerCase(), chosen = o.getList();
+        var opts = o.options().filter(function (x) { return !has(chosen, x) && (!t || x.toLowerCase().indexOf(t) > -1); });
+        if (t) { var r0 = [], r1 = []; opts.forEach(function (x) { var l = x.toLowerCase(); (l.indexOf(t) === 0 || l.indexOf(" " + t) > -1 ? r0 : r1).push(x); }); opts = r0.concat(r1); }
+        var typed = token();
+        var h = "";
+        h += opts.map(function (x) { return '<div class="tsp-opt" data-v="' + E(x) + '">' + E(x) + "</div>"; }).join("");
+        if (typed && !opts.some(function (x) { return x.toLowerCase() === typed.toLowerCase(); }) && !has(chosen, typed)) h += '<div class="tsp-opt" data-v="' + E(typed) + '">➕ Add “' + E(typed) + "”</div>";
+        if (!h) { hide(); return; } // nothing to offer: never leave an empty box or a "no match" note floating over the fields below
+        drop.innerHTML = h;
+        drop.classList.add("open");
+      }
+      function hide() { drop.classList.remove("open"); }
+      var quiet = false;
+      // on a phone, close the keyboard after a pick so the next fields are never covered
+      function closeKeys() { try { if (window.matchMedia && window.matchMedia("(pointer:coarse)").matches) inp.blur(); } catch (e) {} }
+      function add(v) {
+        v = String(v).replace(/[|<>]/g, " ").trim().slice(0, 80); if (!v) return;
+        var a = o.getList(); if (!has(a, v)) a.push(v);
+        o.setList(a); if (!o.text) inp.value = ""; renderTags();
+        hide(); closeKeys();
+      }
+      function normalize() { if (o.text) { var a = uniq(list(inp.value)); var nv = a.join(", "); if (inp.value !== nv) { inp.value = nv; try { inp.dispatchEvent(new Event("input", { bubbles: true })); } catch (e) {} } } renderTags(); }
+      drop.addEventListener("mousedown", function (e) { e.preventDefault(); });
+      drop.addEventListener("click", function (e) {
+        var el = e.target.closest(".tsp-opt"); if (!el) return;
+        var v = el.getAttribute("data-v");
+        if (o.text) { var a = list(inp.value); var t = token(); if (t && a.length && a[a.length - 1].toLowerCase() === t.toLowerCase()) a.pop(); if (!has(a, v)) a.push(v); inp.value = a.join(", ") + ", "; quiet = true; try { inp.dispatchEvent(new Event("input", { bubbles: true })); } catch (er) {} quiet = false; renderTags(); hide(); closeKeys(); }
+        else add(v);
+      });
+      tags.addEventListener("click", function (e) {
+        var b = e.target.closest("button[data-i]"); if (!b) return;
+        var a = o.getList(); a.splice(+b.getAttribute("data-i"), 1); o.setList(a); renderTags();
+        if (o.text) { try { inp.dispatchEvent(new Event("input", { bubbles: true })); } catch (er) {} }
+      });
+      // 18 Dec 2026: in a multi-choice box, coming back to type always starts a NEW item after ", "
+      // (before, "Accountancy" + typing "busi" became "Accountancybusi")
+      inp.addEventListener("focus", function () {
+        if (o.text && inp.value.trim() && !/,\s*$/.test(inp.value)) inp.value = inp.value.replace(/\s+$/, "") + ", ";
+        if (o.text) { justFocused = true; toEnd(); setTimeout(toEnd, 0); setTimeout(toEnd, 60); setTimeout(function () { justFocused = false; }, 400); }
+        show();
+      });
+      // a tap puts the cursor where the finger was (often in the middle of a word); for a new item it must be at the end
+      var justFocused = false;
+      function toEnd() { try { var L = inp.value.length; inp.setSelectionRange(L, L); } catch (e) {} }
+      inp.addEventListener("click", function () { if (o.text && justFocused) toEnd(); });
+      inp.addEventListener("input", function () { if (!quiet) show(); });
+      // a tap anywhere outside this box closes the list (phones do not always blur the box)
+      document.addEventListener("pointerdown", function (e) { if (!wrap.contains(e.target)) hide(); }, true);
+      inp.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") { var t = token(); if (t) { e.preventDefault(); var first = drop.querySelector(".tsp-opt"); if (first) first.click(); else add(t); } }
+      });
+      inp.addEventListener("blur", function () { setTimeout(function () { hide(); normalize(); }, 180); });
+      var api = { renderTags: renderTags, normalize: normalize, reset: function () { if (!o.text) inp.value = ""; renderTags(); hide(); } };
+      pickers.push(api); renderTags(); return api;
     }
-    function subjList() {
-      var out = [];
-      T_CLASSES.forEach(function (c) { if (cls && has(cls.value, c)) (T_SUBJ[c] || []).forEach(function (x) { if (out.indexOf(x) === -1) out.push(x); }); });
-      return out.length ? out : (cfg.subjDefault || T_DEFAULT);
+
+    if (cls) makePicker({ input: cls, text: true, options: function () { return T_CLASSES.slice(); }, getList: function () { return list(cls.value); }, setList: function () {}, placeholder: "Type to search, e.g. 11, NEET, Class 9–10", hint: "Type to search" });
+    if (sub) makePicker({ input: sub, text: true, options: subjOptions, getList: function () { return list(sub.value); }, setList: function () {}, placeholder: "Type to search, e.g. phy, maths, Hindi", hint: "Type to search" });
+
+    var DAYS7 = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+    var pickDays = [];
+    var NOVEH = "Not needed (online only)";
+    function onlineOnly() { return /online only/i.test(pick.mode || ""); }
+    function daysText() {
+      if (!pickDays.length) return "";
+      if (pickDays.length === 7) return "All 7 days";
+      return DAYS7.filter(function (x) { return pickDays.indexOf(x) > -1; }).join(", ");
     }
     function slotLine() {
       var p = [];
-      if (pick.areas.length) p.push("Areas: " + pick.areas.join(", "));
-      if (pick.mode.length) p.push("Mode: " + pick.mode.join(", "));
-      if (pick.days.length) p.push("Days: " + pick.days.join(", "));
-      if (pick.time.length) p.push("Time: " + pick.time.join(", "));
+      if (pick.areas.length && !onlineOnly()) p.push("Areas: " + pick.areas.join(", "));
+      if (pick.mode) p.push("Mode: " + pick.mode);
+      var dt = daysText(); if (dt) p.push("Days: " + dt);
+      if (pick.perweek) p.push("Classes/week: " + pick.perweek);
+      if (pick.dur) p.push("Time/class: " + pick.dur);
       return p.length ? "✔ " + p.join(" | ") : "";
     }
     function writeSlots() {
@@ -2572,28 +2674,100 @@ textarea.pf-in{min-height:56px;resize:vertical}
       slots.value = l ? l + (own ? "\n" + own : "") : own;
       try { slots.dispatchEvent(new Event("input", { bubbles: true })); } catch (e) {}
     }
-    function render() {
-      var c = document.getElementById(P + "cls"); if (c && cls) c.innerHTML = chips(cfg.classList || T_CLASSES, cls, "cls");
-      var s = document.getElementById(P + "sub"); if (s && sub) s.innerHTML = chips(cls ? subjList() : (cfg.subjDefault || T_DEFAULT), sub, "sub");
-      ["areas", "mode", "days", "time"].forEach(function (k) {
-        var e = document.getElementById(P + k); if (!e) return;
-        var arr = { areas: T_AREAS, mode: T_MODE, days: T_DAYS, time: T_TIME }[k];
-        e.innerHTML = arr.map(function (x) { var on = pick[k].indexOf(x) > -1; return '<button type="button" class="chip' + (on ? " on" : "") + '" data-tsa="' + k + '" data-v="' + E(x) + '">' + (on ? "✓ " : "") + E(x) + "</button>"; }).join("");
+
+    var modeSel, perSel, durSel, areasWrap, vehFld, vehSel, vehPrev = "", feeSel, feeOrig = null, feeType = "";
+    function applyMode() {
+      var on = onlineOnly();
+      if (areasWrap) areasWrap.style.display = on ? "none" : "";
+      if (vehFld) vehFld.style.display = on ? "none" : "";
+      if (vehSel) {
+        var has = [].some.call(vehSel.options, function (o) { return o.value === NOVEH; });
+        if (on) {
+          if (!has) { vehPrev = vehSel.value; var op = document.createElement("option"); op.value = NOVEH; op.textContent = NOVEH; vehSel.appendChild(op); }
+          vehSel.value = NOVEH;
+        } else if (has) {
+          [].slice.call(vehSel.options).forEach(function (o) { if (o.value === NOVEH) vehSel.removeChild(o); });
+          vehSel.value = vehPrev || vehSel.options[0].value;
+        }
+        try { vehSel.dispatchEvent(new Event("change", { bubbles: true })); } catch (e) {}
+      }
+    }
+    function paintDays() {
+      [].forEach.call(form.querySelectorAll("[data-ts-day]"), function (b) {
+        var on = pickDays.indexOf(b.getAttribute("data-ts-day")) > -1;
+        b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false");
       });
     }
-    form.addEventListener("click", function (e) {
-      var b = e.target.closest && e.target.closest("[data-tsa]"); if (!b || !form.contains(b)) return;
-      e.preventDefault();
-      var a = b.getAttribute("data-tsa"), v = b.getAttribute("data-v");
-      if (a === "cls") toggle(cls, v);
-      else if (a === "sub") toggle(sub, v);
-      else { var arr = pick[a], i = arr.indexOf(v); if (i > -1) arr.splice(i, 1); else arr.push(v); writeSlots(); }
-      render();
-    });
-    if (cls) cls.addEventListener("input", render);
-    if (sub) sub.addEventListener("input", function () { var s = document.getElementById(P + "sub"); if (s) s.innerHTML = chips(cls ? subjList() : (cfg.subjDefault || T_DEFAULT), sub, "sub"); });
-    form.addEventListener("reset", function () { setTimeout(function () { pick = { areas: [], mode: [], days: [], time: [] }; render(); }, 0); });
-    render();
+    function paintFee() {
+      [].forEach.call(form.querySelectorAll("[data-ts-fee]"), function (b) {
+        var on = b.getAttribute("data-ts-fee") === feeType; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      if (!feeSel || !feeOrig) return;
+      var cur = feeSel.value;
+      var keep = feeOrig.filter(function (o, i) { return i === 0 || !feeType || (feeType === "month" ? /month/i.test(o[1]) : /class/i.test(o[1])); });
+      feeSel.innerHTML = keep.map(function (o) { return '<option value="' + E(o[0]) + '">' + E(o[1]) + "</option>"; }).join("");
+      var ok = keep.some(function (o) { return o[0] === cur; });
+      feeSel.value = ok ? cur : "";
+      try { feeSel.dispatchEvent(new Event("change", { bubbles: true })); } catch (e) {}
+    }
+
+    if (slots && cfg.slotChips) {
+      vehSel = document.getElementById("tutVehicle"); feeSel = document.getElementById("tutFeesRange");
+      vehFld = vehSel ? (vehSel.closest(".field") || vehSel.parentNode) : null;
+      // 1) Teaching mode is asked first, above vehicle / travel, so a teacher never answers questions that do not apply
+      var mb = document.createElement("div"); mb.className = "ts-box";
+      mb.innerHTML = '<div class="field"><label for="' + P + 'mode">Teaching mode <span class="fm-opt" style="font-weight:400;color:var(--muted,#64748b)">(choose first)</span></label><select id="' + P + 'mode" class="input"><option value="">Select…</option>' + T_MODE.map(function (x) { return "<option>" + E(x) + "</option>"; }).join("") + "</select></div>";
+      var grid = vehSel ? (vehSel.closest(".grid-2") || vehFld) : null;
+      var fld = slots.closest(".field") || slots;
+      if (grid && grid.parentNode) grid.parentNode.insertBefore(mb, grid); else fld.parentNode.insertBefore(mb, fld);
+      // 2) Areas, days, classes per week and time per class, just above the notes box
+      var d = document.createElement("div"); d.className = "ts-box";
+      d.innerHTML =
+        '<div id="' + P + 'areaswrap"><label class="sf-lbl" style="display:block;font-size:13px;font-weight:700;color:#334155;margin:2px 0 4px">Other areas you can travel to <span style="font-weight:400;color:#64748b">(optional — search and tap, add as many as you like)</span></label>' +
+        '<input id="' + P + 'areas" class="input" type="text" aria-label="Other areas you can travel to"></div>' +
+        '<div style="margin-top:10px"><label class="sf-lbl" style="display:block;font-size:13px;font-weight:700;color:#334155;margin:2px 0 6px">Days you can teach <span style="font-weight:400;color:#64748b">(tap all that apply)</span></label><div class="ts-pills">' +
+        DAYS7.map(function (x) { return '<button type="button" data-ts-day="' + x + '" aria-pressed="false">' + x + "</button>"; }).join("") + "</div></div>" +
+        '<div class="tsp-pair"><div><label for="' + P + 'perweek">Classes per week</label><select id="' + P + 'perweek" class="input"><option value="">Select…</option>' + ["2", "3", "4", "5", "6", "Flexible"].map(function (x) { return "<option>" + E(x) + "</option>"; }).join("") + "</select></div>" +
+        '<div><label for="' + P + 'dur">Time per class</label><select id="' + P + 'dur" class="input"><option value="">Select…</option>' + ["45 min", "1 hour", "1.5 hours", "2 hours"].map(function (x) { return "<option>" + E(x) + "</option>"; }).join("") + "</select></div></div>";
+      fld.parentNode.insertBefore(d, fld);
+      areasWrap = document.getElementById(P + "areaswrap");
+      var ai = document.getElementById(P + "areas");
+      makePicker({ input: ai, text: false, options: localities, getList: function () { return pick.areas.slice(); }, setList: function (a) { pick.areas = a; writeSlots(); }, placeholder: "🔍 Type an area, e.g. Lan, Sigra, Bhel…", hint: "Type an area name" });
+      modeSel = document.getElementById(P + "mode"); perSel = document.getElementById(P + "perweek"); durSel = document.getElementById(P + "dur");
+      modeSel.addEventListener("change", function () { pick.mode = modeSel.value; applyMode(); writeSlots(); });
+      perSel.addEventListener("change", function () { pick.perweek = perSel.value; writeSlots(); });
+      durSel.addEventListener("change", function () { pick.dur = durSel.value; writeSlots(); });
+      d.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-ts-day]"); if (!b) return;
+        var v = b.getAttribute("data-ts-day"), i = pickDays.indexOf(v);
+        if (i > -1) pickDays.splice(i, 1); else pickDays.push(v);
+        paintDays(); writeSlots();
+      });
+      // 3) Fee type first (Monthly or Per class), then only that kind of range is listed
+      if (feeSel) {
+        feeOrig = [].map.call(feeSel.options, function (o) { return [o.value, o.textContent]; });
+        var ff = feeSel.closest(".field") || feeSel.parentNode;
+        var fb = document.createElement("div"); fb.className = "ts-pills"; fb.style.margin = "2px 0 6px";
+        fb.innerHTML = '<button type="button" data-ts-fee="month" aria-pressed="false">📅 Monthly</button><button type="button" data-ts-fee="class" aria-pressed="false">⏱ Per class</button>';
+        ff.insertBefore(fb, feeSel);
+        fb.addEventListener("click", function (e) {
+          var b = e.target.closest("[data-ts-fee]"); if (!b) return;
+          var v = b.getAttribute("data-ts-fee"); feeType = feeType === v ? "" : v; paintFee();
+        });
+      }
+      slots.rows = 2;
+      slots.placeholder = "Your choices above appear here automatically. You can add any extra note, e.g. “Evening only, can also take 2 students together”.";
+      var lab = form.querySelector('label[for="' + slots.id + '"]');
+      if (lab) lab.innerHTML = 'Your teaching preferences <span class="req">*</span> <small style="font-weight:400;color:var(--muted);">(filled from your choices above — add a note if you like)</small>';
+    }
+
+    form.addEventListener("submit", function () { pickers.forEach(function (p) { p.normalize(); }); }, true);
+    form.addEventListener("reset", function () { setTimeout(function () {
+      pick = { areas: [], mode: "", perweek: "", dur: "" }; pickDays = []; feeType = "";
+      if (modeSel) modeSel.value = ""; if (perSel) perSel.value = ""; if (durSel) durSel.value = "";
+      applyMode(); paintDays(); paintFee();
+      pickers.forEach(function (p) { p.reset(); });
+    }, 0); });
   };
 })();
 
@@ -2626,7 +2800,191 @@ textarea.pf-in{min-height:56px;resize:vertical}
 
 (function () { function go() {
 try { window.alennSmartForm({"form": "pfForm", "cls": "pfClass", "exact": "pfExact", "subj": "pfSubj", "name": "pfName", "kidAfterSel": "#pfSubj", "timeBeforeSel": "label[for=pfHeard]", "inputClass": "pf-in", "recap": false}); } catch (e) {}
+try { window.alennSmartForm({"form": "localityDemoForm", "cls": "studentClass", "exact": "exactClass", "subj": "subjectsNeeded", "subjChips": "s24Subj", "name": "parentName", "kidAfterSel": "#subjectsNeeded", "timeBeforeSel": "#localityDemoForm label[for=lpHeard]", "inputClass": "form-control", "recap": false}); } catch (e) {}
 } if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go(); })();
 </script>
+<!-- site24:start --><style id="s24-css">
+.s24{box-sizing:border-box;margin:0 0 14px;border:1px solid #bbf7d0;border-radius:16px;background:#f0fdf4;color:#14532d;font-family:inherit;text-align:left}.s24 *{box-sizing:border-box}
+.s24 .s24-o{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:56px;margin:0;padding:9px 12px 9px 14px;border:0;border-radius:16px;background:none;box-shadow:none;color:#14532d;font-family:inherit;text-align:left;cursor:pointer}.s24 .s24-o b{display:block;font-size:14.5px;line-height:1.35;color:#14532d}.s24 .s24-o small{display:block;font-size:12.5px;line-height:1.4;font-weight:400;color:#334155}.s24 .s24-o u{flex:none;padding:10px 13px;border-radius:12px;background:#15803d;color:#fff;font-size:13.5px;font-weight:800;text-decoration:none;white-space:nowrap}
+.s24 .s24-i{display:grid;gap:9px;padding:0 14px 14px}.s24 .s24-i[hidden]{display:none}.s24 .s24-i input{width:100%;min-height:48px;margin:0;padding:0 13px;border:1.5px solid #cbd5e1;border-radius:13px;background:#fff;color:#0f172a;font-family:inherit;font-size:16px}.s24 .s24-i button{min-height:50px;margin:0;padding:0 12px;border:0;border-radius:14px;background:#15803d;color:#fff;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer}.s24 .s24-i button:disabled{opacity:.6}.s24 .s24-i small{font-size:12.5px;line-height:1.45;color:#475569}.s24 .s24-i .er{color:#b91c1c;font-weight:700}.s24 .s24-i .er[hidden]{display:none}
+.s24-ok{padding:13px 14px;font-size:14px;line-height:1.5}.s24-ok b{display:block;font-size:15px}.s24-say{display:block;margin-top:4px;font-size:12.5px;line-height:1.4;font-weight:400;color:#475569}
+.s24-row{display:grid!important;grid-auto-flow:column;grid-auto-columns:1fr;gap:0!important;margin:6px 0 12px!important;border:1.5px solid #cbd5e1;border-radius:13px;overflow:hidden!important;background:#fff}.s24-row:empty{display:none!important}form[data-sf] .s24-row .chip{min-width:0;min-height:44px;margin:0;padding:0 2px;border:0;border-left:1px solid #e2e8f0;border-radius:0;background:#fff;white-space:nowrap;font-size:13px;text-align:center;justify-content:center}form[data-sf] .s24-row .chip:first-child{border-left:0}
+form[data-sf] .sf-goals .chip,form[data-sf] .sf-est .chip{min-height:38px;margin:0;padding:7px 12px;border:1px solid #cbd5e1;border-radius:999px;background:#f8fafc;color:#1e293b;font-family:inherit;font-size:12.5px;font-weight:700;line-height:1.25;cursor:pointer}form[data-sf] .sf-goals .chip.on,form[data-sf] .sf-est .chip.on{border-color:#1d4ed8;background:#1d4ed8;color:#fff}
+.s24-ex{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 8px}.s24-ex:empty{display:none}.s24-ex button,.s24-near button{min-height:40px;margin:0;padding:0 13px;border:1.5px solid #cbd5e1;border-radius:999px;background:#fff;color:#1e293b;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer}.s24-ex button.on,.s24-near button.on{border-color:#1d4ed8;background:#1d4ed8;color:#fff}
+.s24-two{margin:8px 0;padding:9px 11px;border:1.5px solid #f59e0b;border-radius:12px;background:#fffbeb;color:#78350f;font-size:13px;line-height:1.45}.s24-two[hidden]{display:none}.s24-two button{display:block;min-height:40px;margin-top:7px;padding:0 13px;border:0;border-radius:10px;background:#1d4ed8;color:#fff;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+.s24-wa{margin:4px 0 0}.s24-wa label{display:flex!important;align-items:center;gap:8px;min-height:40px;margin:0!important;font-size:13.5px!important;font-weight:600!important;line-height:1.35;color:#334155!important;cursor:pointer}.s24-wa input[type=checkbox]{flex:none;width:18px!important;height:18px!important;min-width:0;margin:0!important;accent-color:#1d4ed8}.s24-wa input[type=tel]{width:100%;box-sizing:border-box;min-height:46px;padding:0 13px;border:1.5px solid #cbd5e1;border-radius:13px;background:#fff;color:#0f172a;font-family:inherit;font-size:16px}.s24-wa [hidden]{display:none!important}.s24-wa small{display:block;margin-top:3px;font-size:12.5px;line-height:1.4;font-weight:400;color:#475569}.s24-wa .er{color:#b91c1c;font-weight:700}
+.s24-loc{margin:8px 0 0}.s24-loc>button{width:100%;min-height:46px;margin:0;border:1.5px solid #bfdbfe;border-radius:12px;background:#eff6ff;color:#1d4ed8;font-family:inherit;font-size:14.5px;font-weight:700;cursor:pointer}.s24-loc>button.ok{border-color:#86efac;background:#f0fdf4;color:#166534}.s24-loc small{display:block;margin-top:4px;font-size:12.5px;line-height:1.45;font-weight:400;color:#475569}.s24-loc small.wn{color:#b45309}.s24-loc small button{margin-left:6px;padding:0;border:0;background:none;color:#1d4ed8;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}.s24-near{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}.s24-near[hidden]{display:none}.s24-near b{flex:1 1 100%;font-size:13px;color:#0f172a}
+.s24-back{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;padding:9px 13px;border:1px solid #bfdbfe;border-radius:14px;background:#eff6ff;color:#0f2a5f;font-size:13.5px;line-height:1.45}.s24-back button{flex:none;min-height:40px;margin:0;padding:0 6px;border:0;background:none;color:#1d4ed8;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+</style>
+<script id="s24-js">
+/* 24 Dec 2026: the same helps as on the main page.
+   1) The list "Who did you speak with?" and the staff links follow the CRM (a coordinator who joined or left).
+   2) A form that is not finished (name and full number are there) goes to the CRM list "Forms not finished". It is not a lead, no message is sent.
+   3) "Call me back": only name and number.
+   4) If the CRM is busy, the form is sent again by itself (2 more tries). The server says busy before it saves anything, so nothing is saved twice.
+   5) As on the main form: another WhatsApp number, "Use my current location", tap the exact class, a note when two classes are written, and what was typed stays on this phone for 7 days. */
+(function () {
+  var API = "https://script.google.com/macros/s/AKfycbw7WY8EktIWrZ4Hsb0EutM7wx_f4JCFqHIO0dETa3yAoA3oi3Ec6wSxOOXJK6aNnMLA0A/exec", $ = function (i) { return document.getElementById(i); }, V = function (i) { var e = $(i); return e ? String(e.value || "").trim() : ""; };
+  var ALL = [], net = window.fetch.bind(window), wait = function (n) { return new Promise(function (r) { setTimeout(r, n); }); };
+  // form id, kind, name and phone boxes, what each box means for the main form
+  var F = [
+    ["areaLeadForm", "parent", "alName", "alPhone", { inqEmail: "alEmail", inqClass: "alClass", inqSpecificClass: "alExactClass", inqSubjects: "alSubjects", inqAddress: "alAddress", inqMode: "alMode" }, "alLocality"],
+    ["localityDemoForm", "parent", "parentName", "parentPhone", { inqEmail: "parentEmail", inqClass: "studentClass", inqSpecificClass: "exactClass", inqSubjects: "subjectsNeeded", inqAddress: "homeAddress", inqMode: "studyMode" }, "parentColony"],
+    ["pfForm", "parent", "pfName", "pfPhone", { inqEmail: "pfEmail", inqClass: "pfClass", inqSpecificClass: "pfExact", inqSubjects: "pfSubj", inqAddress: "pfAddr" }, "pfColony"],
+    ["parentLeadForm", "parent", "pName", "pPhone", { inqClass: "pCourse", inqSubjects: "pSubjects" }, "pCity"],
+    ["portalInquiryForm", "parent", "inqName", "inqPhone", { inqEmail: "inqEmail", inqClass: "inqClass", inqSpecificClass: "inqExactClass", inqBoard: "inqBoard", inqSubjects: "inqSubjects", inqArea: "inqArea", inqAddress: "inqAddress", inqMode: "inqMode", inqGender: "inqGender", inqNotes: "inqNotes" }],
+    ["inquiryForm", "parent", "inqName", "inqPhone", { inqEmail: "inqEmail", inqClass: "inqGrade", inqSpecificClass: "inqExactClass", inqBoard: "inqBoard", inqSubjects: "inqSubject", inqArea: "inqArea", inqAddress: "inqAddress", inqMode: "inqMode" }],
+    ["tutorRegForm", "tutor", "tutName", "tutPhone", { tutEmail: "tutEmail", tutGender: "tutGender", tutQual: "tutQual", tutExp: "tutExp", tutClasses: "tutClasses", tutSubjects: "tutSubjects", tutArea: "tutArea", tutAddress: "tutAddress", tutVehicle: "tutVehicle" }],
+    ["tutorLeadForm", "tutor", "tName", "tPhone", { tutClasses: "tGrades", tutSubjects: "tSubjects", tutQual: "tQual" }],
+    ["tutorJoinForm", "tutor", "tutName", "tutPhone", { tutArea: "tutCity", tutAddress: "tutAddress", tutQual: "tutQual", tutSubjects: "tutSubjects" }],
+    ["inlineTutorJoinForm", "tutor", "inTutName", "inTutPhone", { tutArea: "inTutCity", tutAddress: "inTutAddress", tutQual: "inTutQual", tutSubjects: "inTutSubjects" }]
+  ];
+  function num(v) { var t = String(v || "").trim(), d = t.replace(/\D/g, ""); if (/^(\+|00)/.test(t) && !/^(\+|00)\s*91/.test(t)) { d = d.replace(/^00/, ""); return d.length >= 8 && d.length <= 15 ? "+" + d : ""; } if (d.length > 10) d = d.replace(/^(0+|91)(?=\d{10}$)/, ""); return /^[6-9]\d{9}$/.test(d) ? d : ""; }
+  function newKey() { var a = "", c = "abcdefghijklmnopqrstuvwxyz0123456789", r = new Uint8Array(24); try { crypto.getRandomValues(r); } catch (e) { for (var j = 0; j < 24; j++) r[j] = Math.random() * 256; } for (var i = 0; i < 24; i++) a += c[r[i] % 36]; return a; }
+  function sig() { try { return typeof window.__botSig === "function" ? window.__botSig() : {}; } catch (e) { return {}; } }
+  function src() { try { return sessionStorage.getItem("alennStaffRef") || ""; } catch (e) { return ""; } }
+
+  /* ---- 5) the same helps as on the main form ---- */
+  var AREAS = { "Lanka": [25.2785, 83.0015], "Assi": [25.289, 83.0065], "Nagwa": [25.2815, 83.008], "Samne Ghat": [25.269, 83.013], "Bhagwanpur": [25.27, 83.006], "Durgakund": [25.2885, 82.999], "Sankat Mochan": [25.2815, 82.9995], "Ravindrapuri": [25.2945, 82.999], "Shivala": [25.296, 83.006], "Bhadaini": [25.2925, 83.0065], "Bhelupur": [25.2985, 82.9985], "Khojwa": [25.2945, 82.989], "Kamachha": [25.303, 82.996], "Sonarpura": [25.301, 83.006], "Mahmoorganj": [25.304, 82.983], "Rathyatra": [25.306, 82.992], "Gurubagh": [25.308, 82.997], "Luxa": [25.3095, 82.9995], "Sigra": [25.3112, 82.9891], "Godowlia": [25.3095, 83.0065], "Chetganj": [25.318, 82.9995], "Lahurabir": [25.3205, 82.9995], "Maldahiya": [25.3205, 82.9925], "Chowk": [25.3135, 83.011], "Maidagin": [25.3185, 83.0135], "Nadesar": [25.3315, 82.9885], "Cantonment (Cantt)": [25.3373, 82.9796], "Bhojubeer": [25.35, 82.979], "Orderly Bazar": [25.346, 82.985], "Shivpur": [25.356, 82.962], "Pandeypur": [25.348, 83.0], "Paharia": [25.357, 83.011], "Ashapur": [25.365, 83.019], "Sarnath": [25.376, 83.023], "Chota Lalpur": [25.364, 82.988], "Jaitpura": [25.324, 83.012], "Alaipura": [25.329, 83.017], "Rajghat": [25.326, 83.033], "Lahartara": [25.314, 82.967], "Manduadih": [25.3, 82.97], "DLW / BLW Colony": [25.289, 82.96], "Chitaipur": [25.274, 82.977], "Sundarpur": [25.279, 82.986], "Susuwahi": [25.253, 82.979], "Karaundi": [25.269, 82.98], "Dafi": [25.247, 83.008], "Ramnagar": [25.269, 83.03], "Parao": [25.306, 83.043], "Mughalsarai (DDU Nagar)": [25.283, 83.119], "Rohania": [25.265, 82.913], "Lohta": [25.306, 82.929], "Babatpur": [25.45, 82.859], "Harhua": [25.401, 82.906], "Tarna": [25.375, 82.935] };
+  var CITY = [25.3176, 82.9739], LAST = null, DAYS7 = 7 * 864e5;
+  // form id: exact class box, class box, address box, area box, online page (no Varanasi location, the number itself is the WhatsApp number)
+  var X = { localityDemoForm: ["exactClass", "studentClass", "homeAddress", "parentColony"], areaLeadForm: ["alExactClass", "alClass", "alAddress", "alLocality"], pfForm: ["pfExact", "", "pfAddr", "pfColony"], portalInquiryForm: ["inqExactClass", "", "inqAddress", "inqArea"], inquiryForm: ["inqExactClass", "inqGrade", "inqAddress", "inqArea"], tutorRegForm: [], tutorJoinForm: [], inlineTutorJoinForm: [] };
+  function fire(e, a) { (a || ["input", "change"]).forEach(function (t) { try { e.dispatchEvent(new Event(t, { bubbles: true })); } catch (x) {} }); }
+  function mk(tag, cls, html) { var d = document.createElement(tag); d.className = cls; d.innerHTML = html || ""; ["input", "change"].forEach(function (t) { d.addEventListener(t, function (e) { if (e.target.closest(".s24-near")) return; e.stopPropagation(); }); }); return d; }
+  function exactOf(t) { t = String(t || ""); if (/Pre-?Primary|Early Years/i.test(t)) return ["Nursery", "LKG", "UKG"]; if (/Class(es)? 1 ?(to|–|-) ?5/i.test(t)) return ["Class 1", "Class 2", "Class 3", "Class 4", "Class 5"]; if (/Class(es)? 6 ?(to|–|-) ?8/i.test(t)) return ["Class 6", "Class 7", "Class 8"]; if (/NEET|JEE/i.test(t)) return ["Class 11", "Class 12", "Dropper"]; if (/9 ?(to|–|-|&|and) ?10/i.test(t)) return ["Class 9", "Class 10"]; if (/11 ?(to|–|-|&|and) ?12/i.test(t)) return ["Class 11", "Class 12"]; var m = t.match(/Class (9|10|11|12)\b/i); return m ? ["Class " + m[1]] : []; }
+  function helps(x) {
+    var c = X[x.f[0]], p = $(x.f[3]), f = $(x.f[0]); if (!c) return;
+    // WhatsApp number when it is not the same
+    var w = mk("div", "s24-wa", '<label><input type="checkbox" checked> This number is also on WhatsApp</label><div hidden><input type="tel" inputmode="tel" maxlength="17" placeholder="WhatsApp number" aria-label="WhatsApp number"><small>Leave it empty if you do not use WhatsApp.</small><small class="er" role="alert" hidden>Please write the full 10-digit WhatsApp number, or leave it empty.</small></div>'), ck = w.querySelector("input"), bx = w.children[1], wi = bx.querySelector("input"), er = bx.querySelector(".er");
+    (p.parentNode.querySelector(".s24-say") || p).after(w); wi.oninput = function () { er.hidden = true; }; ck.onchange = function () { bx.hidden = ck.checked; er.hidden = true; if (ck.checked) wi.value = ""; else wi.focus(); };
+    x.wa = function () { if (ck.checked) return null; var v = wi.value.trim(), n = num(v); return !v ? { no: true } : /^[6-9]\d{9}$/.test(n) ? (n === num(V(x.f[3])) ? null : { n: n }) : { bad: true }; };
+    x.waReset = function () { ck.checked = true; bx.hidden = true; wi.value = ""; er.hidden = true; };
+    window.addEventListener("submit", function (e) { if (e.target !== f) return; LAST = x; var v = x.wa(); if (v && v.bad) { e.preventDefault(); e.stopImmediatePropagation(); er.hidden = false; wi.scrollIntoView({ block: "center" }); wi.focus(); } }, true);
+    if (x.f[1] !== "parent") return;
+    // exact class by one tap
+    var ex = $(c[0]), cl = c[1] && $(c[1]);
+    if (ex && cl) { var row = mk("div", "s24-ex"); ex.parentNode.insertBefore(row, ex); var draw = function () { var o = cl.options[cl.selectedIndex]; row.innerHTML = exactOf(o && (o.value || o.text) ? o.text : "").map(function (t) { return '<button type="button"' + (ex.value.trim().toLowerCase() === t.toLowerCase() ? ' class="on"' : "") + ">" + t + "</button>"; }).join(""); }; cl.addEventListener("change", draw); ex.addEventListener("input", draw); f.addEventListener("reset", function () { setTimeout(draw, 0); }); row.onclick = function (e) { var b = e.target.closest("button"); if (b) { ex.value = b.textContent; fire(ex); draw(); } }; draw(); }
+    // two classes in one box
+    if (ex) { var two = mk("div", "s24-two", '👨‍👧 <b>Two children / two classes?</b> Add the 2nd class separately. दूसरी क्लास के लिए नीचे का बटन दबाएँ।<button type="button">+ Add 2nd child</button>'); two.hidden = true; ex.after(two); var kid = function () { return f.querySelector('[data-sfa="kidopen"]'); }; ex.addEventListener("input", function () { var k = kid(); two.hidden = !k || k.style.display === "none" || !/(?:\b(?:1[0-2]|[1-9])(?:st|nd|rd|th)?\b)\s*(?:,|&|\+|\/|\band\b|\baur\b|\bor\b|और)/i.test(ex.value); }); two.querySelector("button").onclick = function () { var k = kid(); if (k) k.click(); two.hidden = true; }; }
+    // location, one reading, only on a tap; nothing is sent to a map company
+    var ad = $(c[2]), ar = $(c[3]); if (!ad || !navigator.geolocation) return;
+    var IDLE = "Optional. Tap only if you are at home now. It is used once, so the tutor can find your home. No tracking.", L = mk("div", "s24-loc", '<button type="button">📍 Use my current location</button><small></small><div class="s24-near" hidden></div>'), b = L.children[0], nt = L.children[1], nr = L.children[2]; ad.after(L);
+    var note = function (t, w) { nt.textContent = t; nt.className = w ? "wn" : ""; }, clear = function (t, w) { x.pos = ""; b.disabled = false; b.className = ""; b.textContent = "📍 Use my current location"; nr.hidden = true; nr.innerHTML = ""; note(t || IDLE, w); }, km = function (a, q) { var r = Math.PI / 180, u = (q[1] - a[1]) * r * Math.cos((a[0] + q[0]) / 2 * r), v = (q[0] - a[0]) * r; return Math.sqrt(u * u + v * v) * 6371; }; clear(); x.locReset = clear;
+    b.onclick = function () {
+      if (x.pos || b.disabled) return; b.disabled = true; b.textContent = "⏳ Finding your location…"; note("Your phone may ask for permission. Tap Allow.");
+      navigator.geolocation.getCurrentPosition(function (g) {
+        var q = [g.coords.latitude, g.coords.longitude]; if (km(q, CITY) > 45) return clear("You seem to be outside Varanasi, so no location was added. Please write the home address.", true); if (g.coords.accuracy > 500) return clear("The phone could not find the exact place. Turn on GPS and tap again, or write the address.", true);
+        x.pos = q[0].toFixed(5) + "," + q[1].toFixed(5); b.disabled = false; b.className = "ok"; b.textContent = "✅ Location added"; note("Please also write your house number and gali."); var rm = document.createElement("button"); rm.type = "button"; rm.textContent = "Remove location"; rm.onclick = function () { clear(); }; nt.appendChild(rm);
+        var n = Object.keys(AREAS).map(function (k) { return [k, km(q, AREAS[k])]; }).filter(function (z) { return z[1] <= 3; }).sort(function (a, z) { return a[1] - z[1]; }).slice(0, 4); if (!n.length || !ar) return; nr.innerHTML = "<b>Tap your area:</b>"; nr.hidden = false;
+        n.forEach(function (z) { var k = document.createElement("button"); k.type = "button"; k.textContent = z[0]; k.onclick = function () { ar.value = z[0]; fire(ar, ["input", "change", "blur"]); [].forEach.call(document.querySelectorAll(".loc-drop.open"), function (d) { d.classList.remove("open"); }); [].forEach.call(nr.querySelectorAll("button"), function (y) { y.className = y === k ? "on" : ""; }); }; nr.appendChild(k); });
+      }, function (e) { clear(e && e.code === 1 ? "No problem. Please write your area and address." : "Location not found. Please write your area and address.", true); }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
+    };
+  }
+  // put into the lead just before it is sent
+  function add(b) {
+    var x = LAST, d = b.data; if (!x || !d || (b.action === "addTutor") !== (x.f[1] === "tutor")) return; var w = x.wa && x.wa(), n = [];
+    if (b.action === "addTutor") { if (x.f[0] === "tutorLeadForm" && !d.classes && V("tGrades")) d.classes = V("tGrades"); if (w) d.waPhone = w.no ? "None" : w.n; return; }
+    if (/^(localityDemoForm|areaLeadForm)$/.test(x.f[0])) { var f = $(x.f[0]), q = typeof f.alennSmartExtras === "function" ? f.alennSmartExtras() : ""; if (q) n.push(q); }
+    if (w) n.push(w.no ? "WhatsApp: not on this phone number" : "WhatsApp number: " + w.n);
+    if (x.pos) { var m = "Map: https://maps.google.com/?q=" + x.pos; if ((String(d.address || "") + " | " + m).length <= 300) d.address = (d.address ? d.address + " | " : "") + m; else n.push(m); }
+    if (n.length) d.notes = (d.notes ? d.notes + " | " : "") + n.join(" | ");
+  }
+  // what was typed stays on this phone for 7 days (never the policy tick)
+  function mem(x) { return "alennPage_" + location.pathname.split("/").pop() + "_" + x.f[0]; }
+  function boxes(x) { return [].filter.call($(x.f[0]).elements, function (e) { return e.id && !/^(checkbox|radio|hidden|button|submit)$/.test(e.type) && !/xq_ref|pf_hp|Source$|-sf-|-ts-|Heard/i.test(e.id + e.name) && !e.closest(".s24,.s24-wa"); }); }
+  function save(x) {
+    if (!x.used || x.stop) return; try {
+      if (x.f[0] === "pfForm") { if (num(V("pfPhone"))) localStorage.setItem("alennPfSaved", JSON.stringify({ name: V("pfName"), phone: V("pfPhone"), email: V("pfEmail").toLowerCase(), colony: V("pfColony"), addr: V("pfAddr") })); return; }
+      var o = {}; boxes(x).forEach(function (e) { if (e.value && (e.tagName !== "SELECT" || e.selectedIndex > 0)) o[e.id] = e.value; }); if (V(x.f[2]) || V(x.f[3])) localStorage.setItem(mem(x), JSON.stringify({ t: Date.now(), o: o }));
+    } catch (e) {}
+  }
+  function forget(x) { try { if (x.f[0] !== "pfForm") localStorage.removeItem(mem(x)); } catch (e) {} if (x.bar) { x.bar.remove(); x.bar = null; } }
+  function bring(x) {
+    if (x.f[0] === "pfForm") return; var s = null; try { s = JSON.parse(localStorage.getItem(mem(x)) || "null"); } catch (e) {} if (!s || Date.now() - s.t > DAYS7) return forget(x); var B = boxes(x); if (V(x.f[2]) || V(x.f[3])) return;
+    B.forEach(function (e) { var v = s.o[e.id]; if (v === undefined) return; if (e.tagName === "SELECT" && ![].some.call(e.options, function (q) { return q.value === v; })) return; e.value = v; }); B.forEach(function (e) { if (s.o[e.id] !== undefined && !/Loc|Area$/.test(e.id)) fire(e); }); B.forEach(function (e) { if (s.o[e.id] !== undefined && e.tagName !== "SELECT") e.value = s.o[e.id]; });
+    [].forEach.call(document.querySelectorAll(".loc-drop.open,.tsp-drop.open"), function (d) { d.classList.remove("open"); });
+    x.bar = mk("div", "s24-back", "<span><b>Your earlier details are filled in.</b> Please complete the rest and submit.</span><button type=\"button\">Start again</button>"); var f = $(x.f[0]); f.parentNode.insertBefore(x.bar, f); x.bar.querySelector("button").onclick = function () { forget(x); f.reset(); if (x.waReset) x.waReset(); if (x.locReset) x.locReset(); x.used = false; };
+  }
+
+  /* ---- 4) busy: asked again ---- */
+  window.fetch = function (u, o) {
+    var b = null; if (String(u && u.url || u) === API && o && o.method === "POST" && typeof o.body === "string" && /"action":\s*"(addLead|addTutor)"/.test(o.body)) try { b = JSON.parse(o.body); } catch (e) {}
+    if (!b) return net.apply(null, arguments);
+    try { add(b); } catch (e) {} var q = Object.assign({}, o, { body: JSON.stringify(b) }); if (q.mode === "no-cors") delete q.mode; // the answer can be read, so "busy" is not missed
+    var go = function (n) { return net(u, q).then(function (r) { return r.clone().json().then(function (j) { if (j && j.busy && n < 2) return wait(2500 * (n + 1)).then(function () { return go(n + 1); }); if (j && /^(ok|duplicate)$/.test(j.status)) sent(b); return r; }, function () { return r; }); }); };
+    return go(0);
+  };
+  function sent(b) { var p = num(b.data && b.data.phone); ALL.forEach(function (x) { if (num(V(x.f[3])) === p || !V(x.f[3])) { x.stop = true; forget(x); if (x.waReset) x.waReset(); if (x.locReset) x.locReset(); } }); }
+
+  /* ---- 2) not finished ---- */
+  function area(x) { var c = x.f[5] ? V(x.f[5]) : "", a = typeof window.AREA_NAME === "string" ? window.AREA_NAME : ""; if (x.f[0] === "parentLeadForm") { var r = $("pRegion"), t = (r && r.value) || V("pLocSearch"); return [t, c].filter(Boolean).join(", "); } a = a || x.area || ""; return c ? (a && a !== "Varanasi" ? a + ", " + c : c) : a === "Varanasi" ? "" : a; }
+  function read(x) {
+    var p = x.f[1] === "tutor" ? "tut" : "inq", o = {}; o[p + "Name"] = V(x.f[2]); o[p + "Phone"] = num(V(x.f[3]));
+    Object.keys(x.f[4]).forEach(function (k) { var v = V(x.f[4][k]); if (v) o[k] = v.slice(0, /Subjects$/.test(k) ? 900 : 500); });
+    if (p === "inq" && !o.inqArea) { var a = area(x); if (a) o.inqArea = a.slice(0, 120); } if (x.f[0] === "parentLeadForm") o.inqMode = "Online"; var w = x.wa && x.wa(); if (w && !w.bad) { o._wa = "0"; if (w.n) o[p + "Wa"] = w.n; }
+    return o;
+  }
+  function body(x, o, cb) { var d = { key: x.key, kind: x.f[1], src: src(), fields: o }; if (cb) d.callback = true; return JSON.stringify(Object.assign({ action: "saveFormDraft", data: d }, sig())); }
+  function keep(x, bye) {
+    if (x.stop || !x.used || x.n >= 20) return; var o = read(x), p = x.f[1] === "tutor" ? "tut" : "inq", j = JSON.stringify(o); if (o[p + "Name"].length < 2 || !o[p + "Phone"] || x.sent === j) return; x.n++; x.sent = j; var b = body(x, o);
+    if (bye) { try { if (navigator.sendBeacon(API, new Blob([b], { type: "text/plain;charset=utf-8" }))) return; } catch (e) {} }
+    net(API, { method: "POST", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: b }).catch(function () { x.sent = ""; });
+  }
+
+  /* ---- 3) Call me back ---- */
+  function callBox(x) {
+    var f = $(x.f[0]), id = "s24-" + x.f[0], d = document.createElement("div"); d.className = "s24"; d.id = id;
+    d.innerHTML = '<button type="button" class="s24-o" aria-expanded="false"><span><b>Don\'t want to fill the form?</b><small>Give only your name and number · सिर्फ़ नाम और नंबर दें</small></span><u>Call me back</u></button><div class="s24-i" hidden><input type="text" maxlength="60" autocomplete="name" placeholder="Your name" aria-label="Your name"><input type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="Mobile number" aria-label="Mobile number"><small class="er" role="alert" hidden></small><button type="button">Call me back</button><small>Our coordinator will call you and fill the form for you.</small></div>';
+    var s = $("pfScroll"); if (x.f[0] === "pfForm" && s) s.insertBefore(d, s.firstChild); else f.parentNode.insertBefore(d, f);
+    var o = d.children[0], q = d.children[1], I = q.querySelectorAll("input"), go = q.querySelector("button"), er = q.querySelector(".er"), say = function (t) { er.textContent = t; er.hidden = !t; };
+    ["input", "change"].forEach(function (t) { d.addEventListener(t, function (e) { e.stopPropagation(); }); });
+    o.onclick = function () { q.hidden = !q.hidden; o.setAttribute("aria-expanded", String(!q.hidden)); if (!q.hidden) { if (!I[0].value) I[0].value = V(x.f[2]); if (!I[1].value) I[1].value = V(x.f[3]); I[0].focus(); } };
+    q.onkeydown = function (e) { if (e.key === "Enter" && e.target.tagName === "INPUT") { e.preventDefault(); go.click(); } };
+    go.onclick = function () {
+      var n = I[0].value.trim(), p = num(I[1].value); if (n.length < 2) { say("Please write your name."); I[0].focus(); return; } if (!p) { say(/^(\+|00)/.test(I[1].value.trim()) ? "Please write the full number with the country code." : "Please write the full 10-digit mobile number."); I[1].focus(); return; }
+      say(""); go.disabled = true; go.textContent = "Sending…"; var w = read(x); w.inqName = n; w.inqPhone = p; Object.keys(w).forEach(function (k) { if (!w[k]) delete w[k]; });
+      var bad = function (t) { go.disabled = false; go.textContent = "Call me back"; say(t || "Not sent. Please check the internet and try again, or WhatsApp us on +91 99199 91185."); }, b = body(x, w, true);
+      var run = function (i) { net(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: b }).then(function (r) { return r.json(); }).then(function (r) {
+        if (r && r.busy && i < 2) return void setTimeout(function () { run(i + 1); }, 2500 * (i + 1)); if (!r || r.status !== "ok" || !r.callback) return bad(r && r.message);
+        d.innerHTML = '<div class="s24-ok" role="status"><b></b><span></span></div>'; d.querySelector("b").textContent = "✅ Thank you, " + n.split(" ")[0] + " ji. We will call you."; d.querySelector("span").textContent = "On " + I[1].value.trim() + ", between 7 AM and 9:30 PM (India time). You can also fill the form now, if you like.";
+        if (!V(x.f[2])) $(x.f[2]).value = n; if (!V(x.f[3])) { $(x.f[3]).value = I[1].value.trim(); $(x.f[3]).dispatchEvent(new Event("input", { bubbles: true })); }
+      }).catch(function () { bad(); }); }; run(0);
+    };
+  }
+
+  /* ---- 1) the coordinators, as the CRM knows them ---- */
+  var asked = false;
+  function team() {
+    if (asked) return; asked = true;
+    net(API + "?action=getConfig").then(function (r) { return r.json(); }).then(function (r) {
+      var C = window.ALENN_CODES || {}, L = r && Array.isArray(r.team) ? r.team : null; if (!L) return;
+      L.forEach(function (t) {
+        if (!t || !t.id || !t.name) return; if (!t.partner) C[t.id] = t.name;
+        [].forEach.call(document.querySelectorAll("select[id$=HeardStaff]"), function (s) {
+          var o = [].filter.call(s.options, function (y) { return y.value === t.id; })[0];
+          if (!t.active) { if (o && s.value !== t.id) o.remove(); return; }
+          if (!o) { o = document.createElement("option"); o.value = t.id; o.textContent = t.name; s.appendChild(o); }
+        });
+      });
+      try { var y = sessionStorage.getItem("alennStaffTry") || ""; if (y && C[y] && !src()) sessionStorage.setItem("alennStaffRef", y); if (y) sessionStorage.removeItem("alennStaffTry"); if (window.alennRefLockApply) window.alennRefLockApply(); } catch (e) {}
+    }).catch(function () { asked = false; });
+  }
+  function init() {
+    try { var ref = String(new URLSearchParams(location.search).get("ref") || "").toLowerCase(); if (/^[a-z]{2,12}\d{0,2}$/.test(ref) && !(window.ALENN_CODES || {})[ref]) sessionStorage.setItem("alennStaffTry", ref); if (sessionStorage.getItem("alennStaffTry")) team(); } catch (e) {}
+    F.forEach(function (f) {
+      var e = $(f[0]), p = $(f[3]); if (!e || !p || !e.contains(p)) return; var x = { f: f, key: newKey(), n: 0, sent: "", used: false, stop: false, at: 0 }; ALL.push(x);
+      x.area = "";
+      var n = document.createElement("small"); n.className = "s24-say"; n.textContent = "We may call you on this number to help you finish this form."; p.after(n);
+      e.addEventListener("input", function (v) { if (v.isTrusted) x.used = true; x.stop = false; x.at = Date.now(); }); e.addEventListener("change", function () { x.at = Date.now(); });
+      e.addEventListener("focusin", team); p.addEventListener("blur", function () { setTimeout(function () { keep(x); }, 300); });
+      window.addEventListener("submit", function (z) { if (z.target === e) LAST = x; }, true); if (f[1] === "parent") callBox(x); helps(x); setTimeout(function () { bring(x); }, 400);
+      e.addEventListener("input", function () { clearTimeout(x.sv); x.sv = setTimeout(function () { save(x); }, 600); });
+    });
+    setInterval(function () { ALL.forEach(function (x) { if (x.at && Date.now() - x.at > 30000) { x.at = 0; keep(x); } }); }, 5000);
+    var bye = function () { ALL.forEach(function (x) { save(x); keep(x, true); }); }; document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") bye(); }); addEventListener("pagehide", bye);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script><!-- site24:end -->
 </body>
 </html>

@@ -1193,6 +1193,7 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
 </style>
 <style id="demo-once">/* 15 Dec 2026: Free Demo shows once: the bottom bar has it, so the header copy is hidden */.top-actions .btn-demo-sm{display:none!important}</style>
 <style>#nsBar{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:99990;max-width:520px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:12px 12px 12px 16px;border-radius:16px;background:#7f1d1d;color:#fff;box-shadow:0 10px 30px rgba(15,23,42,.35)}#nsBar div{flex:1;min-width:0}#nsBar b{display:block;font-size:15px;overflow-wrap:anywhere}#nsBar small{display:block;font-size:13px;color:#fecaca}#nsBar button{min-height:44px;border:0;border-radius:12px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}#nsBar .ns-y{padding:0 14px;background:#fff;color:#7f1d1d;white-space:nowrap}#nsBar .ns-x{width:40px;background:transparent;color:#fff}</style>
+<style id="wd-first">.wd{visibility:hidden}@media(max-width:999px){.wd{display:none!important}}</style>
 </head>
 <body data-ab-faq="off">
 
@@ -2277,19 +2278,10 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
     </div>
 
     <!-- QUICK LINK FOR PARENTS WHO ALREADY SUBMITTED AN INQUIRY -->
-    <div class="tp-switch-banner" style="background:linear-gradient(135deg,#eff6ff,#f0fdf4);border-color:#93c5fd;">
-      <div style="min-width:0;flex:1 1 220px;">
-        <div style="font-size:13.5px;font-weight:800;color:#1e40af;">🏡 Already Submitted an Inquiry with Alenn Tuition Bureau?</div>
-        <div style="font-size:12px;color:#334155;">No need to fill a new form again! Open your <b>Parent Portal</b> to track your assigned tutor, modify timing, share feedback, or pay fees.</div>
-      </div>
-      <button type="button" class="btn btn-primary btn-sm" onclick="openParentPortalFromInquiry()">Open Parent Portal →</button>
-    </div>
+    <div class="pf-old"><span>🏡 Already submitted?</span><button type="button" onclick="openParentPortalFromInquiry()">Open Parent Portal →</button><small>Track your tutor, timing, feedback and fees there.</small></div>
 
     <form id="inquiryForm" class="card" onsubmit="submitInquiry(event)">
 <div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;"><input type="text" id="xq_ref_9" name="xq_ref_9" tabindex="-1" aria-hidden="true" aria-label="Leave this empty" autocomplete="off" data-lpignore="true" data-1p-ignore="true" value=""></div>
-      <div id="inqSourceBanner" style="display:inline-block;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:700;color:#475569;margin-bottom:6px;">
-        📌 Inquiry Source: Website Free Demo
-      </div>
       <input type="hidden" id="inqSource" value="Website Free Demo" />
       <div class="fm-progress" data-form="inquiryForm" aria-live="polite"><div class="fm-bar"><span></span></div><small>Fill the required (*) details to request your free demo</small></div>
 
@@ -2480,13 +2472,14 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
         <textarea id="inqNotes" class="input" rows="3" placeholder="Target exam year, weak topics, anything else we should know..." aria-label="Additional Notes"></textarea>
       </div>
 <label id="demoPolicyBox" style="display:flex;align-items:flex-start;gap:10px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:10px 12px;margin:10px 0;font-size:13px;line-height:1.5;color:#1e293b;cursor:pointer;text-align:left;"><input id="demoPolicyAgree" type="checkbox" required style="width:18px;height:18px;margin-top:2px;flex-shrink:0;accent-color:#16a34a;"><span><b>🎯 मैंने समझ लिया / I understand:</b>
-<span style="display:block;margin-top:3px;">• पहली <b>1 क्लास फ्री</b> है · The first class is <b>free</b>.</span>
-<span style="display:block;">• आगे जारी रखें, तभी पेड क्लास शुरू; वही क्लास पहली <b>पेड क्लास</b> मानी जाएगी · Paid classes start only if you continue; that class counts as the first paid class.</span>
-<span style="display:block;">• क्लास रद्द/बदलनी हो तो <b>24 घंटे पहले</b> टीचर को WhatsApp करें, वरना उस क्लास की फीस लगेगी · Cancel or reschedule <b>24 hours before</b>, or that class is charged.</span>
+<span class="pf-p">The first class is <b>free</b>.<small>पहली <b>1 क्लास फ्री</b> है</small></span>
+<span class="pf-p">Paid classes start only if you continue; that class counts as the first paid class.<small>आगे जारी रखें, तभी पेड क्लास शुरू; वही क्लास पहली <b>पेड क्लास</b> मानी जाएगी</small></span>
+<span class="pf-p">Cancel or reschedule <b>24 hours before</b>, or that class is charged.<small>क्लास रद्द/बदलनी हो तो <b>24 घंटे पहले</b> टीचर को WhatsApp करें, वरना उस क्लास की फीस लगेगी</small></span>
 <!-- 11 Dec 2026: ticking = agreeing to the full policy -->
-<span style="display:block;margin-top:4px;color:#475569;font-size:12px;"><b>टिक करके मैं पूरी पॉलिसी (फीस, टीचर बदलना, सीधा सौदा) से सहमत हूँ। Ticking this box means I agree to the full policy.</b> <a href="/free-demo-policy.html" target="_blank" rel="noopener" style="color:#1d4ed8;text-decoration:underline;white-space:nowrap;">पूरी जानकारी देखें / View Full Policy</a></span></span></label>
+<span class="pf-p"><b>Ticking this box means I agree to the full policy.</b><small><b>टिक करके मैं पूरी पॉलिसी (फीस, टीचर बदलना, सीधा सौदा) से सहमत हूँ।</b></small> <a href="/free-demo-policy.html" target="_blank" rel="noopener" style="color:#1d4ed8;text-decoration:underline;white-space:nowrap;">पूरी जानकारी देखें / View Full Policy</a></span></span></label>
       <button id="inqSubmitBtn" type="submit" class="btn btn-primary">🚀 Submit Tutor Inquiry (Free Demo)</button>
       <p class="fm-note">🔒 Your details are shared only with our Varanasi coordinator and your matched tutor.</p>
+      <div id="inqSourceBanner">📌 Inquiry Source: Website Free Demo</div>
     </form>
   </section>
 
@@ -2541,18 +2534,13 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
     </div>
 
     <!-- QUICK LINK FOR ALREADY REGISTERED TUTORS -->
-    <div class="tp-switch-banner">
-      <div style="min-width:0;flex:1 1 220px;">
-        <div style="font-size:13.5px;font-weight:800;color:#166534;">✏️ Already Registered with Alenn Tuition Bureau?</div>
-        <div style="font-size:12px;color:#334155;">No need to fill the form again! Update your timing, expected fees (Monthly / Per-Class), Varanasi area, or subjects directly.</div>
-      </div>
-      <button type="button" class="btn btn-green btn-sm" onclick="navigateTo('tutor-portal')">Update My Profile →</button>
-    </div>
+    <div class="pf-old"><span>✏️ Already registered?</span><button type="button" onclick="navigateTo('tutor-portal')">Update My Profile →</button><small>Change your timing, fees, area or subjects there. No need to fill the form again.</small></div>
 
     <form id="tutorForm" class="card" onsubmit="submitTutor(event)">
       <div class="fm-progress" data-form="tutorForm" aria-live="polite"><div class="fm-bar"><span></span></div><small>Fill the required (*) details to register</small></div>
 <div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;"><input type="text" name="xq_ref_9" tabindex="-1" aria-hidden="true" aria-label="Leave this empty" autocomplete="off" data-lpignore="true" data-1p-ignore="true" value=""></div>
       <!-- TRANSPARENT TUTOR FEE, REFUND & TERMINATION POLICY BOX -->
+      <details class="tf-rules"><summary><span><b>₹400 registration, non-refundable</b><b>50% of the first month's fee</b></span><u></u></summary>
       <div class="policy-box">
         <h3>📌 Mandatory Tutor Fee, Non-Refundable & Service Policy</h3>
         <div class="policy-grid">
@@ -2575,6 +2563,7 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
         </div>
         <p style="font-size:12px;color:#1e3a8a;">All terms are 100% transparent with official digital receipts. Direct bypassing of the bureau or fake documents leads to immediate blacklisting without refund.</p>
       </div>
+      </details>
 
       <h3 style="margin-bottom:4px;">Tutor Profile Application</h3>
 <div class="fm-sec first"><span class="n">1</span><div><b>Personal Details</b><small>As per your Aadhaar and active phone / email</small></div></div>
@@ -2898,7 +2887,7 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
 
         <div id="tpStrengthBox"></div>
         <div style="background:#fffbeb;border:1.5px solid #fcd34d;border-radius:12px;padding:10px 12px;margin:10px 0;font-size:12.5px;color:#78350f;line-height:1.5;">
-          <b>💰 Commission reminder:</b> For every confirmed tuition, 50% of the first month's fee is payable to Alenn Tuition Bureau within 30 days. If it stays unpaid after the due date, your access to <b>request new tuitions</b> may be paused until it is cleared. Your profile and existing tuitions stay safe. Questions? Call your coordinator on +91 99196 66650.
+          <b>💰 Commission reminder:</b> For every confirmed tuition, 50% of the first month's fee is payable to Alenn Tuition Bureau within 30 days. If it stays unpaid after the due date, your access to <b>request new tuitions</b> may be paused until it is cleared. Your profile and existing tuitions stay safe. Questions? Call your coordinator on +91 99199 91185.
         </div>
         <div id="tpPendingActions" style="display:none;margin-top:8px;"></div>
       </div>
@@ -2989,11 +2978,6 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
           <input id="tpSubjects" class="input" required placeholder="e.g., Physics, Chemistry, Maths, Biology, Psychology, Dance" aria-label="Subjects or Skills You Teach">
         </div>
 
-        <div class="field">
-          <label for="tpSlots">Preferred Areas, Mode (1-on-1 / Group / Online) & Detailed Time Slots <span class="req">*</span></label>
-          <textarea id="tpSlots" class="input" rows="3" required placeholder="Mention Home 1-on-1 / Group / Online, preferred Varanasi areas, and exact available morning/evening slots..." aria-label="Preferred Areas, Mode and Detailed Time Slots"></textarea>
-        </div>
-
         <div class="grid-2">
           <div class="field">
             <label for="tpVehicle">Conveyance / Vehicle</label>
@@ -3006,6 +2990,11 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
             <label for="tpExp">Teaching Experience</label>
             <input id="tpExp" class="input" placeholder="e.g., 5 years in NEET/JEE/CBSE" aria-label="Teaching Experience">
           </div>
+        </div>
+
+        <div class="field">
+          <label for="tpSlots">Preferred Areas, Mode (1-on-1 / Group / Online) & Detailed Time Slots <span class="req">*</span></label>
+          <textarea id="tpSlots" class="input" rows="3" required placeholder="Mention Home 1-on-1 / Group / Online, preferred Varanasi areas, and exact available morning/evening slots..." aria-label="Preferred Areas, Mode and Detailed Time Slots"></textarea>
         </div>
 
         <div class="field">
@@ -5353,6 +5342,7 @@ document.getElementById("tpArea").value = t.area || "";
 if (document.getElementById("tpAddress")) document.getElementById("tpAddress").value = t.address || "";
 document.getElementById("tpClasses").value = t.classes || "";
 document.getElementById("tpSubjects").value = t.subjects || "";
+if (window.TK_p) TK_p.again();
 document.getElementById("tpSlots").value = t.slots || "";
 setSelectValueWithFallback("tpVehicle", t.vehicle || "Yes, I have a Two-Wheeler");
 document.getElementById("tpExp").value = t.experience || "";
@@ -5401,7 +5391,7 @@ const updateNote = document.getElementById("tpUpdateNote").value.trim();
 const sameVal = function (a, b) { return String(a == null ? "" : a).trim() === String(b == null ? "" : b).trim(); };
 const nothingChanged = !updateNote &&
 sameVal(activeSelfTutor.feesRange, newFees) && sameVal(activeSelfTutor.preferredTiming, newTiming) &&
-sameVal(activeSelfTutor.area, newArea) && sameVal(activeSelfTutor.classes, newClasses) &&
+sameVal(activeSelfTutor.area, newArea) && sameVal(String(activeSelfTutor.address || "").replace(/\s+/g, " "), String(document.getElementById("tpAddress")?.value || "").replace(/\s+/g, " ")) && sameVal(activeSelfTutor.classes, newClasses) &&
 sameVal(activeSelfTutor.subjects, newSubjects) && sameVal(activeSelfTutor.slots, newSlots) &&
 sameVal(activeSelfTutor.vehicle, newVehicle) && sameVal(activeSelfTutor.experience, newExp) &&
 sameVal(activeSelfTutor.qualification, newQual);
@@ -5439,13 +5429,15 @@ const res = await postToBackend({ action: "updateTutor", data: updated });
 btn.disabled = false;
 btn.textContent = "💾 Save & Update My Profile";
 if (!res || res.status !== "ok") return; // not saved: the bar with "Try again" is on the screen
+const held_ = !!res.teachHeld; if (held_) { updated.classes = res.classes; updated.subjects = res.subjects; const i_ = crmData.tutors.findIndex(x => String(x.id) === String(updated.id)); if (i_ >= 0) { crmData.tutors[i_].classes = res.classes; crmData.tutors[i_].subjects = res.subjects; } saveLocalCrm(); }
 renderSelfTutorPortal();
 const waUpdateMsg = `Hello Alenn Tuition Bureau, I have updated my Tutor Profile (${updated.id}).\nName: ${updated.name}\nPhone: ${updated.phone}\nNew Fees Range: ${updated.feesRange || "Flexible"}\nNew Timing: ${updated.preferredTiming}\nBase Area: ${updated.area}\nSubjects: ${updated.subjects}\nClasses: ${updated.classes}\nSlots: ${updated.slots}`;
 const banner = document.getElementById("tpSavedBanner");
 banner.style.display = "block";
 banner.innerHTML = `
     <div style="font-weight:800;font-size:14px;margin-bottom:4px;">✅ Profile Updated Successfully${res?.status === "offline_queued" ? " (Saved Locally)" : " & Synced to Coordinator CRM"}!</div>
-    <div style="font-size:12.5px;margin-bottom:10px;">Your updated fees (<b>${esc(updated.feesRange || "Flexible")}</b>), timing (<b>${esc(updated.preferredTiming)}</b>), area (<b>${esc(updated.area)}</b>), and subjects are now live for future tuition matching.</div>
+    <div style="font-size:12.5px;margin-bottom:10px;">Your updated fees (<b>${esc(updated.feesRange || "Flexible")}</b>), timing (<b>${esc(updated.preferredTiming)}</b>), area (<b>${esc(updated.area)}</b>)${held_ ? "" : ", and subjects"} are now live for future tuition matching.</div>
+    ${held_ ? `<div style="font-size:13px;margin-bottom:10px;padding:9px 11px;border-radius:10px;background:#fffbeb;color:#713f12;"><b>Class and subjects:</b> your change was sent to our office. We will confirm it with you, until then the earlier class and subjects stay.</div>` : ""}
     <a class="btn btn-green btn-sm" href="https://wa.me/919919991185?text=${encodeURIComponent(waUpdateMsg)}" target="_blank" rel="noopener">💬 Notify Coordinator on WhatsApp (Optional)</a>
   `;
 banner.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -5546,6 +5538,7 @@ const st = document.getElementById(px + "HeardStaff");
 const nm = document.getElementById(px + "HeardName");
 if (st) st.style.display = v === "staff" ? "block" : "none";
 if (px === "tut") { const ph = document.getElementById("tutHeardPhone"), pn = document.getElementById("tutHeardPhoneNote"); if (ph) ph.style.display = v === "tutor" ? "block" : "none"; if (pn) pn.style.display = v === "tutor" ? "block" : "none"; if (ph && v !== "tutor") ph.value = ""; }
+if (nm) nm.style.display = ["tutor", "parent", "friend", "other"].includes(v) || nm.value.trim() ? "block" : "none"; // 24 Dec 2026: the writing box opens only when it is needed
 if (nm) nm.placeholder = ["tutor", "parent", "friend"].includes(v) ? "Their name (optional)" : v === "other" ? "Please tell us (optional)" : "Or write it yourself, e.g. I got the number from … (optional)";
 }
 function heardFromParts_(px) {
@@ -7449,7 +7442,7 @@ async function loadOpenTuitions() {
   const reason = !r.verified
     ? "Complete document verification to request tuitions."
     : (!r.paidActive ? "Complete your ₹400 registration / renewal to request tuitions."
-      : (r.commissionLocked ? "Your 50% first-month commission for a confirmed tuition is pending. Please clear it with your coordinator (+91 99196 66650) to request new tuitions." : ""));
+      : (r.commissionLocked ? "Your 50% first-month commission for a confirmed tuition is pending. Please clear it with your coordinator (+91 99199 91185) to request new tuitions." : ""));
   if (!r.tuitions.length) {
     box.innerHTML = `<div style="font-size:12.5px;color:var(--muted);">No open tuitions match your subjects & area right now. New requirements arrive daily — check again soon. 🙏</div>`;
     return;
@@ -7834,7 +7827,7 @@ if(tt){var chk=function(){var end=document.documentElement.scrollHeight-(window.
     });
   }
   function subj(){
-    var inp=$("inqSubjects"), w=$("inqSubjChips"); if(!inp||!w) return;
+    var inp=$("inqSubjects"), w=$("inqSubjChips"); if(!inp||!w||w.classList.contains("sf-on")) return; // the class-wise subject buttons mark themselves
     var cur=inp.value.toLowerCase();
     [].forEach.call(w.children,function(b){
       var m=(b.getAttribute("onclick")||"").match(/appendSubject\('([^']+)'\)/);
@@ -8014,7 +8007,7 @@ if(tt){var chk=function(){var end=document.documentElement.scrollHeight-(window.
     var all = reqFields(f), ok = all.filter(function (x) { return x.type === "checkbox" ? x.checked : (String(x.value || "").trim() !== "" && x.validity.valid); });
     var pct = all.length ? Math.round(ok.length * 100 / all.length) : 0;
     box.querySelector(".fm-bar span").style.width = pct + "%";
-    box.querySelector("small").textContent = pct >= 100 ? "✅ All required details filled — ready to submit!" : (ok.length + " of " + all.length + " required details filled");
+    box.querySelector("small").textContent = box ? (pct >= 100 ? "✅ All filled, ready to submit" : ok.length + " of " + all.length + " required filled") : pct >= 100 ? "✅ All required details filled — ready to submit!" : (ok.length + " of " + all.length + " required details filled");
   }
   function showErr(x) {
     var holder = x.closest(".field") || x.parentNode; if (!holder) return;
@@ -8261,6 +8254,103 @@ function payChooser_() {
 .cx-status{font-size:12.5px;font-weight:700;color:#b45309;margin:5px 2px 10px;line-height:1.45}
 .cx-status.cx-ok{color:#047857}
 </style>
+<script id="tpick-2412">
+/* 24 Dec 2026: SUBJECTS A TEACHER TEACHES, with the classes for each subject. One tap each, the list stays open.
+   Used on the website (registration, tutor portal) and in the CRM, from the same file.
+   Saved as text, so every old place still reads it:  Subjects = "Physics (11–12 / NEET), Maths (9–10)"   Classes = "Class 9–10, Class 11–12 Science, NEET UG" */
+var TK_ = (function () {
+  var L = [["KG", "Nursery–UKG", "Nursery – UKG"], ["1–5", "1–5", "Class 1–5"], ["6–8", "6–8", "Class 6–8"], ["9–10", "9–10", "Class 9–10"], ["11–12", "11–12", ""], ["NEET", "NEET", "NEET UG"], ["JEE", "IIT-JEE", "IIT-JEE"], ["CUET", "CUET / NDA / CHS", "CUET / NDA / CHS"]];
+  var ALL = L.map(function (x) { return x[0]; });
+  // name, levels, group for Class 11–12, words that mean it (first match wins)
+  var S = [["All Subjects", "KG,1–5,6–8", "", /^all\b|all sub|primary/i], ["Maths", "1–5,6–8,9–10,11–12,JEE,CUET", "Science", /^(jee |iit |nda |vedic )?math|ganit|गणित/i], ["Science", "1–5,6–8,9–10", "", /^(general |evs ?\/ ?)?science|^evs|environment|विज्ञान/i], ["Physics", "9–10,11–12,NEET,JEE", "Science", /\bphy|भौतिक/i], ["Chemistry", "9–10,11–12,NEET,JEE", "Science", /\bche?m|रसायन/i], ["Biology", "9–10,11–12,NEET", "Science", /\bbio|botany|zoology|जीव/i], ["English", "KG,1–5,6–8,9–10,11–12,CUET", "", /^english|अंग्रेज/i], ["Hindi", "KG,1–5,6–8,9–10,11–12,CUET", "", /^hindi|हिंदी|हिन्दी/i], ["Social Science", "1–5,6–8,9–10", "", /social|\bsst\b/i], ["Sanskrit", "6–8,9–10,11–12", "", /sanskrit|संस्कृत/i], ["Computer", "1–5,6–8,9–10,11–12", "", /computer|coding|python|program/i], ["Accountancy", "11–12,CUET", "Commerce", /account/i], ["Business Studies", "11–12,CUET", "Commerce", /business|\bbst\b|^commerce/i], ["Economics", "9–10,11–12,CUET", "Commerce", /econom/i],
+    ["Applied Maths", "11–12", "Commerce", /applied math/i], ["Statistics", "11–12", "Commerce", /statistic/i], ["History", "9–10,11–12,CUET", "Arts", /histor|इतिहास/i], ["Political Science", "9–10,11–12,CUET", "Arts", /politic|civics|pol\.? ?sci/i], ["Geography", "9–10,11–12,CUET", "Arts", /geograph|भूगोल/i], ["Psychology", "11–12,CUET", "Arts", /psycholog/i], ["Sociology", "11–12,CUET", "Arts", /sociolog/i], ["Home Science", "9–10,11–12", "Arts", /home science/i], ["Reasoning / General Test", "CUET", "", /reasoning|\bgat\b|general test|aptitude/i], ["Urdu", "1–5,6–8,9–10,11–12", "", /urdu/i], ["Spoken English", "", "Spoken English", /spoken|grammar|personality/i], ["Dance", "", "Dance / Music / Art", /dance/i], ["Music", "", "Dance / Music / Art", /music|singing|guitar|keyboard|tabla|harmonium/i], ["Drawing / Art", "", "Dance / Music / Art", /drawing|painting|^art\b/i]];
+  var MAIN = 14, CL = ["Nursery – UKG", "Class 1–5", "Class 6–8", "Class 9–10", "Class 11–12", "Class 11–12 Science", "Class 11–12 Commerce", "Class 11–12 Arts", "NEET UG", "IIT-JEE", "CUET / NDA / CHS", "Spoken English", "Dance / Music / Art"];
+  var E = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var row = function (n) { return S.filter(function (x) { return x[0] === n; })[0]; };
+  var allow = function (n) { var r = row(n); return r ? (r[1] ? r[1].split(",") : []) : ALL.slice(); };
+  function name(t) { // the longest known names first, so "Applied Maths" is not read as "Maths"
+    t = String(t || "").trim(); var ex = S.filter(function (x) { return x[0].toLowerCase() === t.toLowerCase(); })[0]; if (ex) return ex[0];
+    var o = ["Applied Maths", "Home Science", "Political Science", "Social Science", "Computer", "Spoken English"]; for (var i = 0; i < o.length; i++) if (row(o[i])[3].test(t)) return o[i];
+    var h = S.filter(function (x) { return x[3].test(t); })[0]; return h ? h[0] : "";
+  }
+  function levels(text) { // "6to 12 neet iit" -> 6–8, 9–10, 11–12, NEET, JEE
+    var s = String(text || "").toLowerCase().replace(/[–—]/g, "-").replace(/(\d)\s*(st|nd|rd|th)\b/g, "$1"), n = {}, m, rg = /(\d{1,2})\s*(?:-|to|se|upto|up to)\s*(\d{1,2})/g, o = {};
+    var add = function (a, b) { a = +a; b = +b; if (a >= 1 && a <= 12) for (var i = a; i <= (b >= a && b <= 12 ? b : a); i++) n[i] = 1; };
+    while ((m = rg.exec(s))) add(m[1], m[2]); (s.replace(rg, " ").match(/\d+/g) || []).forEach(function (x) { add(x, x); });
+    if (/all class/.test(s)) add(1, 12); if (/primary/.test(s)) add(1, 5); if (/middle/.test(s)) add(6, 8); if (/high school|matric/.test(s)) add(9, 10); if (/inter\b|intermediate|senior secondary|\+2/.test(s)) add(11, 12);
+    [[1, 5, "1–5"], [6, 8, "6–8"], [9, 10, "9–10"], [11, 12, "11–12"]].forEach(function (r) { for (var i = r[0]; i <= r[1]; i++) if (n[i]) o[r[2]] = 1; });
+    if (/nursery|\blkg\b|\bukg\b|\bkg\b|play ?group/.test(s)) o.KG = 1; if (/neet/.test(s)) o.NEET = 1; if (/jee|iit/.test(s)) o.JEE = 1; if (/cuet|nda|\bchs\b/.test(s)) o.CUET = 1;
+    return ALL.filter(function (k) { return o[k]; });
+  }
+  function inner(t) { var a = t.split(/\s+\/\s+/); return a.length && a.every(function (x) { return ALL.indexOf(x) > -1; }) ? a : null; }
+  function parse(cls, sub) {
+    var out = [], cl = levels(cls), put = function (n, l) { var h = out.filter(function (x) { return x.n.toLowerCase() === n.toLowerCase(); })[0]; if (h) l.forEach(function (k) { if (h.l.indexOf(k) < 0) h.l.push(k); }); else out.push({ n: n, l: l.slice() }); };
+    var txt = String(sub || "").replace(/\bpcmb\b/gi, "Physics, Chemistry, Maths, Biology").replace(/\bpcm\b/gi, "Physics, Chemistry, Maths").replace(/\bpcb\b/gi, "Physics, Chemistry, Biology");
+    (txt.match(/[^,;&+\n(]+(\([^)]*\))?[^,;&+\n(]*/g) || []).forEach(function (p) {
+      p = p.trim(); if (!p) return; var m = p.match(/^(.*?)\s*\(([^)]*)\)$/), lv = m && inner(m[2].trim());
+      if (lv) { var nm = name(m[1]); put(nm === m[1].trim() ? nm : m[1].trim(), lv); return; }
+      var one = name(p), words = p.split(/\s+and\s+|\/|\s+/i).map(name).filter(function (x, i, a) { return x && a.indexOf(x) === i; });
+      // several subjects without a comma: "maths science"
+      var many = !row(p) && words.length > 1 && !/social|political|home|computer|business|spoken|applied|general|evs|primary|drawing|music/i.test(p) ? words : [one || p];
+      many.forEach(function (n) { var a = allow(n), pre = /^neet\b/i.test(p) ? ["NEET"] : /^(jee|iit)\b/i.test(p) ? ["JEE"] : /^nda\b/i.test(p) ? ["CUET"] : null, k = a.filter(function (x) { return (pre || cl).indexOf(x) > -1; }); put(n, k); });
+    });
+    return out;
+  }
+  function text(st) {
+    var s = st.map(function (x) { return x.n + (x.l.length ? " (" + ALL.filter(function (k) { return x.l.indexOf(k) > -1; }).join(" / ") + ")" : ""); }).join(", "), c = {}, plain = false;
+    st.forEach(function (x) { var r = row(x.n), g = r ? r[2] : ""; if (r && !r[1]) c[g] = 1; x.l.forEach(function (k) { if (k === "11–12") { if (g) c["Class 11–12 " + g] = 1; else plain = true; } else c[L[ALL.indexOf(k)][2]] = 1; }); });
+    if (plain && !c["Class 11–12 Science"] && !c["Class 11–12 Commerce"] && !c["Class 11–12 Arts"]) c["Class 11–12"] = 1;
+    return { subjects: s, classes: CL.filter(function (k) { return c[k]; }).join(", ") };
+  }
+  function bad(st) { if (!st.length) return "Tap the subjects you teach."; var e = st.filter(function (x) { return allow(x.n).length && !x.l.length; })[0]; return e ? "Tap the classes for " + e.n + "." : ""; }
+  function css() {
+    if (document.getElementById("tk-css")) return; var c = document.createElement("style"); c.id = "tk-css";
+    c.textContent = ".tk h5{margin:0 0 3px;font-size:14px;font-weight:700;color:#0f172a}.tk h5 u{color:#dc2626;text-decoration:none}.tk p{margin:0 0 9px;font-size:13px;line-height:1.45;color:#475569}.tk-c{display:flex;flex-wrap:wrap;gap:7px}.tk-c button{min-height:42px;padding:0 13px;border:1.5px solid #cbd5e1;border-radius:999px;background:#fff;color:#1e293b;font-family:inherit;font-size:13.5px;font-weight:700;line-height:1.2;cursor:pointer}.tk-c button.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff}.tk-c .mo{border-style:dashed;color:#1d4ed8}.tk-c button:focus-visible{outline:3px solid #93c5fd;outline-offset:1px}" +
+      ".tk-r{margin:14px 0 0;border:1px solid #dbe3ef;border-radius:16px;background:#f8fafc}.tk-r>div{padding:11px 12px;border-top:1px solid #dbe3ef}.tk-r>div:first-child{border-top:0}.tk-r b{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 7px;font-size:14.5px;color:#14296b}.tk-r b em{font-style:normal;font-size:12.5px;font-weight:600;color:#92400e}.tk-r .no{background:#fffbeb}.tk-r .no:first-child{border-radius:16px 16px 0 0}.tk-r .no:last-child{border-radius:0 0 16px 16px}.tk-r .no:only-child{border-radius:16px}.tk-r b button{min-width:34px;min-height:34px;margin:-6px -6px -6px 0;border:0;background:none;color:#64748b;font-size:15px;cursor:pointer}.tk-r button.on{background:#1d4ed8}.tk-r .tk-c{gap:6px}.tk-r .tk-c button{padding:0 11px;font-size:13px}" +
+      ".tk-o{display:grid;grid-template-columns:1fr auto;gap:8px;margin:10px 0 0}.tk-o input{min-width:0;box-sizing:border-box;min-height:46px;padding:0 13px;border:1.5px solid #cbd5e1;border-radius:13px;font-family:inherit;font-size:16px}.tk-o button{min-height:46px;padding:0 16px;border:1.5px solid #cbd5e1;border-radius:13px;background:#fff;color:#1d4ed8;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer}.tk-hid{position:relative;height:0}.tk-hid input{position:absolute!important;left:12px;bottom:0;width:60%!important;height:1px!important;min-height:0!important;padding:0!important;border:0!important;opacity:0!important;pointer-events:none}";
+    document.head.appendChild(c);
+  }
+  // host = where it is drawn, cb(texts) runs only after a tap, never by itself
+  function mount(host, cls, sub, cb, o) {
+    css(); o = o || {}; var st = parse(cls, sub), more = st.some(function (x) { return S.indexOf(row(x.n)) >= MAIN || !row(x.n); }), touched = false; host.classList.add("tk");
+    var find = function (n) { return st.filter(function (x) { return x.n === n; })[0]; };
+    function draw() {
+      var b = function (a, v, t, on) { return '<button type="button" data-k="' + a + '" data-v="' + E(v) + '" aria-pressed="' + !!on + '"' + (on ? ' class="on"' : "") + ">" + (on ? "✓ " : "") + E(t) + "</button>"; };
+      var chips = S.filter(function (x, i) { return i < MAIN || more; }).map(function (x) { return b("s", x[0], x[0], find(x[0])); }).join("") + st.filter(function (x) { return !row(x.n); }).map(function (x) { return b("s", x.n, x.n, true); }).join("");
+      var rows = st.filter(function (x) { return allow(x.n).length; }).map(function (x) { return '<div class="' + (x.l.length ? "" : "no") + '" data-n="' + E(x.n) + '"><b>' + "<span>" + E(x.n) + "</span>" + (x.l.length ? "" : "<em>Tap the classes</em>") + '</b><div class="tk-c">' + allow(x.n).map(function (k) { return '<button type="button" data-k="l" data-n="' + E(x.n) + '" data-v="' + k + '" aria-pressed="' + (x.l.indexOf(k) > -1) + '"' + (x.l.indexOf(k) > -1 ? ' class="on"' : "") + ">" + E(L[ALL.indexOf(k)][1]) + "</button>"; }).join("") + "</div></div>"; }).join("");
+      host.innerHTML = "<h5>" + (o.title || 'Subjects you teach <u>*</u>') + "</h5><p>" + (o.hint || "Tap all your subjects. Then tap the classes for each one.") + '</p><div class="tk-c">' + chips + (more ? "" : '<button type="button" class="mo" data-k="more">More subjects ▾</button>') + "</div>" + (more ? '<div class="tk-o"><input type="text" maxlength="40" placeholder="Other subject, e.g. French" aria-label="Other subject"><button type="button" data-k="add">Add</button></div>' : "") + (rows ? '<div class="tk-r">' + rows + "</div>" : "");
+    }
+    function out() { touched = true; draw(); if (cb) cb(text(st), bad(st)); }
+    host.onclick = function (e) {
+      var b = e.target.closest && e.target.closest("[data-k]"); if (!b || !host.contains(b)) return; e.preventDefault(); var k = b.getAttribute("data-k"), v = b.getAttribute("data-v");
+      if (k === "more") { more = true; draw(); return; }
+      if (k === "add") { var i = host.querySelector(".tk-o input"), t = String(i.value || "").replace(/[|<>()\/,]/g, " ").replace(/\s+/g, " ").trim().slice(0, 40); if (!t) { i.focus(); return; } var n = name(t); v = n && !/^(french|german|spanish)/i.test(t) ? n : t; if (find(v)) { i.value = ""; return; } }
+      if (k === "s" || k === "add") { var h = find(v); if (h) st.splice(st.indexOf(h), 1); else { var pre = st.filter(function (x) { return x.l.length; }).pop(), a = allow(v); st.push({ n: v, l: pre ? a.filter(function (q) { return pre.l.indexOf(q) > -1; }) : a.length === 1 ? a.slice() : [] }); } }
+      if (k === "l") { var r = find(b.getAttribute("data-n")), j = r.l.indexOf(v); if (j > -1) r.l.splice(j, 1); else r.l.push(v); }
+      out();
+    };
+    host.onkeydown = function (e) { if (e.key === "Enter" && e.target.tagName === "INPUT") { e.preventDefault(); host.querySelector('[data-k="add"]').click(); } };
+    draw();
+    return { get: function () { return text(st); }, bad: function () { return bad(st); }, touched: function () { return touched; }, set: function (c, s) { st = parse(c, s); touched = false; if (st.some(function (x) { return S.indexOf(row(x.n)) >= MAIN || !row(x.n); })) more = true; draw(); } };
+  }
+  // on a form: the two old boxes stay in the page (hidden) and keep the text, so saving, drafts and checks work as before
+  function onForm(cid, sid, o) {
+    var c = document.getElementById(cid), s = document.getElementById(sid); if (!c || !s || s.__tk) return null; s.__tk = 1;
+    var fc = c.closest(".field"), fs = s.closest(".field"), box = document.createElement("div"), hid = document.createElement("div"); box.id = sid + "Pick"; hid.className = "tk-hid";
+    fc.parentNode.insertBefore(box, fc); [fc, fs].forEach(function (f) { var l = f.querySelector("label"); if (l) l.style.display = "none"; }); box.className = "field";
+    c.tabIndex = s.tabIndex = -1; box.after(hid); hid.appendChild(c); hid.appendChild(s); fc.style.display = "none"; fs.style.display = "none";
+    var mine = "", say = function (m) { s.setCustomValidity(m || ""); }, api = mount(box, c.value, s.value, function (t, m) {
+      c.value = t.classes; s.value = t.subjects; mine = c.value + "|" + s.value; say(t.subjects ? m : ""); var er = box.parentNode.querySelector(":scope > .tk-er"); if (er && !m) er.remove();
+      [c, s].forEach(function (x) { x.dispatchEvent(new Event("input", { bubbles: true })); });
+    }, o);
+    var again = function () { var v = c.value + "|" + s.value; if (v !== mine) { mine = v; say(""); api.set(c.value, s.value); } };
+    ["blur", "change"].forEach(function (ev) { c.addEventListener(ev, again); s.addEventListener(ev, again); }); if (s.form) s.form.addEventListener("reset", function () { setTimeout(function () { say(""); again(); }, 0); });
+    [c, s].forEach(function (x) { x.addEventListener("invalid", function (e) { e.preventDefault(); var er = box.parentNode.querySelector(":scope > .tk-er"); if (!er) { er = document.createElement("div"); er.className = "fm-err tk-er"; box.after(er); } er.textContent = "⚠ " + (api.bad() || "Tap the subjects you teach."); if (s.form && s.form.querySelector(":invalid") === c || s.form.querySelector(":invalid") === s) { box.scrollIntoView({ block: "center", behavior: "smooth" }); } }); });
+    return { again: again, api: api };
+  }
+  return { mount: mount, onForm: onForm, parse: parse, text: text, bad: bad, levels: levels };
+})();
+</script>
 <script id="smart-form-js">
 /* 16 Dec 2026: smart parent form.
    - Subjects: only the chosen class's subjects, most-asked first, "All Subjects" on top. Tap again to remove.
@@ -8559,13 +8649,14 @@ function payChooser_() {
     }
     function renderTime() {
       if (!el("hours")) return;
-      el("hours").innerHTML = pickHtml(HOURS, st.hours, "hours");
+      var row_ = function (k, h) { var b = el(k); if (form.id === "inquiryForm") { b.classList.add("pf-row"); h = h.replace(/>(✓ )?(\d) days \/ week</g, ' aria-label="$2 days a week">$2<').replace(/>(✓ )?([\d.]+) hours?</g, ">$2 hr<").replace(/>✓ /g, ">"); } b.innerHTML = h; };
+      row_("hours", pickHtml(HOURS, st.hours, "hours"));
       var so = startList(); if (so.length && so.indexOf("Flexible") === -1) so = so.concat(["Flexible"]); if (st.start && so.indexOf(st.start) === -1) st.start = "";
       // start time and days show after the hours are chosen, so the form stays short
       el("startwrap").style.display = (so.length && st.hours) ? "block" : "none";
       el("dayswrap").style.display = st.hours ? "block" : "none";
-      el("start").innerHTML = pickHtml(so, st.start, "start");
-      el("days").innerHTML = pickHtml(DAYS, st.days, "days");
+      row_("start", pickHtml(so, st.start, "start"));
+      row_("days", pickHtml(DAYS, st.days, "days"));
     }
     function goalList() {
       var g = g1();
@@ -8987,7 +9078,7 @@ function payChooser_() {
     }
 
     if (slots && cfg.slotChips) {
-      vehSel = document.getElementById("tutVehicle"); feeSel = document.getElementById("tutFeesRange");
+      vehSel = document.getElementById(cfg.veh || "tutVehicle"); feeSel = document.getElementById(cfg.fee || "tutFeesRange");
       vehFld = vehSel ? (vehSel.closest(".field") || vehSel.parentNode) : null;
       // 1) Teaching mode is asked first, above vehicle / travel, so a teacher never answers questions that do not apply
       var mb = document.createElement("div"); mb.className = "ts-box";
@@ -9031,6 +9122,13 @@ function payChooser_() {
         });
       }
       slots.rows = 2;
+      // the line made from the choices is saved as before but not shown again; the teacher sees only a small note box
+      var hold = slots.closest(".field"), nf = document.createElement("div"); nf.className = "field"; nf.innerHTML = '<label for="' + P + 'note">Add a note <span class="fm-opt">(optional)</span></label><input id="' + P + 'note" class="input" maxlength="200" placeholder="e.g. can teach 2 students together">'; hold.parentNode.insertBefore(nf, hold); hold.classList.add("tf-hid"); slots.tabIndex = -1;
+      var note = document.getElementById(P + "note"), noteBack = function () { var a = String(slots.value || "").split("\n"); if (/^✔ /.test(a[0])) a.shift(); note.value = a.join(" ").trim(); };
+      note.addEventListener("input", function () { var l = slotLine(), v = note.value.trim(); slots.value = l + (l && v ? "\n" : "") + v; try { slots.dispatchEvent(new Event("input", { bubbles: true })); } catch (e) {} });
+      ["change", "blur"].forEach(function (ev) { slots.addEventListener(ev, noteBack); }); form.addEventListener("reset", function () { setTimeout(noteBack, 0); });
+      slots.addEventListener("invalid", function (e) { e.preventDefault(); var er = mb.querySelector(".tf-er"); if (!er) { er = document.createElement("div"); er.className = "fm-err tf-er"; mb.appendChild(er); } er.textContent = "⚠ Choose the teaching mode and the days."; if (form.querySelector(":invalid") === slots) mb.scrollIntoView({ block: "center", behavior: "smooth" }); });
+      form.addEventListener("input", function () { var er = mb.querySelector(".tf-er"); if (er && slots.value.trim()) er.remove(); });
       slots.placeholder = "Your choices above appear here automatically. You can add any extra note, e.g. “Evening only, can also take 2 students together”.";
       var lab = form.querySelector('label[for="' + slots.id + '"]');
       if (lab) lab.innerHTML = 'Your teaching preferences <span class="req">*</span> <small style="font-weight:400;color:var(--muted);">(filled from your choices above — add a note if you like)</small>';
@@ -9042,7 +9140,7 @@ function payChooser_() {
         var own = String(slots.value || ""), fee = feeSel ? feeSel.value : "";
         pick = { areas: Array.isArray(o.areas) ? o.areas.slice() : [], mode: o.mode || "", perweek: o.perweek || "", dur: o.dur || "" }; pickDays = Array.isArray(o.d) ? o.d.slice() : []; feeType = o.fee || "";
         if (modeSel) modeSel.value = pick.mode; if (perSel) perSel.value = pick.perweek; if (durSel) durSel.value = pick.dur;
-        applyMode(); paintDays(); if (feeType) { paintFee(); if (feeSel && fee) feeSel.value = fee; } slots.value = own; writeSlots(); pickers.forEach(function (p) { p.renderTags(); });
+        applyMode(); paintDays(); if (feeType || form.id === "tpForm") { paintFee(); if (feeSel && fee) feeSel.value = fee; } slots.value = own; writeSlots(); slots.dispatchEvent(new Event("change")); pickers.forEach(function (p) { p.renderTags(); });
       }
     };
     form.addEventListener("submit", function () { pickers.forEach(function (p) { p.normalize(); }); }, true);
@@ -9084,7 +9182,8 @@ function payChooser_() {
 
 (function () { function go() {
 try { window.alennSmartForm({"form": "inquiryForm", "cls": "inqClass", "exact": "inqSpecificClass", "subj": "inqSubjects", "subjChips": "inqSubjChips", "budget": "inqBudget", "timing": "inqTiming", "notes": "inqNotes", "timeBefore": "inqHeard", "feeChips": true, "feeLine": true, "badges": true, "mode": "inqMode", "school": "inqSchool", "name": "inqName", "area": "inqArea", "trust": "✅ 1st Demo Class is Free · No registration fee for parents · 24–48 Hours Response Time"}); } catch (e) {}
-try { window.alennSmartTutor({"form": "tutorForm", "classes": "tutClasses", "subjects": "tutSubjects", "slots": "tutSlots", "slotChips": true}); } catch (e) {}
+try { window.TK_t = TK_.onForm("tutClasses", "tutSubjects"); window.TK_p = TK_.onForm("tpClasses", "tpSubjects"); window.alennSmartTutor({"form": "tutorForm", "slots": "tutSlots", "slotChips": true}); } catch (e) {}
+try { window.alennSmartTutor({"form": "tpForm", "slots": "tpSlots", "slotChips": true, "veh": "tpVehicle", "fee": "tpFeesRange"}); } catch (e) {}
 } if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go(); })();
 </script>
 <style id="inq-loc-css">
@@ -9163,7 +9262,7 @@ try { window.alennSmartTutor({"form": "tutorForm", "classes": "tutClasses", "sub
     var boardField = board && board.closest(".field");
     if (secs.length < 4 || !boardField || boardField.parentNode !== f) return;
     var st = document.createElement("style");
-    st.textContent = "#inquiryForm .ps-h,#inquiryForm .cx-card.ps-h{display:none!important}.ps-note{display:block;font-size:12px;margin-top:4px;color:#b45309;line-height:1.4}.ps-note button{border:0;background:none;color:#1d4ed8;font:700 12px inherit;font-family:inherit;text-decoration:underline;cursor:pointer;padding:0 0 0 4px}" +
+    st.textContent = ".ps-next{margin:14px 0 4px}.ps-nr{display:grid;gap:8px;margin-bottom:12px;opacity:.6}.ps-nr span{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1.5px dashed #cbd5e1;border-radius:14px;font-size:14.5px;font-weight:700;color:#334155}.ps-nr i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#94a3b8;color:#fff;font-style:normal;font-size:13px}.ps-next button{width:100%;min-height:52px;border:1.5px solid #cbd5e1;border-radius:14px;background:#e2e8f0;color:#334155;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer}@keyframes psLook{0%,100%{box-shadow:none}30%,70%{box-shadow:0 0 0 4px rgba(29,78,216,.35)}}.ps-look{border-radius:14px;animation:psLook 1.6s ease 1}" + "#inquiryForm .ps-h,#inquiryForm .cx-card.ps-h{display:none!important}.ps-note{display:block;font-size:12px;margin-top:4px;color:#b45309;line-height:1.4}.ps-note button{border:0;background:none;color:#1d4ed8;font:700 12px inherit;font-family:inherit;text-decoration:underline;cursor:pointer;padding:0 0 0 4px}" +
       ".ps-k2note{margin-top:8px;background:#fffbeb;border:1.5px solid #f59e0b;border-radius:12px;padding:9px 10px;font-size:12.5px;line-height:1.45;color:#78350f}.ps-k2note small{display:block;color:#92400e}.ps-k2note button{margin-top:7px;display:inline-flex;align-items:center;gap:6px;border:0;background:#1d4ed8;color:#fff;font:700 13px inherit;font-family:inherit;border-radius:10px;padding:8px 12px;cursor:pointer}.ps-k2note button b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#fff;color:#1d4ed8;font-size:14px}" +
       ".ps-kid{margin:-2px 0 12px}.ps-kid button{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;font:700 13px inherit;font-family:inherit;border-radius:10px;padding:7px 12px;cursor:pointer}.ps-kid button b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#1d4ed8;color:#fff;font-size:14px;line-height:1}";
     document.head.appendChild(st);
@@ -9191,6 +9290,14 @@ try { window.alennSmartTutor({"form": "tutorForm", "classes": "tutClasses", "sub
     var kids = [].slice.call(f.children), i2 = kids.indexOf(boardField), i3 = kids.indexOf(secs[2]), i4 = kids.indexOf(secs[3]);
     var G2 = kids.slice(i2 + 1, i3), G3 = kids.slice(i3);   // G2 = subjects etc. (board and hint handled separately); G3 = everything from step 3 to the submit button
     G2 = G2.filter(function (n) { return n !== hint; });
+    var ahead = document.createElement("div"); ahead.className = "ps-next";
+    ahead.innerHTML = '<div class="ps-nr" aria-hidden="true">' + [secs[2], secs[3]].map(function (s, i) { var t = s.querySelector("h3,h4,b,strong"); return "<span><i>" + (i + 3) + "</i>" + String(t ? t.textContent : "").trim() + "</span>"; }).join("") + '</div><button type="button"></button>';
+    f.insertBefore(ahead, secs[2]);
+    var aheadBtn = ahead.querySelector("button");
+    aheadBtn.addEventListener("click", function () {
+      var e = cls && cls.value ? exact : ($("inqClassSearch") || cls), b = e.closest(".field") || e; b.classList.remove("ps-look"); void b.offsetWidth; b.classList.add("ps-look");
+      b.scrollIntoView({ block: "center", behavior: "smooth" }); setTimeout(function () { try { e.focus({ preventScroll: true }); } catch (x) {} }, 350);
+    });
     var lvl = 1, autoBoard = false, lastGroup = null, revealAll = false;
     function set(nodes, show) { nodes.forEach(function (n) { n.classList.toggle("ps-h", !show); }); }
     var BOARD_AUTO = { neet: "NEET UG (Medical)", jee: "IIT-JEE (Engineering)", entr: "CUET / NDA / BHU CHS", coll: "Commerce / B.Com / B.Sc.", hobby: "Extracurricular / Dance / Music / Spoken English", nios: "NIOS (Open School)" };
@@ -9225,6 +9332,9 @@ try { window.alennSmartTutor({"form": "tutorForm", "classes": "tutClasses", "sub
       set([boardField], lvl >= 2 && !autoBoard || revealAll);
       set(G2, lvl >= 2);
       set(G3, lvl >= 3);
+      [secs[2], secs[3]].forEach(function (x) { if (x.parentNode !== f) x.parentNode.classList.toggle("ps-h", lvl < 3); });
+      ahead.classList.toggle("ps-h", lvl >= 3);
+      var say = gotClass ? "Write the exact class first" : "Choose the class first · पहले क्लास चुनें"; if (aheadBtn.textContent !== say) aheadBtn.textContent = say;
       var showHint = lvl >= 2 && !kidOpen && exactNote.classList.contains("ps-h"); // the big note under "Exact Class" already has the button
       hint.classList.toggle("ps-h", !showHint);
       
@@ -9257,6 +9367,7 @@ try { window.alennSmartTutor({"form": "tutorForm", "classes": "tutClasses", "sub
     f.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("#inqSubmitBtn")) openAll(); }, true);
     f.addEventListener("reset", function () { setTimeout(function () { lvl = 1; revealAll = false; lastGroup = null; autoBoard = false; hint.classList.remove("small"); clearTimeout(hintT); hintT = 0; [].forEach.call(board.options, function (o) { o.hidden = false; o.disabled = false; }); apply(); }, 0); });
     setInterval(apply, 300);
+    f.alennParts_ = apply;
     apply();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(init, 0); }); else setTimeout(init, 0);
@@ -9427,6 +9538,291 @@ document.querySelectorAll("#view-home p.pp-desc").forEach(function(p){
 });}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(go,0)});else setTimeout(go,0);})();
 </script>
+<style id="tpx-css">
+/* 24 Dec 2026: teacher profile in four parts: Home, Tuitions, Profile, Payments (approved by the Director). Same data, same saving. */
+#tpEditorBox{max-width:1080px;margin:0 auto}#tpEditorBox [hidden]{display:none!important}
+.tpx-c{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:14px;margin:0 0 12px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.tpx-c h3{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px;font-size:16px;line-height:1.3;color:#14296b}.tpx-c h3 small{font-size:12.5px;font-weight:600;color:#475569}
+.tpx-m{margin:0;font-size:13.5px;line-height:1.5;color:#475569}
+.tpx-b{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 16px;border:1.5px solid #1d4ed8;border-radius:13px;background:#1d4ed8;color:#fff!important;font-family:inherit;font-size:14.5px;font-weight:800;text-decoration:none;cursor:pointer}.tpx-b.o{background:#fff;color:#1d4ed8!important;border-color:#bfdbfe}.tpx-b.w{width:100%;box-sizing:border-box}.tpx-b.g{background:#15803d;border-color:#15803d}.tpx-b:disabled{opacity:.6}
+.tpx-l{min-height:44px;padding:0;border:0;background:none;color:#1d4ed8;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer}
+/* top */
+#tpxHead{position:relative;display:flex;align-items:center;gap:8px;margin:2px 0 10px}#tpxHead>div:first-child{flex:1;min-width:0}#tpxHead b{display:block;font-size:19px;line-height:1.25;color:#0f172a;overflow-wrap:anywhere}#tpxHead small{display:block;margin-top:1px;font-size:12.5px;color:#475569}#tpxHead small i{font-style:normal;font-weight:800;color:#15803d}
+#tpxHead>button{flex:none;min-width:46px;min-height:44px;padding:0 13px;border:1.5px solid #cbd5e1;border-radius:13px;background:#fff;color:#0f172a;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.tpx-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:40;display:grid;min-width:250px;padding:6px;border:1px solid #dbe3ef;border-radius:16px;background:#fff;box-shadow:0 18px 40px -14px rgba(15,23,42,.45)}.tpx-menu>*{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 13px;border:0;border-radius:11px;background:none;color:#0f172a;font-family:inherit;font-size:14.5px;font-weight:700;text-align:left;text-decoration:none;cursor:pointer}.tpx-menu>*:hover{background:#eff6ff}
+#tpEditorBox #tpAvailBox{margin:0 0 12px;padding:0;border:0;background:none}#tpAvailBox .tpv-q{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#tpAvailBox .tpv-b{gap:0;border:1.5px solid #cbd5e1;border-radius:13px;overflow:hidden}#tpAvailBox .tpv-b button{min-height:44px;border:0;border-radius:0}#tpAvailBox:not(.full) p{display:none}
+/* the four parts */
+#tpxTabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:0 0 14px;padding:4px;border:1px solid #dbe3ef;border-radius:16px;background:#fff}#tpxTabs button{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 4px;border:0;border-radius:12px;background:none;color:#475569;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer}#tpxTabs button[aria-selected=true]{background:#1d4ed8;color:#fff}#tpxTabs svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#tpxTabs u{position:absolute;top:5px;right:calc(50% - 20px);width:9px;height:9px;border-radius:50%;background:#dc2626;text-decoration:none}
+@media(max-width:759px){#tpxTabs{position:fixed;left:0;right:0;bottom:0;z-index:96;margin:0;padding:5px 6px calc(5px + env(safe-area-inset-bottom));border:0;border-top:1px solid #dbe3ef;border-radius:0;box-shadow:0 -6px 18px rgba(15,23,42,.08)}#tpxTabs button{flex-direction:column;gap:2px;min-height:54px;font-size:12.5px}#tpxTabs button[aria-selected=true]{background:#e8efff;color:#1d4ed8}body.tpx-on{padding-bottom:78px!important}body.tpx-on.tpx-type #tpxTabs{display:none}body.tpx-on #nsBar{bottom:82px!important}}
+/* only on the open teacher profile: one phone number, no Free Demo button */
+body.tpx-on :is(.bottom-bar,.btn-demo-sm,.wd-tel,#toTopBtn,footer .fc-call,.dcta.call),body.tpx-on #view-tutor-portal>.btn-outline:first-child{display:none!important}body.tpx-on footer .fc-two{grid-template-columns:1fr!important}
+/* home */
+.tpx-step{border-color:#fcd34d;background:#fffbeb}.tpx-step.bad{border-color:#fca5a5;background:#fef2f2}.tpx-step.ok{padding:11px 14px;border-color:#bbf7d0;background:#f0fdf4;color:#14532d;font-size:14px;font-weight:700}.tpx-step h4{margin:0 0 2px;font-size:12.5px;font-weight:800;color:#92400e}.tpx-step.bad h4{color:#991b1b}.tpx-step .t{display:block;margin:0 0 4px;font-size:17px;line-height:1.35;color:#0f172a}.tpx-step .tpx-b{margin-top:12px}.tpx-step .nx{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 0;padding-top:6px;border-top:1px solid #fde68a;font-size:13.5px;color:#334155}
+.tpx-d{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0 0;padding:0;list-style:none}.tpx-d li{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 10px;border:1px solid #e2e8f0;border-radius:11px;background:#fff;font-size:13px;font-weight:700;line-height:1.25;color:#0f172a}.tpx-d i{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#e2e8f0;color:#475569;font-style:normal;font-size:12px;font-weight:800}.tpx-d .y i{background:#16a34a;color:#fff}.tpx-d small{display:block;font-size:12px;font-weight:600;color:#92400e}.tpx-d .y small{color:#15803d}
+.tpx-o{padding:12px 0;border-top:1px solid #e2e8f0}.tpx-o:first-child{padding-top:0;border-top:0}.tpx-o b{display:block;font-size:15px;line-height:1.35;color:#0f172a}.tpx-o p{margin:3px 0 0;font-size:13px;line-height:1.5;color:#334155}.tpx-o .tpx-b{margin-top:9px;min-height:44px}.tpx-o .rq{display:block;margin-top:8px;font-size:13px;font-weight:800;color:#15803d}
+.tpx-lock{margin:0 0 10px;padding:9px 11px;border-radius:11px;background:#fffbeb;color:#713f12;font-size:13px;line-height:1.45}
+#tpxLine{margin:0 0 14px;text-align:center;font-size:13px;line-height:1.5;color:#475569}#tpxLine button{min-height:32px;padding:0 4px;border:0;background:none;color:#1d4ed8;font:inherit;font-weight:800;cursor:pointer}
+/* tuition */
+.tpx-t{padding:13px 0;border-top:1px solid #e2e8f0}.tpx-t:first-child{padding-top:0;border-top:0}.tpx-t.card_{margin:0 0 12px;padding:14px;border:1px solid #e2e8f0;border-radius:18px;background:#fff}.tpx-t .h{font-size:15.5px;font-weight:800;line-height:1.35;color:#0f172a}.tpx-t .s{margin:2px 0 0;font-size:13px;line-height:1.5;color:#475569}
+.tpx-r{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0 0}.tpx-r button{min-height:46px;padding:4px 8px;border:1.5px solid #bfdbfe;border-radius:12px;background:#fff;color:#1d4ed8;font-family:inherit;font-size:13.5px;font-weight:800;line-height:1.2;cursor:pointer}.tpx-r button.y{border-color:#86efac;background:#f0fdf4;color:#166534;cursor:default}.tpx-r button.x{border-color:#cbd5e1;color:#b91c1c}.tpx-r button:disabled:not(.y){opacity:.55}
+.tpx-v{display:block;margin:9px 0 0;padding:7px 10px;border-radius:10px;background:#fffbeb;color:#713f12;font-size:12.5px;font-weight:700;line-height:1.4}.tpx-v.y{background:#f0fdf4;color:#166534}.tpx-v.b{background:#fef2f2;color:#991b1b}
+.tpx-k{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;margin:10px 0 0;font-size:13px;line-height:1.45}.tpx-k dt{color:#64748b}.tpx-k dd{margin:0;color:#0f172a;font-weight:600;overflow-wrap:anywhere}
+.tpx-f{margin:10px 0 0;border-top:1px solid #e2e8f0}.tpx-f>summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;list-style:none;cursor:pointer;font-size:13.5px;font-weight:800;color:#1d4ed8}.tpx-f>summary::-webkit-details-marker{display:none}.tpx-f>summary::after{content:"▾"}.tpx-f[open]>summary::after{content:"▴"}.tpx-f .field{margin-bottom:10px}
+.tpx-seg{display:grid;grid-template-columns:1fr 1fr;margin:0 0 12px;border:1.5px solid #cbd5e1;border-radius:13px;overflow:hidden;background:#fff}.tpx-seg button{min-height:46px;border:0;background:none;color:#334155;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer}.tpx-seg button[aria-pressed=true]{background:#14296b;color:#fff}
+.tpx-st{margin:0 2px 10px;font-size:13px;color:#475569}
+/* profile */
+.tpx-g{display:grid;gap:8px;grid-template-columns:1fr 1fr;grid-auto-flow:dense}.tpx-g>.w{grid-column:1/-1}.tpx-g>div{padding:10px 12px;border:1px solid #e2e8f0;border-radius:16px;background:#fff}.tpx-g small{display:block;font-size:12.5px;font-weight:700;color:#64748b}.tpx-g b{display:block;margin-top:2px;font-size:14.5px;line-height:1.45;color:#0f172a;overflow-wrap:anywhere;white-space:pre-line}.tpx-g .no{color:#b45309}
+.tpx-p{display:block;height:7px;margin:0 0 2px;border-radius:9px;background:#e2e8f0;overflow:hidden}.tpx-p i{display:block;height:100%;border-radius:9px;background:#16a34a}.tpx-sg{margin:0 0 12px;padding:4px 14px 6px;border:1px solid #e2e8f0;border-radius:16px;background:#fff}.tpx-sg .tpx-f{margin:0;border:0}.tpx-sg summary{color:#0f172a!important;font-size:14px!important}.tpx-sg li{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:42px;border-top:1px solid #eef2f7;font-size:13.5px;color:#334155}.tpx-sg ul{margin:6px 0 0;padding:0;list-style:none}.tpx-sg li.n{font-weight:700;color:#0f172a}
+#tpForm .tf-hid{position:relative;height:0;margin:0;overflow:hidden}#tpForm .tf-hid>*{opacity:0;pointer-events:none}#tpForm .ts-pills button{min-height:42px}#tpForm .input{scroll-margin-top:130px}#tpForm .ts-box{margin-bottom:16px}
+/* payments */
+.tpx-a{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.tpx-a b{font-size:21px;color:#0f172a}.tpx-a span{font-size:13px;font-weight:700;color:#475569;text-align:right}.tpx-a .r{color:#b91c1c}.tpx-a .g{color:#15803d}.tpx-pay{display:grid;gap:4px;margin-top:12px}.tpx-pay .tpx-l{justify-self:center}.tpx-du{padding:9px 0;border-top:1px solid #e2e8f0;font-size:13.5px;line-height:1.45;color:#334155}.tpx-du b{color:#0f172a}
+.tpx-rule li{margin:0 0 9px 16px;font-size:13.5px;line-height:1.55;color:#334155}.tpx-rule ul{margin:4px 0 0;padding:0}
+@media(max-width:479px){#tpForm .grid-2{grid-template-columns:1fr;gap:0}}
+@media(min-width:760px){.tpx-g{gap:10px}.tpx-r{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:1000px){#tpxHome:not([hidden]),#tpxPay:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:start}#tpxHome>:is(#tpxStep,#tpStrikeTracker,#tpLockedNotice,#tpxLine){grid-column:1/-1}#tpxHome .tpx-r{grid-template-columns:1fr 1fr}.tpx-g{grid-template-columns:repeat(4,1fr)}.tpx-g>.w{grid-column:span 2}#tpForm{max-width:760px}#tpxList{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}#tpxList .tpx-t.card_{margin:0}#tpxList .tpx-r{grid-template-columns:1fr 1fr}#tpxList>.tpx-m{grid-column:1/-1}}
+</style>
+<script id="tpx-js">
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, E = function (v) { return esc(v == null ? "" : String(v)); }, PH = "919919991185", TAB = "home", OPEN = { id: "", at: 0 }, SHOWALL = false;
+  var d8 = function (v) { var m = String(v || "").match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? m[3] + "-" + m[2] + "-" + m[1] : String(v || ""); };
+  var rs = function (n) { return "₹" + Number(n || 0).toLocaleString("en-IN"); };
+  var wa = function (t) { return "https://wa.me/" + PH + "?text=" + encodeURIComponent(t); };
+  var IC = { home: '<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>', tut: '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>', prof: '<circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.500 2 8 6"/>', pay: '<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 11h18M7 15h4"/>' };
+  var TABS = [["home", "Home", "tpxHome"], ["tut", "Tuitions", "tpxTut"], ["prof", "Profile", "tpxProf"], ["pay", "Payments", "tpxPay"]];
+  function build() {
+    var ed = $("tpEditorBox"); if (!ed || $("tpxTabs")) return;
+    var old = document.createElement("div"); old.id = "tpxOld"; old.hidden = true; // the earlier blocks: still filled by the page, not shown twice
+    var top = document.createElement("div");
+    top.innerHTML = '<div id="tpxHead"><div><b id="tpxName"></b><small id="tpxId"></small></div><button type="button" data-x="help" aria-expanded="false">Help</button><button type="button" data-x="menu" aria-expanded="false" aria-label="More">⋮</button>' +
+      '<div class="tpx-menu" id="tpxHelp" hidden><a href="tel:+' + PH + '">📞 Call +91 99199 91185</a><a href="' + wa("Hello Alenn Tuition Bureau, I need help with my teacher profile.") + '" target="_blank" rel="noopener">💬 WhatsApp +91 99199 91185</a></div>' +
+      '<div class="tpx-menu" id="tpxMenu" hidden><button type="button" data-m="ref">🔄 Refresh</button><button type="button" data-m="site">🏠 Back to website</button><button type="button" data-m="out">🚪 Switch / Close Profile</button></div></div>' +
+      '<div id="tpxAv"></div><div id="tpxTabs" role="tablist" aria-label="Teacher profile">' + TABS.map(function (t) { return '<button type="button" role="tab" id="tpxB-' + t[0] + '" aria-controls="' + t[2] + '" data-t="' + t[0] + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + IC[t[0]] + "</svg><span>" + t[1] + "</span></button>"; }).join("") + "</div>" +
+      TABS.map(function (t) { return '<div id="' + t[2] + '" role="tabpanel" aria-labelledby="tpxB-' + t[0] + '" hidden></div>'; }).join("");
+    var kids = [].slice.call(ed.children); while (top.firstChild) ed.appendChild(top.firstChild); kids.forEach(function (k) { old.appendChild(k); }); ed.appendChild(old);
+    $("tpxAv").appendChild($("tpAvailBox"));
+    $("tpxHome").innerHTML = '<div id="tpxStep"></div><div id="tpOpenTuitionsSection" class="tpx-c"><h3>New tuitions near you</h3><div id="tpOpenTuitionsList"></div></div><div id="tpxRun" class="tpx-c"></div><p id="tpxLine"></p>';
+    $("tpxHome").insertBefore($("tpStrikeTracker"), $("tpxStep").nextSibling); $("tpxHome").insertBefore($("tpLockedNotice"), $("tpxHome").firstChild);
+    $("tpxTut").innerHTML = '<div class="tpx-seg"><button type="button" data-f="active"></button><button type="button" data-f="closed"></button></div><p class="tpx-st" id="tpxStat"></p><div id="tpxList"></div>';
+    $("tpxProf").innerHTML = '<div id="tpxView"></div>'; $("tpxProf").insertBefore($("tpSavedBanner"), $("tpxView")); $("tpxProf").appendChild($("tpForm"));
+    var x = document.createElement("button"); x.type = "button"; x.className = "tpx-b o w"; x.style.marginTop = "10px"; x.textContent = "Cancel"; x.onclick = function () { edit(false); renderSelfTutorPortal(); }; $("tpSaveBtn").after(x);
+    var hd = $("tpForm").firstElementChild; hd.innerHTML = '<h3 style="margin:0 0 2px;">Edit your profile</h3><p style="font-size:13px;color:#475569;margin:0;">Your payment, validity and verification do not change.</p>';
+    ed.addEventListener("click", click);
+    document.addEventListener("click", function (e) { if (!e.target.closest || !e.target.closest("#tpxHead")) menus(""); });
+    var sync = function () { var on = $("view-tutor-portal").classList.contains("active") && ed.style.display !== "none"; document.body.classList.toggle("tpx-on", on); if (!on) menus(""); };
+    var mo = new MutationObserver(sync); mo.observe($("view-tutor-portal"), { attributes: true, attributeFilter: ["class"] }); mo.observe(ed, { attributes: true, attributeFilter: ["style"] }); sync();
+    var tm; var ty = function () { clearTimeout(tm); tm = setTimeout(function () { var a = document.activeElement; document.body.classList.toggle("tpx-type", !!(a && a.matches && a.matches("#tpEditorBox :is(input,textarea)"))); }, 120); };
+    document.addEventListener("focusin", ty); document.addEventListener("focusout", ty);
+  }
+  function menus(w) { [["help", "tpxHelp"], ["menu", "tpxMenu"]].forEach(function (m) { var e = $(m[1]); if (!e) return; e.hidden = m[0] !== w; $("tpxHead").querySelector('[data-x="' + m[0] + '"]').setAttribute("aria-expanded", String(m[0] === w)); }); }
+  function go(t, keep) {
+    TAB = t; TABS.forEach(function (x) { $(x[2]).hidden = x[0] !== t; $("tpxB-" + x[0]).setAttribute("aria-selected", String(x[0] === t)); }); menus("");
+    if (!keep) window.scrollTo(0, 0);
+  }
+  function edit(on) { $("tpForm").style.display = on ? "block" : "none"; $("tpxView").hidden = on; if (on) { $("tpSavedBanner").style.display = "none"; go("prof"); } }
+  function locked(t) { return isTerminatedTutor(t) || getNormalizedFlag(t) === "Fraud"; }
+  /* ---- what is still to be done ---- */
+  function comm(t) { // the same rule as in the office: 50% of the first month, 30 days after the confirmed date
+    return getTuitionsForTutor(t, portalLeadsPool).filter(function (l) { return l.status === "Tuition Confirmed" || l.status === "Payment Pending"; }).map(function (l) {
+      var c = normalizeCommStatus(l.commissionStatus), due = addDaysISO(l.confirmedDate || l.createdAt || new Date().toISOString().slice(0, 10), 30);
+      return { l: l, c: c, open: c !== "Collected" && c !== "Waived", part: c === "Partially Collected", amt: l.monthlyFee ? Math.round(Number(l.monthlyFee) * 0.5) : 0, due: due, days: Math.ceil((new Date(due) - new Date()) / 864e5) };
+    }).sort(function (a, b) { return a.days - b.days; });
+  }
+  function docs(t) { var all = /Verified/.test(String(t.docStatus || "")) && !/Partial|Un/i.test(String(t.docStatus || "")), y = function (v) { return all || v === true || /^(true|yes|1)$/i.test(String(v || "")); }; return [["Aadhaar", y(t.docAadhaar)], ["Selfie / photo", y(t.docSelfie)], ["Marksheet", y(t.docMarksheet)], ["Address proof", y(t.docAddress)]]; }
+  function regLeft(t) { var paid = isPaidTutor(t), vm = getValidityMeta(t); return !paid ? { amt: isPartPaidTutor(t) ? tutorRegDue(t) : 400, t: isPartPaidTutor(t) ? "Pay the balance " + rs(tutorRegDue(t)) + " of your registration" : "Pay ₹400 registration", why: "You can ask for new tuitions after this." } : vm.state === "Expired" ? { amt: 400, bad: 1, t: "Renew your registration, ₹400", why: "Your one year ended on " + d8(vm.date) + "." } : vm.state === "RenewSoon" ? { amt: 400, t: "Renew your registration, ₹400", why: "Your one year ends on " + d8(vm.date) + " (" + vm.days + (vm.days === 1 ? " day" : " days") + " left)." } : null; }
+  function steps(t) {
+    var a = [], r = regLeft(t), D = docs(t), no = D.filter(function (x) { return !x[1]; }).length, cs = comm(t).filter(function (c) { return c.open && c.days <= 10; });
+    if (cs.length) { var sum = cs.reduce(function (s, c) { return s + c.amt; }, 0), late = cs[0].days < 0; a.push({ bad: late, t: (sum && !cs.some(function (c) { return c.part || !c.amt; }) ? rs(sum) + ": " : "") + "50% of the first month is due", s: "50% of the first month", why: (late ? "The last date was " : "Pay by ") + d8(cs[0].due) + ".", b: "See and pay", go: "comm" }); }
+    if (r) a.push({ bad: r.bad, t: r.t, s: r.t, why: r.why, b: "Pay " + rs(r.amt), go: "reg" });
+    if (no && !/Verified/.test(String(t.docStatus || "")) || (no && /Partial/.test(String(t.docStatus || "")))) a.push({ t: no === 4 ? "Send your 4 documents" : "Send the " + (no === 1 ? "last document" : no + " documents left"), s: "Send your documents (" + (4 - no) + " of 4 received)", why: "Send clear photos by email. We check them and mark your profile verified.", b: "📧 Email documents", go: "docs", d: D });
+    return a;
+  }
+  function stepHtml(t) {
+    var a = steps(t); if (!a.length) return '<div class="tpx-c tpx-step ok">' + (isTutorVerified(t) ? "✅ Your profile is complete and verified." : "✅ Nothing left from your side. The office will check your documents.") + "</div>";
+    var x = a[0]; return '<div class="tpx-c tpx-step' + (x.bad ? " bad" : "") + '"><h4>' + (a.length === 1 ? "1 step left" : a.length + " steps left") + '</h4><b class="t">' + E(x.t) + '</b><p class="tpx-m">' + E(x.why) + "</p>" + (x.d ? docHtml(x.d) : "") + '<button type="button" class="tpx-b w" data-go="' + x.go + '">' + E(x.b) + "</button>" +
+      a.slice(1).map(function (y) { return '<div class="nx"><span>Then: ' + E(y.s) + '</span><button type="button" class="tpx-l" data-go="' + y.go + '">' + (y.go === "docs" ? "Send" : "Pay") + "</button></div>"; }).join("") + "</div>";
+  }
+  function docHtml(D) { return '<ul class="tpx-d">' + D.map(function (x) { return '<li class="' + (x[1] ? "y" : "") + '"><i aria-hidden="true">' + (x[1] ? "✓" : "–") + "</i><span>" + x[0] + "<small>" + (x[1] ? "Received" : "Left") + "</small></span></li>"; }).join("") + "</ul>"; }
+  /* ---- tuitions ---- */
+  function title(l) { return E([l.specificClass || l.classExam, l.subjects].filter(Boolean).join(" · ")); }
+  var gaveDemo = function (l) { return /Visited & Demo Given|Classes Started/.test(l.tutorDemoReport || ""); }, started = function (l) { return /Classes Started/.test(l.tutorDemoReport || "") || l.tutorTuitionStatus === "Continuing / Active"; }, feeGot = function (l) { return l.tutorFeeStatus === "Fee Received from Parent"; };
+  function rep(l) {
+    var b = function (k, t, on) { return '<button type="button" class="' + (on ? "y" : k === "close" ? "x" : "") + '" data-r="' + k + '" data-id="' + E(l.id) + '"' + (on ? " disabled" : "") + ">" + (on ? "✓ " : "") + t + "</button>"; };
+    return '<div class="tpx-r">' + b("demo", "Demo given", gaveDemo(l)) + b("start", "Classes started", started(l)) + b("fee", "Fee received", feeGot(l)) + b("close", "Tuition closed", false) + "</div>" + ver(l);
+  }
+  function ver(l) { var v = String(l.tutorReportVerified || ""); return v === "Pending Verification" ? '<span class="tpx-v">Sent to the office. They will check it with the parent.</span>' : v === "Verified with Parent" ? '<span class="tpx-v y">✓ Checked with the parent</span>' : v === "Disputed / Mismatch" ? '<span class="tpx-v b">The office found a difference. Please call us from Help.</span>' : ""; }
+  function runHtml(t) {
+    var a = getTuitionsForTutor(t, portalLeadsPool).filter(function (l) { return !isTuitionClosedForTutor(l); });
+    return "<h3>Your tuitions" + (a.length ? "<small>Tap to tell the office</small>" : "") + "</h3>" + (a.length ? a.map(function (l) { return '<div class="tpx-t"><div class="h">' + title(l) + '</div><p class="s">' + E([l.name, l.area].filter(Boolean).join(" · ")) + "</p>" + rep(l) + "</div>"; }).join("") : '<p class="tpx-m">No tuition is running now. When the office gives you one, it comes here.</p>');
+  }
+  var DEMO = ["", "Not Visited Yet", "Visited & Demo Given", "Did Not Visit / Parent Unavailable", "Demo Confirmed - Classes Started", "Demo Rejected / Not Confirmed"], RUN = ["", "Demo In Progress", "Continuing / Active", "Closed / Discontinued"], FEE = ["", "Not Due Yet", "Fee Received from Parent", "Fee Not Received / Pending"];
+  function sel(id, lab, a, v) { if (v && a.indexOf(v) < 0) a = a.concat(v); return '<div class="field"><label for="' + id + '">' + lab + '</label><select id="' + id + '" class="input">' + a.map(function (o) { return '<option value="' + E(o) + '"' + (o === v ? " selected" : "") + ">" + E(o || "Select…") + "</option>"; }).join("") + "</select></div>"; }
+  function dl(a) { return '<dl class="tpx-k">' + a.filter(function (x) { return x[1]; }).map(function (x) { return "<dt>" + x[0] + "</dt><dd>" + E(x[1]) + "</dd>"; }).join("") + "</dl>"; }
+  function card(l) {
+    var k = safeDomId(l.id), c = isTuitionClosedForTutor(l), id = E(l.id);
+    return '<div class="tpx-t card_"><div class="h">' + title(l) + '</div><p class="s">' + E([l.name, l.area].filter(Boolean).join(" · ")) + "</p>" + (c ? ver(l) : rep(l)) +
+      dl([["Status", l.status || "Demo Scheduled"], ["Class", l.specificClass ? l.classExam : ""], ["Board", l.board], ["Mode", l.mode], ["Timing", l.timing], [l.monthlyFee ? "Agreed fee" : "Budget", l.monthlyFee ? rs(l.monthlyFee) + " a month" : l.budget !== "Discuss on Call" ? l.budget : ""], ["Coordinator", l.assignedStaff !== "Unassigned" ? l.assignedStaff : ""], ["Given on", d8(l.assignedDate || l.confirmedDate || l.createdAt)], ["Demo", l.tutorDemoReport], ["Tuition", l.tutorTuitionStatus], ["Fee", l.tutorFeeStatus], ["Last report", d8(l.tutorReportUpdatedAt) + String(l.tutorReportUpdatedAt || "").replace(/^\d{4}-\d{2}-\d{2}/, "").replace(/^(?!\s).*/, "")], ["Office note", l.tutorReportVerifyNote], ["Lead ID", l.id]]) +
+      '<details class="tpx-f"><summary>Other update or remark</summary>' + sel("tpRepDemo-" + k, "Demo / visit", DEMO, l.tutorDemoReport || "") + sel("tpRepRun-" + k, "Tuition", RUN, l.tutorTuitionStatus || (c ? "Closed / Discontinued" : "")) + sel("tpRepFee-" + k, "Fee", FEE, l.tutorFeeStatus || "") + '<div class="field"><label for="tpRepNote-' + k + '">Remark</label><input id="tpRepNote-' + k + '" class="input" maxlength="300" value="' + E(l.tutorReportNote || "") + '" placeholder="e.g. parent wants evening time"></div><button type="button" id="tpRepBtn-' + k + '" class="tpx-b w" data-r="more" data-id="' + id + '">Send update</button></details>' +
+      (c && l.status !== "Closed / Cancelled" ? '<button type="button" class="tpx-b o w" style="margin-top:8px" data-r="again" data-id="' + id + '">Tuition is running again</button>' : "") + "</div>";
+  }
+  function pastCard(r) { return '<div class="tpx-t card_"><div class="h">' + title(r) + '</div><p class="s">' + E(r.area || "") + "</p>" + dl([["Class", r.specificClass ? r.classExam : ""], ["Given on", d8(r.allottedDate)], ["Ended on", d8(r.endedDate)], ["Status", r.leadStatus || "Past"], ["50% share", r.commissionStatus], ["Coordinator", r.coordinator], ["Parent rating", r.parentRating], ["Parent said", r.parentFeedback], ["Office note", r.coordinatorFeedback]]) + "</div>"; }
+  function drawTuitions() {
+    var t = activeSelfTutor; if (!t || !$("tpxList")) return;
+    var all = getTuitionsForTutor(t, portalLeadsPool), past = Array.isArray(activeSelfPastTuitions) ? activeSelfPastTuitions : [], A = all.filter(function (l) { return !isTuitionClosedForTutor(l); }), C = all.filter(isTuitionClosedForTutor), closed = selfTuitionFilter === "closed", st = activeSelfTuitionStats || {};
+    [].forEach.call($("tpxTut").querySelectorAll("[data-f]"), function (b) { var c = b.dataset.f === "closed"; b.textContent = (c ? "Closed (" + (C.length + past.length) : "Active (" + A.length) + ")"; b.setAttribute("aria-pressed", String(c === closed)); });
+    var n = st.total || all.length + past.length; $("tpxStat").hidden = !n; $("tpxStat").textContent = n + (n === 1 ? " tuition" : " tuitions") + " in all" + (st.avgRating > 0 ? " · parents gave you ⭐ " + st.avgRating + " of 5" : "");
+    $("tpxList").innerHTML = (closed ? C.map(card).join("") + past.map(pastCard).join("") : A.map(card).join("")) || '<p class="tpx-c tpx-m">' + (closed ? "No closed tuition." : "No tuition is running now. When the office gives you one, it comes here with its date and details.") + "</p>";
+    $("tpxRun").innerHTML = runHtml(t);
+  }
+  async function send(id, ch, btn) {
+    var l = portalLeadsPool.find(function (x) { return String(x.id) === String(id); }), me = activeSelfTutor; if (!l || !me) { toast("⚠ Tuition record not found."); return false; }
+    var was = btn && btn.textContent; if (btn) { btn.disabled = true; btn.textContent = "Sending…"; }
+    var u = Object.assign({}, l, ch, { tutorReportUpdatedAt: nowStampStr(), tutorReportVerified: "Pending Verification" });
+    var r = await postToBackend({ action: "updateLead", source: "tutor_portal_report", tutorId: me.id, tutorName: me.name, data: prepareLeadPayload(u) });
+    if (btn) { btn.disabled = false; btn.textContent = was; }
+    if (!r || r.status !== "ok") { toast(r && r.status === "auth_required" ? "⚠ Please close the profile and open it again." : "⚠ Not sent. Check the internet and try again."); return false; }
+    var i = portalLeadsPool.findIndex(function (x) { return String(x.id) === String(id); }); if (i >= 0) portalLeadsPool[i] = u;
+    try { loadLocalCrm(); var j = crmData.leads.findIndex(function (x) { return String(x.id) === String(id); }); if (j >= 0) crmData.leads[j] = Object.assign({}, crmData.leads[j], u); else crmData.leads.unshift(u); saveLocalCrm(); } catch (e) {}
+    if (activeSelfTutor === me) draw(); toast("✅ Sent. The office will check it with the parent."); return true;
+  }
+  async function report(k, id, btn) {
+    var l = portalLeadsPool.find(function (x) { return String(x.id) === String(id); }); if (!l) return; var who = (l.name || "this parent") + (l.area ? ", " + l.area : "");
+    if (k === "more") return submitSelfTuitionReport(id);
+    if (k === "again") return submitSelfTuitionReport(id, "Continuing / Active");
+    if (k === "close") {
+      var why = await policyConfirm_({ icon: "⚠️", title: "Is this tuition closed?", lines: [E(who), "The office will check it with the parent."], ok: "Yes, it is closed", cancel: "Cancel", danger: true, note: { label: "Why did it close?", placeholder: "e.g. student left, parent stopped" } }); if (why === null || why === false) return;
+      return send(id, { tutorTuitionStatus: "Closed / Discontinued", tutorReportNote: String(why || "").trim() || l.tutorReportNote || "" }, btn);
+    }
+    var q = { demo: ["Demo given?", "Yes, demo given", { tutorDemoReport: "Visited & Demo Given" }], start: ["Classes started?", "Yes, classes started", { tutorDemoReport: "Demo Confirmed - Classes Started", tutorTuitionStatus: "Continuing / Active" }], fee: ["Fee received from the parent?", "Yes, fee received", { tutorFeeStatus: "Fee Received from Parent" }] }[k];
+    if (await policyConfirm_({ icon: "✅", title: q[0], lines: [E(who)], ok: q[1], cancel: "Cancel" })) return send(id, q[2], btn);
+  }
+  // the full form ("Other update") uses the same boxes as before; nothing is called saved before the server says so
+  submitSelfTuitionReport = async function (id, forced) {
+    var l = portalLeadsPool.find(function (x) { return String(x.id) === String(id); }); if (!l || !activeSelfTutor) { toast("⚠ Tuition record not found."); return; } var k = safeDomId(id), v = function (p, d) { var e = $(p + k); return e ? e.value.trim() : d || ""; };
+    var ch = { tutorDemoReport: v("tpRepDemo-", l.tutorDemoReport), tutorTuitionStatus: forced !== undefined ? forced : v("tpRepRun-", l.tutorTuitionStatus), tutorFeeStatus: v("tpRepFee-", l.tutorFeeStatus), tutorReportNote: v("tpRepNote-", l.tutorReportNote) };
+    if (forced === "Continuing / Active" && ch.tutorDemoReport === "Demo Rejected / Not Confirmed") ch.tutorDemoReport = "Demo Confirmed - Classes Started";
+    if (!ch.tutorDemoReport && !ch.tutorTuitionStatus && !ch.tutorFeeStatus && !ch.tutorReportNote) { toast("⚠ Choose one update or write a remark first."); return; }
+    return send(id, ch, $("tpRepBtn-" + k));
+  };
+  renderSelfAssignedTuitions = drawTuitions;
+  /* ---- new tuitions, by themselves ---- */
+  tpOpenCardHtml = function (x, can) {
+    return '<div class="tpx-o"><b>' + E([x.specificClass || x.classExam || "Tuition", x.subjects].filter(Boolean).join(" · ")) + "</b><p>📍 " + E([x.area, x.mode || "Home Tuition"].filter(Boolean).join(" · ")) + ((x.matchReasons || []).indexOf("In your area") > -1 ? " · <b style=\"display:inline;font-size:inherit;color:#15803d\">in your area</b>" : "") + "</p><p>" + E([x.board, x.timing, x.budget, x.genderPref && !/any/i.test(x.genderPref) ? x.genderPref : ""].filter(Boolean).join(" · ")) + "</p><p style=\"color:#64748b\">" + E(d8(x.postedOn)) + (x.requestsCount ? " · " + x.requestsCount + (x.requestsCount === 1 ? " teacher has" : " teachers have") + " asked" : "") + "</p>" + (x.alreadyRequested ? '<span class="rq">✓ Requested. The coordinator will call you.</span>' : can ? '<button type="button" class="tpx-b g w" onclick="requestOpenTuition(\'' + E(x.leadId) + "')\">Request this tuition</button>" : "") + "</div>";
+  };
+  var load0 = loadOpenTuitions;
+  loadOpenTuitions = async function () {
+    await load0(); var box = $("tpOpenTuitionsList"), c = box ? [].slice.call(box.querySelectorAll(".tpx-o")) : []; if (c.length <= 3 || SHOWALL) return;
+    c.slice(3).forEach(function (e) { e.hidden = true; }); var b = document.createElement("button"); b.type = "button"; b.className = "tpx-b o w"; b.textContent = "Show all " + c.length; b.onclick = function () { SHOWALL = true; c.forEach(function (e) { e.hidden = false; }); b.remove(); }; c[c.length - 1].after(b);
+  };
+  /* ---- profile ---- */
+  function slotsOf(v) { var a = String(v || "").split("\n"), o = { note: "" }; if (/^✔ /.test(a[0])) { a.shift().slice(2).split(" | ").forEach(function (p) { var m = p.match(/^(Areas|Mode|Days|Classes\/week|Time\/class): (.*)$/); if (m) o[m[1]] = m[2]; }); } o.note = a.join("\n").trim(); return o; }
+  function profHtml(t, lock) {
+    var s = slotsOf(t.slots), c = function (k, v, need) { return "<div" + (String(v || "").length > 20 || /^(Subjects|Home address|Phone)/.test(k) ? ' class="w"' : "") + "><small>" + k + "</small><b" + (v ? "" : ' class="no"') + ">" + (v ? E(v) : need ? "Not filled yet" : "–") + "</b></div>"; }, D = docs(t), n = D.filter(function (x) { return x[1]; }).length, r = null;
+    try { r = computeTutorStrength(t, { paid: isPaidTutor(t), verified: isTutorVerified(t), vm: getValidityMeta(t), isLocked: lock }); } catch (e) {}
+    var left = r ? r.items.filter(function (x) { return !x.ok; }) : [], act = function (x) { return x.act === "none" ? '<small style="color:#64748b">Office</small>' : '<button type="button" class="tpx-l" data-go="' + (x.act === "edit" ? "edit" : x.act === "pay" ? "reg" : "home") + '">' + (x.act === "edit" ? "Fill" : x.act === "pay" ? "Pay" : "Send") + "</button>"; };
+    return (r && !lock ? '<div class="tpx-sg"><details class="tpx-f"><summary>Profile ' + r.pct + "%" + (left.length ? ", " + left.length + " left" : ", complete") + '</summary><ul>' + left.map(function (x) { return '<li class="n"><span>' + E(x.hint) + "</span>" + act(x) + "</li>"; }).join("") + r.items.filter(function (x) { return x.ok; }).map(function (x) { return "<li><span>✓ " + E(x.label) + "</span></li>"; }).join("") + '</ul></details><span class="tpx-p"><i style="width:' + r.pct + '%"></i></span></div>' : "") +
+      '<div class="tpx-g">' + c("Subjects and classes", t.subjects, 1) + (/\(/.test(t.subjects || "") ? "" : c("Classes", t.classes, 1)) + c("Fee you expect", t.feesRange, 1) + c("Time", t.preferredTiming || "Flexible / All Time") + c("Teaching mode", s.Mode, 1) + c("Days", [s.Days, s["Classes/week"] ? s["Classes/week"] + (s["Classes/week"] === "Flexible" ? " classes a week" : " classes a week") : "", s["Time/class"]].filter(Boolean).join(" · "), 1) + c("Your area", t.area, 1) + (s.Areas ? c("Other areas", s.Areas) : "") + c("Vehicle", t.vehicle) + c("Qualification", t.qualification, 1) + c("Experience", t.experience, 1) + c("Home address", t.address, 1) + (s.note ? c("Your note", s.note) : "") + c("Phone and email", [t.phone, t.email].filter(Boolean).join("\n")) + c("Documents", isTutorVerified(t) && n === 4 ? "Verified" : n + " of 4 received") + "</div>" +
+      (lock ? "" : '<button type="button" class="tpx-b w" style="margin:12px 0" data-go="edit">✏️ Edit profile</button>');
+  }
+  function fillForm(t) { // the buttons show what is saved; the saved text itself stays the same until something is tapped
+    var f = $("tpForm"), s = slotsOf(t.slots), S = $("tpSlots"), V = $("tpVehicle"), W = $("tpFeesRange"); if (!f.alennState) return;
+    var o = { mode: s.Mode || "", areas: s.Areas ? s.Areas.split(", ") : [], perweek: s["Classes/week"] || "", dur: s["Time/class"] || "", d: s.Days ? (s.Days === "All 7 days" ? ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"] : s.Days.split(", ")) : [], fee: /class/i.test(t.feesRange || "") ? "class" : /₹/.test(t.feesRange || "") ? "month" : "" };
+    f.alennState.set(o); S.value = t.slots || ""; S.dispatchEvent(new Event("change")); setSelectValueWithFallback("tpFeesRange", t.feesRange || ""); if (t.vehicle) setSelectValueWithFallback("tpVehicle", t.vehicle);
+  }
+  /* ---- payments ---- */
+  function payHtml(t) {
+    var vm = getValidityMeta(t), paid = isPaidTutor(t), r = regLeft(t), cs = comm(t), op = cs.filter(function (c) { return c.open; }), sum = op.reduce(function (s, c) { return s + c.amt; }, 0), past = (Array.isArray(activeSelfPastTuitions) ? activeSelfPastTuitions : []).filter(function (x) { return x.commissionStatus === "Collected"; });
+    var got = (paid || isPartPaidTutor(t) ? ['<div class="tpx-du"><b>' + (paid ? "₹400 registration" : rs(tutorRegGot(t)) + " of ₹400 registration") + "</b>" + (t.paidDate ? "<br>" + d8(t.paidDate) : "") + "</div>"] : []).concat(cs.filter(function (c) { return c.c === "Collected"; }).map(function (c) { return '<div class="tpx-du"><b>' + (c.amt ? rs(c.amt) + ", " : "") + "50% share</b><br>" + title(c.l) + ", " + E(c.l.area) + "</div>"; }), past.map(function (x) { return '<div class="tpx-du"><b>50% share</b><br>' + title(x) + ", " + E(x.area) + "</div>"; }));
+    return '<div class="tpx-c"><h3>₹400 registration, one year</h3><div class="tpx-a"><b>' + (r ? rs(r.amt) + " to pay" : "Paid") + '</b><span class="' + (vm.state === "Expired" ? "r" : vm.state === "Active" ? "g" : "") + '">' + (paid && vm.date ? (vm.state === "Expired" ? "Ended " : "Valid till ") + d8(vm.date) + (vm.days > 0 ? "<br>" + vm.days + (vm.days === 1 ? " day left" : " days left") : "") : "Starts when you pay") + "</span></div>" + (r ? '<div class="tpx-pay"><button type="button" class="tpx-b w" data-pay="reg">Pay ' + rs(r.amt) + ' by PhonePe</button><button type="button" class="tpx-l" data-pay="reg2">Other ways to pay</button></div>' : "") + "</div>" +
+      '<div class="tpx-c" id="tpxComm"><h3>50% of the first month</h3>' + (op.length ? '<div class="tpx-a"><b>' + (sum ? rs(sum) : "Fee not set yet") + '</b><span class="' + (op[0].days < 0 ? "r" : "") + '">' + (op[0].days < 0 ? "Last date was " : "Pay by ") + d8(op[0].due) + "</span></div>" + op.map(function (c) { return '<div class="tpx-du"><b>' + (c.amt ? rs(c.amt) : "50%") + "</b> for " + title(c.l) + ", " + E(c.l.name) + "<br>" + (c.l.monthlyFee ? "Half of " + rs(c.l.monthlyFee) + ". " : "") + (c.part ? "A part is received, ask the office for the balance. " : "") + (c.days < 0 ? "Last date was " : "Pay by ") + d8(c.due) + "</div>"; }).join("") + '<div class="tpx-pay"><button type="button" class="tpx-b w" data-pay="fee" data-amt="' + (op.some(function (c) { return c.part || !c.amt; }) ? "" : sum) + '">Pay by PhonePe</button><button type="button" class="tpx-l" data-pay="fee2">Other ways to pay</button></div>' : '<p class="tpx-m">Nothing to pay now.</p>') + "</div>" +
+      '<div class="tpx-c"><h3>Payments received</h3>' + (got.join("") || '<p class="tpx-m">No payment yet.</p>') + '<a class="tpx-b o w" style="margin-top:10px" target="_blank" rel="noopener" href="' + wa("Hello Alenn Tuition Bureau, I am " + (t.name || "") + " (" + (t.id || "") + "). I am sending my payment screenshot. Please send me the receipt.") + '">💬 Send screenshot, get receipt</a></div>' +
+      '<div class="tpx-c tpx-rule"><details class="tpx-f" style="margin:0;border:0"><summary>Rules for teachers</summary><ul><li><b>50% of the first month:</b> for every confirmed tuition, 50% of the first month\'s fee is payable to Alenn Tuition Bureau within 30 days. If it stays unpaid after the due date, your access to request new tuitions may be paused until it is cleared. Your profile and existing tuitions stay safe.</li><li><b>3 demo rejections:</b> 3 demo rejections or unconfirmed tuitions one after another lead to immediate service termination with no refund. You have ' + Math.min(3, getRejectionCount(t)) + ' of 3 now.</li><li><b>₹400 registration</b> is for one year (365 days). After that it is renewed for ₹400.</li></ul><p class="tpx-m">Questions? Call or WhatsApp +91 99199 91185.</p></details></div>';
+  }
+  /* ---- draw everything ---- */
+  function draw() {
+    var t = activeSelfTutor; if (!t || !$("tpxTabs")) return; var lock = locked(t), rej = Math.min(3, getRejectionCount(t)), vm = getValidityMeta(t);
+    $("tpxName").textContent = t.name || "Teacher"; $("tpxId").innerHTML = (isTutorVerified(t) ? "<i>✓ Verified</i> · " : "") + "ID " + E(t.id || "-");
+    $("tpxStep").innerHTML = lock ? "" : stepHtml(t); $("tpStrikeTracker").hidden = !rej && !isTerminatedTutor(t); $("tpOpenTuitionsSection").hidden = lock;
+    $("tpxLine").innerHTML = (isPaidTutor(t) && vm.date ? (vm.state === "Expired" ? "Registration ended " : "Valid till ") + d8(vm.date) : "Registration not paid") + (rej ? "" : " · 0 of 3 rejections") + ' · <button type="button" data-go="rules">Rules</button>';
+    $("tpxView").innerHTML = profHtml(t, lock); $("tpxPay").innerHTML = payHtml(t); drawTuitions();
+    var dot = function (k, on) { var b = $("tpxB-" + k), u = b.querySelector("u"); if (u) u.remove(); if (on) { u = document.createElement("u"); u.setAttribute("aria-label", "needs attention"); b.appendChild(u); } }; dot("pay", !lock && steps(t).some(function (x) { return x.go !== "docs"; }));
+  }
+  var CUR = "";
+  var av0 = renderTutorAvail_; renderTutorAvail_ = function (t, l) { av0(t, l); var b = $("tpAvailBox") && $("tpAvailBox").querySelector(".tpv-b button"); if (b) { b.textContent = "Available"; b.setAttribute("aria-label", "Available for new tuition"); } };
+  var r0 = renderSelfTutorPortal;
+  renderSelfTutorPortal = function () {
+    build(); r0(); var t = activeSelfTutor; if (!t || !$("tpxTabs")) return; var id = String(t.id || t.phone), nw = id !== CUR; if (nw) { CUR = id; SHOWALL = false; OPEN = { id: "", at: 0 }; }
+    try { if (!locked(t)) fillForm(t); } catch (e) {} edit(false); draw(); go(nw ? "home" : TAB, !nw);
+    if (!locked(t) && (OPEN.id !== id || Date.now() - OPEN.at > 6e5)) { OPEN = { id: id, at: Date.now() }; setTimeout(function () { if (activeSelfTutor) loadOpenTuitions(); }, 50); }
+  };
+  var out0 = tpLogout; tpLogout = function () { CUR = ""; TAB = "home"; out0(); window.scrollTo(0, 0); };
+  function click(e) {
+    var b = e.target.closest("button"); if (!b) return; var D = b.dataset;
+    if (D.t) return go(D.t); if (D.x) return menus(b.getAttribute("aria-expanded") === "true" ? "" : D.x);
+    if (D.m) { menus(""); if (D.m === "ref") { OPEN.at = 0; refreshSelfTutorTuitions(); } else if (D.m === "site") navigateTo("home"); else tpLogout(); return; }
+    if (D.f) { selfTuitionFilter = D.f; return drawTuitions(); }
+    if (D.r) return void report(D.r, D.id, b);
+    if (D.pay) { if (D.pay === "reg") return void tutorPhonePePay(); if (D.pay === "reg2") return scrollToPay_("reg"); if (D.pay === "fee2") return scrollToPay_("fee"); customPhonePePay(); var p = $("ppcPurpose"), a = $("ppcAmount"); if (p) p.value = "commission"; if (a && D.amt) { a.value = D.amt; a.dispatchEvent(new Event("input")); } return; }
+    if (D.go === "docs") return openSelfDocEmail(); if (D.go === "edit") return edit(true); if (D.go === "home") return go("home");
+    if (D.go) { go("pay"); if (D.go === "rules") { var q = $("tpxPay").querySelector(".tpx-rule details"); q.open = true; q.scrollIntoView({ block: "center" }); } else if (D.go === "comm") $("tpxComm").scrollIntoView({ block: "center" }); }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
+})();
+</script>
+<style id="pf-2412">
+/* 24 Dec 2026: parent form, cleaner look (approved by the Director). Same questions, same fields, same policy words. */
+#inquiryForm{padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+#inquiryForm .pf-c{background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:16px 16px 6px;margin:0 0 12px;box-shadow:0 1px 2px rgba(15,23,42,.04)}#inquiryForm .pf-c:last-of-type{padding-bottom:16px}
+#inquiryForm .pf-c>.fm-sec{margin:0 0 14px;padding:0;border:0}#inquiryForm .fm-sec .n{background:#eef2ff;color:#1d4ed8}
+#inquiryForm .field{margin-bottom:16px}#inquiryForm .input{scroll-margin-top:130px;border-width:1.5px;border-radius:14px}
+#inquiryForm>.ps-next{margin:0 0 12px}#inquiryForm .ps-nr span{background:#fff}
+/* thin line under the header, never over the text */
+#inquiryForm .fm-progress{position:sticky;top:var(--hh,59px)!important;z-index:6;margin:0 -14px 12px!important;padding:9px 16px!important;border:0!important;border-bottom:1px solid #e2e8f0!important;border-radius:0!important;background:#fff!important;box-shadow:none!important}
+#inquiryForm .fm-progress small{font-size:12px!important}
+/* one colour for every chosen button; a filled box has only the small green tick */
+#inquiryForm .touched:valid:not([type=checkbox]){border-color:#cbd5e1}#inquiryForm .input:-webkit-autofill{-webkit-box-shadow:0 0 0 60px #fff inset}
+#inquiryForm .pill-group button.on,#inquiryForm .chip.on,#inquiryForm .chip.active,#inquiryForm .sf-on .chip.sf-all.active,#inquiryForm .sf-unit button.on{background:#1d4ed8!important;border-color:#1d4ed8!important;color:#fff!important}
+#inquiryForm .sf-on .chip.sf-all:not(.active){background:#fff;border-color:#93c5fd;color:#1d4ed8}
+#inquiryForm .sf-unit{border-color:#cbd5e1}#inquiryForm .sf-unit button:not(.on){color:#334155}
+#inquiryForm .chip,#inquiryForm .pill-group button{min-height:40px}
+/* hours, start time and days: one row each */
+#inquiryForm .pf-row{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:0;margin:6px 0 14px;border:1.5px solid #cbd5e1;border-radius:13px;overflow:hidden}
+#inquiryForm .pf-row:empty{display:none}#inquiryForm .pf-row .chip{min-width:0;min-height:46px;margin:0;padding:0 2px;border:0;border-left:1px solid #e2e8f0;border-radius:0;background:#fff;white-space:nowrap;font-size:13px}#inquiryForm .pf-row .chip:first-child{border-left:0}
+#inquiryForm .sf-bud-sug button{font-size:clamp(12px,3.6vw,14px);padding:0 1px;white-space:nowrap;overflow-wrap:normal;word-break:normal}@media(max-width:370px){#inquiryForm .sf-bud-sug{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px}}
+/* policy: each point in English, Hindi under it */
+#inquiryForm #demoPolicyBox{background:#f8fafc!important;border:1.5px solid #cbd5e1!important;box-shadow:none!important}#inquiryForm #demoPolicyBox.cx-on{border-color:#86efac!important}
+.pf-p{display:block;padding:9px 0;border-top:1px solid #e2e8f0;font-size:14px;line-height:1.45}.pf-p:first-of-type{border-top:0}.pf-p small{display:block;margin-top:2px;font-size:13px;line-height:1.5;color:#475569}
+#inquiryForm #inqSourceBanner{display:block;margin:8px 0 0;text-align:center;font-size:12px;color:#64748b}#inquiryForm #inqSubmitBtn{min-height:54px;border-radius:16px}
+.pf-old{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px;margin:-4px 2px 12px;font-size:13.5px;color:#334155}.pf-old button{min-height:40px;padding:0;border:0;background:none;color:#1d4ed8;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer}
+.pf-old small{flex:1 0 100%;order:3;font-size:12.5px;line-height:1.45;color:#64748b}
+/* teacher form */
+#tutorForm .fm-progress{position:sticky;top:var(--hh,59px)!important;z-index:6;margin:-18px -18px 14px!important;padding:9px 16px!important;border:0!important;border-bottom:1px solid #e2e8f0!important;border-radius:14px 14px 0 0!important;background:#fff!important;box-shadow:none!important}#tutorForm .fm-progress small{font-size:12px!important}#tutorForm .input{scroll-margin-top:130px}
+.tf-rules{margin:0 0 16px;border:1px solid #bfdbfe;border-radius:16px;background:#eff6ff}.tf-rules>summary{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 12px;min-height:52px;padding:9px 14px;list-style:none;cursor:pointer}.tf-rules>summary::-webkit-details-marker{display:none}.tf-rules summary b{display:block;font-size:13.5px;line-height:1.5;color:#14296b}.tf-rules u{flex:none;font-size:13.5px;font-weight:800;color:#1d4ed8;text-decoration:none}.tf-rules u::after{content:"Read all rules ▾"}.tf-rules[open] u::after{content:"Close ▴"}.tf-rules .policy-box{margin:0;border:0;background:none;box-shadow:none}
+#tutorForm .tf-hid{position:relative;height:0;margin:0;overflow:hidden}#tutorForm .tf-hid>*{opacity:0;pointer-events:none}
+@media(max-width:999px){body:has(:is(#view-inquiry,#view-tutor).active) #toTopBtn{display:none!important}}
+@media(min-width:700px){#inquiryForm .fm-progress{margin:0 0 12px!important;border:1px solid #e2e8f0!important;border-radius:0 0 14px 14px!important}#inquiryForm .pf-c{padding:20px 22px 8px}#inquiryForm .pf-row{max-width:520px}}
+#inquiryForm select.input{background-image:none!important}
+</style>
+<script id="pf-2412-js">
+/* the four numbered parts become four cards; the fields themselves are only moved into them, nothing is renamed */
+(function () {
+  function hh() { var h = document.querySelector("header"); if (h && h.offsetHeight) document.documentElement.style.setProperty("--hh", (h.offsetHeight - 1) + "px"); }
+  function run() {
+    try { heardFromToggle_("tut"); document.getElementById("tutorForm").addEventListener("reset", function () { setTimeout(function () { heardFromToggle_("tut"); }, 0); }); } catch (e) {}
+    var f = document.getElementById("inquiryForm"); if (!f || f.querySelector(".pf-c")) return; var c = null;
+    [].slice.call(f.children).forEach(function (n) {
+      if (n.classList.contains("ps-next")) { c = null; return; }
+      if (n.classList.contains("fm-sec")) { c = document.createElement("div"); c.className = "pf-c"; f.insertBefore(c, n); }
+      if (c) c.appendChild(n);
+    });
+    if (f.alennParts_) f.alennParts_();
+    hh(); addEventListener("resize", hh);
+    var nav = window.navigateTo; if (typeof nav === "function") window.navigateTo = function () { var r = nav.apply(this, arguments); setTimeout(hh, 0); return r; };
+    f.addEventListener("reset", function () { setTimeout(function () { try { heardFromToggle_("inq"); } catch (e) {} }, 0); });
+    try { heardFromToggle_("inq"); } catch (e) {}
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(run, 20); }); else setTimeout(run, 20);
+})();
+</script>
 <style id="fd-css">
 .fd-say{display:block;margin-top:4px;font-size:12.5px;line-height:1.4;color:#475569}
 .fd-box{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:11px 12px 11px 14px;border:1px solid #bfdbfe;border-radius:14px;background:#eff6ff;color:#0f2a5f;font-size:13.5px;line-height:1.45}
@@ -9435,6 +9831,8 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 .fd-box .fd-go{padding:0 14px;border:0;background:#1d4ed8;color:#fff}.fd-box .fd-lt{padding:0 8px;border:0;background:none;color:#1d4ed8}
 .fd-box.wait{border-color:#fcd34d;background:#fffbeb;color:#713f12}.fd-box.wait small{color:#78350f}.fd-box.call{border-color:#86efac;background:#f0fdf4;color:#14532d}
 #fdHome{box-shadow:0 8px 22px -14px rgba(29,78,216,.6)}
+.cb-box{margin:0 0 12px;border:1px solid #bbf7d0;border-radius:16px;background:#f0fdf4;color:#14532d}.cb-box>button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:56px;padding:9px 14px;border:0;background:none;color:inherit;font-family:inherit;text-align:left;cursor:pointer}.cb-box>button b{display:block;font-size:14.5px;color:#14532d}.cb-box>button small{display:block;font-size:12.5px;line-height:1.4;color:#334155}.cb-box>button u{flex:none;padding:10px 13px;border-radius:12px;background:#15803d;color:#fff;font-size:13.5px;font-weight:800;text-decoration:none}
+.cb-in{display:grid;gap:9px;padding:0 14px 14px}.cb-in[hidden]{display:none}.cb-in input{width:100%;box-sizing:border-box;min-height:48px;padding:0 13px;border:1.5px solid #cbd5e1;border-radius:13px;background:#fff;color:#0f172a;font-family:inherit;font-size:16px}.cb-in button{min-height:50px;border:0;border-radius:14px;background:#15803d;color:#fff;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer}.cb-in button:disabled{opacity:.6}.cb-in small{font-size:12.5px;line-height:1.45;color:#475569}.cb-in .er{color:#b91c1c;font-weight:700}.cb-ok{padding:13px 14px;font-size:14px;line-height:1.5}.cb-ok b{display:block;font-size:15px}
 </style>
 <script id="fd-js">
 /* 24 Dec 2026: a form that is not finished is not lost.
@@ -9446,13 +9844,13 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
     inq: { form: "inquiryForm", kind: "parent", view: "inquiry", box: "inqWaBox", ids: "inqName inqPhone inqWa inqEmail inqClass inqSpecificClass inqBoard inqSubjects inqArea inqAddress inqLandmark inqMode inqGender inqTiming inqHeard inqHeardStaff inqHeardName inqSchool inqNotes".split(" ") },
     tut: { form: "tutorForm", kind: "tutor", view: "tutor", box: "tutWaBox", ids: "tutName tutPhone tutWa tutEmail tutGender tutQual tutExp tutClasses tutSubjects tutArea tutAddress tutVehicle tutFeesRange tutPrefTiming tutSlots tutHeard tutHeardStaff tutHeardName tutHeardPhone".split(" ") }
   };
-  var $ = function (i) { return document.getElementById(i); }, DAYS = 7, fill = null, CUR = {}, ready = false;
+  var $ = function (i) { return document.getElementById(i); }, DAYS = 7, HID = {}, fill = null, CUR = {}, ready = false;
   function rd(k) { try { var o = JSON.parse(localStorage.getItem("alennForm_" + k) || "null"); if (o && Date.now() - o.t < DAYS * 864e5) return o; localStorage.removeItem("alennForm_" + k); } catch (e) {} return null; }
   function wr(k, o) { try { if (o) localStorage.setItem("alennForm_" + k, JSON.stringify(o)); else localStorage.removeItem("alennForm_" + k); } catch (e) {} }
   function newKey() { var a = "", c = "abcdefghijklmnopqrstuvwxyz0123456789", r = new Uint8Array(24); try { crypto.getRandomValues(r); } catch (e) { for (var j = 0; j < 24; j++) r[j] = Math.random() * 256; } for (var i = 0; i < 24; i++) a += c[r[i] % 36]; return a; }
   function read(k) {
     var x = F[k], o = {}, f = $(x.form);
-    x.ids.forEach(function (i) { var e = $(i), v = e && !e.disabled ? String(e.value || "").trim() : ""; if (v) o[i] = v.slice(0, 500); });
+    x.ids.forEach(function (i) { var e = $(i), v = e && !e.disabled ? String(e.value || "").trim() : ""; if (v) o[i] = v.slice(0, /Subjects$/.test(i) ? 900 : 500); });
     var s = $(k + "WaSame"); if (s && !s.checked) o._wa = "0";
     try { var st = f.alennState && f.alennState.get(); if (st) o._s = JSON.stringify(st); } catch (e) {}
     return o;
@@ -9468,7 +9866,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
     if (k === "inq") try { syncClassSearch(); } catch (e) {}
     try { if (o._s && f.alennState) f.alennState.set(JSON.parse(o._s)); } catch (e) {}
     x.ids.forEach(function (i) { var e = $(i); if (!e || e.disabled || o[i] === undefined || /Name$/.test(i)) return; if (/Classes$|tutSubjects/.test(i)) fire(e, "blur"); else if (!/Area$/.test(i)) fire(e, "change"); });
-    ["HeardStaff", "HeardName", "HeardPhone"].forEach(function (n) { var e = $(k + n); if (e && !e.disabled && o[k + n] !== undefined) e.value = o[k + n]; });
+    ["HeardStaff", "HeardName", "HeardPhone"].forEach(function (n) { var e = $(k + n); if (e && !e.disabled && o[k + n] !== undefined) e.value = o[k + n]; }); try { heardFromToggle_(k); } catch (e) {}
     if (o[k + "FeesRange"]) $(k + "FeesRange").value = o[k + "FeesRange"];
     var s = $(k + "WaSame"); if (s) { s.checked = o._wa !== "0"; $(x.box).hidden = s.checked; if (o._wa === "0") $(k + "Wa").value = o[k + "Wa"] || ""; }
     try { if (k === "tut") updateTutorMailSync(); } catch (e) {}
@@ -9499,15 +9897,15 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
   }
   function again(k) { $(F[k].form).reset(); wr(k, null); CUR[k].seen = ""; CUR[k].key = newKey(); var n = $("fdNote-" + k); if (n) n.remove(); home(); }
   function top(k) { var n = $("fdNote-" + k); if (n) window.scrollTo(0, Math.max(0, n.getBoundingClientRect().top + scrollY - 84)); }
-  function filled(k) { note(k, "", "Your earlier details are filled in", "Please complete the rest and submit.", [["Start again", "fd-lt", function () { again(k); }]]); }
+  function filled(k) { note(k, "", "Your earlier details are filled in", "Please complete the rest and submit.", [["Start again", "fd-lt", function () { uiConfirm_("Clear this form and start again?\nWhat is filled now will be removed.").then(function (y) { if (y) again(k); }); }]]); }
   function home() {
     var old = $("fdHome"), h = $("view-home"); if (old) old.remove(); if (!h || fill) return;
-    var a = ["inq", "tut"].map(function (k) { return [k, rd(k)]; }).filter(function (x) { return x[1] && started(x[0], x[1].f); }).sort(function (x, y) { return y[1].t - x[1].t; })[0]; if (!a) return;
+    var a = ["inq", "tut"].map(function (k) { return [k, rd(k)]; }).filter(function (x) { var h_ = HID[x[0]]; try { h_ = h_ || sessionStorage.getItem("alennFdHide_" + x[0]); } catch (e) {} return x[1] && started(x[0], x[1].f) && String(h_) !== String(x[1].t); }).sort(function (x, y) { return y[1].t - x[1].t; })[0]; if (!a) return;
     var k = a[0], o = a[1].f, d = box("", "fdHome", "<div><b></b><small></small></div>");
     d.querySelector("b").textContent = k === "inq" ? "Your free demo form is not finished" : "Your teacher form is not finished";
     d.querySelector("small").textContent = [o[k + "Name"], o.inqSpecificClass || o.inqClass || o.tutClasses, o[k + "Area"]].filter(Boolean).join(" · ").slice(0, 80);
     var g = document.createElement("button"); g.type = "button"; g.className = "fd-go"; g.textContent = "Continue"; g.onclick = function () { navigateTo(F[k].view); setTimeout(function () { top(k); }, 60); }; d.appendChild(g);
-    var x = document.createElement("button"); x.type = "button"; x.className = "fd-lt"; x.setAttribute("aria-label", "Remove this form"); x.textContent = "✕"; x.onclick = function () { again(k); }; d.appendChild(x);
+    var x = document.createElement("button"); x.type = "button"; x.className = "fd-lt"; x.setAttribute("aria-label", "Hide this message"); x.textContent = "✕"; x.onclick = function () { try { sessionStorage.setItem("alennFdHide_" + k, String(a[1].t)); } catch (e) {} HID[k] = a[1].t; home(); toast("Your form stays saved for 7 days. Open it any time from Free Demo or Become a Tutor."); }; /* 24 Dec 2026: only hides this line, the form is kept */ d.appendChild(x);
     h.insertBefore(d, h.firstChild);
   }
   // used by the two submit functions
@@ -9524,7 +9922,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
       if (r.status !== "ok") return dead("⚠ Could not open your form. Please check the internet and open the link again.");
       var k = r.kind === "tutor" ? "tut" : "inq"; fill = { k: k, token: tok, call: !!r.call };
       try { if (r.src && LEAD_REF_CODES[r.src]) sessionStorage.setItem("alennStaffRef", r.src); else if (r.call || !r.src) sessionStorage.removeItem("alennStaffRef"); sessionStorage.removeItem("alennStaffTry"); } catch (e) {}
-      $(F[k].form).reset(); CUR[k].key = r.key; navigateTo(F[k].view);
+      $(F[k].form).reset(); CUR[k].key = r.key; if ($("cbBox")) $("cbBox").remove(); navigateTo(F[k].view);
       setTimeout(function () {
         put(k, r.fields || {}); CUR[k].seen = JSON.stringify(read(k)); CUR[k].sent = CUR[k].seen;
         if (r.call) note(k, "call", "On call with " + r.name, k === "inq" ? "Ask what is missing and fill it here. Read the policy points to the parent, and tick the box only after they say yes." : "Ask what is missing and fill it here. Read the terms to the teacher, and tick the box only after they say yes.");
@@ -9533,7 +9931,25 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
       }, 350);
     });
   }
+  // 24 Dec 2026: "Call me back": only name and number. It goes to the CRM as a call back request, the form can still be filled below.
+  function callBox() {
+    var f = $("inquiryForm"); if (!f || $("cbBox")) return; var d = document.createElement("div"); d.id = "cbBox"; d.className = "cb-box";
+    d.innerHTML = '<button type="button" aria-expanded="false" aria-controls="cbIn"><span><b>Don\'t want to fill the form?</b><small>Give only your name and number · सिर्फ़ नाम और नंबर दें</small></span><u>Call me back</u></button><div class="cb-in" id="cbIn" hidden><input id="cbName" maxlength="60" autocomplete="name" placeholder="Your name" aria-label="Your name"><input id="cbPhone" type="tel" inputmode="tel" maxlength="17" autocomplete="tel" placeholder="Mobile number" aria-label="Mobile number"><small class="er" role="alert" hidden></small><button type="button">Call me back</button><small>Our coordinator will call you and fill the form for you.</small></div>';
+    f.parentNode.insertBefore(d, f); var o = d.children[0], q = d.children[1], go = q.querySelector("button"), er = q.querySelector(".er");
+    var say = function (t) { er.textContent = t; er.hidden = !t; };
+    o.onclick = function () { q.hidden = !q.hidden; o.setAttribute("aria-expanded", String(!q.hidden)); if (!q.hidden) { if (!$("cbName").value) $("cbName").value = $("inqName").value; if (!$("cbPhone").value) $("cbPhone").value = $("inqPhone").value; $("cbName").focus(); } };
+    q.onkeydown = function (e) { if (e.key === "Enter" && e.target.tagName === "INPUT") { e.preventDefault(); go.click(); } };
+    go.onclick = function () {
+      var n = $("cbName").value.trim(), p = $("cbPhone").value.trim(), t = { inqName: n, inqPhone: p }; if (n.length < 2) { say("Please write your name."); $("cbName").focus(); return; } if (!ready4("inq", t)) { say("Please write the full 10-digit mobile number."); $("cbPhone").focus(); return; }
+      say(""); go.disabled = true; go.textContent = "Sending…"; $("inqName").value = n; $("inqPhone").value = p; keep("inq"); var x = Object.assign(read("inq"), t), b = payload("inq", x); b.data.callback = true;
+      postToBackend(b).then(function (r) {
+        go.disabled = false; go.textContent = "Call me back"; if (!r || r.status !== "ok" || !r.callback) { say((r && r.status !== "offline_queued" && r.message) || "Not sent. Please check the internet and try again, or call +91 99199 91185."); return; }
+        CUR.inq.sent = JSON.stringify(read("inq")); d.innerHTML = '<div class="cb-ok" role="status"><b></b><span></span></div>'; d.querySelector("b").textContent = "✅ Thank you, " + n.split(" ")[0] + " ji. We will call you."; d.querySelector("span").textContent = "On " + p + ", between 7 AM and 9:30 PM. You can also fill the form below now, if you like.";
+      }, function () { go.disabled = false; go.textContent = "Call me back"; say("Not sent. Please check the internet and try again."); });
+    };
+  }
   function init() {
+    callBox();
     ["inq", "tut"].forEach(function (k) {
       var f = $(F[k].form); if (!f) return; var s = rd(k), p = $(k + "Phone");
       CUR[k] = { key: s ? s.key : newKey(), n: 0, seen: "", sent: "", at: 0 };
@@ -9557,7 +9973,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 })();
 </script>
 <style id="wide-2412">
-.wd{display:none}.top-nav-links{display:none!important}
+.wd{display:none;visibility:visible}.top-nav-links{display:none!important}
 /* IIT-JEE as strong as NEET, on every screen */
 #view-home .home-cats .btn-primary{background:linear-gradient(135deg,#2563eb,#1e40af);border:1.5px solid #93c5fd;box-shadow:0 8px 20px -8px rgba(37,99,235,.95)}#view-home .home-cats .btn-red{border:1.5px solid #fca5a5;box-shadow:0 8px 20px -8px rgba(220,38,38,.9)}
 .prog-tabs button.jee:not(.on){background:#1d4ed8;border-color:#1d4ed8;color:#fff;opacity:1}.prog-tabs button.neet:not(.on){background:#dc2626;border-color:#dc2626;color:#fff}
