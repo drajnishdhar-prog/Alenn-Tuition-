@@ -12,7 +12,7 @@
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
   <meta name="bingbot" content="index, follow" />
   <meta name="apple-mobile-web-app-title" content="Alenn Tuition Bureau Varanasi" />
-  <script>(function(){function on(){if(!/app=tutor|update-tutor-profile|tutor-portal|tutor-registration|tutor-success/i.test(location.search+location.hash)||document.getElementById("appMan"))return;var h=document.head,add=function(t,a){var e=document.createElement(t);for(var k in a)e.setAttribute(k,a[k]);h.appendChild(e);};add("link",{id:"appMan",rel:"manifest",href:"app-tutor.webmanifest"});add("link",{rel:"apple-touch-icon",href:"app-tutor-192.png"});add("meta",{name:"apple-mobile-web-app-capable",content:"yes"});var m=document.querySelector('meta[name="apple-mobile-web-app-title"]');if(m)m.content="Alenn Tutor";}window.appManifest_=on;on();window.addEventListener("hashchange",on);})();</script>
+  <script>(function(){function kind(){var h=location.hash,q=location.search,t=/update-tutor-profile|tutor-portal|tutor-registration|tutor-success/i,p=/parent-portal|inquiry-success/i;return t.test(h)?"tutor":p.test(h)?"parent":/app=tutor/.test(q)?"tutor":/app=parent/.test(q)?"parent":"";}function on(k){k=k||kind();if(!k)return;var el=function(id,tag,a){var e=document.getElementById(id);if(!e){e=document.createElement(tag);e.id=id;document.head.appendChild(e);}for(var n in a)e.setAttribute(n,a[n]);};el("appMan","link",{rel:"manifest",href:"app-"+k+".webmanifest"});el("appTouch","link",{rel:"apple-touch-icon",href:"app-"+k+"-192.png"});el("appCap","meta",{name:"apple-mobile-web-app-capable",content:"yes"});var m=document.querySelector('meta[name="apple-mobile-web-app-title"]');if(m)m.content=k==="tutor"?"Alenn Tutor":"Alenn Parent";window.appKind_=k;}window.appManifest_=on;on();window.addEventListener("hashchange",function(){on();});})();</script>
   <meta name="application-name" content="Alenn Tuition Bureau Varanasi" />
   <meta name="geo.region" content="IN-UP" />
   <meta name="geo.placename" content="Varanasi, Uttar Pradesh" />
@@ -10226,10 +10226,10 @@ if (window.alennAreas_) AQ_.set(alennAreas_);
 </script>
 <script>
 function appStandalone_() { return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true; }
-var appPrompt_ = null;
-window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); appPrompt_ = e; });
+var appPrompt_ = null, appPromptFor_ = "";
+window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); appPrompt_ = e; appPromptFor_ = window.appKind_ || ""; });
 function appInstall_() {
-  if (appPrompt_) { appPrompt_.prompt(); appPrompt_ = null; return; }
+  if (appPrompt_ && appPromptFor_ === (window.appKind_ || "")) { appPrompt_.prompt(); appPrompt_ = null; return; }
   var ios = /iphone|ipad|ipod/i.test(navigator.userAgent), old = document.getElementById("appHowOv"); if (old) old.remove();
   var ov = document.createElement("div"); ov.id = "appHowOv";
   ov.style.cssText = "position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:100001;display:flex;align-items:center;justify-content:center;padding:16px;";
@@ -10270,7 +10270,36 @@ function feeByPaint_() {
     var box = document.getElementById(id); if (!box) return;
     var d = document.createElement("div"); d.className = "app-get"; d.style.cssText = "max-width:560px;margin:14px auto;padding:12px 14px;border:1.5px solid #bfdbfe;background:#eff6ff;border-radius:14px;text-align:center;";
     d.innerHTML = '<div style="font-size:13.5px;margin-bottom:8px;color:#0f172a;"><b>📲 Alenn Tutor app</b><br>फ़ोन में रख लीजिए, एक टैप में अपना प्रोफ़ाइल खोलिए।</div><button type="button" style="padding:11px 22px;border:0;border-radius:10px;background:#1d4ed8;color:#fff;font-weight:800;font-size:14px;">Install App</button>';
-    d.querySelector("button").onclick = function () { if (window.appManifest_) appManifest_(); appInstall_(); };
+    d.querySelector("button").onclick = function () { if (window.appManifest_) appManifest_("tutor"); appInstall_(); };
+    box.appendChild(d);
+  });
+})();
+/* 25 Dec 2026: Parent / student app: install button, and in the installed app the number and Lead ID are already filled in (the check before opening stays the same) */
+(function () {
+  var KEY = "alennParentFill";
+  function fill() {
+    if (!appStandalone_()) return;
+    var p = document.getElementById("ppPhone"), k = document.getElementById("ppVerifyKey"), o = null;
+    try { o = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
+    if (o && p && k && !p.value && !k.value) { p.value = o.phone || ""; k.value = o.leadId || ""; }
+  }
+  var render = renderParentPortalDashboard;
+  renderParentPortalDashboard = function () {
+    var x = render.apply(this, arguments);
+    try { if (activeParentSession && activeParentSession.phone) localStorage.setItem(KEY, JSON.stringify({ phone: activeParentSession.phone, leadId: activeParentSession.leadId || "" })); } catch (e) {}
+    return x;
+  };
+  var out = ppLogout;
+  ppLogout = function () { try { localStorage.removeItem(KEY); } catch (e) {} return out.apply(this, arguments); };
+  var nav = navigateTo;
+  navigateTo = function (view) { var x = nav.apply(this, arguments); if (view === "parent-portal") { if (window.appManifest_) appManifest_("parent"); fill(); } if (view === "tutor-portal" && window.appManifest_) appManifest_("tutor"); return x; };
+  fill();
+  if (appStandalone_()) return;
+  ["view-parent-portal", "view-inquiry-success"].forEach(function (id) {
+    var box = document.getElementById(id); if (!box) return;
+    var d = document.createElement("div"); d.className = "app-get"; d.style.cssText = "max-width:540px;margin:14px auto;padding:12px 14px;border:1.5px solid #bbf7d0;background:#f0fdf4;border-radius:14px;text-align:center;";
+    d.innerHTML = '<div style="font-size:13.5px;margin-bottom:8px;color:#0f172a;"><b>📲 Alenn Parent app</b><br>डेमो, टीचर, फ़ीस और बाकी काम, एक टैप में अपने पोर्टल पर।</div><button type="button" style="padding:11px 22px;border:0;border-radius:10px;background:#15803d;color:#fff;font-weight:800;font-size:14px;">Install App</button>';
+    d.querySelector("button").onclick = function () { if (window.appManifest_) appManifest_("parent"); appInstall_(); };
     box.appendChild(d);
   });
 })();

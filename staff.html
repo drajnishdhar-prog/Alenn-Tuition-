@@ -14421,10 +14421,10 @@ html.crm-compact #view-crm .card.tc2:not(.cc-open) .tc2-st.rd{display:none!impor
 </style>
 <script>
 function appStandalone_() { return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true; }
-var appPrompt_ = null;
-window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); appPrompt_ = e; });
+var appPrompt_ = null, appPromptFor_ = "";
+window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); appPrompt_ = e; appPromptFor_ = window.appKind_ || ""; });
 function appInstall_() {
-  if (appPrompt_) { appPrompt_.prompt(); appPrompt_ = null; return; }
+  if (appPrompt_ && appPromptFor_ === (window.appKind_ || "")) { appPrompt_.prompt(); appPrompt_ = null; return; }
   var ios = /iphone|ipad|ipod/i.test(navigator.userAgent), old = document.getElementById("appHowOv"); if (old) old.remove();
   var ov = document.createElement("div"); ov.id = "appHowOv";
   ov.style.cssText = "position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:100001;display:flex;align-items:center;justify-content:center;padding:16px;";
