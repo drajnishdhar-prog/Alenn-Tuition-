@@ -937,14 +937,18 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
     try { var st = Object.assign({}, history.state || {}); delete st.crmRoot; history.replaceState(Object.assign({}, st, { crmRoot: 1 }), "", location.href); history.pushState(Object.assign({}, st, { crmTop: 1 }), "", location.href); } catch (e) { armed = false; }
   }
   document.addEventListener("click", arm, true);
+  var bounced = 0, goingBack = false;
   window.addEventListener("popstate", function (ev) {
+    if (goingBack) { goingBack = false; bounced = Date.now(); ev.stopImmediatePropagation(); return; } // the step forward again
     if (!ev.state || !ev.state.crmRoot) return;
-    ev.stopImmediatePropagation(); armed = false;
-    var t = document.createElement("div"); t.id = "crmExitAsk"; t.textContent = "बंद करने के लिए दोबारा Back दबाएँ";
-    t.style.cssText = "position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:2147483000;background:#0f172a;color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;font-size:14px;white-space:nowrap;";
-    var old = document.getElementById("crmExitAsk"); if (old) old.remove(); document.body.appendChild(t);
-    clearTimeout(asked); asked = setTimeout(function () { t.remove(); }, 2500);
+    ev.stopImmediatePropagation(); bounced = Date.now(); goingBack = true;
+    history.forward();
+    var old = document.getElementById("crmExitAsk"); if (old) old.remove();
+    var t = document.createElement("div"); t.id = "crmExitAsk"; t.textContent = "Back से ऐप बंद नहीं होगी। बाहर जाने के लिए Home दबाएँ।";
+    t.style.cssText = "position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:2147483000;background:#0f172a;color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;font-size:13.5px;width:max-content;max-width:88vw;text-align:center;";
+    document.body.appendChild(t); clearTimeout(asked); asked = setTimeout(function () { t.remove(); }, 2500);
   });
+  window.addEventListener("hashchange", function (ev) { if (Date.now() - bounced < 500) ev.stopImmediatePropagation(); }, true);
 })();
 </script>
 <div id="toast" class="toast"></div>
@@ -1746,6 +1750,7 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
       <button type="button" id="lmFeeConfirmBtn" class="btn btn-sm" style="width:100%;background:#15803d;color:#fff;" onclick="confirmLeadFee()">✅ Fee Confirmed — Enable Parent's Online Payment</button>
       <div id="lmFeeInfo" style="font-size:12.5px;color:#4c1d95;margin-top:8px;line-height:1.5;"></div>
     </div>
+    <div id="lmOneMonth" style="display:none;"></div>
     <div class="field">
       <label for="lmCommStatus">50% First-Month Commission Status</label>
       <select id="lmCommStatus" class="input" aria-label="50% First-Month Commission Status">
@@ -2464,10 +2469,11 @@ const s = String(val || "").trim();
 if (!s || s === "Pending") return "Payment Pending";
 return s;
 }
+function commRate_(l) { return (crmData.oneMonth || {})[String(l && l.id)] ? 0.3 : 0.5; } // 25 Dec 2026: "1 month only"
 function getCommissionMeta(l) {
-if (l.status !== "Tuition Confirmed" && l.status !== "Payment Pending") return null;
+if (l.status !== "Tuition Confirmed" && l.status !== "Payment Pending" && !(crmData.oneMonth || {})[String(l.id)]) return null;
 const cStatus = normalizeCommStatus(l.commissionStatus);
-const commAmt = l.monthlyFee ? Math.round(Number(l.monthlyFee) * 0.5) : null;
+const commAmt = l.monthlyFee ? Math.round(Number(l.monthlyFee) * commRate_(l)) : null;
 if (cStatus === "Waived") {
 return { state: "Waived", cls: "b-gray", label: "🏳️ 50% Commission Waived", dueDate: "", commAmt };
 }
@@ -2924,7 +2930,7 @@ terms: `
         <li>🆔 <b>Single Unique Tutor ID & Accurate Profile:</b> Each tutor is assigned one unique Tutor ID across our network. Tutors must submit genuine Aadhaar, recent selfie, academic marksheets, and local Varanasi address proof to <b>hometuition34@gmail.com</b>. Submitting forged or misleading documents results in immediate permanent blacklisting without refund.</li>
         <li>💳 <b>Non-Refundable Registration Fee (₹400):</b> Every tutor pays a <b>strictly non-refundable ₹400 registration fee</b> covering profile onboarding and verification. Your <b>1-year (365 days) active membership validity starts strictly from the date payment is received and confirmed</b> in our CRM.</li>
         <li>🔄 <b>Non-Refundable Annual Renewal (₹400):</b> After 365 days from payment confirmation, a <b>non-refundable ₹400 annual renewal charge</b> is required to continue receiving new Varanasi tuition assignments.</li>
-        <li>💰 <b>50% First-Month Commission Policy:</b> For every confirmed tuition assigned through Alenn Tuition Bureau, the tutor agrees to pay <b>50% of the first month's tuition fee</b> as placement commission (tracked on a 30-day cycle with coordinator coordination starting Day 25). From the 2nd month onwards, <b>100% of the monthly tuition fee belongs to the tutor</b>.</li>
+        <li>💰 <b>50% First-Month Commission Policy:</b> For every confirmed tuition assigned through Alenn Tuition Bureau, the tutor agrees to pay <b>50% of the first month's tuition fee</b> as placement commission (tracked on a 30-day cycle with coordinator coordination starting Day 25). From the 2nd month onwards, <b>100% of the monthly tuition fee belongs to the tutor</b>. If the parent stops the tuition within the first month (30 days), the commission is 30%. If the teacher leaves, or it stops because of the teacher, it stays 50%. पेरेंट की तरफ़ से ट्यूशन पहले महीने (30 दिन) में बंद हो तो कमीशन 30%; टीचर ख़ुद छोड़े या टीचर की वजह से छूटे तो 50% ही रहेगा।</li>
         <li>⛔ <b>3 Consecutive Demo Rejections — Service Termination Rule:</b> If a registered tutor receives <b>3 consecutive demo rejections / unconfirmed tuitions</b> from parents or students, Alenn Tuition Bureau reserves the right to <b>terminate and deactivate the tutor's services immediately with NO refund</b> of registration or renewal fees.</li>
         <li>⏰ <b>Late Class Cancellation by Tutor (24-Hour Rule):</b> If a tutor cancels a regular class less than 24 hours before its start time, or does not come without informing, the tutor must teach <b>one extra class free of charge</b> to the student in return. Tutors should inform the parent on WhatsApp in writing.</li>
         <li>📋 <b>Mandatory Status Reporting:</b> Tutors must promptly and honestly report demo outcomes, regular class status, fee receipt, or tuition discontinuation through the Tutor Self-Service Portal or directly to their coordinator.</li>
@@ -3430,6 +3436,7 @@ const prevTutorMap = new Map(crmData.tutors.map(x => [String(x.id), x]));
 const prevLeadMap = new Map(crmData.leads.map(x => [String(x.id), x]));
 crmData.waBad = json.waBad || {};
 crmData.waStop = json.waStop || {};
+crmData.oneMonth = json.oneMonth || {};
 crmData.drafts = Array.isArray(json.drafts) ? json.drafts : [];
 crmData.tutors = json.tutors
 .filter(t => t && (String(t.name || "").trim() || String(t.phone || "").trim()))
@@ -5227,6 +5234,16 @@ function feeLinkAdd_(sh, code, me) {
   box.querySelector(".lkx-c").onclick = function () { policyCopyLink_(this, url); };
   sh.querySelector(".lkx-u").parentElement.appendChild(box);
 }
+// 25 Dec 2026: the terms a teacher ticked, ready to send to that teacher on WhatsApp
+function termsMsg_(t) {
+  const on = policyDmy_(String(t.createdAt || "").slice(0, 10)), said = String(t.policyAccepted || "").trim();
+  return `Namaste ${t.name || ""} ji 🙏\nAlenn Tuition Bureau: आपके रजिस्ट्रेशन फ़ॉर्म का रिकॉर्ड\n• नाम: ${t.name || "-"}\n• फ़ॉर्म की तारीख़: ${on || "-"}\n• आपने टिक करके माना: ${said}\nपूरी शर्तें: https://mytuitiontutor.com/#policy-terms`;
+}
+function termsSend_(id) {
+  const t = (crmData.tutors || []).find(x => String(x.id) === String(id)); if (!t) return;
+  if (!String(t.policyAccepted || "").trim()) { toast("⚠ इस टीचर के रिकॉर्ड में टिक दर्ज नहीं है।"); return; }
+  const ph = cleanWaPhone(t.phone); window.open("https://wa.me/" + (ph ? "91" + ph : "") + "?text=" + encodeURIComponent(termsMsg_(t)), "_blank", "noopener");
+}
 function crmLinkSheet_(k) {
   const me = (currentUser || {}).name || "", code = Object.keys(LEAD_REF_CODES).find(x => LEAD_REF_CODES[x] === me); if (!code) { toast("⚠ Your link is not ready yet. Tap Sync and try again."); return; }
   const url = "https://mytuitiontutor.com/?ref=" + code + (k === "t" ? "#tutor-registration" : "#book-free-demo");
@@ -6134,6 +6151,7 @@ return `
         ${partPaid && tutorRegDue(t) > 0 ? `<button type="button" class="btn btn-sm" style="width:100%;margin-top:6px;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;" onclick="sendRegDueReminder('${esc(t.id)}')">💬 ₹${tutorRegDue(t)} due — WhatsApp Reminder</button>` : ""}
       </div>
       ${clmCardHtml_(t)}
+      ${newTermsTag_(t)}
       ${!paid && !partPaid && !terminated ? `<button type="button" class="fee-b" onclick="feeSend_('${esc(t.id)}')">💬 Send ₹400 fee link</button>` : ""}
       <div class="grid-4">
         <a class="btn btn-outline btn-sm" href="${safePhone ? telHref(t.phone, safePhone) : 'javascript:toast(\"No phone number\")'}" style="width:100%">📞 Call</a>
@@ -6194,6 +6212,13 @@ function tutorBucket(t) {
   return "both";
 }
 function setTutorDirTab(k) { stepGo_("td", k); }
+// 25 Dec 2026: has this teacher accepted the 30% / 50% line? A tap on "बाकी" opens a WhatsApp message with the portal link.
+function newTermsTag_(t) {
+  const said = String(t.policyAccepted || ""), done = said.indexOf("30% if parent stops") !== -1, st = "display:block;width:100%;margin:0 0 8px;padding:7px 10px;border-radius:10px;font-size:12.5px;font-weight:800;text-align:center;box-sizing:border-box;text-decoration:none;";
+  if (done) { const d = (/(?:on|ticked) (\d\d-\d\d-\d{4})/.exec(said) || [])[1] || ""; return `<span style="${st}background:#dcfce7;color:#166534;">✅ नई शर्तें मानीं${d ? " · " + d : ""}</span>`; }
+  const ph = cleanWaPhone(t.phone), msg = `Namaste ${t.name || ""} ji 🙏\nAlenn Tuition Bureau की शर्तों में एक बदलाव है। अपनी प्रोफ़ाइल खोलकर "मैं मानता/मानती हूँ" दबाएँ:\nhttps://mytuitiontutor.com/#update-tutor-profile`;
+  return `<a style="${st}background:#fff7ed;color:#9a3412;border:1px solid #fdba74;" target="_blank" rel="noopener" href="https://wa.me/${ph ? "91" + ph : ""}?text=${encodeURIComponent(msg)}">नई शर्तें: बाकी · WhatsApp पर भेजें</a>`;
+}
 function renderTutors() {
 try { crmFilterSync_(); } catch (e) {}
 const isDir = currentUser?.role === "director";
@@ -7231,14 +7256,14 @@ const sumOf = a => a.reduce((t, x) => t + (x.cm.commAmt || 0), 0), late = openL.
 if (top) top.innerHTML = `<div class="fe-s"><div class="fe-st"><span>50% commission to collect</span><b>${Rs(sumOf(openL))}</b><small>${openL.length} ${openL.length === 1 ? "tuition" : "tuitions"}${noFee ? " · " + noFee + " without a fee" : ""}</small></div><div class="fe-sb"><span class="${late.length ? "bad" : ""}"><b>${late.length}</b> late${late.length ? " · " + Rs(sumOf(late)) : ""}</span><span class="${week.length ? "soon" : ""}"><b>${week.length}</b> in 7 days${week.length ? " · " + Rs(sumOf(week)) : ""}</span></div><details class="how"><summary>How this works</summary><p>The first month's 50% is due 30 days after the tuition is confirmed. A reminder starts 5 days before.${isDir ? " When a parent pays the full fee online, pay the tutor their 50% within 24 hours and tap Payout Done." : ""} "Collected" is counted in Money.</p></details></div>${chips}`;
 const card = ({ l, cm }) => {
 const id = E_(l.id), tut = resolveAssignedTutor(l), tutPhone = tut ? cleanWaPhone(tut.phone) : "", staffName = l.assignedStaff || "Coordinator", tn = (tut && tut.name) || String(l.assignedTutor || "").split("(")[0].trim();
-const commStr = cm.commAmt ? `₹${cm.commAmt} (50% of ₹${l.monthlyFee})` : "50% of 1st month's fee";
+const pc = commRate_(l) * 100, commStr = cm.commAmt ? `₹${cm.commAmt} (${pc}% of ₹${l.monthlyFee})` : `${pc}% of 1st month's fee`;
 const staffWaMsg = encodeURIComponent(waDmy(`Reminder for ${staffName} (Alenn Tuition Bureau): First month is completing on ${cm.dueDate || "soon"} for ${l.name} (${l.area}, ${l.subjects}). Tutor: ${l.assignedTutor || "Assigned Tutor"}. Please coordinate with the tutor and parents to collect our ${commStr} commission.`));
 const d = cm.daysLeft, when = d < 0 ? `🚩 ${-d} ${d === -1 ? "day" : "days"} late` : d === 0 ? "Due today" : d === 1 ? "1 day left" : d + " days left", tone = d <= 0 ? "bad" : d <= 3 ? "soon" : "";
 const boss = isDir && staffName !== "Rahul Sir" && staffName !== "Unassigned" && staffName !== "Coordinator", sp = boss ? cleanWaPhone(phones[staffName] || "") : "";
 const tWa = tut && /^none$/i.test(String(tut.waPhone || "")) ? "" : cleanWaPhone(l.assignedTutorPhone) || tutPhone, due_ = policyDmy_(cm.dueDate), part_ = normalizeCommStatus(l.commissionStatus) === "Partially Collected";
 const tutMsg = encodeURIComponent(`Namaste ${tn || "Sir/Madam"} ji 🙏
-This is Alenn Tuition Bureau. ` + (part_ ? `A part of our 50% commission for *${l.name}* is still to be paid. The last date ${d < 0 ? "was" : "is"} *${due_}*.
-• Full 50%: ${commStr}, a part is already received` : `Our 50% commission for *${l.name}* ${d < 0 ? "was due on" : "is due on"} *${due_}*.
+This is Alenn Tuition Bureau. ` + (part_ ? `A part of our ${pc}% commission for *${l.name}* is still to be paid. The last date ${d < 0 ? "was" : "is"} *${due_}*.
+• Full ${pc}%: ${commStr}, a part is already received` : `Our ${pc}% commission for *${l.name}* ${d < 0 ? "was due on" : "is due on"} *${due_}*.
 • Amount: ${commStr}`) + `
 • Pay by PhonePe: https://mytuitiontutor.com/#pay-fee
 After paying, please send me the screenshot. If you have paid already, please ignore this.
@@ -8818,7 +8843,7 @@ const demoTime = (isFromModal ? (document.getElementById("lmDemoTime")?.value ||
 const classTiming = (isFromModal ? (document.getElementById("lmClassTiming")?.value || l.classTiming) : l.classTiming) || "";
 const portalUrl = buildParentPortalDeepLink(liveLeadView, false);
 const payUrl = getOfficialTuitionPaymentUrl(liveLeadView);
-const msg = `Hello ${l.name} ji,\n\n✅ *Tutor Assigned — Alenn Tuition Bureau (Varanasi)*\n• *Lead ID:* ${l.id}\n• *Assigned Tutor:* ${tut?.name || liveLeadView.assignedTutor || "Verified Specialist"}${tut?.verified ? " (🛡️ ID & Degree Verified)" : ""}\n${tut?.phone ? `• *Tutor Contact:* +91 ${cleanWaPhone(tut.phone)}\n` : ""}• *Subjects:* ${l.subjects}\n• *Demo Date & Time:* ${demoDate} (${demoTime})\n${classTiming ? `• *Regular Timing:* ${classTiming}\n` : ""}• *Your Coordinator:* ${coord.name} (+91 ${coord.phone})\n\n🏡 Track Demo, Teacher History & Feedback (Auto-Synced):\n${portalUrl}\n\n${waPhonePeLine_(l, buildParentPortalDeepLink(liveLeadView, true))}\n\n💳 Other option (Razorpay, official):\n${payUrl}`;
+const msg = `Hello ${l.name} ji,\n\n✅ *Tutor Assigned — Alenn Tuition Bureau (Varanasi)*\n• *Lead ID:* ${l.id}\n• *Assigned Tutor:* ${tut?.name || liveLeadView.assignedTutor || "Verified Specialist"}${tut?.verified ? " (🛡️ ID & Degree Verified)" : ""}\n${tut?.phone ? `• *Tutor Contact:* +91 ${cleanWaPhone(tut.phone)}\n` : ""}• *Subjects:* ${l.subjects}\n• *Demo Date & Time:* ${demoDate} (${demoTime})\n${classTiming ? `• *Regular Timing:* ${classTiming}\n` : ""}• *Your Coordinator:* ${coord.name} (+91 ${coord.phone})\n\n🏡 Track Demo, Teacher History & Feedback (Auto-Synced):\n${portalUrl}\n📲 ऐप के लिए लिंक खोलकर नीचे Install App दबाएँ\n\n${waPhonePeLine_(l, buildParentPortalDeepLink(liveLeadView, true))}\n\n💳 Other option (Razorpay, official):\n${payUrl}`;
 return {
 phone: leadWaPhone_(l),
 msg,
@@ -10245,8 +10270,8 @@ function nfMsgTutorFee(l, tName) {
   if (commDone) {
     return `Namaste ${tName} ji 🙏\n\nAasha hai ${l.name || "student"} ki classes achhi chal rahi hain. 😊\n\nEk chhoti si jaankari chahiye thi: kya is mahine ki tuition fee parent ki taraf se mil gayi hai? Kripya yahin bata dijiye, ya Tutor Portal par "Fee Status" update kar dijiye:\nhttps://mytuitiontutor.com/#update-tutor-profile\n\nDhanyavaad! 🙏\n— Alenn Tuition Bureau, Varanasi`;
   }
-  const amt = fee ? Math.round(fee * 0.5) : 0;
-  return `Namaste ${tName} ji 🙏\n\nAasha hai ${l.name || "student"} ki classes achhi chal rahi hain. 😊\n\nEk chhota sa vinamra reminder: is tuition ki bureau placement commission${amt ? ` *₹${amt}*` : ""} (pehle mahine ki fee ka 50%, jaisa registration ke samay tay hua tha) abhi pending dikh rahi hai.\n\nJab bhi suvidha ho, kripya yahan pay kar dijiye:\n🟣 PhonePe (pehla option): https://mytuitiontutor.com/#pay-fee\n💳 Razorpay: ${OFFICIAL_PAYMENT_CONFIG.tuitionFeeUrl}\n📲 UPI: ${OFFICIAL_PAYMENT_CONFIG.upiId}\n\nPayment ke baad screenshot isi chat par bhej dijiye, hum turant receipt share kar denge. Agar aap pehle hi pay kar chuke hain, to kripya is message ko ignore karein. 🙏\n\nDhanyavaad!\n— Alenn Tuition Bureau, Varanasi`;
+  const amt = fee ? Math.round(fee * commRate_(l)) : 0;
+  return `Namaste ${tName} ji 🙏\n\nAasha hai ${l.name || "student"} ki classes achhi chal rahi hain. 😊\n\nEk chhota sa vinamra reminder: is tuition ki bureau placement commission${amt ? ` *₹${amt}*` : ""} (pehle mahine ki fee ka ${commRate_(l) * 100}%, jaisa registration ke samay tay hua tha) abhi pending dikh rahi hai.\n\nJab bhi suvidha ho, kripya yahan pay kar dijiye:\n🟣 PhonePe (pehla option): https://mytuitiontutor.com/#pay-fee\n💳 Razorpay: ${OFFICIAL_PAYMENT_CONFIG.tuitionFeeUrl}\n📲 UPI: ${OFFICIAL_PAYMENT_CONFIG.upiId}\n\nPayment ke baad screenshot isi chat par bhej dijiye, hum turant receipt share kar denge. Agar aap pehle hi pay kar chuke hain, to kripya is message ko ignore karein. 🙏\n\nDhanyavaad!\n— Alenn Tuition Bureau, Varanasi`;
 }
 function nfMsgParentFeedback(l, tName) {
   return `Namaste ${l.name || ""} ji 🙏\n\nAlenn Tuition Bureau se ${nfCoordName()}. ${tName ? tName + " ji ki classes" : "Tuition"} kaisi chal rahi hain? Aapka feedback hamare liye bahut keemti hai.\n\n⭐ Kripya 1 se 5 star rating dein\n💬 Kuch sudhaar chahiye to zaroor batayein\n\nAap yahin reply kar dijiye, ya Parent Portal par 1 minute mein feedback de dijiye:\n${nfParentPortalLink(l)}\n\nDhanyavaad! 🙏\n— Alenn Tuition Bureau, Varanasi`;
@@ -11373,7 +11398,7 @@ function crmLeadCardTidy_(h, l) {
     const info0 = [].slice.call(card.querySelectorAll("div")).find(d => /Exam\/Class:/.test(d.textContent) && d.querySelector("div"));
     if (info0 && l) {
       const old = [].slice.call(info0.children).filter(c => /^\s*(Exam\/Class:|Subjects:|🏠 Address:|Phone:)/.test(c.textContent));
-      const fee = l.monthlyFee ? "₹" + l.monthlyFee + "/mo (50%: ₹" + Math.round(Number(l.monthlyFee) * 0.5) + ")" : "";
+      const fee = l.monthlyFee ? "₹" + l.monthlyFee + "/mo (" + commRate_(l) * 100 + "%: ₹" + Math.round(Number(l.monthlyFee) * commRate_(l)) + ")" : "";
       const rows = [
         ["🎓", "Class", [l.classExam, l.specificClass].filter(Boolean).join(" — ") + (l.board ? " (" + l.board + ")" : "")],
         ["📚", "Subjects", l.subjects], ["🏠", "Mode", l.mode], ["👤", "Tutor", l.genderPref],
@@ -12082,7 +12107,7 @@ function crmTutorLastContact_(t) {
           const pct = Math.min(100, Math.round(conf.length / Math.max(prev, 1) * 100));
           // expected money (estimate): commission = 50% of the first month's fee; 15% to the fund; setter 40% (+20% if also the lead source)
           const feeOf = l => { const f = Number(String(l.monthlyFee || "").replace(/[^\d.]/g, "")); if (f) return f; const n = String(l.budget || "").replace(/,/g, "").match(/\d{3,6}/g); return n ? n.map(Number).reduce((a, b) => a + b, 0) / n.length : 0; };
-          const shareOf = (l, who) => { const pool = feeOf(l) * 0.5 * 0.85; if (!pool) return 0; if (isDir) return pool * 0.4; return pool * (0.4 + (String(l.leadBy || "") === who ? 0.2 : 0)); };
+          const shareOf = (l, who) => { const pool = feeOf(l) * commRate_(l) * 0.85; if (!pool) return 0; if (isDir) return pool * 0.4; return pool * (0.4 + (String(l.leadBy || "") === who ? 0.2 : 0)); };
           const meName = currentUser.name;
           let earned = 0; conf.forEach(l => earned += shareOf(l, meName));
           const pendL = mine.filter(l => leadIsActive_(l) && String(l.status || "") !== "Closed / Cancelled");
@@ -14501,6 +14526,59 @@ function appInstall_() {
   if (box) box.appendChild(b);
 })();
 </script>
-<script>window.__crmWhole = 1; window.__crmVer = "3fc4033d9586";</script>
+<script id="one-month-js">
+/* 25 Dec 2026, Director: "1 month only" (commission 30%) in the Manage lead window; "Agreed terms" on a teacher's link sheet. */
+(function () {
+  var rs = function (n) { return "₹" + Number(n).toLocaleString("en-IN"); };
+  function draw() {
+    var box = document.getElementById("lmOneMonth"); if (!box) return;
+    var id = String((document.getElementById("lmId") || {}).value || ""), l = (crmData.leads || []).find(function (x) { return String(x.id) === id; });
+    var m = (crmData.oneMonth || {})[id], dir = currentUser && currentUser.role === "director", fee = l ? Number(String(l.monthlyFee || "").replace(/[^\d.]/g, "")) || 0 : 0;
+    var show = !!l && (!!m || (dir && !!String(l.assignedTutor || "").trim() && fee > 0));
+    box.style.display = show ? "" : "none"; if (!show) { box.innerHTML = ""; return; }
+    var cs = normalizeCommStatus(l.commissionStatus), back = Math.round(fee * 0.5) - Math.round(fee * 0.3);
+    var st = "border:1.5px solid #fdba74;background:#fff7ed;border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:13px;line-height:1.55;";
+    var btn = function (i, t) { return '<button type="button" id="' + i + '" class="btn btn-sm" style="width:100%;margin-top:8px;">' + t + "</button>"; };
+    if (!m) { box.innerHTML = '<div style="' + st + '">पेरेंट ने 30 दिन के अंदर ट्यूशन बंद की? (टीचर ने ख़ुद छोड़ा हो, या उसकी वजह से छूटी हो, तो न दबाएँ)' + btn("omMark", "1 month only (30%)") + "</div>"; }
+    else {
+      var due = m.returnedAt ? "✅ " + rs(back) + " टीचर को लौटा दिया (" + policyDmy_(String(m.returnedAt).slice(0, 10)) + ")"
+        : cs === "Collected" ? "टीचर को <b>" + rs(back) + "</b> लौटाना है" : cs === "Partially Collected" ? "जो पैसा मिला है, उसमें से " + rs(Math.round(fee * 0.3)) + " रखकर बाकी लौटाएँ" : "टीचर से सिर्फ़ " + rs(Math.round(fee * 0.3)) + " लेना है";
+      box.innerHTML = '<div style="' + st + '"><b>1 month only: कमीशन 30% (' + rs(Math.round(fee * 0.3)) + ")</b><br>" + (dir ? due : "पेरेंट ने पहले महीने में ट्यूशन बंद की।")
+        + (dir && !m.returnedAt && cs === "Collected" ? btn("omBack", "Returned to teacher") : "") + (dir && !m.returnedAt ? btn("omUndo", "Undo (50%)") : "") + "</div>";
+    }
+    var act = function (op, on, ask, msg) { return async function () {
+      if (!(await uiConfirm_(ask))) return;
+      if (!(await policyAdmin_({ op: op, leadId: id, on: on }, msg))) return;
+      crmData.oneMonth = crmData.oneMonth || {};
+      if (op === "oneMonthReturned") crmData.oneMonth[id].returnedAt = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+      else if (on) crmData.oneMonth[id] = {}; else delete crmData.oneMonth[id];
+      saveLocalCrm(); draw(); try { renderLeads(); } catch (e) {}
+    }; };
+    var q = function (i) { return box.querySelector("#" + i); };
+    if (q("omMark")) q("omMark").onclick = act("oneMonth", true, "इस लीड पर कमीशन 30% हो जाएगा।\nतभी दबाएँ जब पेरेंट ने 30 दिन के अंदर ट्यूशन बंद की हो।", "1 month only: 30%");
+    if (q("omBack")) q("omBack").onclick = act("oneMonthReturned", true, rs(back) + " टीचर को लौटा दिया?", "Saved");
+    if (q("omUndo")) q("omUndo").onclick = act("oneMonth", false, "वापस 50% कर दें?", "Back to 50%");
+  }
+  var open = window.openLeadModal;
+  if (typeof open === "function") { window.openLeadModal = function () { var r = open.apply(this, arguments); try { draw(); } catch (e) {} return r; }; try { openLeadModal = window.openLeadModal; } catch (e) {} }
+  var add = window.feeLinkAdd_;
+  if (typeof add === "function") { window.feeLinkAdd_ = function (sh, code, me) {
+    var r = add.apply(this, arguments), host = sh.querySelector(".fee-box"); if (!host) return r;
+    var d = document.createElement("div"); d.className = "fee-box terms-box";
+    d.innerHTML = '<h4>📄 Agreed terms</h4><p>टीचर बहस करे, तो उसका टिक किया हुआ नियम उसे भेजें।</p><input class="input" id="termsQ" placeholder="टीचर का नाम या फ़ोन लिखें" aria-label="Teacher name or phone"><div id="termsList"></div>';
+    host.parentElement.appendChild(d);
+    var q = d.querySelector("#termsQ"), list = d.querySelector("#termsList");
+    q.oninput = function () {
+      var v = q.value.trim().toLowerCase(); list.innerHTML = ""; if (v.length < 3) return;
+      (crmData.tutors || []).filter(function (t) { return (String(t.name || "") + " " + String(t.phone || "")).toLowerCase().indexOf(v) !== -1; }).slice(0, 5).forEach(function (t) {
+        var b = document.createElement("button"); b.type = "button"; b.className = "btn btn-sm btn-green"; b.style.cssText = "width:100%;margin-top:6px;";
+        b.textContent = "Send terms: " + (t.name || "-") + " (" + String(t.phone || "").slice(-4) + ")"; b.onclick = function () { termsSend_(t.id); }; list.appendChild(b);
+      });
+    };
+    return r;
+  }; try { feeLinkAdd_ = window.feeLinkAdd_; } catch (e) {} }
+})();
+</script>
+<script>window.__crmWhole = 1; window.__crmVer = "a49132d0b94b";</script>
 </body>
 </html>

@@ -1224,7 +1224,7 @@ details.faq-fold .faq-ans{margin-top:8px}
 <ul>
 <li><b>Documents (4):</b> Aadhaar front and back, a recent selfie, your highest degree or marksheet, and a Varanasi address proof. Send them to hometuition34@gmail.com after registering.</li>
 <li><b>Registration:</b> a non-refundable ₹400 fee gives 365 days of active membership from the day payment is confirmed.</li>
-<li><b>Commission:</b> the bureau charges 50% of the first month's fee on a confirmed tuition and nothing on the months after that.</li>
+<li><b>Commission:</b> the bureau charges 50% of the first month's fee on a confirmed tuition and nothing on the months after that. If the parent stops the tuition within the first month (30 days), the commission is 30%. If the teacher leaves, or it stops because of the teacher, it stays 50%. पेरेंट की तरफ़ से ट्यूशन पहले महीने (30 दिन) में बंद हो तो कमीशन 30%; टीचर ख़ुद छोड़े या टीचर की वजह से छूटे तो 50% ही रहेगा।</li>
 <li><b>Week 1:</b> complete your profile with subjects, classes and areas you can reach.</li>
 <li><b>Weeks 2–4:</b> request matching tuitions from the Tutor Portal, take the free demo class, and send a short demo report to your coordinator.</li>
 </ul>
@@ -1339,7 +1339,7 @@ details.faq-fold .faq-ans{margin-top:8px}
           </div>
           <div class="policy-pill">
             <b>3. 50% First-Month Commission Only</b>
-            Applicable <b>only on confirmed tuitions</b> (50% of 1st month's fee). From the <b>2nd month onwards, 100% of the fee belongs to you</b>.
+            Applicable <b>only on confirmed tuitions</b> (50% of 1st month's fee). From the <b>2nd month onwards, 100% of the fee belongs to you</b>. If the parent stops the tuition within the first month (30 days), the commission is 30%. If the teacher leaves, or it stops because of the teacher, it stays 50%. पेरेंट की तरफ़ से ट्यूशन पहले महीने (30 दिन) में बंद हो तो कमीशन 30%; टीचर ख़ुद छोड़े या टीचर की वजह से छूटे तो 50% ही रहेगा।
           </div>
           <div class="policy-pill" style="border-color:#fecaca;background:var(--danger-soft);">
             <b style="color:var(--danger);">4. ⛔ 3-Rejection Termination Rule</b>
@@ -1457,7 +1457,7 @@ details.faq-fold .faq-ans{margin-top:8px}
 </div>
 <label class="agree-row">
             <input type="checkbox" id="tutAgree" required />
-            <span>I agree to Alenn Tuition Bureau's transparent terms: <b>₹400 non-refundable registration</b> (365-day validity from payment date), <b>₹400 annual renewal</b>, <b>50% 1st-month commission on confirmed tuitions</b>, <b>3-consecutive-rejection termination rule</b>, submitting 4 verification documents to <b>hometuition34@gmail.com</b>, and the <b>anti-bypass rule</b> (a direct deal with a parent met through the bureau means paying the bureau its full commission and getting no further leads). <b>Ticking this box means I agree to all 6 terms.</b></span>
+            <span>I agree to Alenn Tuition Bureau's transparent terms: <b>₹400 non-refundable registration</b> (365-day validity from payment date), <b>₹400 annual renewal</b>, <b>50% 1st-month commission on confirmed tuitions</b> (30% if the parent stops within 30 days; 50% if the teacher leaves or causes it), <b>3-consecutive-rejection termination rule</b>, submitting 4 verification documents to <b>hometuition34@gmail.com</b>, and the <b>anti-bypass rule</b> (a direct deal with a parent met through the bureau means paying the bureau its full commission and getting no further leads). <b>Ticking this box means I agree to all 6 terms.</b></span>
           </label>
           <label class="agree-row">
             <input type="checkbox" id="tutWaConsent" />
@@ -2566,7 +2566,7 @@ address: tutAddr,
 vehicle: t.vehicle,
 waConsent: document.getElementById('tutWaConsent').checked ? 'Yes' : '',
 spokeWith: alennHeardTutor('tutSrc'),
-policyAccepted: 'Yes (₹400 Non-Refundable Reg/Renew + 50% 1st Month Comm + 3-Rejection Termination)'
+policyAccepted: 'Yes (₹400 Non-Refundable Reg/Renew + 50% 1st Month Comm; 30% if parent stops within 30 days; 50% if teacher leaves or causes it + 3-Rejection Termination; terms 25-12-2026, ticked ' + new Date().toLocaleString("en-GB", { timeZone: "Asia/Kolkata", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }).replace(/\//g, "-") + ')'
 }).then(res => {
 const el = document.getElementById('tutorSuccessText');
 if (!el) return;
@@ -4091,6 +4091,45 @@ function outreachLocsIn_(text, all) { const f = {}; outreachRead_(text, all).for
 })();
 AQ_.attach({ input: "inqArea", address: "inqAddress", mode: "inqMode", home: true, after: "inqLocDrop" });
 AQ_.attach({ input: "tutArea", address: "tutAddress", mode: "tutSlots", after: "tutLocDrop" });
+</script>
+<style id="tt-css">
+.tt-row{align-items:center!important;padding:12px!important;margin-bottom:6px!important;border-width:2px!important}
+.tt-row input[type=checkbox]{width:26px!important;height:26px!important;margin:0!important;flex:none;accent-color:#15803d}
+.tt-row .tt-t{display:block;font-size:14.5px;line-height:1.45;font-weight:800;color:#0f172a;text-align:left}
+.tt-row .tt-t small{display:block;font-size:12px;font-weight:500;color:#64748b}
+.tt-more{display:inline-block;background:none;border:0;padding:6px 2px;margin:0 0 8px;color:#1d4ed8;font-weight:800;font-size:13px;text-decoration:underline;cursor:pointer}
+.tt-full{border:1.5px solid #cbd5e1;border-radius:12px;background:#fff;color:#0f172a;padding:10px 12px;margin:0 0 10px;font-size:12.8px;line-height:1.6;text-align:left;max-height:320px;overflow:auto}
+.tt-full ul{margin:0;padding:0;list-style:none}
+.tt-wa{padding:9px 12px!important;font-size:12px!important;line-height:1.45!important}
+</style>
+<script id="tt-js">
+/* 25 Dec 2026, Director: a small tick box for teachers; the full terms open with one tap. The tick stays required. */
+(function () {
+  function setup(id) {
+    var cb = document.getElementById(id); if (!cb || cb.getAttribute("data-tt")) return;
+    var box = cb.closest("label"); if (!box) return;
+    var span = box.querySelector("span"); if (!span) return;
+    cb.setAttribute("data-tt", "1"); box.classList.add("tt-row");
+    var full = document.createElement("div"); full.className = "tt-full"; full.hidden = true;
+    var said = document.createElement("div"); said.innerHTML = span.innerHTML; full.appendChild(said);
+    // the separate "Read Full Tutor Terms" box just above moves inside, so there is only one place to read
+    for (var d = box.previousElementSibling; d; d = d.previousElementSibling) {
+      if (d.tagName === "DETAILS" && /Tutor Terms/i.test((d.querySelector("summary") || {}).textContent || "")) {
+        var list = d.querySelector("ul"); if (list) { full.innerHTML = ""; full.appendChild(list); d.style.display = "none"; }
+        break;
+      }
+    }
+    span.innerHTML = '<span class="tt-t">मैं Tutor Terms मानता/मानती हूँ<small>I agree to the Tutor Terms</small></span>';
+    var more = document.createElement("button"); more.type = "button"; more.className = "tt-more"; more.textContent = "पूरी शर्तें पढ़ें ▾"; more.setAttribute("aria-expanded", "false");
+    more.onclick = function () { full.hidden = !full.hidden; more.textContent = full.hidden ? "पूरी शर्तें पढ़ें ▾" : "शर्तें बंद करें ▴"; more.setAttribute("aria-expanded", String(!full.hidden)); };
+    var after = box.nextElementSibling && box.nextElementSibling.classList.contains("cx-status") ? box.nextElementSibling : box;
+    after.parentNode.insertBefore(more, after.nextSibling); more.parentNode.insertBefore(full, more.nextSibling);
+    var wa = document.getElementById(id === "tAgree" ? "tWaConsent" : "tutWaConsent"), w = wa && wa.closest("label"); if (w) w.classList.add("tt-wa");
+  }
+  function go() { ["tutAgreePolicy", "tutAgree", "tAgree"].forEach(setup); }
+  if (document.readyState === "complete") setTimeout(go, 100); else window.addEventListener("load", function () { setTimeout(go, 100); });
+  setTimeout(go, 1800);
+})();
 </script>
 </body>
 </html>
