@@ -942,6 +942,10 @@ details.faq-fold>summary:focus-visible{outline:3px solid #2563eb;outline-offset:
             <input type="checkbox" id="tAgree" required />
             <span>I have read and agree to Alenn Tuition Bureau's Tutor Terms &amp; Conditions: <b>₹400 strictly non-refundable registration fee</b> (1-year validity starting from payment date), <b>₹400 non-refundable annual renewal charge</b>, <b>50% first-month tuition commission</b>, and <b>immediate service termination without refund upon 3 consecutive demo rejections</b>, and the <b>anti-bypass rule</b> (a direct deal with a parent met through the bureau means paying the bureau its full commission and getting no further leads). <b>Ticking this box means I agree to all the Tutor Terms.</b></span>
           </label>
+          <label class="consent-box" for="tWaConsent">
+            <input type="checkbox" id="tWaConsent" />
+            <span><b>(Optional)</b> I agree to receive new tuition details on WhatsApp from Alenn Tuition Bureau. I can reply STOP anytime.</span>
+          </label>
           <div class="form-error" id="tError" role="alert"></div>
           <button type="submit" class="btn btn-primary">Apply via WhatsApp &amp; CRM</button>
           <p class="form-note">Full profile &amp; documents: <a href="https://mytuitiontutor.com/#tutor-registration">Tutor Registration</a> &bull; <a href="https://mytuitiontutor.com/#update-tutor-profile">Update Tutor Profile</a></p>
@@ -1627,7 +1631,7 @@ details.faq-fold>summary:focus-visible{outline:3px solid #2563eb;outline-offset:
               subjects: subjects,
               qualification: qualification,
               classes: classes,
-              policyAccepted: "Yes (₹400 Non-Refundable Reg/Renew + 50% 1st Month Comm + 3-Rejection Termination)",
+              policyAccepted: "Yes (₹400 Non-Refundable Reg/Renew + 50% 1st Month Comm + 3-Rejection Termination)", waConsent: $("tWaConsent").checked ? "Yes" : "",
               spokeWith: alennHeardTutor("t"),
               area: "Online (India & Global) — via " + pageSource
             }

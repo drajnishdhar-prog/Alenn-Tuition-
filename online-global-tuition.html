@@ -1400,7 +1400,11 @@
       .table-wrap td[data-label] small { grid-column: 2; display: block; font-weight: 500; font-size: 0.76rem; }
       .table-wrap td[data-label] br { display: none; }
     }
-  </style>
+  
+    .consent-box { display: flex; gap: 10px; align-items: flex-start; background: #fffbeb; border: 1.5px solid #fde68a; border-radius: 12px; padding: 11px 12px; margin: 4px 0 12px; font-size: 0.79rem; color: #44403c; line-height: 1.5; cursor: pointer; }
+    .consent-box input { width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; accent-color: #166534; }
+    .consent-box a { color: #166534; font-weight: 700; text-decoration: underline; }
+</style>
   <script>window.__pgT0=Date.now();</script>
 <!-- ab:style -->
 <style id="ab-brand">
@@ -1713,6 +1717,13 @@ details.faq-fold>summary:focus-visible{outline:3px solid #2563eb;outline-offset:
   </select>
   <input id="pSrcHeardName" type="text" class="form-control" style="margin-top:6px;" maxlength="120" placeholder="Or write it yourself, e.g. I got the number from … (optional)" aria-label="How you heard about us, in your own words" />
 </div>
+          <label class="consent-box" for="pConsent">
+            <input type="checkbox" id="pConsent" required />
+            <span>
+              <strong>मैंने समझ लिया:</strong> पहली 1 क्लास फ्री है, आगे जारी रखें तो यही क्लास पहली पेड क्लास मानी जाएगी।<br />
+              I understand: 1 free demo class only; if I continue with the tutor, that class counts as the first regular paid class. <a href="https://mytuitiontutor.com/free-demo-policy.html" target="_blank" rel="noopener">Read Free Demo Policy</a><br /><b>टिक करके मैं पूरी पॉलिसी (फीस, टीचर बदलना, सीधा सौदा) से सहमत हूँ। Ticking this box means I agree to the full policy.</b>
+            </span>
+          </label>
 <div class="form-error" id="pError" role="alert"></div>
           <button type="submit" class="btn btn-whatsapp ab-wa" style="width:100%;">Send to WhatsApp &amp; Book Free Trial</button>
           <p class="form-note">By booking you agree to our <a href="https://mytuitiontutor.com/free-demo-policy.html" target="_blank" rel="noopener">Free Demo Policy</a>, including its fee, tutor-change and direct-deal terms.</p>
@@ -1771,6 +1782,11 @@ details.faq-fold>summary:focus-visible{outline:3px solid #2563eb;outline-offset:
   </select>
   <input id="tSrcHeardName" type="text" class="form-control" style="margin-top:6px;" maxlength="120" placeholder="Or write it yourself, e.g. I got the number from … (optional)" aria-label="How you heard about us, in your own words" />
 </div>
+          <label class="consent-box" for="tAgree">
+            <input type="checkbox" id="tAgree" required />
+            <span>I have read and agree to Alenn Tuition Bureau's Tutor Terms &amp; Conditions: <b>₹400 strictly non-refundable registration fee</b> (1-year validity starting from payment date), <b>₹400 non-refundable annual renewal charge</b>, <b>50% first-month tuition commission</b>, and <b>immediate service termination without refund upon 3 consecutive demo rejections</b>, and the <b>anti-bypass rule</b> (a direct deal with a parent met through the bureau means paying the bureau its full commission and getting no further leads). <b>Ticking this box means I agree to all the Tutor Terms.</b></span>
+          </label>
+<label for="tWaConsent" style="display:flex;align-items:flex-start;gap:10px;margin:12px 0;font-size:13px;line-height:1.5;text-align:left;cursor:pointer"><input type="checkbox" id="tWaConsent" style="width:18px;height:18px;margin-top:2px;flex:none" /><span><b>(Optional)</b> I agree to receive new tuition details on WhatsApp from Alenn Tuition Bureau. I can reply STOP anytime.</span></label>
 <div class="form-error" id="tError" role="alert"></div>
           <button type="submit" class="btn btn-primary" style="width:100%;">Apply via WhatsApp &amp; CRM</button>
           <p class="form-note">Full profile &amp; documents: <a href="https://mytuitiontutor.com/#tutor-registration">Tutor Registration</a> &bull; <a href="https://mytuitiontutor.com/#update-tutor-profile">Update Tutor Profile</a></p>
@@ -2589,6 +2605,7 @@ details.faq-fold>summary:focus-visible{outline:3px solid #2563eb;outline-offset:
         if (region.indexOf("Other") === 0 && !cityTyped) return showFormError(errId, "Please type your city / country in the 'Area / Locality' box.");
         if (d.length < 8 || d.length > 15) return showFormError(errId, "Please enter a valid WhatsApp / phone number with country code.");
         if (!subjects) return showFormError(errId, "Please enter subjects & class.");
+        if (!document.getElementById("pConsent").checked) return showFormError(errId, "Please tick the box to agree to the Free Demo Policy.");
 
         msgLines = [
           "*New Online / Global Tuition Lead (Alenn)*",
@@ -2638,6 +2655,7 @@ details.faq-fold>summary:focus-visible{outline:3px solid #2563eb;outline-offset:
         if (d.length < 8 || d.length > 15) return showFormError(errId, "Please enter a valid WhatsApp number.");
         if (!subjects) return showFormError(errId, "Please enter your subjects & expertise.");
         if (!qualification) return showFormError(errId, "Please enter your qualification & experience.");
+        if (!document.getElementById("tAgree").checked) return showFormError(errId, "Please tick the box to agree to the Tutor Terms & Conditions.");
 
         msgLines = [
           "*New Online Tutor Application (Alenn)*",
@@ -2661,7 +2679,7 @@ details.faq-fold>summary:focus-visible{outline:3px solid #2563eb;outline-offset:
               phone: inMobile || intl,
               subjects: subjects,
               qualification: qualification,
-              spokeWith: alennHeardTutor("tSrc"),
+              spokeWith: alennHeardTutor("tSrc"), policyAccepted: "Yes (₹400 Non-Refundable Reg/Renew + 50% 1st Month Comm + 3-Rejection Termination)", waConsent: document.getElementById("tWaConsent").checked ? "Yes" : "",
               area: "Online (India & Global) — via " + pageSource
             }
           };

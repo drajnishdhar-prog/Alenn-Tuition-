@@ -2863,7 +2863,8 @@ header.glass-nav > div > div.h-16{height:59px}
   <input id="inTutSrcHeardName" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm" style="margin-top:6px;" maxlength="120" placeholder="Or write it yourself, e.g. I got the number from … (optional)" aria-label="How you heard about us, in your own words" />
 </div>
 <div id="inlineTutorFeedback" class="hidden p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 leading-relaxed"></div>
-              <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+              <label for="inTutWaConsent" style="display:flex;align-items:flex-start;gap:10px;margin:12px 0;font-size:13px;line-height:1.5;text-align:left;cursor:pointer"><input id="inTutWaConsent" type="checkbox" style="width:18px;height:18px;margin-top:2px;flex:none"><span><b>(Optional)</b> I agree to receive new tuition details on WhatsApp from Alenn Tuition Bureau. I can reply STOP anytime.</span></label>
+          <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
                 <button type="submit" class="flex-1 py-3 px-4 rounded-xl bg-blue-900 hover:bg-blue-800 text-white font-bold text-sm cursor-pointer shadow-sm">
                   Submit Tutor Profile (Sync CRM &amp; WhatsApp)
                 </button>
@@ -3408,6 +3409,7 @@ header.glass-nav > div > div.h-16{height:59px}
   <input id="tutSrcHeardName" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm" style="margin-top:6px;" maxlength="120" placeholder="Or write it yourself, e.g. I got the number from … (optional)" aria-label="How you heard about us, in your own words" />
 </div>
 <div id="tutorJoinFeedback" class="hidden p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 leading-relaxed"></div>
+          <label for="tutWaConsent" style="display:flex;align-items:flex-start;gap:10px;margin:12px 0;font-size:13px;line-height:1.5;text-align:left;cursor:pointer"><input id="tutWaConsent" type="checkbox" style="width:18px;height:18px;margin-top:2px;flex:none"><span><b>(Optional)</b> I agree to receive new tuition details on WhatsApp from Alenn Tuition Bureau. I can reply STOP anytime.</span></label>
           <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
             <button type="submit" class="flex-1 py-3 px-4 rounded-xl bg-blue-900 hover:bg-blue-800 text-white font-bold text-sm cursor-pointer shadow-sm">
               Submit Tutor Profile &amp; Verify on WhatsApp
@@ -5402,6 +5404,7 @@ header.glass-nav > div > div.h-16{height:59px}
             address: payload.address || "",
             slots: (payload.mode || "") + (payload.selectedLead && payload.selectedLead !== "Direct Registration" ? "\nAsked for " + payload.selectedLead : ""),
             feesRange: payload.rate || "",
+            waConsent: payload.waConsent || "",
             spokeWith: payload.heardPx ? alennHeardTutor(payload.heardPx) : ""
           };
         } else {
@@ -6250,6 +6253,7 @@ header.glass-nav > div > div.h-16{height:59px}
           tutorId: tutId,
           selectedLead: state.selectedLeadId ? (state.selectedLeadText || state.selectedLeadId) : "Direct Registration",
           classes: $(prefix + "Classes") ? $(prefix + "Classes").value.trim() : "",
+          waConsent: $(prefix + "WaConsent") && $(prefix + "WaConsent").checked ? "Yes" : "",
           name: $(prefix + "Name").value.trim(),
           phone: $(prefix + "Phone").value.trim(),
           city: $(prefix + "City").value.trim(),
@@ -7604,7 +7608,7 @@ form[data-sf] .sf-goals .chip,form[data-sf] .sf-est .chip{min-height:38px;margin
   function team() {
     if (asked) return; asked = true;
     net(API + "?action=getConfig").then(function (r) { return r.json(); }).then(function (r) {
-      var C = window.ALENN_CODES || {}, L = r && Array.isArray(r.team) ? r.team : null; if (!L) return;
+      if (window.AQ_ && r && r.areas) AQ_.set(r.areas); var C = window.ALENN_CODES || {}, L = r && Array.isArray(r.team) ? r.team : null; if (!L) return;
       L.forEach(function (t) {
         if (!t || !t.id || !t.name) return; if (!t.partner) C[t.id] = t.name;
         [].forEach.call(document.querySelectorAll("select[id$=HeardStaff]"), function (s) {
@@ -7633,5 +7637,145 @@ form[data-sf] .sf-goals .chip,form[data-sf] .sf-est .chip{min-height:38px;margin
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
 </script><!-- site24:end -->
+<script>
+/* 25 Dec 2026: one colony name, more than one place in the city: the form asks "near which area?" (one tap, not compulsory). The list of areas comes from the CRM, More, Nearby areas. */
+(function () {
+const OUTREACH_ALIAS_ = { mahmurganj: "mahmoorganj", mehmoorganj: "mahmoorganj", mahmoorgunj: "mahmoorganj", mahmurgunj: "mahmoorganj", chhitupur: "chhittupur", chitupur: "chhittupur", chittupur: "chhittupur", sundarpur: "sunderpur", dlw: "blw", cantonment: "cantt", sigara: "sigra", bhelupura: "bhelupur", pahariya: "paharia", rathayatra: "rathyatra" };
+function outreachAreaKey_(x) { const k = String(x || "").toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g, ""); return OUTREACH_ALIAS_[k] || k; }
+function outreachLines_(src) { // the text of "Nearby areas" -> its lines; .names keeps the words as written
+  const names = {}, out = String(src || "").split(/\n+/).map(function (line) { return line.split(/[,;]+/).map(function (n) { const k = outreachAreaKey_(n); if (k.length >= 3 && !names[k]) names[k] = n.trim(); return k; }).filter(function (k) { return k.length >= 3; }); }).filter(function (g) { return g.length; });
+  out.names = names; return out;
+}
+function outreachCommon_(k) { return k !== "ramnagar" && /^(new|nayi|nai|naya|old|purana|purani|shri|sri)?(ashok|gandhi|mahatmagandhi|nehru|indira|rajiv|rajeev|sanjay|patel|sardarpatel|shastri|shivaji|ambedkar|azad|bhagatsingh|subhash|tilak|tagore|rajendra|vivek|vivekanand|vivekananda|gautam|buddha|ram|sitaram|shiv|shiva|shankar|ganesh|hanuman|bajrang|krishna|radha|radhakrishna|durga|laxmi|lakshmi|saraswati|gayatri|kamla|kamala|maruti|sai|surya|adarsh|anand|shanti|prem|vikas|ekta|avasvikas|awasvikas|model|officers?|teachers?|doctors?|professors?|bank|lic|postal|new|nai|nayi|gyan|green|aditya|vrindavan|mathura|ayodhya|ganga|yamuna|hari|om|jagdamba|parvati|vishnu|narayan|lalita|sundar|surbhi|vaishnavi|brahmanand)(nagar|colony|puram|puri|vihar|bihar|enclave|kunj|bagh|basti|dham|city|extension|nagri|nagari|residency)+$/.test(String(k || "")); }
+function outreachApart_(all, a, b) { return !!all[a] && !!all[b] && !all[a].some(function (x) { return all[b].indexOf(x) > -1; }); } // never in one line of the list
+function outreachKnown_(all, x) { // "Ashok Vihar" and "Ashok Vihar Colony" are one name
+  const k = outreachAreaKey_(x); if (all[k]) return k; const s = k.replace(/colony$/, ""); return s !== k ? (s.length > 3 && all[s] ? s : "") : k.length > 5 && all[k + "colony"] ? k + "colony" : "";
+}
+function outreachKnown_(all, x) { // "Ashok Vihar" and "Ashok Vihar Colony" are one name
+  const k = outreachAreaKey_(x); if (all[k]) return k; const s = k.replace(/colony$/, ""); return s !== k ? (s.length > 3 && all[s] ? s : "") : k.length > 5 && all[k + "colony"] ? k + "colony" : "";
+}
+function outreachRead_(text, all, raw) {
+  const T = String(text || ""), out = []; let base = 0;
+  T.split(/[,;\n\/|]/).forEach(function (seg) {
+    const w = []; seg.replace(/[a-z0-9\u0900-\u097f]+/gi, function (x, i) { w.push([i, i + x.length, x]); return x; });
+    let at = []; const p = seg.indexOf("(");
+    for (let i = 0; i < w.length; i++) for (let n = 1; n <= 5 && i + n <= w.length; n++) { const k = outreachKnown_(all, w.slice(i, i + n).map(function (x) { return x[2]; }).join("")); if (k) at.push({ k: k, a: w[i][0], b: w[i + n - 1][1] }); }
+    at = at.filter(function (x) { return !at.some(function (y) { return y.b - y.a > x.b - x.a && y.a <= x.a && y.b >= x.b && (x.k === y.k || outreachApart_(all, x.k, y.k)); }); });
+    if (p > -1) { // "Ashok Nagar (BHU)": the brackets say which one
+      const inB = at.filter(function (x) { return x.a > p; });
+      if (inB.length) at = at.filter(function (x) { x.q = !(x.a > p && (outreachCommon_(x.k) || outreachTwins_(all)[x.k])); return x.a > p || x.b > p || !inB.every(function (y) { return outreachApart_(all, x.k, y.k); }); });
+    }
+    at.forEach(function (x) { x.a += base; x.b += base; out.push(x); }); base += seg.length + 1;
+  });
+  if (raw) return out;
+  const tw = outreachTwins_(all), sure = out.filter(function (x) { return !outreachCommon_(x.k); });
+  return out.filter(function (x) { // "Ashok Nagar, Sigra" is the one near Sigra, "Chhittupur, Sigra" is Chandua Chhittupur
+    if (x.q) return true; const o = sure.filter(function (y) { return y.k !== x.k; }); if (!o.length || !o.every(function (y) { return outreachApart_(all, x.k, y.k); })) return true;
+    return !(outreachCommon_(x.k) || (tw[x.k] || []).some(function (z) { return o.some(function (y) { return !outreachApart_(all, z, y.k); }); }));
+  });
+}
+function outreachTwins_(all) { // short name -> longer names with it inside, that are another place
+  if (all.$twins) return all.$twins; const out = {}, N = all.$names || {};
+  Object.keys(N).forEach(function (K) { const w = N[K].split(/[^a-z0-9\u0900-\u097f]+/i).filter(Boolean); if (w.length < 2 || !all[K]) return;
+    for (let i = 0; i < w.length; i++) for (let n = 1; n < w.length && i + n <= w.length; n++) { const k = outreachKnown_(all, w.slice(i, i + n).join("")); if (k === K || !k || !outreachApart_(all, k, K) || (N[K].indexOf("(") > -1 && i > 0)) continue; const l = out[k] = out[k] || []; if (l.every(function (z) { return outreachApart_(all, z, K); })) l.push(K); } });
+  all.$twins = out; return out;
+}
+function outreachMain_(all, k, n) { // the best known places next to an area
+  const N = all.$names || {}, seen = [], g = (all.$lines || [])[(all[k] || [])[0]] || []; const like = function (a, b) { return a.indexOf(b) > -1 || b.indexOf(a) > -1; };
+  g.forEach(function (x) { if (seen.length < (n || 1) && !like(x, k) && !outreachCommon_(x) && !seen.some(function (y) { return like(x, y); })) seen.push(x); }); return seen.map(function (x) { return N[x] || x; });
+}
+function outreachAsk_(area, extra, all, home) { // home = a parent: the address must fit the area
+  const T = String(area || ""); if (/online|outside varanasi|\(india\)|,\s*india\b|global|\bnri\b/i.test(T)) return null;
+  const tw = outreachTwins_(all), raw = outreachRead_(T, all, true), X = outreachLocsIn_(T + ", " + (extra || ""), all), N = all.$names || {};
+  const nice = function (v) { return v.replace(/\s+/g, " ").replace(/(^| )([a-z])/g, function (m, p, q) { return p + q.toUpperCase(); }); };
+  for (let i = 0; i < raw.length; i++) {
+    const x = raw[i], w = tw[x.k] || [], com = outreachCommon_(x.k); if (x.q || (!w.length && !com)) continue;
+    const o = X.filter(function (y) { return y !== x.k && !outreachCommon_(y); }), me = o.some(function (y) { return !outreachApart_(all, x.k, y); }), other = o.some(function (y) { return w.some(function (z) { return !outreachApart_(all, z, y); }); });
+    if (me !== other || (com && o.length)) continue;
+    const opt = [x.k].concat(w).map(function (k) { const near = outreachMain_(all, k, 2); return { k: k, near: near, put: k === x.k ? nice(T.slice(x.a, x.b)) + (near[0] ? " (" + near[0] + ")" : "") : N[k] }; });
+    return { kind: w.length ? "two" : "common", name: nice(T.slice(x.a, x.b)), a: x.a, b: x.b, opts: opt };
+  }
+  if (home && raw.length === 1 && !raw[0].q) { // "Kaushalesh Nagar" of one area, but the address names only far areas
+    const x = raw[0], o = X.filter(function (y) { return y !== x.k && !outreachCommon_(y); }), F = o.filter(function (y) { return outreachApart_(all, x.k, y) && outreachHopsOf_(all, x.k, y) > 1; });
+    if (F.length && F.length === o.length) { const near = outreachMain_(all, x.k, 2), nm = nice(T.slice(x.a, x.b)); return { kind: "far", name: nm, a: x.a, b: x.b, opts: [{ k: x.k, near: near, put: nm + (near[0] ? " (" + near[0] + ")" : "") }].concat(F.slice(0, 2).map(function (y) { return { k: x.k + ">" + y, near: [N[y]], put: (all.$lines || []).some(function (l) { return l[0] === x.k; }) ? N[y] : nm + " (" + N[y] + ")", at: y }; })) }; }
+  }
+  if (raw.length || X.length) return null;
+  const s0 = T.split(/[,;\n]/)[0].replace(/\s*\(\s*\d*\s*\)\s*$/, "").trim(), s = s0.replace(/\s+/g, " "), bare = T.toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g, " ").replace(/\b(varanasi|banaras|benaras|kashi|uttar|pradesh|up|all|any|anywhere|whole|every|area|areas|place|places|city|near|around|to|in|at|the|of|km|\d+)\b/g, "").trim();
+  const a = Math.max(0, T.indexOf(s0)); return bare.length < 3 ? { kind: "none", name: "", a: T.length, b: T.length, opts: [] } : { kind: "new", name: s, a: a, b: a + s0.length, opts: Object.keys(N).filter(function (k) { return N[k].indexOf("(") > 0 && outreachAreaKey_(N[k].split("(")[0]).replace(/colony$/, "") === outreachAreaKey_(s).replace(/colony$/, ""); }).map(function (k) { return { k: k, near: outreachMain_(all, k, 2), put: N[k] }; }) };
+}
+function outreachPut_(area, q, put) { if (q.kind === "none") return String(area || "").trim() ? put + ", " + String(area).trim() : put; return String(area).slice(0, q.a) + put + String(area).slice(q.b); }
+function outreachHopsOf_(all, a, b) { // 0 = same line, 1 = the next line over
+  const G = all.$lines || [], A = all[a] || [], B = all[b] || []; if (A.some(function (x) { return B.indexOf(x) > -1; })) return 0;
+  return A.some(function (x) { return G[x].some(function (k) { return !outreachCommon_(k) && (all[k] || []).some(function (l) { return B.indexOf(l) > -1; }); }); }) ? 1 : 2;
+}
+function outreachAll_(groups) { // area -> its lines
+  if (groups.$all) return groups.$all; const all = {}; groups.forEach(function (g, i) { g.forEach(function (k) { (all[k] = all[k] || []).push(i); }); });
+  Object.defineProperty(all, "$names", { value: groups.names || {} }); Object.defineProperty(all, "$lines", { value: groups }); Object.defineProperty(all, "$twins", { value: null, writable: true });
+  Object.defineProperty(groups, "$all", { value: all }); return all;
+}
+function outreachLocsIn_(text, all) { const f = {}; outreachRead_(text, all).forEach(function (x) { f[x.k] = 1; }); return Object.keys(f); }
+  var ALL = null, POP = ["Lanka", "Sigra", "Bhelupur", "DLW", "Cantt", "Pandeypur", "Sarnath", "Shivpur", "Ramnagar", "Chitaipur"], ON = [];
+  function E(x) { return String(x == null ? "" : x).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]; }); }
+  function $(i) { return typeof i === "string" ? document.getElementById(i) : i; }
+  function like(a, b) { var m = a.length, n = b.length, p = [], i, j, c; for (j = 0; j <= n; j++) p[j] = j; for (i = 1; i <= m; i++) { c = [i]; for (j = 1; j <= n; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; } return m && n ? 1 - p[n] / Math.max(m, n) : 0; }
+  function plain(k) { return !outreachCommon_(k) && ALL.$names[k] && ALL.$names[k].indexOf("(") < 0; }
+  function find(q) { q = outreachAreaKey_(q); if (!q) return []; var K = Object.keys(ALL.$names).filter(plain), r = K.filter(function (k) { return k.indexOf(q) > -1; }).sort(function (a, b) { return (b.indexOf(q) === 0) - (a.indexOf(q) === 0) || a.length - b.length; });
+    if (!r.length && q.length > 3) r = K.map(function (k) { return [k, like(q, k)]; }).filter(function (x) { return x[1] >= 0.55; }).sort(function (a, b) { return b[1] - a[1]; }).map(function (x) { return x[0]; }); return r.slice(0, 6); }
+  function css() { if ($("aqCss")) return; var s = document.createElement("style"); s.id = "aqCss"; s.textContent = ".aq{margin:8px 0 14px;padding:12px;border:1px solid #bfdbfe;border-radius:14px;background:#eff6ff;color:#0f172a;text-align:left;font-size:14px;line-height:1.45}.aq[hidden]{display:none!important}.aq b{display:block;font-size:15px;font-weight:800}.aq p{margin:2px 0 8px;font-size:13px;color:#475569}.aq-c{display:flex;flex-wrap:wrap;gap:8px}.aq-c button{min-height:42px;padding:6px 13px;border:1px solid #93c5fd;border-radius:12px;background:#fff;color:#14296b;font-family:inherit;font-size:14px;font-weight:700;line-height:1.3;text-align:left;cursor:pointer}.aq-c button small{display:block;font-size:12.5px;font-weight:600;color:#475569}.aq-c button.aq-m{border-style:dashed;background:transparent;color:#1d4ed8}.aq button:focus-visible,.aq input:focus-visible{outline:3px solid #93c5fd;outline-offset:1px}.aq input{display:block;box-sizing:border-box;width:100%;min-height:44px;margin:0 0 8px;padding:8px 12px;border:1px solid #93c5fd;border-radius:12px;background:#fff;color:#0f172a;font-family:inherit;font-size:16px}.aq.ok{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border-color:#86efac;background:#f0fdf4;color:#14532d;font-weight:700}.aq.ok button{min-height:36px;padding:0 4px;border:0;background:none;color:#1d4ed8;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}"; document.head.appendChild(s); }
+  function attach(o) {
+    var inp = $(o.input); if (!inp || inp.aq_) return; inp.aq_ = 1; css();
+    var box = document.createElement("div"), last = null, skip = "", was = "", timer = 0; box.className = "aq"; box.hidden = true; box.setAttribute("aria-live", "polite");
+    var af = inp.closest(".loc-box") || (o.after ? $(o.after) : null); (af || inp).insertAdjacentElement("afterend", box);
+    function hide() { box.hidden = true; box.innerHTML = ""; }
+    function online() { var m = typeof o.mode === "string" && $(o.mode), v = m ? String(m.value || "") : typeof o.mode === "function" ? String(o.mode() || "") : ""; return /online/i.test(v) && !/home|hybrid|offline|both/i.test(v); }
+    function question() {
+      var v = inp.value.trim(), a = o.address && $(o.address); if (!ALL || !v || v.length < 3 || online()) return null;
+      var q = outreachAsk_(v, a ? a.value : "", ALL, !!o.home); if (!q) return null;
+      if (o.city && (q.kind === "new" || q.kind === "none" || (/[,(]/.test(v) && !/varanasi|banaras|benaras|kashi/i.test(v)))) return null; // a box for any city: other cities are left alone
+      return q;
+    }
+    function run() {
+      var v = inp.value.trim(), a = o.address && $(o.address), sig = v + "|" + (a ? a.value : "") + "|" + online(); if (sig === last || !ALL) return; last = sig;
+      if (was && v === was) return; if (skip === v) return hide(); was = "";
+      var q = question(); if (!q) return hide(); draw(q);
+    }
+    function put(q, text) {
+      var old = inp.value; inp.value = outreachPut_(old.trim(), q, text); was = inp.value.trim(); last = null;
+      box.onclick = null; box.classList.add("ok"); box.innerHTML = "<span>✓ " + E(was) + '</span><button type="button">Change</button>'; box.hidden = false;
+      box.firstElementChild.nextElementSibling.onclick = function (e) { e.stopPropagation(); inp.value = old; was = ""; last = null; skip = ""; inp.dispatchEvent(new Event("change", { bubbles: true })); run(); };
+      inp.dispatchEvent(new Event("change", { bubbles: true })); if (o.done) try { o.done(); } catch (e) {}
+    }
+    function draw(q) {
+      var nm = E(q.name), pick = [], near = {}; q.opts.forEach(function (x) { x.near.forEach(function (n) { near[outreachAreaKey_(n)] = 1; }); });
+      q.opts.forEach(function (x) { var n = x.put.replace(/ \([^)]*\)$/, ""); pick.push(["<span>" + E(n) + "</span>" + (x.near.length ? "<small>near " + E(x.near.join(", ")) + "</small>" : ""), x.put]); });
+      function lab(k) { return q.kind === "none" ? ALL.$names[k] : q.name + " (" + ALL.$names[k] + ")"; }
+      if (q.kind === "new") { var w = q.name.toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g, ""); Object.keys(ALL.$names).filter(plain).map(function (k) { return [k, like(w, k)]; }).filter(function (x) { return x[1] >= 0.7; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 2).forEach(function (x) { pick.push(["<span>" + E(ALL.$names[x[0]]) + "</span><small>correct the spelling</small>", ALL.$names[x[0]]]); near[x[0]] = 1; }); }
+      if (q.opts.length < 2) POP.forEach(function (p) { var k = outreachAreaKey_(p); if (ALL[k] && !near[k]) pick.push([E(p), lab(k)]); });
+      box.classList.remove("ok"); box.innerHTML = "<b>" + (q.kind === "none" ? "Which area of Varanasi?" : q.opts.length > 1 ? "Which " + nm + "?" : nm + " is near which area?") + "</b><p>" + (q.kind === "none" ? "वाराणसी में कौन सा इलाका?" : q.opts.length > 1 ? "इस नाम की एक से ज़्यादा कॉलोनी हैं। अपनी चुनिए।" : "यह कॉलोनी किस इलाके के पास है? सबसे पास वाला चुनिए।") + '</p><div class="aq-c">' +
+        pick.map(function (x, i) { return '<button type="button" data-i="' + i + '">' + x[0] + "</button>"; }).join("") + '<button type="button" class="aq-m">Another area</button></div>'; box.hidden = false;
+      var typed = false;
+      box.onclick = function (e) {
+        var b = e.target.closest ? e.target.closest("button") : null; if (!b) return; e.preventDefault();
+        if (b.getAttribute("data-k")) return put(q, lab(b.getAttribute("data-k")));
+        if (b.getAttribute("data-i")) return put(q, pick[+b.getAttribute("data-i")][1]);
+        if (typed) { skip = inp.value.trim(); return hide(); } typed = true;
+        var c = box.querySelector(".aq-c"), t = document.createElement("input"); t.type = "text"; t.autocomplete = "off"; t.placeholder = "Type the nearest known area"; t.setAttribute("aria-label", "Nearest known area"); c.parentNode.insertBefore(t, c);
+        function sug() { var l = find(t.value); c.innerHTML = l.map(function (k) { return '<button type="button" data-k="' + E(k) + '">' + E(ALL.$names[k]) + "</button>"; }).join("") + '<button type="button" class="aq-m">Skip</button>'; }
+        t.oninput = function (e) { e.stopPropagation(); sug(); }; t.onkeydown = function (e) { if (e.key === "Enter") { e.preventDefault(); var f = c.querySelector("[data-k]"); if (f) f.click(); } }; sug(); t.focus();
+      };
+    }
+    function soon() { clearTimeout(timer); timer = setTimeout(function () { if (document.activeElement !== inp) run(); }, 350); }
+    inp.addEventListener("blur", soon); inp.addEventListener("change", soon); inp.addEventListener("input", function () { if (was && inp.value.trim() !== was) { was = ""; hide(); } else if (!was && !box.hidden) hide(); last = null; });
+    [o.address, o.mode].forEach(function (i) { var x = typeof i === "string" && $(i); if (x) { x.addEventListener("change", soon); x.addEventListener("blur", soon); } });
+    document.addEventListener("click", function (e) { if (!box.contains(e.target)) soon(); }); // the area can also be chosen from a list
+    var f = inp.form; if (f) f.addEventListener("reset", function () { was = ""; last = null; skip = ""; hide(); });
+    ON.push(soon);
+  }
+  window.AQ_ = { attach: attach, set: function (t) { try { if (typeof t !== "string" || t.trim().length < 20) return; ALL = outreachAll_(outreachLines_(t)); ON.forEach(function (f) { f(); }); } catch (e) { ALL = null; } } };
+})();
+AQ_.attach({ input: "inqArea", address: "inqAddress", mode: "inqMode", home: true, after: "inqAreaList" });
+AQ_.attach({ input: "tutCity", address: "tutAddress", mode: "tutMode", city: true });
+AQ_.attach({ input: "inTutCity", address: "inTutAddress", mode: "inTutMode", city: true });
+</script>
 </body>
 </html>

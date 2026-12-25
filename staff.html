@@ -7,7 +7,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>Staff CRM | Alenn Tuition Bureau</title>
   <meta name="description" content="Verified 1-on-1 home &amp; online tutors in Varanasi for Class 1–12, NEET, JEE &amp; all boards. 150+ areas. Book a free demo class today." />
-  <meta name="apple-mobile-web-app-title" content="Alenn Tuition Bureau Varanasi" />
+  <meta name="apple-mobile-web-app-title" content="Alenn CRM" />
+  <link rel="manifest" href="app-crm.webmanifest" />
+  <link rel="apple-touch-icon" href="app-crm-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+
   <meta name="application-name" content="Alenn Tuition Bureau Varanasi" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="en_IN" />
@@ -1018,7 +1023,7 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
             <button type="button" class="qg-sync" id="crmQnSync" title="Sync Sheet" onclick="crmQnSync_()"><svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.500 12a7.500 7.500 0 1 1-2.200-5.300M19.500 4v4h-4"/></svg><span><b>Sync sheet</b><small id="crmQnSyncT" aria-live="polite">Bring the latest data from the sheet</small></span></button>
 <section class="qg-top"><div><button type="button" id="crmQnOut" style="display:none;" data-i="📤" title="Send leads to teachers and see answers" onclick="crmQnMoreClose_();crmOutBoard_()">Teacher messages</button><button type="button" id="crmQnPay" style="display:none;" data-i="🔗" title="Payments to join or cancel" onclick="crmQnMoreClose_();crmPayLink_()">Payments to join<b id="crmQnPayN" class="crm-qn-n" style="display:none;">0</b></button><button type="button" data-t="alerts" data-i="🔔" title="New updates" onclick="crmQnMoreClose_();crmGoAlerts_()">Alerts<b id="crmQnavAlertN" class="crm-qn-n" style="display:none;">0</b></button><button type="button" data-t="commissions" data-i="💰" title="50% Commission Reminders" onclick="crmQnMoreClose_();crmGo_('commissions')">50% fee reminders</button></div></section>
 <section class="qg" data-g="t"><button type="button" class="qg-h" data-noguard aria-expanded="false" onclick="crmQnGroup_(this)"><i>🎓</i><span><b>Tutors</b><small>Trusted, 365-day renewals, Flagged</small></span></button><div><button type="button" data-t="trusted" data-i="⭐" title="Trusted Tutors" onclick="crmQnMoreClose_();crmGo_('trusted')">Trusted tutors</button><button type="button" data-t="renewals" data-i="⏰" title="365d Renewal Alerts" onclick="crmQnMoreClose_();crmGo_('renewals')">365-day renewals</button><button type="button" data-t="flagged" data-i="🚩" title="Leads and tutors kept aside" onclick="crmQnMoreClose_();crmGo_('flagged')">Flagged</button></div></section><section class="qg" data-g="d"><button type="button" class="qg-h" data-noguard aria-expanded="false" onclick="crmQnGroup_(this)"><i>⚙️</i><span><b>Director</b><small>Settings, unlock a login, nearby areas</small></span></button><div><button type="button" data-t="settings" id="crmQnSettings" style="display:none;" data-i="⚙️" title="Director Settings: money settings, form links, passwords, activity log" onclick="crmQnMoreClose_();crmGo_('settings')">Director settings</button><button type="button" id="crmQnUnlock" style="display:none;" data-i="🔓" title="Unlock a coordinator's login" onclick="crmQnMoreClose_();crmUnlockLogins_()">Unlock a login</button><button type="button" data-t="areas" id="crmQnAreas" style="display:none;" data-i="📍" title="Nearby areas for tutor matching" onclick="crmQnMoreClose_();crmAreaEdit_()">Nearby areas</button></div></section><section class="qg" data-g="f"><button type="button" class="qg-h" data-noguard aria-expanded="false" onclick="crmQnGroup_(this)"><i>🗂️</i><span><b>Sheet and files</b><small>Gmail docs, duplicates, Export CSV</small></span></button><div><button type="button" id="btnScanDocs" data-i="📧" title="Scan Gmail Docs" onclick="crmQnMoreClose_();scanVerificationDocsNow()">Scan Gmail docs</button><button type="button" id="btnCheckDuplicates" data-i="🔍" title="Check Duplicates" onclick="crmQnMoreClose_();checkCrmDuplicates()">Check duplicates</button><button type="button" id="btnExportCsv" data-i="⬇️" title="Export CSV" onclick="crmQnMoreClose_();exportCsv()">Export CSV</button></div></section><section class="qg" data-g="h"><button type="button" class="qg-h" data-noguard aria-expanded="false" onclick="crmQnGroup_(this)"><i>❓</i><span><b>Rules and help</b><small>Policies, How it works, Website</small></span></button><div><button type="button" data-t="policies" data-i="📜" title="Rules and your answer" onclick="crmQnMoreClose_();crmGoPolicies_()">Policies</button><button type="button" data-t="howto" data-i="❓" title="Simple steps" onclick="crmQnMoreClose_();crmHowTo_()">How it works</button><button type="button" data-i="🌐" title="Back to Website" onclick="crmQnMoreClose_();navigateTo('home')">Website</button></div></section><button type="button" class="qm-out" onclick="crmQnMoreClose_();logoutCrm()">Logout</button>
-            <p class="qm-ver">CRM version: 24 Dec 2026 (7)</p>
+            <p class="qm-ver">CRM version: 25 Dec 2026</p>
           </div>
         </div>
       </nav>
@@ -1074,6 +1079,7 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
       </div>
       <!-- TAB: TUTORS DIRECTORY -->
       <div id="panel-tutors">
+        <div id="clmTutors"></div>
         <div class="card fnd">
           <button type="button" class="tl-open lkb" onclick="crmLinkSheet_('t')"><svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"/></svg>Link</button><button type="button" class="tl-open" onclick="crmTools_('menu')"><svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4.500v5M8 14.500v5"/></svg>Tools</button>
           <button type="button" id="fTrustBtn" class="tl-open" aria-pressed="false" onclick="crmTrustTog_()"><svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.500 2.600 5.400 5.900.8-4.300 4.100 1 5.900-5.200-2.800-5.200 2.800 1-5.900L3.500 9.700l5.900-.8z"/></svg>Trusted</button>
@@ -1082,7 +1088,6 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
           <details id="tdMore" class="crm-more"><summary id="tdMoreSum"><svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filters</summary>
           <input id="fArea" type="hidden">
           <div class="fa-r fv"><button type="button" id="fVerBtn" onclick="crmTog_('fVerified','Verified')">🛡️ Director verified</button></div>
-          <div class="ff"><span>Area</span><div id="fAreaChips" class="fa"></div></div>
           <div class="ff-g"><label class="ff"><span>Gender</span><select id="fGender" class="input" onchange="renderTutors()" aria-label="Filter Tutors by Gender">
               <option value="">Any</option><option>Male</option><option>Female</option>
             </select></label><label class="ff"><span>Class timing</span><select id="fTiming" class="input" onchange="renderTutors()" aria-label="Filter Tutors by Class timing">
@@ -1100,8 +1105,7 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
               <option value="₹400 – ₹500 / class">₹400 – ₹500 / class</option>
               <option value="₹500 – ₹800 / class">₹500 – ₹800 / class</option>
               <option value="₹800 – ₹900+ / class">₹800 – ₹900+ / class</option>
-            </select></label><div class="ff"><span>Registered, paid or sent documents</span><div id="tdRange" class="sg"></div></div></div>
-          <div id="tdRangeInfo" class="fr-i" style="display:none;"></div>
+            </select></label></div>
           <details class="ff-m" id="ffMore"><summary id="ffMoreSum">More filters</summary>
           <div class="ff-g"><label class="ff"><span>₹400 payment</span><select id="fPay" class="input" onchange="renderTutors()" aria-label="Filter Tutors by ₹400 payment">
               <option value="">Any</option><option>Paid</option><option>Part Paid</option><option>Unpaid</option>
@@ -1151,6 +1155,8 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
           </details>
           <div class="ff-act"><button type="button" onclick="resetTutorFilters()">Clear all</button><button type="button" class="go" id="ffGo" onclick="crmFltClose_()">Show tutors</button></div>
           </details>
+          <div id="tdRange" class="sg" role="group" aria-label="Tutors who registered, paid or sent documents in this time"></div>
+          <div id="tdRangeInfo" class="fr-i" style="display:none;"></div>
         </div>
         <div id="fTags" class="ftg" hidden></div>
         <div id="tutorsCountBar" class="crm-count-bar"></div>
@@ -1184,7 +1190,6 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
                     <details id="leadFiltersDr" class="lead-fdr">
           <summary><svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filters <span id="leadFiltersN"></span></summary>
           <input id="leadAreaFilter" type="hidden">
-          <div class="ff"><span>Area</span><div id="lAreaChips" class="fa"></div></div>
           <div class="ff-g"><label class="ff" hidden><span>Status</span><select id="leadStatusFilter" class="input" onchange="renderLeads()" aria-label="Filter Parent Leads by Status">
               <option value="ACTIVE" selected>🟢 Active (not confirmed / not closed)</option>
               <option value="">All Lead Status</option>
@@ -1205,7 +1210,7 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
               <option value="Amar Srivastava">Amar Srivastava</option>
               <option value="Rishikesh Pandey">Rishikesh Pandey</option>
               <option value="Unassigned">Unassigned</option>
-            </select></label><div class="ff"><span>Came in</span><div id="leadRange" class="sg"></div></div></div>
+            </select></label></div>
           <details class="ff-m" id="lfMore"><summary id="lfMoreSum">More filters</summary>
           <div class="ff-g"><label class="ff"><span>Flags</span><select id="leadFlagFilter" class="input" onchange="renderLeads()" aria-label="Filter Parent Leads by Flag">
               <option value="">Any</option>
@@ -1227,6 +1232,7 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
           </details>
           <div class="ff-act"><button type="button" onclick="resetLeadFilters()">Clear all</button><button type="button" class="go" id="lfGo" onclick="crmFltClose_(1)">Show leads</button></div>
           </details>
+          <div id="leadRange" class="sg" role="group" aria-label="Leads that came in this time"></div>
         </div>
         <div id="lTags" class="ftg" hidden></div>
         <div id="crmWaDispatchBanner" style="display:none;background:#f0fdf4;border:2px solid #16a34a;border-radius:14px;padding:12px 14px;margin-bottom:10px;"></div>
@@ -1282,7 +1288,7 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
         </div>
       </div>
       <!-- TAB: 50% COMMISSION REMINDERS -->
-      <div id="panel-today" style="display:none;"><div id="polWorkTop" class="polx"></div><div class="card"><div id="dfTop" class="crm-today"></div><div id="crmTodayBox" class="crm-today"></div></div><div id="polWorkEnd" class="polx"></div><div id="crmTodayMonth"></div></div>
+      <div id="panel-today" style="display:none;"><div id="polWorkTop" class="polx"></div><div class="card"><div id="clmToday"></div><div id="dfTop" class="crm-today"></div><div id="crmTodayBox" class="crm-today"></div></div><div id="polWorkEnd" class="polx"></div><div id="crmTodayMonth"></div></div>
       <div id="panel-commissions" style="display:none;">
         <div id="feSum"></div>
         <div id="tutorPayoutBox"></div>
@@ -2162,9 +2168,13 @@ function leadAddrText_(a) { return String(a || "").replace(/\s*\|?\s*Map: https:
 function waAlt_(phone) {
 const d = cleanWaPhone(phone); if (!d) return phone;
 const t = (crmData.tutors || []).find(x => x.waPhone && !/^none$/i.test(String(x.waPhone)) && cleanWaPhone(x.phone) === d);
-return t ? String(t.waPhone) : phone;
+return t ? String(t.waPhone) : (/^\d{10}$/.test(String(phone)) && abroadOf_(d)) || phone;
 }
-document.addEventListener("click", function (e) { // plain wa.me links on the cards
+function abroadOf_(d) { // 25 Dec 2026: 10 digits of a card link -> the full number, when it belongs to a teacher or parent abroad
+const l = [].concat(crmData.tutors || [], crmData.leads || []).filter(x => cleanWaPhone(x.phone) === d), f = l.find(x => intlPhoneDigits(x.phone)); return f && !l.some(x => !intlPhoneDigits(x.phone)) ? "+" + intlPhoneDigits(f.phone) : "";
+}
+document.addEventListener("click", function (e) { // plain wa.me and call links on the cards
+const c = e.target.closest && e.target.closest('a[href^="tel:"]'), cm = c && c.getAttribute("href").match(/^tel:(?:\+91)?(\d{10})$/); if (cm) { const f = abroadOf_(cm[1]); if (f) c.setAttribute("href", "tel:" + f); return; }
 const a = e.target.closest && e.target.closest('a[href^="https://wa.me/91"]'); if (!a) return;
 const m = a.getAttribute("href").match(/^https:\/\/wa\.me\/91(\d{10})(?=\?|$)/); if (!m) return;
 const n = waAlt_(m[1]); if (n !== m[1]) a.setAttribute("href", (buildWaUrl(n) || a.getAttribute("href").split("?")[0]) + (a.getAttribute("href").split("?")[1] ? "?" + a.getAttribute("href").split("?")[1] : ""));
@@ -3669,6 +3679,35 @@ return r;
 }
 renderStaffPolicies_ = (f => function () { const x = f.apply(this, arguments); try { policyEntApply_(); } catch (e) {} return x; })(renderStaffPolicies_);
 function checkPolicyConsentQuietly_() { loadStaffPolicies(true); }
+/* 25 Dec 2026: ₹400 claim in easy places for coordinators — on the teacher's card and on top of Tutors and Today.
+   It uses the same "claimReg" step as My money. The first one to press gets the name; the Director still confirms when the link names someone else. */
+function clmRows_() { const r = staffPolicyCache; if (!r || r.isDirector || !currentUser || currentUser.role === "director") return []; return (r.myRegs || []).filter(x => x.tutorId && (x.claimable || x.mine || x.canObject || x.objected)); }
+function clmBtn_(x) { return `<button type="button" class="clm-b" onclick="policyClaimReg('${esc(x.paymentId)}')">✋ Claim ₹400</button>`; }
+function clmObj_(x) { return `<button type="button" class="clm-o" onclick="clmObject_('${esc(x.paymentId)}')">It was mine</button>`; }
+async function clmObject_(id) {
+  if (!await uiConfirm_("Tell the Director this ₹400 was yours?\n\nPress only if you got this teacher to pay.\nDirector तय करेंगे, तब तक पैसा रुका रहेगा।")) return;
+  policyAdmin_({ op: "objectReg", paymentId: id }, "✅ Sent to the Director.");
+}
+function clmFirst_(n) { return String(n || "").split(" ")[0]; }
+function clmCardHtml_(t) {
+  const x = clmRows_().filter(y => String(y.tutorId) === String(t.id))[0]; if (!x) return "";
+  if (x.claimable) return `<div class="clm clm-card"><div><b>₹400 paid online</b><small>आपने करवाया? तो दबाइए</small></div>${clmBtn_(x)}</div>`;
+  if (x.canObject) return `<div class="clm clm-card soft"><div><b>₹400 claimed by ${esc(clmFirst_(x.claimedBy))}</b><small>आपने करवाया था?</small></div>${clmObj_(x)}</div>`;
+  if (x.objected) return `<div class="clm clm-done">⏳ ₹400 · Director will decide</div>`;
+  return `<div class="clm clm-done">✅ You claimed this ₹400 · ${x.myShare ? policyRupees_(x.myShare) + " added" : x.waiting ? "24 घंटे में कोई आपत्ति न हो तो जुड़ जाएगा" : "waiting for Director"}${x.bankWait ? "<br><small>🏦 PhonePe / Razorpay का पैसा बैंक में 2–3 दिन में आता है, हिसाब में दर्ज है</small>" : ""}</div>`;
+}
+function clmStripHtml_() {
+  const l = clmRows_().filter(x => x.claimable || x.canObject); if (!l.length) return "";
+  return `<div class="clm clm-top"><h4>✋ ₹400 claim <small>सिर्फ़ अपना कराया हुआ</small></h4>${l.map(x => `<div class="clm-row"><div><b>${esc(x.tutorName || x.tutorId)}</b><small>${esc(policyDmy_(x.date))}${x.claimable ? "" : " · claimed by " + esc(clmFirst_(x.claimedBy))}</small></div>${x.claimable ? clmBtn_(x) : clmObj_(x)}</div>`).join("")}</div>`;
+}
+let clmSig_ = "";
+function clmPaint_() {
+  const h = clmStripHtml_(); ["clmTutors", "clmToday"].forEach(id => { const el = document.getElementById(id); if (el && el.innerHTML !== h) el.innerHTML = h; });
+  const sig = clmRows_().map(x => [x.paymentId, x.claimable, x.mine, x.myShare, x.canObject, x.objected].join(":")).join("|");
+  if (sig !== clmSig_) { clmSig_ = sig; try { renderTutors(); } catch (e) {} try { renderTrustedTutors(); } catch (e) {} }
+}
+crmMyBar_ = (f => function () { const x = f.apply(this, arguments); try { clmPaint_(); } catch (e) {} return x; })(crmMyBar_);
+
 // 12 Dec 2026 (B1): after login, a coordinator who has not answered the open agreement round sees only the rules
 // page until the answer is saved. The Director is never blocked. Nothing else changes.
 function policyGateNeeded_(r) {
@@ -3691,7 +3730,13 @@ function policyGateLogout_() {
 /* 18 Dec 2026: "🚩 Needs attention" is now one tap away from the CRM top bar (red Action button, Director only).
    It opens the same list (with the same Send / Approve / Skip buttons) in a sheet, so the Policy page is not needed. */
 function fbNew_() { const b = document.getElementById("parentFeedbackAlertBanner"), m = b && b.style.display !== "none" && String(b.textContent).match(/\d+/); return m ? +m[0] : 0; }
-function crmWorkLeft_() { const a = (crmData.leads || []).filter(l => !isHiddenRecord(l)); return { nt: a.filter(l => typeof leadNeedsTutor_ === "function" && leadNeedsTutor_(l) && !/suspicious|fraud|blacklist|unresponsive|bypass/i.test(getNormalizedFlag(l))).length, rp: a.filter(l => isPendingTutorReport(l)).length, fb: fbNew_(), fl: a.filter(l => /suspicious|fraud|blacklist|unresponsive|bypass/i.test(getNormalizedFlag(l)) && !leadIsConfirmed(l)).length }; }
+/* 25 Dec 2026: remembered on this phone or laptop only, nothing is written in the sheet */
+function flKey_() { return "alennFlagSeen:" + ((typeof currentUser !== "undefined" && currentUser && currentUser.name) || "x"); }
+function flSig_(r) { return getNormalizedFlag(r) + "|" + String(r.flaggedAt || "").slice(0, 16); }
+function flSeenMap_() { try { return JSON.parse(localStorage.getItem(flKey_()) || "{}") || {}; } catch (e) { return {}; } }
+function flNew_(r, m) { if (!hasActiveFlag(r) || (m || flSeenMap_())[String(r.id)] === flSig_(r)) return false; if (String(r.flaggedBy || "").trim() !== String((currentUser && currentUser.name) || "-")) return true; const s = flSeenMap_(); s[String(r.id)] = flSig_(r); try { localStorage.setItem(flKey_(), JSON.stringify(s)); } catch (e) {} return false; }
+function flSeen_() { const m = {}; [].concat(crmData.tutors || [], crmData.leads || [], crmData.flaggedLeadsOthers || []).forEach(r => { if (hasActiveFlag(r)) m[String(r.id)] = flSig_(r); }); try { localStorage.setItem(flKey_(), JSON.stringify(m)); } catch (e) {} setTimeout(() => { try { refreshCrmUI(); } catch (e) {} }, 0); }
+function crmWorkLeft_() { const a = (crmData.leads || []).filter(l => !isHiddenRecord(l)); return { nt: a.filter(l => typeof leadNeedsTutor_ === "function" && leadNeedsTutor_(l) && !/suspicious|fraud|blacklist|unresponsive|bypass/i.test(getNormalizedFlag(l))).length, rp: a.filter(l => isPendingTutorReport(l)).length, fb: fbNew_(), fl: (m => a.filter(l => /suspicious|fraud|blacklist|unresponsive|bypass/i.test(getNormalizedFlag(l)) && !leadIsConfirmed(l) && l.status !== "Closed / Cancelled" && flNew_(l, m)).length)(flSeenMap_()) }; }
 function crmNeedsSync_() {
   const b = document.getElementById("crmQnNeeds"), n = document.getElementById("crmQnNeedsN");
   const isDir = !!(staffPolicyCache && staffPolicyCache.isDirector);
@@ -3721,7 +3766,7 @@ function crmNeedsDraw_(now) {
   try { if (window.crmNeedsBusy_) crmNeedsBusy_(); } catch (e) {}
 }
 function crmNeedsHtml_() {
-  const W = crmWorkLeft_(), rw = (n, i, t, d, f) => n ? `<button type="button" class="ndx" onclick="document.getElementById('crmNeedsSheet').style.display='none';${f}"><i>${i}</i><span><b>${t}</b><small>${d}</small></span><em>${n}</em></button>` : "", top = rw(W.nt, "🔁", "New tutor needed", "The demo failed. Give these leads a new tutor.", "crmTodayLeads_('NEEDTUTOR')") + rw(W.rp, "📋", "Tutor reports to check", "A tutor sent an update. Ask the parent once.", "crmReports_()") + rw(W.fb, "🏡", "Parent feedback", "Parents wrote something in the portal.", "filterParentFeedbackLeads()") + rw(W.fl, "🚩", "Flagged parents", "Kept aside. Look at them now and then.", "crmGo_('flagged')");
+  const W = crmWorkLeft_(), rw = (n, i, t, d, f) => n ? `<button type="button" class="ndx" onclick="document.getElementById('crmNeedsSheet').style.display='none';${f}"><i>${i}</i><span><b>${t}</b><small>${d}</small></span><em>${n}</em></button>` : "", top = rw(W.nt, "🔁", "New tutor needed", "The demo failed. Give these leads a new tutor.", "crmTodayLeads_('NEEDTUTOR')") + rw(W.rp, "📋", "Tutor reports to check", "A tutor sent an update. Ask the parent once.", "crmReports_()") + rw(W.fb, "🏡", "Parent feedback", "Parents wrote something in the portal.", "filterParentFeedbackLeads()") + rw(W.fl, "🚩", "Flagged parents", "Newly flagged. Open once, then this line goes away.", "crmGo_('flagged')");
   const html = String(window.__polFlagsHtml || "");
   if (top && html) return top + html.replace(/^<details/, "<details open");
   if (!html) return '<div style="padding:16px;text-align:center;color:var(--muted);">⏳ Loading…</div>';
@@ -3796,7 +3841,7 @@ const led = r.myLedger || { earned: 0, paid: 0, pending: 0, lines: [] };
 const ledgerList = lines => (lines || []).length ? `<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:12px;margin-top:6px;"><thead><tr style="text-align:left;background:#f8fafc;"><th style="padding:5px;">When</th><th style="padding:5px;">What</th><th style="padding:5px;">For</th><th style="padding:5px;text-align:right;">Amount</th></tr></thead><tbody>${lines.map(x => `<tr><td style="padding:5px;white-space:nowrap;">${esc(x.when)}</td><td style="padding:5px;">${esc(x.type)}${x.note ? `<div style="font-size:11px;color:var(--muted);">${esc(x.note)}</div>` : ""}</td><td style="padding:5px;">${esc(x.related || "")}</td><td style="padding:5px;text-align:right;color:${x.status === "Paid" ? "#1d4ed8" : x.amount < 0 ? "#b91c1c" : "#15803d"};font-weight:700;">${x.status === "Paid" ? "Paid " : ""}${policyRupees_(x.amount)}</td></tr>`).join("")}</tbody></table></div>` : `<p style="font-size:12.5px;color:var(--muted);">No entries yet.</p>`;
 const monthLabel = (() => { try { const [y, m] = String(r.month).split("-"); return new Date(+y, +m - 1, 1).toLocaleString("en-IN", { month: "long", year: "numeric" }); } catch (e) { return r.month; } })();
 const myRegs = r.myRegs || [];
-const myRegHtml = (!r.isDirector && myRegs.length) ? `<details style="margin-top:6px;" open><summary style="font-size:13px;font-weight:700;cursor:pointer;">🧾 My ₹400 registrations (${myRegs.length})</summary><div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px;"><thead><tr style="text-align:left;"><th style="padding:5px;">Tutor</th><th style="padding:5px;">Date</th><th style="padding:5px;">Type</th><th style="padding:5px;">Status</th><th style="padding:5px;text-align:right;">My share</th></tr></thead><tbody>${myRegs.map(x => `<tr><td style="padding:5px;">${esc(x.tutorName || "-")}</td><td style="padding:5px;">${esc(x.date)}</td><td style="padding:5px;">${x.renewal ? "Renewal" : "Registration"}${x.kind === "Manual" ? " (cash/UPI)" : ""}</td><td style="padding:5px;font-size:11.5px;">${esc(x.state || "")}</td><td style="padding:5px;text-align:right;">${x.claimable ? `<button type="button" class="btn btn-outline btn-sm" onclick="policyClaimReg('${esc(x.paymentId)}')">I completed this</button>` : policyRupees_(x.myShare)}</td></tr>${x.calc ? `<tr><td colspan="5" style="padding:0 5px 6px;font-size:11px;color:#475569;">🧮 ${esc(x.calc)}</td></tr>` : ""}`).join("")}</tbody></table></div><p style="font-size:11.5px;color:var(--muted);">Your share counts when the tutor's form names you, or the Director confirms it. "I completed this" can be pressed only once; if it does not match the tutor's form, the Director decides.</p></details>` : "";
+const myRegHtml = (!r.isDirector && myRegs.length) ? `<details style="margin-top:6px;" open><summary style="font-size:13px;font-weight:700;cursor:pointer;">🧾 My ₹400 registrations (${myRegs.length})</summary><div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px;"><thead><tr style="text-align:left;"><th style="padding:5px;">Tutor</th><th style="padding:5px;">Date</th><th style="padding:5px;">Type</th><th style="padding:5px;">Status</th><th style="padding:5px;text-align:right;">My share</th></tr></thead><tbody>${myRegs.map(x => `<tr><td style="padding:5px;">${esc(x.tutorName || "-")}</td><td style="padding:5px;">${esc(x.date)}</td><td style="padding:5px;">${x.renewal ? "Renewal" : "Registration"}${x.kind === "Manual" ? " (cash/UPI)" : ""}</td><td style="padding:5px;font-size:11.5px;">${esc(x.state || "")}</td><td style="padding:5px;text-align:right;">${x.claimable ? `<button type="button" class="btn btn-outline btn-sm" onclick="policyClaimReg('${esc(x.paymentId)}')">✋ Claim ₹400</button>` : x.canObject ? clmObj_(x) : policyRupees_(x.myShare)}</td></tr>${x.calc ? `<tr><td colspan="5" style="padding:0 5px 6px;font-size:11px;color:#475569;">🧮 ${esc(x.calc)}</td></tr>` : ""}`).join("")}</tbody></table></div><p style="font-size:11.5px;color:var(--muted);">Your share counts when the tutor's form names you, or the Director confirms it. "Claim ₹400" can be pressed only once; after 24 hours it counts by itself unless another coordinator presses "It was mine"; then the Director decides.</p></details>` : "";
 const staffOpts = sel => [""].concat(teamA_(), sel && teamA_().indexOf(sel) === -1 ? [sel] : []).map(n => `<option value="${esc(n)}"${n === sel ? " selected" : ""}>${n ? esc(n) : "Not set"}</option>`).join("");
 let perfHtml = "";
 let staffTopHtml = "";
@@ -4364,7 +4409,7 @@ if (note === null) return;
 policyAdmin_({ op: "resolveFlag", key: key, title: title || "", note: note }, "✅ Marked resolved.");
 }
 async function policyClaimReg(paymentId) {
-if (!await uiConfirm_("Mark this registration as completed by you?\n\nYou can do this only once. Only the Director can change it later.")) return;
+if (!await uiConfirm_("Claim this ₹400 registration?\n\nPress only if you got this teacher to pay.\nआपने फीस जमा करवाई हो, तभी दबाइए।\n\nYou can do this only once. Only the Director can change it later.")) return;
 policyAdmin_({ op: "claimReg", paymentId: paymentId }, "✅ Saved.");
 }
 function policySetRegBy(paymentId, who) {
@@ -5110,12 +5155,28 @@ function sumParents_() { // counts of parents only; the tutors have their own su
 }
 function sumGo_(v) { crmToolsShow_(""); try { const st = Object.assign({}, history.state || {}); delete st.crmTools; history.replaceState(st, "", location.href); } catch (e) {} stepGo_("ls", v); window.scrollTo(0, 0); }
 /* the form link: copy it, or open WhatsApp with a short message ready */
+/* 25 Dec 2026: ₹400 fee link. The teacher pays from it and this staff member's name is put on the payment by itself. */
+function feeCode_() { const me = (currentUser || {}).name || ""; return Object.keys(LEAD_REF_CODES).find(x => LEAD_REF_CODES[x] === me) || ""; }
+function feeUrl_(code) { return "https://mytuitiontutor.com/?feeby=" + code + "#pay-reg"; }
+function feeMsg_(code, me, name) { return "Namaste " + (name ? name + " ji " : "") + "🙏\nAlenn Tuition Bureau — ₹400 tutor registration. Please pay here with your registered mobile number:\n" + feeUrl_(code) + "\n— " + me + ", Alenn Tuition Bureau"; }
+function feeSend_(id) {
+  const t = (crmData.tutors || []).find(x => String(x.id) === String(id)); if (!t) return;
+  const code = feeCode_(); if (!code) { toast("⚠ Your link is not ready yet. Tap Sync and try again."); return; }
+  openWaChat(t.phone, feeMsg_(code, currentUser.name, t.name || ""));
+}
+function feeLinkAdd_(sh, code, me) {
+  const url = feeUrl_(code), box = document.createElement("div"); box.className = "fee-box";
+  box.innerHTML = `<h4>💳 ₹400 fee link</h4><p>टीचर इस लिंक से पैसा भरे, तो आपका नाम अपने आप लगेगा।</p><p class="lkx-u">${esc(url)}</p><a class="stp-wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(feeMsg_(code, me, ""))}">Send on WhatsApp</a><button type="button" class="lkx-c">Copy link</button>`;
+  box.querySelector(".lkx-c").onclick = function () { policyCopyLink_(this, url); };
+  sh.querySelector(".lkx-u").parentElement.appendChild(box);
+}
 function crmLinkSheet_(k) {
   const me = (currentUser || {}).name || "", code = Object.keys(LEAD_REF_CODES).find(x => LEAD_REF_CODES[x] === me); if (!code) { toast("⚠ Your link is not ready yet. Tap Sync and try again."); return; }
   const url = "https://mytuitiontutor.com/?ref=" + code + (k === "t" ? "#tutor-registration" : "#book-free-demo");
   const msg = (k === "t" ? "Namaste 🙏\nPlease fill this short form to register as a home tutor with Alenn Tuition Bureau:\n" : "Namaste 🙏\nPlease fill this short form for the free demo class. We will then call you with suitable tutors:\n") + url + "\n— " + me + ", Alenn Tuition Bureau";
   const sh = crmSheet_(k === "t" ? "Tutor form link" : "Parent form link", `<p class="lkx-u">${esc(url)}</p><a class="stp-wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(msg)}">Send on WhatsApp</a><button type="button" class="lkx-c">Copy link</button><p class="ff-note">A form filled from this link comes in your name.</p>`);
   sh.querySelector(".lkx-c").onclick = function () { policyCopyLink_(this, url); };
+  if (k === "t") feeLinkAdd_(sh, code, me);
 }
 let crmToolsNow_ = "", crmToolsY_ = 0;
 function crmToolsShow_(v) {
@@ -5559,7 +5620,7 @@ function crmMyBar_() {
     cards = `<div class="crm-mc"><span>Money</span><b>Loading…</b></div>`;
     if (!window.__crmMoneyAsked && typeof loadStaffPolicies === "function") { window.__crmMoneyAsked = true; try { loadStaffPolicies(true); } catch (e) {} }
   }
-  box.innerHTML = `<div class="crm-links"><details class="crm-ent" id="crmEntMenu"><summary class="crm-lk ent">➕ Entry</summary><div class="crm-ent-menu">${isDir ? `<button type="button" onclick="document.getElementById('crmEntMenu').open=false;crmExpense_()">💸 Bureau expense<small>recharge, website…</small></button>` : ""}<button type="button" onclick="crmEntry_('reg')">🧾 Tutor ₹400 registration<small>cash / UPI</small></button><button type="button" onclick="crmEntry_('${isDir ? "cash" : "fee"}')">💵 Parent tuition fee<small>cash / UPI / bank</small></button></div></details>${code ? `<button type="button" class="crm-lk parent" onclick="policyCopyLink_(this,'https://mytuitiontutor.com/?ref=${code}#book-free-demo')">📋 Parent link</button><button type="button" class="crm-lk tutor" onclick="policyCopyLink_(this,'https://mytuitiontutor.com/?ref=${code}#tutor-registration')">📋 Tutor link</button>` : ""}</div>
+  box.innerHTML = `<div class="crm-links"><details class="crm-ent" id="crmEntMenu"><summary class="crm-lk ent">➕ Entry</summary><div class="crm-ent-menu">${isDir ? `<button type="button" onclick="document.getElementById('crmEntMenu').open=false;crmExpense_()">💸 Bureau expense<small>recharge, website…</small></button>` : ""}<button type="button" onclick="crmEntry_('reg')">🧾 Tutor ₹400 registration<small>cash / UPI</small></button><button type="button" onclick="crmEntry_('${isDir ? "cash" : "fee"}')">💵 Parent tuition fee<small>cash / UPI / bank</small></button></div></details>${code ? `<button type="button" class="crm-lk parent" onclick="policyCopyLink_(this,'https://mytuitiontutor.com/?ref=${code}#book-free-demo')">📋 Parent link</button><button type="button" class="crm-lk tutor" onclick="policyCopyLink_(this,'https://mytuitiontutor.com/?ref=${code}#tutor-registration')">📋 Tutor link</button><button type="button" class="crm-lk fee" onclick="policyCopyLink_(this,'https://mytuitiontutor.com/?feeby=${code}#pay-reg')">💳 Fee link</button>` : ""}</div>
 <div class="crm-money">
 ${lines ? `<div class="mny">${lines}</div>` : ""}${cards}
 ${more ? `<details class="mny-more"${window.__mnyMore ? " open" : ""} ontoggle="window.__mnyMore=this.open"><summary>More</summary><div>${more}</div></details>` : ""}</div>`;
@@ -5624,6 +5685,7 @@ function leadQuickChips_(pool, parked, statusF) {
 })();
 function switchCrmTab(tab) {
 if (tab === "settings" && currentUser?.role !== "director") tab = "tutors";
+if (tab === "flagged") flSeen_();
 if (!window.__crmPopping) try { if (window.__crmTab && !crmToolsNow_) (window.__crmY = window.__crmY || {})[window.__crmTab] = window.scrollY; if (crmToolsNow_) { const same = tab === window.__crmTab; crmToolsShow_(""); if (same) history.pushState({ crmTab: tab }, "", location.href); } if (crmCardOpen_ && tab !== window.__crmTab) { crmCardOpen_ = ""; crmCardMark_(); } } catch (e) {}
 // 14 Dec 2026: phone Back goes to the previous CRM page first (not straight out to the website). Each page you open adds one history step, on the same address.
 if (!window.__crmPopping && tab !== window.__crmTab) { STEP_.ls.on = STEP_.td.on = ""; STEP_.ls.base = "ACTIVE"; STEP_.td.base = tdTab; }
@@ -5637,6 +5699,7 @@ if (panel) panel.style.display = (t === tab) ? "block" : "none";
 if (tab === "leads" && leadBoardWho_ && !window.__crmPopping) { leadBoardWho_ = ""; try { if (history.state && history.state.lbWho) history.replaceState(Object.assign({}, history.state, { lbWho: "" }), "", location.href); } catch (e) {} renderLeads(); }
 try { if (tab !== document.getElementById("crmDashboard")?.getAttribute("data-tab")) crmFindClose_(); } catch (e) {}
 if (tab === "policies") loadStaffPolicies("tab");
+if ((tab === "tutors" || tab === "today") && currentUser && currentUser.role !== "director" && staffPolicyCache) { try { clmPaint_(); loadStaffPolicies("tab"); } catch (e) {} }
 if (tab === "today") { try { crmTodayRender_(); if (typeof loadStaffPolicies === "function") loadStaffPolicies((typeof staffPolicyCache !== "undefined" && staffPolicyCache) ? "tab" : true); } catch (e) {} }
 if (tab === "settings") { if (!window.__crmPopping) setShow_(""); policySetLoad_(); }
 try { document.getElementById("crmDashboard")?.classList.toggle("on-policies", tab === "policies"); document.getElementById("crmDashboard")?.setAttribute("data-tab", tab); } catch (e) {}
@@ -5687,8 +5750,8 @@ const cm = getCommissionMeta(l);
 return cm && (cm.state === "DueSoon" || cm.state === "Overdue" || cm.state === "PartiallyCollected");
 });
 const pendingReportLeads = myLeads.filter(l => isPendingTutorReport(l) && l.status !== "Closed / Cancelled"); // 18 Dec 2026: a closed lead is not an alert
-const flaggedTutorsCount = activeTutors.filter(t => hasActiveFlag(t)).length;
-const flaggedLeadsCount = myLeads.filter(l => hasActiveFlag(l)).length + (isDir ? 0 : (crmData.flaggedLeadsOthers || []).length);
+const flM_ = flSeenMap_(), flaggedTutorsCount = activeTutors.filter(t => flNew_(t, flM_)).length;
+const flaggedLeadsCount = myLeads.filter(l => flNew_(l, flM_)).length + (isDir ? 0 : (crmData.flaggedLeadsOthers || []).filter(l => flNew_(l, flM_)).length);
 const totalFlagged = flaggedTutorsCount + flaggedLeadsCount;
 document.getElementById("kpiTutors").textContent = activeTutors.length;
 document.getElementById("kpiTrusted").textContent = trustedCount;
@@ -5775,6 +5838,7 @@ function crmFilterSync_() {
 const FLT_SKIP_ = { fArea: 1 }, CRM_AREA_MEMO_ = {};
 function crmAreasOf_(t) { const a = String((t && t.area) || ""); if (CRM_AREA_MEMO_.src !== crmData.areaGroups) { Object.keys(CRM_AREA_MEMO_).forEach(k => delete CRM_AREA_MEMO_[k]); CRM_AREA_MEMO_.src = crmData.areaGroups; } if (!CRM_AREA_MEMO_["$" + a]) CRM_AREA_MEMO_["$" + a] = window.crmAreaApi_ ? crmAreaApi_.locs(a) : []; return CRM_AREA_MEMO_["$" + a]; }
 function crmAreaHit_(t, v) { const l = crmAreasOf_(t); return String(v).split(",").some(k => k === "other" ? !l.length : l.indexOf(k) !== -1); }
+function crmAreaQ_(t, q) { if (!window.crmAreaApi_) return false; const ks = String(q).split(/[,+]/).map(x => x.trim()).filter(Boolean).map(crmAreaApi_.one); return ks.length > 0 && ks.every(Boolean) && crmAreasOf_(t).some(k => ks.indexOf(k) !== -1); }
 function crmAreaName_(k) { return k === "other" ? "Other areas" : window.crmAreaApi_ ? crmAreaApi_.name(k) : k; }
 function areaTags_(v, w) { // a whole zone is one tag
   let l = String(v || "").split(",").filter(Boolean); const out = []; if (!l.length) return out; const has = {}; FA_[w || "t"][3]().forEach(t => { if (!isHiddenRecord(t)) crmAreasOf_(t).forEach(k => { has[k] = 1; }); });
@@ -5784,7 +5848,6 @@ function areaTags_(v, w) { // a whole zone is one tag
 function fltTags_() {
   const out = [], $v = id => document.getElementById(id);
   areaTags_(($v("fArea") || {}).value).forEach(x => out.push(x));
-  if (tdRange !== "all") out.push(["range", TIME_RANGE_LABEL[tdRange]]);
   CRM_TMORE_IDS_.forEach(id => { const el = $v(id); if (!el || !el.value || FLT_SKIP_[id] || (id === "fTrusted" && el.value === "Trusted")) return; const o = el.options[el.selectedIndex]; out.push([id, (id === "fPay" || id === "fDoc" || id === "fStatus" || id === "fValidity" ? el.closest(".ff").querySelector("span").textContent.replace("₹400 payment", "Payment") + ": " : "") + String(o ? o.textContent : el.value).replace(/^[^A-Za-z0-9₹]+/, "").trim()]); });
   const h = $v("fShowHidden"); if (h && h.checked) out.push(["hidden", "Hidden shown"]);
   return out;
@@ -5814,7 +5877,6 @@ const LD_SEEN_ = ["", "ACTIVE", "CONFIRMED", "Closed / Cancelled", "New Lead", "
 function ldTags_() {
   const out = [], v = id => document.getElementById(id), txt = el => String((el.options[el.selectedIndex] || {}).textContent || el.value).replace(/^[^A-Za-z0-9]+/, "").trim();
   areaTags_((v("leadAreaFilter") || {}).value, "l").forEach(x => out.push(x));
-  if (leadRange !== "all") out.push(["range", TIME_RANGE_LABEL[leadRange]]);
   const st = v("leadStatusFilter"); if (st && LD_SEEN_.indexOf(st.value) === -1) out.push(["leadStatusFilter", txt(st)]);
   ["leadStaffFilter", "leadFlagFilter", "leadMarketFilter"].forEach(id => { const el = v(id); if (el && el.value) out.push([id, txt(el)]); });
   [["leadPendingReportsOnly", "Tutor reports to check"], ["leadParentFeedbackOnly", "Parent feedback"], ["leadShowHidden", "Hidden shown"]].forEach(x => { const el = v(x[0]); if (el && el.checked) out.push(x); });
@@ -6014,6 +6076,8 @@ return `
         ${t.notes ? `<div style="font-size:12px;color:#475569;margin-top:3px;">📝 ${esc(t.notes)}</div>` : ""}
         ${partPaid && tutorRegDue(t) > 0 ? `<button type="button" class="btn btn-sm" style="width:100%;margin-top:6px;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;" onclick="sendRegDueReminder('${esc(t.id)}')">💬 ₹${tutorRegDue(t)} due — WhatsApp Reminder</button>` : ""}
       </div>
+      ${clmCardHtml_(t)}
+      ${!paid && !partPaid && !terminated ? `<button type="button" class="fee-b" onclick="feeSend_('${esc(t.id)}')">💬 Send ₹400 fee link</button>` : ""}
       <div class="grid-4">
         <a class="btn btn-outline btn-sm" href="${safePhone ? telHref(t.phone, safePhone) : 'javascript:toast(\"No phone number\")'}" style="width:100%">📞 Call</a>
         <button type="button" class="btn btn-outline btn-sm" onclick="openWaChat('${esc(t.phone)}')" style="width:100%;color:var(--green)">💬 WhatsApp</button>
@@ -6122,7 +6186,7 @@ const pendingApproval = isPendingApprovalTutor(t);
 const trusted = isTrustedRecord(t);
 const terminated = isTerminatedTutor(t);
 const hay = `${t.id} ${t.name} ${t.subjects} ${t.classes} ${t.area} ${t.phone} ${t.email} ${t.qualification} ${t.slots} ${t.feesRange || ""} ${t.preferredTiming || ""} ${t.notes} ${t.flag} ${t.flagReason} ${verified ? "verified" : "unverified"} ${pendingApproval ? "pending approval" : ""} ${trusted ? "trusted" : ""} ${terminated ? "terminated rejected" : ""}`.toLowerCase();
-if (q && !hay.includes(q)) return false;
+if (q && !hay.includes(q) && !crmAreaQ_(t, q)) return false;
 if (area && !crmAreaHit_(t, area)) return false;
 if (tMarketF) {
 const tForeign = !!intlPhoneDigits(t.phone);
@@ -6386,7 +6450,7 @@ function leadFiltersCount_() {
   try {
     const v = id => { const e = document.getElementById(id); return e ? (e.type === "checkbox" ? e.checked : String(e.value || "").trim()) : ""; };
     let n = 0;
-    if (v("leadAreaFilter")) n++; if (leadRange !== "all") n++;
+    
     // the Active / Confirmed / Closed / All tabs already show the status choice, so it is not counted here
     ["leadFlagFilter", "leadMarketFilter", "leadStaffFilter"].forEach(id => { if (v(id)) n++; });
     ["leadPendingReportsOnly", "leadParentFeedbackOnly", "leadShowHidden"].forEach(id => { if (v(id)) n++; });
@@ -6439,7 +6503,7 @@ const histHay = getVisibleHistoryForLead(l, isDir)
 .map(h => `${h.tutorName || ""} ${h.coordinator || ""} ${h.demoStatus || ""} ${h.note || ""}`)
 .join(" ");
 const hay = `${l.id} ${l.name} ${l.classExam} ${l.specificClass || ""} ${l.board} ${l.subjects} ${l.area} ${l.phone} ${l.mode} ${l.budget || ""} ${l.assignedTutor} ${l.assignedTutorPhone || ""} ${l.assignedStaff} ${l.tutorDemoReport || ""} ${l.tutorTuitionStatus || ""} ${l.tutorFeeStatus || ""} ${l.tutorReportNote || ""} ${histHay} ${l.notes} ${l.flag} ${l.flagReason}`.toLowerCase();
-return !q || hay.includes(q);
+return !q || hay.includes(q) || crmAreaQ_(l, q);
 });
 window.__leadIds = {}; list.forEach(l => { window.__leadIds[String(l.id)] = 1; }); setTimeout(crmFindSync_, 0);
 const bar = document.getElementById("leadsCountBar");
@@ -6459,7 +6523,7 @@ const prio = l => /high priority/i.test(getNormalizedFlag(l)) ? 0 : typeof leadN
 const sorted = list.slice().sort((x, y) => prio(x) - prio(y));
 if (statusF === "Demo Scheduled") { el.innerHTML = leadDemoView_(sorted, isDir && !sf); return; }
 leadDemoWho_ = "";
-el.innerHTML = sorted.map(leadCardHtml).join("");
+el.innerHTML = sorted.map(leadCardHtml).join(""); try { laStrip_(); } catch (e) {}
 }
 // 23 Dec 2026: "Demo scheduled" is in working order (today, result due, upcoming, no date). The Director also sees the count of each person; a tap shows only that person's demos.
 let leadDemoWho_ = "";
@@ -6818,13 +6882,100 @@ function teIssue_(t) { // "" = clear, else the reason in a few words
   if (p.sr && !/phy|chem|math|bio|pcm|pcb|computer|account|business|commerce|econom|histor|politic|geograph|psycholog|sociolog|english|hindi|sanskrit|statistic/i.test(s)) return "Subject not clear for Class 11–12";
   return "";
 }
-function teList_() { return (crmData.tutors || []).filter(t => !isHiddenRecord(t) && !isTerminatedTutor(t)).map(t => ({ t, w: teIssue_(t) })).filter(x => x.w).sort((a, b) => (/asked/.test(b.w) ? 1 : 0) - (/asked/.test(a.w) ? 1 : 0) || (isPaidTutor(b.t) ? 1 : 0) - (isPaidTutor(a.t) ? 1 : 0)); }
-function teLine_() { const p = document.getElementById("tutorsCountBar"); if (!p) return; let b = document.getElementById("teLine"); const n = teList_().length; if (!n) { if (b) b.remove(); return; } if (!b) { b = document.createElement("button"); b.type = "button"; b.id = "teLine"; b.onclick = () => crmTeachList_(); p.before(b); } const h = `<span><b>${n}</b> ${n === 1 ? "teacher" : "teachers"}: class or subject not clear</span><u>Fix</u>`; if (b.innerHTML !== h) b.innerHTML = h; }
+function laList_() { const dir = currentUser && currentUser.role === "director"; return !currentUser ? [] : (crmData.leads || []).filter(l => !isHiddenRecord(l) && (dir || l.assignedStaff === currentUser.name)).map(l => ({ l, a: taIssue_(l, true) })).filter(x => x.a); }
+function laStrip_() { const p = document.getElementById("leadsCountBar"); if (!p) return; let b = document.getElementById("laStrip"); const n = laList_().length; if (!n) { if (b) b.remove(); return; } if (!b) { b = document.createElement("button"); b.type = "button"; b.id = "laStrip"; b.onclick = () => laFix_(); p.before(b); } const h = `<span><b>${n}</b> ${n === 1 ? "parent" : "parents"}: area not clear or not in the list</span><u>Fix</u>`; if (b.innerHTML !== h) b.innerHTML = h; }
+function laFix_() {
+  const a = laList_(); if (!a.length) { laStrip_(); return; }
+  const sh = crmSheet_("Area to fix (" + a.length + ")", `<p class="ff-note" style="margin-top:0">Tap a parent and choose the area. A new place can be added to Nearby areas there.</p>` + a.slice(0, 60).map(x => `<button type="button" class="te-r" data-id="${esc(String(x.l.id))}"><b>${esc(x.l.parentName || x.l.name || "Parent")}<em>${esc(x.a)}</em></b><small>📍 ${esc(x.l.area || "No area")}</small></button>`).join(""));
+  sh.onchange = null; sh.onclick = e => { const b = e.target.closest(".te-r"); if (b) crmArea_(b.dataset.id, true, true); };
+}
+function teList_() { return (crmData.tutors || []).filter(t => !isHiddenRecord(t) && !isTerminatedTutor(t)).map(t => ({ t, w: teIssue_(t), a: taIssue_(t) })).filter(x => x.w || x.a).sort((a, b) => (/asked/.test(b.w) ? 1 : 0) - (/asked/.test(a.w) ? 1 : 0) || (isPaidTutor(b.t) ? 1 : 0) - (isPaidTutor(a.t) ? 1 : 0)); }
+function teLine_() { const p = document.getElementById("tutorsCountBar"); if (!p) return; let b = document.getElementById("teLine"); const n = teList_().length; if (!n) { if (b) b.remove(); return; } if (!b) { b = document.createElement("button"); b.type = "button"; b.id = "teLine"; b.onclick = () => crmTeachList_(); p.before(b); } const h = `<span><b>${n}</b> ${n === 1 ? "teacher" : "teachers"}: class, subject or area not clear</span><u>Fix</u>`; if (b.innerHTML !== h) b.innerHTML = h; }
 function crmTeachList_() {
-  const a = teList_(), E = x => esc(String(x || "")); if (!a.length) { const s = document.getElementById("crmPickSheet"); if (s) { s.remove(); document.documentElement.classList.remove("crm-lock"); } toast("✅ Class and subjects of all teachers are clear"); return; }
-  const row = x => `<button type="button" class="te-r" data-id="${E(x.t.id)}"><b>${E(x.t.name || "Teacher")}<em>${E(x.w)}</em></b><small>${E(x.t.classes || "No class")} · ${E(x.t.subjects || "No subject")}</small></button>`;
-  const sh = crmSheet_("Class or subject not clear (" + a.length + ")", `<p class="ff-note" style="margin-top:0">Tap a teacher, ask on call if needed, and tick what they really teach.</p>` + a.slice(0, 60).map(row).join("") + (a.length > 60 ? `<p class="ff-note">The next ones come as you fix these.</p>` : ""));
-  sh.onchange = null; sh.onclick = e => { const b = e.target.closest(".te-r"); if (b) crmTeach_(b.dataset.id, true); };
+  const a = teList_(), E = x => esc(String(x || "")); if (!a.length) { const s = document.getElementById("crmPickSheet"); if (s) { s.remove(); document.documentElement.classList.remove("crm-lock"); } toast("✅ Class, subjects and area of all teachers are clear"); return; }
+  const row = x => `<button type="button" class="te-r" data-id="${E(x.t.id)}"><b>${E(x.t.name || "Teacher")}<em>${E([x.w, x.a].filter(Boolean).join(" · "))}</em></b><small>${x.w ? E(x.t.classes || "No class") + " · " + E(x.t.subjects || "No subject") : ""}${x.w && x.a ? "<br>" : ""}${x.a ? "📍 " + E(x.t.area || "No area") : ""}</small></button>`;
+  const sh = crmSheet_("Not clear (" + a.length + ")", `<p class="ff-note" style="margin-top:0">Tap a teacher, ask on call if needed, and set the class, subject or area.</p>` + a.slice(0, 60).map(row).join("") + (a.length > 60 ? `<p class="ff-note">The next ones come as you fix these.</p>` : ""));
+  sh.onchange = null; sh.onclick = e => { const b = e.target.closest(".te-r"); if (!b) return; const x = a.find(q => String(q.t.id) === b.dataset.id); if (x && !x.w) crmArea_(b.dataset.id, true); else crmTeach_(b.dataset.id, true); };
+}
+/* 25 Dec 2026: a teacher's area that is not in "Nearby areas" (same yellow line and Fix list as class and subject).
+   Teachers of online classes and outside Varanasi do not need an area here. */
+const TA_DROP_ = /^(around|about|near|nearby|within|upto|up|to|from|in|at|and|or|the|of|km|kms|kilometer|kilometre|radius|all|any|anywhere|whole|every|entire|full|complete|pura|poora|sabhi|place|places|area|areas|city|side|local|location|only|varanasi|banaras|benaras|banaras|kashi|uttar|pradesh|india|\d+)$/;
+const TA_PLAIN_ = /^(nagar|colony|road|gate|ghat|ganj|bazar|bazaar|market|chowk|chauraha|school|college|inter|hospital|station|bypass|mandir|temple|gali|lane|street|park|vihar|puram|village|gaon|tola|crossing|phase|sector|home|house|online|offline|both|yes|no|none|test)$/;
+function taWords_(a) { return String(a || "").toLowerCase().replace(/[^a-z0-9ऀ-ॿ]+/g, " ").trim().split(" ").filter(w => w && !TA_DROP_.test(w)); }
+function taOut_(t) { const a = String(t.area || ""), s = String(t.slots || ""); return /online|\bnri\b|global|outside varanasi|\(india\)|,\s*india\b/i.test(a) || (/online/i.test(s) && !/home|offline|both|hybrid/i.test(s)) || !!intlPhoneDigits(t.phone); }
+function taAll_() { return outreachAll_(crmAreaApi_.lines()); }
+function taAsk_(t, lead) { // which place is it? The same question as on the website forms
+  if (!window.crmAreaApi_) return null;
+  if (lead) return !leadIsActive_(t) || t.assignedTutorId || t.assignedTutor || /online/i.test(t.mode || "") && !/home|hybrid/i.test(t.mode || "") || intlPhoneDigits(t.phone) ? null : outreachAsk_(t.area, t.address, taAll_(), true);
+  return taOut_(t) ? null : outreachAsk_(t.area, (t.slots || "") + ", " + (t.address || ""), taAll_());
+}
+function taIssue_(t, lead) { // "" = the area is known, else the reason in a few words
+  const c = !lead && window.crmAreaApi_ && !taOut_(t) && taCheck_(t); if (c) return "Check: " + c.name;
+  const q = taAsk_(t, lead); return !q ? "" : q.kind === "none" ? (String(t.area || "").trim() ? "No area named" : "Area missing") : q.kind === "new" ? (lead ? "Where is " + q.name + "?" : taWords_(t.area).length ? "Area not in the list" : "No area named") : "Which " + q.name + "?";
+}
+function laLine_(l, on) { const x = l && l.id && currentUser && (currentUser.role === "director" || l.assignedStaff === currentUser.name) ? taIssue_(l, true) : ""; return x ? `<button type="button" class="la-l" onclick="event.stopPropagation();${on || "crmArea_"}('${esc(String(l.id))}', false, true)"><span>📍 ${esc(x.length > 46 ? x.slice(0, 44) + "…?" : x)}</span><u>Fix</u></button>` : ""; }
+function taLike_(a, b) { // 0–1, how close two spellings are
+  const m = a.length, n = b.length; if (!m || !n) return 0; let p = Array.from({ length: n + 1 }, (_, i) => i);
+  for (let i = 1; i <= m; i++) { const c = [i]; for (let j = 1; j <= n; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; } return 1 - p[n] / Math.max(m, n);
+}
+function taParts_(a) { const w = taWords_(a), o = []; for (let i = 0; i < w.length; i++) for (let n = 1; n <= 3 && i + n <= w.length; n++) { const x = w.slice(i, i + n); if (x.join("").length >= 4 && !x.every(y => TA_PLAIN_.test(y))) o.push(x.join(" ")); } return o; }
+function taName_(t, k) { // the words of the teacher that go next to the chosen area: the ones spelled like it, else all of them (up to 3)
+  const p = taParts_(t.area).map(x => [x, taLike_(x.replace(/ /g, ""), k)]).sort((x, y) => y[1] - x[1]); let r = p.length && p[0][1] >= 0.6 ? p[0][0] : "";
+  if (!r) { const w = taWords_(t.area); r = w.length <= 3 && taParts_(t.area).indexOf(w.join(" ")) > -1 ? w.join(" ") : ""; }
+  return r.replace(/(^| )([a-z])/g, (m, a, b) => a + b.toUpperCase());
+}
+/* taCheck_: the teacher wrote a longer name that the list does not have yet ("Purana Shivpur"). */
+function taSpan_(a, k) { // where in the text the area k stands: [from, to]
+  const w = []; String(a || "").replace(/[a-z0-9ऀ-ॿ]+/gi, (x, i) => { w.push([i, i + x.length, x]); return x; });
+  for (let i = 0; i < w.length; i++) for (let n = 3; n >= 1; n--) if (i + n <= w.length && outreachAreaKey_(w.slice(i, i + n).map(x => x[2]).join("")) === k) return [w[i][0], w[i + n - 1][1], w, i]; return null;
+}
+function taCheck_(t) {
+  const a = String(t.area || ""), ks = crmAreaApi_.locs(a); if (ks.length !== 1 || outreachCommon_(ks[0])) return null; const p = taSpan_(a, ks[0]); if (!p || !p[3]) return null;
+  const b = p[2][p[3] - 1]; if (/[^ .\-]/.test(a.slice(b[1], p[0])) || b[2].length < 4 || TA_DROP_.test(b[2].toLowerCase()) || TA_PLAIN_.test(b[2].toLowerCase())) return null;
+  const name = a.slice(b[0], p[1]).replace(/\s+/g, " ").replace(/(^| )([a-z])/g, (m, x, y) => x + y.toUpperCase()); return crmAreaApi_.one(name) ? null : { name, k: ks[0] };
+}
+function crmArea_(id, fromList, lead, back) {
+  const t = ((lead ? crmData.leads : crmData.tutors) || []).find(x => String(x.id) === String(id)); if (!t || !window.crmAreaApi_) return;
+  const E = x => esc(String(x == null ? "" : x)), all = crmAreaApi_.all(), keys = Object.keys(all).sort((a, b) => all[a].localeCompare(all[b])), pick = []; let busy = false;
+  const parts = taParts_(t.area).map(x => x.replace(/ /g, "")), like0 = keys.map(k => [k, Math.max(0, ...parts.map(p => taLike_(p, k)))]).filter(x => x[1] >= 0.55 && !outreachCommon_(x[0]) && all[x[0]].indexOf("(") < 0).sort((a, b) => b[1] - a[1]).slice(0, 5).map(x => x[0]);
+  const chk = lead ? null : taCheck_(t), q0 = chk ? null : taAsk_(t, lead), opt = {}; (q0 ? q0.opts : []).forEach(o => { opt[o.k] = o; });
+  const locs = crmAreaApi_.locs(t.area || ""), change = !chk && !q0, which = !!q0 && (q0.opts.length > 0 || outreachCommon_(outreachAreaKey_(q0.name))); // which = the answer is written as "Ashok Nagar (Lanka)"
+  const like = which ? Object.keys(opt) : chk ? [chk.k].concat(like0.filter(k => k !== chk.k)) : change ? [] : like0, one = which || lead;
+  const own = change && lead && locs.length === 1 && !crmAreaApi_.lines().some(g => g[0] === locs[0]) ? taSpan_(t.area, locs[0]) : null; // a small colony: its name stays, only the place changes
+  if (change && !lead) locs.forEach(k => pick.push(k));
+  const tel = cleanWaPhone(t.phone) ? `<a class="te-call" href="tel:${E(trTel_(t.phone))}">📞 Call</a>` : "", who = lead ? "Parent" : "Teacher", nm = q0 ? E(q0.name) : "";
+  const ask = chk ? "Where is " + E(chk.name) + "? Tap the closest area" : which ? nm + (q0.opts.length > 1 ? " can be " + q0.opts.length + " places. Which one?" : " can be in more than one place. Near which area?") : lead ? (change ? "Which area is this home in, or closest to?" : q0.kind === "none" ? "Which area is the home in? Ask the parent" : "Near which area is " + nm + "?") : change ? "Tap all the areas where this teacher can teach" : taWords_(t.area).length ? "Which area is it, or which is closest?" : "Ask the teacher, then tap 2 to 4 areas";
+  const sh = crmSheet_("Area", `<div class="te-w"><p><b>${E(t.name || who)}</b><small>${E(taIssue_(t, lead))}</small></p>${tel}</div><p class="te-old">${who} wrote: <b>${E(t.area || "nothing")}</b>${lead && t.address ? "<br>Address: <b>" + E(leadAddrText_(t.address)) + "</b>" : ""}</p>` +
+    `<h5 class="ta-h">${ask}</h5><div class="fa-r" id="taOn"></div><div class="fa-r" id="taC"></div><input id="taQ" class="input" type="search" autocomplete="off" placeholder="${which ? "Another area? Type it" : "Type an area, e.g. Lahartara"}" aria-label="Find an area"><p class="te-old" id="taSay" hidden></p>` +
+    `<button type="button" class="ta-out" data-x3="out">${lead ? "Not in Varanasi" : "Not in Varanasi, or online only"}</button><div class="te-go"><button type="button" class="stp-ok" data-x3="save">${fromList ? "Save and next" : "Save"}</button></div>`);
+  const $ = q => sh.querySelector(q), chip = (k, on) => { const o = opt[k]; return `<button type="button" data-k="${E(k)}" class="${on ? "on" : ""}" aria-pressed="${!!on}">${on ? "✓ " : ""}${E(o ? o.put.replace(/ \([^)]*\)$/, "") : crmAreaName_(k))}${o && o.near.length ? `<small>near ${E(o.near.join(", "))}</small>` : ""}</button>`; };
+  const big = s => /\d/.test(s) || s.split(" ").length > 4, near = (n, k) => n + " (" + crmAreaName_(k) + ")";
+  const plan = () => { const k = pick[0], out = { add: [], area: "", full: "" }; if (!k) return out;
+    if (chk) out.add = pick.map(k => ({ name: chk.name, near: crmAreaName_(k) }));
+    else if (which) { const o = opt[k], put = o ? o.put : near(q0.name, k); out.area = outreachPut_(t.area, q0, put); if (/\(/.test(put) && !(o && !o.at)) out.add = [{ name: put, near: crmAreaName_(o ? o.at : k) }]; }
+    else if (own) { const n = String(t.area).slice(own[0], own[1]); if (k === locs[0]) out.area = t.area; else { out.area = String(t.area).slice(0, own[0]) + near(n, k) + String(t.area).slice(own[1]); out.add = [{ name: near(n, k), near: crmAreaName_(k) }]; } }
+    else if (change) out.area = pick.map(crmAreaName_).join(", ");
+    else { const left = []; pick.forEach(k => { const n = q0.kind === "none" ? "" : taName_(t, k) || (lead && !big(q0.name) ? q0.name : ""); if (n) out.add.push({ name: n, near: crmAreaName_(k) }); else left.push(k); });
+      if (left.length) out.area = lead ? outreachPut_(t.area, q0, q0.kind === "none" ? crmAreaName_(k) : near(q0.name, k)) : [String(t.area || "").trim()].concat(left.map(crmAreaName_)).filter(Boolean).join(", "); else out.full = lead ? outreachPut_(t.area, q0, near(q0.name, k)) : String(t.area || "").trim() + ", " + pick.map(crmAreaName_).join(", "); }
+    return out; };
+  const draw = () => {
+    const q = ($("#taQ").value || "").trim().toLowerCase().replace(/[^a-z0-9ऀ-ॿ]+/g, ""); let l = like;
+    if (q) l = keys.filter(k => (k.indexOf(q) > -1 || all[k].toLowerCase().replace(/[^a-z0-9]+/g, "").indexOf(q) > -1) && !(one && (outreachCommon_(k) || all[k].indexOf("(") > -1))).sort((a, b) => (b.indexOf(q) === 0) - (a.indexOf(q) === 0)).slice(0, 12); if (q && !l.length) l = keys.map(k => [k, taLike_(q, k)]).filter(x => x[1] >= 0.5).sort((a, b) => b[1] - a[1]).slice(0, 5).map(x => x[0]);
+    $("#taOn").innerHTML = pick.map(k => chip(k, true)).join(""); $("#taOn").hidden = !pick.length; $("#taC").innerHTML = l.filter(k => pick.indexOf(k) < 0).map(k => chip(k)).join("") || (q && !l.length ? '<span class="ta-no">No such area in the list. Try the nearest known area.</span>' : "");
+    const p = plan(), s = $("#taSay"); s.hidden = !pick.length; s.innerHTML = p.add.map(x => `<b>${E(x.name)}</b> will be remembered next to <b>${E(x.near)}</b>. Next time it is understood, or shown as a choice.`).concat(p.area ? [`${lead ? "This parent's" : "This teacher's"} area will be: <b>${E(p.area)}</b>`] : []).join("<br>");
+  };
+  draw(); $("#taQ").oninput = draw; sh.onchange = null;
+  const send = async d => { const r = await postToBackend({ action: "staffPolicyAdmin", data: Object.assign({ op: "setTutorArea", kind: lead ? "lead" : "tutor", id: String(id) }, d) }); if (!r || r.status !== "ok") { toast("⚠ " + ((r && r.status !== "offline_queued" && !/unknown/i.test(r.message || "") && r.message) || "Not saved. Check the internet and try again.")); return false; } if (r.areaGroups) crmData.areaGroups = r.areaGroups; if (r.area) { const x = ((lead ? crmData.leads : crmData.tutors) || []).find(q => String(q.id) === String(id)); if (x) x.area = r.area; } return true; };
+  sh.onclick = async e => {
+    const c = e.target.closest("#taC [data-k],#taOn [data-k]"); if (c && !busy) { const k = c.dataset.k, i = pick.indexOf(k); if (i > -1) pick.splice(i, 1); else { if (one) pick.length = 0; pick.push(k); } $("#taQ").value = ""; draw(); return; }
+    const b = e.target.closest("[data-x3]"); if (!b || busy) return; const p = plan();
+    if (b.dataset.x3 === "save" && !pick.length) { toast("⚠ Tap an area first"); $("#taQ").focus(); return; }
+    busy = true; const was = b.textContent; b.disabled = true; b.textContent = "Saving…";
+    const good = await send(b.dataset.x3 === "out" ? { area: [String(t.area || "").trim(), "outside Varanasi"].filter(Boolean).join(", ") } : { add: p.add, area: p.area, ifFull: p.full });
+    busy = false; b.disabled = false; b.textContent = was; try { saveLocalCrm(); } catch (er) {} if (!good) return;
+    toast("✅ Area saved"); try { renderTutors(); renderLeads(); } catch (er) {} try { laStrip_(); } catch (er) {} try { teLine_(); } catch (er) {} try { if (lead && activeLeadModalData && String(activeLeadModalData.id) === String(id)) { activeLeadModalData.area = t.area; crmShortRender_(); } } catch (er) {}
+    if (fromList) crmTeachList_(); else { sh.remove(); document.documentElement.classList.remove("crm-lock"); if (back) back(); }
+  };
 }
 function crmTeach_(id, fromList) {
   const t = (crmData.tutors || []).find(x => String(x.id) === String(id)); if (!t) return;
@@ -6839,6 +6990,8 @@ function crmTeach_(id, fromList) {
     const b = e.target.closest("[data-x2]"); if (!b) return;
     if (b.dataset.x2 === "use") { pk.set(f.ask.c, f.ask.s); toast("Check it below, then Save"); return; }
     const no = pk.bad(); if (no) { toast("⚠ " + no); const q = sh.querySelector(".tk-r .no"); if (q) q.scrollIntoView({ block: "center" }); return; }
+    const kept = {}; TK_.parse(pk.get().classes, pk.get().subjects).forEach(x => x.l.forEach(k => { kept[k] = 1; })); const lost = f ? [] : TK_.levels(t.classes).filter(k => !kept[k]), ls = lost.join(",");
+    if (lost.length && b.dataset.lost !== ls) { b.dataset.lost = ls; const nm = lost.map(k => /^\d/.test(k) ? "Class " + k : k).join(", "); let w = sh.querySelector(".te-lost"); if (!w) { w = document.createElement("p"); w.className = "te-old te-lost"; b.parentNode.before(w); } w.innerHTML = `<b>${E(nm)} will be left out.</b> The teacher wrote it, but no subject has it. Tap the subject and its class above, or tap Save again to leave it out.`; w.scrollIntoView({ block: "center" }); return; }
     const v = pk.get(); b.disabled = true; const was = b.textContent; b.textContent = "Saving…";
     const r = await postToBackend({ action: "staffPolicyAdmin", data: { op: "setTutorTeaches", id: String(id), classes: v.classes, subjects: v.subjects } });
     if (!r || r.status !== "ok") { b.disabled = false; b.textContent = was; toast("⚠ " + ((r && r.status !== "offline_queued" && r.message) || "Not saved. Check the internet and try again.")); return; }
@@ -6863,7 +7016,7 @@ function lcxCard_(h, l) {
   const box = `<div class="lcx"><div class="lcx-h"><b>${E(l.name || "Parent")}</b><button type="button" class="cc-tg" aria-expanded="false">Details ▾</button></div>
 <div class="lcx-s">${E([l.specificClass || l.classExam, l.subjects, l.area].filter(Boolean).join(" · "))}</div>
 <div class="lcx-t"><i class="${cc}">${E(st === "New Lead" ? "New" : st === "Demo Completed" ? "Demo done" : st)}</i>${fl !== "None" ? `<i class="r">🚩 ${E(fl)}</i>` : ""}${st === "Demo Scheduled" && dd ? `<span>${E(dd)}${l.demoTime ? ", " + E(l.demoTime) : ""}</span>` : ""}${dir ? `<span>${own ? E(own) : "No coordinator"}</span>` : ""}${noWaTag_("l", l)}${l.assignedTutor && st !== "New Lead" ? `<span>Tutor ${E(String(l.assignedTutor).split("(")[0].trim())}</span>` : ""}</div>
-${note || next ? `<button type="button" class="lcx-n" onclick="crmNotes_('${id}')">${note}${next}</button>` : ""}
+${note || next ? `<button type="button" class="lcx-n" onclick="crmNotes_('${id}')">${note}${next}</button>` : ""}${laLine_(l)}
 <div class="lcx-b"><button type="button" class="lcx-go ${nx ? nx[0] : ""}" onclick="${act}">${nx ? `<b>${E(nt || nx[2] === "Assign tutor" ? "Assign tutor" : nx[2] === "Assign" ? "Choose coordinator" : nx[2] === "Set date" ? "Set demo date" : nx[2] === "Update" ? "Demo result" : nx[2])} ›</b>${/^(Assign tutor|Assign|Set date|Update)$/.test(nx[2]) || st === "Demo Scheduled" ? "" : `<small>${E(say)}</small>`}` : "<b>Open ›</b>"}</button>${ic("lc2-call")}${ic("lc2-wa")}</div></div>`;
   // List: history, form lines and the share go into one closed line
   const facts = card.querySelector(":scope > div > .lc2-facts"), host = facts && facts.parentElement;
@@ -7360,6 +7513,19 @@ if (ad) ad.value = "";
 updateReleaseTutorRow();
 toast("Tutor removed here — now press Save to reopen the lead.");
 }
+/* 25 Dec 2026: what is pending from a teacher, in red wherever a teacher is chosen for a lead.
+   Documents not verified: cannot be assigned (the server refuses it too). Payment due: only a red warning. A teacher who already has the tuition stays. */
+function tdDocs_(t) { return !!t && String(t.docStatus || "").includes("Verified"); }
+function tdDue_(t) { if (!t) return []; const o = []; if (!tdDocs_(t)) o.push("Documents due"); if (!isRegActiveTutor(t)) o.push("Payment due"); else if (tutorRegDue(t) > 0) o.push("₹" + tutorRegDue(t) + " due"); return o; }
+function tdTags_(t) { return tdDue_(t).map(x => `<span class="du">🚩 ${esc(x)}</span>`).join(""); }
+function tdTagsId_(id) { return tdTags_((crmData.tutors || []).find(x => String(x.id) === String(id))); }
+function tdBlocked_(t, was) { return !!t && !tdDocs_(t) && String(t.id) !== String(was || ""); }
+async function tdStop_(t) {
+  const pay = tdDue_(t).filter(x => x !== "Documents due"), ph = trTel_(t.phone);
+  const ok = await uiConfirm_((t.name || "This teacher") + " cannot be assigned yet\n\nDocuments are not verified (now: " + (t.docStatus || "Pending") + ")." + (pay.length ? "\n" + (pay[0] === "Payment due" ? "The ₹400 registration payment is also due." : "Registration payment: " + pay[0] + ".") : "") + "\n\nTalk to the teacher and get the documents. " + "You can assign as soon as the documents are marked Verified in the teacher's details.", { icon: "🚩", ok: "📞 Call teacher", cancel: "Close" });
+  if (ok && ph) location.href = "tel:" + ph;
+}
+function tdLine_(t) { const h = tdTags_(t); return h ? `<span class="du-l">${h}</span>` : ""; }
 const FLAG_OK_ = {};
 function flagLine_(t) { return "Flag: " + getNormalizedFlag(t) + (String(t.flagReason || "").trim() ? "\nReason: " + String(t.flagReason).trim() : ""); }
 async function flagAsk_(t, sel, was) { // Cancel puts the earlier choice back
@@ -7371,6 +7537,8 @@ async function flagAsk_(t, sel, was) { // Cancel puts the earlier choice back
 function onLeadTutorChange() {
 updateReleaseTutorRow();
 const tutSel = document.getElementById("lmTutor");
+{ const o_ = tutSel && tutSel.options[tutSel.selectedIndex], dt = o_ && o_.dataset.tid && crmData.tutors.find(x => String(x.id) === String(o_.dataset.tid)), L0_ = activeLeadModalData || {};
+  if (dt && tdBlocked_(dt, L0_.assignedTutorId) && getTutorLabel(dt) !== String(L0_.assignedTutor || "")) { tutSel.value = !leadTutorReleased && [].some.call(tutSel.options, o => o.value && o.value === String(L0_.assignedTutor || "")) ? L0_.assignedTutor : ""; updateReleaseTutorRow(); setTimeout(() => tutSel.dispatchEvent(new Event("change", { bubbles: true })), 0); tdStop_(dt); return; } }
 try {
   const f_ = tutSel && tutSel.options[tutSel.selectedIndex], ft = f_ && f_.dataset.tid && crmData.tutors.find(x => String(x.id) === String(f_.dataset.tid)), L_ = activeLeadModalData || {};
   if (ft && hasActiveFlag(ft) && String(L_.assignedTutorId || "") !== String(ft.id) && !FLAG_OK_[String((document.getElementById("lmId") || {}).value || "") + "|" + ft.id]) flagAsk_(ft, tutSel, String(L_.assignedTutor || ""));
@@ -7451,11 +7619,11 @@ const verTag = isTutorVerified(t) ? "🛡️ [VERIFIED] " : (isPendingApprovalTu
 const trustTag = isTrustedRecord(t) ? "⭐ " : "";
 const termWarn = (isTerminatedTutor(t) ? " [⛔ TERMINATED]" : "") + (tutorFull_(t) ? " [Full right now]" : "");
 const flagWarn = hasActiveFlag(t) ? ` [🚩 ${getNormalizedFlag(t)}]` : "";
-const dueWarn = tutorRegDue(t) > 0 ? ` [🟡 ₹${tutorRegDue(t)} due]` : "";
+const dueWarn = tdDue_(t).map(x => ` [🚩 ${x}]`).join("");
 const isSelected = (targetId && String(t.id) === String(targetId)) || (targetLabel && targetLabel === label);
 return `<option value="${esc(label)}" data-tid="${esc(t.id)}" data-phone="${esc(t.phone || "")}" ${isSelected ? "selected" : ""}>${esc(verTag + trustTag + label + termWarn + flagWarn + dueWarn)}</option>`;
 }).join("");
-if (tokens.length && eligibleTutors.length === 1 && !tutSel.value && !leadTutorReleased) {
+if (tokens.length && eligibleTutors.length === 1 && !tutSel.value && !leadTutorReleased && tdDocs_(eligibleTutors[0])) {
 tutSel.selectedIndex = 1;
 onLeadTutorChange();
 }
@@ -7926,6 +8094,7 @@ const today = new Date().toISOString().slice(0, 10);
 const prevStaff = l.assignedStaff || "Unassigned";
 const prevTutorLabel = l.assignedTutor || "";
 const prevTutorId = l.assignedTutorId || "";
+{ const nt_ = tutSel.value && selOpt && selOpt.dataset.tid && crmData.tutors.find(x => String(x.id) === String(selOpt.dataset.tid)); if (nt_ && tutSel.value !== prevTutorLabel && tdBlocked_(nt_, prevTutorId)) { tdStop_(nt_); return; } } // documents not verified
 const prevTutorPhone = l.assignedTutorPhone || (resolveAssignedTutor(l)?.phone || "");
 const prevAssignedDate = l.assignedDate || "";
 const prevStatus = l.status || "New Lead";
@@ -10043,7 +10212,7 @@ function nfCandidateRow(l, label, tutorId, name, at, note) {
   const opts = teamB_().concat(current && current !== "Unassigned" && teamB_().indexOf(current) === -1 ? [current] : []).map(n => `<option value="${esc(n)}" ${n === current ? "selected" : ""}>${esc(n)}</option>`).join("");
   return `
     <div style="background:#fffbeb;border:1.5px solid #fcd34d;border-radius:12px;padding:8px 10px;margin-top:8px;font-size:12.5px;">
-      <b>${label}:</b> ${esc(t.name || name || tutorId)} ${t.phone ? "(" + esc(t.phone) + ")" : ""}${t.area ? " • " + esc(t.area) : ""}
+      <b>${label}:</b> ${esc(t.name || name || tutorId)} ${t.phone ? "(" + esc(t.phone) + ")" : ""}${t.area ? " • " + esc(t.area) : ""}${t.id ? `<div>${tdTags_(t)}</div>` : ""}
       <div style="color:var(--muted);font-size:11.5px;">${esc(at || "")}${note ? " • “" + esc(note) + "”" : ""}</div>
       ${isDir ? `
       <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;">
@@ -10076,6 +10245,7 @@ async function nfAssignCandidate(leadId, tutorId, selId) {
   const staff = document.getElementById(selId)?.value || "";
   if (!staff) { toast("⚠ Please select a coordinator first."); return; }
   const t = crmData.tutors.find(x => String(x.id) === String(tutorId));
+  if (tdBlocked_(t)) { tdStop_(t); return; }
   if (!await uiConfirm_(`Assign ${t?.name || tutorId} as tutor and ${staff} as coordinator?\n\nThe tutor will get the allotment alert on WhatsApp.`)) return;
   const r = await postToBackend({ action: "assignTutor", leadId: leadId, tutorId: tutorId, notifyTutorWhatsApp: true, data: { assignedStaff: staff } });
   if (r && r.status === "ok") {
@@ -11157,7 +11327,7 @@ function crmLeadCardTidy_(h, l) {
       const g = document.createElement("div"); g.className = "lc2-facts";
       const canFee = leadIsActive_(l) && currentUser && (currentUser.role === "director" || l.assignedStaff === currentUser.name);
       if (canFee && !fee) rows.splice(rows.findIndex(r => r[1] === "Address" || r[1] === "Phone" || r[1] === "Email"), 0, ["💵", "Final fee", "Not fixed yet"]);
-      g.innerHTML = rows.map(r => { const ff = canFee && (r[1] === "Fee" || r[1] === "Final fee"); return `<div${ff ? ' class="ff-row"' : ""}><span>${r[0]} ${ff ? "Final fee" : r[1]}</span><b>${esc(ff && fee ? "₹" + Number(l.monthlyFee || 0).toLocaleString("en-IN") + " / month (50%: ₹" + Math.round(Number(l.monthlyFee || 0) * 0.5).toLocaleString("en-IN") + ")" : r[2])}</b>${ff ? `<button type="button" class="ff-btn" onclick="crmFinalFee_('${esc(String(l.id))}')">${fee ? "Change" : "Set fee"}</button>` : ""}</div>`; }).join("");
+      g.innerHTML = rows.map(r => { const ff = canFee && (r[1] === "Fee" || r[1] === "Final fee"); return `<div${ff ? ' class="ff-row"' : ""}><span>${r[0]} ${ff ? "Final fee" : r[1]}${canFee && r[1] === "Address" ? `<button type="button" class="te-ch" onclick="crmArea_('${esc(String(l.id))}', false, true)">Change area</button>` : ""}</span><b>${esc(ff && fee ? "₹" + Number(l.monthlyFee || 0).toLocaleString("en-IN") + " / month (50%: ₹" + Math.round(Number(l.monthlyFee || 0) * 0.5).toLocaleString("en-IN") + ")" : r[2])}</b>${ff ? `<button type="button" class="ff-btn" onclick="crmFinalFee_('${esc(String(l.id))}')">${fee ? "Change" : "Set fee"}</button>` : ""}</div>`; }).join("");
       if (leadMapUrl_(l)) { const ar = [].slice.call(g.children).find(x => /Address/.test(x.querySelector("span").textContent)); if (ar) ar.querySelector("b").insertAdjacentHTML("beforeend", ` <a class="lc2-map" href="${esc(leadMapUrl_(l))}" target="_blank" rel="noopener">📍 Open map</a>`); }
       if (old.length) { old[0].before(g); old.forEach(o => o.remove()); }
       l = Object.assign({}, l, { parentEmail: "", classTiming: "", demoDate: "", demoTime: "" }); // already shown above
@@ -11200,7 +11370,7 @@ function crmLeadCardTidy_(h, l) {
   let n = grid.nextElementSibling; const after = []; while (n) { after.push(n); n = n.nextElementSibling; }
   after.forEach(x => moved.push(x));
   // 23 Dec 2026: Call / WhatsApp / Assign / Next date sit right under the name; the demo date is shown once
-  const slot = document.createElement("i"); grid.before(slot); let demoShell = null;
+  const slot = document.createElement("i"); grid.before(slot); let demoShell = null; const laH = laLine_(L0); if (laH) grid.insertAdjacentHTML("afterend", laH);
   try {
     [["lc2-call", "📞", "Call"], ["lc2-wa", "💬", "WhatsApp"], ["lc2-assign", "🎯", "Assign"]].forEach(x => { const b = grid.querySelector("." + x[0]); if (b) { b.setAttribute("aria-label", b.textContent.trim()); b.innerHTML = `<span>${x[1]}</span>${x[2]}`; } });
     if (L0 && L0.id && L0.status !== "Closed / Cancelled") grid.insertAdjacentHTML("beforeend", `<button type="button" class="btn btn-sm lc2-nd" onclick="crmNextDate_('${esc(String(L0.id))}')"><span>📅</span>Next date</button>`);
@@ -11333,7 +11503,7 @@ function crmTutorCardTidy_(h, t) {
     // 19 Dec 2026: all details stay visible, in two columns so the card is about half as long
     const g = document.createElement("div"); g.className = "lc2-facts tc2-facts2";
     // 19 Dec 2026 (Director asked): main facts in front, the full list one tap away — so more tutors fit on a screen
-    const cell = r => `<div class="${/^(Qualification|Address|Email|Mode)$/.test(r[1]) || String(r[2]).length > 26 ? "w" : ""}"><span>${r[0]} ${r[1]}${r[1] === "Classes" ? `<button type="button" class="te-ch" onclick="crmTeach_('${esc(String(t.id))}')">Change</button>` : ""}</span><b>${esc(r[2])}</b></div>`;
+    const cell = r => `<div class="${/^(Qualification|Address|Email|Mode)$/.test(r[1]) || String(r[2]).length > 26 ? "w" : ""}"><span>${r[0]} ${r[1]}${r[1] === "Classes" ? `<button type="button" class="te-ch" onclick="crmTeach_('${esc(String(t.id))}')">Change</button>` : r[1] === "Area" ? `<button type="button" class="te-ch" onclick="crmArea_('${esc(String(t.id))}')">Change</button>` : ""}</span><b>${esc(r[2])}</b></div>`;
     const MAIN = /^(Subjects|Classes|Area|Fee)$/;
     const front = rows.filter(r => MAIN.test(r[1])), more = rows.filter(r => !MAIN.test(r[1]));
     g.innerHTML = front.map(cell).join("") + (more.length ? `<details class="tc2-full"><summary>▸ Full details <small>${esc(more.map(r => r[1]).slice(0, 4).join(" · "))}${more.length > 4 ? " …" : ""}</small></summary><div class="tc2-full-in">${more.map(cell).join("")}${waNumRow_("t", t)}</div></details>` : "");
@@ -11381,7 +11551,7 @@ function recWantedGender_(prefText) {
   return "";
 }
 const OUTREACH_ALIAS_ = { mahmurganj: "mahmoorganj", mehmoorganj: "mahmoorganj", mahmoorgunj: "mahmoorganj", mahmurgunj: "mahmoorganj", chhitupur: "chhittupur", chitupur: "chhittupur", chittupur: "chhittupur", sundarpur: "sunderpur", dlw: "blw", cantonment: "cantt", sigara: "sigra", bhelupura: "bhelupur", pahariya: "paharia", rathayatra: "rathyatra" };
-const OUTREACH_COMMON_ = /^(uttar|pradesh|india|apartment|apartments|flat|house|home|inter|college|school|hotel|campus|gali|lane|mohalla|sector|phase|block|behind|opposite|front|side|main|chauraha|crossing|market|bazar|bazaar|city|area|plot|tower|society|residency|enclave|vihar|puram|ganj|ward|post|thana|street|marg|chowk|shri|ghat|gate|station|bypass|tola|khurd|kala|kalan|mandir|temple|hospital|bank|singh|kumar|purani|naya|nayi|garden|green|greens|park|extension|phatak|more|modh|morh|tiraha|village|gaon|dist|district|tehsil|railway|power|house|water|tank|online|group)$/;
+const OUTREACH_COMMON_ = /^(uttar|pradesh|india|global|apartment|apartments|flat|house|home|inter|college|school|hotel|campus|gali|lane|mohalla|sector|phase|block|behind|opposite|front|side|main|chauraha|crossing|market|bazar|bazaar|city|area|plot|tower|society|residency|enclave|vihar|puram|ganj|ward|post|thana|street|marg|chowk|shri|ghat|gate|station|bypass|tola|khurd|kala|kalan|mandir|temple|hospital|bank|singh|kumar|purani|naya|nayi|garden|green|greens|park|extension|phatak|more|modh|morh|tiraha|village|gaon|dist|district|tehsil|railway|power|house|water|tank|online|group)$/;
 const OUTREACH_SUBJ_ = [
   ["compsci", /computer( science)?|\bcs\b|\bit\b|coding|python|informatics/g],
   ["polsci", /political( science)?|civics|pol\.? ?sci/g],
@@ -11414,20 +11584,88 @@ function outreachNorm_(v) { return " " + String(v || "").toLowerCase().replace(/
 function outreachAreaKey_(x) { const k = String(x || "").toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g, ""); return OUTREACH_ALIAS_[k] || k; }
 function outreachAreaMatch_(lead, t) {
   const skip = { varanasi: 1, banaras: 1, benaras: 1, nagar: 1, colony: 1, road: 1, near: 1, kashi: 1 };
-  const toks = outreachNorm_(lead.area).trim().split(" ").filter(function (w) { return w.length >= 4 && !skip[w] && !OUTREACH_COMMON_.test(w); }).map(outreachAreaKey_);
+  const bare = function (v) { const w = outreachNorm_(v).trim().split(" ").filter(Boolean); for (let i = 0; i < w.length; i++) for (let n = 3; n >= 1; n--) if (i + n <= w.length && outreachCommon_(w.slice(i, i + n).join(""))) { for (let j = i; j < i + n; j++) w[j] = ""; break; } return w.join(" "); };
+  const toks = outreachNorm_(bare(lead.area)).trim().split(" ").filter(function (w) { return w.length >= 4 && !skip[w] && !OUTREACH_COMMON_.test(w); }).map(outreachAreaKey_);
   if (!toks.length) return false;
-  const have = {}; outreachNorm_((t.area || "") + " " + (t.slots || "") + " " + (t.address || "")).trim().split(" ").forEach(function (w) { have[outreachAreaKey_(w)] = 1; });
+  const have = {}; outreachNorm_(bare((t.area || "") + " , " + (t.slots || "") + " , " + (t.address || ""))).trim().split(" ").forEach(function (w) { have[outreachAreaKey_(w)] = 1; });
   return toks.some(function (w) { return have[w]; }); // whole words only: Shivpur is not Shivpurwa
 }
-function outreachLocsIn_(text, all) {
-  const w = String(text || "").toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g, " ").trim().split(" ").filter(Boolean), found = {};
-  for (let i = 0; i < w.length; i++) for (let n = 1; n <= 3 && i + n <= w.length; n++) { const k = outreachAreaKey_(w.slice(i, i + n).join("")); if (all[k]) found[k] = 1; }
-  return Object.keys(found);
+function outreachLines_(src) { // the text of "Nearby areas" -> its lines; .names keeps the words as written
+  const names = {}, out = String(src || "").split(/\n+/).map(function (line) { return line.split(/[,;]+/).map(function (n) { const k = outreachAreaKey_(n); if (k.length >= 3 && !names[k]) names[k] = n.trim(); return k; }).filter(function (k) { return k.length >= 3; }); }).filter(function (g) { return g.length; });
+  out.names = names; return out;
 }
+function outreachCommon_(k) { return k !== "ramnagar" && /^(new|nayi|nai|naya|old|purana|purani|shri|sri)?(ashok|gandhi|mahatmagandhi|nehru|indira|rajiv|rajeev|sanjay|patel|sardarpatel|shastri|shivaji|ambedkar|azad|bhagatsingh|subhash|tilak|tagore|rajendra|vivek|vivekanand|vivekananda|gautam|buddha|ram|sitaram|shiv|shiva|shankar|ganesh|hanuman|bajrang|krishna|radha|radhakrishna|durga|laxmi|lakshmi|saraswati|gayatri|kamla|kamala|maruti|sai|surya|adarsh|anand|shanti|prem|vikas|ekta|avasvikas|awasvikas|model|officers?|teachers?|doctors?|professors?|bank|lic|postal|new|nai|nayi|gyan|green|aditya|vrindavan|mathura|ayodhya|ganga|yamuna|hari|om|jagdamba|parvati|vishnu|narayan|lalita|sundar|surbhi|vaishnavi|brahmanand)(nagar|colony|puram|puri|vihar|bihar|enclave|kunj|bagh|basti|dham|city|extension|nagri|nagari|residency)+$/.test(String(k || "")); }
+function outreachApart_(all, a, b) { return !!all[a] && !!all[b] && !all[a].some(function (x) { return all[b].indexOf(x) > -1; }); } // never in one line of the list
+function outreachKnown_(all, x) { // "Ashok Vihar" and "Ashok Vihar Colony" are one name
+  const k = outreachAreaKey_(x); if (all[k]) return k; const s = k.replace(/colony$/, ""); return s !== k ? (s.length > 3 && all[s] ? s : "") : k.length > 5 && all[k + "colony"] ? k + "colony" : "";
+}
+function outreachRead_(text, all, raw) {
+  const T = String(text || ""), out = []; let base = 0;
+  T.split(/[,;\n\/|]/).forEach(function (seg) {
+    const w = []; seg.replace(/[a-z0-9\u0900-\u097f]+/gi, function (x, i) { w.push([i, i + x.length, x]); return x; });
+    let at = []; const p = seg.indexOf("(");
+    for (let i = 0; i < w.length; i++) for (let n = 1; n <= 5 && i + n <= w.length; n++) { const k = outreachKnown_(all, w.slice(i, i + n).map(function (x) { return x[2]; }).join("")); if (k) at.push({ k: k, a: w[i][0], b: w[i + n - 1][1] }); }
+    at = at.filter(function (x) { return !at.some(function (y) { return y.b - y.a > x.b - x.a && y.a <= x.a && y.b >= x.b && (x.k === y.k || outreachApart_(all, x.k, y.k)); }); });
+    if (p > -1) { // "Ashok Nagar (BHU)": the brackets say which one
+      const inB = at.filter(function (x) { return x.a > p; });
+      if (inB.length) at = at.filter(function (x) { x.q = !(x.a > p && (outreachCommon_(x.k) || outreachTwins_(all)[x.k])); return x.a > p || x.b > p || !inB.every(function (y) { return outreachApart_(all, x.k, y.k); }); });
+    }
+    at.forEach(function (x) { x.a += base; x.b += base; out.push(x); }); base += seg.length + 1;
+  });
+  if (raw) return out;
+  const tw = outreachTwins_(all), sure = out.filter(function (x) { return !outreachCommon_(x.k); });
+  return out.filter(function (x) { // "Ashok Nagar, Sigra" is the one near Sigra, "Chhittupur, Sigra" is Chandua Chhittupur
+    if (x.q) return true; const o = sure.filter(function (y) { return y.k !== x.k; }); if (!o.length || !o.every(function (y) { return outreachApart_(all, x.k, y.k); })) return true;
+    return !(outreachCommon_(x.k) || (tw[x.k] || []).some(function (z) { return o.some(function (y) { return !outreachApart_(all, z, y.k); }); }));
+  });
+}
+function outreachTwins_(all) { // short name -> longer names with it inside, that are another place
+  if (all.$twins) return all.$twins; const out = {}, N = all.$names || {};
+  Object.keys(N).forEach(function (K) { const w = N[K].split(/[^a-z0-9\u0900-\u097f]+/i).filter(Boolean); if (w.length < 2 || !all[K]) return;
+    for (let i = 0; i < w.length; i++) for (let n = 1; n < w.length && i + n <= w.length; n++) { const k = outreachKnown_(all, w.slice(i, i + n).join("")); if (k === K || !k || !outreachApart_(all, k, K) || (N[K].indexOf("(") > -1 && i > 0)) continue; const l = out[k] = out[k] || []; if (l.every(function (z) { return outreachApart_(all, z, K); })) l.push(K); } });
+  all.$twins = out; return out;
+}
+function outreachMain_(all, k, n) { // the best known places next to an area
+  const N = all.$names || {}, seen = [], g = (all.$lines || [])[(all[k] || [])[0]] || []; const like = function (a, b) { return a.indexOf(b) > -1 || b.indexOf(a) > -1; };
+  g.forEach(function (x) { if (seen.length < (n || 1) && !like(x, k) && !outreachCommon_(x) && !seen.some(function (y) { return like(x, y); })) seen.push(x); }); return seen.map(function (x) { return N[x] || x; });
+}
+function outreachAsk_(area, extra, all, home) { // home = a parent: the address must fit the area
+  const T = String(area || ""); if (/online|outside varanasi|\(india\)|,\s*india\b|global|\bnri\b/i.test(T)) return null;
+  const tw = outreachTwins_(all), raw = outreachRead_(T, all, true), X = outreachLocsIn_(T + ", " + (extra || ""), all), N = all.$names || {};
+  const nice = function (v) { return v.replace(/\s+/g, " ").replace(/(^| )([a-z])/g, function (m, p, q) { return p + q.toUpperCase(); }); };
+  for (let i = 0; i < raw.length; i++) {
+    const x = raw[i], w = tw[x.k] || [], com = outreachCommon_(x.k); if (x.q || (!w.length && !com)) continue;
+    const o = X.filter(function (y) { return y !== x.k && !outreachCommon_(y); }), me = o.some(function (y) { return !outreachApart_(all, x.k, y); }), other = o.some(function (y) { return w.some(function (z) { return !outreachApart_(all, z, y); }); });
+    if (me !== other || (com && o.length)) continue;
+    const opt = [x.k].concat(w).map(function (k) { const near = outreachMain_(all, k, 2); return { k: k, near: near, put: k === x.k ? nice(T.slice(x.a, x.b)) + (near[0] ? " (" + near[0] + ")" : "") : N[k] }; });
+    return { kind: w.length ? "two" : "common", name: nice(T.slice(x.a, x.b)), a: x.a, b: x.b, opts: opt };
+  }
+  if (home && raw.length === 1 && !raw[0].q) { // "Kaushalesh Nagar" of one area, but the address names only far areas
+    const x = raw[0], o = X.filter(function (y) { return y !== x.k && !outreachCommon_(y); }), F = o.filter(function (y) { return outreachApart_(all, x.k, y) && outreachHopsOf_(all, x.k, y) > 1; });
+    if (F.length && F.length === o.length) { const near = outreachMain_(all, x.k, 2), nm = nice(T.slice(x.a, x.b)); return { kind: "far", name: nm, a: x.a, b: x.b, opts: [{ k: x.k, near: near, put: nm + (near[0] ? " (" + near[0] + ")" : "") }].concat(F.slice(0, 2).map(function (y) { return { k: x.k + ">" + y, near: [N[y]], put: (all.$lines || []).some(function (l) { return l[0] === x.k; }) ? N[y] : nm + " (" + N[y] + ")", at: y }; })) }; }
+  }
+  if (raw.length || X.length) return null;
+  const s0 = T.split(/[,;\n]/)[0].replace(/\s*\(\s*\d*\s*\)\s*$/, "").trim(), s = s0.replace(/\s+/g, " "), bare = T.toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g, " ").replace(/\b(varanasi|banaras|benaras|kashi|uttar|pradesh|up|all|any|anywhere|whole|every|area|areas|place|places|city|near|around|to|in|at|the|of|km|\d+)\b/g, "").trim();
+  const a = Math.max(0, T.indexOf(s0)); return bare.length < 3 ? { kind: "none", name: "", a: T.length, b: T.length, opts: [] } : { kind: "new", name: s, a: a, b: a + s0.length, opts: Object.keys(N).filter(function (k) { return N[k].indexOf("(") > 0 && outreachAreaKey_(N[k].split("(")[0]).replace(/colony$/, "") === outreachAreaKey_(s).replace(/colony$/, ""); }).map(function (k) { return { k: k, near: outreachMain_(all, k, 2), put: N[k] }; }) };
+}
+function outreachPut_(area, q, put) { if (q.kind === "none") return String(area || "").trim() ? put + ", " + String(area).trim() : put; return String(area).slice(0, q.a) + put + String(area).slice(q.b); }
+function outreachKnown_(all, x) { // "Ashok Vihar" and "Ashok Vihar Colony" are one name
+  const k = outreachAreaKey_(x); if (all[k]) return k; const s = k.replace(/colony$/, ""); return s !== k ? (s.length > 3 && all[s] ? s : "") : k.length > 5 && all[k + "colony"] ? k + "colony" : "";
+}
+function outreachHopsOf_(all, a, b) { // 0 = same line, 1 = the next line over
+  const G = all.$lines || [], A = all[a] || [], B = all[b] || []; if (A.some(function (x) { return B.indexOf(x) > -1; })) return 0;
+  return A.some(function (x) { return G[x].some(function (k) { return !outreachCommon_(k) && (all[k] || []).some(function (l) { return B.indexOf(l) > -1; }); }); }) ? 1 : 2;
+}
+function outreachAll_(groups) { // area -> its lines
+  if (groups.$all) return groups.$all; const all = {}; groups.forEach(function (g, i) { g.forEach(function (k) { (all[k] = all[k] || []).push(i); }); });
+  Object.defineProperty(all, "$names", { value: groups.names || {} }); Object.defineProperty(all, "$lines", { value: groups }); Object.defineProperty(all, "$twins", { value: null, writable: true });
+  Object.defineProperty(groups, "$all", { value: all }); return all;
+}
+function outreachLocsIn_(text, all) { const f = {}; outreachRead_(text, all).forEach(function (x) { f[x.k] = 1; }); return Object.keys(f); }
 function outreachAreaTier_(lead, t, groups) {
-  if (outreachAreaMatch_(lead, t)) return 2;
-  const all = {}; groups.forEach(function (g) { g.forEach(function (k) { all[k] = 1; }); });
-  const L = outreachLocsIn_((lead.area || "") + " " + (lead.address || ""), all), T = outreachLocsIn_((t.area || "") + " " + (t.slots || "") + " " + (t.address || ""), all);
+  const all = outreachAll_(groups);
+  const L = outreachLocsIn_((lead.area || "") + ", " + (lead.address || ""), all), T = outreachLocsIn_((t.area || "") + ", " + (t.slots || "") + ", " + (t.address || ""), all);
+  if (!L.length || !T.length) return outreachAreaMatch_(lead, t) ? 2 : 0; // the words are compared only when one of the two is not in the list ("Ashok Vihar" is not "Ashok Puram")
   for (let a = 0; a < L.length; a++) {
     if (T.indexOf(L[a]) > -1) return 2;
     for (let b = 0; b < T.length; b++) if (groups.some(function (g) { return g.indexOf(L[a]) > -1 && g.indexOf(T[b]) > -1; })) return 1;
@@ -11464,7 +11702,7 @@ function outreachClassInfo_(text) {
   if (/high school|secondary|matric/.test(raw) && !/senior secondary/.test(raw)) add(9, 10);
   if (/senior secondary|intermediate|\binter\b|\+2|plus two/.test(raw)) add(11, 12);
   if (/nursery|\blkg\b|\bukg\b|\bkg\b|pre ?school|play ?group/.test(raw)) kw.kg = 1;
-  ["neet", "jee", "cuet", "nda", "nios", "spoken", "dance", "music", "chs"].forEach(function (k) { if (raw.indexOf(k) !== -1) kw[k] = 1; });
+  ["neet", "jee", "cuet", "nda", "nios", "spoken", "dance", "music", "chs"].forEach(function (k) { if (k === "nda" || k === "chs" ? new RegExp("\\b" + k + "\\b").test(raw) : raw.indexOf(k) !== -1) kw[k] = 1; }); // 25 Dec 2026: "Foundation" was read as NDA
   if (/iit/.test(raw)) kw.jee = 1;
   return { nums: nums, kw: kw };
 }
@@ -11473,6 +11711,21 @@ function outreachLeadClass_(lead) {
   const a = outreachClassInfo_(sp), b = outreachClassInfo_(lead.classExam || "");
   const nums = Object.keys(a.nums).length ? a.nums : b.nums;
   const kw = {}; Object.keys(b.kw).concat(Object.keys(a.kw)).forEach(function (k) { kw[k] = 1; });
+  if (!sp) { // 25 Dec 2026: on the Pan India, Online and NRI pages the parent writes the class next to the subject ("Class 10 Maths", "Grade 9", "Year 11")
+    const s = outreachClassInText_(lead), k = Object.keys(s.nums), both = k.filter(function (n) { return nums[n]; }), out = {};
+    if (k.length) { (both.length ? both : k).forEach(function (n) { out[n] = 1; }); return { nums: out, kw: kw }; }
+    if (!Object.keys(nums).length && !Object.keys(kw).length) return s;
+  }
+  return { nums: nums, kw: kw };
+}
+function outreachClassInText_(lead) {
+  const t = String(lead.subjects || "").toLowerCase().replace(/[–—]/g, "-"), nums = {}, kw = {}, uk = /united kingdom|\buk\b|igcse|gcse/i.test((lead.area || "") + " " + (lead.classExam || "")); let m;
+  const add = function (n, year) { n = Number(n) - (year && uk ? 1 : 0); if (n >= 1 && n <= 12) nums[n] = 1; }; // Year 11 in the UK = Class 10
+  const rg = /(class(?:es)?|std|standard|grades?|years?|yr|कक्षा)[ .:]*(\d{1,2})(?: *(?:st|nd|rd|th))?(?: *(-|to|&|and) *(\d{1,2})(?!\d))?/g;
+  while ((m = rg.exec(t))) { const y = /^y/.test(m[1]); if (m[4] && /-|to/.test(m[3]) && Number(m[4]) > Number(m[2])) for (let n = Number(m[2]); n <= Number(m[4]) && n <= 13; n++) add(n, y); else { add(m[2], y); if (m[4]) add(m[4], y); } }
+  const r2 = /(?:^|[^\d])(\d{1,2}) *(?:st|nd|rd|th)(?![a-z])/g; while ((m = r2.exec(t))) add(m[1]);
+  if (/nursery|\blkg\b|\bukg\b|\bkg\b/.test(t)) kw.kg = 1;
+  if (/\bneet\b/.test(t)) kw.neet = 1; if (/\bjee\b|\biit\b/.test(t)) kw.jee = 1;
   return { nums: nums, kw: kw };
 }
 function outreachClassOk_(L, t) {
@@ -11525,16 +11778,39 @@ function outreachSubjectHits_(lead, t, L) {
   });
   return hits;
 }
+function outreachHops_(lead, t, groups) {
+  const ta = (t.area || "") + ", " + (t.slots || "") + ", " + (t.address || "");
+  if (/online/i.test(String(lead.mode || "")) && !/hybrid|home/i.test(String(lead.mode || ""))) return 0;
+  if (/online \(india|outside varanasi|\(india\)|,\s*india\b|global/i.test(String(t.area || "")) || /global|\(india\)/i.test(String(lead.area || ""))) return 0;
+  const all = outreachAll_(groups);
+  const T = outreachLocsIn_(ta, all), L = outreachLocsIn_((lead.area || "") + ", " + (lead.address || ""), all);
+  if (!T.length && /\b(all|any|whole|every|anywhere|pura|poora)\b/i.test(String(t.area || ""))) return 2; // "Varanasi all place"
+  if (!T.length || !L.length) return 9;
+  const at = {}, used = {}; T.forEach(function (k) { at[k] = 1; }); let have = {}; L.forEach(function (k) { have[k] = 1; });
+  for (let n = 1; n <= 6; n++) {
+    const next = Object.assign({}, have); groups.forEach(function (g, i) { if (!used[i] && g.some(function (k) { return have[k]; })) { used[i] = 1; g.forEach(function (k) { next[k] = 1; }); } });
+    if (Object.keys(at).some(function (k) { return next[k]; })) return n;
+    if (Object.keys(next).length === Object.keys(have).length) break; have = next;
+  }
+  return 7;
+}
+function outreachFar_(n) { return n >= 9 ? "Area not known" : n > 2 ? "Far" : "A little far"; }
+function outreachFeeFit_(lead, t) {
+  const rd = function (v) { v = String(v || "").replace(/,/g, "").replace(/\(.*?\)/g, ""); const n = (v.match(/\d{3,6}/g) || []).map(Number); if (!n.length) return null; return { c: /class/i.test(v), a: /below|under|up ?to/i.test(v) ? 0 : n[0], b: /\+/.test(v) ? 1e9 : n[n.length - 1] }; };
+  const f = Number(String(lead.monthlyFee || "").replace(/[^\d.]/g, "")) || 0, P = f >= 100 ? { c: false, a: f, b: f } : rd(lead.budget), Q = rd(t.feesRange);
+  return !P || !Q || P.c !== Q.c ? 0 : Q.a > P.b ? -1 : 1;
+}
 function outreachFit_(lead, t, groups, L) {
   L = L || outreachLeadClass_(lead);
   let tier = outreachAreaTier_(lead, t, groups || outreachGroups_());
   const online = /online/i.test(String(lead.mode || "")) && !/hybrid|home/i.test(String(lead.mode || ""));
-  const byNet = !tier && online && /online/i.test(String(t.slots || "")); if (byNet) tier = 1; // online classes: the distance does not matter
+  const byNet = !tier && online && /online/i.test((t.slots || "") + " " + (t.area || "")); if (byNet) tier = 1; // online classes: the distance does not matter
+  const netOnly = !online && /home|group|hybrid/i.test(String(lead.mode || "")) && /online[^,\n]{0,10} only/i.test((t.slots || "") + " " + (t.vehicle || "")); if (netOnly) tier = 0; // home classes: not a teacher of online classes only
   const cls = outreachClassOk_(L, t), hits = outreachSubjectHits_(lead, t, L), want = Object.keys(outreachSubjects_(lead.subjects)).length || 1;
   const no = !outreachGenderOk_(lead, t) ? "gender" : cls === false ? "class" : hits === 0 ? "subject" : !tier ? "area" : "";
   const one = function (k) { return outreachSubjectHits_({ subjects: OUTREACH_LABEL_[k] }, t, L) > 0; };
   const subj = Object.keys(outreachSubjects_(lead.subjects)).filter(function (k) { return k !== "all" && hits > 0 && one(k); }).map(function (k) { return OUTREACH_LABEL_[k]; });
-  return { ok: !no, no: no, tier: tier, online: byNet, cls: cls, hits: hits, want: want, subj: subj.length ? subj.join(", ") + (want > subj.length && !/\ball\b/i.test(lead.subjects || "") ? " (" + subj.length + " of " + want + ")" : "") : hits ? Object.keys(outreachSubjects_(outreachTeach_(t.subjects, L))).slice(0, 4).map(function (k) { return OUTREACH_LABEL_[k]; }).join(", ") : "", klass: cls ? String(lead.specificClass || lead.classExam || "").replace(/\s*\(.*$/, "") : "" };
+  return { ok: !no, no: no, tier: tier, netOnly: netOnly, online: byNet, cls: cls, hits: hits, want: want, subj: subj.length ? subj.join(", ") + (want > subj.length && !/\ball\b/i.test(lead.subjects || "") ? " (" + subj.length + " of " + want + ")" : "") : hits ? Object.keys(outreachSubjects_(outreachTeach_(t.subjects, L))).slice(0, 4).map(function (k) { return OUTREACH_LABEL_[k]; }).join(", ") : "", klass: cls ? String(lead.specificClass || lead.classExam || "").replace(/\s*\(.*$/, "") : "" };
 }
 /* ---- 19 Dec 2026: Shortlist + best matches (lead), Match leads (tutor), Last contact ---- */
 const CRM_SL_ST_ = ["Shortlisted", "Messaged", "Interested", "No reply", "Not available"];
@@ -11951,22 +12227,17 @@ function crmSrcReasonSheet_(from, to) {
   var STOP = /^(near|road|rd|varanasi|banaras|benaras|kashi|uttar|pradesh|india|up|colony|nagar|the|and|apartment|apartments|apt|flat|house|home|no|inter|college|school|hotel|campus|gali|lane|mohalla|sector|phase|block|behind|opposite|opp|front|side|main|chauraha|crossing|market|bazar|bazaar|city|new|old|area|plot|tower|society|residency|enclave|vihar|puram|pur|ganj|ward|post|ps|thana|street|marg|chowk|ji|sri|shri|om|hari|ram|shiv)$/;
   var norm = function (x) { return String(x || "").toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g, " ").trim(); };
   var key = function (x) { var k = norm(x).replace(/\s+/g, ""); return ALIAS[k] || k; };
+  var linesCache = null, linesSrc = null; function outreachAreas_() { var src = (crmData && crmData.areaGroups) || DEFAULT_GROUPS; if (linesSrc !== src) { linesSrc = src; linesCache = outreachLines_(src); } return linesCache; }
   var groupsCache = null, groupsSrc = null;
   function groups() {
     var src = (crmData && crmData.areaGroups) || DEFAULT_GROUPS;
     if (groupsCache && groupsSrc === src) return groupsCache;
-    groupsSrc = src;
-    window.__areaNames = {};
-    groupsCache = src.split(/\n+/).map(function (line) { return line.split(/[,;]+/).map(function (n) { var k = key(n); if (k.length >= 3 && !__areaNames[k]) __areaNames[k] = n.trim(); return k; }).filter(function (k) { return k.length >= 3; }); }).filter(function (g) { return g.length; });
-    return groupsCache;
+    groupsSrc = src; groupsCache = outreachAreas_(); window.__areaNames = groupsCache.names; return groupsCache; // 25 Dec 2026: read by the same rule as on the server
   }
   function locsIn(text) {
-    var w = norm(text).split(" ").filter(Boolean), found = {}, all = {};
-    groups().forEach(function (g) { g.forEach(function (k) { all[k] = 1; }); });
-    for (var i = 0; i < w.length; i++) for (var n = 1; n <= 3 && i + n <= w.length; n++) { var k = key(w.slice(i, i + n).join("")); if (all[k]) found[k] = 1; }
-    return Object.keys(found);
+    return outreachLocsIn_(text, outreachAll_(outreachAreas_())); // 25 Dec 2026: the same reading as in the matching rule
   }
-  window.crmAreaApi_ = { locs: locsIn, name: function (k) { return pretty(k); }, groups: function () { return groups(); } };
+  window.crmAreaApi_ = { locs: locsIn, one: function (x) { var k = key(x); return k && groups().some(function (g) { return g.indexOf(k) !== -1; }) ? k : ""; }, name: function (k) { return pretty(k); }, groups: function () { return groups(); }, all: function () { groups(); return window.__areaNames || {}; }, lines: function () { return outreachAreas_(); } };
   setTimeout(function () { try { if (currentUser) { renderTutors(); renderLeads(); } } catch (e) {} }, 0);
   function sigWords(text) { var o = {}; norm(text).split(" ").forEach(function (x) { var k = ALIAS[x] || x; if (k.length >= 5 && !STOP.test(k) && !/^\d+$/.test(k)) o[k] = 1; }); return o; }
   var pretty = function (k) { groups(); var n = (window.__areaNames || {})[k]; return k === "blw" ? "BLW/DLW" : n || (k.charAt(0).toUpperCase() + k.slice(1)); };
@@ -11988,9 +12259,9 @@ function crmSrcReasonSheet_(from, to) {
     if (!t || !l) return -99;
     try { if (isHiddenRecord(t) || isTerminatedTutor(t)) return -99; } catch (e) {}
     var why = [], other = 0;
-    var fit = outreachFit_(l, t, groups()), at = areaTier(t, l); if (at.tier !== fit.tier) at = { tier: fit.tier, label: fit.online ? "💻 Online class" : fit.tier ? "📍 " + (fit.tier === 2 ? "Same area" : "Nearby") + " · " + String(t.area || "").split(",")[0] : "🚗 Far · " + String(t.area || "area not written").split(",")[0] };
+    var fit = outreachFit_(l, t, groups()), at = areaTier(t, l); var hop = fit.tier ? 0 : outreachHops_(l, t, groups()); crmMatchScore_.hop = hop; if (!fit.tier && (hop || fit.netOnly)) at = { tier: 0, label: fit.netOnly ? "💻 Teaches online only" : "🚗 " + outreachFar_(hop) + " · " + String(t.area || "area not written").split(",")[0] }; else if (at.tier !== fit.tier) at = { tier: fit.tier, label: fit.online ? "💻 Online class" : fit.tier ? "📍 " + (fit.tier === 2 ? "Same area" : "Nearby") + " · " + String(t.area || "").split(",")[0] : "🚗 Far · " + String(t.area || "area not written").split(",")[0] };
     crmMatchScore_.fit = fit.no === "" || fit.no === "area"; crmMatchScore_.no = fit.no; // class, subject and gender fit; the area is in "tier"
-    if (crmMatchScore_.fit) { other += Math.min(3, fit.hits || 0) * 2 + (fit.cls ? 2 : 0); if (fit.subj) why.push(fit.subj); if (fit.klass) why.push(fit.klass); if (recWantedGender_(l.genderPref)) why.push(t.gender); }
+    if (crmMatchScore_.fit) { other += Math.min(3, fit.hits || 0) * 2 + (fit.cls ? 2 : 0); if (fit.subj) why.push(fit.subj); if (fit.klass) why.push(fit.klass); if (recWantedGender_(l.genderPref)) why.push(t.gender); var fe = outreachFeeFit_(l, t); other += fe > 0 ? 2 : fe < 0 ? -4 : 0; if (fe < 0) why.push("asks " + t.feesRange); }
     else why.push(fit.no === "gender" ? "Parent wants a " + recWantedGender_(l.genderPref) + " teacher" : fit.no === "class" ? "Class does not match" : "Subject does not match");
     try { if (isTutorVerified(t)) other += 1; if (tutorBucket(t) === "ready") { other += 1; why.push("ready"); } } catch (e) {}
     var py = Number(t.parentYes || 0), pn = Number(t.parentNo || 0); if (py >= 2 && pn === 0) { other += 1; why.push("parents happy"); } else if (pn > py) other -= 2;
@@ -11998,7 +12269,7 @@ function crmSrcReasonSheet_(from, to) {
     var full = tutorFull_(t); if (!crmMatchScore_.fit && !full) { crmMatchScore_.why = why.slice(0, 1); crmMatchScore_.tier = at.tier; crmMatchScore_.area = at.label; crmMatchScore_.other = 0; return -20 + at.tier; }
     if (full) { why = ["full right now"]; other = 0; } // at the bottom of every list, never among the best matches
     crmMatchScore_.why = why; crmMatchScore_.tier = at.tier; crmMatchScore_.area = at.label + (full ? " · Full right now" : ""); crmMatchScore_.other = other;
-    return full ? -40 + at.tier : at.tier * 10 + other;
+    return full ? -40 + at.tier : at.tier ? Math.max(1, at.tier * 10 + other) : fit.netOnly ? -15 : 0.9 - (hop || 8) / 10 + other / 1000; // far ones: the nearest first
   };
   /* time hint only (never changes ranking): parent's timing vs tutor's preferred timing */
   function timeBuckets(txt) {
@@ -12033,14 +12304,15 @@ function crmSrcReasonSheet_(from, to) {
       var b = row.querySelector('[onclick*="crmShortAssign_("]'); var m = b && (b.getAttribute("onclick").match(/crmShortAssign_\('([^']+)'/) || [])[1];
       var t = m && (crmData.tutors || []).find(function (x) { return String(x.id) === String(m); });
       var sub = row.querySelector(".sl-sub");
+      if (t && sub && !sub.querySelector(".du")) sub.insertAdjacentHTML("beforeend", tdLine_(t)); if (t && b && tdBlocked_(t, l.assignedTutorId)) b.classList.add("lk");
       if (t && sub && !sub.querySelector(".sl-tier")) { crmMatchScore_(t, l); sub.insertAdjacentHTML("afterbegin", tierTag({ tier: crmMatchScore_.tier, area: crmMatchScore_.area }) + " "); }
     });
     var pool = (crmData.tutors || []).filter(function (t) { return !inList[t.id] && String(t.id) !== String(l.assignedTutorId || ""); });
     var all = scored(l, pool);
     var near = all.filter(function (x) { return x.tier >= 1 && x.fit; }).slice(0, 3);
-    var far = all.filter(function (x) { return x.tier === 0 && x.fit; }).slice(0, 5);
-    var card = function (x) { return '<div class="sl-best"><div><b>' + esc(x.t.name || "Tutor") + "</b><small>" + tierTag(x) + " " + esc(x.w.join(" · ")) + '</small></div><button type="button" class="sl-b as" onclick="crmShortAdd_(\'' + id + "','" + esc(x.t.id) + '\')">⭐ Add</button></div>'; };
-    var h = "";
+    var far = all.filter(function (x) { return x.tier === 0 && x.fit && x.s > -10; }).slice(0, 5);
+    var card = function (x) { return '<div class="sl-best"><div><b>' + esc(x.t.name || "Tutor") + "</b><small>" + tierTag(x) + " " + esc(x.w.join(" · ")) + tdLine_(x.t) + '</small></div><button type="button" class="sl-b as" onclick="crmShortAdd_(\'' + id + "','" + esc(x.t.id) + '\')">⭐ Add</button></div>'; };
+    var h = laLine_(l);
     var waited = false;
     try {
       var sentAt = l.outreachSentAt ? new Date(l.outreachSentAt) : null;
@@ -12050,7 +12322,7 @@ function crmSrcReasonSheet_(from, to) {
     if (waited) h += '<div class="sl-none" style="background:#fff7ed;border-color:#fdba74;color:#9a3412;">⏳ Teachers were messaged ' + Math.floor((Date.now() - new Date(l.outreachSentAt).getTime()) / 3600000) + ' hrs ago and nobody has replied yet. Try the next nearby tutors below.</div>';
     if (near.length) h += '<div class="sl-h2">' + (waited ? "⏭ Next nearby tutors" : "💡 Best matches (nearby first)") + '</div>' + near.map(card).join("");
     else h += '<div class="sl-none">📍 No nearby teacher fits this lead.' + noFit_(all) + ' Use ➕ Add tutor to search by name.' + (currentUser && currentUser.role === "director" ? " If the area is missing, add it in ☰ More → 📍 Nearby areas." : "") + "</div>";
-    if (far.length) h += '<details class="sl-far"><summary>🚗 Farther tutors (' + far.length + ") — only if nobody nearby</summary>" + far.map(card).join("") + "</details>";
+    if (far.length) h += '<details class="sl-far"' + (near.length ? "" : " open") + '><summary>🚗 Farther tutors (' + far.length + "), nearest first</summary>" + far.map(card).join("") + "</details>";
     box.insertAdjacentHTML("beforeend", h);
   };
   /* Add tutor sheet: shows area tags, nearby first, Add or Assign in one tap */
@@ -12061,8 +12333,8 @@ function crmSrcReasonSheet_(from, to) {
       q = String(q || "").toLowerCase().trim();
       var inList = {}; crmShortGet_(l).forEach(function (e) { inList[e.tid] = 1; });
       var arr = scored(l, (crmData.tutors || []).filter(function (t) { return !isHiddenRecord(t) && !inList[t.id]; }))
-        .filter(function (x) { return q || x.fit; }).filter(function (x) { return !q || (x.t.name + " " + x.t.area + " " + x.t.subjects + " " + x.t.classes + " " + x.t.phone).toLowerCase().indexOf(q) !== -1; }).slice(0, 30);
-      return arr.map(function (x) { return '<div class="sl-best"><div><b>' + esc(x.t.name || "Tutor") + "</b><small>" + tierTag(x) + " " + (x.fit ? esc(x.w.join(" · ")) : "<em class=\"nofit\">" + esc(x.w[0] || "") + "</em> " + esc([x.t.classes, x.t.subjects].filter(Boolean).join(" · "))) + '</small></div><div style="display:flex;gap:6px;flex-shrink:0;"><button type="button" class="sl-b" style="border:1px solid #cbd5e1;background:#fff;" onclick="crmShortAdd_(\'' + id + "','" + esc(x.t.id) + "');this.closest('.sl-best').remove();\">⭐ Add</button><button type=\"button\" class=\"sl-b as\" onclick=\"crmShortAdd_('" + id + "','" + esc(x.t.id) + "');document.getElementById('crmPickSheet')?.remove();crmShortAssign_('" + esc(x.t.id) + "');\">🎯 Assign</button></div></div>"; }).join("") || '<div class="sl-empty">No tutor found.</div>';
+        .filter(function (x) { return q || x.fit && x.s > -10; }).filter(function (x) { return !q || (x.t.name + " " + x.t.area + " " + x.t.subjects + " " + x.t.classes + " " + x.t.phone).toLowerCase().indexOf(q) !== -1; }).slice(0, 30);
+      return arr.map(function (x) { return '<div class="sl-best"><div><b>' + esc(x.t.name || "Tutor") + "</b><small>" + tierTag(x) + " " + (x.fit ? esc(x.w.join(" · ")) : "<em class=\"nofit\">" + esc(x.w[0] || "") + "</em> " + esc([x.t.classes, x.t.subjects].filter(Boolean).join(" · "))) + tdLine_(x.t) + '</small></div><div style="display:flex;gap:6px;flex-shrink:0;"><button type="button" class="sl-b" style="border:1px solid #cbd5e1;background:#fff;" onclick="crmShortAdd_(\'' + id + "','" + esc(x.t.id) + "');this.closest('.sl-best').remove();\">⭐ Add</button><button type=\"button\" class=\"sl-b as\" onclick=\"crmShortAdd_('" + id + "','" + esc(x.t.id) + "');document.getElementById('crmPickSheet')?.remove();crmShortAssign_('" + esc(x.t.id) + "');\">🎯 Assign</button></div></div>"; }).join("") || '<div class="sl-empty">No tutor found.</div>';
     };
     var sh = crmSheet_("➕ Add or assign a tutor", '<p style="font-size:12px;color:#64748b;margin:0 0 6px;">These fit the class, subject and gender. Nearby first, far ones at the bottom. To add anyone else, search the name.</p><input class="input" id="slQ" placeholder="🔍 Search name, area, subject, phone" style="margin:6px 0 8px;"><div id="slRes">' + draw("") + "</div>");
     var qi = sh.querySelector("#slQ"); qi.oninput = function () { sh.querySelector("#slRes").innerHTML = draw(qi.value); };
@@ -12078,7 +12350,8 @@ function crmSrcReasonSheet_(from, to) {
       sel.addEventListener("change", function () { setTimeout(tutorSum, 0); });
     }
     var s2 = $("lmTutorSum"), v = sel.value, l = activeLeadModalData || {};
-    s2.innerHTML = (v ? "✅ Tutor: <b>" + esc(v) + "</b>" : '<span class="lmts-none">No tutor yet. Pick one from the ⭐ Shortlist below (🎯 Assign), or ➕ Add tutor.</span>') +
+    var dO = v && sel.options[sel.selectedIndex], dH = dO && dO.dataset.tid ? tdTagsId_(dO.dataset.tid) : "";
+    s2.innerHTML = (v ? "✅ Tutor: <b>" + esc(v) + "</b>" + (dH ? '<div class="du-l">' + dH + "</div>" : "") : '<span class="lmts-none">No tutor yet. Pick one from the ⭐ Shortlist below (🎯 Assign), or ➕ Add tutor.</span>') +
       (v ? '<button type="button" class="lmts-b" onclick="crmShortPick_(\'' + esc(String(l.id || "")) + '\')">🔁 Change tutor</button>' : "") +
       (v ? '<button type="button" class="lmts-s" onclick="crmRemoveTutor_()">Remove tutor</button>' : "") +
       '<button type="button" class="lmts-s" onclick="var b=this.closest(\'.lm-pick\');b.classList.toggle(\'lm-show\');this.textContent=b.classList.contains(\'lm-show\')?\'Hide full list\':\'Full tutor list\';">Full tutor list</button>';
@@ -12096,6 +12369,7 @@ function crmSrcReasonSheet_(from, to) {
   };
   crmShortAssign_ = function (tid) {
     var t = (crmData.tutors || []).find(function (x) { return String(x.id) === String(tid); }), sel = $("lmTutor"); if (!t || !sel) return;
+    if (tdBlocked_(t, (activeLeadModalData || {}).assignedTutorId)) { tdStop_(t); return; } // documents not verified
     var find = function () { return [].find.call(sel.options, function (o) { return String(o.dataset.tid || "") === String(t.id); }); };
     var sr = $("lmTutorSearch"); if (sr) sr.value = "";
     try { populateLeadTutorDropdown(); } catch (e) {}
@@ -12264,7 +12538,7 @@ function crmSrcReasonSheet_(from, to) {
     sh.querySelector("#arDef").onclick = function () { sh.querySelector("#arTx").value = DEFAULT_GROUPS; };
     sh.querySelector("#arSave").onclick = async function () {
       var b = this; if (b.disabled) return; b.disabled = true; b.textContent = "⏳ Saving…";
-      var r = await postToBackend({ action: "saveAreaGroups", areaGroups: sh.querySelector("#arTx").value });
+      var r = await postToBackend({ action: "saveAreaGroups", areaBase: cur, areaGroups: sh.querySelector("#arTx").value });
       if (r && r.status === "ok") { crmData.areaGroups = r.areaGroups || ""; toast("✅ Nearby areas saved"); closeSheet(); } else { toast("❌ " + ((r && r.message) || "Could not save")); b.disabled = false; b.textContent = "💾 Save"; }
     };
   };
@@ -12938,6 +13212,7 @@ function crmSrcReasonSheet_(from, to) {
       '<div class="tm-mt">' + e_(L.area || "-") + (L.fee && !/discuss/i.test(L.fee) ? " · " + e_(L.fee) : "") + (L.gender && !/any|no pref/i.test(L.gender) ? " · " + e_(L.gender.replace(/ preferred/i, "")) : "") + "</div>" +
       '<div class="tm-mt">' + (L.parent ? "Parent <em>" + e_(L.parent) + "</em> · " : "") + "Coordinator <em>" + e_(L.coord || "Unassigned") + "</em></div>" + say_(it) +
       (n.s ? '<div class="tm-fn"><span><b>' + n.s + "</b>Sent</span><span><b>" + n.d + "</b>Delivered</span><span><b>" + n.r + '</b>Read</span><span class="i"><b>' + n.i + "</b>Interested</span></div>" : "") + "</button>";
+    var la = it.open ? laLine_((crmData.leads || []).filter(function (x) { return String(x.id) === String(L.id); })[0], "laBoard_") : ""; if (la) h += '<div class="la-b">' + la + "</div>";
     if (!open) return h + "</section>";
     var g = function (title, note, arr) { return arr.length ? '<div class="tm-g"><span>' + title + " (" + arr.length + ")</span>" + (note ? "<small>" + note + "</small>" : "") + "</div>" + arr.map(function (x) { return row_(it, x); }).join("") : ""; };
     var used = {}, take = function (arr, f) { return arr.filter(function (x) { if (used[x.id] || (f && !f(x))) return false; used[x.id] = 1; return true; }); };
@@ -13061,6 +13336,7 @@ function crmSrcReasonSheet_(from, to) {
     var id = it.lead.id, l = (crmData.leads || []).find(function (x) { return String(x.id) === id; });
     if (!l || !(crmData.tutors || []).some(function (x) { return String(x.id) === String(tid); })) { toast("⚠ This lead or teacher is not on your phone yet. Tap Sync, then try again."); return; }
     if (String(l.assignedTutor || "").trim()) { toast("⚠ This lead already has a teacher: " + String(l.assignedTutor).split("(")[0].trim()); return; }
+    var dT = (crmData.tutors || []).filter(function (x) { return String(x.id) === String(tid); })[0]; if (tdBlocked_(dT)) { tdStop_(dT); return; } // documents not verified
     var others = it.teachers.filter(function (x) { return x.interested && String(x.id) !== String(tid); }), due = [t.paid ? "" : "₹400", t.docs ? "" : "documents"].filter(Boolean).join(" and "), fT = (crmData.tutors || []).filter(function (x) { return String(x.id) === String(tid) && hasActiveFlag(x); })[0];
     if (others.length || due || fT) {
       if (!await uiConfirm_("Fix the demo with " + t.name + "?" + (fT ? "\n\n🚩 This teacher is flagged. " + flagLine_(fT).replace("\n", ". ") : "") + (due ? "\n\nStill pending from this teacher: " + due + "." : "") + (others.length ? "\n\nWhen you save, " + others.map(function (x) { return x.name; }).join(", ") + " will be told on WhatsApp that the tuition has gone to another teacher." : ""), { icon: fT ? "🚩" : "📅", ok: "Continue", danger: !!fT })) return;
@@ -13091,6 +13367,7 @@ function crmSrcReasonSheet_(from, to) {
         else { toast("⚠ " + ((r && r.message) || "Could not save. Please try again.")); draw_(); }
       } });
   }
+  window.laBoard_ = function (id) { var l = OB.leadId, tb = OB.tab, o = document.getElementById("crmPickSheet"); if (o) o.remove(); crmArea_(id, false, true, function () { crmOutBoard_(l, null, tb); }); }; // 25 Dec 2026: set the area of a lead, then back here with the new matches
   window.crmOutBoard_ = function (leadId, preIds, tab) {
     if (!isStaff_()) { toast("Please log in first."); return; }
     hideNeeds_();
@@ -13650,7 +13927,7 @@ body.crm-open button{touch-action:manipulation}
   /* dates (All / 24 Hours / 7 Days / 30 Days) come out of "More filters", right under the status chips */
   try {
     var tb = $("tdTabs"), rg = $("tdRange"), ri = $("tdRangeInfo");
-    // 24 Dec 2026: the dates are inside Filters
+    // 25 Dec 2026: the dates are under the buttons, outside Filters
   } catch (e) {}
   /* (3) count boxes and badges go inside one "📊 Summary" line (tap to open) */
   try {
@@ -14116,9 +14393,56 @@ html.crm-compact #view-crm .card.tc2:not(.cc-open) .tc2-st.rd{display:none!impor
 .df-s{margin:14px 0 8px;font-size:14px;color:#14296b}.df-s.red{color:#b91c1c}.df-c.cb{border-color:#fca5a5;background:#fef2f2}.df-c.hit{outline:3px solid #93c5fd}
 .df-p{margin:2px 0 10px}.df-p span{display:block;height:6px;border-radius:9px;background:#e2e8f0;overflow:hidden}.df-p i{display:block;height:100%;border-radius:9px;background:#16a34a}.df-p small{display:block;margin-top:5px;font-size:12.5px;line-height:1.4;color:#334155}.df-k{margin:0 0 10px!important;padding:7px 10px;border-radius:10px;background:#eff6ff;color:#1e3a8a!important;font-size:12.5px!important}
 #dfTop:empty{display:none}#dfTop{margin:0 0 10px}
+.te-lost{background:#fffbeb!important;border:1px solid #fcd34d;color:#713f12!important}.fnd>.sg button{min-height:40px}.fnd>#tdRange,.fnd>#leadRange{flex:0 0 100%}#panel-leads .fnd>#leadRange,#panel-tutors .fnd>#tdRange{max-width:none!important;flex:0 0 100%!important}
+.ta-h{margin:14px 0 8px;font-size:14.5px;color:#14296b}#taQ{width:100%;box-sizing:border-box;margin:9px 0;font-size:16px}#taOn[hidden]{display:none}.ta-no{font-size:13px;color:#475569}.ta-out{display:block;min-height:42px;margin:12px 0 0;padding:0;border:0;background:none;color:#1d4ed8;font-family:inherit;font-size:13.5px;font-weight:700;text-align:left;cursor:pointer}
+#taC button small,#taOn button small{display:block;font-size:12px;font-weight:500;opacity:.8}#taC button:has(small),#taOn button:has(small){height:auto;padding-top:7px;padding-bottom:7px;text-align:left}
+.la-l{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:42px;margin:8px 0 0;padding:8px 12px;border:1px solid #fcd34d;border-radius:12px;background:#fffbeb;color:#78350f;font-family:inherit;font-size:13.5px;font-weight:700;text-align:left;cursor:pointer}.la-l u{color:#1d4ed8;text-decoration:none;font-weight:800;flex:none}
+.la-b{padding:0 14px 12px}.la-b .la-l{margin-top:0}
+.du{display:inline-block;margin:0 5px 0 0;padding:2px 8px;border-radius:7px;background:#fee2e2;color:#991b1b;font-size:12px;font-weight:800;line-height:1.5;white-space:nowrap}.du-l{display:block;margin-top:5px}.sl-b.lk{background:#e2e8f0!important;color:#475569!important;border-color:#cbd5e1!important;box-shadow:none!important}
+.crm-qnav>button.crm-qn-needs{overflow:visible!important;color:#334155!important}.crm-qnav>button.crm-qn-needs>span{background:#f1f5f9!important}.crm-qnav>button.crm-qn-needs.on{color:#fff!important}.crm-qnav>button.crm-qn-needs.on>span{background:rgba(255,255,255,.16)!important;color:#fff!important}
+@media(min-width:1000px){#crmQnav>button.crm-qn-needs{color:#dbe4ff!important}#crmQnav>button.crm-qn-needs>span{background:rgba(255,255,255,.1)!important}}
+.clm-card,.clm-top .clm-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.clm-card{background:#fef9c3;border:2px solid #eab308;border-radius:12px;padding:10px 12px;margin:0 0 10px}
+.clm b{display:block;font-size:14px;color:#0f172a}.clm small{display:block;font-size:12px;color:#475569}
+.clm-b{flex:0 0 auto;background:#15803d;color:#fff;border:0;border-radius:10px;min-height:44px;padding:0 14px;font-size:14px;font-weight:800;cursor:pointer}
+.clm-done{background:#f0fdf4;border:1px solid #86efac;border-radius:10px;padding:8px 12px;margin:0 0 10px;font-size:13px;font-weight:700;color:#166534}
+.clm-top{background:#fef9c3;border:2px solid #eab308;border-radius:14px;padding:10px;margin:0 0 12px}
+.clm-top h4{margin:0;font-size:14px;color:#0f172a}.clm-top h4 small{display:inline;font-weight:600}
+.clm-top .clm-row{background:#fff;border-radius:10px;padding:8px 10px;margin-top:6px}.clm-top .clm-row div{min-width:0}
+.clm-o{flex:0 0 auto;background:#fff;color:#0f172a;border:1.5px solid #94a3b8;border-radius:10px;min-height:44px;padding:0 12px;font-size:13px;font-weight:700;cursor:pointer}
+.clm-card.soft{background:#f8fafc;border:1px solid #cbd5e1}
+.fee-b{display:block;width:100%;min-height:42px;margin:0 0 8px;background:#f5f3ff;color:#5b21b6;border:1.5px solid #c4b5fd;border-radius:10px;font-size:13.5px;font-weight:800;cursor:pointer}
+.fee-box{margin-top:14px;padding-top:12px;border-top:2px dashed #cbd5e1}.fee-box h4{margin:0 0 4px;font-size:15px}.fee-box>p:first-of-type{margin:0 0 6px;font-size:12.5px;color:#475569}
+.crm-links:has(#crmEntMenu){grid-template-columns:1fr 1fr!important}.crm-lk.fee{background:#b45309!important;color:#fff!important}
+#laStrip{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;margin:0 0 10px;padding:6px 14px;border:1px solid #fde68a;border-radius:14px;background:#fffbeb;color:#713f12;font-family:inherit;font-size:13.5px;text-align:left;cursor:pointer}#laStrip u{font-weight:800;color:#1d4ed8;text-decoration:none}
 
 .nofit{font-style:normal;font-weight:700;color:#92400e}
 #nsBar{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:99990;max-width:520px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:12px 12px 12px 16px;border-radius:16px;background:#7f1d1d;color:#fff;box-shadow:0 10px 30px rgba(15,23,42,.35)}#nsBar div{flex:1;min-width:0}#nsBar b{display:block;font-size:15px;overflow-wrap:anywhere}#nsBar small{display:block;font-size:13px;color:#fecaca}#nsBar button{min-height:44px;border:0;border-radius:12px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}#nsBar .ns-y{padding:0 14px;background:#fff;color:#7f1d1d;white-space:nowrap}#nsBar .ns-x{width:40px;background:transparent;color:#fff}
 </style>
+<script>
+function appStandalone_() { return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true; }
+var appPrompt_ = null;
+window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); appPrompt_ = e; });
+function appInstall_() {
+  if (appPrompt_) { appPrompt_.prompt(); appPrompt_ = null; return; }
+  var ios = /iphone|ipad|ipod/i.test(navigator.userAgent), old = document.getElementById("appHowOv"); if (old) old.remove();
+  var ov = document.createElement("div"); ov.id = "appHowOv";
+  ov.style.cssText = "position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:100001;display:flex;align-items:center;justify-content:center;padding:16px;";
+  ov.innerHTML = '<div style="background:#fff;color:#0f172a;border-radius:16px;max-width:360px;width:100%;padding:20px;font-size:14.5px;line-height:1.7;"><b style="font-size:17px;">📲 Install App</b><br>' +
+    (ios ? 'iPhone पर Safari में:<br>1. नीचे <b>Share</b> (⬆️) दबाइए<br>2. <b>Add to Home Screen</b> चुनिए' : 'Chrome में:<br>1. ऊपर <b>⋮</b> (तीन बिंदु) दबाइए<br>2. <b>Install app</b> या <b>Add to Home screen</b> चुनिए<br>3. <b>Install</b> दबाइए') +
+    '<button type="button" style="display:block;width:100%;margin-top:12px;padding:11px;border:0;border-radius:10px;background:#14296b;color:#fff;font-weight:800;">OK</button></div>';
+  ov.querySelector("button").onclick = function () { ov.remove(); };
+  document.body.appendChild(ov);
+}
+
+(function () {
+  if (appStandalone_()) return;
+  var b = document.createElement("button"); b.type = "button"; b.id = "appInstallCrm"; b.textContent = "📲 Install CRM App";
+  b.style.cssText = "display:block;margin:14px auto;padding:11px 18px;border:1.5px solid #14296b;border-radius:12px;background:#fff;color:#14296b;font-weight:800;font-size:14px;";
+  b.onclick = appInstall_;
+  var login = document.getElementById("loginUser"), box = login && (login.closest(".card") || login.parentElement);
+  if (box) box.appendChild(b);
+})();
+</script>
 </body>
 </html>

@@ -1,0 +1,36 @@
+{
+ "id": "/index.html?app=tutor#update-tutor-profile",
+ "name": "Alenn Tutor",
+ "short_name": "Alenn Tutor",
+ "start_url": "/index.html?app=tutor#update-tutor-profile",
+ "scope": "/index.html",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#1d4ed8",
+ "icons": [
+  {
+   "src": "app-tutor-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "app-tutor-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "app-tutor-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "app-tutor-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

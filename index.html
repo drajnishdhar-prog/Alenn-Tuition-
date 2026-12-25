@@ -12,6 +12,7 @@
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
   <meta name="bingbot" content="index, follow" />
   <meta name="apple-mobile-web-app-title" content="Alenn Tuition Bureau Varanasi" />
+  <script>(function(){function on(){if(!/app=tutor|update-tutor-profile|tutor-portal|tutor-registration|tutor-success/i.test(location.search+location.hash)||document.getElementById("appMan"))return;var h=document.head,add=function(t,a){var e=document.createElement(t);for(var k in a)e.setAttribute(k,a[k]);h.appendChild(e);};add("link",{id:"appMan",rel:"manifest",href:"app-tutor.webmanifest"});add("link",{rel:"apple-touch-icon",href:"app-tutor-192.png"});add("meta",{name:"apple-mobile-web-app-capable",content:"yes"});var m=document.querySelector('meta[name="apple-mobile-web-app-title"]');if(m)m.content="Alenn Tutor";}window.appManifest_=on;on();window.addEventListener("hashchange",on);})();</script>
   <meta name="application-name" content="Alenn Tuition Bureau Varanasi" />
   <meta name="geo.region" content="IN-UP" />
   <meta name="geo.placename" content="Varanasi, Uttar Pradesh" />
@@ -1596,7 +1597,7 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
               <span class="badge b-blue">₹400 / Year</span>
             </div>
             <p class="clamp2 pp-desc" style="font-size:12.5px;color:var(--muted);margin:8px 0 12px;">₹400 registration fee (valid 1 year / 365 days) or ₹400 annual renewal charge on PhonePe's secure page (any UPI app, Cards, NetBanking).</p>
-            <a class="btn" style="background:#5f259f;color:#fff;" href="#" onclick="return tutorPhonePePay(event)">🟣 Pay ₹400 Now via PhonePe</a>
+            <div class="feeby-slot"></div><a class="btn" style="background:#5f259f;color:#fff;" href="#" onclick="return tutorPhonePePay(event)">🟣 Pay ₹400 Now via PhonePe</a>
           </div>
           <div id="payCardFee" class="card" style="margin:0;background:#f8fafc;">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -2764,7 +2765,7 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
             <span class="badge b-green">₹400 • 365 Days</span>
           </div>
           <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;">Pay with any UPI app, Card or Net Banking on PhonePe's secure page. Your CRM status marks as <b>Paid</b> automatically once the payment is confirmed.</p>
-          <a class="btn btn-primary" href="#" onclick="return tutorPhonePePay(event)">🟣 Pay ₹400 Now via PhonePe</a>
+          <div class="feeby-slot"></div><a class="btn btn-primary" href="#" onclick="return tutorPhonePePay(event)">🟣 Pay ₹400 Now via PhonePe</a>
         </div>
       </div>
 
@@ -7479,6 +7480,7 @@ function nfRenderGoogleButton(containerId, mode, text) {
 async function initGoogleSignIn() {
   const cfg = await nfApiGet("action=getConfig");
   try { teamWeb_(cfg && cfg.team); } catch (e) {}
+  try { window.alennAreas_ = (cfg && cfg.areas) || ""; if (window.AQ_) AQ_.set(alennAreas_); } catch (e) {} // 25 Dec 2026: names of areas for "near which area?"
   nfGoogleClientId = cfg?.paymentConfig?.googleClientId || "";
   if (!nfGoogleClientId) return;
   const s = document.createElement("script");
@@ -7587,7 +7589,7 @@ function tutorDynamicPay(ev, anchor) {
     const w = window.open("", "_blank");
     try { ppWaitPage_(w); } catch (e) {}
     const go = function (u) { if (w) { w.location.href = u; } else { window.location.href = u; } };
-    postToBackend({ action: "createPaymentLink", kind: "tutorReg", phone: ph })
+    postToBackend({ action: "createPaymentLink", kind: "tutorReg", phone: ph, feeBy: feeByGet_(), feeLink: feeByLinked_() })
       .then(function (r) {
         if (r && r.status === "ok" && r.dynamic === false && r.message) { try { toast("ℹ️ " + r.message); } catch (e) {} }
         go(r && r.status === "ok" && /^https:\/\//.test(r.url || "") ? r.url : staticUrl);
@@ -7596,6 +7598,14 @@ function tutorDynamicPay(ev, anchor) {
   };
   if (phone) run(phone); else askPayPhone_(run);
   return false;
+}
+
+function payBoxOther_(ov) {
+  var go = ov.querySelector("#payPhoneGo"); go.textContent = "🟣 PhonePe से ₹400 भरें"; go.style.background = "#5f259f";
+  var b = document.createElement("button"); b.type = "button"; b.id = "payOther"; b.textContent = "💳 Razorpay / UPI QR से भरें";
+  b.style.cssText = "display:block;width:100%;margin-top:8px;padding:11px;border:1px solid #cbd5e1;background:#fff;color:#1e293b;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;";
+  b.onclick = function () { ov.remove(); var ok = document.getElementById("view-tutor-success"), done = ok && ok.classList.contains("active"); (done ? switchSuccessPayTab : switchPayTab)("razorpay"); var t = document.getElementById(done ? "sptab-razorpay" : "ptab-razorpay"); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); };
+  go.parentNode.insertAdjacentElement("afterend", b);
 }
 
 /* ---------- 🟣 PhonePe checkout for the ₹400 tutor fee (amount is fixed on the server) ---------- */
@@ -7614,7 +7624,7 @@ function tutorPhonePePay(ev) {
     };
     try { toast("⏳ Opening PhonePe secure checkout..."); } catch (e) {}
     const attempt = function (n) {
-      postToBackend({ action: "createPhonePeOrder", kind: "tutorReg", phone: ph }).then(function (r) {
+      postToBackend({ action: "createPhonePeOrder", kind: "tutorReg", phone: ph, feeBy: feeByGet_(), feeLink: feeByLinked_() }).then(function (r) {
         if (r && r.status === "ok" && r.dynamic && /^https:\/\//.test(r.url || "")) { go(r.url); return; }
         if (r && r.code === "TUTOR_NOT_FOUND" && n < 3) { setTimeout(function () { attempt(n + 1); }, 3000); return; }
         if (r && r.code === "TUTOR_NOT_FOUND") { fail("⚠ We could not find a registration for this mobile number. Please check the number, or use Razorpay."); return; }
@@ -7623,7 +7633,7 @@ function tutorPhonePePay(ev) {
     };
     attempt(1);
   };
-  if (phone) run(phone); else askPayPhone_(run);
+  if (phone) run(phone); else askPayPhone_(run, true);
   return false;
 }
 
@@ -7676,7 +7686,7 @@ function customPhonePePay(ev) {
   return false;
 }
 
-function askPayPhone_(onDone) {
+function askPayPhone_(onDone, pp) {
   var old = document.getElementById("payPhoneOv"); if (old) old.remove();
   var ov = document.createElement("div"); ov.id = "payPhoneOv";
   ov.style.cssText = "position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:100000;display:flex;align-items:center;justify-content:center;padding:16px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;";
@@ -7684,11 +7694,13 @@ function askPayPhone_(onDone) {
     '<div style="font-size:18px;font-weight:700;margin-bottom:4px;">Tutor Registration Payment</div>' +
     '<div style="font-size:13px;color:#475569;margin-bottom:14px;">Enter the 10-digit mobile number you registered with, so we can match the payment to your profile.</div>' +
     '<input id="payPhoneInp" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" autocomplete="tel" style="width:100%;box-sizing:border-box;padding:12px;font-size:16px;border:1px solid #cbd5e1;border-radius:8px;">' +
-    '<div id="payPhoneErr" style="color:#dc2626;font-size:12px;min-height:16px;margin:6px 0;"></div>' +
+    '<div id="payPhoneErr" style="color:#dc2626;font-size:12px;min-height:16px;margin:6px 0;"></div>' + '<div class="feeby-slot"></div>' +
     '<div style="display:flex;gap:8px;"><button type="button" id="payPhoneCancel" style="flex:1;padding:11px;border:1px solid #cbd5e1;background:#fff;border-radius:8px;font-size:14px;cursor:pointer;">Cancel</button>' +
     '<button type="button" id="payPhoneGo" style="flex:2;padding:11px;border:0;background:#16a34a;color:#fff;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;">Continue to Pay \u20B9400</button></div>' +
     '<div style="font-size:11.5px;color:#64748b;margin-top:8px;text-align:center;">Already paid part of the \u20B9400? Only the balance will be charged.</div></div>';
   document.body.appendChild(ov);
+  feeByPaint_();
+  if (pp) payBoxOther_(ov);
   var inp = document.getElementById("payPhoneInp"); inp.focus();
   function close() { ov.remove(); }
   function submit() {
@@ -10069,6 +10081,198 @@ footer .foot-groups{grid-column:1/-1;grid-row:2;max-width:none!important;margin:
     var y = scrollY, t = document.getElementById("toTopBtn"); if (t) addEventListener("scroll", function () { t.classList.toggle("dn", scrollY >= y); y = scrollY; }, { passive: true });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
+})();
+</script>
+<script>
+/* 25 Dec 2026: one colony name, more than one place in the city: the form asks "near which area?" (one tap, not compulsory). The list of areas comes from the CRM, More, Nearby areas. */
+(function () {
+const OUTREACH_ALIAS_ = { mahmurganj: "mahmoorganj", mehmoorganj: "mahmoorganj", mahmoorgunj: "mahmoorganj", mahmurgunj: "mahmoorganj", chhitupur: "chhittupur", chitupur: "chhittupur", chittupur: "chhittupur", sundarpur: "sunderpur", dlw: "blw", cantonment: "cantt", sigara: "sigra", bhelupura: "bhelupur", pahariya: "paharia", rathayatra: "rathyatra" };
+function outreachAreaKey_(x) { const k = String(x || "").toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g, ""); return OUTREACH_ALIAS_[k] || k; }
+function outreachLines_(src) { // the text of "Nearby areas" -> its lines; .names keeps the words as written
+  const names = {}, out = String(src || "").split(/\n+/).map(function (line) { return line.split(/[,;]+/).map(function (n) { const k = outreachAreaKey_(n); if (k.length >= 3 && !names[k]) names[k] = n.trim(); return k; }).filter(function (k) { return k.length >= 3; }); }).filter(function (g) { return g.length; });
+  out.names = names; return out;
+}
+function outreachCommon_(k) { return k !== "ramnagar" && /^(new|nayi|nai|naya|old|purana|purani|shri|sri)?(ashok|gandhi|mahatmagandhi|nehru|indira|rajiv|rajeev|sanjay|patel|sardarpatel|shastri|shivaji|ambedkar|azad|bhagatsingh|subhash|tilak|tagore|rajendra|vivek|vivekanand|vivekananda|gautam|buddha|ram|sitaram|shiv|shiva|shankar|ganesh|hanuman|bajrang|krishna|radha|radhakrishna|durga|laxmi|lakshmi|saraswati|gayatri|kamla|kamala|maruti|sai|surya|adarsh|anand|shanti|prem|vikas|ekta|avasvikas|awasvikas|model|officers?|teachers?|doctors?|professors?|bank|lic|postal|new|nai|nayi|gyan|green|aditya|vrindavan|mathura|ayodhya|ganga|yamuna|hari|om|jagdamba|parvati|vishnu|narayan|lalita|sundar|surbhi|vaishnavi|brahmanand)(nagar|colony|puram|puri|vihar|bihar|enclave|kunj|bagh|basti|dham|city|extension|nagri|nagari|residency)+$/.test(String(k || "")); }
+function outreachApart_(all, a, b) { return !!all[a] && !!all[b] && !all[a].some(function (x) { return all[b].indexOf(x) > -1; }); } // never in one line of the list
+function outreachKnown_(all, x) { // "Ashok Vihar" and "Ashok Vihar Colony" are one name
+  const k = outreachAreaKey_(x); if (all[k]) return k; const s = k.replace(/colony$/, ""); return s !== k ? (s.length > 3 && all[s] ? s : "") : k.length > 5 && all[k + "colony"] ? k + "colony" : "";
+}
+function outreachKnown_(all, x) { // "Ashok Vihar" and "Ashok Vihar Colony" are one name
+  const k = outreachAreaKey_(x); if (all[k]) return k; const s = k.replace(/colony$/, ""); return s !== k ? (s.length > 3 && all[s] ? s : "") : k.length > 5 && all[k + "colony"] ? k + "colony" : "";
+}
+function outreachRead_(text, all, raw) {
+  const T = String(text || ""), out = []; let base = 0;
+  T.split(/[,;\n\/|]/).forEach(function (seg) {
+    const w = []; seg.replace(/[a-z0-9\u0900-\u097f]+/gi, function (x, i) { w.push([i, i + x.length, x]); return x; });
+    let at = []; const p = seg.indexOf("(");
+    for (let i = 0; i < w.length; i++) for (let n = 1; n <= 5 && i + n <= w.length; n++) { const k = outreachKnown_(all, w.slice(i, i + n).map(function (x) { return x[2]; }).join("")); if (k) at.push({ k: k, a: w[i][0], b: w[i + n - 1][1] }); }
+    at = at.filter(function (x) { return !at.some(function (y) { return y.b - y.a > x.b - x.a && y.a <= x.a && y.b >= x.b && (x.k === y.k || outreachApart_(all, x.k, y.k)); }); });
+    if (p > -1) { // "Ashok Nagar (BHU)": the brackets say which one
+      const inB = at.filter(function (x) { return x.a > p; });
+      if (inB.length) at = at.filter(function (x) { x.q = !(x.a > p && (outreachCommon_(x.k) || outreachTwins_(all)[x.k])); return x.a > p || x.b > p || !inB.every(function (y) { return outreachApart_(all, x.k, y.k); }); });
+    }
+    at.forEach(function (x) { x.a += base; x.b += base; out.push(x); }); base += seg.length + 1;
+  });
+  if (raw) return out;
+  const tw = outreachTwins_(all), sure = out.filter(function (x) { return !outreachCommon_(x.k); });
+  return out.filter(function (x) { // "Ashok Nagar, Sigra" is the one near Sigra, "Chhittupur, Sigra" is Chandua Chhittupur
+    if (x.q) return true; const o = sure.filter(function (y) { return y.k !== x.k; }); if (!o.length || !o.every(function (y) { return outreachApart_(all, x.k, y.k); })) return true;
+    return !(outreachCommon_(x.k) || (tw[x.k] || []).some(function (z) { return o.some(function (y) { return !outreachApart_(all, z, y.k); }); }));
+  });
+}
+function outreachTwins_(all) { // short name -> longer names with it inside, that are another place
+  if (all.$twins) return all.$twins; const out = {}, N = all.$names || {};
+  Object.keys(N).forEach(function (K) { const w = N[K].split(/[^a-z0-9\u0900-\u097f]+/i).filter(Boolean); if (w.length < 2 || !all[K]) return;
+    for (let i = 0; i < w.length; i++) for (let n = 1; n < w.length && i + n <= w.length; n++) { const k = outreachKnown_(all, w.slice(i, i + n).join("")); if (k === K || !k || !outreachApart_(all, k, K) || (N[K].indexOf("(") > -1 && i > 0)) continue; const l = out[k] = out[k] || []; if (l.every(function (z) { return outreachApart_(all, z, K); })) l.push(K); } });
+  all.$twins = out; return out;
+}
+function outreachMain_(all, k, n) { // the best known places next to an area
+  const N = all.$names || {}, seen = [], g = (all.$lines || [])[(all[k] || [])[0]] || []; const like = function (a, b) { return a.indexOf(b) > -1 || b.indexOf(a) > -1; };
+  g.forEach(function (x) { if (seen.length < (n || 1) && !like(x, k) && !outreachCommon_(x) && !seen.some(function (y) { return like(x, y); })) seen.push(x); }); return seen.map(function (x) { return N[x] || x; });
+}
+function outreachAsk_(area, extra, all, home) { // home = a parent: the address must fit the area
+  const T = String(area || ""); if (/online|outside varanasi|\(india\)|,\s*india\b|global|\bnri\b/i.test(T)) return null;
+  const tw = outreachTwins_(all), raw = outreachRead_(T, all, true), X = outreachLocsIn_(T + ", " + (extra || ""), all), N = all.$names || {};
+  const nice = function (v) { return v.replace(/\s+/g, " ").replace(/(^| )([a-z])/g, function (m, p, q) { return p + q.toUpperCase(); }); };
+  for (let i = 0; i < raw.length; i++) {
+    const x = raw[i], w = tw[x.k] || [], com = outreachCommon_(x.k); if (x.q || (!w.length && !com)) continue;
+    const o = X.filter(function (y) { return y !== x.k && !outreachCommon_(y); }), me = o.some(function (y) { return !outreachApart_(all, x.k, y); }), other = o.some(function (y) { return w.some(function (z) { return !outreachApart_(all, z, y); }); });
+    if (me !== other || (com && o.length)) continue;
+    const opt = [x.k].concat(w).map(function (k) { const near = outreachMain_(all, k, 2); return { k: k, near: near, put: k === x.k ? nice(T.slice(x.a, x.b)) + (near[0] ? " (" + near[0] + ")" : "") : N[k] }; });
+    return { kind: w.length ? "two" : "common", name: nice(T.slice(x.a, x.b)), a: x.a, b: x.b, opts: opt };
+  }
+  if (home && raw.length === 1 && !raw[0].q) { // "Kaushalesh Nagar" of one area, but the address names only far areas
+    const x = raw[0], o = X.filter(function (y) { return y !== x.k && !outreachCommon_(y); }), F = o.filter(function (y) { return outreachApart_(all, x.k, y) && outreachHopsOf_(all, x.k, y) > 1; });
+    if (F.length && F.length === o.length) { const near = outreachMain_(all, x.k, 2), nm = nice(T.slice(x.a, x.b)); return { kind: "far", name: nm, a: x.a, b: x.b, opts: [{ k: x.k, near: near, put: nm + (near[0] ? " (" + near[0] + ")" : "") }].concat(F.slice(0, 2).map(function (y) { return { k: x.k + ">" + y, near: [N[y]], put: (all.$lines || []).some(function (l) { return l[0] === x.k; }) ? N[y] : nm + " (" + N[y] + ")", at: y }; })) }; }
+  }
+  if (raw.length || X.length) return null;
+  const s0 = T.split(/[,;\n]/)[0].replace(/\s*\(\s*\d*\s*\)\s*$/, "").trim(), s = s0.replace(/\s+/g, " "), bare = T.toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g, " ").replace(/\b(varanasi|banaras|benaras|kashi|uttar|pradesh|up|all|any|anywhere|whole|every|area|areas|place|places|city|near|around|to|in|at|the|of|km|\d+)\b/g, "").trim();
+  const a = Math.max(0, T.indexOf(s0)); return bare.length < 3 ? { kind: "none", name: "", a: T.length, b: T.length, opts: [] } : { kind: "new", name: s, a: a, b: a + s0.length, opts: Object.keys(N).filter(function (k) { return N[k].indexOf("(") > 0 && outreachAreaKey_(N[k].split("(")[0]).replace(/colony$/, "") === outreachAreaKey_(s).replace(/colony$/, ""); }).map(function (k) { return { k: k, near: outreachMain_(all, k, 2), put: N[k] }; }) };
+}
+function outreachPut_(area, q, put) { if (q.kind === "none") return String(area || "").trim() ? put + ", " + String(area).trim() : put; return String(area).slice(0, q.a) + put + String(area).slice(q.b); }
+function outreachHopsOf_(all, a, b) { // 0 = same line, 1 = the next line over
+  const G = all.$lines || [], A = all[a] || [], B = all[b] || []; if (A.some(function (x) { return B.indexOf(x) > -1; })) return 0;
+  return A.some(function (x) { return G[x].some(function (k) { return !outreachCommon_(k) && (all[k] || []).some(function (l) { return B.indexOf(l) > -1; }); }); }) ? 1 : 2;
+}
+function outreachAll_(groups) { // area -> its lines
+  if (groups.$all) return groups.$all; const all = {}; groups.forEach(function (g, i) { g.forEach(function (k) { (all[k] = all[k] || []).push(i); }); });
+  Object.defineProperty(all, "$names", { value: groups.names || {} }); Object.defineProperty(all, "$lines", { value: groups }); Object.defineProperty(all, "$twins", { value: null, writable: true });
+  Object.defineProperty(groups, "$all", { value: all }); return all;
+}
+function outreachLocsIn_(text, all) { const f = {}; outreachRead_(text, all).forEach(function (x) { f[x.k] = 1; }); return Object.keys(f); }
+  var ALL = null, POP = ["Lanka", "Sigra", "Bhelupur", "DLW", "Cantt", "Pandeypur", "Sarnath", "Shivpur", "Ramnagar", "Chitaipur"], ON = [];
+  function E(x) { return String(x == null ? "" : x).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]; }); }
+  function $(i) { return typeof i === "string" ? document.getElementById(i) : i; }
+  function like(a, b) { var m = a.length, n = b.length, p = [], i, j, c; for (j = 0; j <= n; j++) p[j] = j; for (i = 1; i <= m; i++) { c = [i]; for (j = 1; j <= n; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; } return m && n ? 1 - p[n] / Math.max(m, n) : 0; }
+  function plain(k) { return !outreachCommon_(k) && ALL.$names[k] && ALL.$names[k].indexOf("(") < 0; }
+  function find(q) { q = outreachAreaKey_(q); if (!q) return []; var K = Object.keys(ALL.$names).filter(plain), r = K.filter(function (k) { return k.indexOf(q) > -1; }).sort(function (a, b) { return (b.indexOf(q) === 0) - (a.indexOf(q) === 0) || a.length - b.length; });
+    if (!r.length && q.length > 3) r = K.map(function (k) { return [k, like(q, k)]; }).filter(function (x) { return x[1] >= 0.55; }).sort(function (a, b) { return b[1] - a[1]; }).map(function (x) { return x[0]; }); return r.slice(0, 6); }
+  function css() { if ($("aqCss")) return; var s = document.createElement("style"); s.id = "aqCss"; s.textContent = ".aq{margin:8px 0 14px;padding:12px;border:1px solid #bfdbfe;border-radius:14px;background:#eff6ff;color:#0f172a;text-align:left;font-size:14px;line-height:1.45}.aq[hidden]{display:none!important}.aq b{display:block;font-size:15px;font-weight:800}.aq p{margin:2px 0 8px;font-size:13px;color:#475569}.aq-c{display:flex;flex-wrap:wrap;gap:8px}.aq-c button{min-height:42px;padding:6px 13px;border:1px solid #93c5fd;border-radius:12px;background:#fff;color:#14296b;font-family:inherit;font-size:14px;font-weight:700;line-height:1.3;text-align:left;cursor:pointer}.aq-c button small{display:block;font-size:12.5px;font-weight:600;color:#475569}.aq-c button.aq-m{border-style:dashed;background:transparent;color:#1d4ed8}.aq button:focus-visible,.aq input:focus-visible{outline:3px solid #93c5fd;outline-offset:1px}.aq input{display:block;box-sizing:border-box;width:100%;min-height:44px;margin:0 0 8px;padding:8px 12px;border:1px solid #93c5fd;border-radius:12px;background:#fff;color:#0f172a;font-family:inherit;font-size:16px}.aq.ok{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border-color:#86efac;background:#f0fdf4;color:#14532d;font-weight:700}.aq.ok button{min-height:36px;padding:0 4px;border:0;background:none;color:#1d4ed8;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}"; document.head.appendChild(s); }
+  function attach(o) {
+    var inp = $(o.input); if (!inp || inp.aq_) return; inp.aq_ = 1; css();
+    var box = document.createElement("div"), last = null, skip = "", was = "", timer = 0; box.className = "aq"; box.hidden = true; box.setAttribute("aria-live", "polite");
+    var af = inp.closest(".loc-box") || (o.after ? $(o.after) : null); (af || inp).insertAdjacentElement("afterend", box);
+    function hide() { box.hidden = true; box.innerHTML = ""; }
+    function online() { var m = typeof o.mode === "string" && $(o.mode), v = m ? String(m.value || "") : typeof o.mode === "function" ? String(o.mode() || "") : ""; return /online/i.test(v) && !/home|hybrid|offline|both/i.test(v); }
+    function question() {
+      var v = inp.value.trim(), a = o.address && $(o.address); if (!ALL || !v || v.length < 3 || online()) return null;
+      var q = outreachAsk_(v, a ? a.value : "", ALL, !!o.home); if (!q) return null;
+      if (o.city && (q.kind === "new" || q.kind === "none" || (/[,(]/.test(v) && !/varanasi|banaras|benaras|kashi/i.test(v)))) return null; // a box for any city: other cities are left alone
+      return q;
+    }
+    function run() {
+      var v = inp.value.trim(), a = o.address && $(o.address), sig = v + "|" + (a ? a.value : "") + "|" + online(); if (sig === last || !ALL) return; last = sig;
+      if (was && v === was) return; if (skip === v) return hide(); was = "";
+      var q = question(); if (!q) return hide(); draw(q);
+    }
+    function put(q, text) {
+      var old = inp.value; inp.value = outreachPut_(old.trim(), q, text); was = inp.value.trim(); last = null;
+      box.onclick = null; box.classList.add("ok"); box.innerHTML = "<span>✓ " + E(was) + '</span><button type="button">Change</button>'; box.hidden = false;
+      box.firstElementChild.nextElementSibling.onclick = function (e) { e.stopPropagation(); inp.value = old; was = ""; last = null; skip = ""; inp.dispatchEvent(new Event("change", { bubbles: true })); run(); };
+      inp.dispatchEvent(new Event("change", { bubbles: true })); if (o.done) try { o.done(); } catch (e) {}
+    }
+    function draw(q) {
+      var nm = E(q.name), pick = [], near = {}; q.opts.forEach(function (x) { x.near.forEach(function (n) { near[outreachAreaKey_(n)] = 1; }); });
+      q.opts.forEach(function (x) { var n = x.put.replace(/ \([^)]*\)$/, ""); pick.push(["<span>" + E(n) + "</span>" + (x.near.length ? "<small>near " + E(x.near.join(", ")) + "</small>" : ""), x.put]); });
+      function lab(k) { return q.kind === "none" ? ALL.$names[k] : q.name + " (" + ALL.$names[k] + ")"; }
+      if (q.kind === "new") { var w = q.name.toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g, ""); Object.keys(ALL.$names).filter(plain).map(function (k) { return [k, like(w, k)]; }).filter(function (x) { return x[1] >= 0.7; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 2).forEach(function (x) { pick.push(["<span>" + E(ALL.$names[x[0]]) + "</span><small>correct the spelling</small>", ALL.$names[x[0]]]); near[x[0]] = 1; }); }
+      if (q.opts.length < 2) POP.forEach(function (p) { var k = outreachAreaKey_(p); if (ALL[k] && !near[k]) pick.push([E(p), lab(k)]); });
+      box.classList.remove("ok"); box.innerHTML = "<b>" + (q.kind === "none" ? "Which area of Varanasi?" : q.opts.length > 1 ? "Which " + nm + "?" : nm + " is near which area?") + "</b><p>" + (q.kind === "none" ? "वाराणसी में कौन सा इलाका?" : q.opts.length > 1 ? "इस नाम की एक से ज़्यादा कॉलोनी हैं। अपनी चुनिए।" : "यह कॉलोनी किस इलाके के पास है? सबसे पास वाला चुनिए।") + '</p><div class="aq-c">' +
+        pick.map(function (x, i) { return '<button type="button" data-i="' + i + '">' + x[0] + "</button>"; }).join("") + '<button type="button" class="aq-m">Another area</button></div>'; box.hidden = false;
+      var typed = false;
+      box.onclick = function (e) {
+        var b = e.target.closest ? e.target.closest("button") : null; if (!b) return; e.preventDefault();
+        if (b.getAttribute("data-k")) return put(q, lab(b.getAttribute("data-k")));
+        if (b.getAttribute("data-i")) return put(q, pick[+b.getAttribute("data-i")][1]);
+        if (typed) { skip = inp.value.trim(); return hide(); } typed = true;
+        var c = box.querySelector(".aq-c"), t = document.createElement("input"); t.type = "text"; t.autocomplete = "off"; t.placeholder = "Type the nearest known area"; t.setAttribute("aria-label", "Nearest known area"); c.parentNode.insertBefore(t, c);
+        function sug() { var l = find(t.value); c.innerHTML = l.map(function (k) { return '<button type="button" data-k="' + E(k) + '">' + E(ALL.$names[k]) + "</button>"; }).join("") + '<button type="button" class="aq-m">Skip</button>'; }
+        t.oninput = function (e) { e.stopPropagation(); sug(); }; t.onkeydown = function (e) { if (e.key === "Enter") { e.preventDefault(); var f = c.querySelector("[data-k]"); if (f) f.click(); } }; sug(); t.focus();
+      };
+    }
+    function soon() { clearTimeout(timer); timer = setTimeout(function () { if (document.activeElement !== inp) run(); }, 350); }
+    inp.addEventListener("blur", soon); inp.addEventListener("change", soon); inp.addEventListener("input", function () { if (was && inp.value.trim() !== was) { was = ""; hide(); } else if (!was && !box.hidden) hide(); last = null; });
+    [o.address, o.mode].forEach(function (i) { var x = typeof i === "string" && $(i); if (x) { x.addEventListener("change", soon); x.addEventListener("blur", soon); } });
+    document.addEventListener("click", function (e) { if (!box.contains(e.target)) soon(); }); // the area can also be chosen from a list
+    var f = inp.form; if (f) f.addEventListener("reset", function () { was = ""; last = null; skip = ""; hide(); });
+    ON.push(soon);
+  }
+  window.AQ_ = { attach: attach, set: function (t) { try { if (typeof t !== "string" || t.trim().length < 20) return; ALL = outreachAll_(outreachLines_(t)); ON.forEach(function (f) { f(); }); } catch (e) { ALL = null; } } };
+})();
+AQ_.attach({ input: "inqArea", address: "inqAddress", mode: "inqMode", home: true, after: "inqLocDrop" });
+AQ_.attach({ input: "tutArea", address: "tutAddress", mode: "tutSlots", after: "tutLocDrop", done: function () { if (window.updateTutorMailSync) updateTutorMailSync(); } });
+AQ_.attach({ input: "tpArea", mode: "tpSlots", after: "tpLocDrop" });
+if (window.alennAreas_) AQ_.set(alennAreas_);
+</script>
+<script>
+function appStandalone_() { return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true; }
+var appPrompt_ = null;
+window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); appPrompt_ = e; });
+function appInstall_() {
+  if (appPrompt_) { appPrompt_.prompt(); appPrompt_ = null; return; }
+  var ios = /iphone|ipad|ipod/i.test(navigator.userAgent), old = document.getElementById("appHowOv"); if (old) old.remove();
+  var ov = document.createElement("div"); ov.id = "appHowOv";
+  ov.style.cssText = "position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:100001;display:flex;align-items:center;justify-content:center;padding:16px;";
+  ov.innerHTML = '<div style="background:#fff;color:#0f172a;border-radius:16px;max-width:360px;width:100%;padding:20px;font-size:14.5px;line-height:1.7;"><b style="font-size:17px;">📲 Install App</b><br>' +
+    (ios ? 'iPhone पर Safari में:<br>1. नीचे <b>Share</b> (⬆️) दबाइए<br>2. <b>Add to Home Screen</b> चुनिए' : 'Chrome में:<br>1. ऊपर <b>⋮</b> (तीन बिंदु) दबाइए<br>2. <b>Install app</b> या <b>Add to Home screen</b> चुनिए<br>3. <b>Install</b> दबाइए') +
+    '<button type="button" style="display:block;width:100%;margin-top:12px;padding:11px;border:0;border-radius:10px;background:#14296b;color:#fff;font-weight:800;">OK</button></div>';
+  ov.querySelector("button").onclick = function () { ov.remove(); };
+  document.body.appendChild(ov);
+}
+
+/* 25 Dec 2026: ₹400 fee link. ?feeby=code is remembered on this phone for 7 days; without it the tutor may pick a name (optional). */
+function feeByRead_() { try { var o = JSON.parse(localStorage.getItem("alennFeeBy") || "null"); return o && Date.now() - o.at < 7 * 864e5 ? o : null; } catch (e) { return window.__feeBy || null; } }
+function feeByGet_() { var o = window.__feeBy || feeByRead_(); return o ? o.code : ""; }
+function feeByLinked_() { var o = window.__feeBy || feeByRead_(); return !!(o && o.link); }
+function feeBySet_(code, link) { var o = code ? { code: code, at: Date.now(), link: !!link } : null; window.__feeBy = o; try { if (o) localStorage.setItem("alennFeeBy", JSON.stringify(o)); else localStorage.removeItem("alennFeeBy"); } catch (e) {} }
+function feeByPaint_() {
+  var names = typeof LEAD_REF_CODES !== "undefined" ? LEAD_REF_CODES : {}, o = window.__feeBy || feeByRead_();
+  [].forEach.call(document.querySelectorAll(".feeby-slot"), function (el) {
+    el.innerHTML = "";
+    if (o && o.link && names[o.code]) { var d = document.createElement("div"); d.style.cssText = "background:#f0fdf4;border:1px solid #86efac;border-radius:10px;padding:8px 10px;margin:0 0 10px;font-size:13.5px;font-weight:700;color:#166534;"; d.textContent = "✅ " + names[o.code] + " की मदद से"; el.appendChild(d); return; }
+    var l = document.createElement("label"); l.style.cssText = "display:block;font-size:12.5px;font-weight:700;margin:0 0 10px;color:#334155;"; l.textContent = "फ़ीस भरने को किसने कहा? (optional)";
+    var sel = document.createElement("select"); sel.className = "input feeby-sel"; sel.style.cssText = "display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:10px;font-size:15px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#0f172a;";
+    [["", "Nobody / not sure"]].concat(Object.keys(names).map(function (k) { return [k, names[k]]; })).forEach(function (x) { var op = document.createElement("option"); op.value = x[0]; op.textContent = x[1]; sel.appendChild(op); });
+    sel.value = o ? o.code : "";
+    sel.onchange = function () { feeBySet_(sel.value, false); feeByPaint_(); };
+    l.appendChild(sel); el.appendChild(l);
+  });
+}
+(function () {
+  var m = /[?&]feeby=([a-z0-9_-]{2,30})/i.exec(window.__feeSearch || location.search);
+  if (m) feeBySet_(m[1].toLowerCase(), true);
+  feeByPaint_();
+})();
+/* Install button for tutors: after registration and on the tutor profile page */
+(function () {
+  if (appStandalone_()) return;
+  ["tpLookupBox", "view-tutor-success"].forEach(function (id) {
+    var box = document.getElementById(id); if (!box) return;
+    var d = document.createElement("div"); d.className = "app-get"; d.style.cssText = "max-width:560px;margin:14px auto;padding:12px 14px;border:1.5px solid #bfdbfe;background:#eff6ff;border-radius:14px;text-align:center;";
+    d.innerHTML = '<div style="font-size:13.5px;margin-bottom:8px;color:#0f172a;"><b>📲 Alenn Tutor app</b><br>फ़ोन में रख लीजिए, एक टैप में अपना प्रोफ़ाइल खोलिए।</div><button type="button" style="padding:11px 22px;border:0;border-radius:10px;background:#1d4ed8;color:#fff;font-weight:800;font-size:14px;">Install App</button>';
+    d.querySelector("button").onclick = function () { if (window.appManifest_) appManifest_(); appInstall_(); };
+    box.appendChild(d);
+  });
 })();
 </script>
 </body>
