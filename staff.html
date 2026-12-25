@@ -896,16 +896,45 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
 </div>
 <script id="app-boot">
 (function () {
-  function done() { var b = document.getElementById("crmBoot"); if (b) b.remove(); }
-  window.addEventListener("DOMContentLoaded", function () { setTimeout(done, 60); });
-  setTimeout(done, 15000); // never stays for ever
+  // The screen stays until the WHOLE page has arrived (the last line of the file sets __crmWhole). A half page is never shown.
+  function say(text) {
+    var b = document.getElementById("crmBoot"); if (!b) return;
+    var t = document.getElementById("crmBootSay") || b.appendChild(document.createElement("div"));
+    t.id = "crmBootSay"; t.style.cssText = "max-width:300px;text-align:center;font-size:14px;line-height:1.6;color:#334155;"; t.textContent = text;
+    if (!document.getElementById("crmBootAgain")) { var a = b.appendChild(document.createElement("button")); a.id = "crmBootAgain"; a.type = "button"; a.textContent = "दोबारा खोलें"; a.style.cssText = "padding:12px 22px;border:0;border-radius:12px;background:#14296b;color:#fff;font-weight:800;font-size:15px;"; a.onclick = function () { location.reload(); }; }
+  }
+  window.addEventListener("DOMContentLoaded", function () {
+    setTimeout(function () { var b = document.getElementById("crmBoot"); if (!b) return; if (window.__crmWhole) b.remove(); else say("पूरा पेज नहीं आ पाया। इंटरनेट देखकर दोबारा खोलिए।"); }, 300);
+  });
+  setTimeout(function () { if (!window.__crmWhole) say("इंटरनेट धीमा है, अभी खुल रहा है…"); }, 15000);
+  // 25 Dec 2026: the page is kept on this device (sw.js) so it opens at once; a newer version is fetched behind and offered.
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+    var lastAsk = 0;
+    var ask = function (force) {
+      if (!force && Date.now() - lastAsk < 60000) return; lastAsk = Date.now();
+      navigator.serviceWorker.ready.then(function (r) { if (r.active) r.active.postMessage({ type: "crm-check" }); }).catch(function () {});
+    };
+    navigator.serviceWorker.addEventListener("message", function (ev) {
+      var d = ev.data || {};
+      if (d.type !== "crm-latest" || !window.__crmVer || d.ver === window.__crmVer || document.getElementById("crmUpdate")) return;
+      var b = document.createElement("button"); b.id = "crmUpdate"; b.type = "button"; b.textContent = "🔄 Update ready";
+      b.style.cssText = "position:fixed;left:50%;top:8px;transform:translateX(-50%);z-index:2147482000;background:#14296b;color:#fff;border:0;padding:10px 18px;border-radius:999px;font-weight:800;font-size:14px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.3);";
+      b.onclick = function () { location.reload(); };
+      document.body.appendChild(b);
+    });
+    navigator.serviceWorker.register("sw.js", { scope: "staff.html" }).catch(function () {});
+    window.addEventListener("load", function () { ask(true); });
+    document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") ask(false); });
+    navigator.serviceWorker.startMessages && navigator.serviceWorker.startMessages();
+  }
   var standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
   if (!standalone) return;
   // Chrome counts a history entry only if it is made on a tap, so the guard is set on a tap.
   var armed = false, asked = null;
   function arm() {
     if (armed) return; armed = true;
-    try { var st = Object.assign({}, history.state || {}); delete st.crmRoot; history.replaceState(Object.assign({}, st, { crmRoot: 1 }), "", location.href); history.pushState(st, "", location.href); } catch (e) { armed = false; }
+    if (history.state && history.state.crmTop) return; // reopened by Update: the guard is already there
+    try { var st = Object.assign({}, history.state || {}); delete st.crmRoot; history.replaceState(Object.assign({}, st, { crmRoot: 1 }), "", location.href); history.pushState(Object.assign({}, st, { crmTop: 1 }), "", location.href); } catch (e) { armed = false; }
   }
   document.addEventListener("click", arm, true);
   window.addEventListener("popstate", function (ev) {
@@ -14472,5 +14501,6 @@ function appInstall_() {
   if (box) box.appendChild(b);
 })();
 </script>
+<script>window.__crmWhole = 1; window.__crmVer = "3fc4033d9586";</script>
 </body>
 </html>
