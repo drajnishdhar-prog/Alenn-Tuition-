@@ -2834,7 +2834,9 @@ header.glass-nav > div > div.h-16{height:59px}
                   <input id="inTutRate" type="text" placeholder="e.g. ₹600–₹900 / class" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-700">
                 </div>
               </div>
-              <div>
+              <div id="inTutLeadBox" class="tk-lead" hidden></div>
+              <div class="tk24h" style="display:none"><input id="inTutClasses" type="text" maxlength="300" aria-hidden="true" tabindex="-1"></div>
+              <div class="tk24h">
                 <label for="inTutSubjects" class="block text-xs font-bold text-slate-700 mb-1">Subjects, Boards / Exams &amp; Selected Lead *</label>
                 <input id="inTutSubjects" type="text" required placeholder="e.g. NEET UG Organic &amp; Physical Chemistry, JEE Physics, French" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-700">
               </div>
@@ -3377,7 +3379,9 @@ header.glass-nav > div > div.h-16{height:59px}
               <input id="tutRate" type="text" placeholder="e.g. ₹500–₹800 / class" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-700">
             </div>
           </div>
-          <div>
+          <div id="tutLeadBox" class="tk-lead" hidden></div>
+              <div class="tk24h" style="display:none"><input id="tutClasses" type="text" maxlength="300" aria-hidden="true" tabindex="-1"></div>
+              <div class="tk24h">
             <label for="tutSubjects" class="block text-xs font-bold text-slate-700 mb-1">Subjects, Boards / Exams &amp; Selected Lead *</label>
             <input id="tutSubjects" type="text" required placeholder="e.g. JEE Mains/Adv Physics, NEET Biology, French/German" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-700">
           </div>
@@ -5393,10 +5397,10 @@ header.glass-nav > div > div.h-16{height:59px}
             phone: crmDigits10(payload.phone),
             qualification: payload.qualification || "",
             subjects: payload.subjects || "",
-            classes: payload.selectedLead && payload.selectedLead !== "Direct Registration" ? payload.selectedLead : "",
+            classes: payload.classes || "",
             area: payload.city || payload.location || "",
             address: payload.address || "",
-            slots: payload.mode || "",
+            slots: (payload.mode || "") + (payload.selectedLead && payload.selectedLead !== "Direct Registration" ? "\nAsked for " + payload.selectedLead : ""),
             feesRange: payload.rate || "",
             spokeWith: payload.heardPx ? alennHeardTutor(payload.heardPx) : ""
           };
@@ -5465,14 +5469,23 @@ header.glass-nav > div > div.h-16{height:59px}
       if ($("inlineTutorLeadsGrid")) $("inlineTutorLeadsGrid").innerHTML = markup;
     }
 
+    function drawPickedLead_() {
+      ["tut", "inTut"].forEach((px) => {
+        const b = $(px + "LeadBox"); if (!b) return;
+        b.hidden = !state.selectedLeadId;
+        b.innerHTML = state.selectedLeadId ? `<span><small>Tuition you want</small><b>${escapeHtml(state.selectedLeadText || state.selectedLeadId)}</b></span><button type="button" aria-label="Remove this tuition">✕</button>` : "";
+        const x = b.querySelector("button"); if (x) x.onclick = () => { state.selectedLeadId = ""; state.selectedLeadText = ""; renderTutorLeads(); drawPickedLead_(); };
+      });
+    }
+
     function selectTutorLead(leadId, leadText, leadMode, leadRate, isInline) {
       state.selectedLeadId = leadId;
       renderTutorLeads();
       const modeVal = leadMode === "online" ? "Live 1-on-1 Online (All-India)" : "1-on-1 Home Tuition (Varanasi)";
-      if ($("tutSubjects")) $("tutSubjects").value = leadText;
+      state.selectedLeadText = leadText; drawPickedLead_();
       if ($("tutMode")) $("tutMode").value = modeVal;
       if ($("tutRate") && leadRate) $("tutRate").value = leadRate;
-      if ($("inTutSubjects")) $("inTutSubjects").value = leadText;
+      
       if ($("inTutMode")) $("inTutMode").value = modeVal;
       if ($("inTutRate") && leadRate) $("inTutRate").value = leadRate;
       if (isInline && $("inlineTutorFormWrap")) {
@@ -6235,7 +6248,8 @@ header.glass-nav > div > div.h-16{height:59px}
         const tutId = "TUT-" + String(Date.now());
         const profile = {
           tutorId: tutId,
-          selectedLead: state.selectedLeadId || "Direct Registration",
+          selectedLead: state.selectedLeadId ? (state.selectedLeadText || state.selectedLeadId) : "Direct Registration",
+          classes: $(prefix + "Classes") ? $(prefix + "Classes").value.trim() : "",
           name: $(prefix + "Name").value.trim(),
           phone: $(prefix + "Phone").value.trim(),
           city: $(prefix + "City").value.trim(),
@@ -6281,7 +6295,7 @@ header.glass-nav > div > div.h-16{height:59px}
           `• Location: ${encodeURIComponent(profile.city)}%0A` +
           `• Teaching Mode: ${encodeURIComponent(profile.mode)}%0A` +
           `• Qualification: ${encodeURIComponent(profile.qualification)}%0A` +
-          `• Subjects / Lead: ${encodeURIComponent(profile.subjects)}%0A` +
+          `• Subjects: ${encodeURIComponent(profile.subjects)}%0A` +
           `• Expected Rate: ${encodeURIComponent(profile.rate)}`;
         window.open(`https://wa.me/${BUREAU_WHATSAPP}?text=${msg}`, "_blank", "noopener,noreferrer");
       }
@@ -6596,6 +6610,104 @@ header.glass-nav > div > div.h-16{height:59px}
 .cx-status{font-size:12.5px;font-weight:700;color:#b45309;margin:5px 2px 10px;line-height:1.45}
 .cx-status.cx-ok{color:#047857}
 </style>
+<style>.tk24{margin:4px 0 14px}.tk-er{margin:6px 0 12px;color:#b91c1c;font-size:13px;font-weight:700}.tk-lead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 8px 9px 13px;border:1.5px solid #86efac;border-radius:13px;background:#f0fdf4}.tk-lead[hidden]{display:none}.tk-lead small{display:block;font-size:12.5px;color:#166534}.tk-lead b{font-size:14px;line-height:1.35;color:#0f172a}.tk-lead button{flex:none;width:44px;height:44px;border:0;background:none;color:#475569;font-size:17px;cursor:pointer}</style>
+<script id="tpick-2412">
+/* 24 Dec 2026: SUBJECTS A TEACHER TEACHES, with the classes for each subject. One tap each, the list stays open.
+   Used on the website (registration, tutor portal) and in the CRM, from the same file.
+   Saved as text, so every old place still reads it:  Subjects = "Physics (11–12 / NEET), Maths (9–10)"   Classes = "Class 9–10, Class 11–12 Science, NEET UG" */
+var TK_ = (function () {
+  var L = [["KG", "Nursery–UKG", "Nursery – UKG"], ["1–5", "1–5", "Class 1–5"], ["6–8", "6–8", "Class 6–8"], ["9–10", "9–10", "Class 9–10"], ["11–12", "11–12", ""], ["NEET", "NEET", "NEET UG"], ["JEE", "IIT-JEE", "IIT-JEE"], ["CUET", "CUET / NDA / CHS", "CUET / NDA / CHS"]];
+  var ALL = L.map(function (x) { return x[0]; });
+  // name, levels, group for Class 11–12, words that mean it (first match wins)
+  var S = [["All Subjects", "KG,1–5,6–8", "", /^all\b|all sub|primary/i], ["Maths", "1–5,6–8,9–10,11–12,JEE,CUET", "Science", /^(jee |iit |nda |vedic )?math|ganit|गणित/i], ["Science", "1–5,6–8,9–10", "", /^(general |evs ?\/ ?)?science|^evs|environment|विज्ञान/i], ["Physics", "9–10,11–12,NEET,JEE", "Science", /\bphy|भौतिक/i], ["Chemistry", "9–10,11–12,NEET,JEE", "Science", /\bche?m|रसायन/i], ["Biology", "9–10,11–12,NEET", "Science", /\bbio|botany|zoology|जीव/i], ["English", "KG,1–5,6–8,9–10,11–12,CUET", "", /^english|अंग्रेज/i], ["Hindi", "KG,1–5,6–8,9–10,11–12,CUET", "", /^hindi|हिंदी|हिन्दी/i], ["Social Science", "1–5,6–8,9–10", "", /social|\bsst\b/i], ["Sanskrit", "6–8,9–10,11–12", "", /sanskrit|संस्कृत/i], ["Computer", "1–5,6–8,9–10,11–12", "", /computer|coding|python|program/i], ["Accountancy", "11–12,CUET", "Commerce", /account/i], ["Business Studies", "11–12,CUET", "Commerce", /business|\bbst\b|^commerce/i], ["Economics", "9–10,11–12,CUET", "Commerce", /econom/i],
+    ["Applied Maths", "11–12", "Commerce", /applied math/i], ["Statistics", "11–12", "Commerce", /statistic/i], ["History", "9–10,11–12,CUET", "Arts", /histor|इतिहास/i], ["Political Science", "9–10,11–12,CUET", "Arts", /politic|civics|pol\.? ?sci/i], ["Geography", "9–10,11–12,CUET", "Arts", /geograph|भूगोल/i], ["Psychology", "11–12,CUET", "Arts", /psycholog/i], ["Sociology", "11–12,CUET", "Arts", /sociolog/i], ["Home Science", "9–10,11–12", "Arts", /home science/i], ["Reasoning / General Test", "CUET", "", /reasoning|\bgat\b|general test|aptitude/i], ["Urdu", "1–5,6–8,9–10,11–12", "", /urdu/i], ["Spoken English", "", "Spoken English", /spoken|grammar|personality/i], ["Dance", "", "Dance / Music / Art", /dance/i], ["Music", "", "Dance / Music / Art", /music|singing|guitar|keyboard|tabla|harmonium/i], ["Drawing / Art", "", "Dance / Music / Art", /drawing|painting|^art\b/i]];
+  var MAIN = 14, CL = ["Nursery – UKG", "Class 1–5", "Class 6–8", "Class 9–10", "Class 11–12", "Class 11–12 Science", "Class 11–12 Commerce", "Class 11–12 Arts", "NEET UG", "IIT-JEE", "CUET / NDA / CHS", "Spoken English", "Dance / Music / Art"];
+  var E = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var row = function (n) { return S.filter(function (x) { return x[0] === n; })[0]; };
+  var allow = function (n) { var r = row(n); return r ? (r[1] ? r[1].split(",") : []) : ALL.slice(); };
+  function name(t) { // the longest known names first, so "Applied Maths" is not read as "Maths"
+    t = String(t || "").trim(); var ex = S.filter(function (x) { return x[0].toLowerCase() === t.toLowerCase(); })[0]; if (ex) return ex[0];
+    var o = ["Applied Maths", "Home Science", "Political Science", "Social Science", "Computer", "Spoken English"]; for (var i = 0; i < o.length; i++) if (row(o[i])[3].test(t)) return o[i];
+    var h = S.filter(function (x) { return x[3].test(t); })[0]; return h ? h[0] : "";
+  }
+  function levels(text) { // "6to 12 neet iit" -> 6–8, 9–10, 11–12, NEET, JEE
+    var s = String(text || "").toLowerCase().replace(/[–—]/g, "-").replace(/(\d)\s*(st|nd|rd|th)\b/g, "$1"), n = {}, m, rg = /(\d{1,2})\s*(?:-|to|se|upto|up to)\s*(\d{1,2})/g, o = {};
+    var add = function (a, b) { a = +a; b = +b; if (a >= 1 && a <= 12) for (var i = a; i <= (b >= a && b <= 12 ? b : a); i++) n[i] = 1; };
+    while ((m = rg.exec(s))) add(m[1], m[2]); (s.replace(rg, " ").match(/\d+/g) || []).forEach(function (x) { add(x, x); });
+    if (/all class/.test(s)) add(1, 12); if (/primary/.test(s)) add(1, 5); if (/middle/.test(s)) add(6, 8); if (/high school|matric/.test(s)) add(9, 10); if (/inter\b|intermediate|senior secondary|\+2/.test(s)) add(11, 12);
+    [[1, 5, "1–5"], [6, 8, "6–8"], [9, 10, "9–10"], [11, 12, "11–12"]].forEach(function (r) { for (var i = r[0]; i <= r[1]; i++) if (n[i]) o[r[2]] = 1; });
+    if (/nursery|\blkg\b|\bukg\b|\bkg\b|play ?group/.test(s)) o.KG = 1; if (/neet/.test(s)) o.NEET = 1; if (/jee|iit/.test(s)) o.JEE = 1; if (/cuet|nda|\bchs\b/.test(s)) o.CUET = 1;
+    return ALL.filter(function (k) { return o[k]; });
+  }
+  function inner(t) { var a = t.split(/\s+\/\s+/); return a.length && a.every(function (x) { return ALL.indexOf(x) > -1; }) ? a : null; }
+  function parse(cls, sub) {
+    var out = [], cl = levels(cls), put = function (n, l) { var h = out.filter(function (x) { return x.n.toLowerCase() === n.toLowerCase(); })[0]; if (h) l.forEach(function (k) { if (h.l.indexOf(k) < 0) h.l.push(k); }); else out.push({ n: n, l: l.slice() }); };
+    var txt = String(sub || "").replace(/\bpcmb\b/gi, "Physics, Chemistry, Maths, Biology").replace(/\bpcm\b/gi, "Physics, Chemistry, Maths").replace(/\bpcb\b/gi, "Physics, Chemistry, Biology");
+    (txt.match(/[^,;&+\n(]+(\([^)]*\))?[^,;&+\n(]*/g) || []).forEach(function (p) {
+      p = p.trim(); if (!p) return; var m = p.match(/^(.*?)\s*\(([^)]*)\)$/), lv = m && inner(m[2].trim());
+      if (lv) { var nm = name(m[1]); put(nm === m[1].trim() ? nm : m[1].trim(), lv); return; }
+      var one = name(p), words = p.split(/\s+and\s+|\/|\s+/i).map(name).filter(function (x, i, a) { return x && a.indexOf(x) === i; });
+      // several subjects without a comma: "maths science"
+      var many = !row(p) && words.length > 1 && !/social|political|home|computer|business|spoken|applied|general|evs|primary|drawing|music/i.test(p) ? words : [one || p];
+      many.forEach(function (n) { var a = allow(n), pre = /^neet\b/i.test(p) ? ["NEET"] : /^(jee|iit)\b/i.test(p) ? ["JEE"] : /^nda\b/i.test(p) ? ["CUET"] : null, k = a.filter(function (x) { return (pre || cl).indexOf(x) > -1; }); put(n, k); });
+    });
+    return out;
+  }
+  function text(st) {
+    var s = st.map(function (x) { return x.n + (x.l.length ? " (" + ALL.filter(function (k) { return x.l.indexOf(k) > -1; }).join(" / ") + ")" : ""); }).join(", "), c = {}, plain = false;
+    st.forEach(function (x) { var r = row(x.n), g = r ? r[2] : ""; if (r && !r[1]) c[g] = 1; x.l.forEach(function (k) { if (k === "11–12") { if (g) c["Class 11–12 " + g] = 1; else plain = true; } else c[L[ALL.indexOf(k)][2]] = 1; }); });
+    if (plain && !c["Class 11–12 Science"] && !c["Class 11–12 Commerce"] && !c["Class 11–12 Arts"]) c["Class 11–12"] = 1;
+    return { subjects: s, classes: CL.filter(function (k) { return c[k]; }).join(", ") };
+  }
+  function bad(st) { if (!st.length) return "Tap the subjects you teach."; var e = st.filter(function (x) { return allow(x.n).length && !x.l.length; })[0]; return e ? "Tap the classes for " + e.n + "." : ""; }
+  function css() {
+    if (document.getElementById("tk-css")) return; var c = document.createElement("style"); c.id = "tk-css";
+    c.textContent = ".tk h5{margin:0 0 3px;font-size:14px;font-weight:700;color:#0f172a}.tk h5 u{color:#dc2626;text-decoration:none}.tk p{margin:0 0 9px;font-size:13px;line-height:1.45;color:#475569}.tk-c{display:flex;flex-wrap:wrap;gap:7px}.tk-c button{min-height:42px;padding:0 13px;border:1.5px solid #cbd5e1;border-radius:999px;background:#fff;color:#1e293b;font-family:inherit;font-size:13.5px;font-weight:700;line-height:1.2;cursor:pointer}.tk-c button.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff}.tk-c .mo{border-style:dashed;color:#1d4ed8}.tk-c button:focus-visible{outline:3px solid #93c5fd;outline-offset:1px}" +
+      ".tk-r{margin:14px 0 0;border:1px solid #dbe3ef;border-radius:16px;background:#f8fafc}.tk-r>div{padding:11px 12px;border-top:1px solid #dbe3ef}.tk-r>div:first-child{border-top:0}.tk-r b{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 7px;font-size:14.5px;color:#14296b}.tk-r b em{font-style:normal;font-size:12.5px;font-weight:600;color:#92400e}.tk-r .no{background:#fffbeb}.tk-r .no:first-child{border-radius:16px 16px 0 0}.tk-r .no:last-child{border-radius:0 0 16px 16px}.tk-r .no:only-child{border-radius:16px}.tk-r b button{min-width:34px;min-height:34px;margin:-6px -6px -6px 0;border:0;background:none;color:#64748b;font-size:15px;cursor:pointer}.tk-r button.on{background:#1d4ed8}.tk-r .tk-c{gap:6px}.tk-r .tk-c button{padding:0 11px;font-size:13px}" +
+      ".tk-o{display:grid;grid-template-columns:1fr auto;gap:8px;margin:10px 0 0}.tk-o input{min-width:0;box-sizing:border-box;min-height:46px;padding:0 13px;border:1.5px solid #cbd5e1;border-radius:13px;font-family:inherit;font-size:16px}.tk-o button{min-height:46px;padding:0 16px;border:1.5px solid #cbd5e1;border-radius:13px;background:#fff;color:#1d4ed8;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer}.tk-hid{position:relative;height:0}.tk-hid input{position:absolute!important;left:12px;bottom:0;width:60%!important;height:1px!important;min-height:0!important;padding:0!important;border:0!important;opacity:0!important;pointer-events:none}";
+    document.head.appendChild(c);
+  }
+  // host = where it is drawn, cb(texts) runs only after a tap, never by itself
+  function mount(host, cls, sub, cb, o) {
+    css(); o = o || {}; var st = parse(cls, sub), more = st.some(function (x) { return S.indexOf(row(x.n)) >= MAIN || !row(x.n); }), touched = false; host.classList.add("tk");
+    var find = function (n) { return st.filter(function (x) { return x.n === n; })[0]; };
+    function draw() {
+      var b = function (a, v, t, on) { return '<button type="button" data-k="' + a + '" data-v="' + E(v) + '" aria-pressed="' + !!on + '"' + (on ? ' class="on"' : "") + ">" + (on ? "✓ " : "") + E(t) + "</button>"; };
+      var chips = S.filter(function (x, i) { return i < MAIN || more; }).map(function (x) { return b("s", x[0], x[0], find(x[0])); }).join("") + st.filter(function (x) { return !row(x.n); }).map(function (x) { return b("s", x.n, x.n, true); }).join("");
+      var rows = st.filter(function (x) { return allow(x.n).length; }).map(function (x) { return '<div class="' + (x.l.length ? "" : "no") + '" data-n="' + E(x.n) + '"><b>' + "<span>" + E(x.n) + "</span>" + (x.l.length ? "" : "<em>Tap the classes</em>") + '</b><div class="tk-c">' + allow(x.n).map(function (k) { return '<button type="button" data-k="l" data-n="' + E(x.n) + '" data-v="' + k + '" aria-pressed="' + (x.l.indexOf(k) > -1) + '"' + (x.l.indexOf(k) > -1 ? ' class="on"' : "") + ">" + E(L[ALL.indexOf(k)][1]) + "</button>"; }).join("") + "</div></div>"; }).join("");
+      host.innerHTML = "<h5>" + (o.title || 'Subjects you teach <u>*</u>') + "</h5><p>" + (o.hint || "Tap all your subjects. Then tap the classes for each one.") + '</p><div class="tk-c">' + chips + (more ? "" : '<button type="button" class="mo" data-k="more">More subjects ▾</button>') + "</div>" + (more ? '<div class="tk-o"><input type="text" maxlength="40" placeholder="Other subject, e.g. French" aria-label="Other subject"><button type="button" data-k="add">Add</button></div>' : "") + (rows ? '<div class="tk-r">' + rows + "</div>" : "");
+    }
+    function out() { touched = true; draw(); if (cb) cb(text(st), bad(st)); }
+    host.onclick = function (e) {
+      var b = e.target.closest && e.target.closest("[data-k]"); if (!b || !host.contains(b)) return; e.preventDefault(); var k = b.getAttribute("data-k"), v = b.getAttribute("data-v");
+      if (k === "more") { more = true; draw(); return; }
+      if (k === "add") { var i = host.querySelector(".tk-o input"), t = String(i.value || "").replace(/[|<>()\/,]/g, " ").replace(/\s+/g, " ").trim().slice(0, 40); if (!t) { i.focus(); return; } var n = name(t); v = n && !/^(french|german|spanish)/i.test(t) ? n : t; if (find(v)) { i.value = ""; return; } }
+      if (k === "s" || k === "add") { var h = find(v); if (h) st.splice(st.indexOf(h), 1); else { var pre = st.filter(function (x) { return x.l.length; }).pop(), a = allow(v); st.push({ n: v, l: pre ? a.filter(function (q) { return pre.l.indexOf(q) > -1; }) : a.length === 1 ? a.slice() : [] }); } }
+      if (k === "l") { var r = find(b.getAttribute("data-n")), j = r.l.indexOf(v); if (j > -1) r.l.splice(j, 1); else r.l.push(v); }
+      out();
+    };
+    host.onkeydown = function (e) { if (e.key === "Enter" && e.target.tagName === "INPUT") { e.preventDefault(); host.querySelector('[data-k="add"]').click(); } };
+    draw();
+    return { get: function () { return text(st); }, bad: function () { return bad(st); }, touched: function () { return touched; }, set: function (c, s) { st = parse(c, s); touched = false; if (st.some(function (x) { return S.indexOf(row(x.n)) >= MAIN || !row(x.n); })) more = true; draw(); } };
+  }
+  // on a form: the two old boxes stay in the page (hidden) and keep the text, so saving, drafts and checks work as before
+  function onForm(cid, sid, o) {
+    var c = document.getElementById(cid), s = document.getElementById(sid); if (!c || !s || s.__tk) return null; s.__tk = 1;
+    var fc = c.closest(".tk24h"), fs = s.closest(".tk24h"), box = document.createElement("div"), hid = document.createElement("div"); box.id = sid + "Pick"; hid.className = "tk-hid";
+    fs.parentNode.insertBefore(box, fs); [fc, fs].forEach(function (f) { var l = f.querySelector("label"); if (l) l.style.display = "none"; }); box.className = "tk24";
+    c.tabIndex = s.tabIndex = -1; box.after(hid); hid.appendChild(c); hid.appendChild(s); fc.style.display = "none"; fs.style.display = "none";
+    var mine = "", say = function (m) { s.setCustomValidity(m || ""); }, api = mount(box, c.value, s.value, function (t, m) {
+      c.value = t.classes; s.value = t.subjects; mine = c.value + "|" + s.value; say(t.subjects ? m : ""); var er = box.parentNode.querySelector(":scope > .tk-er"); if (er && !m) er.remove();
+      [c, s].forEach(function (x) { x.dispatchEvent(new Event("input", { bubbles: true })); });
+    }, o);
+    var again = function () { var v = c.value + "|" + s.value; if (v !== mine) { mine = v; say(""); api.set(c.value, s.value); } };
+    ["blur", "change"].forEach(function (ev) { c.addEventListener(ev, again); s.addEventListener(ev, again); }); if (s.form) s.form.addEventListener("reset", function () { setTimeout(function () { say(""); again(); }, 0); });
+    [c, s].forEach(function (x) { x.addEventListener("invalid", function (e) { e.preventDefault(); var er = box.parentNode.querySelector(":scope > .tk-er"); if (!er) { er = document.createElement("div"); er.className = "fm-err tk-er"; box.after(er); } er.textContent = "⚠ " + (api.bad() || "Tap the subjects you teach."); if (s.form && s.form.querySelector(":invalid") === c || s.form.querySelector(":invalid") === s) { box.scrollIntoView({ block: "center", behavior: "smooth" }); } }); });
+    return { again: again, api: api };
+  }
+  return { mount: mount, onForm: onForm, parse: parse, text: text, bad: bad, levels: levels };
+})();
+</script>
 <script id="smart-form-js">
 /* 16 Dec 2026: smart parent form.
    - Subjects: only the chosen class's subjects, most-asked first, "All Subjects" on top. Tap again to remove.
@@ -7334,8 +7446,8 @@ header.glass-nav > div > div.h-16{height:59px}
 
 (function () { function go() {
 try { window.alennSmartForm({"form": "inquiryForm", "cls": "inqGrade", "exact": "inqExactClass", "subj": "inqSubject", "timeBefore": "inqSrcHeard", "name": "inqName", "area": "inqArea", "trust": "✅ 1st demo class is free · No registration fee for parents · Free demo arranged within 24–48 hours", "inputClass": "w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"}); } catch (e) {}
-try { window.alennSmartTutor({"form": "tutorJoinForm", "subjects": "tutSubjects", "subjDefault": ["NEET Biology", "NEET Chemistry", "NEET Physics", "JEE Physics", "JEE Chemistry", "JEE Maths", "Class 9–10 Maths & Science", "Class 11–12 Commerce", "Class 1–8 All Subjects", "Spoken English", "French / German"]}); } catch (e) {}
-try { window.alennSmartTutor({"form": "inlineTutorJoinForm", "subjects": "inTutSubjects", "subjDefault": ["NEET Biology", "NEET Chemistry", "NEET Physics", "JEE Physics", "JEE Chemistry", "JEE Maths", "Class 9–10 Maths & Science", "Class 11–12 Commerce", "Class 1–8 All Subjects", "Spoken English", "French / German"]}); } catch (e) {}
+try { TK_.onForm("tutClasses", "tutSubjects"); } catch (e) {}
+try { TK_.onForm("inTutClasses", "inTutSubjects"); } catch (e) {}
 } if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go(); })();
 </script>
 <!-- site24:start --><style id="s24-css">
@@ -7371,8 +7483,8 @@ form[data-sf] .sf-goals .chip,form[data-sf] .sf-est .chip{min-height:38px;margin
     ["inquiryForm", "parent", "inqName", "inqPhone", { inqEmail: "inqEmail", inqClass: "inqGrade", inqSpecificClass: "inqExactClass", inqBoard: "inqBoard", inqSubjects: "inqSubject", inqArea: "inqArea", inqAddress: "inqAddress", inqMode: "inqMode" }],
     ["tutorRegForm", "tutor", "tutName", "tutPhone", { tutEmail: "tutEmail", tutGender: "tutGender", tutQual: "tutQual", tutExp: "tutExp", tutClasses: "tutClasses", tutSubjects: "tutSubjects", tutArea: "tutArea", tutAddress: "tutAddress", tutVehicle: "tutVehicle" }],
     ["tutorLeadForm", "tutor", "tName", "tPhone", { tutClasses: "tGrades", tutSubjects: "tSubjects", tutQual: "tQual" }],
-    ["tutorJoinForm", "tutor", "tutName", "tutPhone", { tutArea: "tutCity", tutAddress: "tutAddress", tutQual: "tutQual", tutSubjects: "tutSubjects" }],
-    ["inlineTutorJoinForm", "tutor", "inTutName", "inTutPhone", { tutArea: "inTutCity", tutAddress: "inTutAddress", tutQual: "inTutQual", tutSubjects: "inTutSubjects" }]
+    ["tutorJoinForm", "tutor", "tutName", "tutPhone", { tutArea: "tutCity", tutAddress: "tutAddress", tutQual: "tutQual", tutClasses: "tutClasses", tutSubjects: "tutSubjects" }],
+    ["inlineTutorJoinForm", "tutor", "inTutName", "inTutPhone", { tutArea: "inTutCity", tutAddress: "inTutAddress", tutQual: "inTutQual", tutClasses: "inTutClasses", tutSubjects: "inTutSubjects" }]
   ];
   function num(v) { var t = String(v || "").trim(), d = t.replace(/\D/g, ""); if (/^(\+|00)/.test(t) && !/^(\+|00)\s*91/.test(t)) { d = d.replace(/^00/, ""); return d.length >= 8 && d.length <= 15 ? "+" + d : ""; } if (d.length > 10) d = d.replace(/^(0+|91)(?=\d{10}$)/, ""); return /^[6-9]\d{9}$/.test(d) ? d : ""; }
   function newKey() { var a = "", c = "abcdefghijklmnopqrstuvwxyz0123456789", r = new Uint8Array(24); try { crypto.getRandomValues(r); } catch (e) { for (var j = 0; j < 24; j++) r[j] = Math.random() * 256; } for (var i = 0; i < 24; i++) a += c[r[i] % 36]; return a; }
