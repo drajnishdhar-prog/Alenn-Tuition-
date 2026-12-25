@@ -890,6 +890,34 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
 <style id="demo-once">/* 15 Dec 2026: Free Demo shows once: the bottom bar has it, so the header copy is hidden */.top-actions .btn-demo-sm{display:none!important}</style>
 </head>
 <body data-ab-faq="off">
+<div id="crmBoot" role="status" style="position:fixed;inset:0;z-index:2147483000;background:#f1f5f9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-family:system-ui,sans-serif;color:#14296b;">
+  <div style="width:72px;height:72px;border-radius:18px;background:#14296b;color:#fff;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:800;">A</div>
+  <b style="font-size:18px;">Alenn CRM खुल रहा है…</b>
+</div>
+<script id="app-boot">
+(function () {
+  function done() { var b = document.getElementById("crmBoot"); if (b) b.remove(); }
+  window.addEventListener("DOMContentLoaded", function () { setTimeout(done, 60); });
+  setTimeout(done, 15000); // never stays for ever
+  var standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+  if (!standalone) return;
+  // Chrome counts a history entry only if it is made on a tap, so the guard is set on a tap.
+  var armed = false, asked = null;
+  function arm() {
+    if (armed) return; armed = true;
+    try { var st = Object.assign({}, history.state || {}); delete st.crmRoot; history.replaceState(Object.assign({}, st, { crmRoot: 1 }), "", location.href); history.pushState(st, "", location.href); } catch (e) { armed = false; }
+  }
+  document.addEventListener("click", arm, true);
+  window.addEventListener("popstate", function (ev) {
+    if (!ev.state || !ev.state.crmRoot) return;
+    ev.stopImmediatePropagation(); armed = false;
+    var t = document.createElement("div"); t.id = "crmExitAsk"; t.textContent = "बंद करने के लिए दोबारा Back दबाएँ";
+    t.style.cssText = "position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:2147483000;background:#0f172a;color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;font-size:14px;white-space:nowrap;";
+    var old = document.getElementById("crmExitAsk"); if (old) old.remove(); document.body.appendChild(t);
+    clearTimeout(asked); asked = setTimeout(function () { t.remove(); }, 2500);
+  });
+})();
+</script>
 <div id="toast" class="toast"></div>
 <!-- TOP HEADER -->
 <header class="topbar">
