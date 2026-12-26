@@ -2814,6 +2814,7 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
         <li>🏠 <b>Local Address Proof:</b> Current Varanasi Residence Proof</li>
       </ul>
       <button type="button" class="btn btn-red" style="margin-bottom:8px;" onclick="openPrefilledDocEmail(true)">📧 Open Pre-Filled Email & Attach Documents</button>
+      <p style="margin:0 0 10px;font-size:13px;font-weight:700;color:#166534;">📌 Documents एक बार भेजना काफ़ी है। भेजने के बाद दोबारा न भेजें।</p>
       <button type="button" class="btn btn-outline" onclick="copyTutorBackupText(true)">📋 Copy Complete Pre-Filled Profile Text (Backup)</button>
     </div>
 
@@ -4609,10 +4610,21 @@ Preferred Areas & Slots: ${v.slots || ""}
 
 Policy Accepted: ₹400 Non-Refundable Registration Fee (1-Year Validity from payment confirmation date), ₹400 Non-Refundable Annual Renewal Charge, 50% First-Month Commission on confirmed tuitions (30% if the parent stops within 30 days; 50% if the teacher leaves or causes it), and Service Termination without refund after 3 consecutive demo rejections.`;
 }
+// 26 Dec 2026: a short email (the full form is already in the CRM). The list of documents stays: the CRM reads it.
+function docMailShort_(v) {
+return `Hello Alenn Tuition Bureau Verification Team,
+
+Please find attached my 4 mandatory verification documents (Aadhaar Front/Back, Recent Selfie Photo, Marksheets, Local Varanasi Address Proof).
+
+Tutor Name: ${v.name || ""}
+Phone / WhatsApp: ${v.phone || ""}
+Email: ${v.email || ""}${v.id ? "\nTutor ID: " + v.id : ""}
+`;
+}
 function openPrefilledDocEmail(useSubmitted, overrideTutor) {
 const v = overrideTutor || ((useSubmitted && lastSubmittedTutor) ? lastSubmittedTutor : getTutorFormValues());
 const sub = `[TUTOR-VERIFY | Phone:${v.phone || "NA"} | ${v.name || "Applicant"}] Documents for Alenn Tuition Bureau`;
-window.location.href = `mailto:hometuition34@gmail.com?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(buildDocEmailText(useSubmitted, overrideTutor))}`;
+window.location.href = `mailto:hometuition34@gmail.com?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(docMailShort_(v))}`;
 }
 function copyTutorBackupText(useSubmitted) { copyText(buildDocEmailText(useSubmitted), "Pre-filled profile text copied!"); }
 async function submitTutor(e) {
@@ -10363,6 +10375,24 @@ function feeByPaint_() {
       b.disabled = false; b.textContent = "✅ मैं मानता/मानती हूँ"; toast("⚠ Save नहीं हुआ। इंटरनेट देखकर दोबारा दबाएँ।");
     };
     home.insertBefore(card, home.firstChild);
+  }
+  setInterval(paint, 1200);
+})();
+</script>
+<script id="doc-recv-js">
+/* 26 Dec 2026: once the documents have reached the CRM, the teacher is told so, so they are not sent again and again. */
+(function () {
+  function paint() {
+    var t = null; try { t = activeSelfTutor; } catch (e) {}
+    var el = document.getElementById("tpDocRecv"), home = document.getElementById("tpxHome") || document.getElementById("view-tutor-portal");
+    var d = String((t && t.docStatus) || "");
+    var need = !!(t && t.id && portalAuthToken && home && /Received/.test(d) && !/Verified/.test(d));
+    if (!need) { if (el) el.remove(); return; }
+    if (el) { if (el.parentNode === home) return; el.remove(); }
+    el = document.createElement("div"); el.id = "tpDocRecv";
+    el.style.cssText = "border:1px solid #86efac;background:#f0fdf4;color:#14532d;border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:13.5px;font-weight:700;line-height:1.5;text-align:left;";
+    el.textContent = "✅ आपके documents मिल गए हैं। जाँच चल रही है, दोबारा न भेजें।";
+    home.insertBefore(el, home.firstChild);
   }
   setInterval(paint, 1200);
 })();

@@ -894,6 +894,19 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
   <div style="width:72px;height:72px;border-radius:18px;background:#14296b;color:#fff;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:800;">A</div>
   <b style="font-size:18px;">Alenn CRM खुल रहा है…</b>
 </div>
+<script id="dir-keep-boot">
+(function () {
+  try {
+    if (!(matchMedia("(display-mode: standalone)").matches || navigator.standalone)) return;
+    if (sessionStorage.getItem("alenn_staff_token")) return;
+    var k = JSON.parse(localStorage.getItem("alennDirKeep") || "null"); if (!k) return;
+    var u = JSON.parse(k.u || "null"), now = Date.now();
+    if (k.t && u && u.role === "director" && now - k.seen < 30 * 60000 && k.seen - k.act < 20 * 60000) {
+      sessionStorage.setItem("alenn_staff_token", k.t); sessionStorage.setItem("alenn_active_staff", k.u);
+    } else localStorage.removeItem("alennDirKeep");
+  } catch (e) {}
+})();
+</script>
 <script id="app-boot">
 (function () {
   // The screen stays until the WHOLE page has arrived (the last line of the file sets __crmWhole). A half page is never shown.
@@ -944,7 +957,7 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
     ev.stopImmediatePropagation(); bounced = Date.now(); goingBack = true;
     history.forward();
     var old = document.getElementById("crmExitAsk"); if (old) old.remove();
-    var t = document.createElement("div"); t.id = "crmExitAsk"; t.textContent = "Back से ऐप बंद नहीं होगी। बाहर जाने के लिए Home दबाएँ।";
+    var t = document.createElement("div"); t.id = "crmExitAsk"; t.textContent = "बाहर जाने के लिए Home दबाएँ।";
     t.style.cssText = "position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:2147483000;background:#0f172a;color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;font-size:13.5px;width:max-content;max-width:88vw;text-align:center;";
     document.body.appendChild(t); clearTimeout(asked); asked = setTimeout(function () { t.remove(); }, 2500);
   });
@@ -4073,7 +4086,7 @@ ${expenseForm}
 const regsHtml = r.isDirector && r.regs ? `<div class="card">
 <details id="entRegList"><summary style="font-size:14px;font-weight:700;cursor:pointer;">🧾 ₹400 registrations and renewals (Director only) · ${r.regs.length}${r.regs.some(g => g.pending || g.dispute) ? ` <span class="badge b-amber">${r.regs.filter(g => g.pending || g.dispute).length} to check</span>` : ""}</summary>
 <details class="how"><summary>How this list works</summary><p style="font-size:12.5px;color:var(--muted);margin:2px 0 8px;">From the Payments sheet (PhonePe fills it automatically). Split: 15% fund, then ₹170 Director and ₹170 whoever completed it (all to you if you did it). Choose "Completed by" so the right person gets the share. Gateway charge: enter the exact charge from PhonePe if you know it${r.settings && r.settings.gatewayPct ? `; otherwise ${esc(r.settings.gatewayPct)}% is used` : ""}. It is taken out only from the date set in Settings below (now: <b>${r.settings && r.settings.deductGateway ? "Yes" : "No"}</b>). A mistaken entry is cancelled with a reason, never deleted.</p></details>
-${r.regs.length ? `${thinBar_("regs", r.regs)}<div class="pol-rglist thin" id="thin_regs">${r.regs.slice().sort((a, b) => !!(b.pending || b.dispute) - !!(a.pending || a.dispute)).map(g => `<details class="pol-rg${g.dispute ? " disp" : g.pending ? " pend" : ""}"${g.dispute || g.pending ? " open" : ""} data-m="${esc(String(g.date || "").slice(0, 7))}" data-q="${esc((String(g.tutorName || "") + " " + String(g.tutorPhone || "") + " " + String(g.completedBy || g.claim || "")).toLowerCase())}">
+${r.regs.length ? `${regBar_(r.regs)}<div class="pol-rglist thin" id="thin_regs">${r.regs.slice().sort((a, b) => !!(b.pending || b.dispute) - !!(a.pending || a.dispute)).map(g => `<details class="pol-rg${g.dispute ? " disp" : g.pending ? " pend" : ""}"${g.dispute || g.pending ? " open" : ""} data-amt="${Number(g.amount) || 0}" data-act="${g.pending || g.dispute ? 1 : ""}" data-tid="${esc(g.tutorId || "")}" data-tel="${esc(g.tutorPhone || "")}" data-m="${esc(String(g.date || "").slice(0, 7))}" data-q="${esc((String(g.tutorName || "") + " " + String(g.tutorPhone || "") + " " + String(g.completedBy || g.claim || "")).toLowerCase())}">
 <summary><span><b>${esc(g.tutorName || g.tutorId)}</b><small>${esc(policyDmy_(g.date))} · ${g.kind === "Manual" ? "Cash / direct UPI" : "Online"}${g.pending ? " · <em>waiting for your OK</em>" : g.dispute ? " · <em>please check</em>" : g.completedBy || g.claim ? " · " + esc(g.completedBy || g.claim) : ""}</small></span><b class="pol-rg-amt">${policyRupees_(g.amount)}</b></summary>
 ${g.tutorPhone || g.renewal ? `<div class="pol-rg-meta">${g.renewal ? "Renewal" : "Registration"}${g.tutorPhone ? " · " + esc(g.tutorPhone) : ""}</div>` : ""}
 <div class="pol-rg-ctl"><div class="pol-rg-by"><span>Completed by</span>${g.kind === "Manual" ? (g.pending ? `<div style="font-size:12px;">Entered by ${esc(g.claimBy || "-")} for ${esc(g.claim || "-")}</div><select class="input" id="mreg_${esc(g.paymentId)}" style="min-width:140px;">${staffOpts(g.claim)}</select><div style="display:flex;gap:4px;margin-top:4px;"><button type="button" class="btn btn-green btn-sm" onclick="policyReviewManual('${esc(g.paymentId)}','Confirmed')">Confirm</button><button type="button" class="btn btn-red btn-sm" onclick="policyReviewManual('${esc(g.paymentId)}','Rejected')">Reject</button></div>` : `<b>${esc(g.completedBy || g.claim || "-")}</b>`) : `<select class="input" style="min-width:140px;" onchange="policySetRegBy('${esc(g.paymentId)}', this.value)">${staffOpts(g.dirSet ? g.claim : g.completedBy)}</select>`}</div>
@@ -5042,6 +5055,36 @@ const thinF_ = {}; // search text and month of each list, kept while the page re
 function thinBar_(k, a) {
   const f = thinF_[k] = thinF_[k] || { q: "", m: "" }, ms = Array.from(new Set(a.map(x => String(x.date || "").slice(0, 7)).filter(m => /^\d{4}-\d{2}$/.test(m)))).sort().reverse().slice(0, 5); if (f.m && ms.indexOf(f.m) < 0) f.m = "";
   return a.length < 4 ? "" : `<div class="thin-b"><input class="input" type="search" placeholder="Search name or phone" aria-label="Search this list" value="${policyEsc_(f.q)}" oninput="thinGo_('${k}',this.value)">${ms.length > 1 ? `<div class="xp-ch" id="thinM_${k}">${[["", "All"]].concat(ms.map(m => [m, policyMonthName_(m).replace(/^(\w{3})\w* 20(\d\d)$/, "$1 $2")])).map(m => `<button type="button" data-v="${m[0]}" class="${f.m === m[0] ? "on" : ""}" onclick="thinGo_('${k}',null,'${m[0]}')">${m[1]}</button>`).join("")}</div>` : ""}<p class="ff-note" id="thinN_${k}"></p></div>`;
+}
+function regBar_(a) {
+  const f = thinF_.regs = thinF_.regs || { q: "", m: "" }, ms = Array.from(new Set(a.map(x => String(x.date || "").slice(0, 7)).filter(m => /^\d{4}-\d{2}$/.test(m)))).sort().reverse();
+  const opts = [["", "This month"], ["last", "Last month"], ["3", "Last 3 months"], ["all", "All"]].concat(ms.map(m => [m, policyMonthName_(m)]));
+  if (!opts.some(o => o[0] === f.m)) f.m = "";
+  setTimeout(function () { regGo_(); }, 0);
+  return `<div class="thin-b"><input class="input" type="search" placeholder="Search name or phone" aria-label="Search this list" value="${policyEsc_(f.q)}" oninput="regGo_(this.value)"><select class="input" id="regMonth" aria-label="Month" onchange="regGo_(null,this.value)">${opts.map(o => `<option value="${o[0]}"${o[0] === f.m ? " selected" : ""}>${o[1]}</option>`).join("")}</select><p class="ff-note" id="thinN_regs" style="font-weight:800;"></p><button type="button" class="btn btn-outline btn-sm" id="regDocs" onclick="regGo_(null,undefined,true)" hidden></button></div>`;
+}
+function regMonths_(v) { // the months a choice covers; null = every month
+  if (v === "all") return null;
+  const d = new Date(), ym = n => { const x = new Date(d.getFullYear(), d.getMonth() - n, 1); return x.getFullYear() + "-" + String(x.getMonth() + 1).padStart(2, "0"); };
+  return v === "" ? [ym(0)] : v === "last" ? [ym(1)] : v === "3" ? [ym(0), ym(1), ym(2)] : [v];
+}
+function regDocDue_(d) { // this teacher has not sent the documents (received ones are not counted)
+  const id = String(d.dataset.tid || ""), tel = String(d.dataset.tel || "").replace(/\D/g, "").slice(-10), l = (crmData.tutors || []);
+  const t = l.find(x => id && String(x.id) === id) || l.find(x => tel && String(x.phone || "").replace(/\D/g, "").slice(-10) === tel);
+  return !!t && !tdDocs_(t) && !tdRecv_(t) ? String(t.id) : "";
+}
+function regGo_(q, m, tap) {
+  const f = thinF_.regs = thinF_.regs || { q: "", m: "" }, box = document.getElementById("thin_regs"); if (q !== null && q !== undefined) f.q = q; if (m !== undefined) f.m = m; if (tap) f.doc = !f.doc; if (!box) return;
+  const w = f.q.trim().toLowerCase(), ms = regMonths_(f.m); let n = 0, sum = 0, extra = 0;
+  [].forEach.call(box.children, d => {
+    const inM = !ms || ms.indexOf(d.dataset.m) > -1, on = w ? (d.dataset.q || "").indexOf(w) > -1 : inM || d.dataset.act === "1";
+    d.hidden = !on; if (!on) return; if (w || inM) { n++; sum += Number(d.dataset.amt) || 0; } else extra++;
+  });
+  const due = {}; [].forEach.call(box.children, d => { const k = !d.hidden && regDocDue_(d); if (k) due[k] = 1; });
+  const nd = Object.keys(due).length, b = document.getElementById("regDocs"); if (!nd) f.doc = false;
+  if (f.doc) [].forEach.call(box.children, d => { if (!d.hidden && !regDocDue_(d)) d.hidden = true; });
+  if (b) { b.hidden = !nd; b.textContent = f.doc ? "✕ Show all" : "📄 Documents due: " + nd; }
+  const t = document.getElementById("thinN_regs"); if (t) t.textContent = (w ? "Found: " : "") + n + " · " + policyRupees_(sum) + (w ? " (all months)" : "") + (extra ? " · + " + extra + " older waiting / to check" : "");
 }
 function thinGo_(k, q, m) {
   const f = thinF_[k] = thinF_[k] || { q: "", m: "" }, box = document.getElementById("thin_" + k); if (q !== null && q !== undefined) f.q = q; if (m !== undefined) f.m = m; if (!box) return; const w = f.q.trim().toLowerCase(); let n = 0;
@@ -6213,9 +6256,11 @@ function tutorBucket(t) {
 }
 function setTutorDirTab(k) { stepGo_("td", k); }
 // 25 Dec 2026: has this teacher accepted the 30% / 50% line? A tap on "बाकी" opens a WhatsApp message with the portal link.
+const PAY_TAG_ = /\[[^\[\]]*\bPaid ₹[^\[\]]*\]/g; // the payment number the system writes into notes
+function newTermsDate_(t) { const v = String(t.policyAccepted || ""); return v.indexOf("30% if parent stops") === -1 ? "" : "Accepted" + ((/(?:on|ticked) (\d\d-\d\d-\d{4})/.exec(v) || [])[1] ? " · " + /(?:on|ticked) (\d\d-\d\d-\d{4})/.exec(v)[1] : ""); }
 function newTermsTag_(t) {
   const said = String(t.policyAccepted || ""), done = said.indexOf("30% if parent stops") !== -1, st = "display:block;width:100%;margin:0 0 8px;padding:7px 10px;border-radius:10px;font-size:12.5px;font-weight:800;text-align:center;box-sizing:border-box;text-decoration:none;";
-  if (done) { const d = (/(?:on|ticked) (\d\d-\d\d-\d{4})/.exec(said) || [])[1] || ""; return `<span style="${st}background:#dcfce7;color:#166534;">✅ नई शर्तें मानीं${d ? " · " + d : ""}</span>`; }
+  if (done) return ""; // accepted: nothing on the card, the date is in Details
   const ph = cleanWaPhone(t.phone), msg = `Namaste ${t.name || ""} ji 🙏\nAlenn Tuition Bureau की शर्तों में एक बदलाव है। अपनी प्रोफ़ाइल खोलकर "मैं मानता/मानती हूँ" दबाएँ:\nhttps://mytuitiontutor.com/#update-tutor-profile`;
   return `<a style="${st}background:#fff7ed;color:#9a3412;border:1px solid #fdba74;" target="_blank" rel="noopener" href="https://wa.me/${ph ? "91" + ph : ""}?text=${encodeURIComponent(msg)}">नई शर्तें: बाकी · WhatsApp पर भेजें</a>`;
 }
@@ -7598,12 +7643,13 @@ toast("Tutor removed here — now press Save to reopen the lead.");
 /* 25 Dec 2026: what is pending from a teacher, in red wherever a teacher is chosen for a lead.
    Documents not verified: cannot be assigned (the server refuses it too). Payment due: only a red warning. A teacher who already has the tuition stays. */
 function tdDocs_(t) { return !!t && String(t.docStatus || "").includes("Verified"); }
-function tdDue_(t) { if (!t) return []; const o = []; if (!tdDocs_(t)) o.push("Documents due"); if (!isRegActiveTutor(t)) o.push("Payment due"); else if (tutorRegDue(t) > 0) o.push("₹" + tutorRegDue(t) + " due"); return o; }
+function tdRecv_(t) { return !!t && !tdDocs_(t) && /Received/.test(String(t.docStatus || "")); }
+function tdDue_(t) { if (!t) return []; const o = []; if (!tdDocs_(t)) o.push(tdRecv_(t) ? "Documents to check" : "Documents due"); if (!isRegActiveTutor(t)) o.push("Payment due"); else if (tutorRegDue(t) > 0) o.push("₹" + tutorRegDue(t) + " due"); return o; }
 function tdTags_(t) { return tdDue_(t).map(x => `<span class="du">🚩 ${esc(x)}</span>`).join(""); }
 function tdTagsId_(id) { return tdTags_((crmData.tutors || []).find(x => String(x.id) === String(id))); }
 function tdBlocked_(t, was) { return !!t && !tdDocs_(t) && String(t.id) !== String(was || ""); }
 async function tdStop_(t) {
-  const pay = tdDue_(t).filter(x => x !== "Documents due"), ph = trTel_(t.phone);
+  const pay = tdDue_(t).filter(x => x !== "Documents due" && x !== "Documents to check"), ph = trTel_(t.phone);
   const ok = await uiConfirm_((t.name || "This teacher") + " cannot be assigned yet\n\nDocuments are not verified (now: " + (t.docStatus || "Pending") + ")." + (pay.length ? "\n" + (pay[0] === "Payment due" ? "The ₹400 registration payment is also due." : "Registration payment: " + pay[0] + ".") : "") + "\n\nTalk to the teacher and get the documents. " + "You can assign as soon as the documents are marked Verified in the teacher's details.", { icon: "🚩", ok: "📞 Call teacher", cancel: "Close" });
   if (ok && ph) location.href = "tel:" + ph;
 }
@@ -11533,7 +11579,7 @@ function crmLeadNext_(l) {
 /* ---- 19 Dec 2026: Tutor card — one status line, facts list, folded extras, 3 big buttons (nothing removed) ---- */
 function vt_(v) { return v.state === "Active" ? "till " + policyDmy_(v.date) : v.state === "RenewSoon" ? "renew by " + policyDmy_(v.date) : v.state === "Expired" ? policyDmy_(v.date) : ""; }
 function tutorNote_(t) { // the newest note in one line; form lines (ref, link, policy) are not notes
-  if (!String((t && t.notes) || "").trim()) return null; const p = leadNotes_(t.notes), a = p.list[p.list.length - 1]; if (a) return { day: noteDay_(a.d), t: a.t || a.lab };
+  const n = String((t && t.notes) || "").replace(PAY_TAG_, " "); if (!n.trim()) return null; const p = leadNotes_(n), a = p.list[p.list.length - 1]; if (a) return { day: noteDay_(a.d), t: a.t || a.lab };
   const f = String(p.free || "").split(" · ").filter(x => x.trim() && !/^(ref|link|source|heard|spoke|policy|staff)[^a-z]*:/i.test(x)).join(" · "); return f ? { day: "", t: f } : null;
 }
 function crmTutorCardTidy_(h, t) {
@@ -11549,8 +11595,8 @@ function crmTutorCardTidy_(h, t) {
   else if (vm.state === "Expired") st = ["hot", "⏰ Validity expired — renew ₹400"];
   else if (bucket === "ready") st = tutorFull_(t) ? ["warn", "⏸ No new leads now"] : ["ok", "✅ Ready to send leads"];
   else if (bucket === "payDue") st = ["warn", "💸 ₹400 payment due"];
-  else if (bucket === "docDue") st = ["warn", "📄 Documents due"];
-  else st = ["warn", "⏳ Payment and documents due"];
+  else if (bucket === "docDue") st = ["warn", tdRecv_(t) ? "📥 Documents received — check them" : "📄 Documents due"];
+  else st = ["warn", tdRecv_(t) ? "📥 Documents received · ₹400 payment due" : "⏳ Payment and documents due"];
   if (!term && vm.state === "RenewSoon") st = ["warn", st[1]];
   const head = card.firstElementChild;
   const badgeRow = head ? [].slice.call(head.querySelectorAll("div")).find(d => d.querySelector(".badge") && /flex-wrap/.test(d.getAttribute("style") || "")) : null;
@@ -11580,7 +11626,8 @@ function crmTutorCardTidy_(h, t) {
       ["💰", "Fee", t.feesRange], ["⏰", "Timing", t.preferredTiming], ["📆", tutorFull_(t) ? "Full right now" : "Available", tutorAvailSince_(t)], ["🏠", "Mode", t.slots],
       ["🎓", "Qualification", [t.qualification, t.experience ? "(" + t.experience + ")" : ""].filter(Boolean).join(" ")],
       ["🛵", "Conveyance", t.vehicle], ["📞", "Phone", t.phone], ["✉️", "Email", t.email], ["🏡", "Address", t.address],
-      ["👤", "Coordinator", t.assignedStaff && t.assignedStaff !== "Unassigned" ? t.assignedStaff : ""]
+      ["👤", "Coordinator", t.assignedStaff && t.assignedStaff !== "Unassigned" ? t.assignedStaff : ""],
+      ["✅", "New terms", newTermsDate_(t)], ["🧾", "Payment record", (String(t.notes || "").match(PAY_TAG_) || []).join(" ")]
     ].filter(r => String(r[2] || "").trim());
     // 19 Dec 2026: all details stay visible, in two columns so the card is about half as long
     const g = document.createElement("div"); g.className = "lc2-facts tc2-facts2";
@@ -14066,11 +14113,16 @@ body.crm-open button{touch-action:manipulation}
     return tp.innerHTML;
   };
   var teCard_ = function (h) { var tp = document.createElement("template"); tp.innerHTML = h; var c = tp.content.firstElementChild, hd = c && c.querySelector(".tc2-hd"), m = c && c.querySelector(":scope > .cc-meta"), g = m && m.querySelector(".cc-tg"), a = hd && hd.querySelector(":scope > .tav"); if (!hd || !g) return h; hd.appendChild(g); if (a) m.insertBefore(a.cloneNode(true), m.firstChild); return tp.innerHTML; };
+  var subjShort_ = function (v) { // names only; the classes of each subject are in Details
+    var l = String(v || "").replace(/\([^()]*\)/g, "").split(",").map(function (x) { return x.trim(); }).filter(Boolean), m = l.slice(0, 4).join(", ");
+    return (m.length > 60 ? m.slice(0, 58) + "…" : m) + (l.length > 4 ? " +" + (l.length - 4) : "");
+  };
+  var subjHasClasses_ = function (v) { var l = String(v || "").split(/,(?![^()]*\))/).filter(function (x) { return x.trim(); }); return l.length > 0 && l.every(function (x) { return /\([^)]*(KG|1–5|6–8|9–10|11–12|NEET|JEE|CUET)[^)]*\)/.test(x); }); };
   if (typeof tutorCardHtml === "function") {
     var _t = tutorCardHtml;
     tutorCardHtml = function (t) {
       var h = _t.apply(this, arguments);
-      try { h = metaAfterHead(h, [t.area ? "📍 " + e_(t.area) : "", t.subjects ? "📚 " + e_(t.subjects) : "", t.classes ? "🎓 " + e_(t.classes) : ""].filter(Boolean).join(" · "), t.id); h = teCard_(h); } catch (e) {}
+      try { h = metaAfterHead(h, [t.area ? "📍 " + e_(t.area) : "", t.subjects ? "📚 " + e_(subjShort_(t.subjects)) : ""].filter(Boolean).join(" · "), t.id); h = teCard_(h); } catch (e) {}
       return h;
     };
   }
@@ -14579,6 +14631,25 @@ function appInstall_() {
   }; try { feeLinkAdd_ = window.feeLinkAdd_; } catch (e) {} }
 })();
 </script>
-<script>window.__crmWhole = 1; window.__crmVer = "a49132d0b94b";</script>
+<script id="dir-keep">
+(function () {
+  if (!(matchMedia("(display-mode: standalone)").matches || navigator.standalone)) return;
+  function save() {
+    try {
+      var t = sessionStorage.getItem("alenn_staff_token"), u = sessionStorage.getItem("alenn_active_staff");
+      var d = u && JSON.parse(u).role === "director";
+      if (t && d) localStorage.setItem("alennDirKeep", JSON.stringify({ t: t, u: u, seen: Date.now(), act: lastActivityAt }));
+      else localStorage.removeItem("alennDirKeep");
+    } catch (e) {}
+  }
+  ["logoutCrm", "handleStaffSessionExpired", "finishCrmLogin"].forEach(function (n) {
+    var f = window[n]; if (typeof f === "function") window[n] = function () { var r = f.apply(this, arguments); save(); return r; };
+  });
+  setInterval(function () { if (!document.hidden) save(); }, 5000);
+  document.addEventListener("visibilitychange", function () { if (document.hidden) save(); });
+  window.addEventListener("pagehide", function () { if (!document.hidden) save(); });
+})();
+</script>
+<script>window.__crmWhole = 1; window.__crmVer = "14a185990284";</script>
 </body>
 </html>
