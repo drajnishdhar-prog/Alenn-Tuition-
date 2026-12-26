@@ -1259,7 +1259,7 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
       <!-- TAB: PARENT LEADS / ASSIGNED TUITIONS -->
       <div id="panel-leads" style="display:none;">
         <div class="card fnd">
-          <button type="button" class="tl-open lkb" onclick="crmLinkSheet_('l')"><svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"/></svg>Link</button><button type="button" class="tl-open" onclick="crmTools_('menu')"><svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4.500v5M8 14.500v5"/></svg>Tools</button>
+          <button type="button" class="tl-open lkb" onclick="crmLinkSheet_('l')"><svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"/></svg>Link</button><button type="button" class="tl-open mon" onclick="crmTools_('mon')"><svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16M4.500 15 3 7l5 3.500L12 5l4 5.500L21 7l-1.500 8z"/></svg>Monitor</button><button type="button" class="tl-open" onclick="crmTools_('menu')"><svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4.500v5M8 14.500v5"/></svg>Tools</button>
           <input id="leadSearch" class="input" style="margin-bottom:8px;" placeholder="Name, class, area" oninput="renderLeads()" aria-label="Search Parent Leads">
                     <details id="leadFiltersDr" class="lead-fdr">
           <summary><svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filters <span id="leadFiltersN"></span></summary>
@@ -1518,6 +1518,10 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
           <option>On Hold</option>
           <option>Terminated (3 Rejections)</option>
         </select>
+      </div>
+      <div class="field">
+        <label for="tmPaidOn">₹400 paid on (real date)</label>
+        <input id="tmPaidOn" type="date" class="input" onchange="tutorPaidOn_()" aria-label="Date the ₹400 was paid">
       </div>
       <div class="field">
         <label for="tmValidUntil">Valid Until (Starts on Paid — 365d)</label>
@@ -3277,6 +3281,7 @@ if (btn) { btn.disabled = false; btn.textContent = "🔓 Login to Workspace"; }
 }
 }
 function finishCrmLogin(r) {
+window.__whereUsed = true; window.__whereBack = false; // a new login opens Today, as before
 clearCrmUiTraces_();
 currentUser = { id: r.user.id, name: r.user.name, role: r.user.role };
 sessionStorage.setItem("alenn_staff_token", r.token || "");
@@ -3395,6 +3400,29 @@ lockStaffPortal();
 checkCrmSession();
 toast("Logged out safely");
 }
+/* 26 Dec 2026: after a refresh the same page opens again. The page is kept only in this tab, and only for the person who is logged in. */
+function crmWhere_() {
+  try {
+    if (window.__whereUsed || !currentUser) return null;
+    const nav = (performance.getEntriesByType("navigation") || [])[0]; if (!nav || nav.type !== "reload") return null;
+    const w = JSON.parse(sessionStorage.getItem("alennWhere") || "null");
+    return w && w.who === currentUser.name && /^(tutors|trusted|leads|flagged|commissions|renewals|policies|settings|today|alerts)$/.test(w.tab) ? w : null;
+  } catch (e) { return null; }
+}
+function crmWhereGo_(w) {
+  window.__whereUsed = true; window.__whereBack = true;
+  if (w.tab === "policies") { try { policyEntV_ = w.ent || ""; if (w.ptab) window.policyTab_ = w.ptab; } catch (e) {} }
+  switchCrmTab(w.tab);
+  if (!(w.y > 0)) return;
+  let stop = false; const off = () => { stop = true; }; ["touchstart", "wheel", "keydown", "pointerdown"].forEach(k => window.addEventListener(k, off, { once: true, passive: true }));
+  let n = 0; const go = () => { if (stop || window.__crmTab !== w.tab) return; if (document.documentElement.scrollHeight - innerHeight >= w.y) window.scrollTo(0, w.y); if (++n < 10) setTimeout(go, 300); }; setTimeout(go, 200);
+}
+window.addEventListener("pagehide", () => {
+  try {
+    if (!currentUser || !window.__crmTab) { sessionStorage.removeItem("alennWhere"); return; }
+    sessionStorage.setItem("alennWhere", JSON.stringify({ who: currentUser.name, tab: window.__crmTab, ptab: window.policyTab_ || "", ent: typeof policyEntV_ !== "undefined" ? policyEntV_ : "", y: Math.round(window.scrollY) }));
+  } catch (e) {}
+});
 function checkCrmSession() {
 if (!currentUser) {
 try { currentUser = JSON.parse(sessionStorage.getItem("alenn_active_staff")); } catch {}
@@ -3423,7 +3451,7 @@ document.getElementById("leadShowHiddenWrap").style.display = isDir ? "inline-fl
 document.getElementById("directorHiddenSection").style.display = isDir ? "block" : "none";
 ensureUpdatedCrmDom();
 loadLocalCrm();
-switchCrmTab("tutors");
+{ const wh = crmWhere_(); if (wh) crmWhereGo_(wh); else switchCrmTab("tutors"); }
 refreshCrmUI();
 if (isDir) populateDirectorSettings();
 checkPolicyConsentQuietly_();
@@ -3450,7 +3478,7 @@ const prevLeadMap = new Map(crmData.leads.map(x => [String(x.id), x]));
 crmData.waBad = json.waBad || {};
 crmData.waStop = json.waStop || {};
 crmData.oneMonth = json.oneMonth || {};
-crmData.drafts = Array.isArray(json.drafts) ? json.drafts : [];
+crmData.drafts = Array.isArray(json.drafts) ? json.drafts : []; crmData.draftsClosed = Array.isArray(json.draftsClosed) ? json.draftsClosed : [];
 crmData.tutors = json.tutors
 .filter(t => t && (String(t.name || "").trim() || String(t.phone || "").trim()))
 .map((t, idx) => {
@@ -3970,7 +3998,7 @@ const teamHtml = r.isDirector && r.team ? `<div class="card pol-mcard" id="polTe
 <h3 style="font-size:15px;">👑 Team</h3>
 ${teamMonths_.length > 1 ? `<div class="xp-ch tm-mon" role="group" aria-label="Month">${teamMonths_.slice(0, 6).map((m, i) => `<button type="button" data-tm="${esc(m[0])}" class="${i ? "" : "on"}" onclick="policyTeamMonth_('${esc(m[0])}')">${esc(policyMonthName_(m[0]).replace(/^(\w{3})\w* 20(\d\d)$/, "$1 $2"))}</button>`).join("")}</div>` : ""}
 <div id="polTeamBody">${teamCards_(r)}</div>
-${r.notTagged ? `<button type="button" class="tm-fix" onclick="crmLeadsSheet_('Leads without a Lead Source', (staffPolicyCache || {}).notTaggedIds)">⚠ ${r.notTagged} lead${r.notTagged === 1 ? " has" : "s have"} no Lead Source yet <b>Open</b></button>` : ""}
+${r.notTagged ? `<button type="button" class="tm-fix" onclick="crmSrcSheet_()">⚠ ${r.notTagged} lead${r.notTagged === 1 ? " has" : "s have"} no Lead Source yet <b>Open</b></button>` : ""}
 ${r.ledgerTotals ? policyMarkPaidForm_(todayIso) : ""}
 <details class="how"><summary>How this is worked out</summary><p>Shares of the 85% left after the 15% fund: Director 40%, setter 40%, lead source 20% (source counted only after the parent form is in the CRM and the lead is allotted). "Earned" = commission collected. Your own share is not paid to you separately, so it has no Paid or To pay. Rank is by confirmed tuitions, then conversion %, then ₹400 registrations completed; "Confirmed" there counts leads given in that month. Coordinators see only counts of each other${r.settings && r.settings.showAmounts ? " and, because you turned it on in Settings, the amounts" : ""}.</p></details>
 </div>` : "";
@@ -4009,9 +4037,10 @@ let polPane = ""; try { polPane = sessionStorage.getItem("alennMoneyPane") || ""
 try { if (sessionStorage.getItem("alennPolicyTab") === "entries") { polPane = "ent"; sessionStorage.setItem("alennPolicyTab", "money"); sessionStorage.setItem("alennMoneyPane", "ent"); } } catch (e) {}
 if ((r.isDirector ? ["sum", "fund", "team", "month", "ent"] : r.staffOnly ? ["earn", "ent"] : ["earn", "board", "bur", "month", "ent"]).indexOf(polPane) === -1) polPane = r.isDirector ? "sum" : "earn";
 const mh = secs => policyPaneShows_(secs, polPane) ? "" : " hidden";
+const nob_ = (sm && sm.reconcile && sm.reconcile.nobody) || {}, nobSum_ = Number(nob_.source || 0) + Number(nob_.setter || 0), mOk_ = !!(sm && sm.reconcile && sm.reconcile.ok && !nobSum_);
 const summaryHtml = sm ? `<div class="card" style="border:1.5px solid #93c5fd;background:#eff6ff;">
 <h3 style="font-size:15px;color:#1e40af;">📊 Bureau fund — ${esc(monthLabel)}</h3>
-<p style="font-size:12.5px;color:#334155;margin:2px 0 10px;">Rule 5: of all money that comes in, 10% goes to the Expense Fund, 5% to the Reserve, and the other 85% is shared by the team.</p>
+${moneyNew_() ? `<details class="how"><summary>How it works</summary><p style="font-size:12.5px;color:#334155;margin:2px 0 8px;">Rule 5: of all money that comes in, 10% goes to the Expense Fund, 5% to the Reserve, and the other 85% is shared by the team. Each person's own share is shown in "${r.isDirector ? "Team" : "My earnings"}".</p></details>` : `<p style="font-size:12.5px;color:#334155;margin:2px 0 10px;">Rule 5: of all money that comes in, 10% goes to the Expense Fund, 5% to the Reserve, and the other 85% is shared by the team.</p>`}
 <div data-msec="fund"${mh("fund")}>
 <div class="pol-fcard pol-net ${polNet < 0 ? "neg" : "pos"}">
 <div class="pol-fcard-h">⚖️ Net bureau balance<small>The one figure to look at. Every share of 10% and 5% goes here.</small></div>
@@ -4030,18 +4059,24 @@ ${polMonthBack ? `<p class="pol-walk-n">Paid back this month: ${polBy_(polBackRo
 <div class="pol-fsum" data-msec="sum"${mh("sum")}>
 <div class="pol-fsum-h">This month: money in and where it went</div>
 <div class="pol-fsum-big"><span>💵 Total collection</span><b>${policyRupees_(sm.totalCollection)}</b><small>Tuition commission ${policyRupees_(sm.tuitionCommission)} + ₹400 registrations ${policyRupees_(sm.regAmount)}</small></div>
-<div class="pol-fsum-grid">
+${moneyNew_() ? `<div class="pol-f3">
+<div class="pol-frow"><span>🧰 Expense Fund (10%)</span><b>${policyRupees_(sm.expenseFundIn)}</b></div>
+<div class="pol-frow"><span>🛟 Reserve (5%)</span><b>${policyRupees_(sm.reserveIn)}</b></div>
+<div class="pol-frow"><span>👥 Shared by the team (85%)</span><b>${policyRupees_(sm.toStaff)}</b></div>
+${polNet < 0 ? '<p class="pol-f3n">The 10% and 5% are not savings yet: they first cover the minus.</p>' : ""}` : `<div class="pol-fsum-grid">
 <div><span>🧰 To the Expense Fund (10%)</span><b>${policyRupees_(sm.expenseFundIn)}</b>${polNet < 0 ? "<small>Not savings yet: goes to the minus first</small>" : ""}</div>
 <div><span>🛟 To the Reserve (5%)</span><b>${policyRupees_(sm.reserveIn)}</b>${polNet < 0 ? "<small>Not savings yet: goes to the minus first</small>" : ""}</div>
 <div><span>👥 Shared by the team (85%)</span><b>${policyRupees_(sm.toStaff)}</b><small>Each person's own share is shown in "${r.isDirector ? "Team" : "My Money"}"</small></div>
+`}
 </div>
 </div>
-${(r.isDirector && sm.reconcile) ? `<details class="pol-fsum mchk"${sm.reconcile.ok ? "" : " open"} data-msec="sum"${mh("sum")} style="margin-top:10px;border:1.5px solid ${sm.reconcile.ok ? "#86efac" : "#fcd34d"};background:${sm.reconcile.ok ? "#f0fdf4" : "#fffbeb"};">
-<summary class="pol-fsum-h">🧮 Month check: ${sm.reconcile.ok ? "✅ everything matches" : "⚠️ " + esc(sm.reconcile.status)}</summary>
+${(r.isDirector && sm.reconcile) ? `<details class="pol-fsum mchk${mOk_ ? " okk" : ""}"${mOk_ ? "" : " open"} data-msec="sum"${mh("sum")} style="margin-top:10px;border:1.5px solid ${mOk_ ? "#86efac" : "#fcd34d"};background:${mOk_ ? "#f0fdf4" : "#fffbeb"};">
+<summary class="pol-fsum-h">🧮 Month check: ${sm.reconcile.ok && nobSum_ ? "⚠️ " + policyRupees_(nobSum_) + " not given to anyone" : sm.reconcile.ok ? "✅ everything matches" : "⚠️ " + esc(sm.reconcile.status)}</summary>
 <div class="pol-frow"><span>💵 Money counted in</span><b>${policyRupees_(sm.reconcile.inflow)}</b></div>
 ${sm.reconcile.gateway ? `<div class="pol-frow"><span>➖ PhonePe / Razorpay charge taken out first</span><b>${policyRupees_(sm.reconcile.gateway)}</b></div>` : ""}
 <div class="pol-frow"><span>🧰🛟 Expense Fund + Reserve</span><b>${policyRupees_(sm.reconcile.funds)}</b></div>
 <div class="pol-frow"><span>👥 Shared by the team</span><b>${policyRupees_(sm.reconcile.team)}</b></div>
+${nobSum_ ? `<div class="pol-nob">${nob_.source ? `<div>• <b>${policyRupees_(nob_.source)}</b> source share (20%): no Lead Source on the lead</div>` : ""}${nob_.setter ? `<div>• <b>${policyRupees_(nob_.setter)}</b> setter share: no coordinator on the lead</div>` : ""}<div>It is counted inside "Shared by the team", but nobody has got it.</div><button type="button" class="tm-fix" onclick="crmLeadsSheet_('Money not given to anyone', staffPolicyCache.summary.reconcile.nobody.ids)">See these leads <b>Open</b></button></div>` : ""}
 <div class="pol-frow big"><span>${sm.reconcile.ok ? "✅ Everything matches" : "⚠️ " + esc(sm.reconcile.status)}</span><b>${sm.reconcile.ok ? "" : policyRupees_(Math.abs(sm.reconcile.diff))}</b></div>
 ${sm.reconcile.items.length ? `<div style="font-size:12.5px;color:#475569;margin-top:6px;">Please look at:${sm.reconcile.items.map(it => `<div>• <b>${it.count}</b> ${esc(it.text)}</div>`).join("")}</div>` : (sm.reconcile.ok ? "" : `<div style="font-size:12.5px;color:#475569;margin-top:6px;">No known cause found in the lists. Compare with the Team earnings table.</div>`)}
 <div style="font-size:11.5px;color:#64748b;margin-top:6px;">Read-only check. It changes no figure. A difference of up to ₹5 is only rounding.</div>
@@ -4349,13 +4384,13 @@ ${gateOn ? `<div class="pol-gate-bar"><div><b>🔒 Please answer the staff rules
 <div class="pol-tabs" role="tablist">${polTabs.map(x => `<button type="button" role="tab" class="pol-tab${x.k === polTab ? " on" : ""}" data-tab="${x.k}" onclick="policyShowTab_('${x.k}')">${x.t}${x.d ? ' <span class="pol-dot" title="Your answer is pending"></span>' : ""}</button>`).join("")}</div>
 ${testBanner}
 <div ${polSec("money")}>
-${r.isDirector ? `<div class="pol-msub" role="tablist">${[["sum", "📊 Summary"], ["fund", "🧰 Fund &amp; expenses"], ["team", "👥 Team"], ["month", "🗓️ Monthly"], ...(polEntries ? [["ent", "🧾 Entries"]] : [])].map(x => `<button type="button" class="pol-msub-b${x[0] === polPane ? " on" : ""}" data-pane="${x[0]}" onclick="policyMoneyPane_('${x[0]}')">${x[1]}</button>`).join("")}</div>
+${r.isDirector ? `<div class="pol-msub" role="tablist">${[["sum", "Summary"], ["fund", "Fund"], ["team", "Team"], ["month", "Monthly"], ...(polEntries ? [["ent", "All entries"]] : [])].map(x => `<button type="button" class="pol-msub-b${x[0] === polPane ? " on" : ""}" data-pane="${x[0]}" onclick="policyMoneyPane_('${x[0]}')">${x[1]}</button>`).join("")}</div>
 <div data-msec="sum"${mh("sum")}>${moneyTopHtml}</div>
 <div data-msec="sum fund"${mh("sum fund")}>${summaryHtml}</div>
 <div data-msec="sum"${mh("sum")}>${heardHtml}${r.isDirector ? crmWhyClosed_() : ""}</div>
 <div data-msec="team"${mh("team")}>${teamHtml}${payHtml}</div>
 <div data-msec="month"${mh("month")}>${monthHtml}</div>
-<div data-msec="ent"${mh("ent")}>${polEntries}</div>` : `<div class="pol-msub" role="tablist">${[["earn", "💰 My earnings"], ["board", "🏅 Leaderboard"], ["bur", "📊 Bureau fund"], ["month", "🗓️ Monthly"], ...(polEntries ? [["ent", "🧾 Entries"]] : [])].filter(x => !r.staffOnly || x[0] === "earn" || x[0] === "ent").map(x => `<button type="button" class="pol-msub-b${x[0] === polPane ? " on" : ""}" data-pane="${x[0]}" onclick="policyMoneyPane_('${x[0]}')">${x[1]}</button>`).join("")}</div>
+<div data-msec="ent"${mh("ent")}>${polEntries}</div>` : `<div class="pol-msub" role="tablist">${(moneyNew_() ? [["earn", "My earnings"], ["board", "Leaderboard"], ["bur", "Bureau fund"], ["month", "Monthly"], ...(polEntries ? [["ent", "All entries"]] : [])] : [["earn", "💰 My earnings"], ["board", "🏅 Leaderboard"], ["bur", "📊 Bureau fund"], ["month", "🗓️ Monthly"], ...(polEntries ? [["ent", "🧾 Entries"]] : [])]).filter(x => !r.staffOnly || x[0] === "earn" || x[0] === "ent").map(x => `<button type="button" class="pol-msub-b${x[0] === polPane ? " on" : ""}" data-pane="${x[0]}" onclick="policyMoneyPane_('${x[0]}')">${x[1]}</button>`).join("")}</div>
 <div data-msec="earn"${mh("earn")}>${staffTopHtml}${perfHtml}${crmWhyClosed_()}</div>
 ${r.staffOnly ? "" : `<div data-msec="board"${mh("board")}>${boardHtml}</div>
 <div data-msec="bur"${mh("bur")}>${teamHtml}${payHtml}${summaryHtml}</div>
@@ -4931,6 +4966,35 @@ async function crmQnSync_() {
   if (crmSyncOkAt_ > was) { crmQnSyncT_(); setTimeout(() => { if (!b.classList.contains("go")) crmQnMoreClose_(); }, 900); } else t.textContent = "Could not sync. Check the internet and tap again.";
 }
 function crmQnGroup_(b) { const g = b.closest(".qg"), on = !g.classList.contains("open"); document.querySelectorAll("#crmQnMenu .qg").forEach(x => { const o = x === g && on; x.classList.toggle("open", o); x.querySelector(".qg-h").setAttribute("aria-expanded", o); }); }
+/* 26 Dec 2026: leads with no Lead Source. Confirmed first (their 20% waits); the name is chosen right here. */
+const SRC_NONE_ = ["Google / website", "WhatsApp / Facebook / Instagram", "Poster / pamphlet", "A friend told", "A parent referred", "A tutor referred", "Other"];
+function crmOpenFrom_(sh, id) { sh.remove(); document.documentElement.classList.remove("crm-lock"); openLeadModal(id); }
+function crmSrcSheet_(done) {
+  const c = staffPolicyCache || {}, E = policyEsc_, gone = window.__srcDone = done || {}, find = id => (crmData.leads || []).find(l => String(l.id) === String(id));
+  if (!Array.isArray(c.notTaggedRows)) { crmLeadsSheet_("Leads without a Lead Source", c.notTaggedIds); return; } // old StaffPolicy.gs
+  const a = c.notTaggedRows.filter(x => !gone[x.id] && find(x.id)), ok = a.filter(x => x.confirmed), op = a.filter(x => !x.confirmed);
+  const row = x => { const l = find(x.id); return `<div class="src-r" data-row="${E(x.id)}"><button type="button" data-id="${E(x.id)}"><b>${E(l.name || "Parent")}</b><small>${E([l.specificClass || l.classExam, l.area, l.assignedStaff].filter(Boolean).join(" · "))}</small></button>${x.confirmed ? `<em>20% share waiting${x.share ? ": " + policyRupees_(x.share) : ""}</em>` : ""}<select class="input" data-src="${E(x.id)}" aria-label="Lead Source of ${E(l.name || "this lead")}"><option value="">Who spoke with the parent first?</option><optgroup label="Our team">${teamA_().map(n => `<option value="s:${E(n)}">${E(n)}</option>`).join("")}</optgroup><optgroup label="Nobody, came from">${SRC_NONE_.map(n => `<option value="h:${E(n)}">${E(n)}</option>`).join("")}</optgroup></select></div>`; };
+  const sh = crmSheet_("Leads without a Lead Source", a.length ? `${ok.length ? `<h5 class="src-h">Confirmed tuitions</h5>${ok.map(row).join("")}` : ""}${op.length ? `<h5 class="src-h">Still open</h5>${op.map(row).join("")}` : ""}<p class="ff-note">Closed and flagged leads are not listed.</p>` : `<p class="ff-note">✅ Nothing left here.</p>`);
+  sh.querySelectorAll("[data-id]").forEach(b => { b.onclick = () => crmOpenFrom_(sh, b.dataset.id); });
+  sh.querySelectorAll("[data-src]").forEach(sel => { sel.onchange = async () => {
+    const id = sel.dataset.src, v = sel.value, l = find(id), x = a.find(y => String(y.id) === id); if (!v || !l) return;
+    const who = v.slice(2), staff = v[0] === "s", q = staff ? `Lead Source of ${l.name || "this lead"}: ${who}?\n\n` + (x.confirmed ? `The 20% source share${x.share ? " (" + policyRupees_(x.share) + ")" : ""} will go to ${who}.` : `If the tuition is confirmed, the 20% source share will go to ${who}.`) : `${l.name || "This lead"} came from "${who}", and nobody from the team brought it?\n\nThe 20% source share goes to no staff member.`;
+    if (!await uiConfirm_(q)) { sel.value = ""; return; }
+    sel.disabled = true;
+    if (!await policyAdmin_(staff ? { op: "confirmLeadSource", id: id, who: who, status: "Confirmed" } : { op: "leadCameFrom", id: id, heard: who }, "✅ Saved.")) { sel.disabled = false; sel.value = ""; return; }
+    if (staff) { l.leadBy = who; l.leadByStatus = "Confirmed by Director"; } else l.leadHeard = who; // so a later save of this lead keeps it
+    try { saveLocalCrm(); } catch (e) {}
+    gone[id] = 1; if (sh.isConnected) crmSrcSheet_(gone);
+  }; });
+}
+/* 26 Dec 2026: what is behind "Coming (confirmed)" */
+function crmComing_() {
+  const c = staffPolicyCache || {}, E = policyEsc_, dir = !!c.isDirector;
+  if (!Array.isArray(c.coming)) { crmMoneyCard_(dir ? "team" : "earn", dir ? "#polTeamCard" : ".pol-mhero"); return; } // old StaffPolicy.gs
+  const a = c.coming.slice().sort((x, y) => y.amt - x.amt), sum = a.reduce((t, x) => t + Number(x.amt || 0), 0);
+  const sh = crmSheet_("Coming (confirmed)", a.length ? `<div class="lk-l cm-l" style="margin-top:8px;">${a.map(x => `<button type="button" data-id="${E(x.id)}"><span><b>${E(x.name || "Parent")}</b><small>${E([dir ? x.staff || "No coordinator" : "", x.fee ? "Commission " + policyRupees_(x.commission) : "Monthly fee not filled in"].filter(Boolean).join(" · "))}</small>${x.left ? `<small class="wa">Part received. ${policyRupees_(x.left)} left</small>` : ""}${x.partNoAmt ? `<small class="wa">Part received, but the amount is not entered</small>` : ""}${dir && x.noSource ? `<small class="wa">20% waits: Lead Source not set</small>` : ""}</span><i>${policyRupees_(x.amt)}</i></button>`).join("")}</div><div class="cm-t"><span>Total</span><b>${policyRupees_(sum)}</b></div><p class="ff-note">${dir ? "The team's share (yours included) after the 15% fund." : "Your share."} It is counted when the commission is received. Of a part payment, only the rest is here.</p>` : `<p class="ff-note">No confirmed tuition is waiting for its commission.</p>`);
+  sh.querySelectorAll("[data-id]").forEach(b => { b.onclick = () => crmOpenFrom_(sh, b.dataset.id); });
+}
 function crmLeadsSheet_(title, ids) { // the leads behind a warning; a tap opens the lead
   const a = (ids || []).map(id => (crmData.leads || []).find(l => String(l.id) === String(id))).filter(Boolean), E = policyEsc_;
   if (!a.length) { toast("ℹ️ Open these leads from Parents."); return; }
@@ -5058,7 +5122,9 @@ function thinBar_(k, a) {
 }
 function regBar_(a) {
   const f = thinF_.regs = thinF_.regs || { q: "", m: "" }, ms = Array.from(new Set(a.map(x => String(x.date || "").slice(0, 7)).filter(m => /^\d{4}-\d{2}$/.test(m)))).sort().reverse();
-  const opts = [["", "This month"], ["last", "Last month"], ["3", "Last 3 months"], ["all", "All"]].concat(ms.map(m => [m, policyMonthName_(m)]));
+  const cur = regMonths_("")[0], last = regMonths_("last")[0];
+  if (f.m === cur) f.m = ""; else if (f.m === last) f.m = "last";
+  const opts = [["", "This month (" + policyMonthName_(cur) + ")"], ["last", "Last month (" + policyMonthName_(last) + ")"], ["3", "Last 3 months"], ["all", "All"]].concat(ms.filter(m => m !== cur && m !== last).map(m => [m, policyMonthName_(m)]));
   if (!opts.some(o => o[0] === f.m)) f.m = "";
   setTimeout(function () { regGo_(); }, 0);
   return `<div class="thin-b"><input class="input" type="search" placeholder="Search name or phone" aria-label="Search this list" value="${policyEsc_(f.q)}" oninput="regGo_(this.value)"><select class="input" id="regMonth" aria-label="Month" onchange="regGo_(null,this.value)">${opts.map(o => `<option value="${o[0]}"${o[0] === f.m ? " selected" : ""}>${o[1]}</option>`).join("")}</select><p class="ff-note" id="thinN_regs" style="font-weight:800;"></p><button type="button" class="btn btn-outline btn-sm" id="regDocs" onclick="regGo_(null,undefined,true)" hidden></button></div>`;
@@ -5247,7 +5313,7 @@ document.addEventListener("toggle", ev => {
   } catch (e) {}
 }, true);
 /* 23 Dec 2026: "Tools" on Parents and Tutors. First only the tool buttons, then only the one that was tapped. Back goes one step at a time, to the same place in the list. */
-const CRM_TOOLS_ = { links: ["Entry & links", "Add a payment, copy form links", '<path d="M12 5v14M5 12h14"/>'], sum: ["Summary", "All counts in one look", '<path d="M4 20V4M4 20h16M8.500 16v-4M12.500 16V8M16.500 16v-6"/>'], mon: ["Monitor", "Tuitions of each coordinator", '<path d="M4 18h16M4.500 15 3 7l5 3.500L12 5l4 5.500L21 7l-1.500 8z"/>'] };
+const CRM_TOOLS_ = { links: ["Entry & links", "Add a payment, copy form links", '<path d="M12 5v14M5 12h14"/>'], sum: ["Summary", "All counts in one look", '<path d="M4 20V4M4 20h16M8.500 16v-4M12.500 16V8M16.500 16v-6"/>'], forms: ["Forms from staff links", "Who came through whose link", ""], mon: ["Monitor", "Tuitions of each coordinator", '<path d="M4 18h16M4.500 15 3 7l5 3.500L12 5l4 5.500L21 7l-1.500 8z"/>'] };
 function toolList_(tab) { // [action, name, what it does, icon]
   const dir = currentUser?.role === "director", rs = '<circle cx="12" cy="12" r="9"/><path d="M8.500 7.500h7M8.500 10.500h7M8.500 7.500h2.500a3 3 0 0 1 0 6H9l5 4"/>', T = CRM_TOOLS_;
   return tab === "tutors" ? [["crmEntry_('reg')", "Add tutor ₹400", "Cash or UPI registration fee", rs], ["crmTools_('sum')", "Tutors summary", "Verified, paid, trusted, terminated", T.sum[2]]]
@@ -5294,12 +5360,25 @@ function crmLinkSheet_(k) {
   const sh = crmSheet_(k === "t" ? "Tutor form link" : "Parent form link", `<p class="lkx-u">${esc(url)}</p><a class="stp-wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(msg)}">Send on WhatsApp</a><button type="button" class="lkx-c">Copy link</button><p class="ff-note">A form filled from this link comes in your name.</p>`);
   sh.querySelector(".lkx-c").onclick = function () { policyCopyLink_(this, url); };
   if (k === "t") feeLinkAdd_(sh, code, me);
+  if (k === "t") { // 26 Dec 2026: the Tutor app, for teachers who are registered already
+    const app = "https://mytuitiontutor.com/?app=tutor&install=1#update-tutor-profile", box = document.createElement("div"); box.className = "fee-box";
+    const am = "Namaste ji 🙏\nAlenn Tutor app अपने फ़ोन में रख लीजिए:\n" + app + "\nलिंक खोलिए और Install App दबाइए।\niPhone हो तो Safari में खोलिए, Share दबाइए, फिर Add to Home Screen।\nLogin सिर्फ़ पहली बार करना होगा।\n— " + me + ", Alenn Tuition Bureau";
+    box.innerHTML = `<h4>📲 Tutor app link</h4><p>जो टीचर पहले से registered हैं, उन्हें भेजिए।</p><p class="lkx-u">${esc(app)}</p><a class="stp-wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(am)}">Send on WhatsApp</a><button type="button" class="lkx-c">Copy link</button>`;
+    box.querySelector(".lkx-c").onclick = function () { policyCopyLink_(this, app); };
+    sh.querySelector(".lkx-u").parentElement.appendChild(box);
+  } else { // the Parent app, for a parent whose form has come
+    const app = "https://mytuitiontutor.com/parent-app.html", box = document.createElement("div"); box.className = "fee-box";
+    const am = "Namaste ji 🙏\nAlenn Tuition Bureau का Parent app अपने फ़ोन में रख लीजिए:\n" + app + "\nलिंक खोलिए और Install App दबाइए।\niPhone हो तो Safari में खोलिए, Share दबाइए, फिर Add to Home Screen।\nLogin सिर्फ़ पहली बार: फ़ॉर्म में दिया मोबाइल नंबर और आपकी Lead ID।\n— " + me + ", Alenn Tuition Bureau";
+    box.innerHTML = `<h4>📲 Parent app link</h4><p>जिनका फ़ॉर्म आ चुका है, उन्हें भेजिए।</p><p class="lkx-u">${esc(app)}</p><a class="stp-wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(am)}">Send on WhatsApp</a><button type="button" class="lkx-c">Copy link</button>`;
+    box.querySelector(".lkx-c").onclick = function () { policyCopyLink_(this, app); };
+    sh.querySelector(".lkx-u").parentElement.appendChild(box);
+  }
 }
 let crmToolsNow_ = "", crmToolsY_ = 0;
 function crmToolsShow_(v) {
   const d = document.getElementById("crmDashboard"), box = document.getElementById("crmToolsBox"); if (!d || !box) return;
   const tab = d.getAttribute("data-tab"); if (tab !== "leads" && tab !== "tutors") v = "";
-  if (v === "mon" && (currentUser?.role !== "director" || tab === "tutors")) v = "menu"; if (v === "sum") sumParents_();
+  if (v === "forms" && tab !== "leads") v = "menu"; if (v === "mon" && (currentUser?.role !== "director" || tab === "tutors")) v = "menu"; if (v === "sum") sumParents_();
   if (v === crmToolsNow_) return;
   crmToolsNow_ = v;
   if (v) d.setAttribute("data-tools", v); else d.removeAttribute("data-tools");
@@ -5309,7 +5388,8 @@ function crmToolsShow_(v) {
   if (team) team.classList.toggle("crm-collapsed", v !== "mon");
   box.hidden = !v;
   const ic = p => `<svg class="nv" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
-  box.innerHTML = !v ? "" : `<div class="tl-h"><button type="button" onclick="crmToolsBack_()">${ic('<path d="M15 5l-7 7 7 7"/>')}Back</button><h3>${v === "menu" ? "Tools" : v === "sum" ? (tab === "tutors" ? "Tutors summary" : "Parents summary") : esc(CRM_TOOLS_[v][0])}</h3></div>` + (v !== "menu" ? "" : toolList_(tab).map(x => `<button type="button" class="tl-b" onclick="${x[0]}">${ic(x[3])}<span><b>${esc(x[1])}</b><small>${esc(x[2])}</small></span>${ic('<path d="M9 5l7 7-7 7"/>')}</button>`).join(""));
+  box.innerHTML = !v ? "" : `<div class="tl-h"><button type="button" onclick="crmToolsBack_()">${ic('<path d="M15 5l-7 7 7 7"/>')}Back</button><h3>${v === "menu" ? "Tools" : v === "sum" ? (tab === "tutors" ? "Tutors summary" : "Parents summary") : esc(v === "forms" && currentUser?.role !== "director" ? "Forms from my link" : CRM_TOOLS_[v][0])}</h3></div>` + (v !== "menu" ? "" : toolList_(tab).map(x => `<button type="button" class="tl-b" onclick="${x[0]}">${ic(x[3])}<span><b>${esc(x[1])}</b><small>${esc(x[2])}</small></span>${ic('<path d="M9 5l7 7-7 7"/>')}</button>`).join(""));
+  if (v === "forms") llPage_(box);
 }
 function crmTools_(v) {
   if (!crmToolsNow_) crmToolsY_ = window.scrollY;
@@ -5698,7 +5778,10 @@ function moneyNet_(sm) {
   if (fund < 0) why.push("Fund short: " + R(fund) + " (spent more than came in)"); else if (fund > 0 && owed) why.push("In the fund: " + R(fund));
   return { net, owed, fund, text: (net < 0 ? "−" : "") + R(net), why: why.length ? why : [net > 0 ? "The bureau's own money" : "Nothing to pay back"] };
 }
+function moneyBox_(cls, label, val, fn, sub) { return `<div class="crm-mc ${cls}" role="button" tabindex="0" onclick="event.stopPropagation();${fn}"><span>${label}</span><b>${val}</b>${sub ? `<small>${esc(sub)}</small>` : ""}</div>`; }
 function moneyLine_(cls, label, subs, val, fn) { return `<button type="button" class="mny-l ${cls}" onclick="event.stopPropagation();${fn}"><span>${label}${subs.map(x => `<small>${esc(x)}</small>`).join("")}</span><b>${val}</b><i>›</i></button>`; }
+const MONEY_CO_NEW_ = true; // 26 Dec 2026: the tidy Money page, for coordinators too
+function moneyNew_() { return !!currentUser && (currentUser.role === "director" || MONEY_CO_NEW_); }
 function crmMyBar_() {
   const box = document.getElementById("crmMyBar"); if (!box || !currentUser) return;
   const isDir = currentUser.role === "director", me = currentUser.name;
@@ -5709,10 +5792,11 @@ function crmMyBar_() {
   const mine = isDir ? leads : leads.filter(l => l.assignedStaff === me || l.leadBy === me);
   const newToday = mine.filter(l => String(l.createdAt || "").slice(0, 10) === today).length;
   const r = (typeof staffPolicyCache !== "undefined") ? staffPolicyCache : null;
+  const nw = moneyNew_(); document.getElementById("crmDashboard").classList.toggle("mnew", nw);
   let cards = "", lines = "", more = "";
   const newBox = `<div class="crm-mc today" role="button" tabindex="0" onclick="event.stopPropagation();crmNewLeadsToday_();" title="Open the new parent leads"><span>🆕 New leads today</span><b>${newToday}</b></div>`;
   if (r && r.status === "ok") {
-    const nt = r.summary ? moneyNet_(r.summary) : null, netLine = nt ? moneyLine_(nt.net < 0 ? "neg" : "pos", "⚖️ Bureau net", nt.why, nt.text, `crmMoneyCard_('${isDir ? "fund" : "bur"}','.pol-net')`) : "";
+    const nt = r.summary ? moneyNet_(r.summary) : null, netLine = nt ? moneyLine_(nt.net < 0 ? "neg" : "pos", "⚖️ Bureau net", nw ? [] : nt.why, nt.text, `crmMoneyCard_('${isDir ? "fund" : "bur"}','.pol-net')`) : "";
     if (isDir) {
       const sm = r.summary || {};
       const t = (r.team || []);
@@ -5723,23 +5807,32 @@ function crmMyBar_() {
         + (r.parentCash || []).filter(x => x.date === today && !x.cancelled && !x.pending && !x.rejected).reduce((a, x) => a + Number(x.amount || 0), 0)
         + (r.regs || []).filter(x => x.date === today && !x.pending && !x.cancelled).reduce((a, x) => a + Number(x.amount || 0), 0);
       const mineM = Number((((t.find(x => x.name === "Rahul Sir") || {}).month) || {}).earnedDue || 0);
-      lines = netLine + moneyLine_("", "👥 Team earned this month", ["Coordinators only, without your share"], R(earnedM - mineM), "crmMoneyCard_('team','#polTeamCard')") + moneyLine_("", "👑 You earned this month", [], R(mineM), "crmMoneyCard_('team','#polTeamCard')");
-      cards = `<div class="crm-mc today" role="button" tabindex="0" onclick="event.stopPropagation();crmMoneyCard_('sum','.pol-fsum');"><span>Today in</span><b>${R(todayIn)}</b></div><div class="crm-mc" role="button" tabindex="0" onclick="event.stopPropagation();crmMoneyCard_('sum','.pol-fsum');"><span>Collected this month</span><b>${R(sm.totalCollection)}</b></div><div class="crm-mc" role="button" tabindex="0" onclick="event.stopPropagation();crmMoneyCard_('team','#polTeamCard');"><span>Coming (confirmed)</span><b>${R(coming)}</b></div><div class="crm-mc warn" role="button" tabindex="0" onclick="event.stopPropagation();crmMoneyCard_('team','#polTeamCard');"><span>Staff to be paid</span><b>${R(pend)}</b></div>`;
-      more = newBox + `<div class="crm-mc" role="button" tabindex="0" onclick="event.stopPropagation();crmMoneyCard_('team','#polTeamCard');"><span>Everybody earned (you + team)</span><b>${R(earnedM)}</b></div>`;
+      lines = netLine + (pend > 0 ? moneyLine_("due", "👥 Staff to be paid", [], R(pend), "crmMoneyCard_('team','#polTeamCard')") : "");
+      cards = moneyBox_("today", "Today in", R(todayIn), "crmMoneyCard_('sum','.pol-fsum')") + moneyBox_("", "Collected this month", R(sm.totalCollection), "crmMoneyCard_('sum','.pol-fsum')") + moneyBox_("", "👑 You earned this month", R(mineM), "crmMoneyCard_('team','#polTeamCard')") + moneyBox_("", "Coming (confirmed)", R(coming), "crmComing_()");
+      more = moneyBox_("", "Team earned this month", R(earnedM - mineM), "crmMoneyCard_('team','#polTeamCard')", "Coordinators only, without your share") + moneyBox_("", "Everybody earned (you + team)", R(earnedM), "crmMoneyCard_('team','#polTeamCard')") + (pend > 0 ? "" : moneyBox_("", "Staff to be paid", R(pend), "crmMoneyCard_('team','#polTeamCard')")) + newBox;
     } else {
       const m = r.me || {}, lg = r.myLedger || {};
       const lbl = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
       const todayEarned = (lg.lines || []).filter(x => String(x.when || "").indexOf(lbl) === 0 && !/cancel/i.test(x.status || "")).reduce((a, x) => a + Number(x.amount || 0), 0);
+      if (nw) {
+      lines = netLine;
+      } else {
       lines = moneyLine_("", "💰 You earned this month", ["Received this month: " + R(lg.paidMonth)], R((m.month || {}).earnedDue), "crmMoneyCard_('earn','#polMyLedger')") + moneyLine_("", "⏳ Still to receive", ["All months"], R(Math.max(0, Number(lg.pending || 0))), "crmMoneyCard_('earn','#polMyLedger')") + netLine;
+      }
+      if (nw) {
+      cards = moneyBox_("today", "Earned today", R(todayEarned), "crmMoneyCard_('earn','#polMyLedger')") + moneyBox_("", "💰 You earned this month", R((m.month || {}).earnedDue), "crmMoneyCard_('earn','#polMyLedger')") + moneyBox_("", "Still to receive", R(Math.max(0, Number(lg.pending || 0))), "crmMoneyCard_('earn','#polMyLedger')", "All months") + moneyBox_("", "Coming (confirmed)", R((m.all || {}).expected), "crmComing_()");
+      more = moneyBox_("", "Received this month", R(lg.paidMonth), "crmMoneyCard_('earn','#polMyLedger')") + moneyBox_("ok", "Received (all time)", R(lg.paid), "crmMoneyCard_('earn','#polMyLedger')") + newBox;
+      } else {
       cards = `<div class="crm-mc today" role="button" tabindex="0" onclick="event.stopPropagation();crmMoneyCard_('earn','#polMyLedger');"><span>Earned today</span><b>${R(todayEarned)}</b></div><div class="crm-mc" role="button" tabindex="0" onclick="event.stopPropagation();crmMoneyCard_('earn','.pol-mhero');"><span>Coming (confirmed)</span><b>${R((m.all || {}).expected)}</b></div><div class="crm-mc ok" role="button" tabindex="0" onclick="event.stopPropagation();crmMoneyCard_('earn','#polMyLedger');"><span>Received (all time)</span><b>${R(lg.paid)}</b></div>` + newBox;
+      }
     }
   } else {
     cards = `<div class="crm-mc"><span>Money</span><b>Loading…</b></div>`;
     if (!window.__crmMoneyAsked && typeof loadStaffPolicies === "function") { window.__crmMoneyAsked = true; try { loadStaffPolicies(true); } catch (e) {} }
   }
-  box.innerHTML = `<div class="crm-links"><details class="crm-ent" id="crmEntMenu"><summary class="crm-lk ent">➕ Entry</summary><div class="crm-ent-menu">${isDir ? `<button type="button" onclick="document.getElementById('crmEntMenu').open=false;crmExpense_()">💸 Bureau expense<small>recharge, website…</small></button>` : ""}<button type="button" onclick="crmEntry_('reg')">🧾 Tutor ₹400 registration<small>cash / UPI</small></button><button type="button" onclick="crmEntry_('${isDir ? "cash" : "fee"}')">💵 Parent tuition fee<small>cash / UPI / bank</small></button></div></details>${code ? `<button type="button" class="crm-lk parent" onclick="policyCopyLink_(this,'https://mytuitiontutor.com/?ref=${code}#book-free-demo')">📋 Parent link</button><button type="button" class="crm-lk tutor" onclick="policyCopyLink_(this,'https://mytuitiontutor.com/?ref=${code}#tutor-registration')">📋 Tutor link</button><button type="button" class="crm-lk fee" onclick="policyCopyLink_(this,'https://mytuitiontutor.com/?feeby=${code}#pay-reg')">💳 Fee link</button>` : ""}</div>
+  box.innerHTML = `<div class="crm-links"><details class="crm-ent" id="crmEntMenu"><summary class="crm-lk ent">➕ ${nw ? "Add entry" : "Entry"}</summary><div class="crm-ent-menu">${isDir ? `<button type="button" onclick="document.getElementById('crmEntMenu').open=false;crmExpense_()">💸 Bureau expense<small>recharge, website…</small></button>` : ""}<button type="button" onclick="crmEntry_('reg')">🧾 Tutor ₹400 registration<small>cash / UPI</small></button><button type="button" onclick="crmEntry_('${isDir ? "cash" : "fee"}')">💵 Parent tuition fee<small>cash / UPI / bank</small></button></div></details>${code ? `<button type="button" class="crm-lk parent" onclick="policyCopyLink_(this,'https://mytuitiontutor.com/?ref=${code}#book-free-demo')">📋 Parent link</button><button type="button" class="crm-lk tutor" onclick="policyCopyLink_(this,'https://mytuitiontutor.com/?ref=${code}#tutor-registration')">📋 Tutor link</button><button type="button" class="crm-lk fee" onclick="policyCopyLink_(this,'https://mytuitiontutor.com/?feeby=${code}#pay-reg')">💳 Fee link</button>` : ""}</div>
 <div class="crm-money">
-${lines ? `<div class="mny">${lines}</div>` : ""}${cards}
+${nw ? cards : ""}${lines ? `<div class="mny">${lines}</div>` : ""}${nw ? "" : cards}
 ${more ? `<details class="mny-more"${window.__mnyMore ? " open" : ""} ontoggle="window.__mnyMore=this.open"><summary>More</summary><div>${more}</div></details>` : ""}</div>`;
 }
 /* 14 Dec 2026: Parents opens on "Active" (not confirmed, not closed). Confirmed, Closed and All are one tap away; the status buttons below work as before. */
@@ -6086,7 +6179,7 @@ function sendRenewalWa(id) {
 const t = crmData.tutors.find(x => String(x.id) === String(id));
 if (!t) return;
 const vm = getValidityMeta(t);
-const waMsg = `Hello ${t.name}, your Alenn Tuition Bureau tutor registration (1-year validity) is ${vm.state === "Expired" ? "expired" : "expiring on " + vm.date}. Please pay the ₹400 annual renewal charge to keep receiving Varanasi tuition assignments.`;
+const waMsg = `Hello ${t.name}, your Alenn Tuition Bureau tutor registration (1-year validity) is ${vm.state === "Expired" ? "expired" : "expiring on " + policyDmy_(vm.date)}. Please pay the ₹400 annual renewal charge to keep receiving Varanasi tuition assignments.\nhttps://mytuitiontutor.com/#pay-reg`;
 openWaChat(t.phone, waMsg);
 }
 // ===== 17 Dec 2026: "Referred by" (information only — no money, no penalty; staff-only, never sent to teachers or parents) =====
@@ -6196,6 +6289,7 @@ return `
       ${clmCardHtml_(t)}
       ${newTermsTag_(t)}
       ${!paid && !partPaid && !terminated ? `<button type="button" class="fee-b" onclick="feeSend_('${esc(t.id)}')">💬 Send ₹400 fee link</button>` : ""}
+      ${!terminated && (paid || partPaid) && /^(Expired|RenewSoon)$/.test(vm.state) ? `<button type="button" class="fee-b" onclick="sendRenewalWa('${esc(t.id)}')">💬 Send ₹400 renewal message</button>` : ""}
       <div class="grid-4">
         <a class="btn btn-outline btn-sm" href="${safePhone ? telHref(t.phone, safePhone) : 'javascript:toast(\"No phone number\")'}" style="width:100%">📞 Call</a>
         <button type="button" class="btn btn-outline btn-sm" onclick="openWaChat('${esc(t.phone)}')" style="width:100%;color:var(--green)">💬 WhatsApp</button>
@@ -6246,8 +6340,9 @@ async function tutorAvailTap_(id) {
   if (r && r.status === "ok") { if (r.availability) t.availability = r.availability; toast(f ? "✅ Marked Full right now" : "✅ Marked Available"); return; }
   t.availability = was; paint(); toast("⚠ " + ((r && r.message) || "Not saved. Check the internet and try again."));
 }
+function tutorOver_(t) { return isRegActiveTutor(t) && getValidityMeta(t).state === "Expired"; } // the one year is over, not renewed
 function tutorBucket(t) {
-  const paid = isRegActiveTutor(t);
+  const paid = isRegActiveTutor(t) && !tutorOver_(t);
   const docs = String(t.docStatus || "").includes("Verified");
   if (paid && docs) return "ready";
   if (!paid && docs) return "payDue";
@@ -6259,10 +6354,10 @@ function setTutorDirTab(k) { stepGo_("td", k); }
 const PAY_TAG_ = /\[[^\[\]]*\bPaid ₹[^\[\]]*\]/g; // the payment number the system writes into notes
 function newTermsDate_(t) { const v = String(t.policyAccepted || ""); return v.indexOf("30% if parent stops") === -1 ? "" : "Accepted" + ((/(?:on|ticked) (\d\d-\d\d-\d{4})/.exec(v) || [])[1] ? " · " + /(?:on|ticked) (\d\d-\d\d-\d{4})/.exec(v)[1] : ""); }
 function newTermsTag_(t) {
-  const said = String(t.policyAccepted || ""), done = said.indexOf("30% if parent stops") !== -1, st = "display:block;width:100%;margin:0 0 8px;padding:7px 10px;border-radius:10px;font-size:12.5px;font-weight:800;text-align:center;box-sizing:border-box;text-decoration:none;";
+  const said = String(t.policyAccepted || ""), done = said.indexOf("30% if parent stops") !== -1;
   if (done) return ""; // accepted: nothing on the card, the date is in Details
-  const ph = cleanWaPhone(t.phone), msg = `Namaste ${t.name || ""} ji 🙏\nAlenn Tuition Bureau की शर्तों में एक बदलाव है। अपनी प्रोफ़ाइल खोलकर "मैं मानता/मानती हूँ" दबाएँ:\nhttps://mytuitiontutor.com/#update-tutor-profile`;
-  return `<a style="${st}background:#fff7ed;color:#9a3412;border:1px solid #fdba74;" target="_blank" rel="noopener" href="https://wa.me/${ph ? "91" + ph : ""}?text=${encodeURIComponent(msg)}">नई शर्तें: बाकी · WhatsApp पर भेजें</a>`;
+  const ph = cleanWaPhone(t.phone), msg = `Namaste ${t.name || ""} ji 🙏\nAlenn Tuition Bureau की शर्तों में एक बदलाव है। अपनी प्रोफ़ाइल खोलकर "I agree" दबाएँ:\nhttps://mytuitiontutor.com/#update-tutor-profile`;
+  return `<div class="nt-row"><span>New terms pending</span><a target="_blank" rel="noopener" href="https://wa.me/${ph ? "91" + ph : ""}?text=${encodeURIComponent(msg)}">💬 Send</a></div>`;
 }
 function renderTutors() {
 try { crmFilterSync_(); } catch (e) {}
@@ -6783,27 +6878,37 @@ window.crmWaNum_ = function (kind, id, leadId, after) {
   q("wnSave").onclick = e => go(false, e.target); if (q("wnSend")) q("wnSend").onclick = e => go(true, e.target);
 };
 /* 24 Dec 2026: FORMS NOT FINISHED. Name and number were left on the website, but the form was not submitted. Not a lead yet. */
-function dfCb_(x) { return !!x.cb && !(x.call && String(x.call).split("|")[0] >= x.cb); } // asked for a call and nobody has called yet
-function dfList_() { return (crmData.drafts || []).slice().sort((a, b) => (dfCb_(b) ? 1 : 0) - (dfCb_(a) ? 1 : 0) || (dfCb_(a) && dfCb_(b) ? String(a.cb).localeCompare(String(b.cb)) : (a.to === "Unassigned" ? 0 : 1) - (b.to === "Unassigned" ? 0 : 1) || String(b.at).localeCompare(String(a.at)))); }
+function dfWait_(x) { return !!x.later && x.later > crmTodayIso_(); } // "Call later": waits lower in the list until that day
+function dfDue_(x) { return !!x.later && x.later <= crmTodayIso_(); }
+function dfDay_(d) { const p = String(d || "").slice(0, 10).split("-"); return p.length === 3 ? p[2] + "-" + p[1] + "-" + p[0] : ""; }
+function dfCb_(x) { return !!x.cb && !dfWait_(x) && !(x.call && String(x.call).split("|")[0] >= x.cb); } // asked for a call and nobody has called yet
+function dfList_() { const g = x => dfCb_(x) ? 0 : dfDue_(x) ? 1 : dfWait_(x) ? 3 : 2; return (crmData.drafts || []).slice().sort((a, b) => g(a) - g(b) || (g(a) === 3 ? String(a.later).localeCompare(String(b.later)) : 0) || (dfCb_(a) && dfCb_(b) ? String(a.cb).localeCompare(String(b.cb)) : (a.to === "Unassigned" ? 0 : 1) - (b.to === "Unassigned" ? 0 : 1) || String(b.at).localeCompare(String(a.at)))); }
 function dfRow_(row) {
-  const all = dfList_(), c = all.filter(dfCb_), a = all.filter(x => !dfCb_(x)), n = a.length, dir = currentUser && currentUser.role === "director", u = a.filter(x => x.to === "Unassigned").length, cu = dir ? c.filter(x => x.to === "Unassigned").length : 0;
+  const all = dfList_(), c = all.filter(dfCb_), w = all.filter(dfWait_).length, a = all.filter(x => !dfCb_(x) && !dfWait_(x)), n = a.length, due = a.filter(dfDue_).length, dir = currentUser && currentUser.role === "director", u = a.filter(x => x.to === "Unassigned").length, cu = dir ? c.filter(x => x.to === "Unassigned").length : 0;
   const top = document.getElementById("dfTop"); if (top) top.innerHTML = c.length ? row("bad", "📞", "Call back requests", c.slice(0, 2).map(x => esc(x.name)).join(", ") + (c.length > 2 ? " and " + (c.length - 2) + " more" : "") + " · first asked " + dfAgo_(c[0].cb) + (cu ? " · " + cu + " not given to a coordinator" : ""), c.length, "crmDrafts_()") : ""; // on top of the page, before everything else
-  return row(n ? "warn" : "", "📝", "Forms not finished", dir && u ? u + " not given to a coordinator" : "name and number left, not submitted", n, "crmDrafts_()");
+  return row(n ? "warn" : "", "📝", "Forms not finished", [due ? due + " to call today" : "", dir && u ? u + " not given to a coordinator" : "", w ? w + " for a later date" : ""].filter(Boolean).join(" · ") || "name and number left, not submitted", n, "crmDrafts_()");
 }
 function dfAgo_(s) { const t = new Date(String(s || "").replace(" ", "T") + ":00+05:30").getTime(), m = Math.max(0, Math.round((Date.now() - t) / 60000)); return isNaN(t) ? "" : m < 60 ? m + " min ago" : m < 1440 ? Math.round(m / 60) + (Math.round(m / 60) === 1 ? " hour ago" : " hours ago") : Math.round(m / 1440) + (Math.round(m / 1440) === 1 ? " day ago" : " days ago"); }
+function dfTell_(x) { // 26 Dec 2026: a ready WhatsApp message for the coordinator who got this form
+  const ph = cleanWaPhone(getStaffPhones()[x.to] || ""); if (!ph || x.to === (currentUser || {}).name) return "";
+  const msg = "Namaste " + x.to.split(" ")[0] + " ji 🙏\nएक अधूरा फ़ॉर्म आपको दिया है:\n• " + x.name + " (" + (x.kind === "tutor" ? "Teacher" : "Parent") + ")\n• " + x.phone + ([x.cls, x.subj, x.area].filter(Boolean).length ? "\n• " + [x.cls, x.subj, x.area].filter(Boolean).join(" · ") : "") + "\n\nकृपया कॉल करके फ़ॉर्म पूरा कराइए:\nCRM → Today → Forms not finished → Fill on call";
+  return `<a class="df-tell" target="_blank" rel="noopener" href="https://wa.me/${ph.length === 10 ? "91" + ph : ph}?text=${encodeURIComponent(msg)}">💬 Tell ${esc(x.to.split(" ")[0])} on WhatsApp</a>`;
+}
 function crmDrafts_(only) {
   const a = dfList_(), dir = currentUser && currentUser.role === "director", E = x => esc(String(x == null ? "" : x));
   const opts = x => `<option value="Unassigned">Choose coordinator</option>` + teamB_().map(n => `<option${n === x.to ? " selected" : ""}>${E(n)}</option>`).join("");
-  const nc = a.filter(dfCb_).length, sec = (x, i) => i === 0 && nc ? `<h5 class="df-s red">📞 Asked for a call back (${nc})</h5>` : i === nc && nc ? `<h5 class="df-s">📝 Not finished (${a.length - nc})</h5>` : "";
+  const nc = a.filter(dfCb_).length, kind = x => dfCb_(x) ? 0 : dfDue_(x) ? 1 : dfWait_(x) ? 3 : 2, HD = ["📞 Asked for a call back", "⏰ Call today", "📝 Not finished", "🗓 Call later"], many = new Set(a.map(kind)).size > 1 || a.some(x => kind(x) !== 2);
+  const sec = (x, i) => many && (i === 0 || kind(a[i - 1]) !== kind(x)) ? `<h5 class="df-s${kind(x) < 2 ? " red" : ""}">${HD[kind(x)]} (${a.filter(y => kind(y) === kind(x)).length})</h5>` : "";
+  const cl = crmData.draftsClosed || [], closed = cl.length ? `<details class="df-cl"><summary>Closed forms (${cl.length}) <small>last 30 days</small></summary>${cl.map(x => `<div data-ck="${E(x.key)}"><span><b>${E(x.name)}</b><small>${E(x.phone)} · ${x.kind === "tutor" ? "Teacher" : "Parent"}</small><small>${E(x.why)}${x.by ? " · " + E(String(x.by).split(" ")[0]) : ""} · ${E(dfDay_(x.on))}</small></span><button type="button" data-a="reopen">Open again</button></div>`).join("")}</details>` : "";
   const lead = x => (crmData.leads || []).find(l => !isHiddenRecord(l) && cleanWaPhone(l.phone).slice(-10) === cleanWaPhone(x.phone).slice(-10) && l.status !== "Closed / Cancelled");
   const sh = crmSheet_((nc ? "📞 Call backs and forms (" : "📝 Forms not finished (") + a.length + ")", (a.length ? `<p class="ff-note" style="margin-top:0">Tap Fill on call: their form opens with what they gave. Fill the rest while talking and submit it. It becomes a lead by itself.</p>` : `<p class="ff-note" style="margin-top:0">Nothing here. Every form was submitted.</p>`) + a.map((x, i) => {
     const c = String(x.call || "").split("|"), t = x.kind === "tutor";
     const cb = dfCb_(x), L = lead(x), have = x.all ? x.all - (x.left || []).length : 0;
     return `${sec(x, i)}<div class="df-c${cb ? " cb" : x.to === "Unassigned" ? " new" : ""}" data-k="${E(x.key)}"><div class="df-h"><b>${E(x.name)}</b><i class="${t ? "t" : ""}">${t ? "Teacher" : "Parent"}</i><small>${E(dfAgo_(cb ? x.cb : x.at))}</small></div>
-<p class="df-l">${E([x.cls, x.subj, x.area].filter(Boolean).join(" · ") || "Only name and number")}<small>${E(x.phone)}${x.src ? " · from " + E(x.src.split(" ")[0]) + "'s link" : ""}</small>${c[0] ? `<small>📞 Last call ${E(dfAgo_(c[0]))} by ${E(String(c[1] || "").split(" ")[0])}</small>` : ""}${x.sent ? `<small>💬 Form link opened in WhatsApp ${E(dfAgo_(x.sent))}</small>` : ""}${x.cb && !cb ? `<small>📞 Had asked for a call back</small>` : ""}</p>
+<p class="df-l">${E([x.cls, x.subj, x.area].filter(Boolean).join(" · ") || "Only name and number")}<small>${E(x.phone)}${x.src ? " · from " + E(x.src.split(" ")[0]) + "'s link" : ""}</small>${c[0] ? `<small>📞 Last call ${E(dfAgo_(c[0]))} by ${E(String(c[1] || "").split(" ")[0])}</small>` : ""}${x.sent ? `<small>💬 Form link opened in WhatsApp ${E(dfAgo_(x.sent))}</small>` : ""}${x.cb && !cb ? `<small>📞 Had asked for a call back</small>` : ""}${x.later ? `<small class="df-lt">🗓 Call on ${E(dfDay_(x.later))}${x.later === crmTodayIso_() ? " (today)" : dfDue_(x) ? " (this day has passed)" : ""}</small>` : ""}</p>
 ${x.all ? `<div class="df-p"><span><i style="width:${Math.round(have * 100 / x.all)}%"></i></span><small>${have} of ${x.all} filled${x.left.length ? " · ask: " + E(x.left.join(", ")) : " · only the policy tick is left"}</small></div>` : ""}${L ? `<p class="df-k">Already a lead: ${E(L.name)}, ${E(L.status)}${L.assignedStaff && L.assignedStaff !== "Unassigned" ? ", " + E(L.assignedStaff) : ""}</p>` : ""}
-${dir ? `<label class="df-g">Coordinator<select data-a="give">${opts(x)}</select></label>` : ""}
-<div class="df-b"><a href="tel:${/^\+/.test(x.phone) ? E(x.phone) : "+91" + E(x.phone)}" data-a="call">📞 Call</a><button type="button" class="p" data-a="fill">✍️ Fill on call</button>${/^none$/i.test(x.wa) ? `<button type="button" disabled style="opacity:.55">Not on WhatsApp</button>` : `<button type="button" class="w" data-a="link">💬 Send form link</button>`}<button type="button" class="rm" data-a="rm">Remove</button></div></div>`; }).join(""));
+${dir ? `<label class="df-g">Coordinator<select data-a="give">${opts(x)}</select></label>${x.to !== "Unassigned" ? `<p class="df-t">✅ With ${E(x.to)}. It shows in their Today page within 5 minutes.</p>${dfTell_(x)}` : ""}` : ""}
+<div class="df-b"><a href="tel:${/^\+/.test(x.phone) ? E(x.phone) : "+91" + E(x.phone)}" data-a="call">📞 Call</a><button type="button" class="p" data-a="fill">✍️ Fill on call</button>${/^none$/i.test(x.wa) ? `<button type="button" disabled style="opacity:.55">Not on WhatsApp</button>` : `<button type="button" class="w" data-a="link">💬 Send form link</button>`}<button type="button" data-a="later">🗓 Call later</button><button type="button" class="rm" data-a="rm">Close this form</button></div></div>`; }).join("") + closed);
   if (only) { const c = sh.querySelector(`.df-c[data-k="${only}"]`); if (c) { c.classList.add("hit"); c.scrollIntoView({ block: "center" }); } }
   const find = el => { const d = el.closest(".df-c"); return d && (crmData.drafts || []).find(y => y.key === d.dataset.k); };
   const op = (x, o) => postToBackend({ action: "staffPolicyAdmin", data: Object.assign({ key: x.key }, o) });
@@ -6811,10 +6916,24 @@ ${dir ? `<label class="df-g">Coordinator<select data-a="give">${opts(x)}</select
   const redraw = () => { try { crmTodayRender_(); } catch (e) {} if (document.querySelector("#crmPickSheet .df-c, #crmPickSheet .ff-note")) { const b = document.querySelector("#crmPickSheet .crm-cr-box"), y = b ? b.scrollTop : 0; crmDrafts_(); const b2 = document.querySelector("#crmPickSheet .crm-cr-box"); if (b2) b2.scrollTop = y; } };
   sh.onchange = async e => { const s = e.target.closest('select[data-a="give"]'), x = s && find(s); if (!x) return; const to = s.value; s.disabled = true; const r = await op(x, { op: "draftGive", to }); if (bad(r)) { s.disabled = false; s.value = x.to; return; } x.to = to; toast(to === "Unassigned" ? "Taken back" : "✅ Given to " + to + ". It shows on their Today page."); redraw(); };
   sh.onclick = async e => {
-    const b = e.target.closest("[data-a],[data-why]"), x = b && find(b); if (!x || b.tagName === "SELECT") return; const a = b.dataset.a, me = crmStampNow_();
-    if (a === "call") { x.call = me + "|" + currentUser.name; op(x, { op: "draftTouch" }); setTimeout(redraw, 1200); return; }
-    if (a === "rm") { const d = b.closest(".df-c"), o = d.querySelector(".df-w"); if (o) { o.remove(); return; } const w = document.createElement("div"); w.className = "df-w"; w.innerHTML = "<b>Why remove it?</b>" + ["Not interested", "Wrong number", "Already a lead", "Other"].map(q => `<button type="button" data-why="${q}">${q}</button>`).join(""); d.append(w); w.scrollIntoView({ block: "nearest" }); return; }
-    if (b.dataset.why) { [].forEach.call(b.parentNode.querySelectorAll("button"), q => q.disabled = true); const r = await op(x, { op: "draftRemove", reason: b.dataset.why }); if (bad(r)) { [].forEach.call(b.parentNode.querySelectorAll("button"), q => q.disabled = false); return; } crmData.drafts = crmData.drafts.filter(y => y !== x); toast("Removed from the list"); redraw(); return; }
+    const b = e.target.closest("[data-a],[data-why],[data-day]");
+    if (b && b.dataset.a === "reopen") { const k = b.parentNode.dataset.ck, z = (crmData.draftsClosed || []).find(y => y.key === k); if (!z) return; b.disabled = true; const r = await op(z, { op: "draftReopen" }); if (bad(r)) { b.disabled = false; return; } crmData.draftsClosed = crmData.draftsClosed.filter(y => y !== z); crmData.drafts = [{ key: z.key, kind: z.kind, name: z.name, phone: z.phone, wa: "", cls: z.cls, subj: "", area: z.area, src: "", at: crmStampNow_(), cb: "", left: [], all: 0, to: z.to, given: "", call: "", sent: "", later: "" }].concat(crmData.drafts || []); toast("✅ Open again. It is back in the list."); redraw(); return; }
+    const x = b && find(b); if (!x || b.tagName === "SELECT") return; const a = b.dataset.a, me = crmStampNow_(), card = b.closest(".df-c");
+    const box = (cls, html) => { const o = card.querySelector(".df-w"), same = o && o.classList.contains(cls); if (o) o.remove(); if (same) return null; const w = document.createElement("div"); w.className = "df-w " + cls; w.innerHTML = html; card.append(w); w.scrollIntoView({ block: "nearest" }); return w; };
+    const wait = on => [].forEach.call(card.querySelectorAll(".df-w button"), q => q.disabled = on);
+    if (a === "call") { x.call = me + "|" + currentUser.name; if (dfDue_(x)) x.later = ""; op(x, { op: "draftTouch" }); setTimeout(redraw, 1200); return; }
+    if (a === "rm") { box("w-cl", "<b>Why close it?</b>" + ["Tutor not needed", "Found elsewhere", "Wrong number", "Already a lead", "Other"].filter(q => x.kind !== "tutor" || (q !== "Tutor not needed" && q !== "Found elsewhere")).concat(x.kind === "tutor" ? ["Not interested"] : []).map(q => `<button type="button" data-why="${q}" aria-pressed="false">${q}</button>`).join("") + `<input class="df-n" maxlength="120" placeholder="Short note (optional)" aria-label="Short note"><button type="button" class="go" data-a="closeIt" disabled>Close form</button>`); return; }
+    if (b.dataset.why) { [].forEach.call(b.parentNode.querySelectorAll("[data-why]"), q => { const on = q === b; q.classList.toggle("on", on); q.setAttribute("aria-pressed", String(on)); }); b.parentNode.querySelector(".go").disabled = false; return; }
+    if (a === "closeIt") {
+      const w = b.parentNode, on = w.querySelector("[data-why].on"), note = w.querySelector(".df-n").value.trim(); if (!on) return; wait(true);
+      const r = await op(x, { op: "draftRemove", reason: on.dataset.why, note }); if (bad(r)) { wait(false); return; }
+      crmData.drafts = crmData.drafts.filter(y => y !== x); crmData.draftsClosed = [{ key: x.key, kind: x.kind, name: x.name, phone: x.phone, cls: x.cls, area: x.area, to: x.to, why: on.dataset.why + (note ? ": " + note : ""), by: currentUser.name, on: me }].concat(crmData.draftsClosed || []); toast("Closed. It is kept in Closed forms for 30 days."); redraw(); return;
+    }
+    if (a === "later") { const t = crmTodayIso_(), D = n => addDaysISO(t, n); box("w-lt", `<b>Call on which day?</b><button type="button" data-day="${D(1)}">Tomorrow</button><button type="button" data-day="${D(3)}">In 3 days</button><button type="button" data-day="${D(7)}">In 1 week</button><label>Other date<input type="date" class="df-dt" min="${t}" max="${D(90)}" value="${E(x.later && x.later >= t ? x.later : "")}"></label><button type="button" class="go" data-a="laterIt">Save date</button>${x.later ? `<button type="button" data-day="">Remove date</button>` : ""}`); return; }
+    if (b.dataset.day !== undefined || a === "laterIt") {
+      const d = a === "laterIt" ? card.querySelector("input[type=date].df-dt").value : b.dataset.day; if (a === "laterIt" && !d) { toast("Choose a date first."); return; } wait(true);
+      const r = await op(x, { op: "draftLater", date: d }); if (bad(r)) { wait(false); return; } x.later = d; if (r.call) x.call = r.call; toast(d ? "🗓 Saved. It comes on top on " + dfDay_(d) + "." : "Date removed"); redraw(); return;
+    }
     if (a !== "fill" && a !== "link") return;
     // the new tab must open with the tap itself, or the phone blocks it
     const w = window.open("about:blank", "_blank"), was = b.textContent; b.disabled = true; b.textContent = "Opening…";
@@ -6825,7 +6944,7 @@ ${dir ? `<label class="df-g">Coordinator<select data-a="give">${opts(x)}</select
       const n = x.name.split(" ")[0], ph = /^\+/.test(x.phone) ? x.phone.replace(/\D/g, "") : "91" + x.phone, to = x.wa && !/^none$/i.test(x.wa) ? "91" + x.wa : ph;
       u = "https://wa.me/" + to + "?text=" + encodeURIComponent("Namaste " + n + " ji 🙏\nThis is Alenn Tuition Bureau, Varanasi. You started " + (x.kind === "tutor" ? "the teacher registration form" : "the free demo form") + " on our website. What you filled is saved. Please complete the rest here:\n" + r.url + "\nThis link is only for you and works for 7 days.");
       x.sent = me;
-    } else x.call = r.call;
+    } else { x.call = r.call; if (dfDue_(x)) x.later = ""; }
     if (w) { try { w.opener = null; } catch (er) {} w.location.href = u; } else location.href = u;
     redraw();
   };
@@ -6890,33 +7009,56 @@ var TK_ = (function () {
   function bad(st) { if (!st.length) return "Tap the subjects you teach."; var e = st.filter(function (x) { return allow(x.n).length && !x.l.length; })[0]; return e ? "Tap the classes for " + e.n + "." : ""; }
   function css() {
     if (document.getElementById("tk-css")) return; var c = document.createElement("style"); c.id = "tk-css";
-    c.textContent = ".tk h5{margin:0 0 3px;font-size:14px;font-weight:700;color:#0f172a}.tk h5 u{color:#dc2626;text-decoration:none}.tk p{margin:0 0 9px;font-size:13px;line-height:1.45;color:#475569}.tk-c{display:flex;flex-wrap:wrap;gap:7px}.tk-c button{min-height:42px;padding:0 13px;border:1.5px solid #cbd5e1;border-radius:999px;background:#fff;color:#1e293b;font-family:inherit;font-size:13.5px;font-weight:700;line-height:1.2;cursor:pointer}.tk-c button.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff}.tk-c .mo{border-style:dashed;color:#1d4ed8}.tk-c button:focus-visible{outline:3px solid #93c5fd;outline-offset:1px}" +
+    c.textContent = ".tk h5{margin:0 0 3px;font-size:14px;font-weight:700;color:#0f172a}.tk h5 u{color:#dc2626;text-decoration:none}.tk p{margin:0 0 9px;font-size:13px;line-height:1.45;color:#475569}.tk-c{display:flex;flex-wrap:wrap;gap:7px}.tk-c button{min-height:42px;padding:0 13px;border:1.5px solid #cbd5e1;border-radius:999px;background:#fff;color:#1e293b;font-family:inherit;font-size:13.5px;font-weight:700;line-height:1.2;cursor:pointer}.tk-c button.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff}.tk-c .mo{border-style:dashed;color:#1d4ed8}.tk .tk-n{margin:9px 0 0;color:#92400e;font-weight:600}.tk-c button:focus-visible{outline:3px solid #93c5fd;outline-offset:1px}" +
       ".tk-r{margin:14px 0 0;border:1px solid #dbe3ef;border-radius:16px;background:#f8fafc}.tk-r>div{padding:11px 12px;border-top:1px solid #dbe3ef}.tk-r>div:first-child{border-top:0}.tk-r b{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 7px;font-size:14.5px;color:#14296b}.tk-r b em{font-style:normal;font-size:12.5px;font-weight:600;color:#92400e}.tk-r .no{background:#fffbeb}.tk-r .no:first-child{border-radius:16px 16px 0 0}.tk-r .no:last-child{border-radius:0 0 16px 16px}.tk-r .no:only-child{border-radius:16px}.tk-r b button{min-width:34px;min-height:34px;margin:-6px -6px -6px 0;border:0;background:none;color:#64748b;font-size:15px;cursor:pointer}.tk-r button.on{background:#1d4ed8}.tk-r .tk-c{gap:6px}.tk-r .tk-c button{padding:0 11px;font-size:13px}" +
       ".tk-o{display:grid;grid-template-columns:1fr auto;gap:8px;margin:10px 0 0}.tk-o input{min-width:0;box-sizing:border-box;min-height:46px;padding:0 13px;border:1.5px solid #cbd5e1;border-radius:13px;font-family:inherit;font-size:16px}.tk-o button{min-height:46px;padding:0 16px;border:1.5px solid #cbd5e1;border-radius:13px;background:#fff;color:#1d4ed8;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer}.tk-hid{position:relative;height:0}.tk-hid input{position:absolute!important;left:12px;bottom:0;width:60%!important;height:1px!important;min-height:0!important;padding:0!important;border:0!important;opacity:0!important;pointer-events:none}";
     document.head.appendChild(c);
   }
   // host = where it is drawn, cb(texts) runs only after a tap, never by itself
   function mount(host, cls, sub, cb, o) {
-    css(); o = o || {}; var st = parse(cls, sub), more = st.some(function (x) { return S.indexOf(row(x.n)) >= MAIN || !row(x.n); }), touched = false; host.classList.add("tk");
+    css(); o = o || {}; var st = parse(cls, sub), by = !!o.byClass, sel = [], more = st.some(function (x) { return S.indexOf(row(x.n)) >= MAIN || !row(x.n); }), touched = false; host.classList.add("tk");
     var find = function (n) { return st.filter(function (x) { return x.n === n; })[0]; };
+    // 26 Dec 2026: class first (teacher form). Same text is saved as before; only the order of tapping is new.
+    var FUN = "FUN", plain = function (n) { return !allow(n).length; };
+    function seed(c) { if (!by) return; var lv = levels(c); sel = ALL.filter(function (k) { return lv.indexOf(k) > -1 || st.some(function (x) { return x.l.indexOf(k) > -1; }); }); if (st.some(function (x) { return plain(x.n); })) sel.push(FUN); }
+    function opts(n) { var x = find(n), a = allow(n), q = by ? a.filter(function (k) { return sel.indexOf(k) > -1 || (x && x.l.indexOf(k) > -1); }) : a; return q.length ? q : a; }
+    function fits(x) { return x[1] ? x[1].split(",").some(function (k) { return sel.indexOf(k) > -1; }) : sel.indexOf(FUN) > -1; }
+    function wrong() { return by && !st.length && !sel.length ? "Tap the classes you teach." : bad(st); }
+    var allc = false;
+    function drawBy(b) {
+      var few = !!o.title && !allc && sel.length > 0; // in the CRM: only the teacher's classes, the others behind one button
+      var list = S.filter(fits), top = list.filter(function (x) { return S.indexOf(x) < MAIN || !x[1]; }), rest = list.filter(function (x) { return top.indexOf(x) < 0; });
+      var odd = st.filter(function (x) { return !list.some(function (y) { return y[0] === x.n; }); }), chip = function (x) { return b("s", x[0], x[0], find(x[0])); };
+      var rows = st.filter(function (x) { return !plain(x.n) && (opts(x.n).length > 1 || !x.l.length); }).map(function (x) { return '<div class="' + (x.l.length ? "" : "no") + '" data-n="' + E(x.n) + '"><b><span>' + E(x.n) + "</span>" + (x.l.length ? "" : "<em>Tap the classes</em>") + '</b><div class="tk-c">' + opts(x.n).map(function (k) { var on = x.l.indexOf(k) > -1; return '<button type="button" data-k="l" data-n="' + E(x.n) + '" data-v="' + k + '" aria-pressed="' + on + '"' + (on ? ' class="on"' : "") + ">" + E(L[ALL.indexOf(k)][1]) + "</button>"; }).join("") + "</div></div>"; }).join("");
+      var none = sel.filter(function (k) { return k === FUN ? !st.some(function (x) { return plain(x.n); }) : !st.some(function (x) { return x.l.indexOf(k) > -1; }); }).map(function (k) { return k === FUN ? "Dance / Music" : L[ALL.indexOf(k)][1]; });
+      host.innerHTML = '<h5>' + (o.ct || 'Classes you teach <u>*</u>') + '</h5><p>' + (o.ch || 'Tap all your classes.') + '</p><div class="tk-c">' + L.concat([[FUN, "Dance / Music / Spoken English"]]).filter(function (x) { return !few || sel.indexOf(x[0]) > -1; }).map(function (x) { return b("c", x[0], x[1], sel.indexOf(x[0]) > -1); }).join("") + (few ? '<button type="button" class="mo" data-k="allc">+ Other classes</button>' : "") + "</div>" +
+        (sel.length || st.length ? '<h5 style="margin-top:16px">' + (o.title || 'Subjects you teach <u>*</u>') + '</h5><p>' + (o.title ? 'Tap the subjects of these classes.' : 'Tap all your subjects.') + '</p><div class="tk-c">' + top.map(chip).join("") + (more ? rest.map(chip).join("") : "") + odd.map(function (x) { return b("s", x.n, x.n, true); }).join("") + (more ? "" : '<button type="button" class="mo" data-k="more">More subjects ▾</button>') + "</div>" + (more ? '<div class="tk-o"><input type="text" maxlength="40" placeholder="Other subject, e.g. French" aria-label="Other subject"><button type="button" data-k="add">Add</button></div>' : "") : "") +
+        (st.length && none.length ? '<p class="tk-n">No subject chosen yet for: ' + E(none.join(", ")) + "</p>" : "") + (rows ? '<p style="margin:14px 0 -6px">' + (o.title ? 'If a subject is not taught in some class, tap that class to remove it.' : 'If you do not teach a subject in some class, tap that class to remove it.') + '</p><div class="tk-r">' + rows + "</div>" : "");
+    }
     function draw() {
       var b = function (a, v, t, on) { return '<button type="button" data-k="' + a + '" data-v="' + E(v) + '" aria-pressed="' + !!on + '"' + (on ? ' class="on"' : "") + ">" + (on ? "✓ " : "") + E(t) + "</button>"; };
+      if (by) { drawBy(b); return; }
       var chips = S.filter(function (x, i) { return i < MAIN || more; }).map(function (x) { return b("s", x[0], x[0], find(x[0])); }).join("") + st.filter(function (x) { return !row(x.n); }).map(function (x) { return b("s", x.n, x.n, true); }).join("");
       var rows = st.filter(function (x) { return allow(x.n).length; }).map(function (x) { return '<div class="' + (x.l.length ? "" : "no") + '" data-n="' + E(x.n) + '"><b>' + "<span>" + E(x.n) + "</span>" + (x.l.length ? "" : "<em>Tap the classes</em>") + '</b><div class="tk-c">' + allow(x.n).map(function (k) { return '<button type="button" data-k="l" data-n="' + E(x.n) + '" data-v="' + k + '" aria-pressed="' + (x.l.indexOf(k) > -1) + '"' + (x.l.indexOf(k) > -1 ? ' class="on"' : "") + ">" + E(L[ALL.indexOf(k)][1]) + "</button>"; }).join("") + "</div></div>"; }).join("");
       host.innerHTML = "<h5>" + (o.title || 'Subjects you teach <u>*</u>') + "</h5><p>" + (o.hint || "Tap all your subjects. Then tap the classes for each one.") + '</p><div class="tk-c">' + chips + (more ? "" : '<button type="button" class="mo" data-k="more">More subjects ▾</button>') + "</div>" + (more ? '<div class="tk-o"><input type="text" maxlength="40" placeholder="Other subject, e.g. French" aria-label="Other subject"><button type="button" data-k="add">Add</button></div>' : "") + (rows ? '<div class="tk-r">' + rows + "</div>" : "");
     }
-    function out() { touched = true; draw(); if (cb) cb(text(st), bad(st)); }
+    function out() { touched = true; draw(); if (cb) cb(text(st), wrong()); }
     host.onclick = function (e) {
       var b = e.target.closest && e.target.closest("[data-k]"); if (!b || !host.contains(b)) return; e.preventDefault(); var k = b.getAttribute("data-k"), v = b.getAttribute("data-v");
       if (k === "more") { more = true; draw(); return; }
+      if (k === "allc") { allc = true; draw(); return; }
+      if (k === "c") {
+        if (sel.indexOf(v) > -1) { sel.splice(sel.indexOf(v), 1); st = st.filter(function (x) { if (v === FUN) return !plain(x.n); var j = x.l.indexOf(v); if (j < 0) return true; x.l.splice(j, 1); return x.l.length > 0; }); }
+        else { sel.push(v); st.forEach(function (x) { if (allow(x.n).indexOf(v) > -1 && x.l.indexOf(v) < 0) x.l.push(v); }); }
+      }
       if (k === "add") { var i = host.querySelector(".tk-o input"), t = String(i.value || "").replace(/[|<>()\/,]/g, " ").replace(/\s+/g, " ").trim().slice(0, 40); if (!t) { i.focus(); return; } var n = name(t); v = n && !/^(french|german|spanish)/i.test(t) ? n : t; if (find(v)) { i.value = ""; return; } }
-      if (k === "s" || k === "add") { var h = find(v); if (h) st.splice(st.indexOf(h), 1); else { var pre = st.filter(function (x) { return x.l.length; }).pop(), a = allow(v); st.push({ n: v, l: pre ? a.filter(function (q) { return pre.l.indexOf(q) > -1; }) : a.length === 1 ? a.slice() : [] }); } }
-      if (k === "l") { var r = find(b.getAttribute("data-n")), j = r.l.indexOf(v); if (j > -1) r.l.splice(j, 1); else r.l.push(v); }
+      if (k === "s" || k === "add") { var h = find(v); if (h) st.splice(st.indexOf(h), 1); else { var pre = st.filter(function (x) { return x.l.length; }).pop(), a = allow(v); st.push({ n: v, l: by ? a.filter(function (q) { return sel.indexOf(q) > -1; }) : pre ? a.filter(function (q) { return pre.l.indexOf(q) > -1; }) : a.length === 1 ? a.slice() : [] }); } }
+      if (k === "l") { var r = find(b.getAttribute("data-n")), j = r.l.indexOf(v); if (j > -1) r.l.splice(j, 1); else { r.l.push(v); if (by && sel.indexOf(v) < 0) sel.push(v); } }
       out();
     };
     host.onkeydown = function (e) { if (e.key === "Enter" && e.target.tagName === "INPUT") { e.preventDefault(); host.querySelector('[data-k="add"]').click(); } };
-    draw();
-    return { get: function () { return text(st); }, bad: function () { return bad(st); }, touched: function () { return touched; }, set: function (c, s) { st = parse(c, s); touched = false; if (st.some(function (x) { return S.indexOf(row(x.n)) >= MAIN || !row(x.n); })) more = true; draw(); } };
+    seed(cls); draw();
+    return { get: function () { return text(st); }, bad: function () { return wrong(); }, touched: function () { return touched; }, set: function (c, s) { st = parse(c, s); seed(c); touched = false; if (st.some(function (x) { return S.indexOf(row(x.n)) >= MAIN || !row(x.n); })) more = true; draw(); } };
   }
   // on a form: the two old boxes stay in the page (hidden) and keep the text, so saving, drafts and checks work as before
   function onForm(cid, sid, o) {
@@ -7018,11 +7160,19 @@ function laFix_() {
 }
 function teList_() { return (crmData.tutors || []).filter(t => !isHiddenRecord(t) && !isTerminatedTutor(t)).map(t => ({ t, w: teIssue_(t), a: taIssue_(t) })).filter(x => x.w || x.a).sort((a, b) => (/asked/.test(b.w) ? 1 : 0) - (/asked/.test(a.w) ? 1 : 0) || (isPaidTutor(b.t) ? 1 : 0) - (isPaidTutor(a.t) ? 1 : 0)); }
 function teLine_() { const p = document.getElementById("tutorsCountBar"); if (!p) return; let b = document.getElementById("teLine"); const n = teList_().length; if (!n) { if (b) b.remove(); return; } if (!b) { b = document.createElement("button"); b.type = "button"; b.id = "teLine"; b.onclick = () => crmTeachList_(); p.before(b); } const h = `<span><b>${n}</b> ${n === 1 ? "teacher" : "teachers"}: class, subject or area not clear</span><u>Fix</u>`; if (b.innerHTML !== h) b.innerHTML = h; }
+/* 26 Dec 2026, Director: this sheet as a full page. back = where the phone's Back and the Back button on top go; without it they close the page. */
+function crmPage_(sh, back) {
+  sh.classList.add("pg"); sh.__back = back || null; const x = sh.querySelector(".sl-sheet-h [data-x]"), bx = sh.querySelector(".crm-cr-box"); if (bx) { bx.removeAttribute("style"); bx.scrollTop = 0; }
+  if (x) { x.removeAttribute("style"); x.className = "pg-b"; x.innerHTML = '<svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back'; if (back) { x.removeAttribute("data-x"); x.addEventListener("click", e => { e.stopPropagation(); back(); }); } }
+  return sh;
+}
+let teTop_ = 0;
+function teBack_() { const y = teTop_; crmTeachList_(); const b = document.querySelector("#crmPickSheet.pg .crm-cr-box"); if (b) b.scrollTop = y; }
 function crmTeachList_() {
   const a = teList_(), E = x => esc(String(x || "")); if (!a.length) { const s = document.getElementById("crmPickSheet"); if (s) { s.remove(); document.documentElement.classList.remove("crm-lock"); } toast("✅ Class, subjects and area of all teachers are clear"); return; }
   const row = x => `<button type="button" class="te-r" data-id="${E(x.t.id)}"><b>${E(x.t.name || "Teacher")}<em>${E([x.w, x.a].filter(Boolean).join(" · "))}</em></b><small>${x.w ? E(x.t.classes || "No class") + " · " + E(x.t.subjects || "No subject") : ""}${x.w && x.a ? "<br>" : ""}${x.a ? "📍 " + E(x.t.area || "No area") : ""}</small></button>`;
   const sh = crmSheet_("Not clear (" + a.length + ")", `<p class="ff-note" style="margin-top:0">Tap a teacher, ask on call if needed, and set the class, subject or area.</p>` + a.slice(0, 60).map(row).join("") + (a.length > 60 ? `<p class="ff-note">The next ones come as you fix these.</p>` : ""));
-  sh.onchange = null; sh.onclick = e => { const b = e.target.closest(".te-r"); if (!b) return; const x = a.find(q => String(q.t.id) === b.dataset.id); if (x && !x.w) crmArea_(b.dataset.id, true); else crmTeach_(b.dataset.id, true); };
+  crmPage_(sh); sh.onchange = null; sh.onclick = e => { const b = e.target.closest(".te-r"); if (!b) return; teTop_ = (sh.querySelector(".crm-cr-box") || {}).scrollTop || 0; const x = a.find(q => String(q.t.id) === b.dataset.id); if (x && !x.w) crmArea_(b.dataset.id, true); else crmTeach_(b.dataset.id, true); };
 }
 /* 25 Dec 2026: a teacher's area that is not in "Nearby areas" (same yellow line and Fix list as class and subject).
    Teachers of online classes and outside Varanasi do not need an area here. */
@@ -7091,7 +7241,7 @@ function crmArea_(id, fromList, lead, back) {
     $("#taOn").innerHTML = pick.map(k => chip(k, true)).join(""); $("#taOn").hidden = !pick.length; $("#taC").innerHTML = l.filter(k => pick.indexOf(k) < 0).map(k => chip(k)).join("") || (q && !l.length ? '<span class="ta-no">No such area in the list. Try the nearest known area.</span>' : "");
     const p = plan(), s = $("#taSay"); s.hidden = !pick.length; s.innerHTML = p.add.map(x => `<b>${E(x.name)}</b> will be remembered next to <b>${E(x.near)}</b>. Next time it is understood, or shown as a choice.`).concat(p.area ? [`${lead ? "This parent's" : "This teacher's"} area will be: <b>${E(p.area)}</b>`] : []).join("<br>");
   };
-  draw(); $("#taQ").oninput = draw; sh.onchange = null;
+  crmPage_(sh, fromList ? teBack_ : null); draw(); $("#taQ").oninput = draw; sh.onchange = null;
   const send = async d => { const r = await postToBackend({ action: "staffPolicyAdmin", data: Object.assign({ op: "setTutorArea", kind: lead ? "lead" : "tutor", id: String(id) }, d) }); if (!r || r.status !== "ok") { toast("⚠ " + ((r && r.status !== "offline_queued" && !/unknown/i.test(r.message || "") && r.message) || "Not saved. Check the internet and try again.")); return false; } if (r.areaGroups) crmData.areaGroups = r.areaGroups; if (r.area) { const x = ((lead ? crmData.leads : crmData.tutors) || []).find(q => String(q.id) === String(id)); if (x) x.area = r.area; } return true; };
   sh.onclick = async e => {
     const c = e.target.closest("#taC [data-k],#taOn [data-k]"); if (c && !busy) { const k = c.dataset.k, i = pick.indexOf(k); if (i > -1) pick.splice(i, 1); else { if (one) pick.length = 0; pick.push(k); } $("#taQ").value = ""; draw(); return; }
@@ -7101,7 +7251,7 @@ function crmArea_(id, fromList, lead, back) {
     const good = await send(b.dataset.x3 === "out" ? { area: [String(t.area || "").trim(), "outside Varanasi"].filter(Boolean).join(", ") } : { add: p.add, area: p.area, ifFull: p.full });
     busy = false; b.disabled = false; b.textContent = was; try { saveLocalCrm(); } catch (er) {} if (!good) return;
     toast("✅ Area saved"); try { renderTutors(); renderLeads(); } catch (er) {} try { laStrip_(); } catch (er) {} try { teLine_(); } catch (er) {} try { if (lead && activeLeadModalData && String(activeLeadModalData.id) === String(id)) { activeLeadModalData.area = t.area; crmShortRender_(); } } catch (er) {}
-    if (fromList) crmTeachList_(); else { sh.remove(); document.documentElement.classList.remove("crm-lock"); if (back) back(); }
+    if (fromList) teBack_(); else { sh.remove(); document.documentElement.classList.remove("crm-lock"); if (back) back(); }
   };
 }
 function crmTeach_(id, fromList) {
@@ -7111,7 +7261,8 @@ function crmTeach_(id, fromList) {
   const sh = crmSheet_("Class and subjects", `<div class="te-w"><p><b>${E(t.name || "Teacher")}</b><small>${E(t.area || "")}</small></p>${tel}</div>` +
     (f && f.ask ? `<div class="te-ask"><b>The teacher asked for this change</b><p>${E(f.ask.s)}<br>${E(f.ask.c)}</p><button type="button" data-x2="use">Use this</button><small>To refuse, tap Save below with your own choice.</small></div>` : "") +
     `<p class="te-old">${f ? "Teacher first wrote" : "Teacher wrote"}: ${E((f ? f.oc : t.classes) || "no class")} · ${E((f ? f.os : t.subjects) || "no subject")}${f ? `<br>Corrected by ${E(f.by)}, ${E(String(f.at).split("-").reverse().join("-"))}` : ""}</p><div id="teBody"></div><div class="te-go"><button type="button" class="stp-ok" data-x2="save">${fromList ? "Save and next" : "Save"}</button></div>`);
-  const pk = TK_.mount(sh.querySelector("#teBody"), t.classes, t.subjects, null, { title: "Subjects they really teach", hint: "Tap the subjects, then the classes for each one. Tap again to remove." });
+  crmPage_(sh, fromList ? teBack_ : null);
+  const pk = TK_.mount(sh.querySelector("#teBody"), t.classes, t.subjects, null, { byClass: true, ct: "Classes they really teach", ch: "Tap a class again to remove it.", title: "Subjects they really teach" });
   sh.onchange = null;
   sh.onclick = async e => {
     const b = e.target.closest("[data-x2]"); if (!b) return;
@@ -7124,7 +7275,7 @@ function crmTeach_(id, fromList) {
     if (!r || r.status !== "ok") { b.disabled = false; b.textContent = was; toast("⚠ " + ((r && r.status !== "offline_queued" && r.message) || "Not saved. Check the internet and try again.")); return; }
     const x = (crmData.tutors || []).find(q => String(q.id) === String(id)); if (x) { x.classes = r.classes; x.subjects = r.subjects; x.teachFix = r.teachFix; }
     try { saveLocalCrm(); } catch (er) {} toast("✅ Class and subjects saved"); try { renderTutors(); } catch (er) {} try { teLine_(); teModal_(); } catch (er) {}
-    if (fromList) crmTeachList_(); else { sh.remove(); document.documentElement.classList.remove("crm-lock"); }
+    if (fromList) teBack_(); else { sh.remove(); document.documentElement.classList.remove("crm-lock"); }
   };
 }
 function teModal_() { const id = (document.getElementById("tmId") || {}).value, t = id && (crmData.tutors || []).find(x => String(x.id) === String(id)), i = document.getElementById("tmDocInfo"); if (!t || !i) return; let b = document.getElementById("tmTeach"); if (!b) { b = document.createElement("div"); b.id = "tmTeach"; i.before(b); } const w = teIssue_(t); b.innerHTML = `<span><small>Class and subjects${w ? ` · <em>${esc(w)}</em>` : ""}</small>${esc(t.classes || "No class")} · ${esc(t.subjects || "No subject")}</span><button type="button" onclick="crmTeach_('${esc(String(t.id))}')">Change</button>`; }
@@ -7144,7 +7295,7 @@ function lcxCard_(h, l) {
 <div class="lcx-s">${E([l.specificClass || l.classExam, l.subjects, l.area].filter(Boolean).join(" · "))}</div>
 <div class="lcx-t"><i class="${cc}">${E(st === "New Lead" ? "New" : st === "Demo Completed" ? "Demo done" : st)}</i>${fl !== "None" ? `<i class="r">🚩 ${E(fl)}</i>` : ""}${st === "Demo Scheduled" && dd ? `<span>${E(dd)}${l.demoTime ? ", " + E(l.demoTime) : ""}</span>` : ""}${dir ? `<span>${own ? E(own) : "No coordinator"}</span>` : ""}${noWaTag_("l", l)}${l.assignedTutor && st !== "New Lead" ? `<span>Tutor ${E(String(l.assignedTutor).split("(")[0].trim())}</span>` : ""}</div>
 ${note || next ? `<button type="button" class="lcx-n" onclick="crmNotes_('${id}')">${note}${next}</button>` : ""}${laLine_(l)}
-<div class="lcx-b"><button type="button" class="lcx-go ${nx ? nx[0] : ""}" onclick="${act}">${nx ? `<b>${E(nt || nx[2] === "Assign tutor" ? "Assign tutor" : nx[2] === "Assign" ? "Choose coordinator" : nx[2] === "Set date" ? "Set demo date" : nx[2] === "Update" ? "Demo result" : nx[2])} ›</b>${/^(Assign tutor|Assign|Set date|Update)$/.test(nx[2]) || st === "Demo Scheduled" ? "" : `<small>${E(say)}</small>`}` : "<b>Open ›</b>"}</button>${ic("lc2-call")}${ic("lc2-wa")}</div></div>`;
+<div class="lcx-b"><button type="button" class="lcx-go ${nx ? nx[0] : ""}" onclick="openLeadModal('${id}')"><b>Assign / Update ›</b>${nx && say ? `<small>${E(nt ? "Demo failed: give a new tutor" : "Next: " + say.charAt(0).toLowerCase() + say.slice(1))}</small>` : ""}</button>${ic("lc2-call")}${ic("lc2-wa")}</div></div>`;
   // List: history, form lines and the share go into one closed line
   const facts = card.querySelector(":scope > div > .lc2-facts"), host = facts && facts.parentElement;
   if (host) {
@@ -7407,8 +7558,9 @@ const today = new Date().toISOString().slice(0, 10);
 const rpBox = document.getElementById("tmRegPaidBox");
 if (rpBox) rpBox.style.display = pay === "Part Paid" ? "block" : "none";
 if (pay === "Paid" || pay === "Part Paid") {
+{ const po = document.getElementById("tmPaidOn"); if (po && !po.value) po.value = crmTodayIso_(); }
 if (!validInput.value) {
-validInput.value = addDaysISO(today, 365);
+validInput.value = addDaysISO((document.getElementById("tmPaidOn") || {}).value || today, 365);
 toast("✅ Paid! 365-day validity auto-set till " + validInput.value);
 }
 const statusSel = document.getElementById("tmStatus");
@@ -7467,6 +7619,7 @@ const rpBox0 = document.getElementById("tmRegPaidBox"); if (rpBox0) rpBox0.style
 document.getElementById("tmDoc").value = t.docStatus || "Pending";
 document.getElementById("tmStatus").value = t.status || "New";
 document.getElementById("tmValidUntil").value = isRegActiveTutor(t) ? vm.date : "";
+{ const po = document.getElementById("tmPaidOn"); if (po) { po.value = isRegActiveTutor(t) ? String(t.paidDate || "").slice(0, 10) : ""; po.max = crmTodayIso_(); } }
 document.getElementById("tmStaff").value = t.assignedStaff || "Unassigned";
 const feesEl = document.getElementById("tmFeesRange");
 if (feesEl) feesEl.value = t.feesRange || "";
@@ -7501,6 +7654,12 @@ document.getElementById("tmHideBtn").textContent = isHiddenRecord(t) ? "👁️ 
 }
 document.getElementById("tutorModal").classList.add("open");
 }
+function tutorPaidOn_() { // the year counts from the real payment date
+  const p = document.getElementById("tmPaidOn"), v = document.getElementById("tmValidUntil"), today = crmTodayIso_(); if (!p || !p.value) return;
+  if (p.value > today) { toast("⚠ The paid date cannot be after today."); const t = (crmData.tutors || []).find(x => String(x.id) === String(document.getElementById("tmId").value)); p.value = (t && String(t.paidDate || "").slice(0, 10)) || today; p.dispatchEvent(new Event("input", { bubbles: true })); return; }
+  if (document.getElementById("tmPay").value === "Unpaid") return;
+  v.value = addDaysISO(p.value, 365); v.dispatchEvent(new Event("change", { bubbles: true })); updatePayValidityHint(); toast("Valid till " + policyDmy_(v.value) + ". Now press Save changes.");
+}
 function renewTutor365() {
 const today = new Date().toISOString().slice(0, 10);
 const cur = document.getElementById("tmValidUntil").value;
@@ -7533,7 +7692,7 @@ t.regPaidAmount = "";
 const wasActive = isRegActiveTutor(t);
 t.payment = newPay;
 if (newPay === "Paid" || newPay === "Part Paid") {
-if (!t.paidDate || !wasActive) t.paidDate = today;
+{ const po = (document.getElementById("tmPaidOn") || {}).value || ""; if (/^\d{4}-\d{2}-\d{2}$/.test(po) && po <= crmTodayIso_()) t.paidDate = po; else if (!t.paidDate || !wasActive) t.paidDate = today; }
 t.validUntil = document.getElementById("tmValidUntil").value || addDaysISO(t.paidDate, 365);
 } else {
 t.validUntil = "";
@@ -7644,7 +7803,7 @@ toast("Tutor removed here — now press Save to reopen the lead.");
    Documents not verified: cannot be assigned (the server refuses it too). Payment due: only a red warning. A teacher who already has the tuition stays. */
 function tdDocs_(t) { return !!t && String(t.docStatus || "").includes("Verified"); }
 function tdRecv_(t) { return !!t && !tdDocs_(t) && /Received/.test(String(t.docStatus || "")); }
-function tdDue_(t) { if (!t) return []; const o = []; if (!tdDocs_(t)) o.push(tdRecv_(t) ? "Documents to check" : "Documents due"); if (!isRegActiveTutor(t)) o.push("Payment due"); else if (tutorRegDue(t) > 0) o.push("₹" + tutorRegDue(t) + " due"); return o; }
+function tdDue_(t) { if (!t) return []; const o = []; if (!tdDocs_(t)) o.push(tdRecv_(t) ? "Documents to check" : "Documents due"); if (!isRegActiveTutor(t)) o.push("Payment due"); else if (tutorOver_(t)) o.push("Renewal due"); else if (tutorRegDue(t) > 0) o.push("₹" + tutorRegDue(t) + " due"); return o; }
 function tdTags_(t) { return tdDue_(t).map(x => `<span class="du">🚩 ${esc(x)}</span>`).join(""); }
 function tdTagsId_(id) { return tdTags_((crmData.tutors || []).find(x => String(x.id) === String(id))); }
 function tdBlocked_(t, was) { return !!t && !tdDocs_(t) && String(t.id) !== String(was || ""); }
@@ -7687,6 +7846,7 @@ const dt = document.getElementById("lmConfirmedDate");
 if ((st === "Tuition Confirmed" || st === "Payment Pending") && !dt.value) {
 dt.value = new Date().toISOString().slice(0, 10);
 }
+crmCloseAsk_();
 }
 function populateLeadTutorDropdown(preferredLabel, preferredTutorId) {
 const tutSel = document.getElementById("lmTutor");
@@ -8038,7 +8198,7 @@ vfEl.onchange = () => populateLeadTutorDropdown();
 }
 leadTutorReleased = false;
 populateLeadTutorDropdown(l.assignedTutor || "", l.assignedTutorId || "");
-document.getElementById("lmStatus").value = l.status || "New Lead";
+document.getElementById("lmStatus").value = l.status || "New Lead"; closePick_ = null; delete document.getElementById("lmStatus").dataset.was;
 const assignDateEl = document.getElementById("lmAssignedDate");
 if (assignDateEl) assignDateEl.value = l.assignedDate || (l.assignedTutor ? (l.confirmedDate || l.createdAt || "") : "");
 document.getElementById("lmConfirmedDate").value = l.confirmedDate || ((l.status === "Tuition Confirmed" || l.status === "Payment Pending") ? (l.createdAt || new Date().toISOString().slice(0, 10)) : "");
@@ -8249,14 +8409,14 @@ let closeWhy_ = "";
 { // 18 Dec 2026: closing a lead asks why (one tap). The reason is kept on the lead for the monthly picture.
 const stC_ = document.getElementById("lmStatus").value;
 if (stC_ === "Closed / Cancelled" && prevStatus !== "Closed / Cancelled") {
-closeWhy_ = await crmCloseReasonPick_(l);
+closeWhy_ = closePick_ && closePick_.id === String(l.id) ? closePick_.why : await crmCloseReasonPick_(l);
 if (!closeWhy_) { toast("ℹ️ Not saved. Choose why the lead is closing, then Save again."); return; }
 }
 }
 {
 const stForm_ = document.getElementById("lmStatus").value;
 const tutorGiven_ = !!nextTutorLabel && (nextTutorLabel !== prevTutorLabel || (prevTutorId && nextTutorId && String(prevTutorId) !== String(nextTutorId)));
-if (stForm_ === "Closed / Cancelled" && tutorGiven_) {
+if (stForm_ === "Closed / Cancelled" && prevStatus === "Closed / Cancelled" && tutorGiven_) {
 reopenLead_ = await policyConfirm_({ icon: "🔄", title: "Does the parent want a new tutor?", lines: [
 `<b>${policyEsc_(l.name || "This lead")}</b> is in <b>Closed</b>, but you are giving it a tutor (<b>${policyEsc_(nextTutorLabel)}</b>).`,
 "Bring the lead back to <b>Active</b>?",
@@ -8341,7 +8501,7 @@ l.status = "Demo Scheduled";
 movedDemo_ = demoNow_ ? "✅ Saved. The lead is now in Demo scheduled." : "✅ Saved. The lead is now in Demo scheduled. Please set the demo date too.";
 }
 }
-if (closeWhy_) { l.closeReason = closeWhy_; l.closedAt = today; }
+if (closeWhy_) { l.closeReason = closeWhy_; l.closedAt = today; closePick_ = null; }
 l.confirmedDate = document.getElementById("lmConfirmedDate").value || ((l.status === "Tuition Confirmed" || l.status === "Payment Pending") ? today : "");
 if (document.getElementById("lmAddress")) l.address = document.getElementById("lmAddress").value.replace(/\s+/g, " ").trim();
 { const _nf = document.getElementById("lmMonthlyFee").value.trim(); if (String(_nf) !== String(l.monthlyFee || "")) { l.feeConfirmed = false; } l.monthlyFee = _nf; }
@@ -10609,54 +10769,37 @@ if(tt){var chk=function(){var end=document.documentElement.scrollHeight-(window.
     try { crmMyBar_ = window.crmMyBar_; } catch (e) {}
   }
   window.crmLinkLeadsClose_ = function () { const m = document.getElementById("llModal"); if (m) m.classList.remove("on"); document.documentElement.classList.remove("crm-lock"); };
-  window.crmLinkLeadsOpen_ = async function () {
-    const m = document.getElementById("llModal"), list = document.getElementById("llList"), sub = document.getElementById("llSub"), ttl = document.getElementById("llTitle");
-    if (!m) return;
-    const isDir = currentUser && currentUser.role === "director";
-    ttl.textContent = isDir ? "📥 Forms from staff links" : "📥 Forms from my link";
-    sub.textContent = "View only. Nothing can be changed here. Last 90 days.";
-    list.innerHTML = '<div class="ll-empty">Loading…</div>';
-    const chipsEl = document.getElementById("llChips"); if (chipsEl) chipsEl.innerHTML = "";
-    m.classList.add("on"); document.documentElement.classList.add("crm-lock"); // 19 Dec 2026: the page behind does not scroll
-    list.scrollTop = 0;
-    let r = null;
-    try { r = await postToBackend({ action: "staffPolicyAdmin", data: { op: "myLinkLeads" } }); } catch (e) { r = null; }
-    if (!r || r.status !== "ok") {
-      list.innerHTML = '<div class="ll-empty">' + esc_((r && r.message) || "Could not load. Please check the internet and try again.") + "</div>";
-      return;
-    }
-    const rows = r.leads || [];
-    sub.textContent = "View only. Nothing can be changed here. Last 90 days · " + rows.length + " form" + (rows.length === 1 ? "" : "s") + ".";
-    if (!rows.length) { list.innerHTML = '<div class="ll-empty">No parent form has come through ' + (isDir ? "a staff link" : "your link") + " in the last 90 days.</div>"; return; }
-    const mineIds = new Set((crmData.leads || []).map(l => String(l.id)));
-    // 19 Dec 2026: filter chips (by link / set by hand / coordinator differs), no long LD number, yellow mark when Coordinator ≠ Lead Source
-    const keyOf = x => x.viaLink ? "L:" + x.viaLink : "H";
-    const diffOf = x => !!(x.leadSource && x.coordinator && String(x.leadSource).trim() !== String(x.coordinator).trim());
-    const groups = {}; rows.forEach(x => { const k = keyOf(x); groups[k] = (groups[k] || 0) + 1; });
-    const nDiff = rows.filter(diffOf).length;
-    const chips = [["all", "All " + rows.length]].concat(Object.keys(groups).filter(k => k !== "H").sort().map(k => [k, (isDir ? k.slice(2) + "'s link " : "My link ") + groups[k]]));
-    if (groups.H) chips.push(["H", "Set by hand " + groups.H]);
-    if (nDiff) chips.push(["D", "⚠ Different " + nDiff]);
-    let cur = "all";
-    const draw = function () {
-      if (chipsEl) chipsEl.innerHTML = chips.length > 2 || nDiff ? chips.map(c => '<button type="button" class="ll-chip' + (c[0] === cur ? " on" : "") + '" data-k="' + esc_(c[0]) + '">' + esc_(c[1]) + "</button>").join("") : "";
+  window.crmLinkLeadsOpen_ = function () { const d = document.getElementById("crmDashboard"); if (d && d.getAttribute("data-tab") !== "leads") crmGo_("leads"); crmTools_("forms"); };
+  // 26 Dec 2026, Director: a full page. First whose link (tiles), then the forms of that person.
+  let last = null, cur = "all";
+  window.llPage_ = async function (box) {
+    const isDir = !!(currentUser && currentUser.role === "director"), who = (currentUser || {}).name, pg = document.createElement("div"); pg.className = "ll-pg"; box.appendChild(pg);
+    const keep = last && last.who === who ? last.rows : null; if (!keep) cur = "all";
+    const short = n => String(n || "").replace(/ Sir$/, " Sir").split(" ")[0] + (/ Sir$/.test(n) ? " Sir" : "");
+    const show = function (rows) {
+      const mineIds = new Set((crmData.leads || []).map(l => String(l.id)));
+      const keyOf = x => x.viaLink ? "L:" + x.viaLink : "H", diffOf = x => !!(x.leadSource && x.coordinator && String(x.leadSource).trim() !== String(x.coordinator).trim());
+      const groups = {}; rows.forEach(x => { const k = keyOf(x); groups[k] = (groups[k] || 0) + 1; }); const nDiff = rows.filter(diffOf).length;
+      const tiles = [["all", "All forms", rows.length]].concat(Object.keys(groups).filter(k => k !== "H").sort((a, b) => groups[b] - groups[a]).map(k => [k, isDir ? short(k.slice(2)) : "My link", groups[k]]));
+      if (groups.H) tiles.push(["H", "Set by hand", groups.H]); if (nDiff) tiles.push(["D", "Different", nDiff]);
+      if (!tiles.some(t => t[0] === cur)) cur = "all";
       const vis = rows.filter(x => cur === "all" || (cur === "D" ? diffOf(x) : keyOf(x) === cur));
-      list.innerHTML = vis.map(card).join("") || '<div class="ll-empty">Nothing here.</div>';
-      list.scrollTop = 0;
+      const head = cur === "all" ? "All forms" : cur === "H" ? "Lead Source set by hand" : cur === "D" ? "Coordinator and Lead Source are different" : isDir ? cur.slice(2) + "'s link" : "Your link";
+      const card = function (x) {
+        const via = x.viaLink ? (isDir ? "🔗 " + esc_(short(x.viaLink)) + "'s link" : "🔗 Your link") : "👤 Set by hand", st = String(x.status || ""), tone = /confirm/i.test(st) ? " g" : /closed|cancel/i.test(st) ? " x" : /demo/i.test(st) ? " d" : "", d = diffOf(x);
+        return '<div class="ll-c"><div class="t"><b>' + esc_(x.name || "(no name)") + '</b><span class="s' + tone + '">' + esc_(st) + '</span></div><p>' + esc_([x.cls, x.area].filter(Boolean).join(" · ")) + '</p><p class="m">' + esc_(x.date) + (cur === "all" || cur === "D" ? " · " + via : "") + '</p><dl' + (d ? ' class="d"' : "") + '><div><dt>Coordinator</dt><dd>' + esc_(x.coordinator || "Not given") + '</dd></div><div><dt>Lead Source</dt><dd>' + (x.leadSource ? esc_(x.leadSource) : "Not set") + '</dd></div></dl><div class="b">' +
+          (x.phone ? '<a href="tel:' + esc_(x.phone) + '">📞 ' + esc_(x.phone) + '</a>' : "") + (mineIds.has(String(x.id)) ? '<button type="button" data-open="' + esc_(x.id) + '">Open lead</button>' : "") + '</div></div>';
+      };
+      pg.innerHTML = '<p class="ll-n">Last 90 days. View only.</p>' + (tiles.length > 2 || nDiff ? '<div class="ll-t">' + tiles.map(t => '<button type="button" data-k="' + esc_(t[0]) + '" aria-pressed="' + (t[0] === cur) + '"' + (t[0] === "D" ? ' class="w"' : "") + '><b>' + t[2] + '</b><span>' + esc_(t[1]) + '</span></button>').join("") + '</div>' : "") + '<h4>' + esc_(head) + ' <small>' + vis.length + '</small></h4>' + (vis.map(card).join("") || '<p class="ll-n">Nothing here.</p>');
+      pg.onclick = function (e) { const k = e.target.closest("[data-k]"), o = e.target.closest("[data-open]"); if (o) { openLeadModal(o.dataset.open); return; } if (k) { cur = k.dataset.k; show(rows); } };
     };
-    if (chipsEl) chipsEl.onclick = function (e) { const b = e.target.closest(".ll-chip"); if (!b) return; cur = b.getAttribute("data-k"); draw(); };
-    const card = function (x) {
-      const src = x.leadSource ? esc_(x.leadSource) : "<i>Not set</i>";
-      const via = x.viaLink ? (isDir ? "🔗 " + esc_(x.viaLink) + "'s link" : "🔗 Your link") : "👤 Lead Source set by hand";
-      return '<div class="ll-card"><div class="ll-top"><b>' + esc_(x.name || "(no name)") + '</b><span class="ll-st">' + esc_(x.status) + "</span></div>" +
-        (x.phone ? '📞 <a href="tel:' + esc_(x.phone) + '">' + esc_(x.phone) + "</a> · " : "") + esc_([x.cls, x.area].filter(Boolean).join(" · ")) +
-        "<br><small title=\"" + esc_(x.id) + "\">" + esc_(x.date) + " · " + via + "</small>" +
-        "<br><small>Coordinator: <b>" + esc_(x.coordinator) + "</b> · Lead Source: <b>" + src + "</b></small>" +
-        (diffOf(x) ? '<br><span class="ll-diff">⚠ Coordinator and Lead Source are different</span>' : "") +
-        (mineIds.has(String(x.id)) ? '<br><button type="button" class="ll-open" onclick="crmLinkLeadsClose_();openLeadModal(\'' + esc_(x.id) + '\')">Open lead</button>' : "") +
-        "</div>";
-    };
-    draw();
+    if (keep) show(keep); else pg.innerHTML = '<p class="ll-n">Loading…</p>';
+    let r = null; try { r = await postToBackend({ action: "staffPolicyAdmin", data: { op: "myLinkLeads" } }); } catch (e) { r = null; }
+    if (!pg.isConnected) return;
+    if (!r || r.status !== "ok") { if (!keep) { pg.innerHTML = '<p class="ll-n">' + esc_((r && r.status !== "offline_queued" && r.message) || "Could not load. Check the internet and try again.") + '</p><button type="button" class="ll-again">Try again</button>'; pg.querySelector(".ll-again").onclick = function () { pg.remove(); window.llPage_(box); }; } return; }
+    last = { who: who, rows: r.leads || [] };
+    if (!last.rows.length) { pg.innerHTML = '<p class="ll-n">No parent form has come through ' + (isDir ? "a staff link" : "your link") + " in the last 90 days.</p>"; return; }
+    if (!keep || JSON.stringify(keep) !== JSON.stringify(last.rows)) show(last.rows);
   };
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") window.crmLinkLeadsClose_(); });
   setTimeout(addBtn_, 0);
@@ -10846,6 +10989,7 @@ if(tt){var chk=function(){var end=document.documentElement.scrollHeight-(window.
     if (window.__crmMenuLayer) { window.__crmMenuLayer = false; ev.stopImmediatePropagation(); try { crmQnMoreClose_(true); } catch (e) {} return; }
     if (Date.now() - (window.__crmMenuClosedAt || 0) < 600 && !(ev.state && ev.state.crmMenu)) { window.__crmMenuClosedAt = 0; ev.stopImmediatePropagation(); return; } // the page scroll on Back closed the menu a moment earlier
     if (window.__unlkLayer) { window.__unlkLayer = false; ev.stopImmediatePropagation(); var uk0 = document.getElementById("crmUnlockSheet"); if (uk0) uk0.remove(); if (ev.state && ev.state.crmMenu) crmMoreAgain_(ev.state.mnG); return; }
+    if (window.__crmSheetLayer && document.getElementById("crmPickSheet") && document.getElementById("crmPickSheet").__back) { ev.stopImmediatePropagation(); window.__crmSkipPop = true; history.forward(); document.getElementById("crmPickSheet").__back(); return; } // one step: back to the list, the page stays
     if (window.__crmSheetLayer && document.getElementById("crmPickSheet")) { window.__crmSheetLayer = false; ev.stopImmediatePropagation(); document.getElementById("crmPickSheet").remove(); try { crmLockAll_(); } catch (e) {} if (ev.state && ev.state.crmMenu) crmMoreAgain_(ev.state.mnG); return; }
     if (ev.state && ev.state.crmMenu && !(topOpen() && layer)) { var vc = document.getElementById("view-crm"), dc = document.getElementById("crmDashboard"); if (dc && dc.style.display !== "none" && vc) { var uk = document.getElementById("crmUnlockSheet"); if (uk) uk.remove(); setTimeout(function () { if (vc.classList.contains("active")) crmMoreAgain_(ev.state.mnG); }, 0); } }
     var open = topOpen();
@@ -10952,7 +11096,8 @@ if(tt){var chk=function(){var end=document.documentElement.scrollHeight-(window.
     var s = txt("lmStatus"), target = null, dr = null;
     if (/Demo Scheduled/i.test(s)) target = $("lmDemoDate");
     else if (/Tuition Confirmed|Payment Pending/i.test(s)) { dr = $("lmcDr_fee"); target = $("lmMonthlyFee"); }
-    else if (/Closed|Declined|On Hold/i.test(s)) { dr = $("lmcDr_notes"); target = $("lmNotes"); }
+    else if (/Closed/i.test(s)) return; // the reason has its own box now
+    else if (/Declined|On Hold/i.test(s)) { dr = $("lmcDr_notes"); target = $("lmNotes"); }
     if (dr) dr.open = true;
     if (!target) return;
     try { target.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {}
@@ -11339,7 +11484,7 @@ async function crmDemoFail_() {
       try {
         let tag = "";
         if (leadNeedsTutor_(l)) tag = `<span class="crm-nt-tag">🔁 Demo failed — new tutor needed</span>`;
-        else if (l.status === "Closed / Cancelled" && l.closeReason) tag = `<span class="crm-cl-tag">❌ Closed: ${esc(l.closeReason)}${l.closedAt ? " · " + esc(l.closedAt) : ""}</span>`;
+        else if (l.status === "Closed / Cancelled" && l.closeReason) tag = `<span class="crm-cl-tag">❌ Closed: ${esc(l.closeReason)}${l.closedAt ? " · " + esc(policyDmy_(String(l.closedAt).slice(0, 10))) : ""}</span>`;
         if (tag) h = h.replace(/^(\s*<[^>]+>)/, "$1" + tag);
       } catch (e) {}
       return h;
@@ -11477,7 +11622,7 @@ function crmLeadCardTidy_(h, l) {
     const nx = crmLeadNext_(L0);
     if (nx && L0 && L0.id) { l = L0;
       const strip = document.createElement("div"); strip.className = "lc2-next " + nx[0];
-      strip.innerHTML = `<span>${esc(nx[1])}</span><button type="button" onclick="${/^(Assign tutor|Update|Set date)$/.test(nx[2]) ? "crmLeadStep_" : "openLeadModal"}('${esc(String(l.id))}'${nx[2] === "Assign tutor" ? ",1" : ""})">${esc(nx[2])} ›</button>`;
+      strip.innerHTML = `<span>${esc(nx[1])}</span><button type="button" onclick="openLeadModal('${esc(String(l.id))}')">Assign / Update ›</button>`;
       const head = card.firstElementChild; if (head) head.after(strip); else card.prepend(strip);
     }
   } catch (e) {}
@@ -11500,7 +11645,7 @@ function crmLeadCardTidy_(h, l) {
   // 23 Dec 2026: Call / WhatsApp / Assign / Next date sit right under the name; the demo date is shown once
   const slot = document.createElement("i"); grid.before(slot); let demoShell = null; const laH = laLine_(L0); if (laH) grid.insertAdjacentHTML("afterend", laH);
   try {
-    [["lc2-call", "📞", "Call"], ["lc2-wa", "💬", "WhatsApp"], ["lc2-assign", "🎯", "Assign"]].forEach(x => { const b = grid.querySelector("." + x[0]); if (b) { b.setAttribute("aria-label", b.textContent.trim()); b.innerHTML = `<span>${x[1]}</span>${x[2]}`; } });
+    [["lc2-call", "📞", "Call"], ["lc2-wa", "💬", "WhatsApp"], ["lc2-assign", "🎯", "Assign / Update"]].forEach(x => { const b = grid.querySelector("." + x[0]); if (b) { b.setAttribute("aria-label", b.textContent.trim()); b.innerHTML = `<span>${x[1]}</span>${x[2]}`; } });
     if (L0 && L0.id && L0.status !== "Closed / Cancelled") grid.insertAdjacentHTML("beforeend", `<button type="button" class="btn btn-sm lc2-nd" onclick="crmNextDate_('${esc(String(L0.id))}')"><span>📅</span>Next date</button>`);
     const kids = [].slice.call(card.children), nm = String((L0 && L0.name) || "").trim();
     const head = kids.find(c => nm && c.textContent.indexOf(nm) !== -1 && !c.contains(grid)) || kids[0];
@@ -12030,6 +12175,7 @@ function crmShortRender_() {
 function crmSheet_(title, html) {
   let sh = document.getElementById("crmPickSheet");
   if (!sh) { sh = document.createElement("div"); sh.id = "crmPickSheet"; sh.className = "crm-cr-sheet"; document.body.appendChild(sh); sh.addEventListener("click", e => { if (e.target === sh || e.target.closest("[data-x]")) { sh.remove(); document.documentElement.classList.remove("crm-lock"); } }); }
+  sh.classList.remove("pg"); sh.__back = null;
   sh.innerHTML = `<div class="crm-cr-box" style="max-height:82vh;max-height:82dvh;overflow:auto;"><div class="sl-sheet-h"><h4>${title}</h4><button type="button" class="btn btn-sm" style="background:#0f172a;color:#fff;border-radius:999px;" data-x="1">✕ Close</button></div>${html}</div>`;
   document.documentElement.classList.add("crm-lock");
   return sh;
@@ -12087,7 +12233,7 @@ function crmTutorLastContact_(t) {
   let shown = false;
   if (D) new MutationObserver(() => {
     const vis = D.style.display !== "none" && document.body.classList.contains("crm-open");
-    if (vis && !shown && typeof currentUser !== "undefined" && currentUser) { shown = true; setTimeout(() => { try { if (!document.body.classList.contains("pol-gated")) crmGo_("today"); } catch (e) {} }, 400); }
+    if (vis && !shown && typeof currentUser !== "undefined" && currentUser) { shown = true; if (window.__whereBack) window.__whereBack = false; else setTimeout(() => { try { if (!document.body.classList.contains("pol-gated")) crmGo_("today"); } catch (e) {} }, 400); }
     if (!vis && !(typeof currentUser !== "undefined" && currentUser)) shown = false;
   }).observe(D, { attributes: true, attributeFilter: ["style"] });
   if (typeof crmTodayRender_ === "function") {
@@ -12192,6 +12338,7 @@ function crmTutorLastContact_(t) {
 /* ---- Why is the lead closing? (one tap) ---- */
 const CRM_CLOSE_REASONS_ = [
   ["Parent took a tutor elsewhere", ""],
+  ["We were late in sending a tutor", ""],
   ["Fee did not match", ""],
   ["Demo not liked", ""],
   ["No suitable tutor found", ""],
@@ -12199,28 +12346,43 @@ const CRM_CLOSE_REASONS_ = [
   ["Not needed now", ""],
   ["Other", ""]
 ];
-function crmCloseReasonPick_(l) {
+function crmCloseReasonPick_(l) { // reason (one tap) + a short note if needed. Saved as "Reason: note", apart from the follow-up notes
   return new Promise(resolve => {
-    const sh = document.createElement("div"); sh.className = "crm-cr-sheet";
-    sh.innerHTML = `<div class="crm-cr-box"><h4>❌ Why is this lead closing?</h4><p>Choose one reason. ${l && l.name ? "<b>" + esc(l.name) + "</b>" : ""}</p>` +
-      CRM_CLOSE_REASONS_.map((r, i) => `<button type="button" class="r" data-i="${i}">${r[0]}${r[1] ? `<small>${r[1]}</small>` : ""}</button>`).join("") +
-      `<button type="button" class="btn btn-outline" style="width:100%;margin-top:4px;" data-x="1">Cancel</button></div>`;
-    let done = false;
-    const finish = v => { if (done) return; done = true; sh.remove(); resolve(v); };
-    sh.addEventListener("click", async e => {
+    const sh = document.createElement("div"); sh.className = "crm-cr-sheet"; let pick = "";
+    sh.innerHTML = `<div class="crm-cr-box" style="max-height:88vh;max-height:88dvh;overflow:auto;"><h4>❌ Why is this lead closing?</h4><p>${l && l.name ? "<b>" + esc(l.name) + "</b> · " : ""}Tap one reason.</p><div class="crw-l">` +
+      CRM_CLOSE_REASONS_.map((r, i) => `<button type="button" class="r" data-i="${i}" aria-pressed="false">${r[0]}</button>`).join("") +
+      `</div><label class="cr-n">Short note <span>(optional)</span><textarea class="input" rows="2" maxlength="150" placeholder="e.g. got a teacher from the next lane"></textarea></label><div class="cr-b"><button type="button" class="btn btn-outline" data-x="1">Cancel</button><button type="button" class="btn btn-primary" data-ok="1" disabled>OK</button></div></div>`;
+    let done = false; const finish = v => { if (done) return; done = true; sh.remove(); resolve(v); }, ta = sh.querySelector("textarea"), ok = sh.querySelector("[data-ok]");
+    const need = () => { ok.disabled = !pick || (pick === "Other" && !ta.value.trim()); };
+    ta.addEventListener("input", need);
+    sh.addEventListener("click", e => {
       if (e.target === sh || e.target.closest("[data-x]")) return finish("");
-      const b = e.target.closest("button.r"); if (!b) return;
-      const r = CRM_CLOSE_REASONS_[Number(b.getAttribute("data-i"))];
-      if (r[0] === "Other") {
-        sh.style.display = "none";
-        let t = "";
-        try { t = String(await uiPrompt_("Reason for closing", "", { title: "Other reason", ok: "Save", placeholder: "e.g. family shifted to another city" }) || "").trim(); } catch (er) {}
-        return finish(t ? "Other: " + t.slice(0, 150) : "");
-      }
-      finish(r[0]);
+      const b = e.target.closest("button.r");
+      if (b) { pick = CRM_CLOSE_REASONS_[Number(b.getAttribute("data-i"))][0]; sh.querySelectorAll("button.r").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); }); sh.querySelector(".cr-n span").textContent = pick === "Other" ? "(write the reason)" : "(optional)"; need(); if (pick === "Other") ta.focus(); return; }
+      if (e.target.closest("[data-ok]") && !ok.disabled) { const n = ta.value.replace(/\s+/g, " ").trim(); finish(pick + (n ? ": " + n : "")); }
     });
     document.body.appendChild(sh);
   });
+}
+/* 26 Dec 2026: the reason is asked as soon as "Closed / Cancelled" is chosen; it is kept until Save */
+let closePick_ = null;
+async function crmCloseAsk_() {
+  const sel = document.getElementById("lmStatus"), l = activeLeadModalData || {}, id = String((document.getElementById("lmId") || {}).value || ""), now = sel.value, was = sel.dataset.was || l.status || "New Lead";
+  if (now !== "Closed / Cancelled") { sel.dataset.was = now; closePick_ = null; crmCloseShow_(); return; }
+  if (l.status === "Closed / Cancelled") return;
+  const why = await crmCloseReasonPick_(l);
+  if (String((document.getElementById("lmId") || {}).value || "") !== id) return;
+  if (!why) { sel.value = was; closePick_ = null; sel.dispatchEvent(new Event("change", { bubbles: true })); toast("↩ The lead stays open"); return; }
+  closePick_ = { id: id, why: why }; crmCloseShow_(); toast("Reason noted. Now press Save changes.");
+}
+function crmCloseShow_() { // the reason, on top of the lead
+  const st = document.getElementById("lmStep"); if (!st) return; const l = activeLeadModalData || {}, sel = document.getElementById("lmStatus"), id = String((document.getElementById("lmId") || {}).value || "");
+  let b = document.getElementById("lmWhy"); const p = closePick_ && closePick_.id === id ? closePick_.why : "", t = sel && sel.value === "Closed / Cancelled" ? p || l.closeReason || "" : "";
+  if (!t) { if (b) b.remove(); return; }
+  if (!b) { b = document.createElement("div"); b.id = "lmWhy"; }
+  if (st.previousElementSibling !== b) st.before(b);
+  const i = t.indexOf(":"), h = i > 0 ? t.slice(0, i) : t, n = i > 0 ? t.slice(i + 1).trim() : "";
+  b.innerHTML = `<small>❌ Why it was closed${!p && l.closedAt ? " · " + esc(policyDmy_(String(l.closedAt).slice(0, 10))) : ""}</small><b>${esc(h)}</b>${n ? `<span>${esc(n)}</span>` : ""}${p ? "<i>Press Save changes to keep it.</i>" : ""}`;
 }
 function crmCloseReasonSummary_(list) {
   const m = new Date().toISOString().slice(0, 7), c = {}; let n = 0;
@@ -12545,7 +12707,7 @@ function crmSrcReasonSheet_(from, to) {
     }
     var now = stepNow(), idx = STEPS.findIndex(function (x) { return x[0] === now.k; });
     if (now.k === "done") idx = 5;
-    if (now.k === "closed") { box.className = "closed"; box.innerHTML = '<div style="font-size:13.5px;font-weight:700;color:#334155;">🚫 This lead is closed. To restart it, change the status in the box above.</div>'; return; }
+    if (now.k === "closed") { box.className = "closed"; box.innerHTML = '<div style="font-size:13.5px;font-weight:700;color:#334155;">🚫 This lead is closed. To restart it, change the Tuition Status below.</div>'; return; }
     box.className = "";
     box.innerHTML = '<div class="st-row">' + STEPS.map(function (x, i) { return '<div class="st ' + (i < idx ? "done" : i === idx ? "now" : "") + '"><i>' + (i < idx ? "✓" : x[1]) + "</i>" + x[2] + "</div>"; }).join("") + "</div>" +
       (now.k === "done" ? '<div style="font-size:13.5px;font-weight:800;color:#15803d;text-align:center;">' + GO.done + "</div>" : '<button type="button" class="st-go" onclick="crmStepGo_()">' + GO[now.k] + " →</button>") +
@@ -12554,6 +12716,7 @@ function crmSrcReasonSheet_(from, to) {
   var grow = function () { var t = $("lmNotes"); if (!t || !t.getClientRects().length) return; t.style.height = "auto"; t.style.height = Math.min(460, t.scrollHeight + 4) + "px"; };
   document.addEventListener("toggle", function (e) { if (e.target && e.target.id === "lmcDr_notes" && e.target.open) grow(); }, true);
   document.addEventListener("input", function (e) { if (e.target && e.target.id === "lmNotes") grow(); });
+  { const sd0 = stepDraw; stepDraw = function () { sd0.apply(this, arguments); try { crmCloseShow_(); } catch (e) {} }; }
   var _sd = stepDraw; stepDraw = function () {
     var r = _sd.apply(this, arguments);
     try {
@@ -12751,12 +12914,12 @@ function crmSrcReasonSheet_(from, to) {
   /* ---------- (1) tutor form quick line ---------- */
   function fieldOf(id) { var e = $(id); return e ? (e.closest(".field") || e.parentNode) : null; }
   function selText(id) { var e = $(id); if (!e) return ""; var o = e.options && e.options[e.selectedIndex]; return String(o ? o.text : e.value || "").trim(); }
-  function tqParts() { return [$("tmVerifyBox"), fieldOf("tmPay"), $("tmRegPaidBox"), fieldOf("tmDoc"), $("tmPayValidityHint"), fieldOf("tmStatus"), fieldOf("tmValidUntil")].filter(Boolean); }
+  function tqParts() { return [$("tmVerifyBox"), fieldOf("tmPay"), $("tmRegPaidBox"), fieldOf("tmDoc"), $("tmPayValidityHint"), fieldOf("tmStatus"), fieldOf("tmPaidOn"), fieldOf("tmValidUntil")].filter(Boolean); }
   function tqDraw(open) {
     var T = $("tutorModal"); if (!T || !T.classList.contains("open")) return;
     var first = tqParts()[0]; if (!first) return;
     var q = $("tmQuick");
-    if (!q) { q = document.createElement("div"); q.id = "tmQuick"; first.parentNode.insertBefore(q, first); T.addEventListener("change", function (e) { if (e.target && /^tm(IsVerified|Pay|Doc|Status|ValidUntil)$/.test(e.target.id)) setTimeout(function () { tqDraw(); }, 0); }); }
+    if (!q) { q = document.createElement("div"); q.id = "tmQuick"; first.parentNode.insertBefore(q, first); T.addEventListener("change", function (e) { if (e.target && /^tm(IsVerified|Pay|Doc|Status|PaidOn|ValidUntil)$/.test(e.target.id)) setTimeout(function () { tqDraw(); }, 0); }); }
     if (typeof open === "boolean") q.dataset.open = open ? "1" : "";
     var isOpen = q.dataset.open === "1";
     tqParts().forEach(function (n) { n.classList.toggle("tq-hide", !isOpen); });
@@ -12770,7 +12933,7 @@ function crmSrcReasonSheet_(from, to) {
       chip(/active/i.test(st) ? "ok" : /terminat|block|inactive/i.test(st) ? "bad" : "info", "● " + (st || "—")) +
       (vu ? chip(days < 0 ? "bad" : days <= 30 ? "warn" : "info", "📅 till " + vu.split("-").reverse().join("-") + (days < 0 ? " (expired)" : days <= 30 ? " (" + days + "d left)" : "")) : chip("warn", "📅 No validity")) +
       "</div>";
-    var dup = T.querySelector(".tm-dupinfo"); if (dup) { dup.style.display = "none"; var pd = dup.getAttribute("data-paid"), vb = dup.getAttribute("data-vby"); h = h.replace("💳 Paid<", "💳 Paid" + (pd ? " · " + esc(pd) : "") + "<").replace("🛡 Director verified<", "🛡 Verified" + (vb ? " by " + esc(vb) : "") + "<"); }
+    var dup = T.querySelector(".tm-dupinfo"); if (dup) { dup.style.display = "none"; var pd = (($("tmPaidOn") || {}).value || "").split("-").reverse().join("-") || dup.getAttribute("data-paid"), vb = dup.getAttribute("data-vby"); h = h.replace("💳 Paid<", "💳 Paid" + (pd ? " · " + esc(pd) : "") + "<").replace("🛡 Director verified<", "🛡 Verified" + (vb ? " by " + esc(vb) : "") + "<"); }
     var rn = T.querySelector('button[onclick="renewTutor365()"]');
     var needRenew = rn && (days === null || days <= 30);
     h += '<div class="tq-act"><button type="button" id="tqEdit">' + (isOpen ? "▲ Hide details" : "✏️ Edit payment, docs, status") + "</button>" + (needRenew && !isOpen ? '<button type="button" class="rn" id="tqRenew">🔄 Renew 1 yr</button>' : "") + "</div>";
@@ -14139,7 +14302,7 @@ body.crm-open button{touch-action:manipulation}
   document.addEventListener("click", function (ev) {
     if (!document.documentElement.classList.contains("crm-compact")) return;
     var card = ev.target.closest("#crmDashboard .card[data-cid]"); if (!card) return;
-    if (!ev.target.closest(".cc-tg") && ev.target.closest("button, a, input, select, textarea, label, summary, details")) return;
+    if (!ev.target.closest(".cc-tg") && ev.target.closest("button, a, input, select, textarea, label, summary, details, .nt-row, .grid-btns, .lc2-main")) return;
     if (!ev.target.closest(".cc-tg") && String(window.getSelection && window.getSelection() || "")) return; // selecting text is not a tap
     crmCardToggle_(card);
   });
@@ -14586,12 +14749,12 @@ function appInstall_() {
     var box = document.getElementById("lmOneMonth"); if (!box) return;
     var id = String((document.getElementById("lmId") || {}).value || ""), l = (crmData.leads || []).find(function (x) { return String(x.id) === id; });
     var m = (crmData.oneMonth || {})[id], dir = currentUser && currentUser.role === "director", fee = l ? Number(String(l.monthlyFee || "").replace(/[^\d.]/g, "")) || 0 : 0;
-    var show = !!l && (!!m || (dir && !!String(l.assignedTutor || "").trim() && fee > 0));
+    var show = !!l && (!!m || (dir && !!String(l.assignedTutor || "").trim() && fee > 0 && (leadIsConfirmed(l) || !!l.confirmedDate)));
     box.style.display = show ? "" : "none"; if (!show) { box.innerHTML = ""; return; }
     var cs = normalizeCommStatus(l.commissionStatus), back = Math.round(fee * 0.5) - Math.round(fee * 0.3);
     var st = "border:1.5px solid #fdba74;background:#fff7ed;border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:13px;line-height:1.55;";
     var btn = function (i, t) { return '<button type="button" id="' + i + '" class="btn btn-sm" style="width:100%;margin-top:8px;">' + t + "</button>"; };
-    if (!m) { box.innerHTML = '<div style="' + st + '">पेरेंट ने 30 दिन के अंदर ट्यूशन बंद की? (टीचर ने ख़ुद छोड़ा हो, या उसकी वजह से छूटी हो, तो न दबाएँ)' + btn("omMark", "1 month only (30%)") + "</div>"; }
+    if (!m) { box.innerHTML = '<details class="lmc-dr" id="omFold"><summary>⏹ Tuition stopped early?</summary><div class="lmc-in"><p class="om-q">पहले 30 दिन के अंदर ट्यूशन किसने बंद की?</p><button type="button" class="om-c" id="omMark"><b>Parent stopped it: 1 month only (30%)</b><small>कमीशन ' + rs(Math.round(fee * 0.5)) + " की जगह " + rs(Math.round(fee * 0.3)) + '</small></button><button type="button" class="om-c" id="omTeacher"><b>Teacher left, or it was because of the teacher (50%)</b><small>कमीशन ' + rs(Math.round(fee * 0.5)) + " ही रहेगा</small></button></div></details>"; }
     else {
       var due = m.returnedAt ? "✅ " + rs(back) + " टीचर को लौटा दिया (" + policyDmy_(String(m.returnedAt).slice(0, 10)) + ")"
         : cs === "Collected" ? "टीचर को <b>" + rs(back) + "</b> लौटाना है" : cs === "Partially Collected" ? "जो पैसा मिला है, उसमें से " + rs(Math.round(fee * 0.3)) + " रखकर बाकी लौटाएँ" : "टीचर से सिर्फ़ " + rs(Math.round(fee * 0.3)) + " लेना है";
@@ -14607,7 +14770,8 @@ function appInstall_() {
       saveLocalCrm(); draw(); try { renderLeads(); } catch (e) {}
     }; };
     var q = function (i) { return box.querySelector("#" + i); };
-    if (q("omMark")) q("omMark").onclick = act("oneMonth", true, "इस लीड पर कमीशन 30% हो जाएगा।\nतभी दबाएँ जब पेरेंट ने 30 दिन के अंदर ट्यूशन बंद की हो।", "1 month only: 30%");
+    if (q("omMark")) q("omMark").onclick = act("oneMonth", true, "Parent stopped within 30 days?\n\nकमीशन 50% (" + rs(Math.round(fee * 0.5)) + ") से 30% (" + rs(Math.round(fee * 0.3)) + ") हो जाएगा।" + (cs === "Collected" ? "\nटीचर को " + rs(back) + " लौटाना होगा।" : "") + "\nग़लती हो जाए तो Undo (50%) दबा सकते हैं।", "1 month only: 30%");
+    if (q("omTeacher")) q("omTeacher").onclick = function () { q("omFold").open = false; toast("कमीशन 50% ही रहेगा, कुछ बदलना नहीं है।"); };
     if (q("omBack")) q("omBack").onclick = act("oneMonthReturned", true, rs(back) + " टीचर को लौटा दिया?", "Saved");
     if (q("omUndo")) q("omUndo").onclick = act("oneMonth", false, "वापस 50% कर दें?", "Back to 50%");
   }
@@ -14650,6 +14814,84 @@ function appInstall_() {
   window.addEventListener("pagehide", function () { if (!document.hidden) save(); });
 })();
 </script>
-<script>window.__crmWhole = 1; window.__crmVer = "14a185990284";</script>
+<style id="money-tidy">
+/* 26 Dec 2026: tidy Money page */
+#crmDashboard.mnew[data-tab="policies"] .crm-money{grid-template-columns:repeat(2,minmax(0,1fr))}
+#crmDashboard.mnew[data-tab="policies"] .crm-mc{padding:11px 13px;border-radius:14px;box-shadow:none}
+#crmDashboard.mnew[data-tab="policies"] .crm-mc span{font-size:12.5px;font-weight:600;color:#475569;padding-right:12px}
+#crmDashboard.mnew[data-tab="policies"] .crm-mc b{display:block;margin-top:3px;font-size:21px;font-variant-numeric:tabular-nums}
+.crm-mc small{display:block;font-size:11.5px;line-height:1.35;color:#64748b;pointer-events:none}
+#crmDashboard.mnew[data-tab="policies"] .crm-money .mny{display:block!important;border-radius:14px}
+#crmDashboard.mnew[data-tab="policies"] .crm-money .mny>.mny-l{min-height:46px;padding:8px 13px;border-left:0}
+#crmDashboard.mnew[data-tab="policies"] .crm-money .mny>.mny-l+.mny-l{border-top:1px solid #e2e8f0!important}
+#crmDashboard.mnew[data-tab="policies"] .mny-l span{font-size:13.5px}#crmDashboard.mnew[data-tab="policies"] .mny-l>b{font-size:16px}.mny-l.due>b{color:#b45309}
+#crmDashboard.mnew[data-tab="policies"] #crmMyBar .crm-links{grid-template-columns:1fr 1fr!important;border:0;background:none;padding:0;gap:8px}
+#crmDashboard.mnew[data-tab="policies"] #crmMyBar .crm-links .crm-lk{min-height:46px;font-size:14px}
+#crmDashboard.mnew[data-tab="policies"] #crmMyBar .crm-links>.crm-ent[open]{grid-column:1/-1}
+.mnew #policyBox .pol-msub{gap:5px}.mnew #policyBox .pol-msub-b{min-height:42px;padding:0 7px}
+@media(max-width:480px){.mnew #policyBox .pol-msub{gap:4px}.mnew #policyBox .pol-msub-b{padding:0 4px;font-size:12.5px;letter-spacing:-.1px}#crmDashboard.mnew[data-tab="policies"] .crm-mc span{font-size:12px;padding-right:8px}}
+#policyBox .pol-f3{padding:0 4px}#policyBox .pol-f3 .pol-frow{padding:9px 0;font-size:14px}#policyBox .pol-f3 .pol-frow:first-child{border-top:0}#policyBox .pol-f3 .pol-frow b{font-size:15px}
+#policyBox .pol-f3n{margin:4px 0 0;font-size:12px;color:#64748b}
+.mnew #policyBox .mchk.okk{padding:4px 12px}.mnew #policyBox .mchk.okk>summary{font-size:13px;color:#166534}
+.pol-nob{margin:8px 0;padding:9px 11px;border-radius:10px;background:#fff;font-size:13px;line-height:1.5;color:#78350f}.pol-nob .tm-fix{margin-top:6px}
+.src-h{margin:14px 0 6px;font-size:13.5px;color:#0f172a}.src-r{padding:10px 12px;margin-bottom:8px;border:1px solid #cbd5e1;border-radius:12px;background:#fff}
+.src-r>button{display:block;width:100%;min-height:44px;padding:0;border:0;background:none;text-align:left;font-family:inherit;color:#0f172a;cursor:pointer}.src-r b{display:block;font-size:14.5px}.src-r small{display:block;font-size:12.5px;line-height:1.4;color:#475569}
+.src-r em{display:block;margin-top:4px;font-style:normal;font-size:12.5px;font-weight:700;color:#b45309}.src-r select{width:100%;min-height:44px;margin-top:8px;font-size:16px}
+.cm-l button{display:flex!important;align-items:center;gap:10px}.cm-l button>span{flex:1;min-width:0}.cm-l i{font-style:normal;font-size:15px;font-weight:800;white-space:nowrap}.cm-l button small{display:block}.cm-l small.wa{color:#b45309}
+.cm-t{display:flex;justify-content:space-between;padding:12px 13px 4px;font-size:15px;font-weight:800}.cm-t b{font-size:18px}
+@media(min-width:900px){#crmDashboard.mnew[data-tab="policies"] .crm-money{grid-template-columns:repeat(4,minmax(0,1fr))}.mnew #policyBox .pol-msub-b{flex:0 0 auto;padding:0 18px}#crmDashboard.mnew[data-tab="policies"] #crmMyBar .crm-links{max-width:460px}#crmDashboard.mnew[data-tab="policies"] .mny-more>div{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+<style id="r40">
+.crw-l{display:grid;gap:7px}.crm-cr-box .crw-l button.r{margin:0;min-height:44px}.crm-cr-box button.r.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+.cr-n{display:block;margin-top:12px;font-size:13px;font-weight:700;color:#334155}.cr-n span{font-weight:500;color:#64748b}.cr-n textarea{width:100%;box-sizing:border-box;margin-top:5px;font-size:16px}
+.cr-b{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:12px}.cr-b .btn{width:100%;min-height:46px}.cr-b .btn:disabled{opacity:.45}
+#lmWhy{margin:0 0 10px;padding:10px 13px;border:1px solid #fca5a5;border-radius:14px;background:#fef2f2;color:#7f1d1d}#lmWhy small{display:block;font-size:12px}#lmWhy b{display:block;margin-top:2px;font-size:15px}#lmWhy span{display:block;margin-top:2px;font-size:13.5px;color:#334155}#lmWhy i{display:block;margin-top:4px;font-style:normal;font-size:12px;color:#92400e}
+.om-q{margin:2px 0 8px;font-size:13.5px;color:#334155}.om-c{display:block;width:100%;min-height:48px;margin:0 0 8px;padding:9px 12px;border:1.5px solid #cbd5e1;border-radius:12px;background:#fff;color:#0f172a;text-align:left;font-family:inherit;cursor:pointer}.om-c b{display:block;font-size:13.5px}.om-c small{display:block;margin-top:2px;font-size:12.5px;color:#475569}
+.df-t{margin:6px 0 0;font-size:12.5px;color:#166534}.df-tell{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:8px;border:1.5px solid #86efac;border-radius:12px;background:#f0fdf4;color:#166534;font-size:13.5px;font-weight:700;text-decoration:none}
+</style>
+<script>
+/* 26 Dec 2026, Director: "Log out from all phones" at the end of Manage Tutor. Blacklisting (Flag) does it by itself. */
+(function () {
+  var o0 = window.openTutorModal; if (typeof o0 !== "function") return;
+  window.openTutorModal = function (id) {
+    var x = o0.apply(this, arguments);
+    setTimeout(function () {
+      var M = document.querySelector("#tutorModal .modal"), b = document.getElementById("tmAppOut"), h = document.getElementById("tmcDr_hist"); if (!M) return;
+      if (!currentUser || currentUser.role !== "director") { if (b) b.remove(); return; }
+      if (!b) { b = document.createElement("button"); b.type = "button"; b.id = "tmAppOut"; if (h) h.after(b); else M.appendChild(b); }
+      b.disabled = false; b.innerHTML = "📵 Log out from all phones<small>फ़ोन खो गया हो तो। अगली बार उसे code से login करना होगा।</small>";
+      b.onclick = async function () {
+        if (!(await uiConfirm_("Log this teacher out of the Tutor app on every phone?\n\nThe teacher can log in again with the email code."))) return;
+        b.disabled = true; var r = await postToBackend({ action: "staffPolicyAdmin", data: { op: "tutorLogoutAll", id: String(document.getElementById("tmId").value || id) } }); b.disabled = false;
+        toast(r && r.status === "ok" ? (r.phones ? "✅ Logged out from " + r.phones + (r.phones === 1 ? " phone" : " phones") : "✅ Done. This teacher was not logged in on any phone.") : "⚠ " + ((r && r.status !== "offline_queued" && r.message) || "Not done. Check the internet and try again."));
+      };
+    }, 30);
+    return x;
+  };
+  Object.keys(o0).forEach(function (k) { window.openTutorModal[k] = o0[k]; });
+  var r0 = renderLeads; renderLeads = function () { var d = document.getElementById("crmDashboard"); if (d) d.classList.toggle("is-dir", !!(currentUser && currentUser.role === "director")); return r0.apply(this, arguments); };
+})();
+</script>
+<style id="r47">.ll-n{margin:2px 2px 12px;font-size:13.5px;color:#475569}.ll-t{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 16px}.ll-t button{min-height:64px;padding:8px 6px;border:1.5px solid #dbe3ef;border-radius:16px;background:#fff;color:#0f172a;font-family:inherit;cursor:pointer}.ll-t b{display:block;font-size:19px;line-height:1.2}.ll-t span{font-size:12.5px;font-weight:600;color:#475569}.ll-t .w{border-color:#fcd34d;background:#fffbeb}.ll-t button[aria-pressed=true]{border-color:#14296b;background:#14296b;color:#fff}.ll-t button[aria-pressed=true] span{color:#dbeafe}
+.ll-pg h4{margin:0 2px 10px;font-size:16px;color:#14296b}.ll-pg h4 small{font-size:13px;font-weight:700;color:#64748b}
+.ll-c{margin:0 0 10px;padding:13px 14px;border:1px solid #dbe3ef;border-radius:18px;background:#fff;box-shadow:0 8px 20px -18px rgba(20,41,107,.5)}.ll-c .t{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.ll-c .t b{min-width:0;font-size:16px;line-height:1.3;color:#0f172a;overflow-wrap:anywhere}.ll-c .s{flex:none;padding:3px 10px;border-radius:999px;background:#dbeafe;color:#1e40af;font-size:12px;font-weight:700}.ll-c .s.g{background:#dcfce7;color:#166534}.ll-c .s.d{background:#ede9fe;color:#5b21b6}.ll-c .s.x{background:#f1f5f9;color:#475569}.ll-c p{margin:3px 0 0;font-size:14px;line-height:1.45;color:#334155}.ll-c .m{font-size:13px;color:#64748b}
+.ll-c dl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 0;padding:9px 11px;border-radius:12px;background:#f1f5f9}.ll-c dl.d{background:#fef9c3}.ll-c dt{font-size:12px;color:#64748b}.ll-c dl.d dt{color:#854d0e}.ll-c dd{margin:1px 0 0;font-size:13.5px;font-weight:700;color:#0f172a}
+.ll-c .b{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;margin-top:10px}.ll-c .b>*,.ll-again{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 10px;border:1.5px solid #cbd5e1;border-radius:12px;background:#fff;color:#14296b;font-family:inherit;font-size:14px;font-weight:700;text-decoration:none;cursor:pointer}.ll-c .b button{border-color:#1d4ed8;background:#1d4ed8;color:#fff}
+@media(min-width:900px){.ll-t{grid-template-columns:repeat(6,minmax(0,1fr))}.ll-pg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.ll-pg>:not(.ll-c){grid-column:1/-1}}
+#panel-leads .tl-open.mon{display:none;order:0!important;border-color:#1d4ed8;background:#eff6ff;color:#1d4ed8}#crmDashboard.is-dir #panel-leads .tl-open.mon{display:flex}@media(max-width:480px){#crmDashboard.is-dir #panel-leads>.card.fnd{gap:6px}#crmDashboard.is-dir #panel-leads .fnd>.tl-open,#crmDashboard.is-dir #panel-leads .fnd>.lead-fdr:not([open])>summary{gap:4px!important;padding:0 3px!important;font-size:12.8px!important}#crmDashboard.is-dir #panel-leads .fnd>.tl-open .nv,#crmDashboard.is-dir #panel-leads .fnd>.lead-fdr:not([open])>summary .nv{width:15px!important;height:15px!important}}#tmAppOut{display:block;width:100%;min-height:46px;margin:8px 0 12px;padding:9px 14px;border:1px solid #fecaca;border-radius:14px;background:#fff;color:#b91c1c;text-align:left;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}#tmAppOut small{display:block;margin-top:2px;font-size:12.5px;font-weight:500;color:#64748b}#tmAppOut:disabled{opacity:.5}</style>
+<style id="r45">
+.df-b .rm{grid-column:1/-1;min-height:38px}.df-w button.on{border-color:#1d4ed8;background:#1d4ed8;color:#fff}.df-w .go{flex:1 1 100%;min-height:46px;border-radius:12px;border-color:#14296b;background:#14296b;color:#fff;font-size:14px}.df-w .go:disabled{opacity:.45}
+.df-w .df-n,.df-w .df-dt{width:100%;box-sizing:border-box;min-height:46px;padding:0 12px;border:1px solid #cbd5e1;border-radius:12px;background:#fff;color:#0f172a;font-family:inherit;font-size:16px}.df-w label{flex:1 1 100%;font-size:13px;font-weight:700;color:#334155}.df-w label input{margin-top:5px}
+.df-l small.df-lt{color:#1e40af;font-weight:700}
+.df-cl{margin:4px 0 0;border:1px solid #dbe3ef;border-radius:14px;background:#f8fafc}.df-cl summary{padding:13px 14px;font-size:14px;font-weight:700;color:#334155;cursor:pointer}.df-cl summary small{font-weight:500;color:#64748b}.df-cl>div{display:flex;align-items:center;gap:10px;padding:11px 14px;border-top:1px solid #e2e8f0}.df-cl span{flex:1;min-width:0;overflow-wrap:anywhere}.df-cl b{font-size:14.5px;color:#0f172a}.df-cl span small{display:block;margin-top:2px;font-size:12.5px;line-height:1.4;color:#475569}.df-cl button{flex:none;min-height:42px;padding:0 13px;border:1px solid #cbd5e1;border-radius:11px;background:#fff;color:#1d4ed8;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
+</style>
+<style id="r48">#crmPickSheet.pg{align-items:stretch!important;justify-content:center;padding:0!important;background:#eef2f9}#crmPickSheet.pg .crm-cr-box{width:100%!important;max-width:760px!important;height:100vh;height:100dvh;max-height:none;overflow:auto;overscroll-behavior:contain;padding:0 16px 24px!important;border-radius:0!important;background:#eef2f9;box-shadow:none}
+#crmPickSheet.pg .sl-sheet-h{top:0;justify-content:flex-start;gap:12px;margin:0 -16px 14px;padding:12px 16px;border-bottom:1px solid #dbe3ef;background:#fff;z-index:5}#crmPickSheet.pg .sl-sheet-h h4{order:1;margin:0;font-size:18px;color:#14296b}.pg-b{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 10px;border:1.5px solid #cbd5e1;border-radius:13px;background:#fff;color:#14296b;font-family:inherit;font-size:14.5px;font-weight:700;cursor:pointer}.pg-b .nv{width:18px;height:18px}
+.pg .te-r{margin:0 0 10px;padding:14px;border:1px solid #dbe3ef;border-radius:18px;background:#fff}.pg .te-r b{display:block;font-size:16px}.pg .te-r em{display:block;width:fit-content;margin:6px 0 2px;padding:3px 10px;border-radius:999px;background:#fef3c7;font-size:12.5px}.pg .te-r small{font-size:13.5px}
+.pg .te-w{padding:14px 14px 0;border:1px solid #dbe3ef;border-bottom:0;border-radius:18px 18px 0 0;background:#fff}.pg .te-w b{font-size:18px}.pg .te-w+.te-old{margin:0 0 14px!important;padding:10px 14px 14px;border:1px solid #dbe3ef;border-top:0;border-radius:0 0 18px 18px;background:#fff}.pg .te-w+.te-ask{margin:0 0 14px;border-radius:0 0 18px 18px}
+.pg #teBody{padding:2px 14px 14px;border:1px solid #dbe3ef;border-radius:18px;background:#fff}.pg #teBody .tk-c{gap:9px}.pg #teBody h5{font-size:16px}.nt-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;padding:6px 6px 6px 12px;border-radius:13px;background:#fff7ed;font-size:13px;font-weight:600;color:#9a3412;cursor:default}.nt-row a{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 18px;border:1.5px solid #15803d;border-radius:11px;background:#fff;color:#166534;font-size:13.5px;font-weight:700;text-decoration:none}
+#crmDashboard .card{-webkit-tap-highlight-color:transparent}#crmDashboard .card a,#crmDashboard .card button{-webkit-tap-highlight-color:transparent;transition:transform .08s,filter .08s}#crmDashboard .card a:active,#crmDashboard .card button:active{transform:scale(.95);filter:brightness(.88)}
+.pg .te-go{bottom:-24px;margin:14px -16px -24px;padding:12px 16px 16px;border-top:1px solid #dbe3ef;background:#fff}</style>
+<script>window.__crmWhole = 1; window.__crmVer = "85d0354e13f8";</script>
 </body>
 </html>

@@ -2419,8 +2419,17 @@ textarea.pf-in{min-height:56px;resize:vertical}
     if (cg === "mix") return (eg === "pre" || eg === "c15") ? eg : "c15";
     return cg || eg;
   }
+  // "NEET UG (Physics, Chemistry), Hindi" -> Physics | Chemistry | Hindi ; "Social Science (SST)" stays as it is
+  function subjParts(v) {
+    var out = [];
+    (String(v || "").match(/(?:[^,()]|\([^()]*\)?|\))+/g) || []).forEach(function (p) {
+      p = p.trim(); var m = p.match(/^[^()]*\(([^()]*,[^()]*)\)?$/);
+      (m ? m[1].split(",") : [p]).forEach(function (x) { x = x.trim(); if (x && !out.some(function (o) { return o.toLowerCase() === x.toLowerCase(); })) out.push(x); });
+    });
+    return out;
+  }
   function chipsHtml(list, curVal, act) {
-    var cur = String(curVal || "").toLowerCase();
+    var cur = subjParts(curVal).map(function (x) { return x.toLowerCase(); });
     return list.map(function (s) {
       var val = EXPAND[s] || s;
       var on = val.split(/,\s*/).every(function (p) { return cur.indexOf(p.toLowerCase()) > -1; });
@@ -2432,7 +2441,7 @@ textarea.pf-in{min-height:56px;resize:vertical}
   }
   function toggleIn(inp, s) {
     var val = EXPAND[s] || s;
-    var parts = String(inp.value || "").split(/\s*,\s*/).filter(Boolean);
+    var parts = subjParts(inp.value);
     var add = val.split(/,\s*/);
     var same = function (a, b) { return a.toLowerCase() === b.toLowerCase(); };
     var allOn = add.every(function (p) { return parts.some(function (x) { return same(x, p); }); });
@@ -2469,6 +2478,7 @@ textarea.pf-in{min-height:56px;resize:vertical}
       if (!cfg.subjChips) return;
       var w = $("subjChips"), inp = $("subj"); if (!w || !inp) return;
       var g = g1(), ex = (($("exact") || {}).value || "").trim();
+      if (/^(neet|jee|crash)$/.test(g) && document.activeElement !== inp && /\([^()]*,|(^|,)\s*(neet( ug)?|(iit-?)?jee)\s*(,|$)/i.test(inp.value)) inp.value = subjParts(inp.value).filter(function (x) { return !/^(neet( ug)?|(iit-?)?jee)$/i.test(x); }).join(", "); // the exam is already in the class box
       var sb = el("stream");
       var showStream = g === "c1112";
       if (!showStream) st.stream = "";

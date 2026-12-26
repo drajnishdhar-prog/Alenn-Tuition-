@@ -302,6 +302,8 @@ tr.spl-new td{background:#f0fdf4}
 .modal{background: #fff;border-radius: 20px;width: min(520px,100%);max-height: 90vh;overflow-y: auto;padding: 20px;box-shadow: 0 20px 50px rgba(0,0,0,.3)}
 footer{background: var(--navy);color: #cbd5e1;border-radius: 22px 22px 0 0;padding: 26px 18px 24px;margin-top: 24px;text-align: center;font-size: 13px;overflow-wrap: break-word}
 footer a{color: #93c5fd;font-weight: 600}
+.ff-line{display:none;align-items:center;justify-content:center;gap:6px;margin:10px 0 0;padding:4px 0 8px;font-size:13.5px}.ff-line a{padding:10px 8px;color:#1d4ed8;font-weight:700;text-decoration:none}.ff-line i{color:#94a3b8;font-style:normal}
+body.on-form>footer,body.on-form footer.ff-hide{display:none}body.on-form .ff-line{display:flex}
 .foot-links{display: flex;flex-wrap: wrap;justify-content: center;gap: 10px 16px;margin: 14px 0}
 .bottom-bar{position: fixed;bottom: 0;left: 0;right: 0;z-index: 95;background: #fff;border-top: 1px solid var(--border);padding: 9px 12px;display: grid;grid-template-columns: 1fr 1.15fr 1.15fr;gap: 8px;box-shadow: 0 -4px 16px rgba(15,23,42,.08)}
 .bb-btn{padding: 10px 8px;border-radius: 12px;font-weight: 800;font-size: 13px;display: flex;align-items: center;justify-content: center;gap: 6px;border: none;cursor: pointer}
@@ -2472,12 +2474,9 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
         <label for="inqNotes">Additional Notes (Optional)</label>
         <textarea id="inqNotes" class="input" rows="3" placeholder="Target exam year, weak topics, anything else we should know..." aria-label="Additional Notes"></textarea>
       </div>
-<label id="demoPolicyBox" style="display:flex;align-items:flex-start;gap:10px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:10px 12px;margin:10px 0;font-size:13px;line-height:1.5;color:#1e293b;cursor:pointer;text-align:left;"><input id="demoPolicyAgree" type="checkbox" required style="width:18px;height:18px;margin-top:2px;flex-shrink:0;accent-color:#16a34a;"><span><b>🎯 मैंने समझ लिया / I understand:</b>
-<span class="pf-p">The first class is <b>free</b>.<small>पहली <b>1 क्लास फ्री</b> है</small></span>
-<span class="pf-p">Paid classes start only if you continue; that class counts as the first paid class.<small>आगे जारी रखें, तभी पेड क्लास शुरू; वही क्लास पहली <b>पेड क्लास</b> मानी जाएगी</small></span>
-<span class="pf-p">Cancel or reschedule <b>24 hours before</b>, or that class is charged.<small>क्लास रद्द/बदलनी हो तो <b>24 घंटे पहले</b> टीचर को WhatsApp करें, वरना उस क्लास की फीस लगेगी</small></span>
+<label id="demoPolicyBox" style="display:flex;align-items:flex-start;gap:10px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:10px 12px;margin:10px 0;font-size:13px;line-height:1.5;color:#1e293b;cursor:pointer;text-align:left;"><input id="demoPolicyAgree" type="checkbox" required style="width:18px;height:18px;margin-top:2px;flex-shrink:0;accent-color:#16a34a;"><span class="dp-t"><b>I agree to the Free Demo Policy</b>
 <!-- 11 Dec 2026: ticking = agreeing to the full policy -->
-<span class="pf-p"><b>Ticking this box means I agree to the full policy.</b><small><b>टिक करके मैं पूरी पॉलिसी (फीस, टीचर बदलना, सीधा सौदा) से सहमत हूँ।</b></small> <a href="/free-demo-policy.html" target="_blank" rel="noopener" style="color:#1d4ed8;text-decoration:underline;white-space:nowrap;">पूरी जानकारी देखें / View Full Policy</a></span></span></label>
+First class is free. Cancel 24 hours before, or that class is charged.<small>पहली क्लास फ्री है। रद्द करना हो तो 24 घंटे पहले बताएँ, वरना उस क्लास की फीस लगेगी।</small><a href="/free-demo-policy.html" target="_blank" rel="noopener">View full policy</a></span></label>
       <button id="inqSubmitBtn" type="submit" class="btn btn-primary">🚀 Submit Tutor Inquiry (Free Demo)</button>
       <p class="fm-note">🔒 Your details are shared only with our Varanasi coordinator and your matched tutor.</p>
       <div id="inqSourceBanner">📌 Inquiry Source: Website Free Demo</div>
@@ -2535,7 +2534,8 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
     </div>
 
     <!-- QUICK LINK FOR ALREADY REGISTERED TUTORS -->
-    <div class="pf-old"><span>✏️ Already registered?</span><button type="button" onclick="navigateTo('tutor-portal')">Update My Profile →</button><small>Change your timing, fees, area or subjects there. No need to fill the form again.</small></div>
+    <div class="pf-reg"><b>Already registered with us?</b><p>पहले से रजिस्टर्ड हैं? यह फ़ॉर्म दोबारा न भरें। अपना समय, फ़ीस, एरिया या विषय यहाँ बदलें।</p><button type="button" onclick="navigateTo('tutor-portal')">✏️ Update My Profile →</button></div>
+    <p class="pf-new"><span>New teacher? Fill the form below 👇</span></p>
 
     <form id="tutorForm" class="card" onsubmit="submitTutor(event)">
       <div class="fm-progress" data-form="tutorForm" aria-live="polite"><div class="fm-bar"><span></span></div><small>Fill the required (*) details to register</small></div>
@@ -2702,18 +2702,9 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
         </span>
       </label>
 
-      <button id="tutSubmitBtn" type="submit" class="btn btn-green">✅ Submit Application & Proceed to Payment / Docs →</button>
+      <button id="tutSubmitBtn" type="submit" class="btn btn-green">Submit &amp; Pay ₹400 →</button>
       <p class="fm-note" style="margin-bottom:16px;">🔒 Your details are used only for verification and tutor matching.</p>
 
-      <div style="background:#fffbeb;border:1.5px solid #fcd34d;border-radius:16px;padding:14px;">
-        <span class="badge b-amber">⚠ NEXT STEPS AFTER SUBMIT</span>
-        <span id="mailSyncBadge" class="badge b-blue" style="margin-left:6px;">⚡ 2/13 fields ready</span>
-        <ol style="font-size:12.5px;color:#78350f;margin:10px 0 0 18px;padding:0;line-height:1.65;">
-          <li><b>Pay the ₹400 registration.</b> The payment page opens right after you submit (PhonePe / Razorpay / UPI QR).</li>
-          <li><b>Email your 4 documents</b> to <b>hometuition34@gmail.com</b>: Aadhaar (front &amp; back), a recent selfie, marksheets and a Varanasi address proof. A pre-filled email button is ready for you.</li>
-          <li><b>Get verified.</b> Once your payment and documents reach us, we verify them and mark your profile <b>✅ Verified</b>.</li>
-        </ol>
-      </div>
     </form>
   </section>
 
@@ -3094,6 +3085,7 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
 
 </main>
 
+<div class="ff-line"><a href="tel:+919919666650">📞 Call</a><i>·</i><a href="https://wa.me/919919991185" target="_blank" rel="noopener">💬 WhatsApp</a><i>·</i><a href="#policy-terms" onclick="openPolicy('terms'); return false;">Policies</a></div>
 <footer>
   <div class="fc-brand">
   <h3 style="color:#fff;margin-bottom:4px;">Alenn Tuition Bureau — Varanasi</h3>
@@ -3994,6 +3986,7 @@ navigateTo("policy", true);
 document.title = titles[activeKey] || titles.privacy;
 }
 window.addEventListener("popstate", () => {
+if (window.__appBack) return; // the installed app goes back one step at a time (app-back-js)
 window.__crmPopping = true;
 const h = (window.location.hash || "").trim();
 if (!h || h.toLowerCase() === "#home") {
@@ -4684,7 +4677,7 @@ const __tutPayload = { action: "addTutor", pageUrl: window.location.href, data: 
 if (window.alennDraftHold_) alennDraftHold_("tut", true);
 const tutRes = await postToBackend(__tutPayload);
 if (tutRes && tutRes.status === "duplicate" && tutRes.existingTutor) {
-btn.disabled = false; btn.textContent = "✅ Submit Application & Proceed to Payment / Docs →";
+btn.disabled = false; btn.textContent = "Submit & Pay ₹400 →";
 const ex = tutRes.existingTutor;
 const openTutorPortal = await uiConfirm_(
 `⚠️ Already Registered!\n\nA tutor profile is already registered with this phone/email.\n\nClick OK to open Update Existing Tutor Profile instead of creating a duplicate.`
@@ -4702,7 +4695,7 @@ toast("ℹ️ Duplicate tutor registration prevented.");
 return;
 }
 if (!tutRes || (tutRes.status !== "ok" && tutRes.status !== "duplicate")) { // not saved: never show "sent"
-btn.disabled = false; btn.textContent = "✅ Submit Application & Proceed to Payment / Docs →";
+btn.disabled = false; btn.textContent = "Submit & Pay ₹400 →";
 if (tutRes && tutRes.status === "error" && !tutRes.busy && tutRes.message && !/too many|try again|server error/i.test(tutRes.message)) { if (window.alennDraftHold_) alennDraftHold_("tut", false); toast("⚠ " + tutRes.message); return; }
 alennQueueLead_(__tutPayload); // no internet or server busy: the form is safe on this phone and goes by itself, like the parent form
 if (window.alennDraftDone_) alennDraftDone_("tut");
@@ -4726,7 +4719,7 @@ if (window.alennDraftDone_) alennDraftDone_("tut");
 lastSubmittedTutor = tutor;
 crmData.tutors.unshift(tutor);
 saveLocalCrm();
-btn.disabled = false; btn.textContent = "✅ Submit Application & Proceed to Payment / Docs →";
+btn.disabled = false; btn.textContent = "Submit & Pay ₹400 →";
 document.getElementById("tutorForm").reset(); if (document.getElementById("tutWaBox")) document.getElementById("tutWaBox").hidden = true;
 updateTutorMailSync();
 document.getElementById("tutSuccessSummary").innerHTML = `
@@ -7235,7 +7228,7 @@ else if (cleanHash === "#home") navigateTo("home", true);
 }
 }
 handleDeepLinkRoute();
-window.addEventListener("hashchange", handleDeepLinkRoute);
+window.addEventListener("hashchange", function () { if (window.__appQuiet && Date.now() - window.__appQuiet < 700) return; handleDeepLinkRoute.apply(this, arguments); });
 (function(){
 const f = document.getElementById("officeMapFrame");
 if (f && f.dataset.src) {
@@ -8329,33 +8322,56 @@ var TK_ = (function () {
   function bad(st) { if (!st.length) return "Tap the subjects you teach."; var e = st.filter(function (x) { return allow(x.n).length && !x.l.length; })[0]; return e ? "Tap the classes for " + e.n + "." : ""; }
   function css() {
     if (document.getElementById("tk-css")) return; var c = document.createElement("style"); c.id = "tk-css";
-    c.textContent = ".tk h5{margin:0 0 3px;font-size:14px;font-weight:700;color:#0f172a}.tk h5 u{color:#dc2626;text-decoration:none}.tk p{margin:0 0 9px;font-size:13px;line-height:1.45;color:#475569}.tk-c{display:flex;flex-wrap:wrap;gap:7px}.tk-c button{min-height:42px;padding:0 13px;border:1.5px solid #cbd5e1;border-radius:999px;background:#fff;color:#1e293b;font-family:inherit;font-size:13.5px;font-weight:700;line-height:1.2;cursor:pointer}.tk-c button.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff}.tk-c .mo{border-style:dashed;color:#1d4ed8}.tk-c button:focus-visible{outline:3px solid #93c5fd;outline-offset:1px}" +
+    c.textContent = ".tk h5{margin:0 0 3px;font-size:14px;font-weight:700;color:#0f172a}.tk h5 u{color:#dc2626;text-decoration:none}.tk p{margin:0 0 9px;font-size:13px;line-height:1.45;color:#475569}.tk-c{display:flex;flex-wrap:wrap;gap:7px}.tk-c button{min-height:42px;padding:0 13px;border:1.5px solid #cbd5e1;border-radius:999px;background:#fff;color:#1e293b;font-family:inherit;font-size:13.5px;font-weight:700;line-height:1.2;cursor:pointer}.tk-c button.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff}.tk-c .mo{border-style:dashed;color:#1d4ed8}.tk .tk-n{margin:9px 0 0;color:#92400e;font-weight:600}.tk-c button:focus-visible{outline:3px solid #93c5fd;outline-offset:1px}" +
       ".tk-r{margin:14px 0 0;border:1px solid #dbe3ef;border-radius:16px;background:#f8fafc}.tk-r>div{padding:11px 12px;border-top:1px solid #dbe3ef}.tk-r>div:first-child{border-top:0}.tk-r b{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 7px;font-size:14.5px;color:#14296b}.tk-r b em{font-style:normal;font-size:12.5px;font-weight:600;color:#92400e}.tk-r .no{background:#fffbeb}.tk-r .no:first-child{border-radius:16px 16px 0 0}.tk-r .no:last-child{border-radius:0 0 16px 16px}.tk-r .no:only-child{border-radius:16px}.tk-r b button{min-width:34px;min-height:34px;margin:-6px -6px -6px 0;border:0;background:none;color:#64748b;font-size:15px;cursor:pointer}.tk-r button.on{background:#1d4ed8}.tk-r .tk-c{gap:6px}.tk-r .tk-c button{padding:0 11px;font-size:13px}" +
       ".tk-o{display:grid;grid-template-columns:1fr auto;gap:8px;margin:10px 0 0}.tk-o input{min-width:0;box-sizing:border-box;min-height:46px;padding:0 13px;border:1.5px solid #cbd5e1;border-radius:13px;font-family:inherit;font-size:16px}.tk-o button{min-height:46px;padding:0 16px;border:1.5px solid #cbd5e1;border-radius:13px;background:#fff;color:#1d4ed8;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer}.tk-hid{position:relative;height:0}.tk-hid input{position:absolute!important;left:12px;bottom:0;width:60%!important;height:1px!important;min-height:0!important;padding:0!important;border:0!important;opacity:0!important;pointer-events:none}";
     document.head.appendChild(c);
   }
   // host = where it is drawn, cb(texts) runs only after a tap, never by itself
   function mount(host, cls, sub, cb, o) {
-    css(); o = o || {}; var st = parse(cls, sub), more = st.some(function (x) { return S.indexOf(row(x.n)) >= MAIN || !row(x.n); }), touched = false; host.classList.add("tk");
+    css(); o = o || {}; var st = parse(cls, sub), by = !!o.byClass, sel = [], more = st.some(function (x) { return S.indexOf(row(x.n)) >= MAIN || !row(x.n); }), touched = false; host.classList.add("tk");
     var find = function (n) { return st.filter(function (x) { return x.n === n; })[0]; };
+    // 26 Dec 2026: class first (teacher form). Same text is saved as before; only the order of tapping is new.
+    var FUN = "FUN", plain = function (n) { return !allow(n).length; };
+    function seed(c) { if (!by) return; var lv = levels(c); sel = ALL.filter(function (k) { return lv.indexOf(k) > -1 || st.some(function (x) { return x.l.indexOf(k) > -1; }); }); if (st.some(function (x) { return plain(x.n); })) sel.push(FUN); }
+    function opts(n) { var x = find(n), a = allow(n), q = by ? a.filter(function (k) { return sel.indexOf(k) > -1 || (x && x.l.indexOf(k) > -1); }) : a; return q.length ? q : a; }
+    function fits(x) { return x[1] ? x[1].split(",").some(function (k) { return sel.indexOf(k) > -1; }) : sel.indexOf(FUN) > -1; }
+    function wrong() { return by && !st.length && !sel.length ? "Tap the classes you teach." : bad(st); }
+    var allc = false;
+    function drawBy(b) {
+      var few = !!o.title && !allc && sel.length > 0; // in the CRM: only the teacher's classes, the others behind one button
+      var list = S.filter(fits), top = list.filter(function (x) { return S.indexOf(x) < MAIN || !x[1]; }), rest = list.filter(function (x) { return top.indexOf(x) < 0; });
+      var odd = st.filter(function (x) { return !list.some(function (y) { return y[0] === x.n; }); }), chip = function (x) { return b("s", x[0], x[0], find(x[0])); };
+      var rows = st.filter(function (x) { return !plain(x.n) && (opts(x.n).length > 1 || !x.l.length); }).map(function (x) { return '<div class="' + (x.l.length ? "" : "no") + '" data-n="' + E(x.n) + '"><b><span>' + E(x.n) + "</span>" + (x.l.length ? "" : "<em>Tap the classes</em>") + '</b><div class="tk-c">' + opts(x.n).map(function (k) { var on = x.l.indexOf(k) > -1; return '<button type="button" data-k="l" data-n="' + E(x.n) + '" data-v="' + k + '" aria-pressed="' + on + '"' + (on ? ' class="on"' : "") + ">" + E(L[ALL.indexOf(k)][1]) + "</button>"; }).join("") + "</div></div>"; }).join("");
+      var none = sel.filter(function (k) { return k === FUN ? !st.some(function (x) { return plain(x.n); }) : !st.some(function (x) { return x.l.indexOf(k) > -1; }); }).map(function (k) { return k === FUN ? "Dance / Music" : L[ALL.indexOf(k)][1]; });
+      host.innerHTML = '<h5>' + (o.ct || 'Classes you teach <u>*</u>') + '</h5><p>' + (o.ch || 'Tap all your classes.') + '</p><div class="tk-c">' + L.concat([[FUN, "Dance / Music / Spoken English"]]).filter(function (x) { return !few || sel.indexOf(x[0]) > -1; }).map(function (x) { return b("c", x[0], x[1], sel.indexOf(x[0]) > -1); }).join("") + (few ? '<button type="button" class="mo" data-k="allc">+ Other classes</button>' : "") + "</div>" +
+        (sel.length || st.length ? '<h5 style="margin-top:16px">' + (o.title || 'Subjects you teach <u>*</u>') + '</h5><p>' + (o.title ? 'Tap the subjects of these classes.' : 'Tap all your subjects.') + '</p><div class="tk-c">' + top.map(chip).join("") + (more ? rest.map(chip).join("") : "") + odd.map(function (x) { return b("s", x.n, x.n, true); }).join("") + (more ? "" : '<button type="button" class="mo" data-k="more">More subjects ▾</button>') + "</div>" + (more ? '<div class="tk-o"><input type="text" maxlength="40" placeholder="Other subject, e.g. French" aria-label="Other subject"><button type="button" data-k="add">Add</button></div>' : "") : "") +
+        (st.length && none.length ? '<p class="tk-n">No subject chosen yet for: ' + E(none.join(", ")) + "</p>" : "") + (rows ? '<p style="margin:14px 0 -6px">' + (o.title ? 'If a subject is not taught in some class, tap that class to remove it.' : 'If you do not teach a subject in some class, tap that class to remove it.') + '</p><div class="tk-r">' + rows + "</div>" : "");
+    }
     function draw() {
       var b = function (a, v, t, on) { return '<button type="button" data-k="' + a + '" data-v="' + E(v) + '" aria-pressed="' + !!on + '"' + (on ? ' class="on"' : "") + ">" + (on ? "✓ " : "") + E(t) + "</button>"; };
+      if (by) { drawBy(b); return; }
       var chips = S.filter(function (x, i) { return i < MAIN || more; }).map(function (x) { return b("s", x[0], x[0], find(x[0])); }).join("") + st.filter(function (x) { return !row(x.n); }).map(function (x) { return b("s", x.n, x.n, true); }).join("");
       var rows = st.filter(function (x) { return allow(x.n).length; }).map(function (x) { return '<div class="' + (x.l.length ? "" : "no") + '" data-n="' + E(x.n) + '"><b>' + "<span>" + E(x.n) + "</span>" + (x.l.length ? "" : "<em>Tap the classes</em>") + '</b><div class="tk-c">' + allow(x.n).map(function (k) { return '<button type="button" data-k="l" data-n="' + E(x.n) + '" data-v="' + k + '" aria-pressed="' + (x.l.indexOf(k) > -1) + '"' + (x.l.indexOf(k) > -1 ? ' class="on"' : "") + ">" + E(L[ALL.indexOf(k)][1]) + "</button>"; }).join("") + "</div></div>"; }).join("");
       host.innerHTML = "<h5>" + (o.title || 'Subjects you teach <u>*</u>') + "</h5><p>" + (o.hint || "Tap all your subjects. Then tap the classes for each one.") + '</p><div class="tk-c">' + chips + (more ? "" : '<button type="button" class="mo" data-k="more">More subjects ▾</button>') + "</div>" + (more ? '<div class="tk-o"><input type="text" maxlength="40" placeholder="Other subject, e.g. French" aria-label="Other subject"><button type="button" data-k="add">Add</button></div>' : "") + (rows ? '<div class="tk-r">' + rows + "</div>" : "");
     }
-    function out() { touched = true; draw(); if (cb) cb(text(st), bad(st)); }
+    function out() { touched = true; draw(); if (cb) cb(text(st), wrong()); }
     host.onclick = function (e) {
       var b = e.target.closest && e.target.closest("[data-k]"); if (!b || !host.contains(b)) return; e.preventDefault(); var k = b.getAttribute("data-k"), v = b.getAttribute("data-v");
       if (k === "more") { more = true; draw(); return; }
+      if (k === "allc") { allc = true; draw(); return; }
+      if (k === "c") {
+        if (sel.indexOf(v) > -1) { sel.splice(sel.indexOf(v), 1); st = st.filter(function (x) { if (v === FUN) return !plain(x.n); var j = x.l.indexOf(v); if (j < 0) return true; x.l.splice(j, 1); return x.l.length > 0; }); }
+        else { sel.push(v); st.forEach(function (x) { if (allow(x.n).indexOf(v) > -1 && x.l.indexOf(v) < 0) x.l.push(v); }); }
+      }
       if (k === "add") { var i = host.querySelector(".tk-o input"), t = String(i.value || "").replace(/[|<>()\/,]/g, " ").replace(/\s+/g, " ").trim().slice(0, 40); if (!t) { i.focus(); return; } var n = name(t); v = n && !/^(french|german|spanish)/i.test(t) ? n : t; if (find(v)) { i.value = ""; return; } }
-      if (k === "s" || k === "add") { var h = find(v); if (h) st.splice(st.indexOf(h), 1); else { var pre = st.filter(function (x) { return x.l.length; }).pop(), a = allow(v); st.push({ n: v, l: pre ? a.filter(function (q) { return pre.l.indexOf(q) > -1; }) : a.length === 1 ? a.slice() : [] }); } }
-      if (k === "l") { var r = find(b.getAttribute("data-n")), j = r.l.indexOf(v); if (j > -1) r.l.splice(j, 1); else r.l.push(v); }
+      if (k === "s" || k === "add") { var h = find(v); if (h) st.splice(st.indexOf(h), 1); else { var pre = st.filter(function (x) { return x.l.length; }).pop(), a = allow(v); st.push({ n: v, l: by ? a.filter(function (q) { return sel.indexOf(q) > -1; }) : pre ? a.filter(function (q) { return pre.l.indexOf(q) > -1; }) : a.length === 1 ? a.slice() : [] }); } }
+      if (k === "l") { var r = find(b.getAttribute("data-n")), j = r.l.indexOf(v); if (j > -1) r.l.splice(j, 1); else { r.l.push(v); if (by && sel.indexOf(v) < 0) sel.push(v); } }
       out();
     };
     host.onkeydown = function (e) { if (e.key === "Enter" && e.target.tagName === "INPUT") { e.preventDefault(); host.querySelector('[data-k="add"]').click(); } };
-    draw();
-    return { get: function () { return text(st); }, bad: function () { return bad(st); }, touched: function () { return touched; }, set: function (c, s) { st = parse(c, s); touched = false; if (st.some(function (x) { return S.indexOf(row(x.n)) >= MAIN || !row(x.n); })) more = true; draw(); } };
+    seed(cls); draw();
+    return { get: function () { return text(st); }, bad: function () { return wrong(); }, touched: function () { return touched; }, set: function (c, s) { st = parse(c, s); seed(c); touched = false; if (st.some(function (x) { return S.indexOf(row(x.n)) >= MAIN || !row(x.n); })) more = true; draw(); } };
   }
   // on a form: the two old boxes stay in the page (hidden) and keep the text, so saving, drafts and checks work as before
   function onForm(cid, sid, o) {
@@ -8477,8 +8493,17 @@ var TK_ = (function () {
     if (cg === "mix") return (eg === "pre" || eg === "c15") ? eg : "c15";
     return cg || eg;
   }
+  // "NEET UG (Physics, Chemistry), Hindi" -> Physics | Chemistry | Hindi ; "Social Science (SST)" stays as it is
+  function subjParts(v) {
+    var out = [];
+    (String(v || "").match(/(?:[^,()]|\([^()]*\)?|\))+/g) || []).forEach(function (p) {
+      p = p.trim(); var m = p.match(/^[^()]*\(([^()]*,[^()]*)\)?$/);
+      (m ? m[1].split(",") : [p]).forEach(function (x) { x = x.trim(); if (x && !out.some(function (o) { return o.toLowerCase() === x.toLowerCase(); })) out.push(x); });
+    });
+    return out;
+  }
   function chipsHtml(list, curVal, act) {
-    var cur = String(curVal || "").toLowerCase();
+    var cur = subjParts(curVal).map(function (x) { return x.toLowerCase(); });
     return list.map(function (s) {
       var val = EXPAND[s] || s;
       var on = val.split(/,\s*/).every(function (p) { return cur.indexOf(p.toLowerCase()) > -1; });
@@ -8490,7 +8515,7 @@ var TK_ = (function () {
   }
   function toggleIn(inp, s) {
     var val = EXPAND[s] || s;
-    var parts = String(inp.value || "").split(/\s*,\s*/).filter(Boolean);
+    var parts = subjParts(inp.value);
     var add = val.split(/,\s*/);
     var same = function (a, b) { return a.toLowerCase() === b.toLowerCase(); };
     var allOn = add.every(function (p) { return parts.some(function (x) { return same(x, p); }); });
@@ -8527,6 +8552,7 @@ var TK_ = (function () {
       if (!cfg.subjChips) return;
       var w = $("subjChips"), inp = $("subj"); if (!w || !inp) return;
       var g = g1(), ex = (($("exact") || {}).value || "").trim();
+      if (/^(neet|jee|crash)$/.test(g) && document.activeElement !== inp && /\([^()]*,|(^|,)\s*(neet( ug)?|(iit-?)?jee)\s*(,|$)/i.test(inp.value)) inp.value = subjParts(inp.value).filter(function (x) { return !/^(neet( ug)?|(iit-?)?jee)$/i.test(x); }).join(", "); // the exam is already in the class box
       var sb = el("stream");
       var showStream = g === "c1112";
       if (!showStream) st.stream = "";
@@ -9205,8 +9231,8 @@ var TK_ = (function () {
 })();
 
 (function () { function go() {
-try { window.alennSmartForm({"form": "inquiryForm", "cls": "inqClass", "exact": "inqSpecificClass", "subj": "inqSubjects", "subjChips": "inqSubjChips", "budget": "inqBudget", "timing": "inqTiming", "notes": "inqNotes", "timeBefore": "inqHeard", "feeChips": true, "feeLine": true, "badges": true, "mode": "inqMode", "school": "inqSchool", "name": "inqName", "area": "inqArea", "trust": "✅ 1st Demo Class is Free · No registration fee for parents · 24–48 Hours Response Time"}); } catch (e) {}
-try { window.TK_t = TK_.onForm("tutClasses", "tutSubjects"); window.TK_p = TK_.onForm("tpClasses", "tpSubjects"); window.alennSmartTutor({"form": "tutorForm", "slots": "tutSlots", "slotChips": true}); } catch (e) {}
+try { window.alennSmartForm({"form": "inquiryForm", "cls": "inqClass", "exact": "inqSpecificClass", "subj": "inqSubjects", "subjChips": "inqSubjChips", "budget": "inqBudget", "timing": "inqTiming", "notes": "inqNotes", "timeBefore": "inqHeard", "feeChips": true, "feeLine": true, "mode": "inqMode", "school": "inqSchool", "name": "inqName", "area": "inqArea", "trust": "No registration fee · Reply in 24–48 hours"}); } catch (e) {}
+try { window.TK_t = TK_.onForm("tutClasses", "tutSubjects", { byClass: true }); window.TK_p = TK_.onForm("tpClasses", "tpSubjects", { byClass: true }); window.alennSmartTutor({"form": "tutorForm", "slots": "tutSlots", "slotChips": true}); } catch (e) {}
 try { window.alennSmartTutor({"form": "tpForm", "slots": "tpSlots", "slotChips": true, "veh": "tpVehicle", "fee": "tpFeesRange"}); } catch (e) {}
 } if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go(); })();
 </script>
@@ -9759,7 +9785,7 @@ body.tpx-on :is(.bottom-bar,.btn-demo-sm,.wd-tel,#toTopBtn,footer .fc-call,.dcta
     return '<div class="tpx-c"><h3>₹400 registration, one year</h3><div class="tpx-a"><b>' + (r ? rs(r.amt) + " to pay" : "Paid") + '</b><span class="' + (vm.state === "Expired" ? "r" : vm.state === "Active" ? "g" : "") + '">' + (paid && vm.date ? (vm.state === "Expired" ? "Ended " : "Valid till ") + d8(vm.date) + (vm.days > 0 ? "<br>" + vm.days + (vm.days === 1 ? " day left" : " days left") : "") : "Starts when you pay") + "</span></div>" + (r ? '<div class="tpx-pay"><button type="button" class="tpx-b w" data-pay="reg">Pay ' + rs(r.amt) + ' by PhonePe</button><button type="button" class="tpx-l" data-pay="reg2">Other ways to pay</button></div>' : "") + "</div>" +
       '<div class="tpx-c" id="tpxComm"><h3>50% of the first month</h3>' + (op.length ? '<div class="tpx-a"><b>' + (sum ? rs(sum) : "Fee not set yet") + '</b><span class="' + (op[0].days < 0 ? "r" : "") + '">' + (op[0].days < 0 ? "Last date was " : "Pay by ") + d8(op[0].due) + "</span></div>" + op.map(function (c) { return '<div class="tpx-du"><b>' + (c.amt ? rs(c.amt) : "50%") + "</b> for " + title(c.l) + ", " + E(c.l.name) + "<br>" + (c.l.monthlyFee ? (c.l.oneMonth ? "30% of " : "Half of ") + rs(c.l.monthlyFee) + ". " : "") + (c.part ? "A part is received, ask the office for the balance. " : "") + (c.days < 0 ? "Last date was " : "Pay by ") + d8(c.due) + "</div>"; }).join("") + '<div class="tpx-pay"><button type="button" class="tpx-b w" data-pay="fee" data-amt="' + (op.some(function (c) { return c.part || !c.amt; }) ? "" : sum) + '">Pay by PhonePe</button><button type="button" class="tpx-l" data-pay="fee2">Other ways to pay</button></div>' : '<p class="tpx-m">Nothing to pay now.</p>') + "</div>" +
       '<div class="tpx-c"><h3>Payments received</h3>' + (got.join("") || '<p class="tpx-m">No payment yet.</p>') + '<a class="tpx-b o w" style="margin-top:10px" target="_blank" rel="noopener" href="' + wa("Hello Alenn Tuition Bureau, I am " + (t.name || "") + " (" + (t.id || "") + "). I am sending my payment screenshot. Please send me the receipt.") + '">💬 Send screenshot, get receipt</a></div>' +
-      '<div class="tpx-c tpx-rule"><details class="tpx-f" style="margin:0;border:0"><summary>Rules for teachers</summary><ul><li><b>50% of the first month:</b> for every confirmed tuition, 50% of the first month\'s fee is payable to Alenn Tuition Bureau within 30 days. If the parent stops the tuition within the first month (30 days), the commission is 30%. If the teacher leaves, or it stops because of the teacher, it stays 50%. पेरेंट की तरफ़ से ट्यूशन पहले महीने (30 दिन) में बंद हो तो कमीशन 30%; टीचर ख़ुद छोड़े या टीचर की वजह से छूटे तो 50% ही रहेगा। If it stays unpaid after the due date, your access to request new tuitions may be paused until it is cleared. Your profile and existing tuitions stay safe.</li><li><b>3 demo rejections:</b> 3 demo rejections or unconfirmed tuitions one after another lead to immediate service termination with no refund. You have ' + Math.min(3, getRejectionCount(t)) + ' of 3 now.</li><li><b>₹400 registration</b> is for one year (365 days). After that it is renewed for ₹400.</li></ul><p class="tpx-m">Questions? Call or WhatsApp +91 99199 91185.</p></details></div>';
+      '<div class="tpx-c tpx-rule"><details class="tpx-f" style="margin:0;border:0"><summary>Rules for teachers</summary><ul><li><b>50% of the first month:</b> for every confirmed tuition, 50% of the first month\'s fee is payable to Alenn Tuition Bureau within 30 days. If the parent stops the tuition within the first month (30 days), the commission is 30%. If the teacher leaves, or it stops because of the teacher, it stays 50%. If it stays unpaid after the due date, your access to request new tuitions may be paused until it is cleared. Your profile and existing tuitions stay safe.</li><li><b>3 demo rejections:</b> 3 demo rejections or unconfirmed tuitions one after another lead to immediate service termination with no refund. You have ' + Math.min(3, getRejectionCount(t)) + ' of 3 now.</li><li><b>₹400 registration</b> is for one year (365 days). After that it is renewed for ₹400.</li></ul><p class="tpx-m">Questions? Call or WhatsApp +91 99199 91185.</p></details></div>';
   }
   /* ---- draw everything ---- */
   function draw() {
@@ -9814,9 +9840,12 @@ body.tpx-on :is(.bottom-bar,.btn-demo-sm,.wd-tel,#toTopBtn,footer .fc-call,.dcta
 #inquiryForm .sf-bud-sug button{font-size:clamp(12px,3.6vw,14px);padding:0 1px;white-space:nowrap;overflow-wrap:normal;word-break:normal}@media(max-width:370px){#inquiryForm .sf-bud-sug{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px}}
 /* policy: each point in English, Hindi under it */
 #inquiryForm #demoPolicyBox{background:#f8fafc!important;border:1.5px solid #cbd5e1!important;box-shadow:none!important}#inquiryForm #demoPolicyBox.cx-on{border-color:#86efac!important}
+#demoPolicyBox .dp-t{font-size:13.5px;line-height:1.45}#demoPolicyBox .dp-t b{display:block;font-size:14.5px;color:#0f172a}#demoPolicyBox .dp-t small{display:block;margin-top:2px;font-size:12.5px;color:#64748b}#demoPolicyBox .dp-t a{display:inline-block;padding:5px 0 1px;color:#1d4ed8;font-weight:700;text-decoration:underline}
 .pf-p{display:block;padding:9px 0;border-top:1px solid #e2e8f0;font-size:14px;line-height:1.45}.pf-p:first-of-type{border-top:0}.pf-p small{display:block;margin-top:2px;font-size:13px;line-height:1.5;color:#475569}
 #inquiryForm #inqSourceBanner{display:block;margin:8px 0 0;text-align:center;font-size:12px;color:#64748b}#inquiryForm #inqSubmitBtn{min-height:54px;border-radius:16px}
 .pf-old{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px;margin:-4px 2px 12px;font-size:13.5px;color:#334155}.pf-old button{min-height:40px;padding:0;border:0;background:none;color:#1d4ed8;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer}
+.pf-reg{margin:0 0 14px;padding:14px 16px 16px;border:2px solid #f59e0b;border-radius:16px;background:#fffbeb;text-align:center}.pf-reg b{display:block;font-size:17px;line-height:1.3;color:#78350f}.pf-reg p{margin:5px 0 11px;font-size:14px;line-height:1.5;color:#451a03}.pf-reg button{width:100%;max-width:360px;min-height:50px;border:0;border-radius:12px;background:#b45309;color:#fff;font-family:inherit;font-size:16px;font-weight:800;cursor:pointer}.pf-reg button:focus-visible{outline:3px solid #fcd34d;outline-offset:2px}
+.pf-new{margin:0 0 12px;text-align:center;font-size:14.5px;font-weight:800;color:#14296b}
 .pf-old small{flex:1 0 100%;order:3;font-size:12.5px;line-height:1.45;color:#64748b}
 /* teacher form */
 #tutorForm .fm-progress{position:sticky;top:var(--hh,59px)!important;z-index:6;margin:-18px -18px 14px!important;padding:9px 16px!important;border:0!important;border-bottom:1px solid #e2e8f0!important;border-radius:14px 14px 0 0!important;background:#fff!important;box-shadow:none!important}#tutorForm .fm-progress small{font-size:12px!important}#tutorForm .input{scroll-margin-top:130px}
@@ -10240,17 +10269,36 @@ if (window.alennAreas_) AQ_.set(alennAreas_);
 function appStandalone_() { return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true; }
 var appPrompt_ = null, appPromptFor_ = "";
 window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); appPrompt_ = e; appPromptFor_ = window.appKind_ || ""; });
+window.addEventListener("appinstalled", function () { var o = document.getElementById("appHowOv"); if (o) o.remove(); try { toast("✅ App installed. Open it from your Home screen."); } catch (e) {} });
+function appLink_() { var k = window.appKind_ === "parent" ? "parent" : "tutor"; return "mytuitiontutor.com/?app=" + k + "&install=1" + (k === "parent" ? "#parent-portal" : "#update-tutor-profile"); }
 function appInstall_() {
+  if (window.appKind_ === "parent" && !appStandalone_()) { location.href = "parent-app.html"; return; } // the Parent app is installed from its own page
   if (appPrompt_ && appPromptFor_ === (window.appKind_ || "")) { appPrompt_.prompt(); appPrompt_ = null; return; }
   var ios = /iphone|ipad|ipod/i.test(navigator.userAgent), old = document.getElementById("appHowOv"); if (old) old.remove();
   var ov = document.createElement("div"); ov.id = "appHowOv";
   ov.style.cssText = "position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:100001;display:flex;align-items:center;justify-content:center;padding:16px;";
   ov.innerHTML = '<div style="background:#fff;color:#0f172a;border-radius:16px;max-width:360px;width:100%;padding:20px;font-size:14.5px;line-height:1.7;"><b style="font-size:17px;">📲 Install App</b><br>' +
+    (!ios && /android/i.test(navigator.userAgent) ? 'WhatsApp या Gmail से खुले पेज में app सीधे install नहीं होता। नीचे दबाइए, Chrome खुलेगा, वहाँ <b>Install App</b> दबाइए।<a id="appGoChrome" href="intent://' + appLink_() + '#Intent;scheme=https;package=com.android.chrome;end" style="display:block;margin:10px 0 12px;padding:12px;border-radius:10px;background:#15803d;color:#fff;font-weight:800;text-align:center;text-decoration:none;">Open in Chrome</a>फिर भी न हो, तो:<br>' : '') +
     (ios ? 'iPhone पर Safari में:<br>1. नीचे <b>Share</b> (⬆️) दबाइए<br>2. <b>Add to Home Screen</b> चुनिए' : 'Chrome में:<br>1. ऊपर <b>⋮</b> (तीन बिंदु) दबाइए<br>2. <b>Install app</b> या <b>Add to Home screen</b> चुनिए<br>3. <b>Install</b> दबाइए') +
     '<button type="button" style="display:block;width:100%;margin-top:12px;padding:11px;border:0;border-radius:10px;background:#14296b;color:#fff;font-weight:800;">OK</button></div>';
   ov.querySelector("button").onclick = function () { ov.remove(); };
   document.body.appendChild(ov);
 }
+/* 26 Dec 2026: a link with install=1 shows the Install button at once */
+(function () {
+  if (!/[?&]install=1/.test(location.search) || appStandalone_()) return;
+  if (window.appKind_ === "parent") { location.replace("parent-app.html"); return; }
+  var parent = false, ov = document.createElement("div"); ov.id = "appHowOv";
+  ov.style.cssText = "position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:100001;display:flex;align-items:center;justify-content:center;padding:16px;";
+  ov.innerHTML = '<div style="background:#fff;color:#0f172a;border-radius:20px;max-width:360px;width:100%;padding:24px 20px;text-align:center;font-size:14.5px;line-height:1.6;"><img src="app-' + (parent ? "parent" : "tutor") + '-192.png" width="76" height="76" alt="" style="border-radius:18px"><b style="display:block;margin:10px 0 2px;font-size:19px;">Alenn ' + (parent ? "Parent" : "Tutor") + ' app</b>' + (parent ? "Demo, teacher and fees in one place." : "Your tuitions, profile and payments in one place.") +
+    '<button type="button" id="appAskYes" style="display:block;width:100%;margin-top:16px;padding:14px;border:0;border-radius:12px;background:#15803d;color:#fff;font-family:inherit;font-weight:800;font-size:16px;">Install App</button><button type="button" id="appAskNo" style="display:block;width:100%;margin-top:6px;padding:10px;border:0;background:none;color:#475569;font-family:inherit;font-weight:700;font-size:14px;">Not now</button></div>';
+  document.body.appendChild(ov);
+  document.getElementById("appAskNo").onclick = function () { ov.remove(); };
+  document.getElementById("appAskYes").onclick = function () {
+    var b = this, n = 0; b.disabled = true; b.textContent = "Getting ready…"; // Chrome lets a new visitor install only after a tap and about half a minute on the page
+    (function look() { if ((appPrompt_ && appPromptFor_ === (window.appKind_ || "")) || ++n > 140) { if (n > 140) { ov.remove(); appInstall_(); } else { b.disabled = false; b.textContent = "Install App"; b.onclick = function () { ov.remove(); appInstall_(); }; if (n < 12) b.click(); } } else { if (n > 12) b.textContent = "Getting ready… " + Math.ceil((141 - n) / 4); setTimeout(look, 250); } })();
+  };
+})();
 
 /* 25 Dec 2026: ₹400 fee link. ?feeby=code is remembered on this phone for 7 days; without it the tutor may pick a name (optional). */
 function feeByRead_() { try { var o = JSON.parse(localStorage.getItem("alennFeeBy") || "null"); return o && Date.now() - o.at < 7 * 864e5 ? o : null; } catch (e) { return window.__feeBy || null; } }
@@ -10321,10 +10369,13 @@ function feeByPaint_() {
 .tt-row input[type=checkbox]{width:26px!important;height:26px!important;margin:0!important;flex:none;accent-color:#15803d}
 .tt-row .tt-t{display:block;font-size:14.5px;line-height:1.45;font-weight:800;color:#0f172a;text-align:left}
 .tt-row .tt-t small{display:block;font-size:12px;font-weight:500;color:#64748b}
+.tt-3{margin:0 0 10px;padding:4px 14px;list-style:none;border:1px solid #cbd5e1;border-radius:14px;background:#f8fafc;text-align:left}
+.tt-3 li{padding:9px 0;border-top:1px solid #e2e8f0;font-size:14px;line-height:1.4;color:#0f172a}.tt-3 li:first-child{border-top:0}
+.tt-3 small,.tt-wa small{display:block;margin-top:2px;font-size:12.5px;line-height:1.45;font-weight:400;color:#64748b}
 .tt-more{display:inline-block;background:none;border:0;padding:6px 2px;margin:0 0 8px;color:#1d4ed8;font-weight:800;font-size:13px;text-decoration:underline;cursor:pointer}
 .tt-full{border:1.5px solid #cbd5e1;border-radius:12px;background:#fff;color:#0f172a;padding:10px 12px;margin:0 0 10px;font-size:12.8px;line-height:1.6;text-align:left;max-height:320px;overflow:auto}
 .tt-full ul{margin:0;padding:0;list-style:none}
-.tt-wa{padding:9px 12px!important;font-size:12px!important;line-height:1.45!important}
+.tt-wa{padding:9px 12px!important;font-size:13px!important;line-height:1.45!important}
 </style>
 <script id="tt-js">
 /* 25 Dec 2026, Director: a small tick box for teachers; the full terms open with one tap. The tick stays required. */
@@ -10343,12 +10394,18 @@ function feeByPaint_() {
         break;
       }
     }
-    span.innerHTML = '<span class="tt-t">मैं Tutor Terms मानता/मानती हूँ<small>I agree to the Tutor Terms</small></span>';
-    var more = document.createElement("button"); more.type = "button"; more.className = "tt-more"; more.textContent = "पूरी शर्तें पढ़ें ▾"; more.setAttribute("aria-expanded", "false");
-    more.onclick = function () { full.hidden = !full.hidden; more.textContent = full.hidden ? "पूरी शर्तें पढ़ें ▾" : "शर्तें बंद करें ▴"; more.setAttribute("aria-expanded", String(!full.hidden)); };
+    // 26 Dec 2026: the three fee rules in short, just above the one tick
+    var f3 = document.createElement("ul"); f3.className = "tt-3";
+    f3.innerHTML = "<li><b>₹400 registration</b>, valid for 1 year. Non-refundable.<small>₹400 रजिस्ट्रेशन, 1 साल के लिए। वापस नहीं होता।</small></li>" +
+      "<li><b>50% of the first month's fee</b>, only once per tuition.<small>हर ट्यूशन में सिर्फ़ एक बार, पहले महीने की फीस का 50%।</small></li>" +
+      "<li><b>30%</b> if the parent stops within 30 days.<small>पेरेंट 30 दिन के अंदर बंद करें, तो 30%।</small></li>";
+    box.parentNode.insertBefore(f3, box);
+    span.innerHTML = '<span class="tt-t">I agree to the Tutor Terms</span>';
+    var more = document.createElement("button"); more.type = "button"; more.className = "tt-more"; more.textContent = "Read full terms ▾"; more.setAttribute("aria-expanded", "false");
+    more.onclick = function () { full.hidden = !full.hidden; more.textContent = full.hidden ? "Read full terms ▾" : "Close terms ▴"; more.setAttribute("aria-expanded", String(!full.hidden)); };
     var after = box.nextElementSibling && box.nextElementSibling.classList.contains("cx-status") ? box.nextElementSibling : box;
     after.parentNode.insertBefore(more, after.nextSibling); more.parentNode.insertBefore(full, more.nextSibling);
-    var wa = document.getElementById(id === "tAgree" ? "tWaConsent" : "tutWaConsent"), w = wa && wa.closest("label"); if (w) w.classList.add("tt-wa");
+    var wa = document.getElementById(id === "tAgree" ? "tWaConsent" : "tutWaConsent"), w = wa && wa.closest("label"); if (w) { w.classList.add("tt-wa"); var ws = w.querySelector("span"); if (ws) ws.innerHTML = "Send me new tuitions on WhatsApp (optional). Reply STOP anytime.<small>नई ट्यूशन की जानकारी WhatsApp पर पाएँ। बंद करने के लिए STOP लिखें।</small>"; }
   }
   function go() { ["tutAgreePolicy", "tutAgree", "tAgree"].forEach(setup); }
   if (document.readyState === "complete") setTimeout(go, 100); else window.addEventListener("load", function () { setTimeout(go, 100); });
@@ -10366,13 +10423,13 @@ function feeByPaint_() {
     if (card) { if (card.getAttribute("data-id") === String(t.id) && card.parentNode === home) return; card.remove(); }
     card = document.createElement("div"); card.id = "tpNewTerms"; card.setAttribute("data-id", t.id);
     card.style.cssText = "border:2px solid #fdba74;background:#fff7ed;border-radius:14px;padding:12px 14px;margin:0 0 12px;font-size:13.5px;line-height:1.6;color:#0f172a;text-align:left;";
-    card.innerHTML = '<b style="font-size:14.5px">📌 शर्तों में बदलाव</b><br>• पहले महीने की फ़ीस पर कमीशन हर हाल में देना होगा।<br>• ट्यूशन टीचर की वजह से छूटे, या टीचर ख़ुद छोड़े: <b>50%</b><br>• पेरेंट 30 दिन के अंदर ख़ुद बंद करें या मना करें: <b>30%</b><br><a href="#policy-terms" data-nt="read" style="font-weight:800;color:#1d4ed8">पूरी शर्तें पढ़ें</a><button type="button" data-nt="yes" style="display:block;width:100%;margin-top:8px;padding:12px;border:0;border-radius:10px;background:#15803d;color:#fff;font-weight:800;font-size:14.5px;">✅ मैं मानता/मानती हूँ</button>';
+    card.innerHTML = '<b style="font-size:14.5px">📌 Change in terms</b><br>• Commission on the first month\'s fee is payable in every case.<br>• Tuition stops because of the teacher, or the teacher leaves: <b>50%</b><br>• Parent stops or refuses within 30 days: <b>30%</b><br><a href="#policy-terms" data-nt="read" style="font-weight:800;color:#1d4ed8">Read full terms</a><button type="button" data-nt="yes" style="display:block;width:100%;margin-top:8px;padding:12px;border:0;border-radius:10px;background:#15803d;color:#fff;font-weight:800;font-size:14.5px;">✅ I agree</button>';
     card.querySelector('[data-nt="read"]').onclick = function (e) { e.preventDefault(); if (typeof openPolicy === "function") openPolicy("terms"); else location.hash = "#policy-terms"; };
     card.querySelector('[data-nt="yes"]').onclick = async function () {
       var b = this; b.disabled = true; b.textContent = "⏳ Saving…";
       var r = null; try { r = await postToBackend({ action: "acceptNewTerms", data: {} }); } catch (e) {}
-      if (r && r.status === "ok" && r.policyAccepted) { t.policyAccepted = r.policyAccepted; card.remove(); toast("✅ धन्यवाद, आपकी सहमति दर्ज हो गई।"); return; }
-      b.disabled = false; b.textContent = "✅ मैं मानता/मानती हूँ"; toast("⚠ Save नहीं हुआ। इंटरनेट देखकर दोबारा दबाएँ।");
+      if (r && r.status === "ok" && r.policyAccepted) { t.policyAccepted = r.policyAccepted; card.remove(); toast("✅ Thank you. Your agreement is saved."); return; }
+      b.disabled = false; b.textContent = "✅ I agree"; toast("⚠ Not saved. Check the internet and try again.");
     };
     home.insertBefore(card, home.firstChild);
   }
@@ -10391,10 +10448,226 @@ function feeByPaint_() {
     if (el) { if (el.parentNode === home) return; el.remove(); }
     el = document.createElement("div"); el.id = "tpDocRecv";
     el.style.cssText = "border:1px solid #86efac;background:#f0fdf4;color:#14532d;border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:13.5px;font-weight:700;line-height:1.5;text-align:left;";
-    el.textContent = "✅ आपके documents मिल गए हैं। जाँच चल रही है, दोबारा न भेजें।";
+    el.textContent = "✅ We have received your documents and are checking them. Please do not send them again.";
     home.insertBefore(el, home.firstChild);
   }
   setInterval(paint, 1200);
+})();
+</script>
+<script id="app-back-js">
+/* 26 Dec 2026, Director: in the installed Tutor / Parent app the phone's Back button goes one step at a time:
+   open box or menu -> edit form -> Home tab -> the app's first page -> "Press Back again" -> out. The website in a browser is not changed. */
+(function () {
+  if (!appStandalone_()) return;
+  var kind = ""; try { var q = /[?&]app=(tutor|parent)/.exec(location.search); if (q) sessionStorage.setItem("alennAppKind", q[1]); kind = sessionStorage.getItem("alennAppKind") || ""; } catch (e) {} if (!kind) return;
+  var MAIN = kind === "tutor" ? "tutor-portal" : "parent-portal", $ = function (i) { return document.getElementById(i); }, vis = function (e) { return !!e && e.offsetHeight > 0 && getComputedStyle(e).visibility !== "hidden"; };
+  function box() { // the box lying over the page, if any
+    var a = [].filter.call(document.body.children, function (e) { if (e.id === "ppReturnPage") return false; var c = getComputedStyle(e); return c.position === "fixed" && c.display !== "none" && Number(c.zIndex) >= 9000 && e.offsetHeight >= innerHeight * .9 && e.offsetWidth >= innerWidth * .9; });
+    return a[a.length - 1] || null;
+  }
+  function step() {
+    var b = box();
+    if (b) {
+      var x = b.querySelector('[data-a="no"]') || [].filter.call(b.querySelectorAll("button,a"), function (e) { return vis(e) && /^\W*(close|cancel|not now|back|ok|done)\b/i.test(e.textContent.trim()) || /^(✕|×)$/.test(e.textContent.trim()); })[0];
+      if (x) x.click(); return true; // a box without a Close button (payment being checked) stays
+    }
+    var m = document.querySelector(".modal-bg.open,.drawer-overlay.open"); if (m) { m.classList.remove("open"); return true; }
+    var h = ["help", "menu"].filter(function (k) { return vis($(k === "help" ? "tpxHelp" : "tpxMenu")); })[0]; if (h) { document.querySelector('#tpxHead [data-x="' + h + '"]').click(); return true; }
+    if (vis($("tpForm"))) { var c = document.querySelector("#tpSaveBtn + .tpx-b"); if (c) { c.click(); return true; } }
+    var v = (document.querySelector(".view.active") || {}).id;
+    if (v === "view-" + MAIN) {
+      var t = document.querySelector('#tpxTabs [data-t="home"]'); if (document.body.classList.contains("tpx-on") && t && t.getAttribute("aria-selected") !== "true") { t.click(); return true; }
+      if (vis($("tpOtpBox"))) { hideTutorOtpBox(); return true; } if (vis($("ppOtpBox"))) { hideParentOtpBox(); return true; }
+      return false;
+    }
+    navigateTo(MAIN); return true;
+  }
+  // Chrome counts a history entry only if it is made on a tap, so the guard is set on a tap. All other steps of the app stay in this one entry.
+  var push0 = history.pushState, rep0 = history.replaceState, armed = false, skip = false, back = "", timer = 0;
+  history.pushState = function (s, t, u) { return rep0.call(history, Object.assign({}, s || {}, history.state && history.state.appTop ? { appTop: 1 } : history.state && history.state.appRoot ? { appRoot: 1 } : {}), t, u); };
+  history.replaceState = function (s, t, u) { return rep0.call(history, Object.assign({}, s || {}, history.state && history.state.appTop ? { appTop: 1 } : history.state && history.state.appRoot ? { appRoot: 1 } : {}), t, u); };
+  function arm() {
+    if (armed) return; armed = true; var s = history.state || {}; if (s.appTop) return;
+    try { rep0.call(history, { appRoot: 1 }, "", location.href); push0.call(history, { appTop: 1 }, "", location.href); } catch (e) { armed = false; }
+  }
+  window.__appBack = 1;
+  document.addEventListener("click", arm, true);
+  function bye(on) { var o = document.querySelector(".app-bye"); if (o) o.remove(); if (!on) return; o = document.createElement("div"); o.className = "app-bye"; o.setAttribute("role", "status"); o.textContent = "Press Back again to close the app"; document.body.appendChild(o); }
+  function forward() { back = location.href; skip = true; history.forward(); }
+  window.addEventListener("popstate", function (e) {
+    e.stopImmediatePropagation(); window.__appQuiet = Date.now(); if (skip) { skip = false; if (location.href !== back) rep0.call(history, history.state, "", back); return; }
+    var root = !!(e.state && e.state.appRoot), did = step();
+    if (did) { bye(false); if (root) forward(); return; }
+    if (!root) return;
+    bye(true); clearTimeout(timer); timer = setTimeout(function () { bye(false); if (history.state && history.state.appRoot) forward(); }, 2200); // the next Back within this time closes the app
+  }, true);
+})();
+</script>
+<style id="ta-css">
+.ta-wait{padding:26px 10px;text-align:center;color:#334155;font-size:15px;line-height:1.5}.ta-wait b{display:block;margin-bottom:4px;font-size:17px;color:#0f172a}.ta-wait button{display:block;width:100%;min-height:46px;margin-top:12px;border-radius:12px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}.ta-wait .y{border:0;background:#1d4ed8;color:#fff}.ta-wait .n{border:1px solid #cbd5e1;background:#fff;color:#1e293b}
+.ta-on>:not(.ta-wait){display:none!important}
+body.in-app.tpx-on .ff-line,body.in-app .topbar .btn-menu,body.in-app #tpxMenu [data-m="site"],body.in-app #view-tutor-portal>.btn-outline:first-child,body.in-app #view-parent-portal>.btn-outline:first-child,body.in-app .bottom-bar{display:none!important}body.in-app #tpLookupBox button[onclick*="navigateTo('tutor')"]{min-height:36px;padding:4px 2px;border:0;background:none;box-shadow:none;color:#1d4ed8;font-size:12.5px;font-weight:600;text-decoration:underline}
+/* the installed apps only: a cleaner look */
+body.in-app .topbar{padding:10px 16px;border:0;background:linear-gradient(135deg,#1d4ed8,#14296b);box-shadow:0 6px 18px -10px rgba(20,41,107,.7)}
+body.in-app .topbar h1{color:#fff}body.in-app .topbar .brand-txt p{color:#dbeafe;font-size:12px;letter-spacing:.2px;text-transform:none}body.in-app .topbar .brand-logo{background:#fff;color:#1d4ed8;box-shadow:none}
+body.in-app #tpLookupBox,body.in-app #ppLookupBox{margin-top:14px!important;padding:22px 18px;border:0;border-radius:22px;box-shadow:0 18px 40px -26px rgba(20,41,107,.55)}
+body.in-app #tpLookupBox>.badge,body.in-app #ppLookupBox>.badge{display:none}body.in-app #tpLookupBox>h2,body.in-app #ppLookupBox>h2{margin:0 0 4px!important;font-size:24px}body.in-app #tpLookupBox>h2+p,body.in-app #ppLookupBox>h2+p{font-size:14px!important;line-height:1.5;margin-bottom:18px!important}
+body.in-app #tpxHead{margin:2px 0 12px;padding:16px 14px;border-radius:20px;background:linear-gradient(135deg,#1d4ed8,#14296b);box-shadow:0 16px 30px -20px rgba(20,41,107,.8)}
+body.in-app #tpxHead b{color:#fff}body.in-app #tpxHead small{margin-top:3px;color:#dbeafe}body.in-app #tpxHead small i{color:#bbf7d0}body.in-app #tpxHead>button{border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff}
+body.in-app .tpx-c,body.in-app .tpx-g>div,body.in-app .tpx-sg{border-color:#e6ecf5;box-shadow:0 8px 20px -16px rgba(20,41,107,.45)}body.in-app .tpx-rule{padding:4px 14px}
+body.in-app #tpxHelp{min-width:270px;gap:8px;padding:12px}body.in-app #tpxHelp a{justify-content:center;min-height:50px;border-radius:14px;color:#fff;font-size:15px;font-weight:800}body.in-app #tpxHelp a:first-child{background:#1d4ed8}body.in-app #tpxHelp a:nth-child(2){background:#15803d}body.in-app #tpxHelp::after{content:"Daily 7:00 AM – 9:30 PM";text-align:center;font-size:12.5px;font-weight:600;color:#475569}
+.app-bye{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:2147483000;width:max-content;max-width:88vw;padding:12px 18px;border-radius:14px;background:#0f172a;color:#fff;font-size:13.5px;font-weight:700;text-align:center}
+body.in-app #ppDashboardBox .btn-red{border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.14);box-shadow:none}
+</style>
+<script id="ta-js">
+/* 26 Dec 2026, Director: the installed Tutor app stays logged in.
+   First login as always (phone + email / Tutor ID + the emailed code). After that this phone keeps a random key and the profile opens by itself.
+   90 days from the last opening. Only in the installed app: on the website in a browser the code is asked every time, as before.
+   Ends with Log out here, "Log out from all phones" in the CRM, or when the office makes the profile inactive. */
+(function () {
+  if (!appStandalone_()) return;
+  var KEY = "alennTutorApp", at = 0, going = null, $ = function (i) { return document.getElementById(i); };
+  var get = function () { try { return localStorage.getItem(KEY) || ""; } catch (e) { return ""; } }, put = function (k) { try { if (k) localStorage.setItem(KEY, k); else localStorage.removeItem(KEY); } catch (e) {} };
+  function say(t) { var m = $("tpLookupMsg"); if (m) { m.style.display = "block"; m.textContent = "⚠ " + t; } }
+  function wait(html) {
+    var b = $("tpLookupBox"); if (!b) return null; var w = b.querySelector(":scope > .ta-wait");
+    if (!html) { b.classList.remove("ta-on"); if (w) w.remove(); return null; }
+    if (!w) { w = document.createElement("div"); w.className = "ta-wait"; w.setAttribute("role", "status"); b.prepend(w); }
+    w.innerHTML = html; b.classList.add("ta-on"); return w;
+  }
+  // a fresh server session from the key kept on this phone: "ok", "ended" (log in again) or "net" (no internet / busy)
+  function renew() {
+    if (going) return going;
+    going = post0({ action: "tutorAppLogin", data: { key: get() } }).then(function (r) {
+      if (r && r.status === "ok" && r.portalToken) { portalAuthToken = tpSessionToken = r.portalToken; at = Date.now(); return "ok"; }
+      if (r && r.status === "ended") { put(""); endMsg = r.message || "Please log in again."; return "ended"; }
+      return "net";
+    }).then(function (x) { going = null; return x; }, function () { going = null; return "net"; });
+    return going;
+  }
+  var endMsg = "", busy = false;
+  async function auto() {
+    if (busy || activeSelfTutor || !get()) return; busy = true;
+    wait("<b>Opening your profile…</b>Please wait a moment");
+    var x = await renew(), d = null;
+    if (x === "ok" && !activeSelfTutor) { d = await fetchTutorPortalDirect("", ""); if (!d || d.status !== "ok" || !d.tutor) { if (d && d.blocked) { put(""); endMsg = d.message; x = "ended"; } else x = "net"; } }
+    busy = false;
+    if (activeSelfTutor) { wait(""); return; }
+    if (x === "ok") {
+      activeSelfTutor = Object.assign({}, d.tutor); portalLeadsPool = (d.assignedLeads || []).map(function (l) { return Object.assign({}, l, { assignmentHistory: parseAssignmentHistory(l.assignmentHistory) }); });
+      activeSelfPastTuitions = Array.isArray(d.pastTuitions) ? d.pastTuitions : []; activeSelfTuitionStats = d.tuitionStats || null; selfTuitionFilter = "all";
+      wait(""); $("tpSavedBanner").style.display = "none"; renderSelfTutorPortal(); return;
+    }
+    if (x === "ended") { wait(""); portalAuthToken = tpSessionToken = ""; say(endMsg); return; }
+    var w = wait('<b>Could not open your profile</b>The internet is slow or off. You are still logged in.<button type="button" class="y">Try again</button><button type="button" class="n">Log in with code</button>'); if (!w) return;
+    w.querySelector(".y").onclick = auto; w.querySelector(".n").onclick = function () { wait(""); };
+  }
+  function forget(msg) { put(""); tpLogout(); say(msg); }
+  // the server session lasts 2 hours: while the app stays open, a new one is taken silently
+  async function fresh() { if (get() && activeSelfTutor && Date.now() - at > 100 * 60000) { var x = await renew(); if (x === "ended") { forget(endMsg); return false; } } return true; }
+  var post0 = postOnce_;
+  postOnce_ = async function (p) {
+    if (/^tutorApp/.test(String(p && p.action))) return post0(p);
+    if (!(await fresh())) return { status: "auth_required", message: endMsg };
+    var r = await post0(p);
+    if (r && r.status === "auth_required" && get() && activeSelfTutor) { var x = await renew(); if (x === "ok") return post0(Object.assign({}, p, { portalToken: portalAuthToken })); if (x === "ended") forget(endMsg); }
+    return r;
+  };
+  var api0 = nfApiGet; nfApiGet = async function (q) { var old = portalAuthToken; await fresh(); return api0(old && portalAuthToken && old !== portalAuthToken ? String(q).split(encodeURIComponent(old)).join(encodeURIComponent(portalAuthToken)) : q); };
+  var ref0 = refreshSelfTutorTuitions; refreshSelfTutorTuitions = async function () { if (!(await fresh())) return; return ref0.apply(this, arguments); };
+  // after a login with the code: keep this phone logged in
+  var r0 = renderSelfTutorPortal;
+  renderSelfTutorPortal = function () {
+    var x = r0.apply(this, arguments);
+    if (activeSelfTutor && portalAuthToken && !get() && !asking) { asking = true; at = Date.now(); post0({ action: "rememberTutorApp", data: {} }).then(function (r) { asking = false; if (r && r.status === "ok" && /^[a-f0-9]{64}$/i.test(r.key || "") && activeSelfTutor) put(r.key); }, function () { asking = false; }); }
+    var o = document.querySelector('#tpxMenu [data-m="out"]'); if (o) o.textContent = "🚪 Log out";
+    return x;
+  };
+  var asking = false, out0 = tpLogout;
+  tpLogout = function () { var k = get(); put(""); at = 0; if (k) post0({ action: "tutorAppLogout", data: { key: k } }); return out0.apply(this, arguments); };
+  var i0 = initTutorPortalView; initTutorPortalView = function () { var x = i0.apply(this, arguments); auto(); return x; };
+  var v = $("view-tutor-portal"); if (v && v.classList.contains("active")) auto();
+})();
+</script>
+<script id="pa-js">
+/* 26 Dec 2026, Director: the installed Parent app stays logged in, like the Tutor app.
+   First login as always. After that this phone keeps a random key and the dashboard opens by itself; 90 days from the last opening.
+   Changing anything still asks for the emailed code, exactly as before. On the website in a browser nothing is kept. */
+(function () {
+  if (!appStandalone_()) return;
+  var KEY = "alennParentApp", at = 0, going = null, busy = false, asking = false, endMsg = "", $ = function (i) { return document.getElementById(i); };
+  var get = function () { try { return localStorage.getItem(KEY) || ""; } catch (e) { return ""; } }, put = function (k) { try { if (k) localStorage.setItem(KEY, k); else localStorage.removeItem(KEY); } catch (e) {} };
+  function say(t) { var m = $("ppLookupMsg"); if (m) { m.style.display = "block"; m.textContent = "⚠ " + t; } }
+  function wait(html) {
+    var b = $("ppLookupBox"); if (!b) return null; var w = b.querySelector(":scope > .ta-wait");
+    if (!html) { b.classList.remove("ta-on"); if (w) w.remove(); return null; }
+    if (!w) { w = document.createElement("div"); w.className = "ta-wait"; w.setAttribute("role", "status"); b.prepend(w); }
+    w.innerHTML = html; b.classList.add("ta-on"); return w;
+  }
+  var post0 = postOnce_;
+  function renew() { // "ok", "ended" (log in again) or "net" (no internet / busy)
+    if (going) return going;
+    going = post0({ action: "parentAppLogin", data: { key: get() } }).then(function (r) {
+      if (r && r.status === "ok" && r.portalToken) { portalAuthToken = r.portalToken; at = Date.now(); return "ok"; }
+      if (r && r.status === "ended") { put(""); endMsg = r.message || "Please log in again."; return "ended"; }
+      return "net";
+    }).then(function (x) { going = null; return x; }, function () { going = null; return "net"; });
+    return going;
+  }
+  async function auto() {
+    if (busy || activeParentSession || !get()) return; busy = true;
+    wait("<b>Opening your dashboard…</b>Please wait a moment");
+    var x = await renew(), d = null;
+    if (x === "ok" && !activeParentSession) { d = await fetchParentPortalDirect({}); if (!d.ok) x = "net"; }
+    busy = false;
+    if (activeParentSession) { wait(""); return; }
+    if (x === "ok") {
+      portalLeadsPool = d.leads;
+      activeParentSession = { phone: cleanWaPhone(d.leads[0].phone), leadId: d.primaryLeadId, verifyKey: "", name: d.leads[0].name || "Parent", focusPay: false };
+      wait(""); renderParentPortalDashboard(); return;
+    }
+    if (x === "ended") { wait(""); portalAuthToken = ""; say(endMsg); return; }
+    var w = wait('<b>Could not open your dashboard</b>The internet is slow or off. You are still logged in.<button type="button" class="y">Try again</button><button type="button" class="n">Log in again</button>'); if (!w) return;
+    w.querySelector(".y").onclick = auto; w.querySelector(".n").onclick = function () { wait(""); };
+  }
+  function forget() { put(""); ppLogout(); say(endMsg); }
+  async function fresh() { if (get() && activeParentSession && Date.now() - at > 100 * 60000) { var x = await renew(); if (x === "ended") { forget(); return false; } } return true; }
+  postOnce_ = async function (p) {
+    if (/^(tutorApp|parentApp)/.test(String(p && p.action))) return post0(p);
+    if (!(await fresh())) return { status: "auth_required", message: endMsg };
+    var r = await post0(p);
+    if (r && r.status === "auth_required" && get() && activeParentSession) { var x = await renew(); if (x === "ok") return post0(Object.assign({}, p, { portalToken: portalAuthToken })); if (x === "ended") forget(); }
+    return r;
+  };
+  var api0 = nfApiGet; nfApiGet = async function (q) { var old = portalAuthToken; await fresh(); return api0(old && portalAuthToken && old !== portalAuthToken ? String(q).split(encodeURIComponent(old)).join(encodeURIComponent(portalAuthToken)) : q); };
+  var ref0 = refreshParentPortal; refreshParentPortal = async function () { if (!(await fresh())) return; return ref0.apply(this, arguments); };
+  var r0 = renderParentPortalDashboard;
+  renderParentPortalDashboard = function () { // after a login: keep this phone logged in (never for a view-only login)
+    var x = r0.apply(this, arguments);
+    if (activeParentSession && portalAuthToken && !activeParentReadOnly && !get() && !asking) { asking = true; at = Date.now(); post0({ action: "rememberParentApp", data: {} }).then(function (r) { asking = false; if (r && r.status === "ok" && /^[a-f0-9]{64}$/i.test(r.key || "") && activeParentSession) put(r.key); }, function () { asking = false; }); }
+    return x;
+  };
+  var out0 = ppLogout; ppLogout = function () { var k = get(); put(""); at = 0; if (k) post0({ action: "parentAppLogout", data: { key: k } }); return out0.apply(this, arguments); };
+  var i0 = initParentPortalView; initParentPortalView = function () { var x = i0.apply(this, arguments); auto(); return x; };
+  var v = $("view-parent-portal"), l = parseParentPortalDeepLink(); if (v && v.classList.contains("active") && !(l && l.leadId)) auto();
+})();
+</script>
+<script id="ff-js">
+/* 26 Dec 2026, Director: on the parent form and the teacher form the long footer is hidden; one thin line shows in its place. Every other page keeps the full footer. */
+(function () {
+  var v = ["view-inquiry", "view-tutor"].map(function (i) { return document.getElementById(i); }).filter(Boolean), f = document.querySelector(".ff-line + footer"); if (f) f.classList.add("ff-hide");
+  // the installed Tutor / Parent app: never the long footer; short login page
+  var app = ""; try { if (appStandalone_()) { var q = /[?&]app=(tutor|parent)/.exec(location.search); if (q) sessionStorage.setItem("alennAppKind", q[1]); app = sessionStorage.getItem("alennAppKind") || ""; } } catch (e) {}
+  if (app) {
+    document.body.classList.add("in-app");
+    // the website's menu is not needed in the app; the name on top opens the app's own first page
+    var br = document.querySelector(".topbar .brand"); if (br) { br.setAttribute("aria-label", "Home"); br.onclick = function () { navigateTo(app === "tutor" ? "tutor-portal" : "parent-portal"); }; }
+    var bt = document.querySelector(".topbar .brand-txt p"); if (bt) bt.textContent = app === "tutor" ? "Teacher App" : "Parent App";
+    [["tpLookupBox", "Teacher Login", "Login with your registered mobile number and email or Tutor ID."], ["ppLookupBox", "Parent Login", "Login with your registered mobile number and Lead ID."]].forEach(function (x) { var h = document.querySelector("#" + x[0] + " > h2"), t = document.querySelector("#" + x[0] + " > h2 + p"); if (h) h.textContent = x[1]; if (t) t.textContent = x[2]; });
+    var ex = document.querySelector('#ppDashboardBox button[onclick="ppLogout()"]'); if (ex) ex.textContent = "Log out";
+  }
+  function set() { document.body.classList.toggle("on-form", !!app || v.some(function (x) { return x.classList.contains("active"); })); }
+  v.forEach(function (x) { new MutationObserver(set).observe(x, { attributes: true, attributeFilter: ["class"] }); }); set();
 })();
 </script>
 </body>

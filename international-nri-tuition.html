@@ -2228,33 +2228,56 @@ var TK_ = (function () {
   function bad(st) { if (!st.length) return "Tap the subjects you teach."; var e = st.filter(function (x) { return allow(x.n).length && !x.l.length; })[0]; return e ? "Tap the classes for " + e.n + "." : ""; }
   function css() {
     if (document.getElementById("tk-css")) return; var c = document.createElement("style"); c.id = "tk-css";
-    c.textContent = ".tk h5{margin:0 0 3px;font-size:14px;font-weight:700;color:#0f172a}.tk h5 u{color:#dc2626;text-decoration:none}.tk p{margin:0 0 9px;font-size:13px;line-height:1.45;color:#475569}.tk-c{display:flex;flex-wrap:wrap;gap:7px}.tk-c button{min-height:42px;padding:0 13px;border:1.5px solid #cbd5e1;border-radius:999px;background:#fff;color:#1e293b;font-family:inherit;font-size:13.5px;font-weight:700;line-height:1.2;cursor:pointer}.tk-c button.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff}.tk-c .mo{border-style:dashed;color:#1d4ed8}.tk-c button:focus-visible{outline:3px solid #93c5fd;outline-offset:1px}" +
+    c.textContent = ".tk h5{margin:0 0 3px;font-size:14px;font-weight:700;color:#0f172a}.tk h5 u{color:#dc2626;text-decoration:none}.tk p{margin:0 0 9px;font-size:13px;line-height:1.45;color:#475569}.tk-c{display:flex;flex-wrap:wrap;gap:7px}.tk-c button{min-height:42px;padding:0 13px;border:1.5px solid #cbd5e1;border-radius:999px;background:#fff;color:#1e293b;font-family:inherit;font-size:13.5px;font-weight:700;line-height:1.2;cursor:pointer}.tk-c button.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff}.tk-c .mo{border-style:dashed;color:#1d4ed8}.tk .tk-n{margin:9px 0 0;color:#92400e;font-weight:600}.tk-c button:focus-visible{outline:3px solid #93c5fd;outline-offset:1px}" +
       ".tk-r{margin:14px 0 0;border:1px solid #dbe3ef;border-radius:16px;background:#f8fafc}.tk-r>div{padding:11px 12px;border-top:1px solid #dbe3ef}.tk-r>div:first-child{border-top:0}.tk-r b{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 7px;font-size:14.5px;color:#14296b}.tk-r b em{font-style:normal;font-size:12.5px;font-weight:600;color:#92400e}.tk-r .no{background:#fffbeb}.tk-r .no:first-child{border-radius:16px 16px 0 0}.tk-r .no:last-child{border-radius:0 0 16px 16px}.tk-r .no:only-child{border-radius:16px}.tk-r b button{min-width:34px;min-height:34px;margin:-6px -6px -6px 0;border:0;background:none;color:#64748b;font-size:15px;cursor:pointer}.tk-r button.on{background:#1d4ed8}.tk-r .tk-c{gap:6px}.tk-r .tk-c button{padding:0 11px;font-size:13px}" +
       ".tk-o{display:grid;grid-template-columns:1fr auto;gap:8px;margin:10px 0 0}.tk-o input{min-width:0;box-sizing:border-box;min-height:46px;padding:0 13px;border:1.5px solid #cbd5e1;border-radius:13px;font-family:inherit;font-size:16px}.tk-o button{min-height:46px;padding:0 16px;border:1.5px solid #cbd5e1;border-radius:13px;background:#fff;color:#1d4ed8;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer}.tk-hid{position:relative;height:0}.tk-hid input{position:absolute!important;left:12px;bottom:0;width:60%!important;height:1px!important;min-height:0!important;padding:0!important;border:0!important;opacity:0!important;pointer-events:none}";
     document.head.appendChild(c);
   }
   // host = where it is drawn, cb(texts) runs only after a tap, never by itself
   function mount(host, cls, sub, cb, o) {
-    css(); o = o || {}; var st = parse(cls, sub), more = st.some(function (x) { return S.indexOf(row(x.n)) >= MAIN || !row(x.n); }), touched = false; host.classList.add("tk");
+    css(); o = o || {}; var st = parse(cls, sub), by = !!o.byClass, sel = [], more = st.some(function (x) { return S.indexOf(row(x.n)) >= MAIN || !row(x.n); }), touched = false; host.classList.add("tk");
     var find = function (n) { return st.filter(function (x) { return x.n === n; })[0]; };
+    // 26 Dec 2026: class first (teacher form). Same text is saved as before; only the order of tapping is new.
+    var FUN = "FUN", plain = function (n) { return !allow(n).length; };
+    function seed(c) { if (!by) return; var lv = levels(c); sel = ALL.filter(function (k) { return lv.indexOf(k) > -1 || st.some(function (x) { return x.l.indexOf(k) > -1; }); }); if (st.some(function (x) { return plain(x.n); })) sel.push(FUN); }
+    function opts(n) { var x = find(n), a = allow(n), q = by ? a.filter(function (k) { return sel.indexOf(k) > -1 || (x && x.l.indexOf(k) > -1); }) : a; return q.length ? q : a; }
+    function fits(x) { return x[1] ? x[1].split(",").some(function (k) { return sel.indexOf(k) > -1; }) : sel.indexOf(FUN) > -1; }
+    function wrong() { return by && !st.length && !sel.length ? "Tap the classes you teach." : bad(st); }
+    var allc = false;
+    function drawBy(b) {
+      var few = !!o.title && !allc && sel.length > 0; // in the CRM: only the teacher's classes, the others behind one button
+      var list = S.filter(fits), top = list.filter(function (x) { return S.indexOf(x) < MAIN || !x[1]; }), rest = list.filter(function (x) { return top.indexOf(x) < 0; });
+      var odd = st.filter(function (x) { return !list.some(function (y) { return y[0] === x.n; }); }), chip = function (x) { return b("s", x[0], x[0], find(x[0])); };
+      var rows = st.filter(function (x) { return !plain(x.n) && (opts(x.n).length > 1 || !x.l.length); }).map(function (x) { return '<div class="' + (x.l.length ? "" : "no") + '" data-n="' + E(x.n) + '"><b><span>' + E(x.n) + "</span>" + (x.l.length ? "" : "<em>Tap the classes</em>") + '</b><div class="tk-c">' + opts(x.n).map(function (k) { var on = x.l.indexOf(k) > -1; return '<button type="button" data-k="l" data-n="' + E(x.n) + '" data-v="' + k + '" aria-pressed="' + on + '"' + (on ? ' class="on"' : "") + ">" + E(L[ALL.indexOf(k)][1]) + "</button>"; }).join("") + "</div></div>"; }).join("");
+      var none = sel.filter(function (k) { return k === FUN ? !st.some(function (x) { return plain(x.n); }) : !st.some(function (x) { return x.l.indexOf(k) > -1; }); }).map(function (k) { return k === FUN ? "Dance / Music" : L[ALL.indexOf(k)][1]; });
+      host.innerHTML = '<h5>' + (o.ct || 'Classes you teach <u>*</u>') + '</h5><p>' + (o.ch || 'Tap all your classes.') + '</p><div class="tk-c">' + L.concat([[FUN, "Dance / Music / Spoken English"]]).filter(function (x) { return !few || sel.indexOf(x[0]) > -1; }).map(function (x) { return b("c", x[0], x[1], sel.indexOf(x[0]) > -1); }).join("") + (few ? '<button type="button" class="mo" data-k="allc">+ Other classes</button>' : "") + "</div>" +
+        (sel.length || st.length ? '<h5 style="margin-top:16px">' + (o.title || 'Subjects you teach <u>*</u>') + '</h5><p>' + (o.title ? 'Tap the subjects of these classes.' : 'Tap all your subjects.') + '</p><div class="tk-c">' + top.map(chip).join("") + (more ? rest.map(chip).join("") : "") + odd.map(function (x) { return b("s", x.n, x.n, true); }).join("") + (more ? "" : '<button type="button" class="mo" data-k="more">More subjects ▾</button>') + "</div>" + (more ? '<div class="tk-o"><input type="text" maxlength="40" placeholder="Other subject, e.g. French" aria-label="Other subject"><button type="button" data-k="add">Add</button></div>' : "") : "") +
+        (st.length && none.length ? '<p class="tk-n">No subject chosen yet for: ' + E(none.join(", ")) + "</p>" : "") + (rows ? '<p style="margin:14px 0 -6px">' + (o.title ? 'If a subject is not taught in some class, tap that class to remove it.' : 'If you do not teach a subject in some class, tap that class to remove it.') + '</p><div class="tk-r">' + rows + "</div>" : "");
+    }
     function draw() {
       var b = function (a, v, t, on) { return '<button type="button" data-k="' + a + '" data-v="' + E(v) + '" aria-pressed="' + !!on + '"' + (on ? ' class="on"' : "") + ">" + (on ? "✓ " : "") + E(t) + "</button>"; };
+      if (by) { drawBy(b); return; }
       var chips = S.filter(function (x, i) { return i < MAIN || more; }).map(function (x) { return b("s", x[0], x[0], find(x[0])); }).join("") + st.filter(function (x) { return !row(x.n); }).map(function (x) { return b("s", x.n, x.n, true); }).join("");
       var rows = st.filter(function (x) { return allow(x.n).length; }).map(function (x) { return '<div class="' + (x.l.length ? "" : "no") + '" data-n="' + E(x.n) + '"><b>' + "<span>" + E(x.n) + "</span>" + (x.l.length ? "" : "<em>Tap the classes</em>") + '</b><div class="tk-c">' + allow(x.n).map(function (k) { return '<button type="button" data-k="l" data-n="' + E(x.n) + '" data-v="' + k + '" aria-pressed="' + (x.l.indexOf(k) > -1) + '"' + (x.l.indexOf(k) > -1 ? ' class="on"' : "") + ">" + E(L[ALL.indexOf(k)][1]) + "</button>"; }).join("") + "</div></div>"; }).join("");
       host.innerHTML = "<h5>" + (o.title || 'Subjects you teach <u>*</u>') + "</h5><p>" + (o.hint || "Tap all your subjects. Then tap the classes for each one.") + '</p><div class="tk-c">' + chips + (more ? "" : '<button type="button" class="mo" data-k="more">More subjects ▾</button>') + "</div>" + (more ? '<div class="tk-o"><input type="text" maxlength="40" placeholder="Other subject, e.g. French" aria-label="Other subject"><button type="button" data-k="add">Add</button></div>' : "") + (rows ? '<div class="tk-r">' + rows + "</div>" : "");
     }
-    function out() { touched = true; draw(); if (cb) cb(text(st), bad(st)); }
+    function out() { touched = true; draw(); if (cb) cb(text(st), wrong()); }
     host.onclick = function (e) {
       var b = e.target.closest && e.target.closest("[data-k]"); if (!b || !host.contains(b)) return; e.preventDefault(); var k = b.getAttribute("data-k"), v = b.getAttribute("data-v");
       if (k === "more") { more = true; draw(); return; }
+      if (k === "allc") { allc = true; draw(); return; }
+      if (k === "c") {
+        if (sel.indexOf(v) > -1) { sel.splice(sel.indexOf(v), 1); st = st.filter(function (x) { if (v === FUN) return !plain(x.n); var j = x.l.indexOf(v); if (j < 0) return true; x.l.splice(j, 1); return x.l.length > 0; }); }
+        else { sel.push(v); st.forEach(function (x) { if (allow(x.n).indexOf(v) > -1 && x.l.indexOf(v) < 0) x.l.push(v); }); }
+      }
       if (k === "add") { var i = host.querySelector(".tk-o input"), t = String(i.value || "").replace(/[|<>()\/,]/g, " ").replace(/\s+/g, " ").trim().slice(0, 40); if (!t) { i.focus(); return; } var n = name(t); v = n && !/^(french|german|spanish)/i.test(t) ? n : t; if (find(v)) { i.value = ""; return; } }
-      if (k === "s" || k === "add") { var h = find(v); if (h) st.splice(st.indexOf(h), 1); else { var pre = st.filter(function (x) { return x.l.length; }).pop(), a = allow(v); st.push({ n: v, l: pre ? a.filter(function (q) { return pre.l.indexOf(q) > -1; }) : a.length === 1 ? a.slice() : [] }); } }
-      if (k === "l") { var r = find(b.getAttribute("data-n")), j = r.l.indexOf(v); if (j > -1) r.l.splice(j, 1); else r.l.push(v); }
+      if (k === "s" || k === "add") { var h = find(v); if (h) st.splice(st.indexOf(h), 1); else { var pre = st.filter(function (x) { return x.l.length; }).pop(), a = allow(v); st.push({ n: v, l: by ? a.filter(function (q) { return sel.indexOf(q) > -1; }) : pre ? a.filter(function (q) { return pre.l.indexOf(q) > -1; }) : a.length === 1 ? a.slice() : [] }); } }
+      if (k === "l") { var r = find(b.getAttribute("data-n")), j = r.l.indexOf(v); if (j > -1) r.l.splice(j, 1); else { r.l.push(v); if (by && sel.indexOf(v) < 0) sel.push(v); } }
       out();
     };
     host.onkeydown = function (e) { if (e.key === "Enter" && e.target.tagName === "INPUT") { e.preventDefault(); host.querySelector('[data-k="add"]').click(); } };
-    draw();
-    return { get: function () { return text(st); }, bad: function () { return bad(st); }, touched: function () { return touched; }, set: function (c, s) { st = parse(c, s); touched = false; if (st.some(function (x) { return S.indexOf(row(x.n)) >= MAIN || !row(x.n); })) more = true; draw(); } };
+    seed(cls); draw();
+    return { get: function () { return text(st); }, bad: function () { return wrong(); }, touched: function () { return touched; }, set: function (c, s) { st = parse(c, s); seed(c); touched = false; if (st.some(function (x) { return S.indexOf(row(x.n)) >= MAIN || !row(x.n); })) more = true; draw(); } };
   }
   // on a form: the two old boxes stay in the page (hidden) and keep the text, so saving, drafts and checks work as before
   function onForm(cid, sid, o) {
@@ -3012,7 +3035,7 @@ var TK_ = (function () {
 
 (function () { function go() {
 try { window.alennSmartForm({"form": "parentLeadForm", "subj": "pSubjects", "name": "pName", "timeBefore": "pHeard", "noStart": true}); } catch (e) {}
-try { TK_.onForm("tGrades", "tSubjects"); } catch (e) {}
+try { TK_.onForm("tGrades", "tSubjects", { byClass: true }); } catch (e) {}
 } if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go(); })();
 </script>
 <!-- site24:start --><style id="s24-css">
@@ -3203,10 +3226,13 @@ form[data-sf] .sf-goals .chip,form[data-sf] .sf-est .chip{min-height:38px;margin
 .tt-row input[type=checkbox]{width:26px!important;height:26px!important;margin:0!important;flex:none;accent-color:#15803d}
 .tt-row .tt-t{display:block;font-size:14.5px;line-height:1.45;font-weight:800;color:#0f172a;text-align:left}
 .tt-row .tt-t small{display:block;font-size:12px;font-weight:500;color:#64748b}
+.tt-3{margin:0 0 10px;padding:4px 14px;list-style:none;border:1px solid #cbd5e1;border-radius:14px;background:#f8fafc;text-align:left}
+.tt-3 li{padding:9px 0;border-top:1px solid #e2e8f0;font-size:14px;line-height:1.4;color:#0f172a}.tt-3 li:first-child{border-top:0}
+.tt-3 small,.tt-wa small{display:block;margin-top:2px;font-size:12.5px;line-height:1.45;font-weight:400;color:#64748b}
 .tt-more{display:inline-block;background:none;border:0;padding:6px 2px;margin:0 0 8px;color:#1d4ed8;font-weight:800;font-size:13px;text-decoration:underline;cursor:pointer}
 .tt-full{border:1.5px solid #cbd5e1;border-radius:12px;background:#fff;color:#0f172a;padding:10px 12px;margin:0 0 10px;font-size:12.8px;line-height:1.6;text-align:left;max-height:320px;overflow:auto}
 .tt-full ul{margin:0;padding:0;list-style:none}
-.tt-wa{padding:9px 12px!important;font-size:12px!important;line-height:1.45!important}
+.tt-wa{padding:9px 12px!important;font-size:13px!important;line-height:1.45!important}
 </style>
 <script id="tt-js">
 /* 25 Dec 2026, Director: a small tick box for teachers; the full terms open with one tap. The tick stays required. */
@@ -3225,12 +3251,18 @@ form[data-sf] .sf-goals .chip,form[data-sf] .sf-est .chip{min-height:38px;margin
         break;
       }
     }
-    span.innerHTML = '<span class="tt-t">मैं Tutor Terms मानता/मानती हूँ<small>I agree to the Tutor Terms</small></span>';
-    var more = document.createElement("button"); more.type = "button"; more.className = "tt-more"; more.textContent = "पूरी शर्तें पढ़ें ▾"; more.setAttribute("aria-expanded", "false");
-    more.onclick = function () { full.hidden = !full.hidden; more.textContent = full.hidden ? "पूरी शर्तें पढ़ें ▾" : "शर्तें बंद करें ▴"; more.setAttribute("aria-expanded", String(!full.hidden)); };
+    // 26 Dec 2026: the three fee rules in short, just above the one tick
+    var f3 = document.createElement("ul"); f3.className = "tt-3";
+    f3.innerHTML = "<li><b>₹400 registration</b>, valid for 1 year. Non-refundable.<small>₹400 रजिस्ट्रेशन, 1 साल के लिए। वापस नहीं होता।</small></li>" +
+      "<li><b>50% of the first month's fee</b>, only once per tuition.<small>हर ट्यूशन में सिर्फ़ एक बार, पहले महीने की फीस का 50%।</small></li>" +
+      "<li><b>30%</b> if the parent stops within 30 days.<small>पेरेंट 30 दिन के अंदर बंद करें, तो 30%।</small></li>";
+    box.parentNode.insertBefore(f3, box);
+    span.innerHTML = '<span class="tt-t">I agree to the Tutor Terms</span>';
+    var more = document.createElement("button"); more.type = "button"; more.className = "tt-more"; more.textContent = "Read full terms ▾"; more.setAttribute("aria-expanded", "false");
+    more.onclick = function () { full.hidden = !full.hidden; more.textContent = full.hidden ? "Read full terms ▾" : "Close terms ▴"; more.setAttribute("aria-expanded", String(!full.hidden)); };
     var after = box.nextElementSibling && box.nextElementSibling.classList.contains("cx-status") ? box.nextElementSibling : box;
     after.parentNode.insertBefore(more, after.nextSibling); more.parentNode.insertBefore(full, more.nextSibling);
-    var wa = document.getElementById(id === "tAgree" ? "tWaConsent" : "tutWaConsent"), w = wa && wa.closest("label"); if (w) w.classList.add("tt-wa");
+    var wa = document.getElementById(id === "tAgree" ? "tWaConsent" : "tutWaConsent"), w = wa && wa.closest("label"); if (w) { w.classList.add("tt-wa"); var ws = w.querySelector("span"); if (ws) ws.innerHTML = "Send me new tuitions on WhatsApp (optional). Reply STOP anytime.<small>नई ट्यूशन की जानकारी WhatsApp पर पाएँ। बंद करने के लिए STOP लिखें।</small>"; }
   }
   function go() { ["tutAgreePolicy", "tutAgree", "tAgree"].forEach(setup); }
   if (document.readyState === "complete") setTimeout(go, 100); else window.addEventListener("load", function () { setTimeout(go, 100); });

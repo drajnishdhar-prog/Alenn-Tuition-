@@ -1,9 +1,9 @@
 {
- "id": "/index.html?app=parent#parent-portal",
+ "id": "/parent-app.html",
  "name": "Alenn Parent",
  "short_name": "Alenn Parent",
- "start_url": "/index.html?app=parent#parent-portal",
- "scope": "/index.html",
+ "start_url": "/parent-app.html?app=parent#parent-portal",
+ "scope": "/parent-app.html",
  "display": "standalone",
  "background_color": "#ffffff",
  "theme_color": "#15803d",
@@ -32,5 +32,12 @@
    "type": "image/png",
    "purpose": "maskable"
   }
- ]
+ ],
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://mytuitiontutor.com/app-parent.webmanifest"
+  }
+ ],
+ "prefer_related_applications": false
 }
