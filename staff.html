@@ -870,7 +870,7 @@ body.pol-gated .crm-qnav{display:none}
 body.crm-open .topbar,body.crm-open .bottom-bar{display:none!important}
 body.crm-open{padding-bottom:0!important}
 body.crm-open .to-top{bottom:18px!important}
-body.crm-dash .crm-back-big{display:none!important}
+body.crm-dash .crm-back-big{display:none!important}@media (display-mode:standalone){.crm-back-big{display:none!important}}
 body.crm-dash #view-crm{padding-top:6px}
 body.crm-dash .crm-hero{padding:9px 11px!important;border-radius:14px!important;margin-bottom:8px!important}
 body.crm-dash .crm-hero>div{align-items:center!important;gap:6px!important}
@@ -2193,6 +2193,7 @@ const SITE_URL_ = "https://mytuitiontutor.com/";
 const SITE_HASH_ = { home: "", neet: "#neet-ug-varanasi", jee: "#iit-jee-varanasi", board12: "#class-11-12-boards-varanasi", board10: "#class-9-10-boards-varanasi", school: "#school-tutors-varanasi", inquiry: "#book-free-demo", tutor: "#tutor-registration", "tutor-portal": "#update-tutor-profile", "parent-portal": "#parent-portal" };
 // opens in a new tab, so the staff member stays logged in here
 function siteGo_(hash) {
+if (appStandalone_()) { if (!document.querySelector("#view-crm.active")) navigateTo("crm"); return; } // 26 Dec 2026: the installed CRM app stays in the CRM
 const u = SITE_URL_ + (hash || ""), w = window.open(u, "_blank");
 if (w) { try { w.opener = null; } catch (e) {} } else window.location.href = u;
 }
@@ -14892,6 +14893,6 @@ function appInstall_() {
 .pg #teBody{padding:2px 14px 14px;border:1px solid #dbe3ef;border-radius:18px;background:#fff}.pg #teBody .tk-c{gap:9px}.pg #teBody h5{font-size:16px}.nt-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;padding:6px 6px 6px 12px;border-radius:13px;background:#fff7ed;font-size:13px;font-weight:600;color:#9a3412;cursor:default}.nt-row a{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 18px;border:1.5px solid #15803d;border-radius:11px;background:#fff;color:#166534;font-size:13.5px;font-weight:700;text-decoration:none}
 #crmDashboard .card{-webkit-tap-highlight-color:transparent}#crmDashboard .card a,#crmDashboard .card button{-webkit-tap-highlight-color:transparent;transition:transform .08s,filter .08s}#crmDashboard .card a:active,#crmDashboard .card button:active{transform:scale(.95);filter:brightness(.88)}
 .pg .te-go{bottom:-24px;margin:14px -16px -24px;padding:12px 16px 16px;border-top:1px solid #dbe3ef;background:#fff}</style>
-<script>window.__crmWhole = 1; window.__crmVer = "85d0354e13f8";</script>
+<script>window.__crmWhole = 1; window.__crmVer = "243a0b244565";</script>
 </body>
 </html>

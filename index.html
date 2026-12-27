@@ -1197,6 +1197,7 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
 <style id="demo-once">/* 15 Dec 2026: Free Demo shows once: the bottom bar has it, so the header copy is hidden */.top-actions .btn-demo-sm{display:none!important}</style>
 <style>#nsBar{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:99990;max-width:520px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:12px 12px 12px 16px;border-radius:16px;background:#7f1d1d;color:#fff;box-shadow:0 10px 30px rgba(15,23,42,.35)}#nsBar div{flex:1;min-width:0}#nsBar b{display:block;font-size:15px;overflow-wrap:anywhere}#nsBar small{display:block;font-size:13px;color:#fecaca}#nsBar button{min-height:44px;border:0;border-radius:12px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}#nsBar .ns-y{padding:0 14px;background:#fff;color:#7f1d1d;white-space:nowrap}#nsBar .ns-x{width:40px;background:transparent;color:#fff}</style>
 <style id="wd-first">.wd{visibility:hidden}@media(max-width:999px){.wd{display:none!important}}</style>
+<style>.b2{display:block;text-align:center;line-height:1.3}.b2 small{display:block;margin-top:3px;font-size:.84em;font-weight:600;white-space:nowrap}.bottom-bar>*{white-space:nowrap;padding-left:6px!important;padding-right:6px!important}</style>
 </head>
 <body data-ab-faq="off">
 
@@ -1607,7 +1608,7 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
               <span class="badge b-green">Any Amount</span>
             </div>
             <p class="clamp2 pp-desc" style="font-size:12.5px;color:var(--muted);margin:8px 0 12px;">Pay agreed monthly tuition fee, first-month 50% tutor placement commission or any other amount on PhonePe's secure page — confirmed automatically.</p>
-            <a class="btn" style="background:#5f259f;color:#fff;" href="#" onclick="return customPhonePePay(event)">🟣 Pay Fee / Commission via PhonePe</a>
+            <a class="btn" style="background:#5f259f;color:#fff;" href="#" onclick="return customPhonePePay(event)">🟣 Pay Fee / Commission <span style="white-space:nowrap">via PhonePe</span></a>
           </div>
         </div>
         <p style="font-size:12.5px;color:var(--muted);text-align:center;margin:10px 0 0;">👨‍👩‍👧 <b>Parents:</b> once your coordinator confirms the fee, a <b>Pay via PhonePe</b> button with the exact amount appears in your <a href="#parent-portal" onclick="navigateTo('parent-portal');return false;" style="font-weight:700;">Parent Portal</a>. Prefer another method? Use the Razorpay, Paytm or GPay tabs above.</p>
@@ -1630,7 +1631,7 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
               <span class="badge b-green">Any Amount</span>
             </div>
             <p class="clamp2 pp-desc" style="font-size:12.5px;color:var(--muted);margin:8px 0 12px;">Pay agreed monthly tuition fee or first-month 50% tutor placement commission on our official Razorpay.me checkout page.</p>
-            <a class="btn btn-navy" href="https://razorpay.me/@rajnishdhardwivedi" target="_blank" rel="noopener">💳 Pay Fee / Commission via Razorpay</a>
+            <a class="btn btn-navy" href="https://razorpay.me/@rajnishdhardwivedi" target="_blank" rel="noopener">💳 Pay Fee / Commission <span style="white-space:nowrap">via Razorpay</span></a>
           </div>
         </div>
       </div>
@@ -1670,7 +1671,7 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
       </div>
 
       <div style="margin-top:12px;">
-        <a class="btn btn-green ab-wa" href="https://wa.me/919919991185?text=Hello%20Alenn%20Tuition%20Bureau,%20I%20am%20sharing%20my%20payment%20screenshot%20for%20digital%20receipt." target="_blank" rel="noopener">💬 Send Payment Screenshot (+91 99199 91185)</a>
+        <a class="btn btn-green ab-wa" href="https://wa.me/919919991185?text=Hello%20Alenn%20Tuition%20Bureau,%20I%20am%20sharing%20my%20payment%20screenshot%20for%20digital%20receipt." target="_blank" rel="noopener"><span class="b2">💬 Send Payment Screenshot<small>WhatsApp +91&nbsp;99199&nbsp;91185</small></span></a>
       </div>
     </div>
 
@@ -1853,7 +1854,7 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
 
       <div class="grid-2" style="margin-top:14px;">
         <button class="btn btn-red ab-demo" onclick="openInquiry('NEET UG (Class 11 / 12 / Dropper)')">🩺 Book Free NEET UG Demo</button>
-        <a class="btn btn-primary ab-call" href="tel:+919919666650">📞 Call +91 99196 66650</a>
+        <a class="btn btn-primary ab-call" href="tel:+919919666650">📞 Call +91&nbsp;99196&nbsp;66650</a>
       </div>
     </div>
   </section>
@@ -1977,7 +1978,7 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
 
       <div class="grid-2" style="margin-top:14px;">
         <button class="btn btn-red ab-demo" onclick="openInquiry('IIT-JEE Mains & Adv (11 / 12 / Dropper)')">⚡ Book Free IIT-JEE Demo</button>
-        <a class="btn btn-primary ab-call" href="tel:+919919666650">📞 Call +91 99196 66650</a>
+        <a class="btn btn-primary ab-call" href="tel:+919919666650">📞 Call +91&nbsp;99196&nbsp;66650</a>
       </div>
     </div>
   </section>
@@ -2076,7 +2077,7 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
       <details class="faq-item"><summary>Do your tutors follow DPS, Sunbeam, St. John's & CHS school schedules?</summary><p>Yes, our tutors align lesson plans with your child's school unit tests, half-yearly exams, practicals, and CBSE/ISC/IB sample paper marking schemes.</p></details>
       <div class="grid-2" style="margin-top:14px;">
         <button class="btn btn-primary ab-demo" onclick="openInquiry('Class 12 (Board)')">🎓 Book Free Class 11–12 Demo</button>
-        <a class="btn btn-primary ab-call" href="tel:+919919666650">📞 Call +91 99196 66650</a>
+        <a class="btn btn-primary ab-call" href="tel:+919919666650">📞 Call +91&nbsp;99196&nbsp;66650</a>
       </div>
     </div>
   </section>
@@ -2179,7 +2180,7 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
       <p>Complete academic & co-curricular tutoring from Nursery to Class 12—including Science, Commerce, Humanities, Psychology, CUET/NDA/CHS entrance, and home Dance, Music & Spoken English trainers across all 150+ Varanasi areas.</p>
       <div class="grid-2">
         <button class="btn btn-navy ab-demo" onclick="openInquiry('Class 6 to 8 (Middle School)')">📚 Book Free Demo Class</button>
-        <a class="btn btn-primary ab-call" href="tel:+919919666650">📞 Call +91 99196 66650</a>
+        <a class="btn btn-primary ab-call" href="tel:+919919666650">📞 Call +91&nbsp;99196&nbsp;66650</a>
       </div>
     </div>
 
@@ -2505,7 +2506,7 @@ First class is free. Cancel 24 hours before, or that class is charged.<small>प
       </ul>
       <div class="grid-2" style="margin-bottom:10px;">
         <a id="inqSuccessWaBtn" class="btn btn-green ab-wa" href="https://wa.me/919919991185" target="_blank" rel="noopener">💬 Fast-Track on WhatsApp</a>
-        <a class="btn btn-primary ab-call" href="tel:+919919666650">📞 Call +91 99196 66650</a>
+        <a class="btn btn-primary ab-call" href="tel:+919919666650">📞 Call +91&nbsp;99196&nbsp;66650</a>
       </div>
       <button class="btn btn-navy" style="margin-bottom:10px;" onclick="openMyParentPortalFromSuccess()">🏡 Track Demo, Assigned Tutors & Fees in Parent Portal →</button>
       <div class="grid-2">
@@ -2786,7 +2787,7 @@ First class is free. Cancel 24 hours before, or that class is charged.<small>प
       </div>
 
       <div style="margin-top:12px;">
-        <a id="tutSuccessWaBtn" class="btn btn-green ab-wa" href="https://wa.me/919919991185" target="_blank" rel="noopener">💬 Send ₹400 Payment Screenshot on WhatsApp (+91 99199 91185)</a>
+        <a id="tutSuccessWaBtn" class="btn btn-green ab-wa" href="https://wa.me/919919991185" target="_blank" rel="noopener"><span class="b2">💬 Send ₹400 Payment Screenshot<small>WhatsApp +91&nbsp;99199&nbsp;91185</small></span></a>
       </div>
     </div>
 
@@ -3708,6 +3709,52 @@ else if (sLow.includes("dance") || sLow.includes("extracurricular")) bSel.value 
 if (area) document.getElementById("inqArea").value = area;
 if (subjects && document.getElementById("inqSubjects")) document.getElementById("inqSubjects").value = subjects;
 }
+/* 26 Dec 2026, Director: who is reading the policies. Installed app: its own kind. Website: a teacher coming from "Read full terms" in the Tutor Portal. Everybody else: the complete page.
+   Nothing is rewritten here: only the other side's sections, points and tabs are left out. A new section shows to both until it is named here. */
+function polFor_(key) {
+  const box = document.getElementById("policyContent"), sec = document.getElementById("view-policy"), app = document.body.classList.contains("in-app") ? (sessionStorage.getItem("alennAppKind") || "") : "";
+  if (!sec.classList.contains("active")) sec.dataset.who = window.__polWho || ""; window.__polWho = "";
+  const who = app || sec.dataset.who, back = sec.querySelector(":scope > .btn-outline");
+  if (back) { back.textContent = who ? "← Back" : "← Back to Home"; back.onclick = function () { navigateTo(who ? who + "-portal" : "home"); }; }
+  if (!who) return;
+  const T = who === "tutor", other = T ? /Terms for Parents|Parent \/ Student Tuition Cancellation/i : /Terms for Registered Tutors|Tutor Registration & Annual Renewal/i;
+  box.querySelectorAll(".policy-section-title").forEach(function (h) {
+    if (other.test(h.textContent)) { while (h.nextElementSibling && !h.nextElementSibling.matches(".policy-section-title,.policy-callout")) h.nextElementSibling.remove(); h.remove(); return; }
+    if (key === "terms" || key === "refund") h.textContent = h.textContent.replace(/^\s*\d+[A-Z]?\.\s*/, "");
+  });
+  if (!T) box.querySelectorAll("li > b:first-of-type").forEach(function (b) { if (/^(Fees paid by tutors|Tutor's commission responsibility):/.test(b.textContent)) b.parentNode.remove(); });
+  if (T) { const d = box.querySelector(".policy-nav [onclick*=\"'demo'\"]"); if (d) d.remove(); } // the free demo policy is written for parents
+  polFold_(box);
+  if (T && key === "terms") { const cd = document.createElement("details"); cd.className = "pol-d s"; cd.open = true; cd.innerHTML = "<summary>Your commission: 50% or 30%</summary><div>" + commRule_() + "</div>"; const f1 = box.querySelector(".pol-d.s"); if (f1) f1.before(cd); }
+  const nv = box.querySelector(".policy-nav"), on = nv && nv.querySelector(".active"); if (on) requestAnimationFrame(function () { nv.scrollLeft = on.offsetLeft - nv.offsetLeft - 16; });
+  if (key !== "terms" && key !== "refund") return;
+  const m = box.querySelector(".policy-meta"); if (m) m.textContent = m.textContent.replace(/•[^•]*$/, T ? "• For teachers" : "• For parents and students");
+  const h3 = box.querySelector("h3"); if (h3) h3.textContent = (key === "terms" ? "📜 Terms & Conditions" : "💳 Refund & Cancellation") + (T ? " for Teachers" : " for Parents");
+}
+// the commission rule in one look: teacher app (Rules for teachers) and the teacher's terms. Same rule as in the terms, 50% / 30% / 50%.
+function commRule_() {
+  return '<div class="cr-t"><div><span>Tuition continues after the first month</span><b>50%</b></div><div class="g"><span>Parent stops it within the first month (30 days)</span><b>30%</b></div><div class="r"><span>Teacher leaves, or it stops because of the teacher</span><b>50%</b></div></div><p class="cr-n">This is a share of the first month\'s fee, once for each tuition. From the second month the full fee is yours.</p>';
+}
+// every heading is closed; one opens at a time. Inside a long part each point opens the same way.
+function polFold_(box) {
+  const make = function (cls, title) { const d = document.createElement("details"), sm = document.createElement("summary"); d.className = "pol-d " + cls; sm.textContent = title.trim(); d.appendChild(sm); d.addEventListener("toggle", function () { if (d.open) [].forEach.call(d.parentNode.children, function (x) { if (x !== d && x.tagName === "DETAILS") x.open = false; }); }); return d; };
+  box.querySelectorAll(":scope > .policy-section-title").forEach(function (h) {
+    const d = make("s", h.textContent); h.parentNode.insertBefore(d, h);
+    while (h.nextElementSibling && !h.nextElementSibling.matches(".policy-section-title,.policy-callout")) d.appendChild(h.nextElementSibling);
+    h.remove();
+  });
+  box.querySelectorAll("ul.checklist").forEach(function (u) {
+    if (u.children.length < 4) return;
+    const g = document.createElement("div"); g.className = "pol-g";
+    [].slice.call(u.children).forEach(function (li) {
+      const b = li.querySelector("b"); if (!b || b.parentNode !== li) { g.appendChild(li); return; }
+      const pre = b.previousSibling && b.previousSibling.nodeType === 3 ? b.previousSibling.textContent : "", d = make("p", pre + b.textContent.replace(/:\s*$/, "")), t = document.createElement("div");
+      while (b.nextSibling) t.appendChild(b.nextSibling); d.appendChild(t); g.appendChild(d);
+    });
+    u.replaceWith(g);
+  });
+  box.querySelectorAll(":scope > .policy-callout").forEach(function (c) { const b = c.querySelector(":scope > b"); if (!b || !c.querySelector("ul")) return; const d = make("s", b.textContent.replace(/:\s*$/, "")); b.remove(); c.replaceWith(d); d.appendChild(c); });
+}
 function openPolicy(type) {
 const activeKey = ["privacy", "terms", "refund", "service", "disclaimer", "demo"].includes(type) ? type : "privacy";
 const navBar = `
@@ -3982,6 +4029,7 @@ disclaimer: `
     `
 };
 document.getElementById("policyContent").innerHTML = map[activeKey] || map.privacy;
+polFor_(activeKey);
 navigateTo("policy", true);
 document.title = titles[activeKey] || titles.privacy;
 }
@@ -5254,10 +5302,10 @@ function ppTrackerHtml(l, hasTutor, coordName) {
     msg = `⏸️ <b>Your demo is on hold.</b> Tell ${c} when you are ready to continue.`;
     bg = "#fffbeb"; bd = "#fde68a"; fg = "#92400e";
   } else if (info.payDue) {
-    msg = `💳 <b>Tuition is confirmed — fee payment is pending.</b> You can pay securely in the Fees section below.`;
+    msg = `💳 <b>Tuition is confirmed — fee payment is pending.</b> You can pay securely in Fees.`;
     bg = "#fef2f2"; bd = "#fecaca"; fg = "#991b1b";
   } else if (info.started) {
-    msg = `🎉 <b>Tuition has started.</b> Please share feedback below so we can keep quality high.`;
+    msg = `🎉 <b>Tuition has started.</b> Please share your feedback in Teacher.`;
     bg = "#ecfdf5"; bd = "#86efac"; fg = "#166534";
   } else if (info.now === 1) {
     msg = `🔎 <b>We are shortlisting a verified tutor near ${esc(l.area || "you")}.</b> ${c} will share the details here and on WhatsApp.`;
@@ -6646,7 +6694,7 @@ return `
 : (feeOk
 ? `<button type="button" id="ppPpBtn-${domKey}" class="btn btn-sm" style="width:100%;background:#5f259f;color:#fff;font-size:15px;padding:12px;" onclick="parentPhonePePay('${esc(l.id)}')">🟣 Pay ₹${Number(l.monthlyFee).toLocaleString("en-IN")} via PhonePe</button>
             <div style="font-size:12px;color:#475569;margin-top:6px;text-align:center;">Secure PhonePe checkout (UPI / Card / Net Banking). Amount is fixed as confirmed by your coordinator. Payment is confirmed automatically — no screenshot needed.</div>`
-: `<div style="background:#fffbeb;border:1.5px solid #fcd34d;border-radius:12px;padding:12px;font-size:13px;color:#92400e;">⏳ Your coordinator will confirm the first-month fee shortly. After that, a <b>Pay via PhonePe</b> button will appear here. You can also use Razorpay, Paytm or GPay below.</div>`)}
+: `<div style="background:#fffbeb;border:1.5px solid #fcd34d;border-radius:12px;padding:12px;font-size:13px;color:#92400e;">⏳ Your coordinator will confirm the first-month fee shortly. After that, a <b>Pay via PhonePe</b> button will appear here. For any other way to pay, see below.</div>`)}
           </div>
           <div id="ppPayUpi-${domKey}" style="display:${activeTab === "paytm" || activeTab === "gpay" ? "block" : "none"};text-align:center;background:#fff;border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:8px;">
             <img id="ppQrImg-${domKey}" alt="Tuition Fee UPI QR" style="width:170px;height:170px;border-radius:10px;border:1px solid var(--border);padding:4px;" />
@@ -9645,7 +9693,7 @@ body.tpx-on :is(.bottom-bar,.btn-demo-sm,.wd-tel,#toTopBtn,footer .fc-call,.dcta
     var top = document.createElement("div");
     top.innerHTML = '<div id="tpxHead"><div><b id="tpxName"></b><small id="tpxId"></small></div><button type="button" data-x="help" aria-expanded="false">Help</button><button type="button" data-x="menu" aria-expanded="false" aria-label="More">⋮</button>' +
       '<div class="tpx-menu" id="tpxHelp" hidden><a href="tel:+' + PH + '">📞 Call +91 99199 91185</a><a href="' + wa("Hello Alenn Tuition Bureau, I need help with my teacher profile.") + '" target="_blank" rel="noopener">💬 WhatsApp +91 99199 91185</a></div>' +
-      '<div class="tpx-menu" id="tpxMenu" hidden><button type="button" data-m="ref">🔄 Refresh</button><button type="button" data-m="site">🏠 Back to website</button><button type="button" data-m="out">🚪 Switch / Close Profile</button></div></div>' +
+      '<div class="tpx-menu" id="tpxMenu" hidden><button type="button" data-m="ref">🔄 Refresh</button><button type="button" data-m="rules">📋 Rules for teachers</button><button type="button" data-m="site">🏠 Back to website</button><button type="button" data-m="out">🚪 Switch / Close Profile</button></div></div>' +
       '<div id="tpxAv"></div><div id="tpxTabs" role="tablist" aria-label="Teacher profile">' + TABS.map(function (t) { return '<button type="button" role="tab" id="tpxB-' + t[0] + '" aria-controls="' + t[2] + '" data-t="' + t[0] + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + IC[t[0]] + "</svg><span>" + t[1] + "</span></button>"; }).join("") + "</div>" +
       TABS.map(function (t) { return '<div id="' + t[2] + '" role="tabpanel" aria-labelledby="tpxB-' + t[0] + '" hidden></div>'; }).join("");
     var kids = [].slice.call(ed.children); while (top.firstChild) ed.appendChild(top.firstChild); kids.forEach(function (k) { old.appendChild(k); }); ed.appendChild(old);
@@ -9720,7 +9768,7 @@ body.tpx-on :is(.bottom-bar,.btn-demo-sm,.wd-tel,#toTopBtn,footer .fc-call,.dcta
     var all = getTuitionsForTutor(t, portalLeadsPool), past = Array.isArray(activeSelfPastTuitions) ? activeSelfPastTuitions : [], A = all.filter(function (l) { return !isTuitionClosedForTutor(l); }), C = all.filter(isTuitionClosedForTutor), closed = selfTuitionFilter === "closed", st = activeSelfTuitionStats || {};
     [].forEach.call($("tpxTut").querySelectorAll("[data-f]"), function (b) { var c = b.dataset.f === "closed"; b.textContent = (c ? "Closed (" + (C.length + past.length) : "Active (" + A.length) + ")"; b.setAttribute("aria-pressed", String(c === closed)); });
     var n = st.total || all.length + past.length; $("tpxStat").hidden = !n; $("tpxStat").textContent = n + (n === 1 ? " tuition" : " tuitions") + " in all" + (st.avgRating > 0 ? " · parents gave you ⭐ " + st.avgRating + " of 5" : "");
-    $("tpxList").innerHTML = (closed ? C.map(card).join("") + past.map(pastCard).join("") : A.map(card).join("")) || '<p class="tpx-c tpx-m">' + (closed ? "No closed tuition." : "No tuition is running now. When the office gives you one, it comes here with its date and details.") + "</p>";
+    $("tpxList").innerHTML = (closed ? C.map(card).join("") + past.map(pastCard).join("") : A.map(card).join("")) || '<p class="tpx-c tpx-m">' + (closed ? "No closed tuition." : "No tuition is running now. When the office gives you one, it comes here with its date and details.") + "</p>" + (closed || locked(t) ? "" : '<div class="tpx-c tpx-how"><h3>How you get a tuition</h3><ol><li><b>Complete your profile</b>Send your documents and keep subjects, area and fee right.</li><li><b>Ask for a tuition</b>New ones near you are on Home. Tap Request.</li><li><b>Give the demo</b>The coordinator calls you with the date and time.</li><li><b>Start classes</b>Tell us here: demo given, classes started, fee received.</li></ol><button type="button" class="tpx-b w" data-t="home">See new tuitions near you</button></div>');
     $("tpxRun").innerHTML = runHtml(t);
   }
   async function send(id, ch, btn) {
@@ -9766,11 +9814,14 @@ body.tpx-on :is(.bottom-bar,.btn-demo-sm,.wd-tel,#toTopBtn,footer .fc-call,.dcta
   /* ---- profile ---- */
   function slotsOf(v) { var a = String(v || "").split("\n"), o = { note: "" }; if (/^✔ /.test(a[0])) { a.shift().slice(2).split(" | ").forEach(function (p) { var m = p.match(/^(Areas|Mode|Days|Classes\/week|Time\/class): (.*)$/); if (m) o[m[1]] = m[2]; }); } o.note = a.join("\n").trim(); return o; }
   function profHtml(t, lock) {
-    var s = slotsOf(t.slots), c = function (k, v, need) { return "<div" + (String(v || "").length > 20 || /^(Subjects|Home address|Phone)/.test(k) ? ' class="w"' : "") + "><small>" + k + "</small><b" + (v ? "" : ' class="no"') + ">" + (v ? E(v) : need ? "Not filled yet" : "–") + "</b></div>"; }, D = docs(t), n = D.filter(function (x) { return x[1]; }).length, r = null;
+    var s = slotsOf(t.slots), c = function (k, v, need) { return "<div><small>" + k + "</small><b" + (v ? "" : ' class="no"') + ">" + (v ? E(v) : need ? "Not filled yet" : "–") + "</b></div>"; }, G = function (ic, h, b) { return '<div class="tpx-c tpx-pg"><h3><i>' + ic + "</i>" + h + "</h3>" + b + "</div>"; }, D = docs(t), n = D.filter(function (x) { return x[1]; }).length, r = null;
     try { r = computeTutorStrength(t, { paid: isPaidTutor(t), verified: isTutorVerified(t), vm: getValidityMeta(t), isLocked: lock }); } catch (e) {}
     var left = r ? r.items.filter(function (x) { return !x.ok; }) : [], act = function (x) { return x.act === "none" ? '<small style="color:#64748b">Office</small>' : '<button type="button" class="tpx-l" data-go="' + (x.act === "edit" ? "edit" : x.act === "pay" ? "reg" : "home") + '">' + (x.act === "edit" ? "Fill" : x.act === "pay" ? "Pay" : "Send") + "</button>"; };
     return (r && !lock ? '<div class="tpx-sg"><details class="tpx-f"><summary>Profile ' + r.pct + "%" + (left.length ? ", " + left.length + " left" : ", complete") + '</summary><ul>' + left.map(function (x) { return '<li class="n"><span>' + E(x.hint) + "</span>" + act(x) + "</li>"; }).join("") + r.items.filter(function (x) { return x.ok; }).map(function (x) { return "<li><span>✓ " + E(x.label) + "</span></li>"; }).join("") + '</ul></details><span class="tpx-p"><i style="width:' + r.pct + '%"></i></span></div>' : "") +
-      '<div class="tpx-g">' + c("Subjects and classes", t.subjects, 1) + (/\(/.test(t.subjects || "") ? "" : c("Classes", t.classes, 1)) + c("Fee you expect", t.feesRange, 1) + c("Time", t.preferredTiming || "Flexible / All Time") + c("Teaching mode", s.Mode, 1) + c("Days", [s.Days, s["Classes/week"] ? s["Classes/week"] + (s["Classes/week"] === "Flexible" ? " classes a week" : " classes a week") : "", s["Time/class"]].filter(Boolean).join(" · "), 1) + c("Your area", t.area, 1) + (s.Areas ? c("Other areas", s.Areas) : "") + c("Vehicle", t.vehicle) + c("Qualification", t.qualification, 1) + c("Experience", t.experience, 1) + c("Home address", t.address, 1) + (s.note ? c("Your note", s.note) : "") + c("Phone and email", [t.phone, t.email].filter(Boolean).join("\n")) + c("Documents", isTutorVerified(t) && n === 4 ? "Verified" : n + " of 4 received") + "</div>" +
+      G("📚", "What you teach", c("Subjects and classes", t.subjects, 1) + (/\(/.test(t.subjects || "") ? "" : c("Classes", t.classes, 1)) + c("Teaching mode", s.Mode, 1) + c("Fee you expect", t.feesRange, 1)) +
+      G("🕒", "Time and area", c("Time", t.preferredTiming || "Flexible / All Time") + c("Days", [s.Days, s["Classes/week"] ? s["Classes/week"] + " classes a week" : "", s["Time/class"]].filter(Boolean).join(" · "), 1) + c("Your area", t.area, 1) + (s.Areas ? c("Other areas", s.Areas) : "") + c("Vehicle", t.vehicle)) +
+      G("🎓", "About you", c("Qualification", t.qualification, 1) + c("Experience", /^\d+$/.test(String(t.experience || "").trim()) ? String(t.experience).trim() + (String(t.experience).trim() === "1" ? " year" : " years") : t.experience, 1) + (s.note ? c("Your note", s.note) : "") + c("Documents", isTutorVerified(t) && n === 4 ? "Verified" : n + " of 4 received")) +
+      G("📞", "Contact", c("Phone", t.phone) + c("Email", t.email, 1) + c("Home address", t.address, 1)) +
       (lock ? "" : '<button type="button" class="tpx-b w" style="margin:12px 0" data-go="edit">✏️ Edit profile</button>');
   }
   function fillForm(t) { // the buttons show what is saved; the saved text itself stays the same until something is tapped
@@ -9785,7 +9836,18 @@ body.tpx-on :is(.bottom-bar,.btn-demo-sm,.wd-tel,#toTopBtn,footer .fc-call,.dcta
     return '<div class="tpx-c"><h3>₹400 registration, one year</h3><div class="tpx-a"><b>' + (r ? rs(r.amt) + " to pay" : "Paid") + '</b><span class="' + (vm.state === "Expired" ? "r" : vm.state === "Active" ? "g" : "") + '">' + (paid && vm.date ? (vm.state === "Expired" ? "Ended " : "Valid till ") + d8(vm.date) + (vm.days > 0 ? "<br>" + vm.days + (vm.days === 1 ? " day left" : " days left") : "") : "Starts when you pay") + "</span></div>" + (r ? '<div class="tpx-pay"><button type="button" class="tpx-b w" data-pay="reg">Pay ' + rs(r.amt) + ' by PhonePe</button><button type="button" class="tpx-l" data-pay="reg2">Other ways to pay</button></div>' : "") + "</div>" +
       '<div class="tpx-c" id="tpxComm"><h3>50% of the first month</h3>' + (op.length ? '<div class="tpx-a"><b>' + (sum ? rs(sum) : "Fee not set yet") + '</b><span class="' + (op[0].days < 0 ? "r" : "") + '">' + (op[0].days < 0 ? "Last date was " : "Pay by ") + d8(op[0].due) + "</span></div>" + op.map(function (c) { return '<div class="tpx-du"><b>' + (c.amt ? rs(c.amt) : "50%") + "</b> for " + title(c.l) + ", " + E(c.l.name) + "<br>" + (c.l.monthlyFee ? (c.l.oneMonth ? "30% of " : "Half of ") + rs(c.l.monthlyFee) + ". " : "") + (c.part ? "A part is received, ask the office for the balance. " : "") + (c.days < 0 ? "Last date was " : "Pay by ") + d8(c.due) + "</div>"; }).join("") + '<div class="tpx-pay"><button type="button" class="tpx-b w" data-pay="fee" data-amt="' + (op.some(function (c) { return c.part || !c.amt; }) ? "" : sum) + '">Pay by PhonePe</button><button type="button" class="tpx-l" data-pay="fee2">Other ways to pay</button></div>' : '<p class="tpx-m">Nothing to pay now.</p>') + "</div>" +
       '<div class="tpx-c"><h3>Payments received</h3>' + (got.join("") || '<p class="tpx-m">No payment yet.</p>') + '<a class="tpx-b o w" style="margin-top:10px" target="_blank" rel="noopener" href="' + wa("Hello Alenn Tuition Bureau, I am " + (t.name || "") + " (" + (t.id || "") + "). I am sending my payment screenshot. Please send me the receipt.") + '">💬 Send screenshot, get receipt</a></div>' +
-      '<div class="tpx-c tpx-rule"><details class="tpx-f" style="margin:0;border:0"><summary>Rules for teachers</summary><ul><li><b>50% of the first month:</b> for every confirmed tuition, 50% of the first month\'s fee is payable to Alenn Tuition Bureau within 30 days. If the parent stops the tuition within the first month (30 days), the commission is 30%. If the teacher leaves, or it stops because of the teacher, it stays 50%. If it stays unpaid after the due date, your access to request new tuitions may be paused until it is cleared. Your profile and existing tuitions stay safe.</li><li><b>3 demo rejections:</b> 3 demo rejections or unconfirmed tuitions one after another lead to immediate service termination with no refund. You have ' + Math.min(3, getRejectionCount(t)) + ' of 3 now.</li><li><b>₹400 registration</b> is for one year (365 days). After that it is renewed for ₹400.</li></ul><p class="tpx-m">Questions? Call or WhatsApp +91 99199 91185.</p></details></div>';
+      rulesHtml(t);
+  }
+  function rulesHtml(t) {
+    var n = Math.min(3, getRejectionCount(t)), r = function (ic, h, b) { return '<details class="pol-d p"><summary><span>' + ic + " " + h + "</span></summary><div>" + b + "</div></details>"; };
+    return '<div class="tpx-c tpx-rule" id="tpxRules"><h3>Rules for teachers</h3>' +
+      r("💰", "Commission: 50% or 30%", commRule_() + "<p>Pay within 30 days of the tuition being confirmed. If it stays unpaid after that, you cannot ask for new tuitions until it is cleared. Your profile and running tuitions stay safe.</p>") +
+      r("📚", "Teach honestly and on time", "<ul><li>Teach properly and come on time.</li><li>Tell the office the truth about the demo, classes and fee.</li><li>If you cancel less than 24 hours before a class, or do not come without telling, you teach <b>one extra class free</b>.</li></ul>") +
+      r("🤝", "No direct deal with parents", "<p>Any deal with a parent we introduced must go through the Bureau. A hidden deal means full commission, no more tuitions, and the profile is closed for ever without refund.</p>") +
+      r("⚠️", "3 demo rejections", "<p>3 demo rejections or unconfirmed tuitions one after another: the Bureau can close the profile at once, with no refund. <b>You have " + n + " of 3 now.</b></p>") +
+      r("💳", "₹400 registration", "<p>For one year (365 days) from the day of payment, then ₹400 to renew. It is not refundable.</p>") +
+      r("🪪", "Genuine documents", "<p>Aadhaar, selfie, marksheets and address proof must be your own and true. A false document closes the profile for ever, without refund.</p>") +
+      '<button type="button" class="tpx-b o w" data-go="pol">All terms and policies</button></div>';
   }
   /* ---- draw everything ---- */
   function draw() {
@@ -9805,15 +9867,17 @@ body.tpx-on :is(.bottom-bar,.btn-demo-sm,.wd-tel,#toTopBtn,footer .fc-call,.dcta
     if (!locked(t) && (OPEN.id !== id || Date.now() - OPEN.at > 6e5)) { OPEN = { id: id, at: Date.now() }; setTimeout(function () { if (activeSelfTutor) loadOpenTuitions(); }, 50); }
   };
   var out0 = tpLogout; tpLogout = function () { CUR = ""; TAB = "home"; out0(); window.scrollTo(0, 0); };
+  function showRules() { go("pay"); var r = $("tpxRules"); r.querySelector("details").open = true; r.scrollIntoView({ block: "start" }); }
   function click(e) {
     var b = e.target.closest("button"); if (!b) return; var D = b.dataset;
     if (D.t) return go(D.t); if (D.x) return menus(b.getAttribute("aria-expanded") === "true" ? "" : D.x);
-    if (D.m) { menus(""); if (D.m === "ref") { OPEN.at = 0; refreshSelfTutorTuitions(); } else if (D.m === "site") navigateTo("home"); else tpLogout(); return; }
+    if (D.go === "pol") { window.__polWho = "tutor"; return openPolicy("terms"); }
+    if (D.m) { menus(""); if (D.m === "rules") return showRules(); if (D.m === "ref") { OPEN.at = 0; refreshSelfTutorTuitions(); } else if (D.m === "site") navigateTo("home"); else tpLogout(); return; }
     if (D.f) { selfTuitionFilter = D.f; return drawTuitions(); }
     if (D.r) return void report(D.r, D.id, b);
     if (D.pay) { if (D.pay === "reg") return void tutorPhonePePay(); if (D.pay === "reg2") return scrollToPay_("reg"); if (D.pay === "fee2") return scrollToPay_("fee"); customPhonePePay(); var p = $("ppcPurpose"), a = $("ppcAmount"); if (p) p.value = "commission"; if (a && D.amt) { a.value = D.amt; a.dispatchEvent(new Event("input")); } return; }
     if (D.go === "docs") return openSelfDocEmail(); if (D.go === "edit") return edit(true); if (D.go === "home") return go("home");
-    if (D.go) { go("pay"); if (D.go === "rules") { var q = $("tpxPay").querySelector(".tpx-rule details"); q.open = true; q.scrollIntoView({ block: "center" }); } else if (D.go === "comm") $("tpxComm").scrollIntoView({ block: "center" }); }
+    if (D.go) { if (D.go === "rules") return showRules(); go("pay"); if (D.go === "comm") $("tpxComm").scrollIntoView({ block: "center" }); }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
 })();
@@ -10424,7 +10488,7 @@ function feeByPaint_() {
     card = document.createElement("div"); card.id = "tpNewTerms"; card.setAttribute("data-id", t.id);
     card.style.cssText = "border:2px solid #fdba74;background:#fff7ed;border-radius:14px;padding:12px 14px;margin:0 0 12px;font-size:13.5px;line-height:1.6;color:#0f172a;text-align:left;";
     card.innerHTML = '<b style="font-size:14.5px">📌 Change in terms</b><br>• Commission on the first month\'s fee is payable in every case.<br>• Tuition stops because of the teacher, or the teacher leaves: <b>50%</b><br>• Parent stops or refuses within 30 days: <b>30%</b><br><a href="#policy-terms" data-nt="read" style="font-weight:800;color:#1d4ed8">Read full terms</a><button type="button" data-nt="yes" style="display:block;width:100%;margin-top:8px;padding:12px;border:0;border-radius:10px;background:#15803d;color:#fff;font-weight:800;font-size:14.5px;">✅ I agree</button>';
-    card.querySelector('[data-nt="read"]').onclick = function (e) { e.preventDefault(); if (typeof openPolicy === "function") openPolicy("terms"); else location.hash = "#policy-terms"; };
+    card.querySelector('[data-nt="read"]').onclick = function (e) { e.preventDefault(); if (typeof openPolicy === "function") { window.__polWho = "tutor"; openPolicy("terms"); } else location.hash = "#policy-terms"; };
     card.querySelector('[data-nt="yes"]').onclick = async function () {
       var b = this; b.disabled = true; b.textContent = "⏳ Saving…";
       var r = null; try { r = await postToBackend({ action: "acceptNewTerms", data: {} }); } catch (e) {}
@@ -10477,6 +10541,7 @@ function feeByPaint_() {
     var v = (document.querySelector(".view.active") || {}).id;
     if (v === "view-" + MAIN) {
       var t = document.querySelector('#tpxTabs [data-t="home"]'); if (document.body.classList.contains("tpx-on") && t && t.getAttribute("aria-selected") !== "true") { t.click(); return true; }
+      var pt = document.querySelector('#ppxTabs [data-t="home"]'); if (document.body.classList.contains("ppx-on") && pt && pt.getAttribute("aria-selected") !== "true") { pt.click(); return true; }
       if (vis($("tpOtpBox"))) { hideTutorOtpBox(); return true; } if (vis($("ppOtpBox"))) { hideParentOtpBox(); return true; }
       return false;
     }
@@ -10652,6 +10717,136 @@ body.in-app #ppDashboardBox .btn-red{border:1px solid rgba(255,255,255,.4);backg
   var v = $("view-parent-portal"), l = parseParentPortalDeepLink(); if (v && v.classList.contains("active") && !(l && l.leadId)) auto();
 })();
 </script>
+<style id="ppx-css">
+/* contact line under forms, policies and the apps */
+.ff-line{gap:10px;max-width:480px;margin:18px auto 6px;padding:0 16px 10px}.ff-line i{display:none}.ff-line a{flex:1 1 0;display:flex;align-items:center;justify-content:center;min-height:50px;padding:0 8px;border-radius:15px;font-size:14.5px;white-space:nowrap;border:1px solid #dbe3ef;background:#fff;color:#334155;box-shadow:0 10px 20px -16px rgba(20,41,107,.6)}.ff-line a:first-child{border:0;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff}.ff-line a:nth-of-type(2){border:0;background:linear-gradient(135deg,#16a34a,#15803d);color:#fff}body:has(#view-policy.active) .ff-line a:last-child{display:none}
+/* policies: closed points */
+.pol-d{margin:0 0 9px;border:1px solid #dbe3ef;border-radius:15px;background:#fff;overflow:hidden}.pol-d>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:54px;padding:10px 15px;list-style:none;cursor:pointer;font-size:15px;line-height:1.35;font-weight:700;color:#14296b}.pol-d>summary::-webkit-details-marker{display:none}.pol-d>summary::after{content:"";flex:0 0 8px;height:8px;margin:-4px 3px 0 0;border:solid #1d4ed8;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:transform .15s}.pol-d[open]>summary::after{margin-top:5px;transform:rotate(225deg)}
+.pol-d.s[open]{border-color:#93c5fd;box-shadow:0 14px 28px -22px rgba(29,78,216,.8)}.pol-d.s[open]>summary{background:#eff6ff}.pol-d.s>:not(summary){margin:12px 13px!important}.pol-d.p{border-radius:12px;background:#f8fafc}.pol-d.p>summary{min-height:48px;font-size:14px;color:#0f172a}.pol-d.p>div{padding:0 15px 13px;font-size:14px;line-height:1.65;color:#334155}
+#view-policy:has(.pol-d) .policy-nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -4px 14px}#view-policy:has(.pol-d) .policy-nav .chip{flex:0 0 auto}
+/* parent dashboard */
+#ppxTabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:0 0 14px;padding:4px;border:1px solid #dbe3ef;border-radius:16px;background:#fff}#ppxTabs button{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 4px;border:0;border-radius:12px;background:none;color:#475569;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer}#ppxTabs button[aria-selected=true]{background:#1d4ed8;color:#fff}#ppxTabs svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#ppxTabs u{position:absolute;top:5px;right:calc(50% - 20px);width:9px;height:9px;border-radius:50%;background:#dc2626}
+@media(max-width:759px){#ppxTabs{position:fixed;left:0;right:0;bottom:0;z-index:96;margin:0;padding:5px 6px calc(5px + env(safe-area-inset-bottom));border:0;border-top:1px solid #dbe3ef;border-radius:0;box-shadow:0 -6px 18px rgba(15,23,42,.08)}#ppxTabs button{flex-direction:column;gap:2px;min-height:54px;font-size:12.5px}#ppxTabs button[aria-selected=true]{background:#e8efff;color:#1d4ed8}body.ppx-on{padding-bottom:78px!important}body.ppx-on.ppx-type #ppxTabs{display:none}}
+body.ppx-on :is(.bottom-bar,.btn-demo-sm,.wd-tel,#toTopBtn,.ff-line,footer .fc-call,.dcta.call),body.ppx-on #view-parent-portal>.app-get{display:none!important}
+#ppDashboardBox[data-tab=home] [data-p]:not([data-p~=home]),#ppDashboardBox[data-tab=teacher] [data-p]:not([data-p~=teacher]),#ppDashboardBox[data-tab=fees] [data-p]:not([data-p~=fees]),#ppDashboardBox[data-tab=help] [data-p]:not([data-p~=help]),#ppDashboardBox:not([data-tab=help]) #ppxHelp,#ppDashboardBox[data-tab=help] #ppInquiriesList{display:none!important}
+#ppDashboardBox>.ppx-hd{margin-bottom:14px;padding:16px;border-radius:20px;background:linear-gradient(135deg,#1d4ed8,#14296b)!important;box-shadow:0 16px 30px -20px rgba(20,41,107,.8)}.ppx-hd>div:first-child{flex-wrap:nowrap!important;align-items:center!important}.ppx-hd .badge{display:none}.ppx-hd h2{margin:0!important}
+.pp-card{padding:18px 16px;border:1px solid #e2e8f0;border-radius:20px;box-shadow:0 14px 30px -24px rgba(20,41,107,.6)}.pp-card>:first-child h3{line-height:1.35}.pp-card>:is(.pp-tutor-box,.pp-section)[data-p=teacher],.pp-card>[data-p=fees]{margin-top:0!important}.pp-card>.ppx-d,.pp-card>[id^=ppRec-]{margin-top:12px!important}#view-policy:has(.pol-d) #policyContent>p{margin-bottom:14px}.pp-tutor-box{padding:15px;border-radius:16px}.pp-tutor-box>div>div+div{display:grid!important;grid-template-columns:1fr 1fr;width:100%;gap:9px!important}.pp-tutor-box .btn{min-height:46px;border-radius:13px;font-size:14px}.pp-card [id^=ppRec-]{border:1px solid #c7d2fe!important;border-radius:16px;padding:15px;box-shadow:none}.pp-card [id^=ppRecList-]>.btn{width:100%;min-height:50px;border-radius:14px;font-size:15px}
+.pp-coord-box{margin-top:12px;padding:14px;border-radius:16px}.pp-coord-box>div:first-child{width:100%}.pp-coord-box>div:first-child>div:first-child{font-size:14.5px}.pp-coord-box>div:first-child>div+div{display:none}.pp-coord-box>div:last-child{display:grid!important;grid-template-columns:1fr 1fr;width:100%;gap:9px!important}.pp-coord-box .btn{min-height:46px;border-radius:13px;font-size:14px}
+.ppx-q{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.ppx-q button{min-height:76px;padding:12px 13px;border:1px solid #dbe3ef;border-radius:16px;background:#f8fafc;text-align:left;font-family:inherit;cursor:pointer}.ppx-q small{display:block;font-size:12.5px;font-weight:700;color:#475569}.ppx-q b{display:block;margin-top:4px;font-size:15px;line-height:1.3;color:#14296b;overflow-wrap:anywhere}
+.ppx-d{margin-top:12px;border:1px solid #dbe3ef;border-radius:16px;background:#fff}.ppx-d>summary{display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 15px;list-style:none;cursor:pointer}.ppx-d>summary::-webkit-details-marker{display:none}.ppx-d>summary>i{flex:0 0 38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#eff6ff;font-style:normal;font-size:18px}.ppx-d>summary>span{flex:1;min-width:0;font-size:15px;font-weight:700;color:#0f172a}.ppx-d>summary small{display:block;margin-top:1px;font-size:12.5px;font-weight:500;color:#475569}.ppx-d>summary::after{content:"";flex:0 0 8px;height:8px;margin-top:-4px;border:solid #1d4ed8;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}.ppx-d[open]>summary::after{margin-top:5px;transform:rotate(225deg)}.ppx-d[open]{border-color:#93c5fd}.ppx-d>:not(summary){margin:0 15px 15px!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+.ppx-l{margin:4px 0 8px;font-size:14px;font-weight:700;color:#0f172a}.ppx-s{display:flex;gap:4px;margin:0 0 4px}.ppx-s button{flex:1 1 0;min-height:48px;border:0;border-radius:13px;background:#f1f5f9;font-size:27px;line-height:1;color:#94a3b8;cursor:pointer}.ppx-s button.on{background:#fef3c7;color:#d97706}.ppx-w{min-height:20px;margin:0 0 12px;font-size:13px;font-weight:600;color:#475569}
+.ppx-c{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.ppx-c button{min-height:44px;padding:8px 14px;border:1.5px solid #cbd5e1;border-radius:99px;background:#fff;font-family:inherit;font-size:14px;font-weight:600;color:#1e293b;cursor:pointer}.ppx-c button.on{border-color:#1d4ed8;background:#1d4ed8;color:#fff}.ppx-c .m{border-style:dashed;color:#1d4ed8}.ppx-c:not(.all) .x:not(.on){display:none}.ppx-c.all .m{display:none}
+.pp-feedback-box .field label{font-size:14px!important;color:#0f172a}.pp-feedback-box .input,.pp-pay-box .input{min-height:50px;border-radius:13px;font-size:15px!important}.pp-feedback-box textarea.input{min-height:88px;resize:none}.pp-feedback-box>.grid-2:last-child .btn{min-height:50px;border-radius:14px;font-size:14.5px}.pp-feedback-box .ppx-hid{display:none!important}
+.pp-pay-box{padding:0;border:0;background:none}.ppx-fee{padding:18px;border-radius:18px;background:linear-gradient(135deg,#f0f9ff,#e0f2fe);border:1px solid #bae6fd}.ppx-fee small{display:block;font-size:13px;font-weight:700;color:#475569}.ppx-fee b{display:block;margin-top:3px;font-size:28px;line-height:1.2;color:#0c4a6e}.ppx-fee+div{margin-top:12px!important}.pp-pay-box .pay-tab{min-height:48px;border-radius:13px}
+#ppxHelp>div{margin:0 0 14px;padding:8px 16px;border:1px solid #e2e8f0;border-radius:20px;background:#fff;box-shadow:0 14px 30px -24px rgba(20,41,107,.6)}#ppxHelp h3{margin:10px 0 2px;font-size:17px;color:#14296b}#ppxHelp p{margin:0 0 12px;font-size:13.5px;color:#475569}#ppxHelp .c{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 10px}#ppxHelp .c a{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:15px;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;font-size:15px;font-weight:700;text-decoration:none}#ppxHelp .c a+a{background:linear-gradient(135deg,#16a34a,#15803d)}
+#ppxHelp .r{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:52px;padding:0;border:0;border-top:1px solid #eef2f7;background:none;font-family:inherit;font-size:15px;font-weight:600;color:#0f172a;text-align:left;cursor:pointer}#ppxHelp .r::after{content:"›";font-size:22px;color:#94a3b8}#ppxHelp h3+.r{border-top:0}#ppxHelp .r.out{color:#b91c1c}
+@media(min-width:760px){.ppx-q{grid-template-columns:repeat(2,minmax(0,260px))}#ppxHelp{max-width:560px}.ppx-d,.ppx-fee{max-width:620px}}
+.tpx-how ol{margin:4px 0 14px;padding:0;list-style:none;counter-reset:h}.tpx-how li{position:relative;margin:0;padding:11px 0 11px 46px;font-size:14px;line-height:1.5;color:#475569;counter-increment:h}.tpx-how li::before{content:counter(h);position:absolute;left:0;top:11px;width:32px;height:32px;display:grid;place-items:center;border-radius:11px;background:#e8efff;color:#1d4ed8;font-weight:800}.tpx-how li b{display:block;font-size:15px;color:#0f172a}#tpxList>p.tpx-m{padding:20px!important;margin-bottom:12px!important}.tpx-pg>h3{justify-content:flex-start!important}
+.cr-t{display:grid;gap:8px}.cr-t>div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:14px;background:#eff6ff}.cr-t .g{background:#f0fdf4}.cr-t .r{background:#fff7ed}.cr-t span{font-size:14px;line-height:1.4;font-weight:600;color:#0f172a}.cr-t small{display:block;margin-top:2px;font-size:13px;font-weight:500;color:#475569}.cr-t b{flex:none;font-size:23px;color:#1d4ed8}.cr-t .g b{color:#15803d}.cr-t .r b{color:#c2410c}.cr-n{margin:10px 0 0!important;font-size:13.5px;line-height:1.55;color:#334155}
+/* teacher app */
+body:has(#tpxHome[hidden]) #tpxAv{display:none}
+#tpxRules{padding:16px 14px;scroll-margin-top:80px}#tpxRules>h3,.tpx-c>h3{font-size:17px}#tpxRules .pol-d summary::after{margin-left:8px}#tpxRules .pol-d div p{margin:10px 0 0}#tpxRules .pol-d>div>p:first-child{margin:0}#tpxRules ul{margin:0;padding:0}#tpxRules li{margin:0 0 6px 18px;font-size:14px}#tpxRules>.tpx-b{margin-top:4px}
+.tpx-pg{padding:6px 16px 8px}.tpx-pg>h3{display:flex;align-items:center;gap:10px;margin:8px 0 6px!important;font-size:16.5px!important;color:#14296b}.tpx-pg>h3 i{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:#eff6ff;font-style:normal;font-size:17px}.tpx-pg>div{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:12px;padding:11px 0;border-top:1px solid #eef2f7}.tpx-pg small{font-size:13.5px;line-height:1.45;color:#64748b}.tpx-pg b{font-size:14.5px;line-height:1.45;font-weight:700;color:#0f172a;overflow-wrap:anywhere;white-space:pre-line}.tpx-pg .no{color:#b45309}
+#tpxList>p.tpx-m{padding:34px 20px;text-align:center;font-size:14.5px}#tpxList>p.tpx-m::before{content:"📖";display:grid;place-items:center;width:60px;height:60px;margin:0 auto 12px;border-radius:20px;background:#eff6ff;font-size:27px}
+body.in-app .tpx-c{border-radius:20px;padding-left:16px;padding-right:16px}body.in-app .tpx-seg{padding:4px;border:1px solid #dbe3ef;border-radius:16px}body.in-app .tpx-seg button{border-radius:12px}
+@media(min-width:1000px){#tpxView:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:start}#tpxView>:is(.tpx-sg,.tpx-b){grid-column:1/-1}}
+</style>
+<script id="ppx-js">
+/* 26 Dec 2026, Director: the parent dashboard in 4 tabs (Home, Teacher, Fees, Help), app and website.
+   The page still draws everything as before (same fields, same buttons, same saving); here each part is only put under its tab, and what is not needed now stays closed. */
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, TAB = "home", who = "", BOX = $("ppDashboardBox"); if (!BOX) return;
+  var IC = { home: '<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>', teacher: '<circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.500-6 8-6s6.500 2 8 6"/>', fees: '<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 11h18M7 15h4"/>', help: '<path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="3" y="13" width="4" height="6" rx="2"/><rect x="17" y="13" width="4" height="6" rx="2"/><path d="M19 19c0 2-2.500 2.500-5 2.500"/>' };
+  function show(t, top) { TAB = t; BOX.dataset.tab = t; [].forEach.call(BOX.querySelectorAll("#ppxTabs button"), function (b) { b.setAttribute("aria-selected", String(b.dataset.t === t)); }); if (top) window.scrollTo(0, 0); }
+  function build() {
+    if ($("ppxTabs")) return; var hd = BOX.firstElementChild; hd.classList.add("ppx-hd");
+    var tb = document.createElement("div"); tb.id = "ppxTabs"; tb.setAttribute("role", "tablist"); tb.setAttribute("aria-label", "Parent dashboard");
+    tb.innerHTML = [["home", "Home"], ["teacher", "Teacher"], ["fees", "Fees"], ["help", "Help"]].map(function (t) { return '<button type="button" role="tab" data-t="' + t[0] + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + IC[t[0]] + "</svg><span>" + t[1] + "</span></button>"; }).join("");
+    tb.onclick = function (e) { var b = e.target.closest("button"); if (b) show(b.dataset.t, true); }; hd.after(tb);
+    var h = document.createElement("div"); h.id = "ppxHelp";
+    h.innerHTML = '<div><h3>We are here to help</h3><p>Daily 7:00 AM – 9:30 PM</p><div class="c"><a href="tel:+919919666650">📞 Call</a><a href="https://wa.me/919919991185" target="_blank" rel="noopener">💬 WhatsApp</a></div><button type="button" class="r" data-k="demo">Book another free demo</button></div>' +
+      '<div><h3>Policies</h3>' + [["demo", "Free Demo"], ["refund", "Refund & Cancellation"], ["terms", "Terms & Conditions"], ["service", "Service Delivery"], ["privacy", "Privacy"], ["disclaimer", "Disclaimer"]].map(function (p) { return '<button type="button" class="r" data-pol="' + p[0] + '">' + p[1] + "</button>"; }).join("") + "</div>" +
+      '<div><button type="button" class="r out" data-k="out" style="border-top:0">Log out</button></div>';
+    h.onclick = function (e) { var b = e.target.closest("button"); if (!b) return; if (b.dataset.pol) { window.__polWho = "parent"; openPolicy(b.dataset.pol); } else if (b.dataset.k === "out") ppLogout(); else openInquiry("New Inquiry"); };
+    BOX.appendChild(h);
+    var ex = hd.querySelector('button[onclick="ppLogout()"]'); if (ex) ex.style.display = "none"; // now in Help
+    var sync = function () { document.body.classList.toggle("ppx-on", $("view-parent-portal").classList.contains("active") && BOX.style.display !== "none"); };
+    new MutationObserver(sync).observe(BOX, { attributes: true, attributeFilter: ["style"] }); new MutationObserver(sync).observe($("view-parent-portal"), { attributes: true, attributeFilter: ["class"] }); sync();
+    var tm, ty = function () { clearTimeout(tm); tm = setTimeout(function () { var a = document.activeElement; document.body.classList.toggle("ppx-type", !!(a && a.matches && a.matches("#ppDashboardBox :is(input,textarea)"))); }, 120); }; BOX.addEventListener("focusin", ty); BOX.addEventListener("focusout", ty);
+  }
+  function fold(el, icon, title, sub, open) { var d = document.createElement("details"); d.className = "ppx-d"; d.open = !!open; d.innerHTML = "<summary><i></i><span><em></em><small></small></span></summary>"; d.querySelector("i").textContent = icon; var em = d.querySelector("em"); em.style.fontStyle = "normal"; em.textContent = title; d.querySelector("small").textContent = sub; el.before(d); d.appendChild(el); return d; }
+  var SHORT = { "Liked Tutor - Confirm Classes": "👍 Liked, start classes", "Classes Going Well": "😊 Classes going well", "Demo On Hold": "⏸️ Deciding later", "Reschedule Demo": "🔄 Change demo time", "Demo Declined / Rejected": "❌ Not suitable", "Need Another Tutor / Replacement": "🔁 Need another teacher", "Issue / Complaint": "⚠️ Report a problem" };
+  function feedback(box, l, st, hasT, key) {
+    var rate = $("ppRate-" + key), ver = $("ppVerdict-" + key); if (!rate || !ver) return;
+    box.firstElementChild.classList.add("ppx-hid"); var g = rate.closest(".grid-2"); g.classList.add("ppx-hid");
+    var lb = box.querySelectorAll(":scope > .field label"); if (lb[0]) lb[0].textContent = "Class timing"; if (lb[1]) lb[1].textContent = hasT ? "Your message (optional)" : "Your message";
+    var tx = $("ppFbText-" + key); if (tx) tx.placeholder = hasT ? "Teaching, timing, or anything else" : "Write here for your coordinator";
+    var sv = $("ppFbBtn-" + key); if (sv) { sv.textContent = "Save"; var w = sv.nextElementSibling; if (w) w.textContent = "💬 WhatsApp"; }
+    if (hasT) {
+      var words = ["", "Not satisfied", "Needs improvement", "Average", "Good", "Excellent"], u = document.createElement("div");
+      u.innerHTML = '<div class="ppx-l">How is the teacher?</div><div class="ppx-s" role="group" aria-label="Rating">' + [1, 2, 3, 4, 5].map(function (n) { return '<button type="button" data-n="' + n + '" aria-label="' + n + " star, " + words[n] + '">★</button>'; }).join("") + '</div><div class="ppx-w"></div><div class="ppx-l">Your decision</div><div class="ppx-c"></div>';
+      var paint = function () { var n = Number(String(rate.value)[0]) || 0; [].forEach.call(u.querySelectorAll(".ppx-s button"), function (b) { b.classList.toggle("on", Number(b.dataset.n) <= n); b.setAttribute("aria-pressed", String(Number(b.dataset.n) === n)); }); u.querySelector(".ppx-w").textContent = words[n]; [].forEach.call(u.querySelectorAll(".ppx-c [data-v]"), function (b) { b.classList.toggle("on", b.dataset.v === ver.value); b.setAttribute("aria-pressed", String(b.dataset.v === ver.value)); }); };
+      var first = st.started || st.payDue ? ["Classes Going Well", "Need Another Tutor / Replacement", "Issue / Complaint"] : st.now === 4 ? ["Liked Tutor - Confirm Classes", "Demo On Hold", "Demo Declined / Rejected", "Need Another Tutor / Replacement"] : ["Reschedule Demo", "Liked Tutor - Confirm Classes", "Demo Declined / Rejected"], c = u.querySelector(".ppx-c");
+      var vals = [].map.call(ver.options, function (o) { return o.value; }).filter(Boolean); first.concat(vals.filter(function (v) { return first.indexOf(v) === -1; })).forEach(function (v) { var b = document.createElement("button"); b.type = "button"; b.dataset.v = v; b.textContent = SHORT[v] || v; if (first.indexOf(v) === -1) b.className = "x"; c.appendChild(b); });
+      var m = document.createElement("button"); m.type = "button"; m.className = "m"; m.textContent = "More"; c.appendChild(m);
+      u.onclick = function (e) { var b = e.target.closest("button"); if (!b) return; if (b === m) { c.classList.add("all"); return; } if (b.dataset.n) { var o = [].filter.call(rate.options, function (o) { return o.value[0] === b.dataset.n; })[0], v = o ? o.value : ""; rate.value = rate.value === v ? "" : v; } else ver.value = ver.value === b.dataset.v ? "" : b.dataset.v; paint(); };
+      g.before(u); paint();
+    }
+    var done = l.parentRating || l.parentDemoVerdict;
+    return fold(box, hasT ? "⭐" : "⏰", hasT ? (st.now === 4 && !l.parentDemoVerdict ? "How was the demo?" : "Rate teacher or change timing") : "Change timing or send a message", hasT ? (done ? "Last: " + [l.parentRating, l.parentDemoVerdict && (SHORT[l.parentDemoVerdict] || l.parentDemoVerdict).replace(/^\S+ /, "")].filter(Boolean).join(", ") : "Your coordinator gets it at once") : (l.parentPreferredTutorTiming || l.classTiming || l.timing || "For your coordinator"), hasT && st.now === 4 && !l.parentDemoVerdict);
+  }
+  function pay(box, l, key, ok, paid) {
+    var amt = document.createElement("div"); amt.className = "ppx-fee"; amt.innerHTML = "<small></small><b></b>"; amt.firstChild.textContent = ok ? "First-month fee to pay" : "First-month fee"; amt.lastChild.textContent = ok ? "₹" + Number(l.monthlyFee).toLocaleString("en-IN") : "Not fixed yet"; if (paid) amt.firstChild.textContent = "First-month fee, paid";
+    var pp = $("ppPayPp-" + key), rest = document.createElement("div"), tab = parentPortalPayTab[l.id] || "phonepe";
+    [].slice.call(box.children).forEach(function (x, i) { if (x !== pp && i) rest.appendChild(x); }); box.firstElementChild.style.display = "none"; box.appendChild(amt); if (pp) box.appendChild(pp); box.appendChild(rest);
+    fold(rest, "💳", "Other ways to pay", "Razorpay, Paytm, GPay, or fee already paid", tab !== "phonepe");
+  }
+  function arrange() {
+    build(); if (!activeParentSession) return;
+    var id = activeParentSession.phone + "|" + (activeParentSession.phone ? "" : activeParentSession.leadId); if (id !== who) { who = id; TAB = "home"; }
+    if (activeParentSession.focusPay) { TAB = "fees"; activeParentSession.focusPay = false; }
+    var due = false, cards = BOX.querySelectorAll("#ppInquiriesList > .pp-card"), many = cards.length > 1;
+    [].forEach.call(cards, function (c) {
+      var pb = c.querySelector('[id^="ppPayBox-"]'), key = pb && pb.id.slice(9), l = key && portalLeadsPool.filter(function (x) { return x && safeDomId(x.id) === key; })[0]; if (!l) return;
+      var tut = resolveAssignedTutor(l), hasT = !!(tut && (tut.name || tut.label)), st = ppStageInfo(l, hasT), ok = (l.feeConfirmed === true || String(l.feeConfirmed).toLowerCase() === "true") && Number(l.monthlyFee) >= 100, paid = /^\s*paid\b/i.test(String(l.parentPaymentStatus || ""));
+      if (st.payDue && !paid) due = true;
+      [].slice.call(c.children).forEach(function (x, i) {
+        var p = i === 0 ? (many ? "home teacher fees" : "home") : /pp-track|pp-coord/.test(x.className) || /Coordinator Update/.test(x.textContent.slice(0, 60)) ? "home" : x === pb ? "fees" : "teacher"; x.dataset.p = p;
+        if (/pp-feedback-box/.test(x.className)) { var d = feedback(x, l, st, hasT, key); if (d) d.dataset.p = "teacher"; }
+        else if (x.querySelector(".pp-timeline")) { x.firstElementChild.style.display = "none"; fold(x, "📜", "Past teachers", x.querySelectorAll(".pp-timeline-item").length + " in the list, with your feedback").dataset.p = "teacher"; }
+      });
+      var bt = c.querySelectorAll(".pp-coord-box .btn"); if (bt[0]) bt[0].textContent = "📞 Call"; if (bt[1]) bt[1].textContent = "💬 WhatsApp";
+      var q = document.createElement("div"); q.className = "ppx-q"; q.dataset.p = "home"; q.innerHTML = '<button type="button" data-t="teacher"><small>Teacher</small><b></b></button><button type="button" data-t="fees"><small>First-month fee</small><b></b></button>';
+      var b = q.querySelectorAll("b"); b[0].textContent = hasT ? tut.name || tut.label : st.closed ? "Inquiry closed" : "See teachers"; b[1].textContent = paid ? "Paid ✅" : ok ? "Pay ₹" + Number(l.monthlyFee).toLocaleString("en-IN") : "Not fixed yet"; q.onclick = function (e) { var x = e.target.closest("button"); if (x) show(x.dataset.t, true); };
+      c.querySelector(".pp-coord-box").before(q);
+      pay(pb, l, key, ok, paid);
+    });
+    var f = BOX.querySelector('#ppxTabs [data-t="fees"]'), dot = f.querySelector("u"); if (due && !dot) f.insertAdjacentHTML("beforeend", "<u></u>"); if (!due && dot) dot.remove();
+    var n = cards.length, sb = $("ppParentSub"); if (sb && n && sb.firstChild) sb.firstChild.textContent = "+91 " + (activeParentSession.phone || "") + " · " + n + (n > 1 ? " inquiries" : " inquiry");
+    show(TAB);
+  }
+  var r0 = renderParentPortalDashboard; renderParentPortalDashboard = function () { var x = r0.apply(this, arguments); arrange(); return x; };
+})();
+</script>
+<style id="al-css">
+/* 26 Dec 2026: the app's login page: blue top, white sheet down to the bottom of the screen */
+.al-top,.al-help{display:none}
+body.in-app:has(#view-tutor-portal.active>#tpLookupBox:not([style*="display: none"])) .topbar,body.in-app:has(#view-parent-portal.active>#ppLookupBox:not([style*="display: none"])) .topbar,body.in-app:has(#view-tutor-portal.active>#tpLookupBox:not([style*="display: none"])) .ff-line,body.in-app:has(#view-parent-portal.active>#ppLookupBox:not([style*="display: none"])) .ff-line{display:none!important}
+body.in-app:has(#view-tutor-portal.active>#tpLookupBox:not([style*="display: none"])),body.in-app:has(#view-parent-portal.active>#ppLookupBox:not([style*="display: none"])){background:linear-gradient(160deg,#2563eb,#14296b) fixed;padding:0!important}
+body.in-app:has(#view-tutor-portal.active>#tpLookupBox:not([style*="display: none"])) main.wrap,body.in-app:has(#view-parent-portal.active>#ppLookupBox:not([style*="display: none"])) main.wrap{max-width:none;margin:0;padding:0}
+body.in-app #view-tutor-portal.active:has(>#tpLookupBox:not([style*="display: none"])),body.in-app #view-parent-portal.active:has(>#ppLookupBox:not([style*="display: none"])){display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;animation:none}
+body.in-app #view-tutor-portal.active:has(>#tpLookupBox:not([style*="display: none"]))>.al-top,body.in-app #view-parent-portal.active:has(>#ppLookupBox:not([style*="display: none"]))>.al-top{display:flex;flex:1 0 auto;flex-direction:column;align-items:center;justify-content:center;padding:30px 18px 26px;color:#fff;text-align:center}
+.al-top img{width:78px;height:78px;border-radius:20px;border:3px solid rgba(255,255,255,.9);box-shadow:0 14px 30px -12px rgba(0,0,0,.6)}.al-top b{margin-top:12px;font-size:25px;line-height:1.25;font-weight:800}.al-top span{font-size:14.5px;color:#dbeafe}
+.al-top p{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:14px 0 0}.al-top i{padding:6px 11px;border:1px solid rgba(255,255,255,.3);border-radius:99px;background:rgba(255,255,255,.13);font-size:12.5px;font-style:normal;font-weight:600}
+body.in-app #view-tutor-portal.active:has(>#tpLookupBox:not([style*="display: none"]))>.card,body.in-app #view-parent-portal.active:has(>#ppLookupBox:not([style*="display: none"]))>.card{display:flex;flex:1.6 0 auto;flex-direction:column;width:100%;max-width:none!important;margin:0!important;padding:26px 20px calc(16px + env(safe-area-inset-bottom));border:0;border-radius:30px 30px 0 0;box-shadow:0 -14px 40px -18px rgba(0,0,0,.45)}
+body.in-app #tpLookupBox>*,body.in-app #ppLookupBox>*{width:100%;max-width:480px;margin-left:auto;margin-right:auto}
+body.in-app #tpLookupForm .field,body.in-app #ppLookupForm .field{margin-bottom:16px}body.in-app #tpLookupForm .input,body.in-app #ppLookupForm .input{min-height:54px;border-radius:15px;background:#f8fafc;font-size:16px}body.in-app #tpLookupBtn,body.in-app #ppLookupBtn{min-height:56px;border-radius:15px;font-size:16.5px}
+body.in-app .al-help{display:block;margin-top:auto;padding-top:22px;text-align:center}.al-help p{margin:0 0 9px;font-size:13px;color:#475569}.al-help div{display:grid;grid-template-columns:1fr 1fr;gap:10px}.al-help div a{display:flex;align-items:center;justify-content:center;min-height:50px;border:1.5px solid #bfdbfe;border-radius:14px;background:#eff6ff;color:#1d4ed8;font-size:15px;font-weight:700;text-decoration:none}.al-help div .w{border-color:#bbf7d0;background:#f0fdf4;color:#166534}.al-help .t{display:inline-block;margin-top:6px;padding:10px;color:#475569;font-size:13px}
+body.in-app .ta-on>.ta-wait{margin-top:auto;margin-bottom:auto}
+body.in-app #tpLookupBox>h2,body.in-app #ppLookupBox>h2{margin:0 auto 4px!important}
+@media (max-height:810px){.al-top{padding:16px 18px 18px!important}.al-top img{width:60px;height:60px;border-radius:16px}.al-top b{margin-top:8px;font-size:22px}.al-top p{margin-top:9px}body.in-app #tpLookupBox,body.in-app #ppLookupBox{padding-top:20px!important}body.in-app .al-help{padding-top:14px}body.in-app #tpLookupBox>h2+p,body.in-app #ppLookupBox>h2+p{margin-bottom:12px!important}body.in-app #tpLookupForm .field,body.in-app #ppLookupForm .field{margin-bottom:12px}}
+body.in-app #view-home>*:not(.app-back):not(#paymentHub):not(:has(#paymentHub)),body.in-app #view-home .duo>*:not(#paymentHub),body.in-app #view-inquiry [onclick*="navigateTo('tutor')"],body.in-app #view-tutor [onclick*="navigateTo('inquiry')"],body.in-app #view-tutor [onclick*="openInquiry("]{display:none!important}
+</style>
 <script id="ff-js">
 /* 26 Dec 2026, Director: on the parent form and the teacher form the long footer is hidden; one thin line shows in its place. Every other page keeps the full footer. */
 (function () {
@@ -10662,8 +10857,22 @@ body.in-app #ppDashboardBox .btn-red{border:1px solid rgba(255,255,255,.4);backg
     document.body.classList.add("in-app");
     // the website's menu is not needed in the app; the name on top opens the app's own first page
     var br = document.querySelector(".topbar .brand"); if (br) { br.setAttribute("aria-label", "Home"); br.onclick = function () { navigateTo(app === "tutor" ? "tutor-portal" : "parent-portal"); }; }
+    // every other page of the website goes to the app's own first page; the home page opens only as the payment page (nothing else on it shows)
+    var main = app + "-portal", ok = app === "tutor" ? ["tutor-portal", "policy", "tutor", "tutor-success"] : ["parent-portal", "policy", "inquiry", "inquiry-success"], pay = 0, nav0 = navigateTo;
+    navigateTo = function (v, q) { var p = v === "home" && Date.now() - pay < 1500; return nav0(p || ok.indexOf(v) !== -1 ? v : main, p ? true : q); };
+    ["scrollToPay_", "scrollToSection"].forEach(function (n) { var o = window[n]; window[n] = function (x) { if (n === "scrollToPay_" || x === "paymentHub") pay = Date.now(); return o.apply(this, arguments); }; });
+    var hm = document.getElementById("view-home"), hb = document.createElement("button"); hb.type = "button"; hb.className = "btn btn-outline btn-sm app-back"; hb.style.marginBottom = "10px"; hb.onclick = function () { navigateTo(main); }; hm.insertBefore(hb, hm.firstChild);
+    [].forEach.call(document.querySelectorAll(".view > .btn-outline, .view .btn-outline[onclick=\"navigateTo('home')\"]"), function (b) { if (b === hb || /Back to Home/.test(b.textContent)) b.textContent = "← Back"; });
+    document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest('a[href*="free-demo-policy.html"]'); if (a) { e.preventDefault(); openPolicy("demo"); } }, true);
+    if (document.querySelector(".view.active") === hm) navigateTo(main);
     var bt = document.querySelector(".topbar .brand-txt p"); if (bt) bt.textContent = app === "tutor" ? "Teacher App" : "Parent App";
     [["tpLookupBox", "Teacher Login", "Login with your registered mobile number and email or Tutor ID."], ["ppLookupBox", "Parent Login", "Login with your registered mobile number and Lead ID."]].forEach(function (x) { var h = document.querySelector("#" + x[0] + " > h2"), t = document.querySelector("#" + x[0] + " > h2 + p"); if (h) h.textContent = x[1]; if (t) t.textContent = x[2]; });
+    [["tpLookupBox", "tutor", "Teacher", ["Tuitions near you", "Your profile", "Payments"]], ["ppLookupBox", "parent", "Parent", ["Free demo", "Your teacher", "Fees"]]].forEach(function (x) {
+      var b = document.getElementById(x[0]); if (!b) return;
+      var h = document.createElement("div"); h.className = "al-top"; h.innerHTML = '<img src="app-' + x[1] + '-192.png" alt=""><b>Alenn ' + x[2] + ' App</b><span>Alenn Tuition Bureau</span><p>' + x[3].map(function (t) { return "<i>" + t + "</i>"; }).join("") + "</p>"; b.parentNode.insertBefore(h, b);
+      var d = document.createElement("div"); d.className = "al-help"; d.innerHTML = '<p>Need help? Daily 7:00 AM – 9:30 PM</p><div><a href="tel:+919919666650">📞 Call</a><a class="w" href="https://wa.me/919919991185" target="_blank" rel="noopener">💬 WhatsApp</a></div><a class="t" href="#policy-terms">Policies</a>'; b.appendChild(d);
+      d.querySelector(".t").onclick = function () { openPolicy("terms"); return false; };
+    });
     var ex = document.querySelector('#ppDashboardBox button[onclick="ppLogout()"]'); if (ex) ex.textContent = "Log out";
   }
   function set() { document.body.classList.toggle("on-form", !!app || v.some(function (x) { return x.classList.contains("active"); })); }
