@@ -787,6 +787,7 @@ details.fm-more[open]>summary{margin-bottom:10px}
 #view-home .office-btns > :first-child{grid-column: 1 / -1}
 #view-home .office-btns .btn{padding: 11px 8px;font-size: 12.5px}
 }
+#inquiryForm .touched:placeholder-shown:valid:not([type=checkbox]),#tutorForm .touched:placeholder-shown:valid:not([type=checkbox]){background-image:none;border-color:#cbd5e1}/* an empty optional box gets no green tick */
 </style>
 <script>window.__payHash=String(location.hash||"").toLowerCase();</script>
 <script>window.__pgT0=Date.now();function __botSig(){var v="",l=document.getElementsByName("xq_ref_9");for(var i=0;i<l.length;i++){if(l[i].value){v=l[i].value;break;}}return {xq_ref_9:v,elapsedMs:Date.now()-window.__pgT0};}</script>
@@ -4179,7 +4180,7 @@ function renderExactClassChips() {
   const opts = exactClassOptions(sel.value);
   if (opts.length === 1 && !inp.value.trim()) inp.value = opts[0];
   box.innerHTML = opts.length > 1
-    ? `<span style="font-size:12px;color:var(--muted);width:100%;">Tap the exact class:</span>` + opts.map(o => `<button type="button" class="chip" style="${inp.value.trim() === o ? "background:var(--primary);color:#fff;border-color:var(--primary);" : ""}" onclick="pickExactClass('${esc(o).replace(/'/g, "&#39;")}')">${esc(o)}</button>`).join("")
+    ? `<span style="font-size:12px;color:var(--muted);width:100%;">Tap the exact class:</span>` + opts.map(o => `<button type="button" class="chip${inp.value.trim() === o ? " active" : ""}" style="${inp.value.trim() === o ? "background:var(--primary);color:#fff;border-color:var(--primary);" : ""}" onclick="pickExactClass('${esc(o).replace(/'/g, "&#39;")}')">${esc(o)}</button>`).join("")
     : "";
 }
 function exactClassProblem() {
@@ -8128,7 +8129,9 @@ if(tt){var chk=function(){var end=document.documentElement.scrollHeight-(window.
   function update(f) {
     var box = document.querySelector('.fm-progress[data-form="' + f.id + '"]'); if (!box) return;
     var all = reqFields(f), ok = all.filter(function (x) { return x.type === "checkbox" ? x.checked : (String(x.value || "").trim() !== "" && x.validity.valid); });
+    [].forEach.call(f.querySelectorAll(".fm-err:not(.tk-er)"), function (e) { var bad = [].some.call(e.parentNode.querySelectorAll("input,select,textarea"), function (x) { return (x.closest(".field") || x.parentNode) === e.parentNode && x.type !== "checkbox" && !x.disabled && x.classList.contains("touched") && !x.validity.valid; }); if (!bad) e.remove(); });
     var pct = all.length ? Math.round(ok.length * 100 / all.length) : 0;
+    var nt = document.querySelector("#fdNote-" + (f.id === "tutorForm" ? "tut" : "inq") + ":not(.call) small"), nx = pct >= 100 ? "Everything is filled. Please check once and tap Submit." : "Please complete the rest and submit."; if (nt && /^(Please complete the rest|Everything is filled)/.test(nt.textContent) && nt.textContent !== nx) nt.textContent = nx;
     box.querySelector(".fm-bar span").style.width = pct + "%";
     box.querySelector("small").textContent = box ? (pct >= 100 ? "✅ All filled, ready to submit" : ok.length + " of " + all.length + " required filled") : pct >= 100 ? "✅ All required details filled — ready to submit!" : (ok.length + " of " + all.length + " required details filled");
   }
@@ -8989,10 +8992,10 @@ var TK_ = (function () {
       if (st.kid2) return;
       if (from === "exact") {
         var ex = $("exact"); if (!ex) return;
-        var m = String(ex.value || "").match(/\b(1[0-2]|[1-9])(?:st|nd|rd|th)?\b[^0-9]{0,12}?(?:,|&|\+|\/|\band\b|\baur\b)\s*(?:class\s*)?(1[0-2]|[1-9])(?:st|nd|rd|th)?\b/i);
+        var m = String(ex.value || "").match(/\b(nursery|lkg|ukg|1[0-2]|[1-9])(?:st|nd|rd|th)?(?![a-z0-9])[^0-9]{0,12}?(?:,|&|\+|\/|\band\b|\baur\b|और)\s*(?:class\s*)?(nursery|lkg|ukg|1[0-2]|[1-9])(?:st|nd|rd|th)?(?![a-z0-9])/i), nm_ = function (v) { return /^n/i.test(v) ? "Nursery" : /^[lu]/i.test(v) ? v.toUpperCase() : "Class " + v; };
         if (m && m[1] !== m[2]) {
-          st.kid2 = true; st.k2cls = "Class " + m[2];
-          ex.value = "Class " + m[1];
+          st.kid2 = true; st.k2cls = nm_(m[2]);
+          ex.value = nm_(m[1]);
           try { ex.dispatchEvent(new Event("input", { bubbles: true })); } catch (x) {}
           renderKid2(); renderSubjects();
         }
@@ -9003,7 +9006,7 @@ var TK_ = (function () {
     }
     var exI = $("exact"); if (exI) exI.addEventListener("change", function () { autoKid2("exact"); });
     if (exI) exI.addEventListener("blur", function () { autoKid2("exact"); });
-    var nmI = $("name"); if (nmI) nmI.addEventListener("change", function () { autoKid2("name"); });
+    var nmI = $("name"); if (nmI) nmI.addEventListener("change", function () { if (P + "" && !document.getElementById("parent-steps-js")) autoKid2("name"); }); // 28 Dec 2026: on this form only two classes open the 2nd child, not two names
     var k2 = el("k2subj"); if (k2) k2.addEventListener("input", function () { if (st.k2cls) el("k2chips").innerHTML = chipsHtml(SUBJ[groupOfExact(st.k2cls)] || [], k2.value, "s2"); });
     var si = $("subj"); if (si && cfg.subjChips) si.addEventListener("input", function () { renderSubjects(); });
     form.addEventListener("reset", function () { setTimeout(function () { st = { stream: "", kid2: false, k2cls: "", k2how: "", hours: "", start: "", days: "", goals: [], feeUnit: "month", feeCall: false, amt: 0 }; if (el("k2subj")) el("k2subj").value = ""; renderAll(); }, 0); });
@@ -9432,13 +9435,18 @@ try { window.alennSmartTutor({"form": "tpForm", "slots": "tpSlots", "slotChips":
     // show at once, right under that box, a clear note + the button to add the 2nd child's class separately.
     var exactNote = document.createElement("div"); exactNote.className = "ps-k2note ps-h";
     exactNote.innerHTML = '<div>👨‍👧 <b>Two children / two classes?</b> Tap the button below and add the 2nd class separately. <small>दूसरी क्लास के लिए नीचे का बटन दबाएँ।</small></div><button type="button"><b>+</b> Add 2nd child</button>';
-    if (exact && exact.closest(".field")) exact.closest(".field").appendChild(exactNote);
+    var tip2 = document.createElement("small"); tip2.className = "ps-two ps-h"; tip2.innerHTML = '2 children? Write both classes, like 6, 2 · दो बच्चे हों तो दोनों क्लास लिखें <button type="button">+ 2nd child</button>';
+    var toKid = function () { if (!kidBox) return; kidBox.scrollIntoView({ block: "center", behavior: "smooth" }); kidBox.classList.remove("ps-look"); void kidBox.offsetWidth; kidBox.classList.add("ps-look"); };
+    tip2.querySelector("button").addEventListener("click", function () { if (kidBtn) kidBtn.click(); setTimeout(toKid, 60); });
+    var goKid = document.createElement("button"); goKid.type = "button"; goKid.className = "ps-gokid ps-h"; goKid.addEventListener("click", toKid); // the 2nd child is open: one tap takes the parent there
+    var kidSay = function () { var o = kidBox && kidBox.style.display === "block", q = kidBox && kidBox.querySelector("input"), c = kidBox && kidBox.querySelector('[id$="k2cls"] .on,[id$="k2cls"] .active'), t = "👦 2nd child" + (c ? ": " + c.textContent.replace(/^✓\s*/, "").trim() + ". Choose the subjects" : ". Choose the class") + " · दूसरे बच्चे के लिए यहाँ दबाएँ ›"; if (goKid.textContent !== t) goKid.textContent = t; goKid.classList.toggle("ps-h", !o || !!(q && q.value.trim())); };
+    if (exact && exact.closest(".field")) { exact.closest(".field").appendChild(tip2); exact.closest(".field").appendChild(goKid); exact.closest(".field").appendChild(exactNote); }
     exactNote.querySelector("button").addEventListener("click", function () { if (kidBtn) kidBtn.click(); exactNote.classList.add("ps-h"); });
-    var K2RX = /(?:\b(?:1[0-2]|[1-9])(?:st|nd|rd|th)?\b)\s*(?:,|&|\+|\/|\band\b|\baur\b|\bor\b|और)/i;
+    var K2RX = /(?:\b(?:nursery|lkg|ukg|1[0-2]|[1-9])(?:st|nd|rd|th)?\b)\s*(?:,|&|\+|\/|\band\b|\baur\b|\bor\b|और)/i;
     function exactCheck() {
       var kidOpen = kidBox && kidBox.style.display === "block";
       exactNote.classList.toggle("ps-h", kidOpen || !K2RX.test(String(exact.value || "")));
-      hint.classList.toggle("ps-h", !exactNote.classList.contains("ps-h") || kidOpen);
+      hint.classList.add("ps-h"); tip2.classList.toggle("ps-h", !!kidOpen || !exactNote.classList.contains("ps-h"));
     }
     if (exact) { exact.addEventListener("input", exactCheck); exact.addEventListener("keyup", exactCheck); }
     var hintT = 0;
@@ -9492,7 +9500,7 @@ try { window.alennSmartTutor({"form": "tpForm", "slots": "tpSlots", "slotChips":
       ahead.classList.toggle("ps-h", lvl >= 3);
       var say = gotClass ? "Write the exact class first" : "Choose the class first · पहले क्लास चुनें"; if (aheadBtn.textContent !== say) aheadBtn.textContent = say;
       var showHint = lvl >= 2 && !kidOpen && exactNote.classList.contains("ps-h"); // the big note under "Exact Class" already has the button
-      hint.classList.toggle("ps-h", !showHint);
+      hint.classList.add("ps-h"); tip2.classList.toggle("ps-h", !showHint); kidSay();
       
     }
     // phone + email gentle hints (never block the form)
@@ -9527,6 +9535,34 @@ try { window.alennSmartTutor({"form": "tpForm", "slots": "tpSlots", "slotChips":
     apply();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(init, 0); }); else setTimeout(init, 0);
+})();
+</script>
+<script id="fold-js">
+/* 28 Dec 2026: class and subject buttons fold after a choice: the chosen ones stay, "Change" brings the rest back. Only display; the values stay where they were. */
+(function () {
+  function init() {
+    var f = document.getElementById("inquiryForm"); if (!f) return; var st = document.createElement("style");
+    st.textContent = ".fd-on>.chip:not(.active):not(.on),.fd-on>span{display:none!important}.fd-ch{display:inline-flex;align-items:center;min-height:38px;margin:2px 0 8px;padding:0 4px;border:0;background:none;color:#1d4ed8;font-family:inherit;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.fd-ch[hidden]{display:none}.fd-on:not([style*='none']){display:inline-flex!important;width:auto!important;margin-right:8px;vertical-align:middle}.fd-on+.fd-ch{vertical-align:middle;margin:6px 0 0}.ps-two button{display:inline-flex;align-items:center;min-height:32px;padding:0 4px;border:0;background:none;color:#1d4ed8;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer}.ps-gokid{display:block;width:100%;min-height:46px;margin-top:9px;padding:8px 12px;border:1.5px solid #bfdbfe;border-radius:12px;background:#eff6ff;color:#1d4ed8;font-family:inherit;font-size:14.5px;font-weight:700;line-height:1.35;text-align:left;cursor:pointer}.ps-two{display:block;margin-top:7px;font-size:13px;line-height:1.45;color:#475569}";
+    document.head.appendChild(st);
+    var k2 = f.querySelector('[id$="k2cls"]'), ks = f.querySelector('[id$="k2chips"]'), sm = f.querySelector(".sf-stream");
+    var A = [[document.getElementById("inqExactChips"), 1], [sm, 1], [document.getElementById("inqSubjChips"), 0], [k2, 1], [ks, 0]].filter(function (x) { return x[0]; }).map(function (x) {
+      var c = document.createElement("button"); c.type = "button"; c.className = "fd-ch"; c.hidden = true; c.textContent = "Change"; x[0].after(c);
+      var o = { w: x[0], one: x[1], c: c, open: false }; c.onclick = function (e) { e.stopPropagation(); o.open = true; draw(); }; return o;
+    });
+    A.forEach(function (o) { o.c.setAttribute("aria-label", "Change " + (o.one ? o.w === sm ? "stream" : "class" : "subjects")); });
+    function draw() { A.forEach(function (o) { var n = o.w.querySelectorAll(".chip.active,.chip.on").length, all = o.w.querySelectorAll(".chip").length, on = !!n && !o.open && all > n; if (o.w.classList.contains("fd-on") !== on) o.w.classList.toggle("fd-on", on); var h = !on || !o.w.offsetHeight; if (o.c.hidden !== h) o.c.hidden = h; }); }
+    // the page must not jump under the finger when something above folds
+    function calm(t, fn) { var a = t && t.isConnected ? t.getBoundingClientRect().top : null; fn(); if (a !== null && t.isConnected) { var d = t.getBoundingClientRect().top - a; if (Math.abs(d) > 1) window.scrollBy({ top: d, left: 0, behavior: "instant" }); } }
+    f.addEventListener("click", function (e) {
+      var t = e.target, b = t.closest && t.closest(".chip"); if (t.closest && t.closest(".fd-ch")) return; var me = b && A.filter(function (o) { return o.w.contains(b); })[0], full = !!b && /^all subjects$/i.test(b.getAttribute("data-v") || "");
+      if (me && !me.one) me.open = true; // several subjects can be chosen: open until the parent moves on
+      setTimeout(function () { calm(me ? me.w : t, function () { A.forEach(function (o) { if (o !== me) { if (!(o.w.parentNode && t.tagName === "INPUT" && o.w.parentNode.contains(t))) o.open = false; } else if (o.one) o.open = false; else if (full && o.w.querySelector(".sf-all.active")) o.open = false; }); draw(); }); }, 0);
+    }, true);
+    f.addEventListener("focusin", function (e) { var t = e.target; if (!/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName)) return; setTimeout(function () { calm(t, function () { A.forEach(function (o) { if (!o.w.parentNode.contains(t)) o.open = false; }); draw(); }); }, 250); });
+    f.addEventListener("reset", function () { A.forEach(function (o) { o.open = false; }); setTimeout(draw, 50); });
+    setInterval(function () { if (f.offsetParent !== null) draw(); }, 300); draw();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(init, 30); }); else setTimeout(init, 30);
 })();
 </script>
 <script>

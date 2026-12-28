@@ -1492,6 +1492,7 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
         <select id="tmDoc" class="input" aria-label="Tutor Document Verification Status">
           <option>Pending</option>
           <option>Partial Docs</option>
+          <option value="Docs Received (Email) - Director Review">Documents received, to check</option>
           <option>Auto-Verified (Email)</option>
           <option>Verified (Manual Approved)</option>
         </select>
@@ -5583,6 +5584,7 @@ function crmTodayRender_() {
     + row(unassigned.length ? "warn" : "", "🆕", "New leads waiting for a coordinator", "not assigned yet", unassigned.length, "crmTodayLeads_('New Lead')")
     + (old.length ? `<div>${old.map(l => `<div class="crm-tlead" onclick="crmTodayOpenLead_('${esc(String(l.id || ""))}')">👨‍👩‍👧 <b>${esc(l.name || "-")}</b> · ${esc([l.classExam, l.area].filter(Boolean).join(" · "))}</div>`).join("")}</div>` : "")
     + dfRow_(row)
+    + docRow_(row)
     + trRow_(row)
     + (srcN ? row("warn", "🔒", "Source change requests", "a coordinator wants to change a lead source; approve or keep", srcN, "crmGoMoney_()") : "")
     + row("", "📅", "Demos scheduled", "", demo, "crmTodayLeads_('Demo Scheduled')")
@@ -6486,13 +6488,13 @@ if (rangeInfo) {
 const tabBox = document.getElementById("tdTabs");
 if (tabBox) {
   const cnt = { all: visiblePool.length, ready: 0, payDue: 0, docDue: 0, both: 0, full: 0 };
-  visiblePool.forEach(t => { cnt[tutorBucket(t)]++; if (tutorFull_(t)) cnt.full++; });
+  visiblePool.forEach(t => { const bk = tutorBucket(t); if (bk !== "ready" || !tdNoPick_(t)) cnt[bk]++; if (tutorFull_(t)) cnt.full++; });
   if (tdTab === "full" && !cnt.full) tdTab = "all"; tabBox.classList.toggle("six", !!cnt.full);
   tabBox.innerHTML = TD_TABS.concat(cnt.full ? [["full", "Full right now", `<svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M7.500 12h9"/></svg>`, "#475569"]] : []).map(([k, label, icon, col]) =>
     `<button type="button" class="wk-t${tdTab === k ? " on" : ""}${cnt[k] ? "" : " zero"}" aria-pressed="${tdTab === k}" style="--wk:${col}" onclick="setTutorDirTab('${k}')"><span class="wk-n">${icon}${cnt[k]}</span><span class="wk-l">${label}</span></button>`).join("");
 }
 const list = visiblePool.filter(t => {
-if (!(q && !isDir) && (tdTab === "full" ? !tutorFull_(t) : tdTab !== "all" && tutorBucket(t) !== tdTab)) return false; // a coordinator's search looks in all tutors
+if (!(q && !isDir) && (tdTab === "full" ? !tutorFull_(t) : tdTab !== "all" && (tutorBucket(t) !== tdTab || tdTab === "ready" && tdNoPick_(t)))) return false; // a coordinator's search looks in all tutors
 const vm = getValidityMeta(t);
 const verified = isTutorVerified(t);
 const pendingApproval = isPendingApprovalTutor(t);
@@ -6989,6 +6991,12 @@ function dfRow_(row) {
   const all = dfList_(), c = all.filter(dfCb_), w = all.filter(dfWait_).length, a = all.filter(x => !dfCb_(x) && !dfWait_(x)), n = a.length, due = a.filter(dfDue_).length, dir = currentUser && currentUser.role === "director", u = a.filter(x => x.to === "Unassigned").length, cu = dir ? c.filter(x => x.to === "Unassigned").length : 0;
   const top = document.getElementById("dfTop"); if (top) top.innerHTML = c.length ? row("bad", "📞", "Call back requests", c.slice(0, 2).map(x => esc(x.name)).join(", ") + (c.length > 2 ? " and " + (c.length - 2) + " more" : "") + " · first asked " + dfAgo_(c[0].cb) + (cu ? " · " + cu + " not given to a coordinator" : ""), c.length, "crmDrafts_()") : ""; // on top of the page, before everything else
   return row(n ? "warn" : "", "📝", "Forms not finished", [due ? due + " to call today" : "", dir && u ? u + " not given to a coordinator" : "", w ? w + " for a later date" : ""].filter(Boolean).join(" · ") || "name and number left, not submitted", n, "crmDrafts_()");
+}
+function docList_() { return (crmData.tutors || []).filter(t => tdRecv_(t) && !isHiddenRecord(t) && !isTerminatedTutor(t)).sort((a, b) => String(a.docSubmittedDate || "").localeCompare(String(b.docSubmittedDate || ""))); }
+function docRow_(row) { const a = docList_(); return a.length ? row("warn", "📥", "Documents to check", a.slice(0, 2).map(t => esc(t.name)).join(", ") + (a.length > 2 ? " and " + (a.length - 2) + " more" : ""), a.length, "crmDocs_()") : ""; }
+function crmDocs_() { // 28 Dec 2026: teachers whose documents have come and wait for the check
+  const a = docList_(), sh = crmSheet_("📥 Documents to check (" + a.length + ")", (a.length ? `<p class="ff-note" style="margin-top:0">See the photos in the email hometuition34@gmail.com, then open the teacher and choose Verified or Partial Docs.</p>` : `<p class="ff-note" style="margin-top:0">Nothing to check.</p>`) + a.map(t => `<button type="button" class="dc-r" data-id="${esc(String(t.id))}"><span><b>${esc(t.name || "-")}</b><small>${esc([t.phone, t.area].filter(Boolean).join(" · "))}</small><small>${esc([t.docCount ? t.docCount + (Number(t.docCount) === 1 ? " file" : " files") : "", t.docSubmittedDate ? "came on " + policyDmy_(String(t.docSubmittedDate).slice(0, 10)) : "", isRegActiveTutor(t) ? "₹400 paid" : "₹400 due"].filter(Boolean).join(" · "))}</small></span><i>Open ›</i></button>`).join(""));
+  sh.onclick = e => { const b = e.target.closest(".dc-r"); if (!b) return; const x = sh.querySelector("[data-x]"); if (x) x.click(); openTutorModal(b.dataset.id); };
 }
 function dfAgo_(s) { const t = new Date(String(s || "").replace(" ", "T") + ":00+05:30").getTime(), m = Math.max(0, Math.round((Date.now() - t) / 60000)); return isNaN(t) ? "" : m < 60 ? m + " min ago" : m < 1440 ? Math.round(m / 60) + (Math.round(m / 60) === 1 ? " hour ago" : " hours ago") : Math.round(m / 1440) + (Math.round(m / 1440) === 1 ? " day ago" : " days ago"); }
 function dfTell_(x) { // 26 Dec 2026: a ready WhatsApp message for the coordinator who got this form
@@ -7736,7 +7744,7 @@ document.getElementById("tmDocInfo").innerHTML =
 document.getElementById("tmPay").value = tutorPayState(t);
 const rpIn = document.getElementById("tmRegPaid"); if (rpIn) rpIn.value = isPartPaidTutor(t) ? (tutorRegGot(t) || "") : "";
 const rpBox0 = document.getElementById("tmRegPaidBox"); if (rpBox0) rpBox0.style.display = isPartPaidTutor(t) ? "block" : "none";
-document.getElementById("tmDoc").value = t.docStatus || "Pending";
+{ const ds = document.getElementById("tmDoc"), dv = t.docStatus || "Pending"; if (![].some.call(ds.options, o => o.value === dv)) ds.add(new Option(dv, dv)); ds.value = dv; } // a status that is not in the list is never lost
 document.getElementById("tmStatus").value = t.status || "New";
 document.getElementById("tmValidUntil").value = isRegActiveTutor(t) ? vm.date : "";
 { const po = document.getElementById("tmPaidOn"); if (po) { po.value = isRegActiveTutor(t) ? String(t.paidDate || "").slice(0, 10) : ""; po.max = crmTodayIso_(); } }
@@ -7817,7 +7825,7 @@ t.validUntil = document.getElementById("tmValidUntil").value || addDaysISO(t.pai
 } else {
 t.validUntil = "";
 }
-t.docStatus = document.getElementById("tmDoc").value;
+t.docStatus = document.getElementById("tmDoc").value || t.docStatus || "Pending";
 t.unconfirmedCount = rejCount;
 t.status = rejCount >= 3 ? "Terminated (3 Rejections)" : document.getElementById("tmStatus").value;
 t.trusted = document.getElementById("tmTrusted").checked;
@@ -7850,7 +7858,8 @@ t.verifiedBy = currentUser.name;
 saveLocalCrm();
 closeModal("tutorModal");
 refreshCrmUI();
-await postToBackend({ action: "updateTutor", data: t });
+const tSend_ = Object.assign({}, t, { docTouched: window.__tmTouch !== false });
+await postToBackend({ action: "updateTutor", data: tSend_ });
 toast("✅ Tutor updated & synced!");
 }
 function toggleHideCurrentTutor() {
@@ -7921,7 +7930,9 @@ toast("Tutor removed here — now press Save to reopen the lead.");
 }
 /* 25 Dec 2026: what is pending from a teacher, in red wherever a teacher is chosen for a lead.
    Documents not verified: cannot be assigned (the server refuses it too). Payment due: only a red warning. A teacher who already has the tuition stays. */
+function tdNoPick_(t) { return !!currentUser && currentUser.role !== "director" && !!tdBar_(t); } // flagged or terminated: a coordinator cannot choose this teacher, so not in "Fully ready"; still under All
 function tdDocs_(t) { return !!t && String(t.docStatus || "").includes("Verified"); }
+function tdPart_(t) { const n = Number(t && t.docCount) || 0; return t && /Partial/.test(String(t.docStatus || "")) ? "📄 " + (n ? n + (n === 1 ? " photo" : " photos") + " received, rest due" : "Some documents received, rest due") : ""; }
 function tdRecv_(t) { return !!t && !tdDocs_(t) && /Received/.test(String(t.docStatus || "")); }
 function tdDue_(t) { if (!t) return []; const o = []; if (!tdDocs_(t)) o.push(tdRecv_(t) ? "Documents to check" : "Documents due"); if (!isRegActiveTutor(t)) o.push("Payment due"); else if (tutorOver_(t)) o.push("Renewal due"); else if (tutorRegDue(t) > 0) o.push("₹" + tutorRegDue(t) + " due"); return o; }
 function tdTags_(t) { return tdDue_(t).map(x => `<span class="du">🚩 ${esc(x)}</span>`).join(""); }
@@ -9397,17 +9408,20 @@ if (document.getElementById("tmDocAadhaar")) document.getElementById("tmDocAadha
 if (document.getElementById("tmDocSelfie")) document.getElementById("tmDocSelfie").checked = chk.selfie;
 if (document.getElementById("tmDocMarksheet")) document.getElementById("tmDocMarksheet").checked = chk.marksheet;
 if (document.getElementById("tmDocAddress")) document.getElementById("tmDocAddress").checked = chk.address;
+window.__tmDoc0 = tmDocNow_();
 };
+function tmDocNow_() { return document.getElementById("tmId").value + "|" + document.getElementById("tmDoc").value + "|" + ["Aadhaar", "Selfie", "Marksheet", "Address"].map(k => { const e = document.getElementById("tmDoc" + k); return e && e.checked ? 1 : 0; }).join(""); }
 const _origSaveTutorChanges = saveTutorChanges;
 saveTutorChanges = async function() {
 const id = document.getElementById("tmId").value;
 const t = crmData.tutors.find(x => String(x.id) === String(id));
-if (t) {
+window.__tmTouch = window.__tmDoc0 !== tmDocNow_();
+if (t && window.__tmTouch) { // documents not touched: nothing about them is changed by this Save
 t.docAadhaar = !!document.getElementById("tmDocAadhaar")?.checked;
 t.docSelfie = !!document.getElementById("tmDocSelfie")?.checked;
 t.docMarksheet = !!document.getElementById("tmDocMarksheet")?.checked;
 t.docAddress = !!document.getElementById("tmDocAddress")?.checked;
-t.docCount = [t.docAadhaar, t.docSelfie, t.docMarksheet, t.docAddress].filter(Boolean).length;
+t.docCount = Math.max(Number(t.docCount) || 0, [t.docAadhaar, t.docSelfie, t.docMarksheet, t.docAddress].filter(Boolean).length);
 }
 await _origSaveTutorChanges();
 };
@@ -11885,8 +11899,8 @@ function crmTutorCardTidy_(h, t) {
   else if (vm.state === "Expired") st = ["hot", "⏰ Validity expired — renew ₹400"];
   else if (bucket === "ready") st = tutorFull_(t) ? ["warn", "⏸ No new leads now"] : ["ok", "✅ Ready to send leads"];
   else if (bucket === "payDue") st = ["warn", "💸 ₹400 payment due"];
-  else if (bucket === "docDue") st = ["warn", tdRecv_(t) ? "📥 Documents received — check them" : "📄 Documents due"];
-  else st = ["warn", tdRecv_(t) ? "📥 Documents received · ₹400 payment due" : "⏳ Payment and documents due"];
+  else if (bucket === "docDue") st = ["warn", tdRecv_(t) ? "📥 Documents received — check them" : tdPart_(t) || "📄 Documents due"];
+  else st = ["warn", tdRecv_(t) ? "📥 Documents received · ₹400 payment due" : tdPart_(t) ? tdPart_(t) + " · ₹400 due" : "⏳ Payment and documents due"];
   if (!term && vm.state === "RenewSoon") st = ["warn", st[1]];
   const head = card.firstElementChild;
   const badgeRow = head ? [].slice.call(head.querySelectorAll("div")).find(d => d.querySelector(".badge") && /flex-wrap/.test(d.getAttribute("style") || "")) : null;
@@ -13477,13 +13491,13 @@ function crmSrcReasonSheet_(from, to) {
   function shortT_(s) { return String(s || "").replace(/^'/, "").replace(/ 20\d\d,/, ","); }
   function pl_(n, w) { return n + " " + w + (n === 1 ? "" : "s"); }
   function badges_(t) { // small text used in the "add a teacher" results
-    return (t.paid ? "₹400 paid" : "₹400 due") + " · " + (t.docs ? "Documents OK" : "Documents due");
+    return (t.flag ? "🚩 " + t.flag + " · " : "") + (t.paid ? "₹400 paid" : "₹400 due") + " · " + (t.docs ? "Documents OK" : "Documents due");
   }
   function tView_(t) {
     var d = String(t.docStatus || "").toLowerCase(), c = String(t.waConsent || "").replace(/^[^A-Za-z\u0900-\u097f]+/, "");
     return { id: String(t.id), name: t.name || "", phone: t.phone || "", area: t.area || "", subjects: t.subjects || "", classes: t.classes || "", gender: t.gender || "",
       paid: /^paid/i.test(String(t.payment || "").trim()), docs: /verified|received|submitted|complete/.test(d) && !/partial|pending|reject|missing/.test(d),
-      consent: /^(yes|y|true|haan|haa|ha|हाँ|हां)(?![a-z])/i.test(c), stopped: /^(no|false|stop)/i.test(c), refused: Number(t.unconfirmedCount) || 0, running: Number(t.activeTuitionsCount) || 0 };
+      flag: /^(payment due|unresponsive)$/i.test(String(t.flag || "").trim()) ? String(t.flag).trim() : "", consent: /^(yes|y|true|haan|haa|ha|हाँ|हां)(?![a-z])/i.test(c), stopped: /^(no|false|stop)/i.test(c), refused: Number(t.unconfirmedCount) || 0, running: Number(t.activeTuitionsCount) || 0 };
   }
   // which tab a lead belongs to
   function tab_(it) {
@@ -13667,7 +13681,7 @@ function crmSrcReasonSheet_(from, to) {
       (can ? '<span class="tm-ck">' + ic_("tick") + "</span>" : '<span class="tm-av">' + e_(String(t.name || "T").trim().charAt(0).toUpperCase()) + "</span>") +
       '<div class="tm-tm"><div class="tm-n">' + (star_(t.id) ? '<span class="tm-tr" title="Trusted tutor" aria-label="Trusted tutor">⭐</span>' : "") + e_(t.name || "Teacher") + (t.interested && t.tag ? '<span class="tm-tag' + (t.pick === "first" ? " me" : "") + '">' + ic_("star") + t.tag + "</span>" : "") + "</div>" +
       '<div class="tm-d">' + (t.missing ? "Not in the CRM any more" : [t.subjects, t.classes].filter(Boolean).map(e_).join(" · ") + "<br>" + [t.area, t.gender].filter(Boolean).map(e_).join(" · ")) + "</div>" +
-      (t.missing ? "" : '<div class="tm-ps">' + p(t.paid ? "ok" : "no", t.paid ? "₹400 paid" : "₹400 due") + p(t.docs ? "ok" : "no", t.docs ? "Documents OK" : "Documents due") + (t.trusted ? p("ok", "Trusted") : "") + (t.near ? p(t.interested && t.near === "Same area" ? "ok" : "", e_(t.near)) : "") + (t.interested && t.firstReply ? p("", "Replied first") : "") + (t.interested && t.had ? p("no", "Had this tuition before") : "") + (t.running ? p("", pl_(t.running, "tuition") + " running") : "") + (t.refused >= 3 ? p("no", "Refused " + t.refused + " times") : "") + "</div>") +
+      (t.missing ? "" : '<div class="tm-ps">' + (t.flag ? p("no", "🚩 " + e_(t.flag) + (isDir_() ? "" : " · only the Director can choose")) : "") + p(t.paid ? "ok" : "no", t.paid ? "₹400 paid" : "₹400 due") + p(t.docs ? "ok" : "no", t.docs ? "Documents OK" : "Documents due") + (t.trusted ? p("ok", "Trusted") : "") + (t.near ? p(t.interested && t.near === "Same area" ? "ok" : "", e_(t.near)) : "") + (t.interested && t.firstReply ? p("", "Replied first") : "") + (t.interested && t.had ? p("no", "Had this tuition before") : "") + (t.running ? p("", pl_(t.running, "tuition") + " running") : "") + (t.refused >= 3 ? p("no", "Refused " + t.refused + " times") : "") + "</div>") +
       st + (act ? '<div class="tm-ac">' + act + "</div>" : "") + ch + "</div></div>";
   }
   function card_(it) {
@@ -15328,6 +15342,7 @@ body:has(#view-crm.active>#crmLoginBox:not([style*="display: none"])) #view-crm>
 <style id="r78">.co-ui :is(#polWorkTop,#polWorkEnd) .pol-stall{display:none}.tl-age{display:inline-block;margin-top:3px;font-style:normal;font-size:13px;font-weight:700;color:#475569}.tl-age.old{padding:2px 9px;border-radius:8px;background:#fee2e2;color:#b91c1c}</style>
 <style id="r79">.lcx-m{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:7px;font-size:13.5px;font-weight:600;line-height:1.45;color:#334155}.lcx-m .ok{color:#166534}.lcx-m .due{color:#92400e}.lcx-m .late{color:#b91c1c}.lcx-go.vw{flex:0 0 auto!important;width:auto;min-width:86px;margin-right:auto;border-color:#cbd5e1!important;background:#fff!important;text-align:center}.lcx-go.vw b{color:#334155}.co-ui #crmTodayBox .fe{margin:8px 0 0;box-shadow:none;border:1px solid #e2e8f0}</style>
 <style id="r81">.co-ui .dir-f{display:none!important}</style>
-<script>window.__crmWhole = 1; window.__crmVer = "5cfa37425ed8";</script>
+<style id="r85">.dc-r{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 9px;padding:12px 14px;border:1px solid #dbe3ef;border-radius:14px;background:#fff;text-align:left;font-family:inherit;cursor:pointer}.dc-r span{flex:1;min-width:0}.dc-r b{display:block;font-size:15.5px;color:#0f172a}.dc-r small{display:block;margin-top:2px;font-size:13px;color:#475569}.dc-r i{font-style:normal;font-weight:700;font-size:14px;color:#1d4ed8;white-space:nowrap}</style>
+<script>window.__crmWhole = 1; window.__crmVer = "5b196ff3da0f";</script>
 </body>
 </html>
