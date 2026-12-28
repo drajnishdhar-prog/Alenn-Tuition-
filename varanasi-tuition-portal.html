@@ -1225,7 +1225,7 @@ details.faq-fold .faq-ans{margin-top:8px}
 <ul>
 <li><b>Documents (4):</b> Aadhaar front and back, a recent selfie, your highest degree or marksheet, and a Varanasi address proof. Send them to hometuition34@gmail.com after registering.</li>
 <li><b>Registration:</b> a non-refundable ₹400 fee gives 365 days of active membership from the day payment is confirmed.</li>
-<li><b>Commission:</b> the bureau charges 50% of the first month's fee on a confirmed tuition and nothing on the months after that. If the parent stops the tuition within the first month (30 days), the commission is 30%. If the teacher leaves, or it stops because of the teacher, it stays 50%. पेरेंट की तरफ़ से ट्यूशन पहले महीने (30 दिन) में बंद हो तो कमीशन 30%; टीचर ख़ुद छोड़े या टीचर की वजह से छूटे तो 50% ही रहेगा।</li>
+<li><b>Commission:</b> the bureau charges 50% of the first month's fee on a confirmed tuition and nothing on the months after that. If the parent stops the tuition within the first month (30 days), the commission is 30%. If the teacher leaves, or it stops because of the teacher, it stays 50%. If the monthly fee is under ₹2,000, the teacher always keeps at least ₹1,000 of the first month. पेरेंट की तरफ़ से ट्यूशन पहले महीने (30 दिन) में बंद हो तो कमीशन 30%; टीचर ख़ुद छोड़े या टीचर की वजह से छूटे तो 50% ही रहेगा।</li>
 <li><b>Week 1:</b> complete your profile with subjects, classes and areas you can reach.</li>
 <li><b>Weeks 2–4:</b> request matching tuitions from the Tutor Portal, take the free demo class, and send a short demo report to your coordinator.</li>
 </ul>
@@ -1340,7 +1340,7 @@ details.faq-fold .faq-ans{margin-top:8px}
           </div>
           <div class="policy-pill">
             <b>3. 50% First-Month Commission Only</b>
-            Applicable <b>only on confirmed tuitions</b> (50% of 1st month's fee). From the <b>2nd month onwards, 100% of the fee belongs to you</b>. If the parent stops the tuition within the first month (30 days), the commission is 30%. If the teacher leaves, or it stops because of the teacher, it stays 50%. पेरेंट की तरफ़ से ट्यूशन पहले महीने (30 दिन) में बंद हो तो कमीशन 30%; टीचर ख़ुद छोड़े या टीचर की वजह से छूटे तो 50% ही रहेगा।
+            Applicable <b>only on confirmed tuitions</b> (50% of 1st month's fee). From the <b>2nd month onwards, 100% of the fee belongs to you</b>. If the parent stops the tuition within the first month (30 days), the commission is 30%. If the teacher leaves, or it stops because of the teacher, it stays 50%. If the monthly fee is under ₹2,000, the teacher always keeps at least ₹1,000 of the first month. पेरेंट की तरफ़ से ट्यूशन पहले महीने (30 दिन) में बंद हो तो कमीशन 30%; टीचर ख़ुद छोड़े या टीचर की वजह से छूटे तो 50% ही रहेगा।
           </div>
           <div class="policy-pill" style="border-color:#fecaca;background:var(--danger-soft);">
             <b style="color:var(--danger);">4. ⛔ 3-Rejection Termination Rule</b>
@@ -4150,7 +4150,8 @@ AQ_.attach({ input: "tutArea", address: "tutAddress", mode: "tutSlots", after: "
     var f3 = document.createElement("ul"); f3.className = "tt-3";
     f3.innerHTML = "<li><b>₹400 registration</b>, valid for 1 year. Non-refundable.<small>₹400 रजिस्ट्रेशन, 1 साल के लिए। वापस नहीं होता।</small></li>" +
       "<li><b>50% of the first month's fee</b>, only once per tuition.<small>हर ट्यूशन में सिर्फ़ एक बार, पहले महीने की फीस का 50%।</small></li>" +
-      "<li><b>30%</b> if the parent stops within 30 days.<small>पेरेंट 30 दिन के अंदर बंद करें, तो 30%।</small></li>";
+      "<li><b>30%</b> if the parent stops within 30 days.<small>पेरेंट 30 दिन के अंदर बंद करें, तो 30%।</small></li>" +
+      "<li><b>Fee under ₹2,000:</b> you keep at least ₹1,000.<small>फ़ीस ₹2,000 से कम हो, तो कम से कम ₹1,000 आपके।</small></li>";
     box.parentNode.insertBefore(f3, box);
     span.innerHTML = '<span class="tt-t">I agree to the Tutor Terms</span>';
     var more = document.createElement("button"); more.type = "button"; more.className = "tt-more"; more.textContent = "Read full terms ▾"; more.setAttribute("aria-expanded", "false");
@@ -4162,6 +4163,20 @@ AQ_.attach({ input: "tutArea", address: "tutAddress", mode: "tutSlots", after: "
   function go() { ["tutAgreePolicy", "tutAgree", "tAgree"].forEach(setup); }
   if (document.readyState === "complete") setTimeout(go, 100); else window.addEventListener("load", function () { setTimeout(go, 100); });
   setTimeout(go, 1800);
+})();
+</script>
+<style>.fm-off{transform:translateY(130%)!important;visibility:hidden!important;pointer-events:none!important}</style>
+<script id="bar-off">
+/* 28 Dec 2026: the bottom bar hides while a form is being filled and on the "form received" screen */
+(function () {
+  var bar = document.querySelector(".bottom-bar,.ux-bar,.sticky-bar,.mobile-sticky"); if (!bar) return;
+  var used = [], OK = "#view-tutor-success,#view-inquiry-success,#tutorSuccessBox,#inqSuccessContainer,#pSuccess,#tSuccess", field = function (e) { return !!(e && e.matches && e.matches("input,select,textarea") && e.closest("form")); };
+  var seen = function (e) { var r = e.getBoundingClientRect(); return r.height > 0 && r.width > 0 && r.top < innerHeight - 40 && r.bottom > 40; };
+  function look() { bar.classList.toggle("fm-off", field(document.activeElement) || used.some(seen) || [].some.call(document.querySelectorAll(OK), seen)); }
+  function mark(e) { var f = e.target && e.target.closest && e.target.closest("form"); if (f && f.querySelectorAll("input,select,textarea").length > 2) { f = f.parentElement || f; if (used.indexOf(f) < 0) used.push(f); } look(); setTimeout(look, 400); }
+  ["input", "change", "submit"].forEach(function (n) { document.addEventListener(n, mark, true); });
+  document.addEventListener("focusin", look); document.addEventListener("focusout", function () { setTimeout(look, 250); });
+  window.addEventListener("scroll", look, { passive: true }); setInterval(look, 700); look();
 })();
 </script>
 </body>

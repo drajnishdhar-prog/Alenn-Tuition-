@@ -3014,5 +3014,19 @@ form[data-sf] .sf-goals .chip,form[data-sf] .sf-est .chip{min-height:38px;margin
   setTimeout(go, 1800);
 })();
 </script>
+<style>.fm-off{transform:translateY(130%)!important;visibility:hidden!important;pointer-events:none!important}</style>
+<script id="bar-off">
+/* 28 Dec 2026: the bottom bar hides while a form is being filled and on the "form received" screen */
+(function () {
+  var bar = document.querySelector(".bottom-bar,.ux-bar,.sticky-bar,.mobile-sticky"); if (!bar) return;
+  var used = [], OK = "#view-tutor-success,#view-inquiry-success,#tutorSuccessBox,#inqSuccessContainer,#pSuccess,#tSuccess", field = function (e) { return !!(e && e.matches && e.matches("input,select,textarea") && e.closest("form")); };
+  var seen = function (e) { var r = e.getBoundingClientRect(); return r.height > 0 && r.width > 0 && r.top < innerHeight - 40 && r.bottom > 40; };
+  function look() { bar.classList.toggle("fm-off", field(document.activeElement) || used.some(seen) || [].some.call(document.querySelectorAll(OK), seen)); }
+  function mark(e) { var f = e.target && e.target.closest && e.target.closest("form"); if (f && f.querySelectorAll("input,select,textarea").length > 2) { f = f.parentElement || f; if (used.indexOf(f) < 0) used.push(f); } look(); setTimeout(look, 400); }
+  ["input", "change", "submit"].forEach(function (n) { document.addEventListener(n, mark, true); });
+  document.addEventListener("focusin", look); document.addEventListener("focusout", function () { setTimeout(look, 250); });
+  window.addEventListener("scroll", look, { passive: true }); setInterval(look, 700); look();
+})();
+</script>
 </body>
 </html>
