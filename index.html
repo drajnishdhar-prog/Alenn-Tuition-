@@ -4363,6 +4363,7 @@ function openParentStepUp(message) {
   ov.style.display = "flex";
 }
 function closeParentStepUp() {
+  window.__ppAgain = null;
   const ov = document.getElementById("ppStepUpOverlay");
   if (ov) ov.style.display = "none";
 }
@@ -4397,8 +4398,9 @@ async function parentStepUpVerify() {
     const res = await fetch(`${getScriptUrl()}?action=getParentPortalData&portalToken=${encodeURIComponent(portalAuthToken)}&stepup=2&otp=${encodeURIComponent(code)}`);
     const j = await res.json();
     if (j && j.stepupDone) {
-      closeParentStepUp();
-      try { toast("✅ Verified. Please tap the button again to save your change."); } catch (_) {}
+      const again_ = window.__ppAgain; closeParentStepUp();
+      if (again_) { toast("✅ Verified. Saving…"); again_(); }
+      else try { toast("✅ Verified. Please tap the button again to save your change."); } catch (_) {}
     } else {
       setStepUpMsg((j && j.message) || "That code did not work.", true);
     }
@@ -4683,18 +4685,24 @@ Policy Accepted: ₹400 Non-Refundable Registration Fee (1-Year Validity from pa
 }
 // 26 Dec 2026: a short email (the full form is already in the CRM). The list of documents stays: the CRM reads it.
 function docMailShort_(v) {
-return `Hello Alenn Tuition Bureau Verification Team,
+return `Hello Alenn Tuition Bureau,
 
-Please find attached my 4 mandatory verification documents (Aadhaar Front/Back, Recent Selfie Photo, Marksheets, Local Varanasi Address Proof).
+[Teacher: attach clear photos or PDF of all 4 documents to this one email and tap Send. Please do not change the subject. Your profile is verified after our check.]
 
-Tutor Name: ${v.name || ""}
+My documents for verification are attached:
+1. Aadhaar (front and back)
+2. Recent selfie photo
+3. Marksheets
+4. Local Varanasi address proof
+
+Tutor Name: ${v.name || ""}${v.id ? "\nTutor ID: " + v.id : ""}
 Phone / WhatsApp: ${v.phone || ""}
-Email: ${v.email || ""}${v.id ? "\nTutor ID: " + v.id : ""}
+Email: ${v.email || ""}
 `;
 }
 function openPrefilledDocEmail(useSubmitted, overrideTutor) {
 const v = overrideTutor || ((useSubmitted && lastSubmittedTutor) ? lastSubmittedTutor : getTutorFormValues());
-const sub = `[TUTOR-VERIFY | Phone:${v.phone || "NA"} | ${v.name || "Applicant"}] Documents for Alenn Tuition Bureau`;
+const sub = `[TUTOR-VERIFY | Phone:${v.phone || "NA"} | ${v.name || "Applicant"}] Documents${v.id ? " (" + v.id + ")" : ""} for Alenn Tuition Bureau`;
 window.location.href = `mailto:hometuition34@gmail.com?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(docMailShort_(v))}`;
 }
 function copyTutorBackupText(useSubmitted) { copyText(buildDocEmailText(useSubmitted), "Pre-filled profile text copied!"); }
@@ -6533,11 +6541,11 @@ const currentTutorHtml = hasTutor ? `
       <div class="pp-tutor-box">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;">
           <div style="min-width:0;flex:1 1 210px;">
-            <span class="badge b-green">🎓 CURRENTLY ASSIGNED TUTOR</span>
+            <span class="badge b-green">${ppStageInfo(l, true).closed ? "🎓 YOUR TEACHER WAS" : "🎓 CURRENTLY ASSIGNED TUTOR"}</span>
             ${tut.verified ? `<span class="badge b-verified">🛡️ Bureau Verified</span>` : ""}
             <h4 style="margin:6px 0 2px;font-size:16px;color:#065f46;">${esc(tut.name || tut.label)}</h4>
             <div style="font-size:12.5px;color:#1e293b;line-height:1.55;">
-              <div><b>📅 Demo Schedule:</b> ${esc(l.demoDate || "Date TBD")}${l.demoTime ? ` at <b>${esc(l.demoTime)}</b>` : ""}</div>
+              ${(x => x.started || x.closed)(ppStageInfo(l, true)) ? "" : `<div><b>📅 Demo Schedule:</b> ${esc(l.demoDate || "Date TBD")}${l.demoTime ? ` at <b>${esc(l.demoTime)}</b>` : ""}</div>`}
               ${l.classTiming || l.parentPreferredTutorTiming ? `<div><b>⏰ Regular Class Timing:</b> ${esc(l.classTiming || l.parentPreferredTutorTiming)}</div>` : ""}
               ${l.assignedDate ? `<div><b>📌 Allotted On:</b> ${esc(l.assignedDate)} • <b>Status:</b> ${esc(l.status || "Demo Scheduled")}</div>` : ""}
             </div>
@@ -6725,7 +6733,7 @@ return `
 : (feeOk
 ? `<button type="button" id="ppPpBtn-${domKey}" class="btn btn-sm" style="width:100%;background:#5f259f;color:#fff;font-size:15px;padding:12px;" onclick="parentPhonePePay('${esc(l.id)}')">🟣 Pay ₹${Number(l.monthlyFee).toLocaleString("en-IN")} via PhonePe</button>
             <div style="font-size:12px;color:#475569;margin-top:6px;text-align:center;">Secure PhonePe checkout (UPI / Card / Net Banking). Amount is fixed as confirmed by your coordinator. Payment is confirmed automatically — no screenshot needed.</div>`
-: `<div style="background:#fffbeb;border:1.5px solid #fcd34d;border-radius:12px;padding:12px;font-size:13px;color:#92400e;">⏳ Your coordinator will confirm the first-month fee shortly. After that, a <b>Pay via PhonePe</b> button will appear here. For any other way to pay, see below.</div>`)}
+: `<div style="background:#fffbeb;border:1.5px solid #fcd34d;border-radius:12px;padding:12px;font-size:13px;color:#92400e;">${Number(l.monthlyFee) >= 100 ? `⏳ Online payment opens here after your coordinator confirms this fee.` : `⏳ Your coordinator will confirm the first-month fee shortly. After that, a <b>Pay via PhonePe</b> button will appear here.`} For any other way to pay, see below.</div>`)}
           </div>
           <div id="ppPayUpi-${domKey}" style="display:${activeTab === "paytm" || activeTab === "gpay" ? "block" : "none"};text-align:center;background:#fff;border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:8px;">
             <img id="ppQrImg-${domKey}" alt="Tuition Fee UPI QR" style="width:170px;height:170px;border-radius:10px;border:1px solid var(--border);padding:4px;" />
@@ -6821,7 +6829,7 @@ loadLocalCrm();
 const cIdx = crmData.leads.findIndex(x => String(x.id) === String(leadId));
 if (cIdx >= 0) crmData.leads[cIdx] = { ...crmData.leads[cIdx], ...updated };
 saveLocalCrm();
-await postToBackend({
+const res_ = await postToBackend({
 action: "updateLead",
 source: "parent_portal_feedback",
 fromParentPortal: true,
@@ -6833,6 +6841,15 @@ directorPhone: dir.phone,
 alertSummary: `Parent ${lead.name} (${lead.area}) updated feedback for ${lead.assignedTutor || "lead"}: ${verdict || rate || "Feedback"} — ${fbText}`,
 data: prepareLeadPayload(updated)
 });
+if (!res_ || res_.status !== "ok") {
+  const k_ = portalLeadsPool.findIndex(x => String(x.id) === String(leadId)); if (k_ >= 0) portalLeadsPool[k_] = lead;
+  const n_ = crmData.leads.findIndex(x => String(x.id) === String(leadId)); if (n_ >= 0) { crmData.leads[n_] = { ...crmData.leads[n_], ...lead }; saveLocalCrm(); }
+  renderParentPortalDashboard();
+  const back_ = () => [["ppRate-", rate], ["ppVerdict-", verdict], ["ppTiming-", prefTiming], ["ppFbText-", fbText]].forEach(z => { const e = document.getElementById(z[0] + domKey); if (e) e.value = z[1]; });
+  back_();
+  if (res_ && res_.status === "stepup") window.__ppAgain = () => { back_(); submitParentFeedback(leadId); };
+  return;
+}
 renderParentPortalDashboard();
 toast("✅ Feedback saved! Assigned Coordinator & Director Rahul Sir have been alerted.");
 }
@@ -9713,6 +9730,11 @@ body.tpx-on :is(.bottom-bar,.btn-demo-sm,.wd-tel,#toTopBtn,footer .fc-call,.dcta
 .tpx-g{display:grid;gap:8px;grid-template-columns:1fr 1fr;grid-auto-flow:dense}.tpx-g>.w{grid-column:1/-1}.tpx-g>div{padding:10px 12px;border:1px solid #e2e8f0;border-radius:16px;background:#fff}.tpx-g small{display:block;font-size:12.5px;font-weight:700;color:#64748b}.tpx-g b{display:block;margin-top:2px;font-size:14.5px;line-height:1.45;color:#0f172a;overflow-wrap:anywhere;white-space:pre-line}.tpx-g .no{color:#b45309}
 .tpx-p{display:block;height:7px;margin:0 0 2px;border-radius:9px;background:#e2e8f0;overflow:hidden}.tpx-p i{display:block;height:100%;border-radius:9px;background:#16a34a}.tpx-sg{margin:0 0 12px;padding:4px 14px 6px;border:1px solid #e2e8f0;border-radius:16px;background:#fff}.tpx-sg .tpx-f{margin:0;border:0}.tpx-sg summary{color:#0f172a!important;font-size:14px!important}.tpx-sg li{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:42px;border-top:1px solid #eef2f7;font-size:13.5px;color:#334155}.tpx-sg ul{margin:6px 0 0;padding:0;list-style:none}.tpx-sg li.n{font-weight:700;color:#0f172a}
 #tpForm .tf-hid{position:relative;height:0;margin:0;overflow:hidden}#tpForm .tf-hid>*{opacity:0;pointer-events:none}#tpForm .ts-pills button{min-height:42px}#tpForm .input{scroll-margin-top:130px}#tpForm .ts-box{margin-bottom:16px}
+.tpx-tip{margin:10px 0 0;font-size:13px;line-height:1.5;color:#475569}.tpx-tip b{color:#0f172a;overflow-wrap:anywhere}.tpx-tip .tpx-l{min-height:36px;padding:0 4px}
+details.tpx-pg>summary,.tpx-es>summary{list-style:none;cursor:pointer}details.tpx-pg>summary::-webkit-details-marker,.tpx-es>summary::-webkit-details-marker{display:none}
+details.tpx-pg>summary h3{display:flex;align-items:center;gap:10px;margin:0!important;padding:0!important;border:0!important}details.tpx-pg>summary h3 span{flex:1}details.tpx-pg>summary em{font-style:normal;font-size:12.5px;font-weight:700;color:#b45309;white-space:nowrap}details.tpx-pg>summary h3::after,.tpx-es>summary::after{content:"▾";font-size:14px;color:#1d4ed8}details.tpx-pg[open]>summary h3::after,.tpx-es[open]>summary::after{content:"▴"}details.tpx-pg[open]>summary{padding-bottom:10px}details.tpx-pg>.tpx-b{margin-top:10px}
+.tpx-es{margin:0 0 10px;padding:0 14px;border:1px solid #dbe3ef;border-radius:15px;background:#fff}.tpx-es>summary{display:flex;align-items:center;gap:10px;min-height:54px;font-size:15.5px;font-weight:800;color:#14296b}.tpx-es>summary span{flex:1}.tpx-es>summary i{font-style:normal}.tpx-es[open]{padding-bottom:6px}.tpx-es[open]>summary{margin-bottom:6px;border-bottom:1px solid #e2e8f0}
+.tpx-dm{margin:8px 0 0;padding:9px 11px;border-radius:11px;background:#eff6ff;color:#14296b;font-size:14px;line-height:1.4}.tpx-cc{margin-top:8px;text-decoration:none}
 /* payments */
 .tpx-a{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.tpx-a b{font-size:21px;color:#0f172a}.tpx-a span{font-size:13px;font-weight:700;color:#475569;text-align:right}.tpx-a .r{color:#b91c1c}.tpx-a .g{color:#15803d}.tpx-pay{display:grid;gap:4px;margin-top:12px}.tpx-pay .tpx-l{justify-self:center}.tpx-du{padding:9px 0;border-top:1px solid #e2e8f0;font-size:13.5px;line-height:1.45;color:#334155}.tpx-du b{color:#0f172a}
 .tpx-rule li{margin:0 0 9px 16px;font-size:13.5px;line-height:1.55;color:#334155}.tpx-rule ul{margin:4px 0 0;padding:0}
@@ -9757,7 +9779,21 @@ body.tpx-on :is(.bottom-bar,.btn-demo-sm,.wd-tel,#toTopBtn,footer .fc-call,.dcta
     TAB = t; TABS.forEach(function (x) { $(x[2]).hidden = x[0] !== t; $("tpxB-" + x[0]).setAttribute("aria-selected", String(x[0] === t)); }); menus("");
     if (!keep) window.scrollTo(0, 0);
   }
-  function edit(on) { $("tpForm").style.display = on ? "block" : "none"; $("tpxView").hidden = on; if (on) { $("tpSavedBanner").style.display = "none"; go("prof"); } }
+  function sections_() { // once: the questions move into four closed boxes; nothing is added or removed
+    var f = $("tpForm"); if (f.querySelector(":scope > details")) return;
+    var up = function (id) { var e = $(id); return e ? e.closest(".field") : null; }, top = function (e) { while (e && e.parentNode !== f) e = e.parentNode; return e; }, bx = f.querySelectorAll(":scope > .ts-box"), aq = f.querySelector(":scope > .aq"), nt = f.querySelector(":scope > .tf-hid"), note = nt && nt.previousElementSibling;
+    var gs = f.querySelectorAll(":scope > .grid-2");
+    [["teach", "📚", "What you teach", [$("tpSubjectsPick"), f.querySelector(":scope > .tk-hid"), top(up("tpClasses")), top(up("tpSubjects")), bx[0], up("tpFeesRange")]],
+     ["time", "🕒", "Time and area", [up("tpPrefTiming"), top($("tpArea")), aq, bx[1], up("tpVehicle")]],
+     ["about", "🎓", "About you", [up("tpQual"), up("tpExp"), note, nt]],
+     ["contact", "📞", "Address and note", [up("tpAddress"), up("tpUpdateNote")]]].forEach(function (g) {
+      var d = document.createElement("details"); d.className = "tpx-es"; d.dataset.k = g[0]; d.innerHTML = "<summary><i>" + g[1] + "</i><span>" + g[2] + "</span></summary>";
+      g[3].forEach(function (e) { if (e) d.appendChild(e); }); f.insertBefore(d, $("tpSaveBtn"));
+    });
+    [].forEach.call(gs, function (g) { if (!g.children.length) g.remove(); });
+    f.addEventListener("invalid", function (e) { var d = e.target.closest("details"); if (d) d.open = true; }, true); // a question left empty: its box opens by itself
+  }
+  function edit(on, sec) { if (on) { sections_(); [].forEach.call($("tpForm").querySelectorAll(":scope > details"), function (d) { d.open = d.dataset.k === sec; }); } $("tpForm").style.display = on ? "block" : "none"; $("tpxView").hidden = on; if (on) { $("tpSavedBanner").style.display = "none"; go("prof"); } }
   function locked(t) { return isTerminatedTutor(t) || getNormalizedFlag(t) === "Fraud"; }
   /* ---- what is still to be done ---- */
   function commMine_(l) { var f = Number(l.monthlyFee) || 0; return !f ? 0 : l.commDue !== undefined && l.commDue !== "" ? Number(l.commDue) || 0 : Math.round(Math.max(0, Math.min(f * (l.oneMonth ? 0.3 : 0.5), f - 1000))); } // the teacher keeps at least ₹1,000
@@ -9769,16 +9805,24 @@ body.tpx-on :is(.bottom-bar,.btn-demo-sm,.wd-tel,#toTopBtn,footer .fc-call,.dcta
   }
   function docs(t) { var all = /Verified/.test(String(t.docStatus || "")) && !/Partial|Un/i.test(String(t.docStatus || "")), y = function (v) { return all || v === true || /^(true|yes|1)$/i.test(String(v || "")); }; return [["Aadhaar", y(t.docAadhaar)], ["Selfie / photo", y(t.docSelfie)], ["Marksheet", y(t.docMarksheet)], ["Address proof", y(t.docAddress)]]; }
   function regLeft(t) { var paid = isPaidTutor(t), vm = getValidityMeta(t); return !paid ? { amt: isPartPaidTutor(t) ? tutorRegDue(t) : 400, t: isPartPaidTutor(t) ? "Pay the balance " + rs(tutorRegDue(t)) + " of your registration" : "Pay ₹400 registration", why: "You can ask for new tuitions after this." } : vm.state === "Expired" ? { amt: 400, bad: 1, t: "Renew your registration, ₹400", why: "Your one year ended on " + d8(vm.date) + "." } : vm.state === "RenewSoon" ? { amt: 400, t: "Renew your registration, ₹400", why: "Your one year ends on " + d8(vm.date) + " (" + vm.days + (vm.days === 1 ? " day" : " days") + " left)." } : null; }
+  function docNeed_(t) { // null = verified, or all received and being checked
+    var st = String(t.docStatus || ""), part = /Partial/i.test(st), D = docs(t), no = D.filter(function (x) { return !x[1]; }).length, all4 = no === 4 || (part && !no);
+    if (!part && (/Verified/.test(st) && !/Un/i.test(st) || /Received/.test(st) || !no)) return null;
+    var got = Number(t.docCount) || 0; if (part && (no === 4 || !no)) return { t: "Send the documents left", s: "Send your documents", why: "We have received " + (got ? got + (got === 1 ? " photo" : " photos") : "only some") + ". All 4 documents are needed: Aadhaar (both sides), selfie, marksheet, address proof. Send the ones left.", b: "📧 Email documents", go: "docs", d: null };
+    return { t: part && !no ? "Send the documents left" : no === 4 ? "Send your 4 documents" : "Send the " + (no === 1 ? "last document" : no + " documents left"), s: "Send your documents", why: (part && !no ? "Some of your documents have reached us, not all. Send the rest: Aadhaar (both sides), selfie, marksheet, address proof." : "This comes first, so that we can verify your profile. Tap the button and attach clear photos."), b: "📧 Email documents", go: "docs", d: all4 && part ? null : D };
+  }
+  function docTip_() { return '<p class="tpx-tip">Email not opening? Send the photos to <b>hometuition34@gmail.com</b> from your registered email. <button type="button" class="tpx-l" data-go="copymail">Copy email</button></p>'; }
+  function docCard_(t) { var x = docNeed_(t); return x ? '<div class="tpx-c tpx-step"><h4>Documents</h4><b class="t">' + E(x.t) + '</b><p class="tpx-m">' + E(x.why) + "</p>" + (x.d ? docHtml(x.d) : "") + '<button type="button" class="tpx-b w" data-go="docs">' + x.b + "</button>" + docTip_() + "</div>" : ""; }
   function steps(t) {
     var a = [], r = regLeft(t), D = docs(t), no = D.filter(function (x) { return !x[1]; }).length, cs = comm(t).filter(function (c) { return c.open && c.days <= 10; });
     if (cs.length) { var sum = cs.reduce(function (s, c) { return s + c.amt; }, 0), late = cs[0].days < 0; a.push({ bad: late, t: (sum && !cs.some(function (c) { return c.part || !c.amt; }) ? rs(sum) + ": " : "") + "first-month commission is due", s: "First-month commission", why: (late ? "The last date was " : "Pay by ") + d8(cs[0].due) + ".", b: "See and pay", go: "comm" }); }
+    var dn = docNeed_(t); if (dn) a.push(dn); // documents first, then the ₹400
     if (r) a.push({ bad: r.bad, t: r.t, s: r.t, why: r.why, b: "Pay " + rs(r.amt), go: "reg" });
-    if (no && !/Verified/.test(String(t.docStatus || "")) || (no && /Partial/.test(String(t.docStatus || "")))) a.push({ t: no === 4 ? "Send your 4 documents" : "Send the " + (no === 1 ? "last document" : no + " documents left"), s: "Send your documents (" + (4 - no) + " of 4 received)", why: "Send clear photos by email. We check them and mark your profile verified.", b: "📧 Email documents", go: "docs", d: D });
     return a;
   }
   function stepHtml(t) {
     var a = steps(t); if (!a.length) return '<div class="tpx-c tpx-step ok">' + (isTutorVerified(t) ? "✅ Your profile is complete and verified." : "✅ Nothing left from your side. The office will check your documents.") + "</div>";
-    var x = a[0]; return '<div class="tpx-c tpx-step' + (x.bad ? " bad" : "") + '"><h4>' + (a.length === 1 ? "1 step left" : a.length + " steps left") + '</h4><b class="t">' + E(x.t) + '</b><p class="tpx-m">' + E(x.why) + "</p>" + (x.d ? docHtml(x.d) : "") + '<button type="button" class="tpx-b w" data-go="' + x.go + '">' + E(x.b) + "</button>" +
+    var x = a[0]; return '<div class="tpx-c tpx-step' + (x.bad ? " bad" : "") + '"><h4>' + (a.length === 1 ? "1 step left" : a.length + " steps left") + '</h4><b class="t">' + E(x.t) + '</b><p class="tpx-m">' + E(x.why) + "</p>" + (x.d ? docHtml(x.d) : "") + '<button type="button" class="tpx-b w" data-go="' + x.go + '">' + E(x.b) + "</button>" + (x.go === "docs" ? docTip_() : "") +
       a.slice(1).map(function (y) { return '<div class="nx"><span>Then: ' + E(y.s) + '</span><button type="button" class="tpx-l" data-go="' + y.go + '">' + (y.go === "docs" ? "Send" : "Pay") + "</button></div>"; }).join("") + "</div>";
   }
   function docHtml(D) { return '<ul class="tpx-d">' + D.map(function (x) { return '<li class="' + (x[1] ? "y" : "") + '"><i aria-hidden="true">' + (x[1] ? "✓" : "–") + "</i><span>" + x[0] + "<small>" + (x[1] ? "Received" : "Left") + "</small></span></li>"; }).join("") + "</ul>"; }
@@ -9790,16 +9834,23 @@ body.tpx-on :is(.bottom-bar,.btn-demo-sm,.wd-tel,#toTopBtn,footer .fc-call,.dcta
     return '<div class="tpx-r">' + b("demo", "Demo given", gaveDemo(l)) + b("start", "Classes started", started(l)) + b("fee", "Fee received", feeGot(l)) + b("close", "Tuition closed", false) + "</div>" + ver(l);
   }
   function ver(l) { var v = String(l.tutorReportVerified || ""); return v === "Pending Verification" ? '<span class="tpx-v">Sent to the office. They will check it with the parent.</span>' : v === "Verified with Parent" ? '<span class="tpx-v y">✓ Checked with the parent</span>' : v === "Disputed / Mismatch" ? '<span class="tpx-v b">The office found a difference. Please call us from Help.</span>' : ""; }
+  function demoLine_(l) { // only until the classes start
+    if (isTuitionClosedForTutor(l) || started(l) || /Tuition Confirmed|Payment Pending/.test(l.status || "") || !(l.demoDate || l.demoTime)) return "";
+    var d = String(l.demoDate || "").slice(0, 10), td = new Date(Date.now() + 198e5).toISOString().slice(0, 10), tm = new Date(Date.now() + 198e5 + 864e5).toISOString().slice(0, 10);
+    return '<p class="tpx-dm">📅 Demo: <b>' + (d === td ? "Today, " : d === tm ? "Tomorrow, " : "") + E(d8(l.demoDate) || "date not fixed") + (l.demoTime ? " at " + E(t12_(l.demoTime)) : "") + "</b></p>";
+  }
+  function t12_(v) { var m = /^(\d{1,2}):(\d{2})$/.exec(String(v).trim()); return m ? (Number(m[1]) % 12 || 12) + ":" + m[2] + (Number(m[1]) > 11 ? " PM" : " AM") : String(v); }
+  function coCall_(l) { if (isTuitionClosedForTutor(l)) return ""; var c = getCoordinatorContact(l.assignedStaff, l); return '<a class="tpx-b o w tpx-cc" href="tel:+91' + E(c.phone) + '">📞 Call coordinator' + (l.assignedStaff && l.assignedStaff !== "Unassigned" ? ", " + E(String(c.name).split(" ")[0]) : "") + "</a>"; }
   function runHtml(t) {
     var a = getTuitionsForTutor(t, portalLeadsPool).filter(function (l) { return !isTuitionClosedForTutor(l); });
-    return "<h3>Your tuitions" + (a.length ? "<small>Tap to tell the office</small>" : "") + "</h3>" + (a.length ? a.map(function (l) { return '<div class="tpx-t"><div class="h">' + title(l) + '</div><p class="s">' + E([l.name, l.area].filter(Boolean).join(" · ")) + "</p>" + rep(l) + "</div>"; }).join("") : '<p class="tpx-m">No tuition is running now. When the office gives you one, it comes here.</p>');
+    return "<h3>Your tuitions" + (a.length ? "<small>Tap to tell the office</small>" : "") + "</h3>" + (a.length ? a.map(function (l) { return '<div class="tpx-t"><div class="h">' + title(l) + '</div><p class="s">' + E([l.name, l.area].filter(Boolean).join(" · ")) + "</p>" + demoLine_(l) + rep(l) + coCall_(l) + "</div>"; }).join("") : '<p class="tpx-m">No tuition is running now. When the office gives you one, it comes here.</p>');
   }
   var DEMO = ["", "Not Visited Yet", "Visited & Demo Given", "Did Not Visit / Parent Unavailable", "Demo Confirmed - Classes Started", "Demo Rejected / Not Confirmed"], RUN = ["", "Demo In Progress", "Continuing / Active", "Closed / Discontinued"], FEE = ["", "Not Due Yet", "Fee Received from Parent", "Fee Not Received / Pending"];
   function sel(id, lab, a, v) { if (v && a.indexOf(v) < 0) a = a.concat(v); return '<div class="field"><label for="' + id + '">' + lab + '</label><select id="' + id + '" class="input">' + a.map(function (o) { return '<option value="' + E(o) + '"' + (o === v ? " selected" : "") + ">" + E(o || "Select…") + "</option>"; }).join("") + "</select></div>"; }
   function dl(a) { return '<dl class="tpx-k">' + a.filter(function (x) { return x[1]; }).map(function (x) { return "<dt>" + x[0] + "</dt><dd>" + E(x[1]) + "</dd>"; }).join("") + "</dl>"; }
   function card(l) {
     var k = safeDomId(l.id), c = isTuitionClosedForTutor(l), id = E(l.id);
-    return '<div class="tpx-t card_"><div class="h">' + title(l) + '</div><p class="s">' + E([l.name, l.area].filter(Boolean).join(" · ")) + "</p>" + (c ? ver(l) : rep(l)) +
+    return '<div class="tpx-t card_"><div class="h">' + title(l) + '</div><p class="s">' + E([l.name, l.area].filter(Boolean).join(" · ")) + "</p>" + demoLine_(l) + (c ? ver(l) : rep(l) + coCall_(l)) +
       dl([["Status", l.status || "Demo Scheduled"], ["Class", l.specificClass ? l.classExam : ""], ["Board", l.board], ["Mode", l.mode], ["Timing", l.timing], [l.monthlyFee ? "Agreed fee" : "Budget", l.monthlyFee ? rs(l.monthlyFee) + " a month" : l.budget !== "Discuss on Call" ? l.budget : ""], ["Coordinator", l.assignedStaff !== "Unassigned" ? l.assignedStaff : ""], ["Given on", d8(l.assignedDate || l.confirmedDate || l.createdAt)], ["Demo", l.tutorDemoReport], ["Tuition", l.tutorTuitionStatus], ["Fee", l.tutorFeeStatus], ["Last report", d8(l.tutorReportUpdatedAt) + String(l.tutorReportUpdatedAt || "").replace(/^\d{4}-\d{2}-\d{2}/, "").replace(/^(?!\s).*/, "")], ["Office note", l.tutorReportVerifyNote], ["Lead ID", l.id]]) +
       '<details class="tpx-f"><summary>Other update or remark</summary>' + sel("tpRepDemo-" + k, "Demo / visit", DEMO, l.tutorDemoReport || "") + sel("tpRepRun-" + k, "Tuition", RUN, l.tutorTuitionStatus || (c ? "Closed / Discontinued" : "")) + sel("tpRepFee-" + k, "Fee", FEE, l.tutorFeeStatus || "") + '<div class="field"><label for="tpRepNote-' + k + '">Remark</label><input id="tpRepNote-' + k + '" class="input" maxlength="300" value="' + E(l.tutorReportNote || "") + '" placeholder="e.g. parent wants evening time"></div><button type="button" id="tpRepBtn-' + k + '" class="tpx-b w" data-r="more" data-id="' + id + '">Send update</button></details>' +
       (c && l.status !== "Closed / Cancelled" ? '<button type="button" class="tpx-b o w" style="margin-top:8px" data-r="again" data-id="' + id + '">Tuition is running again</button>' : "") + "</div>";
@@ -9856,14 +9907,14 @@ body.tpx-on :is(.bottom-bar,.btn-demo-sm,.wd-tel,#toTopBtn,footer .fc-call,.dcta
   /* ---- profile ---- */
   function slotsOf(v) { var a = String(v || "").split("\n"), o = { note: "" }; if (/^✔ /.test(a[0])) { a.shift().slice(2).split(" | ").forEach(function (p) { var m = p.match(/^(Areas|Mode|Days|Classes\/week|Time\/class): (.*)$/); if (m) o[m[1]] = m[2]; }); } o.note = a.join("\n").trim(); return o; }
   function profHtml(t, lock) {
-    var s = slotsOf(t.slots), c = function (k, v, need) { return "<div><small>" + k + "</small><b" + (v ? "" : ' class="no"') + ">" + (v ? E(v) : need ? "Not filled yet" : "–") + "</b></div>"; }, G = function (ic, h, b) { return '<div class="tpx-c tpx-pg"><h3><i>' + ic + "</i>" + h + "</h3>" + b + "</div>"; }, D = docs(t), n = D.filter(function (x) { return x[1]; }).length, r = null;
+    var s = slotsOf(t.slots), c = function (k, v, need) { return "<div><small>" + k + "</small><b" + (v ? "" : ' class="no"') + ">" + (v ? E(v) : need ? "Not filled yet" : "–") + "</b></div>"; }, G = function (ic, h, b, k) { var nf = (b.match(/Not filled yet/g) || []).length; return '<details class="tpx-c tpx-pg" data-k="' + k + '"><summary><h3><i>' + ic + "</i><span>" + h + "</span>" + (nf ? "<em>" + nf + " to fill</em>" : "") + "</h3></summary>" + b + (lock ? "" : '<button type="button" class="tpx-b o w" data-go="edit" data-sec="' + k + '">✏️ Edit</button>') + "</details>"; }, D = docs(t), n = D.filter(function (x) { return x[1]; }).length, r = null;
     try { r = computeTutorStrength(t, { paid: isPaidTutor(t), verified: isTutorVerified(t), vm: getValidityMeta(t), isLocked: lock }); } catch (e) {}
-    var left = r ? r.items.filter(function (x) { return !x.ok; }) : [], act = function (x) { return x.act === "none" ? '<small style="color:#64748b">Office</small>' : '<button type="button" class="tpx-l" data-go="' + (x.act === "edit" ? "edit" : x.act === "pay" ? "reg" : "home") + '">' + (x.act === "edit" ? "Fill" : x.act === "pay" ? "Pay" : "Send") + "</button>"; };
-    return (r && !lock ? '<div class="tpx-sg"><details class="tpx-f"><summary>Profile ' + r.pct + "%" + (left.length ? ", " + left.length + " left" : ", complete") + '</summary><ul>' + left.map(function (x) { return '<li class="n"><span>' + E(x.hint) + "</span>" + act(x) + "</li>"; }).join("") + r.items.filter(function (x) { return x.ok; }).map(function (x) { return "<li><span>✓ " + E(x.label) + "</span></li>"; }).join("") + '</ul></details><span class="tpx-p"><i style="width:' + r.pct + '%"></i></span></div>' : "") +
-      G("📚", "What you teach", c("Subjects and classes", t.subjects, 1) + (/\(/.test(t.subjects || "") ? "" : c("Classes", t.classes, 1)) + c("Teaching mode", s.Mode, 1) + c("Fee you expect", t.feesRange, 1)) +
-      G("🕒", "Time and area", c("Time", t.preferredTiming || "Flexible / All Time") + c("Days", [s.Days, s["Classes/week"] ? s["Classes/week"] + " classes a week" : "", s["Time/class"]].filter(Boolean).join(" · "), 1) + c("Your area", t.area, 1) + (s.Areas ? c("Other areas", s.Areas) : "") + c("Vehicle", t.vehicle)) +
-      G("🎓", "About you", c("Qualification", t.qualification, 1) + c("Experience", /^\d+$/.test(String(t.experience || "").trim()) ? String(t.experience).trim() + (String(t.experience).trim() === "1" ? " year" : " years") : t.experience, 1) + (s.note ? c("Your note", s.note) : "") + c("Documents", isTutorVerified(t) && n === 4 ? "Verified" : n + " of 4 received")) +
-      G("📞", "Contact", c("Phone", t.phone) + c("Email", t.email, 1) + c("Home address", t.address, 1)) +
+    var left = r ? r.items.filter(function (x) { return !x.ok; }) : [], act = function (x) { return x.act === "none" ? '<small style="color:#64748b">Office</small>' : '<button type="button" class="tpx-l" data-go="' + (x.act === "edit" ? "edit" : x.act === "pay" ? "reg" : x.act === "docs" ? "docs" : "home") + '">' + (x.act === "edit" ? "Fill" : x.act === "pay" ? "Pay" : "Send") + "</button>"; };
+    return (lock ? "" : docCard_(t)) + (r && !lock ? '<div class="tpx-sg"><details class="tpx-f"><summary>Profile ' + r.pct + "%" + (left.length ? ", " + left.length + " left" : ", complete") + '</summary><ul>' + left.map(function (x) { return '<li class="n"><span>' + E(x.hint) + "</span>" + act(x) + "</li>"; }).join("") + r.items.filter(function (x) { return x.ok; }).map(function (x) { return "<li><span>✓ " + E(x.label) + "</span></li>"; }).join("") + '</ul></details><span class="tpx-p"><i style="width:' + r.pct + '%"></i></span></div>' : "") +
+      G("📚", "What you teach", c("Subjects and classes", t.subjects, 1) + (/\(/.test(t.subjects || "") ? "" : c("Classes", t.classes, 1)) + c("Teaching mode", s.Mode, 1) + c("Fee you expect", t.feesRange, 1), "teach") +
+      G("🕒", "Time and area", c("Time", t.preferredTiming || "Flexible / All Time") + c("Days", [s.Days, s["Classes/week"] ? s["Classes/week"] + " classes a week" : "", s["Time/class"]].filter(Boolean).join(" · "), 1) + c("Your area", t.area, 1) + (s.Areas ? c("Other areas", s.Areas) : "") + c("Vehicle", t.vehicle), "time") +
+      G("🎓", "About you", c("Qualification", t.qualification, 1) + c("Experience", /^\d+$/.test(String(t.experience || "").trim()) ? String(t.experience).trim() + (String(t.experience).trim() === "1" ? " year" : " years") : t.experience, 1) + (s.note ? c("Your note", s.note) : "") + c("Documents", isTutorVerified(t) && n === 4 ? "Verified" : n + " of 4 received"), "about") +
+      G("📞", "Contact", c("Phone", t.phone) + c("Email", t.email, 1) + c("Home address", t.address, 1), "contact") +
       (lock ? "" : '<button type="button" class="tpx-b w" style="margin:12px 0" data-go="edit">✏️ Edit profile</button>');
   }
   function fillForm(t) { // the buttons show what is saved; the saved text itself stays the same until something is tapped
@@ -9898,7 +9949,8 @@ body.tpx-on :is(.bottom-bar,.btn-demo-sm,.wd-tel,#toTopBtn,footer .fc-call,.dcta
     $("tpxName").textContent = t.name || "Teacher"; $("tpxId").innerHTML = (isTutorVerified(t) ? "<i>✓ Verified</i> · " : "") + "ID " + E(t.id || "-");
     $("tpxStep").innerHTML = lock ? "" : stepHtml(t); $("tpStrikeTracker").hidden = !rej && !isTerminatedTutor(t); $("tpOpenTuitionsSection").hidden = lock;
     $("tpxLine").innerHTML = (isPaidTutor(t) && vm.date ? (vm.state === "Expired" ? "Registration ended " : "Valid till ") + d8(vm.date) : "Registration not paid") + (rej ? "" : " · 0 of 3 rejections") + ' · <button type="button" data-go="rules">Rules</button>';
-    $("tpxView").innerHTML = profHtml(t, lock); $("tpxPay").innerHTML = payHtml(t); drawTuitions();
+    var op_ = [].map.call($("tpxView").querySelectorAll("details.tpx-pg[open]"), function (d) { return d.dataset.k; }); // a box that is open stays open when the page is drawn again
+    $("tpxView").innerHTML = profHtml(t, lock); op_.forEach(function (k) { var d = $("tpxView").querySelector('details.tpx-pg[data-k="' + k + '"]'); if (d) d.open = true; }); $("tpxPay").innerHTML = payHtml(t); drawTuitions();
     var dot = function (k, on) { var b = $("tpxB-" + k), u = b.querySelector("u"); if (u) u.remove(); if (on) { u = document.createElement("u"); u.setAttribute("aria-label", "needs attention"); b.appendChild(u); } }; dot("pay", !lock && steps(t).some(function (x) { return x.go !== "docs"; }));
   }
   var CUR = "";
@@ -9919,7 +9971,7 @@ body.tpx-on :is(.bottom-bar,.btn-demo-sm,.wd-tel,#toTopBtn,footer .fc-call,.dcta
     if (D.f) { selfTuitionFilter = D.f; return drawTuitions(); }
     if (D.r) return void report(D.r, D.id, b);
     if (D.pay) { if (D.pay === "reg") return void tutorPhonePePay(); if (D.pay === "reg2") return scrollToPay_("reg"); if (D.pay === "fee2") return scrollToPay_("fee"); customPhonePePay(); var p = $("ppcPurpose"), a = $("ppcAmount"); if (p) p.value = "commission"; if (a && D.amt) { a.value = D.amt; a.dispatchEvent(new Event("input")); } return; }
-    if (D.go === "docs") return openSelfDocEmail(); if (D.go === "edit") return edit(true); if (D.go === "home") return go("home");
+    if (D.go === "copymail") return copyText("hometuition34@gmail.com", "Email address copied"); if (D.go === "docs") return openSelfDocEmail(); if (D.go === "edit") { edit(true, D.sec); var es = D.sec && $("tpForm").querySelector('details[data-k="' + D.sec + '"]'); if (es) es.scrollIntoView({ block: "center" }); return; } if (D.go === "home") return go("home");
     if (D.go) { if (D.go === "rules") return showRules(); go("pay"); if (D.go === "comm") $("tpxComm").scrollIntoView({ block: "center" }); }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
@@ -10559,7 +10611,7 @@ function feeByPaint_() {
     var b = card.querySelectorAll("button");
     b[0].onclick = function () { var r = document.querySelector('#tpxLine [data-go="rules"]'); if (r) r.click(); };
     b[1].onclick = function () { seen[t.id] = 1; try { localStorage.setItem(key(t), "1"); } catch (e) {} card.remove(); };
-    home.insertBefore(card, home.firstChild);
+    var stp = document.getElementById("tpxStep"); if (stp && stp.parentNode === home && stp.querySelector('.tpx-b[data-go="docs"]')) stp.after(card); else home.insertBefore(card, home.firstChild); // documents first
   }
   setInterval(paint, 1200);
 })();
@@ -10796,6 +10848,7 @@ body.ppx-on :is(.bottom-bar,.btn-demo-sm,.wd-tel,#toTopBtn,.ff-line,footer .fc-c
 #ppDashboardBox>.ppx-hd{margin-bottom:14px;padding:16px;border-radius:20px;background:linear-gradient(135deg,#1d4ed8,#14296b)!important;box-shadow:0 16px 30px -20px rgba(20,41,107,.8)}.ppx-hd>div:first-child{flex-wrap:nowrap!important;align-items:center!important}.ppx-hd .badge{display:none}.ppx-hd h2{margin:0!important}
 .pp-card{padding:18px 16px;border:1px solid #e2e8f0;border-radius:20px;box-shadow:0 14px 30px -24px rgba(20,41,107,.6)}.pp-card>:first-child h3{line-height:1.35}.pp-card>:is(.pp-tutor-box,.pp-section)[data-p=teacher],.pp-card>[data-p=fees]{margin-top:0!important}.pp-card>.ppx-d,.pp-card>[id^=ppRec-]{margin-top:12px!important}#view-policy:has(.pol-d) #policyContent>p{margin-bottom:14px}.pp-tutor-box{padding:15px;border-radius:16px}.pp-tutor-box>div>div+div{display:grid!important;grid-template-columns:1fr 1fr;width:100%;gap:9px!important}.pp-tutor-box .btn{min-height:46px;border-radius:13px;font-size:14px}.pp-card [id^=ppRec-]{border:1px solid #c7d2fe!important;border-radius:16px;padding:15px;box-shadow:none}.pp-card [id^=ppRecList-]>.btn{width:100%;min-height:50px;border-radius:14px;font-size:15px}
 .pp-coord-box{margin-top:12px;padding:14px;border-radius:16px}.pp-coord-box>div:first-child{width:100%}.pp-coord-box>div:first-child>div:first-child{font-size:14.5px}.pp-coord-box>div:first-child>div+div{display:none}.pp-coord-box>div:last-child{display:grid!important;grid-template-columns:1fr 1fr;width:100%;gap:9px!important}.pp-coord-box .btn{min-height:46px;border-radius:13px;font-size:14px}
+.ppx-ask{margin-top:12px;padding:14px;border:1.5px solid #bfdbfe;border-radius:16px;background:#eff6ff;color:#14296b}.ppx-ask b{font-size:16px}.ppx-ask p{margin:3px 0 0;font-size:13px;color:#475569}.ppx-ask div{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}.ppx-ask button{min-height:50px;padding:6px 8px;border:1.5px solid #bfdbfe;border-radius:13px;background:#fff;color:#1d4ed8;font-family:inherit;font-size:14.5px;font-weight:800;line-height:1.25;cursor:pointer}.ppx-ask .y{border-color:#16a34a;background:#15803d;color:#fff}.ppx-ask button:disabled{opacity:.6}
 .ppx-q{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.ppx-q button{min-height:76px;padding:12px 13px;border:1px solid #dbe3ef;border-radius:16px;background:#f8fafc;text-align:left;font-family:inherit;cursor:pointer}.ppx-q small{display:block;font-size:12.5px;font-weight:700;color:#475569}.ppx-q b{display:block;margin-top:4px;font-size:15px;line-height:1.3;color:#14296b;overflow-wrap:anywhere}
 .ppx-d{margin-top:12px;border:1px solid #dbe3ef;border-radius:16px;background:#fff}.ppx-d>summary{display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 15px;list-style:none;cursor:pointer}.ppx-d>summary::-webkit-details-marker{display:none}.ppx-d>summary>i{flex:0 0 38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#eff6ff;font-style:normal;font-size:18px}.ppx-d>summary>span{flex:1;min-width:0;font-size:15px;font-weight:700;color:#0f172a}.ppx-d>summary small{display:block;margin-top:1px;font-size:12.5px;font-weight:500;color:#475569}.ppx-d>summary::after{content:"";flex:0 0 8px;height:8px;margin-top:-4px;border:solid #1d4ed8;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}.ppx-d[open]>summary::after{margin-top:5px;transform:rotate(225deg)}.ppx-d[open]{border-color:#93c5fd}.ppx-d>:not(summary){margin:0 15px 15px!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
 .ppx-l{margin:4px 0 8px;font-size:14px;font-weight:700;color:#0f172a}.ppx-s{display:flex;gap:4px;margin:0 0 4px}.ppx-s button{flex:1 1 0;min-height:48px;border:0;border-radius:13px;background:#f1f5f9;font-size:27px;line-height:1;color:#94a3b8;cursor:pointer}.ppx-s button.on{background:#fef3c7;color:#d97706}.ppx-w{min-height:20px;margin:0 0 12px;font-size:13px;font-weight:600;color:#475569}
@@ -10861,10 +10914,22 @@ body.in-app .tpx-c{border-radius:20px;padding-left:16px;padding-right:16px}body.
     return fold(box, hasT ? "⭐" : "⏰", hasT ? (st.now === 4 && !l.parentDemoVerdict ? "How was the demo?" : "Rate teacher or change timing") : "Change timing or send a message", hasT ? (done ? "Last: " + [l.parentRating, l.parentDemoVerdict && (SHORT[l.parentDemoVerdict] || l.parentDemoVerdict).replace(/^\S+ /, "")].filter(Boolean).join(", ") : "Your coordinator gets it at once") : (l.parentPreferredTutorTiming || l.classTiming || l.timing || "For your coordinator"), hasT && st.now === 4 && !l.parentDemoVerdict);
   }
   function pay(box, l, key, ok, paid) {
-    var amt = document.createElement("div"); amt.className = "ppx-fee"; amt.innerHTML = "<small></small><b></b>"; amt.firstChild.textContent = ok ? "First-month fee to pay" : "First-month fee"; amt.lastChild.textContent = ok ? "₹" + Number(l.monthlyFee).toLocaleString("en-IN") : "Not fixed yet"; if (paid) amt.firstChild.textContent = "First-month fee, paid";
+    var amt = document.createElement("div"); amt.className = "ppx-fee"; amt.innerHTML = "<small></small><b></b>"; amt.firstChild.textContent = ok ? "First-month fee to pay" : "First-month fee"; amt.lastChild.textContent = Number(l.monthlyFee) >= 100 ? "₹" + Number(l.monthlyFee).toLocaleString("en-IN") : "Not fixed yet"; if (paid) amt.firstChild.textContent = "First-month fee, paid";
     var pp = $("ppPayPp-" + key), rest = document.createElement("div"), tab = parentPortalPayTab[l.id] || "phonepe";
     [].slice.call(box.children).forEach(function (x, i) { if (x !== pp && i) rest.appendChild(x); }); box.firstElementChild.style.display = "none"; box.appendChild(amt); if (pp) box.appendChild(pp); box.appendChild(rest);
     fold(rest, "💳", "Other ways to pay", "Razorpay, Paytm, GPay, or fee already paid", tab !== "phonepe");
+  }
+  function ask_(c, l, st, hasT, key) { // from the demo day until the classes start
+    var d = String(l.demoDate || "").slice(0, 10), td = new Date(Date.now() + 198e5).toISOString().slice(0, 10);
+    if (!hasT || activeParentReadOnly || st.started || st.closed || st.rejected || st.hold || !(st.now === 4 || (d && d <= td && st.now === 3))) return;
+    var v = l.parentDemoVerdict, e = document.createElement("div"); e.className = "ppx-ask"; e.dataset.p = "home";
+    e.innerHTML = v ? "<b>Your answer: " + esc((SHORT[v] || v).replace(/^\S+ /, "")) + '</b><p>Your coordinator has it. You can change it in Teacher.</p>' : '<b>Did you like the demo?</b><div><button type="button" data-v="Liked Tutor - Confirm Classes" class="y">👍 Yes, liked it</button><button type="button" data-v="Need Another Tutor / Replacement">🔁 No, change teacher</button></div>';
+    e.onclick = async function (x) {
+      var b = x.target.closest("button"), s = $("ppVerdict-" + key); if (!b || !s) return;
+      if (/^Need/.test(b.dataset.v) && !await uiConfirm_("Ask for another teacher?\n\nYour coordinator will be told now.", { icon: "🔁", ok: "Yes, change teacher" })) return;
+      [].forEach.call(e.querySelectorAll("button"), function (y) { y.disabled = true; }); s.value = b.dataset.v; submitParentFeedback(l.id);
+    };
+    c.querySelector(".ppx-q").before(e);
   }
   function arrange() {
     build(); if (!activeParentSession) return;
@@ -10882,9 +10947,13 @@ body.in-app .tpx-c{border-radius:20px;padding-left:16px;padding-right:16px}body.
       });
       var bt = c.querySelectorAll(".pp-coord-box .btn"); if (bt[0]) bt[0].textContent = "📞 Call"; if (bt[1]) bt[1].textContent = "💬 WhatsApp";
       var q = document.createElement("div"); q.className = "ppx-q"; q.dataset.p = "home"; q.innerHTML = '<button type="button" data-t="teacher"><small>Teacher</small><b></b></button><button type="button" data-t="fees"><small>First-month fee</small><b></b></button>';
-      var b = q.querySelectorAll("b"); b[0].textContent = hasT ? tut.name || tut.label : st.closed ? "Inquiry closed" : "See teachers"; b[1].textContent = paid ? "Paid ✅" : ok ? "Pay ₹" + Number(l.monthlyFee).toLocaleString("en-IN") : "Not fixed yet"; q.onclick = function (e) { var x = e.target.closest("button"); if (x) show(x.dataset.t, true); };
+      var b = q.querySelectorAll("b"); b[0].textContent = hasT ? tut.name || tut.label : st.closed ? "Inquiry closed" : "See teachers"; b[1].textContent = paid ? "Paid ✅" : ok ? "Pay ₹" + Number(l.monthlyFee).toLocaleString("en-IN") : Number(l.monthlyFee) >= 100 ? "₹" + Number(l.monthlyFee).toLocaleString("en-IN") : "Not fixed yet"; q.onclick = function (e) { var x = e.target.closest("button"); if (x) show(x.dataset.t, true); };
       c.querySelector(".pp-coord-box").before(q);
       pay(pb, l, key, ok, paid);
+      if (st.closed && !paid) { // closed: nothing to pay
+        var nb = document.createElement("div"); nb.className = "pp-section"; nb.dataset.p = "fees"; nb.innerHTML = "<b>Nothing to pay.</b> This inquiry is closed."; pb.before(nb); pb.style.display = "none"; q.lastChild.style.display = "none"; q.style.gridTemplateColumns = "1fr";
+      }
+      ask_(c, l, st, hasT, key);
     });
     var f = BOX.querySelector('#ppxTabs [data-t="fees"]'), dot = f.querySelector("u"); if (due && !dot) f.insertAdjacentHTML("beforeend", "<u></u>"); if (!due && dot) dot.remove();
     var n = cards.length, sb = $("ppParentSub"); if (sb && n && sb.firstChild) sb.firstChild.textContent = "+91 " + (activeParentSession.phone || "") + " · " + n + (n > 1 ? " inquiries" : " inquiry");
