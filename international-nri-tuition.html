@@ -709,11 +709,11 @@ details.faq-fold>summary:focus-visible{outline:3px solid #2563eb;outline-offset:
       <div class="topbar-links">
         <a class="tb-chip" href="tel:+919919666650" aria-label="Direct Call +91 99196 66650">
           <span class="tb-ico tb-call" aria-hidden="true">📞</span>
-          <span class="tb-txt"><small>Direct Call</small><b>+91 99196 66650</b></span>
+          <span class="tb-txt"><small>Direct Call</small><b>+91 99196 66650</b></span>
         </a>
         <a class="tb-chip" href="https://wa.me/919919991185?text=Hello%20Alenn%20Tuition%20Bureau%2C%20I%20want%20online%20tuition%20for%20my%20child%20abroad." target="_blank" rel="noopener" aria-label="WhatsApp Admissions +91 99199 91185">
           <span class="tb-ico tb-wa" aria-hidden="true">💬</span>
-          <span class="tb-txt"><small>WhatsApp Admissions</small><b>+91 99199 91185</b></span>
+          <span class="tb-txt"><small>WhatsApp Admissions</small><b>+91 99199 91185</b></span>
         </a>
       </div>
     </div>
@@ -797,7 +797,7 @@ details.faq-fold>summary:focus-visible{outline:3px solid #2563eb;outline-offset:
                 oninput="filterLocList()" onfocus="openLocList()" onkeydown="locKey(event)" onblur="setTimeout(closeLocList, 180)" />
               <div id="pLocList" class="loc-list" role="listbox" aria-label="Locations" hidden></div>
             </div>
-            <small class="f-hint">Start typing and pick from the list. Not listed? Just type it — that is enough.</small>
+            <small class="f-hint">Not in the list? Just type it.</small>
             <select id="pRegion" class="form-control" style="display:none;" aria-hidden="true" tabindex="-1">
               <option value="" selected>Select</option>
               <optgroup label="Global / NRI (USD Pricing)">
@@ -815,15 +815,8 @@ details.faq-fold>summary:focus-visible{outline:3px solid #2563eb;outline-offset:
               </optgroup>
             </select>
           </div>
-            <div class="form-group">
-              <label for="pCity">City / Area <span class="f-opt">optional</span></label>
-              <input type="text" id="pCity" class="form-control" placeholder="e.g., Dubai Silicon Oasis, or your city" maxlength="80" />
-            </div>
-            <div class="form-group">
-              <label for="pLocalTime">Preferred class time (your local time) <span class="f-opt">optional</span></label>
-              <input type="text" id="pLocalTime" class="form-control" placeholder="e.g., Weekdays after 5 pm, Saturday morning" maxlength="80" />
-              <small class="f-hint">Your time zone: <b id="pTzShow">—</b></small>
-            </div>
+            
+            
           </div>
           <div class="fsec">
             <div class="fsec-h"><span>3</span> Curriculum &amp; Subjects</div>
@@ -845,9 +838,22 @@ details.faq-fold>summary:focus-visible{outline:3px solid #2563eb;outline-offset:
             </div>
             <div class="form-group">
               <label for="pSubjects">Grade &amp; Subjects *</label>
-              <input type="text" id="pSubjects" class="form-control" placeholder="e.g., Grade 10 — IGCSE Maths &amp; Physics" required />
+              <input type="text" id="pSubjects" class="form-control" placeholder="e.g., Grade 10: Maths, Physics" required />
             </div>
-          <div class="form-group">
+          
+          </div>
+          <div class="hp-wrap" aria-hidden="true"><input type="text" name="xq_ref_9" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore="true" value="" /></div>
+          <details class="on-more"><summary>More details <small>(optional)</small></summary>
+<div class="form-group">
+              <label for="pCity">City / Area <span class="f-opt">optional</span></label>
+              <input type="text" id="pCity" class="form-control" placeholder="e.g., Dubai Silicon Oasis, or your city" maxlength="80" />
+            </div>
+<div class="form-group">
+              <label for="pLocalTime">Preferred class time (your local time) <span class="f-opt">optional</span></label>
+              <input type="text" id="pLocalTime" class="form-control" placeholder="e.g., Weekdays after 5 pm, Saturday morning" maxlength="80" />
+              <small class="f-hint">Your time zone: <b id="pTzShow">—</b></small>
+            </div>
+<div class="form-group">
             <label for="pLang">Preferred language for chat <span class="f-opt">optional</span></label>
             <select id="pLang" class="form-control">
               <option value="">No preference</option>
@@ -865,9 +871,7 @@ details.faq-fold>summary:focus-visible{outline:3px solid #2563eb;outline-offset:
               <option value="Other">Other</option>
             </select>
           </div>
-          </div>
-          <div class="hp-wrap" aria-hidden="true"><input type="text" name="xq_ref_9" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore="true" value="" /></div>
-          <div class="form-group">
+<div class="form-group">
             <label for="pHeard">How did you hear about us? <span class="f-opt">optional</span></label>
             <select id="pHeard" data-alenn-heard="p" class="form-control" onchange="alennHeardToggle('p')">
               <option value="">Choose (optional)</option>
@@ -888,18 +892,17 @@ details.faq-fold>summary:focus-visible{outline:3px solid #2563eb;outline-offset:
               <option value="rishikesh">Rishikesh</option>
             </select>
             <input id="pHeardName" type="text" class="form-control" style="margin-top:6px;" maxlength="120" placeholder="Or write it yourself, e.g. I got the number from … (optional)" aria-label="How you heard about us, in your own words" />
-          </div>
+          </div></details>
           <label class="consent-box" for="pConsent">
             <input type="checkbox" id="pConsent" required />
             <span>
-              <strong>मैंने समझ लिया:</strong> पहली 1 क्लास फ्री है, आगे जारी रखें तो यही क्लास पहली पेड क्लास मानी जाएगी।<br />
-              I understand: 1 free demo class only; if I continue with the tutor, that class counts as the first regular paid class. <a href="https://mytuitiontutor.com/free-demo-policy.html" target="_blank" rel="noopener">Read Free Demo Policy</a><br /><b>टिक करके मैं पूरी पॉलिसी (फीस, टीचर बदलना, सीधा सौदा) से सहमत हूँ। Ticking this box means I agree to the full policy.</b>
+              <b>I agree to the Free Demo Policy</b><br />First class is free. If you continue, it counts as the first paid class. Cancel 24 hours before, or that class is charged. The monthly fee is paid in advance, before the second class.<small>पहली क्लास फ्री है। आगे जारी रखें तो यही पहली पेड क्लास मानी जाएगी। रद्द करना हो तो 24 घंटे पहले बताएँ, वरना उस क्लास की फीस लगेगी। महीने की फीस दूसरी क्लास से पहले देनी होती है।</small><a href="https://mytuitiontutor.com/free-demo-policy.html" target="_blank" rel="noopener">View full policy</a>
             </span>
           </label>
           <div class="form-error" id="pError" role="alert"></div>
           <button type="submit" class="btn btn-demo ab-wa">Get My Free Demo on WhatsApp</button>
           <div class="assure"><span>Parent registration free</span><span>No payment before the demo</span><span>Times in your local time</span></div>
-          <p class="form-note">Prefer to talk? Call <a href="tel:+919919666650">+91 99196 66650</a> (India)</p>
+          <p class="form-note">Prefer to talk? Call <a href="tel:+919919666650">+91 99196 66650</a> (India)</p>
           <div class="form-success" id="pSuccess" role="status" aria-live="polite"></div>
         </form>
 
@@ -993,7 +996,7 @@ details.faq-fold>summary:focus-visible{outline:3px solid #2563eb;outline-offset:
           </label>
           <div class="form-error" id="tError" role="alert"></div>
           <button type="submit" class="btn btn-primary">Apply via WhatsApp &amp; CRM</button>
-          <p class="form-note">Full profile &amp; documents: <a href="https://mytuitiontutor.com/#tutor-registration">Tutor Registration</a> &bull; <a href="https://mytuitiontutor.com/#update-tutor-profile">Update Tutor Profile</a></p>
+          <p class="form-note">Full profile &amp; documents: <a href="https://mytuitiontutor.com/#tutor-registration">Tutor Registration</a><a class="ab-sn-chip" href="/#update-tutor-profile">Tutor Portal (update profile)</a> &bull; <a href="https://mytuitiontutor.com/#update-tutor-profile">Update Tutor Profile</a></p>
           <div class="form-success" id="tSuccess" role="status" aria-live="polite"></div>
         </form>
       </div>
@@ -1206,14 +1209,14 @@ details.faq-fold>summary:focus-visible{outline:3px solid #2563eb;outline-offset:
             <p class="f-hint" style="margin-top:10px;">Indian tutors mostly teach between 6 AM and 10:30 PM IST. Times outside that window are harder to fill.</p>
           </div>
         </div>
-        <h3 style="margin:26px 0 12px;font-size:1.05rem;">Every India slot, in your time</h3>
+        <details class="on-fold"><summary><h3 style="margin:0;font-size:1rem;">Every India slot, in your time</h3></summary><div class="on-in">
         <div class="table-wrap">
           <table class="slot-table">
             <thead><tr><th scope="col">India (IST)</th><th scope="col" id="slotZoneHead">Your time</th><th scope="col">Fits</th></tr></thead>
             <tbody id="slotTable"></tbody>
           </table>
         </div>
-        <p class="muted-center">"Before school" and "After school" are a guide for a usual school day; weekends are open for most slots.</p>
+        <p class="muted-center">"Before school" and "After school" are a guide for a usual school day; weekends are open for most slots.</p></div></details>
       </div>
     </div>
   </section>
@@ -1290,7 +1293,7 @@ details.faq-fold>summary:focus-visible{outline:3px solid #2563eb;outline-offset:
         <button type="button" class="btn btn-demo btn-sm" onclick="bookFor('SAT / Digital SAT prep', 'SAT — current or practice score, target score, test date: ')">Get a free SAT quote</button>
       </div>
 
-      <h3 style="text-align:center;margin:40px 0 14px;">Typical online fees for families abroad</h3>
+      <details class="on-fold"><summary><h3 style="margin:0;font-size:1rem;">Typical online fees for families abroad</h3></summary><div class="on-in">
       <div class="table-wrap">
         <table>
           <thead><tr><th scope="col">Grade / Program</th><th scope="col">UAE, Saudi &amp; Gulf</th><th scope="col">USA, UK, Canada, Singapore, Australia</th></tr></thead>
@@ -1302,7 +1305,7 @@ details.faq-fold>summary:focus-visible{outline:3px solid #2563eb;outline-offset:
           </tbody>
         </table>
       </div>
-      <p class="muted-center">Monthly figures are for 12 one-hour classes. Ranges, not fixed prices: the tutor's subject, level and experience decide the final fee.</p>
+      <p class="muted-center">Monthly figures are for 12 one-hour classes. Ranges, not fixed prices: the tutor's subject, level and experience decide the final fee.</p></div></details>
     </div>
   </section>
 
@@ -1313,13 +1316,13 @@ details.faq-fold>summary:focus-visible{outline:3px solid #2563eb;outline-offset:
         <h2>How you stay in the loop from abroad</h2>
       </div>
       <div class="grid-4">
-        <div class="card"><div class="icon" aria-hidden="true">💬</div><h3>A coordinator on WhatsApp</h3><p>One number for questions, rescheduling and fees, so you never chase the tutor yourself.</p></div>
-        <div class="card"><div class="icon" aria-hidden="true">📈</div><h3>Progress updates</h3><p>Regular updates on what was covered, homework and the areas to work on next.</p></div>
-        <div class="card"><div class="icon" aria-hidden="true">🕒</div><h3>Your local time</h3><p>Every class time is confirmed in your local time, including after a daylight-saving change.</p></div>
-        <div class="card"><div class="icon" aria-hidden="true">🔐</div><h3>Parent Portal</h3><p>Check your request and tutor details any time on our <a href="https://mytuitiontutor.com/#parent-portal" style="color:var(--blue);font-weight:700;text-decoration:underline;">Parent Portal</a>.</p></div>
+        <details class="card on-tile"><summary><div class="icon" aria-hidden="true">💬</div><h3>A coordinator on WhatsApp</h3></summary><p>One number for questions, rescheduling and fees, so you never chase the tutor yourself.</p></details>
+        <details class="card on-tile"><summary><div class="icon" aria-hidden="true">📈</div><h3>Progress updates</h3></summary><p>Regular updates on what was covered, homework and the areas to work on next.</p></details>
+        <details class="card on-tile"><summary><div class="icon" aria-hidden="true">🕒</div><h3>Your local time</h3></summary><p>Every class time is confirmed in your local time, including after a daylight-saving change.</p></details>
+        <details class="card on-tile"><summary><div class="icon" aria-hidden="true">🔐</div><h3>Parent Portal</h3></summary><p>Check your request and tutor details any time on our <a href="https://mytuitiontutor.com/#parent-portal" style="color:var(--blue);font-weight:700;text-decoration:underline;">Parent Portal</a>.</p></details>
       </div>
 
-      <h3 style="text-align:center;margin:46px 0 16px;font-size:1.3rem;">An honest look at online tuition from India</h3>
+      <details class="on-fold"><summary><h3 style="margin:0;font-size:1rem;">An honest look at online tuition from India</h3></summary><div class="on-in">
       <div class="compare">
         <div class="card">
           <dl>
@@ -1338,31 +1341,11 @@ details.faq-fold>summary:focus-visible{outline:3px solid #2563eb;outline-offset:
           </dl>
         </div>
       </div>
-      <p class="muted-center">Payment from outside India is through Razorpay only. The fee for each month is paid in advance, before the second class. <a href="https://mytuitiontutor.com/free-demo-policy.html" style="color:var(--blue);font-weight:700;text-decoration:underline;">Read the Free Demo Policy</a></p>
+      </div></details><p class="muted-center">Payment from outside India is through Razorpay only. The fee for each month is paid in advance, before the second class. <a href="https://mytuitiontutor.com/free-demo-policy.html" style="color:var(--blue);font-weight:700;text-decoration:underline;">Read the Free Demo Policy</a></p>
     </div>
   </section>
 
-  <section class="block soft" id="tutors">
-    <div class="container">
-      <div class="tutor-band">
-        <div>
-          <span class="section-tag">For Tutors</span>
-          <h2 style="font-size:clamp(1.5rem,2.6vw,2rem);margin-bottom:10px;">Teach international curricula online</h2>
-          <p style="color:var(--muted);margin-bottom:14px;">If you teach IB (PYP, MYP or DP), Cambridge IGCSE, GCSE, A-Level, AP, SAT, the Australian Curriculum, CBSE or ICSE, register with Alenn. We share student requests from families abroad that match your curricula and hours.</p>
-          <ul class="ticks">
-            <li>Students in the Gulf, UK, USA, Australia and more</li>
-            <li>Mention early-morning or late-night availability for US and Canadian families</li>
-            <li>The same Tutor Terms &amp; Conditions as our other tutors</li>
-          </ul>
-        </div>
-        <div class="price-tile">
-          <div class="big">₹400 <small>/ 365 days</small></div>
-          <p style="color:var(--muted);font-size:0.88rem;margin:6px 0 14px;">Verification &amp; registration fee. Non-refundable.</p>
-          <button type="button" class="btn btn-primary" style="width:100%;" onclick="joinAsTutor()">Register as a Tutor</button>
-        </div>
-      </div>
-    </div>
-  </section>
+  
 
   <section class="block" id="faq">
     <div class="container">
@@ -1375,7 +1358,7 @@ details.faq-fold>summary:focus-visible{outline:3px solid #2563eb;outline-offset:
       <div class="faq">
         <details>
           <summary><h3>What is Alenn Tuition Bureau?</h3></summary>
-          <p>Alenn Tuition Bureau is a tutor placement service based in Varanasi, India. We match students in India and abroad with verified online tutors for live 1-on-1 classes, starting with a free demo class. Call +91 99196 66650 or WhatsApp +91 99199 91185. Our office is at Nirala Nagar, Shivpurawa, Mahmoorganj, Varanasi 221010.</p>
+          <p>Alenn Tuition Bureau is a tutor placement service based in Varanasi, India. We match students in India and abroad with verified online tutors for live 1-on-1 classes, starting with a free demo class. Call +91 99196 66650 or WhatsApp +91 99199 91185. Our office is at Nirala Nagar, Shivpurawa, Mahmoorganj, Varanasi 221010.</p>
         </details>
         <details>
           <summary><h3>Which curricula do your online tutors teach for students abroad?</h3></summary>
@@ -1417,6 +1400,27 @@ details.faq-fold>summary:focus-visible{outline:3px solid #2563eb;outline-offset:
       </details>
     </div>
   </section>
+<section class="block soft" id="tutors">
+    <div class="container">
+      <div class="tutor-band">
+        <div>
+          <span class="section-tag">For Tutors</span>
+          <h2 style="font-size:clamp(1.5rem,2.6vw,2rem);margin-bottom:10px;">Teach international curricula online</h2>
+          <p style="color:var(--muted);margin-bottom:14px;">If you teach IB (PYP, MYP or DP), Cambridge IGCSE, GCSE, A-Level, AP, SAT, the Australian Curriculum, CBSE or ICSE, register with Alenn. We share student requests from families abroad that match your curricula and hours.</p>
+          <ul class="ticks">
+            <li>Students in the Gulf, UK, USA, Australia and more</li>
+            <li>Mention early-morning or late-night availability for US and Canadian families</li>
+            <li>The same Tutor Terms &amp; Conditions as our other tutors</li>
+          </ul>
+        </div>
+        <div class="price-tile">
+          <div class="big">₹400 <small>/ 365 days</small></div>
+          <p style="color:var(--muted);font-size:0.88rem;margin:6px 0 14px;">Verification &amp; registration fee. Non-refundable.</p>
+          <button type="button" class="btn btn-primary" style="width:100%;" onclick="joinAsTutor()">Register as a Tutor</button>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <section class="block alt">
     <div class="container">
@@ -1442,22 +1446,12 @@ details.faq-fold>summary:focus-visible{outline:3px solid #2563eb;outline-offset:
       </div>
       <div>
         <h4>Direct Contact &amp; Admissions</h4>
-        <p>📞 Direct Call: <a href="tel:+919919666650">+91 99196 66650</a></p>
-        <p>💬 WhatsApp: <a href="https://wa.me/919919991185" target="_blank" rel="noopener">+91 99199 91185</a></p>
+        <p>📞 Direct Call: <a href="tel:+919919666650">+91 99196 66650</a></p>
+        <p>💬 WhatsApp: <a href="https://wa.me/919919991185" target="_blank" rel="noopener">+91 99199 91185</a></p>
         <p>✉️ Form Inquiries: <a href="mailto:arrpteacher@gmail.com">arrpteacher@gmail.com</a></p>
         <p>📄 Tutor Document Verification: <a href="mailto:hometuition34@gmail.com">hometuition34@gmail.com</a></p>
       </div>
-      <details class="ab-fold ab-fcol" data-ab-fold data-ab-desk>
-        <summary><h4>Quick Links</h4></summary>
-        <p><a href="https://mytuitiontutor.com/">Home</a></p>
-        <p><a href="https://mytuitiontutor.com/online-global-tuition.html">Online &amp; Global Tuition</a></p>
-        <p><a href="https://mytuitiontutor.com/pan-india-tuition.html">Online Tuition Across India</a></p>
-        <p><a href="https://mytuitiontutor.com/varanasi-tuition-bureau.html">Varanasi Home Tuition</a></p>
-        <p><a href="https://mytuitiontutor.com/#parent-portal">Parent Portal</a></p>
-        <p><a href="https://mytuitiontutor.com/#tutor-registration">Tutor Registration (Full Profile)</a></p>
-        <p><a href="https://mytuitiontutor.com/free-demo-policy.html">Free Demo Policy</a></p>
-        
-      </details>
+      
     </div>
     <div class="container copy">&copy; <span id="year"></span> Alenn Tuition Bureau (mytuitiontutor.com). All Rights Reserved.</div>
   </footer>
@@ -2376,6 +2370,7 @@ var TK_ = (function () {
   }
   function groupOfClass(c, ex) {
     c = String(c || "");
+    if (/^Class \d/i.test(c) && /\/ ?NIOS/i.test(c)) c = c.split(" — ")[0].replace(/\(.*/, ""); // "Class 6 to 8 (CBSE / NIOS)": the subjects of that class
     if (/Crash|Quick Revision/i.test(c)) return "crash";
     if (/NEET/i.test(c)) return "neet";
     if (/IIT|JEE/i.test(c)) return "jee";
@@ -2703,13 +2698,16 @@ var TK_ = (function () {
       if (st.kid2) return;
       if (from === "exact") {
         var ex = $("exact"); if (!ex) return;
-        var m = String(ex.value || "").match(/\b(1[0-2]|[1-9])(?:st|nd|rd|th)?\b[^0-9]{0,12}?(?:,|&|\+|\/|\band\b|\baur\b)\s*(?:class\s*)?(1[0-2]|[1-9])(?:st|nd|rd|th)?\b/i);
+        var m = String(ex.value || "").match(/\b(nursery|lkg|ukg|1[0-2]|[1-9])(?:st|nd|rd|th)?(?![a-z0-9])[^0-9]{0,12}?(?:,|&|\+|\/|\band\b|\baur\b|और)\s*(?:class\s*)?(nursery|lkg|ukg|1[0-2]|[1-9])(?:st|nd|rd|th)?(?![a-z0-9])/i), nm_ = function (v) { return /^n/i.test(v) ? "Nursery" : /^[lu]/i.test(v) ? v.toUpperCase() : "Class " + v; };
         if (m && m[1] !== m[2]) {
-          st.kid2 = true; st.k2cls = "Class " + m[2];
-          ex.value = "Class " + m[1];
+          st.kid2 = true; st.k2cls = nm_(m[2]);
+          ex.value = nm_(m[1]);
           try { ex.dispatchEvent(new Event("input", { bubbles: true })); } catch (x) {}
           renderKid2(); renderSubjects();
         }
+      } else if (from === "subj") { // these forms have no class box: "Class 6 and 2" written with the subjects
+        var m3 = String(($("subj") || {}).value || "").match(/\b(?:class|grade|std|year)\.?\s*(1[0-2]|[1-9])(?:st|nd|rd|th)?\s*(?:,|&|\+|\/|\band\b|\baur\b|और)\s*(?:(?:class|grade|std|year)\.?\s*)?(1[0-2]|[1-9])(?:st|nd|rd|th)?\b/i);
+        if (m3 && m3[1] !== m3[2]) { st.kid2 = true; st.k2cls = "Class " + m3[2]; renderKid2(); }
       } else if (from === "name") {
         var nm = $("name"); if (!nm) return;
         if (/\S\s*(,|&|\band\b|\baur\b)\s*\S/i.test(nm.value || "") && !/\b(w\/o|s\/o|d\/o)\b/i.test(nm.value)) { st.kid2 = true; renderKid2(); }
@@ -2717,7 +2715,7 @@ var TK_ = (function () {
     }
     var exI = $("exact"); if (exI) exI.addEventListener("change", function () { autoKid2("exact"); });
     if (exI) exI.addEventListener("blur", function () { autoKid2("exact"); });
-    var nmI = $("name"); if (nmI) nmI.addEventListener("change", function () { autoKid2("name"); });
+    var sjI = !exI && $("subj"); if (sjI) sjI.addEventListener("change", function () { autoKid2("subj"); }); // 28 Dec 2026: only two classes open the 2nd child, not two names
     var k2 = el("k2subj"); if (k2) k2.addEventListener("input", function () { if (st.k2cls) el("k2chips").innerHTML = chipsHtml(SUBJ[groupOfExact(st.k2cls)] || [], k2.value, "s2"); });
     var si = $("subj"); if (si && cfg.subjChips) si.addEventListener("input", function () { renderSubjects(); });
     form.addEventListener("reset", function () { setTimeout(function () { st = { stream: "", kid2: false, k2cls: "", k2how: "", hours: "", start: "", days: "", goals: [] }; if (el("k2subj")) el("k2subj").value = ""; renderAll(); }, 0); });
@@ -3034,7 +3032,7 @@ var TK_ = (function () {
 })();
 
 (function () { function go() {
-try { window.alennSmartForm({"form": "parentLeadForm", "subj": "pSubjects", "name": "pName", "timeBefore": "pHeard", "noStart": true}); } catch (e) {}
+try { window.alennSmartForm({"trust": "First class free · No registration fee · Reply in 24–48 hours", "form": "parentLeadForm", "subj": "pSubjects", "name": "pName", "timeBefore": "pHeard", "noStart": true}); } catch (e) {}
 try { TK_.onForm("tGrades", "tSubjects", { byClass: true }); } catch (e) {}
 } if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go(); })();
 </script>
@@ -3283,5 +3281,106 @@ form[data-sf] .sf-goals .chip,form[data-sf] .sf-est .chip{min-height:38px;margin
   window.addEventListener("scroll", look, { passive: true }); setInterval(look, 700); look();
 })();
 </script>
+<style id="fold-css">.fd-on>button:not(.active):not(.on),.fd-on>span{display:none!important}.fd-on:not([style*='none']){display:inline-flex!important;flex-wrap:wrap;width:auto!important;margin-right:8px!important;vertical-align:middle;overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important}.fd-ch,.fd-tip button{border:0!important;background:none!important;color:#1d4ed8!important;font-family:inherit;font-weight:700;cursor:pointer;width:auto!important;box-shadow:none!important}.fd-ch{display:inline-flex;align-items:center;min-height:38px;margin:4px 0;padding:0 4px;font-size:14px;text-decoration:underline;text-underline-offset:3px;vertical-align:middle}.fd-ch[hidden],.fd-tip[hidden],.fd-go[hidden]{display:none!important}.sf-kid-link{display:none!important}.fd-tip{display:block;margin:7px 0 10px;font-size:13px;line-height:1.45;color:#475569}.fd-tip button{display:inline-flex;align-items:center;min-height:32px;margin:0;padding:0 4px;font-size:13.5px}.fd-go{display:block;width:100%;min-height:46px;margin:9px 0;padding:8px 12px;border:1.5px solid #bfdbfe;border-radius:12px;background:#eff6ff;color:#1d4ed8;font-family:inherit;font-size:14.5px;font-weight:700;line-height:1.35;text-align:left;cursor:pointer}@keyframes fdLook{0%,100%{box-shadow:none}30%,70%{box-shadow:0 0 0 4px rgba(29,78,216,.35)}}.fd-look{border-radius:14px;animation:fdLook 1.6s ease 1}</style>
+<script id="fold-js">
+/* 28 Dec 2026: same as the home page form. Only display; every value stays where it was. */
+(function () {
+  function one(f) {
+    var q = function (s) { return f.querySelector(s); }, box = q('[id$="-sf-kid2"]'), kb = q('[id$="-sf-kid2btn"]'), exs = q("#inqExactChips,.s24-ex,#pfExactChips"), ex = q("#inqExactClass,#exactClass,#pfExact"), sj = q("#inqSubjects,#inqSubject,#subjectsNeeded,#pfSubj,#pSubjects"), sm = q(".sf-stream"), ON = "button.active,button.on";
+    var A = [[exs, 1], [sm, 1], [q("#inqSubjChips,#s24Subj,#pfSubjChips"), 0], [q('[id$="k2cls"]'), 1], [q('[id$="k2chips"]'), 0]].filter(function (x) { return x[0]; }).map(function (x) {
+      var c = document.createElement("button"); c.type = "button"; c.className = "fd-ch"; c.hidden = true; c.textContent = "Change"; c.setAttribute("aria-label", "Change " + (!x[1] ? "subjects" : x[0] === sm ? "stream" : "class")); x[0].after(c);
+      var o = { w: x[0], one: x[1], c: c, open: false }; c.addEventListener("click", function (e) { e.stopPropagation(); o.open = true; draw(); }); return o;
+    });
+    var tip, go; if (box && kb) {
+      tip = document.createElement("small"); tip.className = "fd-tip"; tip.innerHTML = (ex ? "2 children? Write both classes, like 6, 2 · दो बच्चे हों तो दोनों क्लास लिखें " : "2 children? · दो बच्चे हैं? ") + '<button type="button">+ 2nd child</button>';
+      go = document.createElement("button"); go.type = "button"; go.className = "fd-go"; go.hidden = true;
+      var to = function () { box.scrollIntoView({ block: "center", behavior: "smooth" }); box.classList.remove("fd-look"); void box.offsetWidth; box.classList.add("fd-look"); };
+      tip.querySelector("button").addEventListener("click", function () { kb.click(); setTimeout(function () { draw(); to(); }, 60); }); go.addEventListener("click", to);
+      var at = ex || sj; if (at) { var nx = at.nextElementSibling; if (nx && nx.classList.contains("fd-ch")) at = nx; at.after(tip); tip.after(go); }
+    }
+    function draw() {
+      A.forEach(function (o) { var n = o.w.querySelectorAll(ON).length, all = o.w.querySelectorAll("button").length, on = !!n && !o.open && all > n; if (o.w.classList.contains("fd-on") !== on) o.w.classList.toggle("fd-on", on); var h = !on || !o.w.offsetHeight; if (o.c.hidden !== h) o.c.hidden = h; });
+      if (!tip) return; var k = box.style.display === "block", c = box.querySelector('[id$="k2cls"] .on,[id$="k2cls"] .active'), i = box.querySelector("input"); tip.hidden = k; go.hidden = !k || !!(i && i.value.trim());
+      var t = "👦 2nd child" + (c ? ": " + c.textContent.replace(/^✓\s*/, "").trim() + ". Choose the subjects" : ". Choose the class") + " · दूसरे बच्चे के लिए यहाँ दबाएँ ›"; if (go.textContent !== t) go.textContent = t;
+    }
+    function scr(t) { for (var p = t.parentElement; p; p = p.parentElement) { var s = getComputedStyle(p).overflowY; if ((s === "auto" || s === "scroll") && p.scrollHeight > p.clientHeight) return p; } return null; } // a form in a pop-up scrolls by itself
+    function calm(t, fn) { var a = t && t.isConnected ? t.getBoundingClientRect().top : null; fn(); if (a !== null && t.isConnected) { var d = t.getBoundingClientRect().top - a; if (Math.abs(d) > 1) (scr(t) || window).scrollBy({ top: d, left: 0, behavior: "instant" }); } }
+    f.addEventListener("click", function (e) {
+      var t = e.target, b = t.closest && t.closest("button"); if (t.closest && t.closest(".fd-ch")) return; var me = b && A.filter(function (o) { return o.w.contains(b); })[0], full = !!b && /^[✓+\s]*all subjects$/i.test(b.getAttribute("data-v") || b.textContent);
+      if (me && !me.one) me.open = true;
+      setTimeout(function () { calm(me ? me.w : t, function () { A.forEach(function (o) { if (o !== me) { if (!(t.tagName === "INPUT" && (o.w.nextElementSibling === t || o.c.nextElementSibling === t || o.w.previousElementSibling === t))) o.open = false; } else if (o.one || full && b.isConnected && b.matches(ON) || full && [].some.call(o.w.querySelectorAll(ON), function (z) { return /all subjects/i.test(z.textContent); })) o.open = false; }); draw(); }); }, 0);
+    }, true);
+    f.addEventListener("focusin", function (e) { var t = e.target; if (!/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName)) return; setTimeout(function () { calm(t, function () { A.forEach(function (o) { if (t !== o.c.nextElementSibling && t !== o.w.previousElementSibling) o.open = false; }); draw(); }); }, 250); });
+    f.addEventListener("reset", function () { A.forEach(function (o) { o.open = false; }); setTimeout(draw, 50); });
+    setInterval(function () { if (f.offsetHeight) draw(); }, 300); draw();
+  }
+  function init() { [].forEach.call(document.querySelectorAll("form[data-sf]"), one); }
+  if (document.readyState === "complete") setTimeout(init, 200); else window.addEventListener("load", function () { setTimeout(init, 200); });
+})();
+</script>
+<style id="r89">[data-sf] .sf-trust{font-size:clamp(10.5px,3.05vw,13px)!important;font-weight:600!important;letter-spacing:-.015em;text-align:center}@media(max-width:640px){[data-sf] .sf-trust{margin-left:-14px;margin-right:-14px;font-size:clamp(10px,2.95vw,13px)!important}}</style>
+<style id="on-css">
+.on-more,.on-how{border:0;border-top:1px solid #e6ecf5;margin:0 0 14px}.on-how{border:1px solid #dbe5f6;border-radius:12px;background:#f6f9ff}
+.on-more>summary,.on-how>summary,.on-fold>summary,.on-tile>summary{cursor:pointer;list-style:none;position:relative;font-weight:700;color:#0f2a5c}
+.on-more>summary::-webkit-details-marker,.on-how>summary::-webkit-details-marker,.on-fold>summary::-webkit-details-marker,.on-tile>summary::-webkit-details-marker{display:none}
+.on-more>summary{padding:14px 34px 12px 0;font-size:.92rem;color:#1d4ed8}.on-how>summary{padding:11px 36px 11px 13px;font-size:.88rem}
+.on-more>summary:after,.on-how>summary:after,.on-fold>summary:after,.on-tile>summary:after{content:"+";position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:1.25rem;font-weight:600;line-height:1;color:#1d4ed8}.on-more>summary:after{right:4px}
+.on-more[open]>summary:after,.on-how[open]>summary:after,.on-fold[open]>summary:after,.on-tile[open]>summary:after{content:"\2212"}
+.on-more small{font-weight:500;color:#64748b}.on-how .on-in{padding:0 13px 12px}.on-how .trust-box{background:none!important;border:0!important;padding:0!important;margin:0!important;color:#334155!important}.on-how .trust-box *{color:inherit!important}.on-how .trust-box a{color:#1d4ed8!important}
+#parentLeadForm .fsec{background:none;border:0;padding:0;margin:0}#parentLeadForm .fsec-h{display:none}
+#parentLeadForm .form-group{margin-bottom:14px}#parentLeadForm .form-control{min-height:50px;font-size:1rem;border-radius:12px}#parentLeadForm .form-group>label{font-size:.86rem}
+#parentLeadForm .fd-tip{display:none!important}
+#parentLeadForm .consent-box{background:#f8fafc;border:1px solid #cbd5e1;color:#1e293b;font-size:.84rem;line-height:1.5}#parentLeadForm .consent-box small{display:block;color:#475569;margin-top:2px;font-size:.8rem}
+#parentLeadForm button[type=submit]{width:100%;min-height:52px;font-size:1.02rem;border-radius:12px;white-space:normal}
+.on-sug{position:relative}.on-list{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:30;background:#fff;border:1px solid #cbd5e1;border-radius:12px;box-shadow:0 14px 32px rgba(15,23,42,.18);max-height:236px;overflow:auto;padding:5px}
+.on-list[hidden]{display:none}.on-list button{display:block;width:100%;text-align:left;border:0;background:none;font:600 .95rem/1.3 inherit;font-family:inherit;color:#0f2a5c;padding:11px 12px;border-radius:9px;cursor:pointer;min-height:44px}.on-list button.on,.on-list button:hover{background:#eaf1ff}.on-list p{margin:0;padding:7px 12px 5px;font-size:.78rem;color:#64748b}
+.on-fold{border:1px solid #dbe5f3;border-radius:16px;background:#fff;margin:14px 0 0;text-align:left}.on-fold>summary{padding:16px 44px 16px 16px;font-size:1rem;line-height:1.35}.on-fold>summary:after{right:16px}.on-fold>.on-in{padding:0 14px 16px}
+.on-tabs{display:none;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}.on-tabs button{flex:1 0 auto;min-height:42px;padding:8px 13px;border:1px solid #cbd8ee;border-radius:999px;background:#fff;color:#0f2a5c;font:700 .86rem/1.2 inherit;font-family:inherit;cursor:pointer}.on-tabs button.on{background:#0f2a5c;color:#fff;border-color:#0f2a5c}.on-rate{display:inline-flex;align-items:center;gap:8px;margin:0 0 20px;color:#fff!important;font-weight:600;font-size:.93rem;text-decoration:none;min-height:32px}.on-rate b{color:#fcd34d}
+.on-join{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:#fff;border:1px solid #dbe5f3;border-radius:16px;padding:16px 18px;margin-top:14px;text-align:left}.on-join>div{flex:1 1 220px}.on-join h3{margin:0 0 4px!important;font-size:1.05rem}.on-join p{margin:0;font-size:.88rem;color:#475569}.on-join .btn{flex:0 0 auto}
+.on-tile>summary h3{margin:0!important}.on-tile>summary .card-icon,.on-tile>summary .icon{margin-bottom:0!important;flex:none}.on-tile>summary{display:flex;align-items:center;gap:12px;padding-right:34px}.on-tile>summary:after{right:2px}.on-tile>p{margin:10px 0 0!important}
+summary:focus-visible{outline:3px solid #60a5fa;outline-offset:2px;border-radius:8px}
+@media(min-width:900px){.on-tile>summary{display:block;pointer-events:none;padding:0}.on-tile>summary:after{display:none}.on-tile>summary .card-icon,.on-tile>summary .icon{margin-bottom:14px!important}}
+@media(max-width:899px){
+.hero{padding-top:34px!important;padding-bottom:34px!important}section:not(.hero){padding-top:36px!important;padding-bottom:36px!important}.section-head{margin-bottom:18px!important}.section-head p{font-size:.94rem!important}
+.grid-3:has(>.on-tile),.grid-4:has(>.on-tile){gap:10px!important}.card.on-tile{padding:14px 14px!important}.on-tile>summary h3{font-size:1rem!important}.on-tile .card-icon,.on-tile .icon{width:38px!important;height:38px!important;font-size:1.15rem!important}
+.calc-meta{font-size:.84rem!important;margin:10px 0!important}.calc-meta li{margin:0 0 4px!important;padding:0!important;border:0!important}.tool-panel{padding:18px 16px!important}
+.grid-3:has(>.on-tile),.grid-4:has(>.on-tile){grid-template-columns:1fr 1fr!important}.on-tile[open]{grid-column:1/-1}.on-tile>summary{align-items:flex-start;flex-direction:column;gap:8px;padding-right:20px}.on-tile>summary:after{top:14px}.on-tile>summary h3{font-size:.95rem!important;line-height:1.3}.on-tile[open]>summary{flex-direction:row;align-items:center}
+.on-tabs{display:flex!important}.on-fee tbody tr:not(.on){display:none!important}
+.country-grid,.on-ctry{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important}.country-card{padding:10px 11px!important;margin:0!important}.country-card small{font-size:.76rem!important;line-height:1.35;display:block}.country-head{font-size:.9rem!important}
+.region-grid{grid-template-columns:1fr 1fr!important;gap:10px!important}.steps{gap:14px!important}
+#coverage .grid-2{gap:12px!important}#coverage a.card{padding:16px!important}
+.hero-cta.on-c{display:grid!important;grid-template-columns:1fr;gap:10px!important}.hero-cta.on-c .btn{white-space:nowrap}}
+</style>
+<script id="on-js">
+/* class and subject suggestions while typing; anything else can still be typed */
+(function(){var W=matchMedia("(min-width:900px)");function desk(){[].forEach.call(document.querySelectorAll(".on-tile"),function(d){d.open=W.matches})}desk();W.addEventListener&&W.addEventListener("change",desk);
+var i=document.getElementById("pSubjects");if(!i)return;var G="Grade",C=[],k;for(k=1;k<=12;k++)C.push(G+" "+k);if(G==="Class")C.push("Dropper (NEET / JEE)");
+var S={a:["All Subjects","Maths","English","Hindi","EVS / Science","Computer"],b:["All Subjects","Maths","Science","English","Hindi","Social Science","Sanskrit","Computer"],c:["Maths","Science","Physics","Chemistry","Biology","English","Social Science","Hindi","Sanskrit","Computer Applications","All Subjects"],d:["Physics","Chemistry","Maths","Biology","English","Accountancy","Economics","Business Studies","Computer Science","Psychology","History","Geography","Political Science","Sociology"],x:["French","Mandarin","Spanish","German","Sanskrit","Hindi","English speaking","Coding"]};
+if(G==="Grade")S.c.splice(6,0,"Economics","Additional Maths"),S.d.unshift("Maths AA","Maths AI","Calculus");
+var w=document.createElement("div");w.className="on-sug";i.parentNode.insertBefore(w,i);w.appendChild(i);var l=document.createElement("div");l.className="on-list";l.hidden=true;l.id="pSubList";l.setAttribute("role","listbox");w.appendChild(l);
+i.setAttribute("autocomplete","off");i.setAttribute("role","combobox");i.setAttribute("aria-controls","pSubList");i.setAttribute("aria-expanded","false");var cur=-1,A=[];
+function lvl(v){if(/^\s*\d{0,2}\s*$/.test(v))return 0;var m=v.match(/(?:class|grade|year|std)\D{0,3}(\d{1,2})|^\s*(\d{1,2})\b/i);return /dropper/i.test(v)?12:m?+(m[1]||m[2]):0}
+function make(){var v=i.value,g=lvl(v),p=v.split(/[,:\u2014&]|\band\b/i),t=(p[p.length-1]||"").trim().toLowerCase(),h,done;
+ if(!g){var q=v.trim().toLowerCase();A=C.filter(function(x){return!q||x.toLowerCase().indexOf(q)>-1||x.replace(/\D/g,"")===q});if(q)A=A.concat(S.x.concat(S.d,S.b).filter(function(x,n,z){return x.toLowerCase().indexOf(q)===0&&z.indexOf(x)===n})).slice(0,9);h="Choose the "+G.toLowerCase()+", or type your own"}
+ else{var L=g<6?S.a:g<9?S.b:g<11?S.c:S.d;t=t.replace(/^(class|grade|year|std)?\s*\d{1,2}(th|st|nd|rd)?\s*/i,"").replace(/^dropper( \(neet \/ jee\))?\s*/i,"");done=v.toLowerCase();A=L.concat(S.x).filter(function(x,n,z){var y=x.toLowerCase();return z.indexOf(x)===n&&(t?y.indexOf(t)===0&&y!==t:done.indexOf(y)<0)});if(!t)A=A.slice(0,L.length);h="Add a subject, or type your own"}
+ cur=-1;l.innerHTML=A.length?"<p>"+h+"</p>"+A.map(function(x,n){return'<button type="button" tabindex="-1" role="option" data-n="'+n+'">'+x+"</button>"}).join(""):"";show(!!A.length)}
+function show(o){l.hidden=!o;i.setAttribute("aria-expanded",o)}
+function put(x){var v=i.value;if(!lvl(v)&&/^(Class|Grade|Dropper)/.test(x))v=x+": ";else if(!lvl(v))v=x;else{var m=v.match(/^([\s\S]*?)([^,:\u2014&]*)$/),a=m[1],z=m[2];if(lvl(z)&&!/[,:]/.test(a))a=(z.match(/^\s*(?:(?:class|grade|year|std)\D{0,3})?\d{1,2}(?:th|st|nd|rd)?|^\s*dropper(?: \(NEET \/ JEE\))?/i)||[z])[0].trim()+": ";else if(a)a=a.replace(/\s*$/," ");v=a+x+", "}
+ i.value=v;i.dispatchEvent(new Event("input",{bubbles:true}));i.focus();if(/^All Subjects$/.test(x))show(false);l.scrollTop=0}
+l.addEventListener("mousedown",function(e){e.preventDefault()});l.addEventListener("click",function(e){var b=e.target.closest("button");if(b)put(A[+b.getAttribute("data-n")])});
+i.addEventListener("focus",make);i.addEventListener("input",make);i.addEventListener("blur",function(){show(false);var v=i.value.replace(/[\s,:]+$/,"");if(v!==i.value){i.value=v;i.dispatchEvent(new Event("input",{bubbles:true}));show(false)}});
+i.addEventListener("keydown",function(e){var b=l.querySelectorAll("button");if(l.hidden||!b.length)return;if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();cur=(cur+(e.key==="ArrowDown"?1:-1)+b.length)%b.length;[].forEach.call(b,function(x,n){x.classList.toggle("on",n===cur)});b[cur].scrollIntoView({block:"nearest"})}else if(e.key==="Enter"&&cur>-1){e.preventDefault();put(A[cur])}else if(e.key==="Escape")show(false)});
+[].forEach.call(document.querySelectorAll(".on-fee"),function(b){var R=b.querySelectorAll("tbody tr"),t=b.querySelector(".on-tabs");function go(n){[].forEach.call(R,function(r,k){r.classList.toggle("on",k===n)});[].forEach.call(t.children,function(x,k){x.classList.toggle("on",k===n);x.setAttribute("aria-pressed",k===n)})}[].forEach.call(t.children,function(x,k){x.onclick=function(){go(k)}});go(0)});
+// an empty or wrong box inside "More details" is never hidden from the parent
+var m=document.querySelector("#parentLeadForm .on-more"),f=document.getElementById("parentLeadForm");if(m&&f)f.addEventListener("invalid",function(e){if(m.contains(e.target))m.open=true},true)})();
+</script>
+<style id="r91">
+.ab-sitenav{background:#0a1433!important;border:0!important;padding:26px 16px 6px!important}.ab-sitenav .ab-sn-title{color:#fff!important}
+.ab-sitenav details.ab-sn-group{background:none!important;border:0!important;border-top:1px solid rgba(255,255,255,.14)!important;border-radius:0!important;margin:0!important;padding:0!important;box-shadow:none!important}
+.ab-sitenav summary.ab-sn-h{color:#fff!important;text-transform:none!important;letter-spacing:0!important;font-size:.98rem!important;font-weight:700!important;padding:14px 0!important;margin:0!important;min-height:48px}.ab-sitenav summary::after{color:#93b4ff!important}
+.ab-sitenav .ab-sn-row{flex-direction:column;gap:0!important;padding:0 0 10px}.ab-sitenav .ab-sn-chip{background:none!important;border:0!important;border-radius:0!important;color:#c9d6f5!important;padding:9px 0!important;font-size:.93rem!important;font-weight:500!important}.ab-sitenav .ab-sn-cur{color:#fcd34d!important}
+.ab-sitenav .ab-sn-group>summary{display:flex;justify-content:space-between;align-items:center}@media(min-width:760px){.ab-sn-in{max-width:1100px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:0 26px}.ab-sn-title{grid-column:1/-1}}
+</style>
+<script>addEventListener("load",function(){setTimeout(function(){var m=document.querySelector("#parentLeadForm .on-more>summary"),g=document.querySelector('#parentLeadForm [id$="goalchips"]');if(m&&g)m.after(g.parentNode)},60)});</script>
 </body>
 </html>

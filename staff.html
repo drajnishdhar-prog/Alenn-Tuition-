@@ -892,7 +892,7 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
 <body data-ab-faq="off">
 <div id="crmBoot" role="status" style="position:fixed;inset:0;z-index:2147483000;background:#f1f5f9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-family:system-ui,sans-serif;color:#14296b;">
   <div style="width:72px;height:72px;border-radius:18px;background:#14296b;color:#fff;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:800;">A</div>
-  <b style="font-size:18px;">Alenn CRM खुल रहा है…</b>
+  <b style="font-size:18px;">Opening Alenn CRM…</b>
 </div>
 <script id="dir-keep-boot">
 (function () {
@@ -914,12 +914,12 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
     var b = document.getElementById("crmBoot"); if (!b) return;
     var t = document.getElementById("crmBootSay") || b.appendChild(document.createElement("div"));
     t.id = "crmBootSay"; t.style.cssText = "max-width:300px;text-align:center;font-size:14px;line-height:1.6;color:#334155;"; t.textContent = text;
-    if (!document.getElementById("crmBootAgain")) { var a = b.appendChild(document.createElement("button")); a.id = "crmBootAgain"; a.type = "button"; a.textContent = "दोबारा खोलें"; a.style.cssText = "padding:12px 22px;border:0;border-radius:12px;background:#14296b;color:#fff;font-weight:800;font-size:15px;"; a.onclick = function () { location.reload(); }; }
+    if (!document.getElementById("crmBootAgain")) { var a = b.appendChild(document.createElement("button")); a.id = "crmBootAgain"; a.type = "button"; a.textContent = "Open again"; a.style.cssText = "padding:12px 22px;border:0;border-radius:12px;background:#14296b;color:#fff;font-weight:800;font-size:15px;"; a.onclick = function () { location.reload(); }; }
   }
   window.addEventListener("DOMContentLoaded", function () {
-    setTimeout(function () { var b = document.getElementById("crmBoot"); if (!b) return; if (window.__crmWhole) b.remove(); else say("पूरा पेज नहीं आ पाया। इंटरनेट देखकर दोबारा खोलिए।"); }, 300);
+    setTimeout(function () { var b = document.getElementById("crmBoot"); if (!b) return; if (window.__crmWhole) b.remove(); else say("The page did not load fully. Check the internet and open it again."); }, 300);
   });
-  setTimeout(function () { if (!window.__crmWhole) say("इंटरनेट धीमा है, अभी खुल रहा है…"); }, 15000);
+  setTimeout(function () { if (!window.__crmWhole) say("The internet is slow. Still opening…"); }, 15000);
   // 25 Dec 2026: the page is kept on this device (sw.js) so it opens at once; a newer version is fetched behind and offered.
   if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
     var lastAsk = 0;
@@ -957,7 +957,7 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
     ev.stopImmediatePropagation(); bounced = Date.now(); goingBack = true;
     history.forward();
     var old = document.getElementById("crmExitAsk"); if (old) old.remove();
-    var t = document.createElement("div"); t.id = "crmExitAsk"; t.textContent = "बाहर जाने के लिए Home दबाएँ।";
+    var t = document.createElement("div"); t.id = "crmExitAsk"; t.textContent = "Press Home to leave.";
     t.style.cssText = "position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:2147483000;background:#0f172a;color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;font-size:13.5px;width:max-content;max-width:88vw;text-align:center;";
     document.body.appendChild(t); clearTimeout(asked); asked = setTimeout(function () { t.remove(); }, 2500);
   });
@@ -3145,10 +3145,13 @@ function nsRefresh_() { try { if (currentUser) syncFromSheet(); } catch (e) {} }
    If a change is still not saved (busy or no internet), a bar says so and "Try again" sends the same change again. */
 const NS_ACTS_ = ["updateLead", "updateTutor", "deleteLead", "deleteTutor", "saveStaffPhones", "resetStaffPhones", "saveDocBridgeUrl"], nsNew_ = {}, nsLost_ = {};
 function nsKey_(p) { return p.action + "|" + String((p.data && p.data.id) || p.id || ""); }
+/* 29 Dec 2026: which records are being saved now (Infinity) or when their save ended. A refresh that began before that keeps what is on the screen. */
+const svAt_ = {};
+function svKeep_(act, id, t0) { const k = act + "|" + id; return !!nsLost_[k] || (svAt_[k] || 0) >= t0; }
 async function postToBackend(payload) {
   const own = payload && NS_ACTS_.indexOf(payload.action) !== -1, key = own ? nsKey_(payload) : "", who = nsWho_();
   if (/^(unlock|verifyStaffLogin|verifyLoginOtp|verifyActionPin|logout)/.test(String(payload && payload.action))) return postOnce_(payload); // login, PIN and code: exactly as before
-  if (own) nsNew_[key] = payload;
+  if (own) { nsNew_[key] = payload; svAt_[key] = Infinity; }
   let r;
   for (let n = 0; ; n++) {
     // a newer change of the same record was made while waiting: send the newest details, never the older ones
@@ -3163,6 +3166,7 @@ async function postToBackend(payload) {
       if (nsNew_[key] === payload || !nsLost_[key]) nsLost_[key] = { p: nsNew_[key] === payload ? payload : { ...payload, data: nsNew_[key].data }, who: who };
       window.__nsAt = Date.now(); nsBar_(r.busy ? "The CRM is busy." : r.status === "offline_queued" ? "Check the internet." : String(r.message || "").slice(0, 120));
     } else if (r && r.status === "ok" && nsLost_[key]) { delete nsLost_[key]; nsBar_(); }
+    if (nsNew_[key] === payload) svAt_[key] = Date.now(); // an older save that ends while a newer one runs changes nothing
   }
   return r;
 }
@@ -3499,7 +3503,7 @@ checkPolicyConsentQuietly_();
 }
 let crmLastSyncAt_ = 0; // 17 Dec 2026: time of the last live sync
 async function syncFromSheet() {
-crmLastSyncAt_ = Date.now();
+crmLastSyncAt_ = Date.now(); const syT0_ = crmLastSyncAt_;
 const statusEl = document.getElementById("crmSyncStatus");
 statusEl.textContent = "⏳ Syncing live data from Google Sheets...";
 try {
@@ -3526,6 +3530,7 @@ crmData.tutors = json.tutors
 .map((t, idx) => {
 const tid = String(t.id || ("TUT-ROW-" + idx));
 const prev = prevTutorMap.get(tid);
+if (prev && svKeep_("updateTutor", tid, syT0_)) return prev;
 const hasSheetTrusted = t.trusted !== undefined && t.trusted !== "";
 const hasSheetVerified = (t.is_verified !== undefined && t.is_verified !== "") || (t.directorVerified !== undefined && t.directorVerified !== "");
 const hasSheetRej = t.unconfirmedCount !== undefined && t.unconfirmedCount !== "";
@@ -3556,6 +3561,7 @@ tuitionHistorySummary: t.tuitionHistorySummary || prev?.tuitionHistorySummary ||
 });
 crmData.flaggedLeadsOthers = Array.isArray(json.flaggedLeadsOthers) ? json.flaggedLeadsOthers : [];
 crmData.tutorPayouts = Array.isArray(json.tutorPayouts) ? json.tutorPayouts : [];
+if (Array.isArray(json.linkLeads)) crmData.linkLeads = json.linkLeads;
 crmData.streaks = (json.streaks && typeof json.streaks === "object") ? json.streaks : {}; // 19 Dec 2026: days on time
 crmData.areaGroups = typeof json.areaGroups === "string" ? json.areaGroups : (crmData.areaGroups || ""); // 19 Dec 2026: nearby areas
 crmData.leads = (json.leads || [])
@@ -3563,6 +3569,7 @@ crmData.leads = (json.leads || [])
 .map((l, idx) => {
 const lid = String(l.id || ("LD-ROW-" + idx));
 const prev = prevLeadMap.get(lid);
+if (prev && svKeep_("updateLead", lid, syT0_)) { prev.notes = noteSync_(lid, l.notes, prev); return prev; }
 const hasSheetHist = l.assignmentHistory !== undefined && l.assignmentHistory !== "";
 const mergedHist = hasSheetHist
 ? parseAssignmentHistory(l.assignmentHistory)
@@ -3574,12 +3581,12 @@ notes: noteSync_(lid, l.notes, prev),
 assignedStaff: typeof resolveStaffName === "function" ? resolveStaffName(l.assignedStaff || prev?.assignedStaff || "Unassigned") : (l.assignedStaff || "Unassigned"),
 coordinatorPhone: l.coordinatorPhone || l.assignedStaffPhone || prev?.coordinatorPhone || "",
 specificClass: l.specificClass || prev?.specificClass || "",
-assignedTutorId: l.assignedTutorId || prev?.assignedTutorId || "",
-assignedTutorPhone: l.assignedTutorPhone || prev?.assignedTutorPhone || "",
-assignedDate: l.assignedDate || prev?.assignedDate || "",
+assignedTutorId: l.assignedTutorId !== undefined ? (l.assignedTutorId || "") : (prev?.assignedTutorId || ""),
+assignedTutorPhone: l.assignedTutorPhone !== undefined ? (l.assignedTutorPhone || "") : (prev?.assignedTutorPhone || ""),
+assignedDate: l.assignedDate !== undefined ? (l.assignedDate || "") : (prev?.assignedDate || ""),
 staffAssignedDate: l.staffAssignedDate || prev?.staffAssignedDate || "",
-demoDate: l.demoDate || prev?.demoDate || "",
-demoTime: l.demoTime || prev?.demoTime || "",
+demoDate: l.demoDate !== undefined ? (l.demoDate || "") : (prev?.demoDate || ""),
+demoTime: l.demoTime !== undefined ? (l.demoTime || "") : (prev?.demoTime || ""),
 classTiming: l.classTiming || prev?.classTiming || "",
 coordinatorFeedback: l.coordinatorFeedback || prev?.coordinatorFeedback || "",
 parentRating: l.parentRating || prev?.parentRating || "",
@@ -3835,20 +3842,20 @@ function clmRows_() { const r = staffPolicyCache; if (!r || r.isDirector || !cur
 function clmBtn_(x) { return `<button type="button" class="clm-b" onclick="policyClaimReg('${esc(x.paymentId)}')">✋ Claim ₹400</button>`; }
 function clmObj_(x) { return `<button type="button" class="clm-o" onclick="clmObject_('${esc(x.paymentId)}')">It was mine</button>`; }
 async function clmObject_(id) {
-  if (!await uiConfirm_("Tell the Director this ₹400 was yours?\n\nPress only if you got this teacher to pay.\nDirector तय करेंगे, तब तक पैसा रुका रहेगा।")) return;
+  if (!await uiConfirm_("Tell the Director this ₹400 was yours?\n\nPress only if you got this teacher to pay.\nThe Director decides. The money waits until then.")) return;
   policyAdmin_({ op: "objectReg", paymentId: id }, "✅ Sent to the Director.");
 }
 function clmFirst_(n) { return String(n || "").split(" ")[0]; }
 function clmCardHtml_(t) {
   const x = clmRows_().filter(y => String(y.tutorId) === String(t.id))[0]; if (!x) return "";
-  if (x.claimable) return `<div class="clm clm-card"><div><b>₹400 paid online</b><small>आपने करवाया? तो दबाइए</small></div>${clmBtn_(x)}</div>`;
-  if (x.canObject) return `<div class="clm clm-card soft"><div><b>₹400 claimed by ${esc(clmFirst_(x.claimedBy))}</b><small>आपने करवाया था?</small></div>${clmObj_(x)}</div>`;
+  if (x.claimable) return `<div class="clm clm-card"><div><b>₹400 paid online</b><small>Did you get this paid? Press the button</small></div>${clmBtn_(x)}</div>`;
+  if (x.canObject) return `<div class="clm clm-card soft"><div><b>₹400 claimed by ${esc(clmFirst_(x.claimedBy))}</b><small>Was this yours?</small></div>${clmObj_(x)}</div>`;
   if (x.objected) return `<div class="clm clm-done">⏳ ₹400 · Director will decide</div>`;
-  return `<div class="clm clm-done">✅ You claimed this ₹400 · ${x.myShare ? policyRupees_(x.myShare) + " added" : x.waiting ? "24 घंटे में कोई आपत्ति न हो तो जुड़ जाएगा" : "waiting for Director"}${x.bankWait ? "<br><small>🏦 PhonePe / Razorpay का पैसा बैंक में 2–3 दिन में आता है, हिसाब में दर्ज है</small>" : ""}</div>`;
+  return `<div class="clm clm-done">✅ You claimed this ₹400 · ${x.myShare ? policyRupees_(x.myShare) + " added" : x.waiting ? "added after 24 hours if nobody objects" : "waiting for Director"}${x.bankWait ? "<br><small>🏦 PhonePe / Razorpay money reaches the bank in 2–3 days. It is already in the accounts</small>" : ""}</div>`;
 }
 function clmStripHtml_() {
   const l = clmRows_().filter(x => x.claimable || x.canObject); if (!l.length) return "";
-  return `<div class="clm clm-top"><h4>✋ ₹400 claim <small>सिर्फ़ अपना कराया हुआ</small></h4>${l.map(x => `<div class="clm-row"><div><b>${esc(x.tutorName || x.tutorId)}</b><small>${esc(policyDmy_(x.date))}${x.claimable ? "" : " · claimed by " + esc(clmFirst_(x.claimedBy))}</small></div>${x.claimable ? clmBtn_(x) : clmObj_(x)}</div>`).join("")}</div>`;
+  return `<div class="clm clm-top"><h4>✋ ₹400 claim <small>only what you got paid</small></h4>${l.map(x => `<div class="clm-row"><div><b>${esc(x.tutorName || x.tutorId)}</b><small>${esc(policyDmy_(x.date))}${x.claimable ? "" : " · claimed by " + esc(clmFirst_(x.claimedBy))}</small></div>${x.claimable ? clmBtn_(x) : clmObj_(x)}</div>`).join("")}</div>`;
 }
 let clmSig_ = "";
 function clmPaint_() {
@@ -3947,7 +3954,7 @@ if (!g) { g = { section: x.section, items: [] }; groups.push(g); }
 g.items.push(x);
 });
 const rulesHtml = groups.length
-? policyRuleBar_(groups) + groups.map(g => `<details class="pol-group pol-acc" id="polRule_${esc(policyGroupNo_(g))}" data-st="${esc(g.items.map(t => t.status || "").join("|"))}"${policyGroupHidden_(g) ? " hidden" : ""}><summary class="pol-acc-s">${policyGroupHead_(g)}</summary><ul class="pol-rules">${g.items.map(t => `<li class="pol-rule${t.status === "Under discussion" ? " pol-discuss" : ""}" style="white-space:pre-line;">${t.status === "Under discussion" && !policyGroupStatus_(g) ? `<span class="badge b-amber" style="margin-right:4px;">🗣 Under discussion</span>` : ""}${esc(t.rule)}${t.example ? policyExampleBox_(t.example) : ""}${t.decided ? `<div class="pol-box pol-dec"><b class="pol-box-h">📊 Decision</b>${esc(t.decided)}</div>` : ""}${policyVoteLine(t)}${(t.views || []).length ? `<div style="font-size:12px;color:#92400e;margin-top:3px;">Answers so far: ${t.views.map(v => esc(v.name + ": " + v.view)).join(" · ")}</div>` : (t.viewTally || []).length ? `<div style="font-size:12px;color:#92400e;margin-top:3px;">Answers so far (count only): ${t.viewTally.map(v => esc(v.view + ": " + v.count)).join(" · ")}</div>` : ""}${r.isDirector ? `<div style="margin-top:3px;"><button type="button" class="btn btn-outline btn-sm" onclick="policyRuleStatus('${esc(t.no)}','${t.status === "Under discussion" ? "Agreed" : "Under discussion"}')">${t.status === "Under discussion" ? "✅ Mark as agreed (final)" : "🗣 Mark as under discussion"}</button></div>` : ""}${t.hindi ? `<details style="margin-top:3px;"><summary style="font-size:12px;color:#1d4ed8;cursor:pointer;">हिन्दी में पढ़ें</summary><div style="white-space:pre-line;font-size:12.5px;color:#334155;margin-top:3px;">${esc(t.hindi)}</div>${t.exampleHi ? `<div style="font-size:12px;color:#065f46;margin-top:3px;">🧮 ${esc(t.exampleHi)}</div>` : ""}${t.decidedHi ? `<div style="font-size:12px;color:#1e3a8a;margin-top:3px;">📊 ${esc(t.decidedHi)}</div>` : ""}</details>` : ""}</li>`).join("")}</ul></details>`).join("")
+? policyRuleBar_(groups) + groups.map(g => `<details class="pol-group pol-acc" id="polRule_${esc(policyGroupNo_(g))}" data-st="${esc(g.items.map(t => t.status || "").join("|"))}"${policyGroupHidden_(g) ? " hidden" : ""}><summary class="pol-acc-s">${policyGroupHead_(g)}</summary><ul class="pol-rules">${g.items.map(t => `<li class="pol-rule${t.status === "Under discussion" ? " pol-discuss" : ""}" style="white-space:pre-line;">${t.status === "Under discussion" && !policyGroupStatus_(g) ? `<span class="badge b-amber" style="margin-right:4px;">🗣 Under discussion</span>` : ""}${esc(t.rule)}${t.example ? policyExampleBox_(t.example) : ""}${t.decided ? `<div class="pol-box pol-dec"><b class="pol-box-h">📊 Decision</b>${esc(t.decided)}</div>` : ""}${policyVoteLine(t)}${(t.views || []).length ? `<div style="font-size:12px;color:#92400e;margin-top:3px;">Answers so far: ${t.views.map(v => esc(v.name + ": " + v.view)).join(" · ")}</div>` : (t.viewTally || []).length ? `<div style="font-size:12px;color:#92400e;margin-top:3px;">Answers so far (count only): ${t.viewTally.map(v => esc(v.view + ": " + v.count)).join(" · ")}</div>` : ""}${r.isDirector ? `<div style="margin-top:3px;"><button type="button" class="btn btn-outline btn-sm" onclick="policyRuleStatus('${esc(t.no)}','${t.status === "Under discussion" ? "Agreed" : "Under discussion"}')">${t.status === "Under discussion" ? "✅ Mark as agreed (final)" : "🗣 Mark as under discussion"}</button></div>` : ""}${t.hindi ? `<details style="margin-top:3px;"><summary style="font-size:12px;color:#1d4ed8;cursor:pointer;">Read in Hindi</summary><div style="white-space:pre-line;font-size:12.5px;color:#334155;margin-top:3px;">${esc(t.hindi)}</div>${t.exampleHi ? `<div style="font-size:12px;color:#065f46;margin-top:3px;">🧮 ${esc(t.exampleHi)}</div>` : ""}${t.decidedHi ? `<div style="font-size:12px;color:#1e3a8a;margin-top:3px;">📊 ${esc(t.decidedHi)}</div>` : ""}</details>` : ""}</li>`).join("")}</ul></details>`).join("")
 : `<p style="font-size:13px;color:var(--muted);">No rules yet.${r.isDirector ? " Run setupStaffPolicySheets() once in Apps Script." : ""}</p>`; const finR_ = r.isDirector && (r.rules || []).length ? `<p class="fin-r2">After you discuss and finalise a rule: edit its text in the StaffPolicy sheet if needed, mark it as agreed, then start a new agreement round.</p>` : "";
 const stCls = s => s === "Agreed" ? "b-green" : s === "Disagreed" ? "b-red" : "b-amber";
 const consentRows = (r.consent || []).map(c => {
@@ -4567,7 +4574,7 @@ if (note === null) return;
 policyAdmin_({ op: "resolveFlag", key: key, title: title || "", note: note }, "✅ Marked resolved.");
 }
 async function policyClaimReg(paymentId) {
-if (!await uiConfirm_("Claim this ₹400 registration?\n\nPress only if you got this teacher to pay.\nआपने फीस जमा करवाई हो, तभी दबाइए।\n\nYou can do this only once. Only the Director can change it later.")) return;
+if (!await uiConfirm_("Claim this ₹400 registration?\n\nPress only if you got this teacher to pay.\n\nYou can do this only once. Only the Director can change it later.")) return;
 policyAdmin_({ op: "claimReg", paymentId: paymentId }, "✅ Saved.");
 }
 function policySetRegBy(paymentId, who) {
@@ -5415,7 +5422,7 @@ function feeSend_(id) {
 }
 function feeLinkAdd_(sh, code, me) {
   const url = feeUrl_(code), box = document.createElement("div"); box.className = "fee-box";
-  box.innerHTML = `<h4>💳 ₹400 fee link</h4><p>टीचर इस लिंक से पैसा भरे, तो आपका नाम अपने आप लगेगा।</p><p class="lkx-u">${esc(url)}</p><a class="stp-wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(feeMsg_(code, me, ""))}">Send on WhatsApp</a><button type="button" class="lkx-c">Copy link</button>`;
+  box.innerHTML = `<h4>💳 ₹400 fee link</h4><p>When a teacher pays from this link, your name is added by itself.</p><p class="lkx-u">${esc(url)}</p><a class="stp-wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(feeMsg_(code, me, ""))}">Send on WhatsApp</a><button type="button" class="lkx-c">Copy link</button>`;
   box.querySelector(".lkx-c").onclick = function () { policyCopyLink_(this, url); };
   sh.querySelector(".lkx-u").parentElement.appendChild(box);
 }
@@ -5426,7 +5433,7 @@ function termsMsg_(t) {
 }
 function termsSend_(id) {
   const t = (crmData.tutors || []).find(x => String(x.id) === String(id)); if (!t) return;
-  if (!String(t.policyAccepted || "").trim()) { toast("⚠ इस टीचर के रिकॉर्ड में टिक दर्ज नहीं है।"); return; }
+  if (!String(t.policyAccepted || "").trim()) { toast("⚠ No agreement is saved for this teacher."); return; }
   const ph = cleanWaPhone(t.phone); window.open("https://wa.me/" + (ph ? "91" + ph : "") + "?text=" + encodeURIComponent(termsMsg_(t)), "_blank", "noopener");
 }
 function crmLinkSheet_(k) {
@@ -5439,13 +5446,13 @@ function crmLinkSheet_(k) {
   if (k === "t") { // 26 Dec 2026: the Tutor app, for teachers who are registered already
     const app = "https://mytuitiontutor.com/?app=tutor&install=1#update-tutor-profile", box = document.createElement("div"); box.className = "fee-box";
     const am = "Namaste ji 🙏\nAlenn Tutor app अपने फ़ोन में रख लीजिए:\n" + app + "\nलिंक खोलिए और Install App दबाइए।\niPhone हो तो Safari में खोलिए, Share दबाइए, फिर Add to Home Screen।\nLogin सिर्फ़ पहली बार करना होगा।\n— " + me + ", Alenn Tuition Bureau";
-    box.innerHTML = `<h4>📲 Tutor app link</h4><p>जो टीचर पहले से registered हैं, उन्हें भेजिए।</p><p class="lkx-u">${esc(app)}</p><a class="stp-wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(am)}">Send on WhatsApp</a><button type="button" class="lkx-c">Copy link</button>`;
+    box.innerHTML = `<h4>📲 Tutor app link</h4><p>Send it to teachers who are already registered.</p><p class="lkx-u">${esc(app)}</p><a class="stp-wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(am)}">Send on WhatsApp</a><button type="button" class="lkx-c">Copy link</button>`;
     box.querySelector(".lkx-c").onclick = function () { policyCopyLink_(this, app); };
     sh.querySelector(".lkx-u").parentElement.appendChild(box);
   } else { // the Parent app, for a parent whose form has come
     const app = "https://mytuitiontutor.com/parent-app.html", box = document.createElement("div"); box.className = "fee-box";
     const am = "Namaste ji 🙏\nAlenn Tuition Bureau का Parent app अपने फ़ोन में रख लीजिए:\n" + app + "\nलिंक खोलिए और Install App दबाइए।\niPhone हो तो Safari में खोलिए, Share दबाइए, फिर Add to Home Screen।\nLogin सिर्फ़ पहली बार: फ़ॉर्म में दिया मोबाइल नंबर और आपकी Lead ID।\n— " + me + ", Alenn Tuition Bureau";
-    box.innerHTML = `<h4>📲 Parent app link</h4><p>जिनका फ़ॉर्म आ चुका है, उन्हें भेजिए।</p><p class="lkx-u">${esc(app)}</p><a class="stp-wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(am)}">Send on WhatsApp</a><button type="button" class="lkx-c">Copy link</button>`;
+    box.innerHTML = `<h4>📲 Parent app link</h4><p>Send it to parents whose form has come.</p><p class="lkx-u">${esc(app)}</p><a class="stp-wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(am)}">Send on WhatsApp</a><button type="button" class="lkx-c">Copy link</button>`;
     box.querySelector(".lkx-c").onclick = function () { policyCopyLink_(this, app); };
     sh.querySelector(".lkx-u").parentElement.appendChild(box);
   }
@@ -5586,6 +5593,7 @@ function crmTodayRender_() {
     + dfRow_(row)
     + docRow_(row)
     + trRow_(row)
+    + gvRow_(row)
     + (srcN ? row("warn", "🔒", "Source change requests", "a coordinator wants to change a lead source; approve or keep", srcN, "crmGoMoney_()") : "")
     + row("", "📅", "Demos scheduled", "", demo, "crmTodayLeads_('Demo Scheduled')")
     + (pendN === null ? row("", "⏳", "Money entries pending", "loading…", "…", "crmGoMoney_()") : row(pendN ? "warn" : "", "⏳", "Money entries still pending", "tap to see them in Money", pendN, "crmGoMoney_()"))
@@ -5605,7 +5613,7 @@ function crmTodayRenderStaff_(box) {
   const newL = todayLeft_(mine.filter(l => (l.status || "New Lead") === "New Lead"), TODAY_L_.fresh).sort((a, b) => String(b.staffAssignedDate || b.createdAt || "").localeCompare(String(a.staffAssignedDate || a.createdAt || "")));
   const givenToday = newL.filter(l => day(l.staffAssignedDate) === today).length;
   const waitN = r ? (r.myLeads || []).filter(x => x.canAccept || x.canCall) : null;
-  const demos = mine.filter(l => l.status === "Demo Scheduled");
+  const demos = mine.filter(l => l.status === "Demo Scheduled" || (leadIsConfirmed(l) && day(l.demoDate) === today && day(l.assignedDate) > day(l.confirmedDate)));
   const demoToday = todayLeft_(demos.filter(l => day(l.demoDate) === today), TODAY_L_.demo).sort((a, b) => String(a.demoTime || "").localeCompare(String(b.demoTime || "")));
   const confToday = mine.filter(l => leadIsConfirmed(l) && day(l.confirmedDate) === today);
   const payPend = mine.filter(l => l.status === "Payment Pending").length;
@@ -5626,6 +5634,7 @@ function crmTodayRenderStaff_(box) {
     + list(newL, l => lead(l, l.staffAssignedDate ? (day(l.staffAssignedDate) === today ? "today" : "given " + day(l.staffAssignedDate)) : ""))
     + dfRow_(row)
     + trRow_(row)
+    + gvRow_(row)
     + (waitN === null ? "" : row(waitN.length ? "warn" : "", "✅", "Waiting for your Accept / first call", "tap to open My leads", waitN.length, "crmMoneyCard_('earn','#polMyLeads')"))
     + (window.crmTmWaitN_ && crmTmWaitN_() ? row("warn", "📞", "Interested teachers to call", "waiting 2 hours or more", crmTmWaitN_(), "crmOutBoard_('', null, 'sent')") : "")
     + row(demoToday.length ? "warn" : "", "📅", "Demos today", demos.length + " scheduled in all", demoToday.length, "crmTodayLeads_('Demo Scheduled')")
@@ -5685,6 +5694,9 @@ function crmGoMoney_() {
 }
 // 13 Dec 2026: one search box for tutors and parents. It only looks at what this person is already allowed to see.
 // 23 Dec 2026: on Parents and Tutors the same box filters the list below. What the list does not show (the other side, or outside the chosen filters) comes under "Also found".
+/* 29 Dec 2026: a phone number is found however it is typed (spaces, dashes, 0 or +91 in front) */
+function phQ_(q) { const s = String(q || "").trim(); if (!s || /[^\d\s()+.-]/.test(s)) return ""; let d = s.replace(/\D/g, ""); if (d.length === 12 && d.slice(0, 2) === "91") d = d.slice(2); else if (d.length === 11 && d[0] === "0") d = d.slice(1); return d.length >= 4 ? d : ""; }
+function phHit_(q, list) { const d = phQ_(q); return !!d && list.some(p => String(p || "").replace(/\D/g, "").includes(d)); }
 function crmFindPage_() { const t = document.getElementById("crmDashboard")?.getAttribute("data-tab"); return t === "leads" ? { k: "l", input: "leadSearch", run: () => renderLeads(), ph: "🔍 Name, class, area or phone" } : t === "tutors" ? { k: "t", input: "fSearch", run: () => renderTutors(), ph: "🔍 Name, subject, area or phone" } : null; }
 function crmFindSync_() {
   const inp = document.getElementById("crmGSearch"), d = document.getElementById("crmDashboard"); if (!inp || !d) return;
@@ -5707,7 +5719,7 @@ function crmAlso_() {
 }
 function crmGSHits_(q) {
   const qd = q.replace(/\D/g, "");
-  const hit = o => { const hay = `${o.id || ""} ${o.name || ""} ${o.phone || ""} ${o.email || ""}`.toLowerCase(); return hay.includes(q) || (qd.length >= 4 && String(o.phone || "").replace(/\D/g, "").includes(qd)); };
+  const hit = o => { const hay = `${o.id || ""} ${o.name || ""} ${o.phone || ""} ${o.email || ""}`.toLowerCase(); return hay.includes(q) || (qd.length >= 4 && String(o.phone || "").replace(/\D/g, "").includes(qd)) || phHit_(q, [o.phone]); };
   const isDir = currentUser.role === "director";
   return { dr: (crmData.drafts || []).filter(x => hit({ name: x.name, phone: x.phone })), tut: (crmData.tutors || []).filter(t => !isHiddenRecord(t) && hit(t)), led: (crmData.leads || []).filter(l => { if (isHiddenRecord(l)) return false; const owner = l.assignedStaff || "Unassigned"; if (!isDir && owner !== currentUser.name && owner !== "Unassigned") return false; return hit(l); }) };
 }
@@ -5952,6 +5964,25 @@ function stepGo_(k, v) {
   s.on = v || "~"; s.set(v);
 }
 function stepPop_(tab, state) { Object.keys(STEP_).forEach(k => { const s = STEP_[k]; if (s.tab !== tab) return; const w = (state && state[k]) || ""; if (w === s.on) return; s.on = w; const v = w ? (w === "~" ? "" : w) : s.base; if (s.get() !== v) s.set(v); }); }
+/* 29 Dec 2026: who came through my link, one line on the page itself. "new" stays until the list is opened (kept on this phone, by person). */
+function lkRows_() { return Array.isArray(crmData.linkLeads) ? crmData.linkLeads : []; }
+function lkKey_() { return "alennLinkSeen_" + String((currentUser || {}).name || ""); }
+function lkNew_() { let seen = null; try { seen = JSON.parse(localStorage.getItem(lkKey_()) || "null"); } catch (e) {} const wk = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10); return lkRows_().filter(x => seen ? seen.indexOf(String(x.id)) < 0 : String(x.date).slice(0, 10) >= wk).length; }
+function lkSeen_() { try { localStorage.setItem(lkKey_(), JSON.stringify(lkRows_().map(x => String(x.id)))); } catch (e) {} }
+function lkLine_(t, n, nw, fn) { return n ? `<button type="button" class="lk-ln" onclick="${fn}"><svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"/></svg><span>${t}</span>${nw ? `<em>${nw} new</em>` : ""}<b>${n}</b><i>›</i></button>` : ""; }
+function lkParents_() { const dir = currentUser && currentUser.role === "director"; return lkLine_(dir ? "Forms from staff links" : "Forms from my link", lkRows_().length, lkNew_(), "lkOpen_()"); }
+function lkOpen_() { lkSeen_(); crmLinkLeadsOpen_(); }
+function lkTutWho_(t) { const s = String((t && t.spokeWith) || ""), m = s.match(/\b(?:link|ref):\s*([a-z0-9_-]+)/i), h = s.match(/staff:\s*([^|(]+)/i), a = m && LEAD_REF_CODES[m[1].toLowerCase()]; if (a) return a; const n = h ? resolveStaffName(h[1].trim()) : ""; return teamB_(true).indexOf(n) > -1 ? n : ""; }
+function lkTutors_() { const dir = currentUser && currentUser.role === "director", d = new Date(Date.now() - 90 * 864e5).toISOString().slice(0, 10); return (crmData.tutors || []).filter(t => !isHiddenRecord(t) && String(t.createdAt || "").slice(0, 10) >= d).map(t => ({ t: t, w: lkTutWho_(t) })).filter(x => x.w && (dir || x.w === currentUser.name)).sort((a, b) => String(b.t.createdAt).localeCompare(String(a.t.createdAt))); }
+function lkTutLine_() {
+  const tb = document.getElementById("tdTabs"); if (!tb || !currentUser) return; let b = document.getElementById("lkTut"); const dir = currentUser.role === "director", h = lkLine_(dir ? "Teachers from staff links" : "Teachers from my link", lkTutors_().length, 0, "lkTutOpen_()");
+  if (!h) { if (b) b.remove(); return; } if (!b) { b = document.createElement("div"); b.id = "lkTut"; } if (tb.nextElementSibling !== b) tb.after(b); if (b.__h !== h) { b.__h = h; b.innerHTML = h; }
+}
+function lkTutOpen_() {
+  const a = lkTutors_(), dir = currentUser.role === "director", E = x => esc(String(x == null ? "" : x)), d = x => policyDmy_(String(x || "").slice(0, 10));
+  const sh = crmSheet_((dir ? "Teachers from staff links" : "Teachers from my link") + " (" + a.length + ")", `<p class="ff-note" style="margin-top:0">Last 90 days. Tap a name to open.</p>` + a.map(x => `<button type="button" class="lk-t" data-id="${E(x.t.id)}"><b>${E(x.t.name || "Teacher")}</b><small>${E([x.t.phone, x.t.area, d(x.t.createdAt)].filter(Boolean).join(" · "))}${dir ? "<br>" + E(x.w) + "'s link or name" : ""}</small><span>${tdDocs_(x.t) ? '<i class="g">Documents verified</i>' : '<i>' + (tdRecv_(x.t) ? "Documents to check" : "Documents due") + "</i>"}${isPaidTutor(x.t) ? '<i class="g">₹400 paid</i>' : "<i>" + (tutorRegDue(x.t) ? "₹" + tutorRegDue(x.t) + " due" : "Payment due") + "</i>"}</span></button>`).join(""));
+  sh.addEventListener("click", e => { const b = e.target.closest(".lk-t"); if (!b) return; sh.remove(); document.documentElement.classList.remove("crm-lock"); openTutorModal(b.dataset.id); });
+}
 function leadQuickChips_(pool, parked, statusF) {
   const box = document.getElementById("leadsQuickChips"); if (!box) return;
   const c = st => pool.filter(l => (l.status || "New Lead") === st).length, inAct = LD_STAGE_.indexOf(statusF) !== -1;
@@ -5961,7 +5992,7 @@ function leadQuickChips_(pool, parked, statusF) {
   const tile = (v, label, icon, col) => { const n = c(v), on = statusF === v; return `<button type="button" class="wk-t${on ? " on" : ""}${n ? "" : " zero"}" aria-pressed="${on}" style="--wk:${col}" onclick="stepGo_('ls','${on ? "ACTIVE" : v}')"><span class="wk-n">${icon}${n}</span><span class="wk-l">${label}</span></button>`; };
   const more = (hold || statusF === "Demo On Hold" ? chip("Demo On Hold", "Demo on hold", hold) : "") + (decl || statusF === "Demo Declined / Rejected" ? chip("Demo Declined / Rejected", "Demo declined", decl) : "");
   const stuck = leadsStuckNew_(pool);
-  const lines = `<div class="lq-main">` + chip("ACTIVE", "Active", pool.filter(leadIsActive_).length, "big", true) + chip("CONFIRMED", "Confirmed", pool.filter(l => leadIsConfirmed(l) && !leadCompleted_(l)).length, "big") + chip("Closed / Cancelled", "Closed", c("Closed / Cancelled"), "big") + chip("", "All", pool.length, "big") + `</div>`;
+  const lines = `<div class="lq-main">` + chip("ACTIVE", "Active", pool.filter(leadIsActive_).length, "big", true) + chip("CONFIRMED", "Confirmed", pool.filter(l => leadIsConfirmed(l) && !leadCompleted_(l)).length, "big") + chip("Closed / Cancelled", "Closed", c("Closed / Cancelled"), "big") + chip("", "All", pool.length, "big") + `</div>` + lkParents_();
   if (!inAct) { box.innerHTML = lines; return; }
   box.innerHTML = lines + `<div class="lq-in" role="group" aria-label="Active: stages">` + (stuck.length ? `<div class="lq-stuck"><span><b>${stuck.length} lead${stuck.length === 1 ? " has" : "s have"} a tutor but ${stuck.length === 1 ? "is" : "are"} still in New</b><small>${esc(stuck.slice(0, 3).map(l => l.name || "Parent").join(", "))}${stuck.length > 3 ? " +" + (stuck.length - 3) : ""}</small></span><button type="button" onclick="leadsMoveStuck_()">Move to Demo scheduled</button></div>` : "") + `<div class="wk">` + tile("New Lead", "New / to assign", `<svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="3.500"/><path d="M3.500 20c.6-3.600 3.200-5.500 6.500-5.500 1.600 0 3 .4 4.100 1.300M18 14v6M15 17h6"/></svg>`, "#1d4ed8") + tile("Demo Scheduled", "Demo scheduled", `<svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.500" width="16" height="15" rx="2.500"/><path d="M4 10.500h16M8.500 3.500v4M15.500 3.500v4"/></svg>`, "#7c3aed") + tile("Demo Completed", "Demo done", `<svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.300 2.800 2.700L16 9.500"/></svg>`, "#15803d") + tile("Payment Pending", "Payment pending", `<svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.500"/><path d="M3 10.500h18M7 15h4"/></svg>`, "#b45309") + `</div>` +
     (more ? `<div class="wk-more">${more}</div>` : "") + `</div>`;
@@ -6371,7 +6402,7 @@ return `
         <div><b>Qualification:</b> ${esc(t.qualification)} (${esc(t.experience)})</div>
         <div><b>Conveyance:</b> ${esc(t.vehicle)} | <b>Slots:</b> ${esc(t.slots)}</div>
         <div><b>Phone:</b> ${esc(t.phone)} ${t.email ? `| <b>Email:</b> ${esc(t.email)}` : ""}</div>
-        ${t.address ? `<div><b>🏠 Address:</b> ${esc(t.address)}</div>` : ""}
+        ${t.address ? `<div><b>🏠 Address:</b> ${esc(t.address)}</div>` : ""}${t.stayIn ? `<div><b>🏨 Stays in:</b> ${esc(t.stayIn)}</div>` : ""}
         ${refCardHtml_(t)}
         ${t.docFiles ? `<div style="font-size:12px;color:#15803d;margin-top:3px;">📎 Auto-Scanned Attachments: ${esc(t.docFiles)}</div>` : ""}
         ${flagNoteHtml(t)}
@@ -6539,6 +6570,7 @@ list.sort((a, b) => String(a.name || "").localeCompare(String(b.name || "")));
 } else if (sortF === "expiringSoon") {
 list.sort((a, b) => (getValidityMeta(a).days ?? 99999) - (getValidityMeta(b).days ?? 99999));
 }
+try { lkTutLine_(); } catch (e) {}
 window.__tutIds = {}; list.forEach(t => { window.__tutIds[String(t.id)] = 1; }); setTimeout(crmFindSync_, 0);
 const bar = document.getElementById("tutorsCountBar");
 if (bar) bar.innerHTML = `<span><b>${list.length}</b> of ${visiblePool.length} tutors</span>${!fltTags_().length && list.length !== visiblePool.length ? crmClearBtn_("resetTutorFilters") : ""}`;
@@ -6738,6 +6770,7 @@ return `
         <button type="button" class="btn btn-outline btn-sm" onclick="openWaChat('${esc(leadWaPhone_(l))}')" style="width:100%;color:var(--green)">💬 WA Parent</button>
         <button type="button" class="btn btn-primary btn-sm" style="width:100%" onclick="openLeadModal('${esc(l.id)}')">🎯 Assign / Update</button>
       </div>
+      ${gvDue_(l) ? `<button type="button" class="btn btn-sm gv-a gv-c" onclick="event.stopPropagation();gvCard_('${esc(l.id)}',this)">⭐ Ask for Google review</button>` : ""}
     </div>`;
 }
 // Market of a lead: "Global / NRI" or "India" (old rows without the column count as India unless clearly global)
@@ -6780,7 +6813,7 @@ try { crmFilterSync_(); } catch (e) {}
 const isDir = currentUser?.role === "director";
 const showHidden = isDir && document.getElementById("leadShowHidden")?.checked;
 const onlyPendingReports = !!document.getElementById("leadPendingReportsOnly")?.checked;
-const q = document.getElementById("leadSearch").value.trim().toLowerCase();
+const q = document.getElementById("leadSearch").value.trim().toLowerCase().replace(/\s+/g, " ");
 const areaF = document.getElementById("leadAreaFilter")?.value || "";
 const statusF = document.getElementById("leadStatusFilter")?.value || "";
 const sf = document.getElementById("leadStaffFilter").value;
@@ -6823,7 +6856,7 @@ const histHay = getVisibleHistoryForLead(l, isDir)
 .map(h => `${h.tutorName || ""} ${h.coordinator || ""} ${h.demoStatus || ""} ${h.note || ""}`)
 .join(" ");
 const hay = `${l.id} ${l.name} ${l.classExam} ${l.specificClass || ""} ${l.board} ${l.subjects} ${l.area} ${l.phone} ${l.mode} ${l.budget || ""} ${l.assignedTutor} ${l.assignedTutorPhone || ""} ${l.assignedStaff} ${l.tutorDemoReport || ""} ${l.tutorTuitionStatus || ""} ${l.tutorFeeStatus || ""} ${l.tutorReportNote || ""} ${histHay} ${l.notes} ${l.flag} ${l.flagReason}`.toLowerCase();
-return !q || hay.includes(q) || crmAreaQ_(l, q);
+return !q || hay.includes(q) || crmAreaQ_(l, q) || (!!phQ_(q) && phHit_(q, [l.phone, l.waPhone, l.assignedTutorPhone, (resolveAssignedTutor(l) || {}).phone].concat(getVisibleHistoryForLead(l, isDir).map(h => h.tutorPhone))));
 });
 window.__leadIds = {}; list.forEach(l => { window.__leadIds[String(l.id)] = 1; }); setTimeout(crmFindSync_, 0);
 const bar = document.getElementById("leadsCountBar");
@@ -7190,6 +7223,32 @@ var TK_ = (function () {
 /* 24 Dec 2026: TUTOR UPDATES TO VERIFY. What a teacher wrote in the portal, one card per lead: call the parent, then Yes / Not true. */
 function trList_() { const dir = currentUser && currentUser.role === "director"; return (crmData.leads || []).filter(l => !isHiddenRecord(l) && isPendingTutorReport(l) && (dir || l.assignedStaff === currentUser.name)).sort((a, b) => (trStart_(b) ? 1 : 0) - (trStart_(a) ? 1 : 0) || String(b.tutorReportUpdatedAt || "").localeCompare(String(a.tutorReportUpdatedAt || ""))); }
 function trStart_(l) { return l.tutorDemoReport === "Demo Confirmed - Classes Started" && l.tutorTuitionStatus !== "Closed / Discontinued"; }
+/* 29 Dec 2026: ASK FOR A GOOGLE REVIEW. One month after the tuition was confirmed, once per lead. The mark is on the lead, so nobody asks twice. */
+const GV_URL_ = "https://g.page/r/CZIg0AgxXFCiEAE/review";
+function gvDays_(l) { const m = String((l && l.confirmedDate) || "").match(/^'?(\d{4})-(\d{2})-(\d{2})/); return m ? Math.floor((Date.now() + 19800000) / 864e5) - Math.floor(Date.UTC(+m[1], m[2] - 1, +m[3]) / 864e5) : -1; }
+function gvDue_(l) { return !!l && !isHiddenRecord(l) && leadIsConfirmed(l) && gvDays_(l) >= 30 && !String(l.reviewAskedAt || "").trim() && !!cleanWaPhone(leadWaPhone_(l)) && !waStop_(l) && !/suspicious|fraud|blacklist|bypass/i.test(getNormalizedFlag(l)); }
+function gvList_() { const dir = currentUser && currentUser.role === "director"; return (crmData.leads || []).filter(l => gvDue_(l) && (dir || l.assignedStaff === currentUser.name)).sort((a, b) => gvDays_(a) - gvDays_(b)); }
+function gvRow_(row) { const n = gvList_().length; return n ? row("", "⭐", "Ask for Google review", "one month of tuition complete", n, "crmReview_()") : ""; }
+function gvMsg_(l) { const t = String(l.assignedTutor || "").split("(")[0].trim(); return "नमस्ते " + (l.name || "") + " जी 🙏\n\n" + (t ? t + " जी" : "आपके टीचर") + " की क्लास को एक महीना पूरा हो गया है। आपका अनुभव कैसा रहा? Google पर दो लाइन का रिव्यू लिख दें, तो दूसरे पेरेंट्स को सही टीचर चुनने में मदद मिलेगी:\n" + GV_URL_ + "\n\nकोई दिक्कत हो, तो मुझे यहीं बता दीजिए।\n\n— " + ((currentUser && currentUser.name) || "") + ", Alenn Tuition Bureau"; }
+async function gvMark_(id, how) { // how: "" asked, "skip" not needed, "undo"
+  const l = (crmData.leads || []).find(x => String(x.id) === String(id)); if (!l) return false; const was = l.reviewAskedAt || "";
+  l.reviewAskedAt = how === "undo" ? "" : new Date(Date.now() + 19800000).toISOString().slice(0, 16).replace("T", " ") + " | " + ((currentUser && currentUser.name) || "Staff"); try { saveLocalCrm(); } catch (e) {}
+  let r = null; try { r = await postToBackend({ action: "staffPolicyAdmin", data: { op: "reviewAsked", id: String(id), skip: how === "skip", undo: how === "undo" } }); } catch (e) {}
+  if (!r || (r.status !== "ok" && r.status !== "offline_queued")) { l.reviewAskedAt = was; try { saveLocalCrm(); } catch (e) {} toast("⚠ " + ((r && r.message) || "Not noted. Check the internet and try again.")); return false; }
+  if (r.at !== undefined) l.reviewAskedAt = r.at; return true;
+}
+function gvAsk_(id) { const l = (crmData.leads || []).find(x => String(x.id) === String(id)); if (!l || !openWaChat(leadWaPhone_(l), gvMsg_(l))) return Promise.resolve(false); return gvMark_(id, ""); }
+function crmReview_() {
+  const a = gvList_(), dir = currentUser && currentUser.role === "director", E = x => esc(String(x == null ? "" : x)), stars = l => { const n = parseInt(String(l.parentRating || "").replace(/[^0-9]/g, "").charAt(0) || "0", 10); return n ? n + "★ in the Parent app" : ""; };
+  const sh = crmSheet_("⭐ Ask for Google review (" + a.length + ")", `<p class="ff-note" style="margin-top:0">${a.length ? "One month of tuition is complete. Each parent is asked only once." : "Nobody to ask today."}</p>` + a.map(l => `<div class="gv-r" data-id="${E(l.id)}"><div><b>${E(l.name || "Parent")}</b><small>${E([String(l.assignedTutor || "").split("(")[0].trim(), l.area, dir ? String(l.assignedStaff || "").split(" ")[0] : ""].filter(Boolean).join(" · "))}</small><small>${E(["Started " + String(l.confirmedDate).replace(/^'?(\d{4})-(\d{2})-(\d{2}).*/, "$3-$2-$1"), stars(l)].filter(Boolean).join(" · "))}</small></div><div class="gv-b"><button type="button" class="btn btn-sm gv-a">💬 Ask on WhatsApp</button><button type="button" class="gv-n">Not needed</button></div></div>`).join(""));
+  sh.addEventListener("click", async e => {
+    const b = e.target.closest(".gv-r button"); if (!b || b.disabled) return; const r = b.closest(".gv-r"), id = r.dataset.id, bx = r.querySelector(".gv-b"), old = bx.innerHTML;
+    const p = b.classList.contains("gv-a") ? gvAsk_(id) : gvMark_(id, b.classList.contains("gv-u") ? "undo" : "skip"), undo = b.classList.contains("gv-u"), ask = b.classList.contains("gv-a"); [].forEach.call(bx.querySelectorAll("button"), x => { x.disabled = true; });
+    if (await p) bx.innerHTML = undo ? '<button type="button" class="btn btn-sm gv-a">💬 Ask on WhatsApp</button><button type="button" class="gv-n">Not needed</button>' : `<span class="gv-ok">✅ ${ask ? "Asked" : "Not needed"}</span><button type="button" class="gv-u">Undo</button>`; else bx.innerHTML = old;
+    try { crmTodayRender_(); } catch (x) {}
+  });
+}
+function gvCard_(id, b) { b.disabled = true; gvAsk_(id).then(ok => { if (ok) { b.remove(); toast("✅ Noted. This parent is not asked again."); try { crmTodayRender_(); } catch (e) {} } else b.disabled = false; }); }
 function trRow_(row) { const a = trList_(), s = a.filter(trStart_).length; return a.length ? row("warn", "📝", "Tutor updates to verify", s ? s + (s === 1 ? " says" : " say") + " classes started · call the parent" : "call the parent once and confirm", a.length, "crmReports_()") : ""; }
 function trTel_(p) { const n = String(p || ""); return /^\s*\+/.test(n) ? n.replace(/[^\d+]/g, "") : "+91" + cleanWaPhone(n).slice(-10); }
 function crmReports_(only) {
@@ -7388,7 +7447,11 @@ function crmTeach_(id, fromList) {
     if (fromList) teBack_(); else { sh.remove(); document.documentElement.classList.remove("crm-lock"); }
   };
 }
-function teModal_() { const id = (document.getElementById("tmId") || {}).value, t = id && (crmData.tutors || []).find(x => String(x.id) === String(id)), i = document.getElementById("tmDocInfo"); if (!t || !i) return; let b = document.getElementById("tmTeach"); if (!b) { b = document.createElement("div"); b.id = "tmTeach"; i.before(b); } const w = teIssue_(t); b.innerHTML = `<span><small>Class and subjects${w ? ` · <em>${esc(w)}</em>` : ""}</small>${esc(t.classes || "No class")} · ${esc(t.subjects || "No subject")}</span><button type="button" onclick="crmTeach_('${esc(String(t.id))}')">Change</button>`; }
+function teShort_(t) { // four subjects in one line; a tap shows all of it
+  const c = String(t.classes || "No class"), full = String(t.subjects || "No subject"), a = full.replace(/\([^)]*\)/g, "").split(",").map(x => x.trim()).filter((x, i, y) => x && y.indexOf(x) === i), sh = c.length > 60 ? c.slice(0, 58) + "…" : c;
+  return a.length <= 4 && full.length < 60 && c.length <= 60 ? `<b class="te-s">${esc(c)}</b>${esc(full)}` : `<details class="te-f"><summary><b class="te-s">${esc(sh)}</b>${esc(a.slice(0, 4).join(", "))}${a.length > 4 ? ` <i>+${a.length - 4}</i>` : ""} <u>All</u></summary><div>${esc(c)}<br>${esc(full)}</div></details>`;
+}
+function teModal_() { const id = (document.getElementById("tmId") || {}).value, t = id && (crmData.tutors || []).find(x => String(x.id) === String(id)), i = document.getElementById("tmDocInfo"); if (!t || !i) return; let b = document.getElementById("tmTeach"); if (!b) { b = document.createElement("div"); b.id = "tmTeach"; i.before(b); } const w = teIssue_(t); b.innerHTML = `<span><small>Class and subjects${w ? ` · <em>${esc(w)}</em>` : ""}</small>${teShort_(t)}</span><button type="button" onclick="crmTeach_('${esc(String(t.id))}')">Change</button>`; }
 function leadLate_(l) { // work that is late on a lead: a passed next date, a demo without a result, a new tutor needed, a commission past its date
   if (isHiddenRecord(l) || l.status === "Closed / Cancelled") return false; const m = String(l.demoDate || "").match(/^(\d{2})-(\d{2})-(\d{4})/), d = m ? m[3] + "-" + m[2] + "-" + m[1] : String(l.demoDate || "").slice(0, 10);
   const nd = crmNextInfo_(l), cm = getCommissionMeta(l);
@@ -7904,6 +7967,59 @@ toast("🗑️ Tutor permanently deleted!");
 });
 }
 let leadTutorReleased = false;
+/* 29 Dec 2026: START NEW TUITION. The commission of this lead is fully received; the parent wants a teacher again: a new lead with the same details, the old one stays as it is. */
+function rpOk_(l) { return !!l && normalizeCommStatus(l.commissionStatus) === "Collected" && (leadIsConfirmed(l) || l.status === "Closed / Cancelled") && !isHiddenRecord(l); }
+function rpOldId_(l) { const m = String((l && l.source) || "").match(/^Repeat parent \| old lead (LD-[\w-]+)/); return m ? m[1] : ""; }
+function rpNew_(l) { return (crmData.leads || []).find(x => rpOldId_(x) === String(l.id) && x.status !== "Closed / Cancelled" && normalizeCommStatus(x.commissionStatus) !== "Collected"); }
+function rpBtn_(l) { // the button in the lead window
+  if (!rpOk_(l)) return ""; const n = rpNew_(l);
+  return n ? `<button type="button" class="rp-b" onclick="rpOpen_('${esc(String(n.id))}')">Open the new tuition ›</button>` : `<button type="button" class="rp-b" onclick="rpAsk_('${esc(String(l.id))}')">➕ Start new tuition</button>`;
+}
+async function rpAsk_(id) { // asked once, so a wrong tap does nothing
+  const l = (crmData.leads || []).find(x => String(x.id) === String(id)); if (!rpOk_(l)) return;
+  if (await policyConfirm_({ icon: "➕", title: "Is this a new tuition?", lines: [`<b>${policyEsc_(l.name || "This parent")}</b> wants a tuition again.`, "A new lead will be made with a new commission. The old lead stays as it is."], ok: "Yes, new tuition", cancel: "No" })) crmRepeat_(id);
+}
+function rpOpen_(id) { const s = document.getElementById("crmPickSheet"); if (s) s.remove(); document.documentElement.classList.remove("crm-lock"); openLeadModal(id); }
+function rpChange_(id) { // Change tutor on such a lead: new tuition, or only another teacher in the same one?
+  const l = (crmData.leads || []).find(x => String(x.id) === String(id)); if (!rpOk_(l) || rpNew_(l)) { crmShortPick_(id); return; }
+  const sh = crmSheet_("Change tutor", `<p class="nd-p">Commission of this tuition is already received.</p><button type="button" class="stp-alt g" id="rpA">➕ Start new tuition<br><small style="font-weight:600">New lead, new demo, new commission. This lead stays as it is.</small></button><button type="button" class="stp-alt" id="rpB">🔁 Only change the tutor<br><small style="font-weight:600">Same tuition, no new commission.</small></button>`);
+  sh.querySelector("#rpA").onclick = () => crmRepeat_(id); sh.querySelector("#rpB").onclick = () => crmShortPick_(id);
+}
+function rpClass_(v, old) { // the class group the website uses, from one class number; anything else keeps the old group
+  const n = String(v || "").match(/\d{1,2}/g) || [], c = Number(n[0]); if (n.length !== 1 || !(c >= 1 && c <= 12) || !/^\s*(class\s*)?\d{1,2}(st|nd|rd|th)?\s*$/i.test(v)) return old;
+  return c === 12 ? "Class 12 (Board)" : c === 11 ? "Class 11" : c === 10 ? "Class 10 (Board)" : c === 9 ? "Class 9" : c >= 6 ? "Class 6 to 8 (Middle School)" : "Class 1 to 5 (Primary)";
+}
+function crmRepeat_(id) {
+  const l = (crmData.leads || []).find(x => String(x.id) === String(id)); if (!rpOk_(l)) return; const dir = currentUser && currentUser.role === "director", E = x => esc(String(x == null ? "" : x));
+  const op = (a, v, first) => (first ? `<option value="">${first}</option>` : "") + a.map(n => `<option${n === v ? " selected" : ""}>${E(n)}</option>`).join(""), cls0 = String(l.specificClass || l.classExam || "");
+  const sh = crmSheet_("➕ Start new tuition", `<p class="nd-p"><b>${E(l.name || "Parent")}</b> · ${E([l.phone, l.area].filter(Boolean).join(" · "))}<br><small>Phone, address and the rest are copied. The old tuition and its money do not change.</small></p><div class="stp-f">
+<label>Class now</label><input class="input" id="rpC" maxlength="120" value="${E(cls0)}"><label>Subjects</label><input class="input" id="rpS" maxlength="900" value="${E(l.subjects)}"><label>Time</label><input class="input" id="rpT" maxlength="120" value="${E(l.timing)}"><label>Fee the parent will give</label><input class="input" id="rpF" maxlength="120" value="${E(String(l.monthlyFee || "").trim() ? "₹" + String(l.monthlyFee).replace(/[^\d]/g, "") + " / month" : l.budget)}">
+${dir ? `<label>Who talked to the parent this time? (Lead Source)</label><select class="input" id="rpW">${op(teamB_(), "", "Choose…")}</select><label>Coordinator</label><select class="input" id="rpO">${op(teamB_(), "", "Choose…")}</select>` : `<p class="nd-p" style="margin-top:10px">Lead Source and coordinator: <b>${E(currentUser.name)}</b></p>`}
+<label>Note (optional)</label><input class="input" id="rpN" maxlength="300" placeholder="e.g. Wants a female teacher this time"></div><button type="button" class="stp-ok" id="rpGo">✅ Make the new lead</button>`);
+  const q = i => sh.querySelector(i), go = q("#rpGo"); if (dir) q("#rpW").onchange = () => { if (!q("#rpO").value) q("#rpO").value = q("#rpW").value; };
+  go.onclick = async () => {
+    const cls = q("#rpC").value.trim(), d = { subjects: q("#rpS").value.trim(), timing: q("#rpT").value.trim(), budget: q("#rpF").value.trim(), note: q("#rpN").value.trim() };
+    if (!cls || !d.subjects) { toast("⚠ Write the class and the subjects"); return; }
+    if (dir) { d.leadBy = q("#rpW").value; d.assignedStaff = q("#rpO").value; if (!d.leadBy) { toast("⚠ Choose who talked to the parent this time"); return; } if (!d.assignedStaff) { toast("⚠ Choose the coordinator"); return; } }
+    if (cls !== cls0) { d.specificClass = /^\d{1,2}$/.test(cls) ? "Class " + cls : cls; d.classExam = rpClass_(cls, l.classExam); }
+    go.disabled = true; go.textContent = "⏳ Saving…";
+    const r = await postToBackend({ action: "addLead", repeatOf: String(l.id), data: d });
+    if (!r || r.status !== "ok" || !r.id) { go.disabled = false; go.textContent = "✅ Make the new lead"; toast("⚠ " + (r && r.status === "offline_queued" ? "Not saved. Check the internet and try again." : (r && r.message) || "Not saved. Please try again.")); return; }
+    toast(r.already ? "ℹ️ " + r.message : "✅ New lead made. Now choose the tutor."); try { closeModal("leadModal"); } catch (e) {}
+    await syncFromSheet(); rpOpen_(r.id);
+  };
+}
+/* 29 Dec 2026: the money of this lead has come (fully or partly): its status stays Confirmed, so nobody's share changes */
+function leadMoneyIn_(l) { const f = document.getElementById("lmCommStatus"), st = x => /^(Collected|Partially Collected)$/.test(normalizeCommStatus(x)); return !!l && (st(l.commissionStatus) || (!!f && st(f.value)) || /^\s*paid\b/i.test(String(l.parentPaymentStatus || ""))); }
+function leadReconf_(l) { // the lead was confirmed with the earlier teacher: the new teacher has to be confirmed again after the demo
+  const st = document.getElementById("lmStatus"), cd = document.getElementById("lmConfirmedDate"); if (!l || !st || !leadIsConfirmed(l) || leadMoneyIn_(l)) return false;
+  if (st.value === l.status) st.value = document.getElementById("lmTutor").value ? "Demo Scheduled" : "New Lead"; if (!leadIsConfirmed({ status: st.value })) { if (cd) cd.value = ""; return true; } return false;
+}
+function leadDemoClear_() { ["lmDemoDate", "lmDemoTime", "lmDemoTimePicker"].forEach(i => { const e = document.getElementById(i); if (e) e.value = ""; }); }
+function leadSwap_(l) { // a teacher is chosen in the lead window who is not the one saved on the lead
+  const s = document.getElementById("lmTutor"), o = s && s.value && s.options[s.selectedIndex], id = String((o && o.dataset.tid) || ""), was = String((l && l.assignedTutorId) || ""); if (!o || !l) return false;
+  return id && was ? id !== was : s.value !== String(l.assignedTutor || "");
+}
 function updateReleaseTutorRow() {
 const row = document.getElementById("lmReleaseTutorRow");
 const tutSel = document.getElementById("lmTutor");
@@ -7923,6 +8039,7 @@ populateLeadTutorDropdown("", "");
 tutSel.value = "";
 const st = document.getElementById("lmStatus");
 if (st && /declin|reject|demo/i.test(st.value)) st.value = "New Lead";
+leadReconf_(activeLeadModalData); leadDemoClear_();
 const ad = document.getElementById("lmAssignedDate");
 if (ad) ad.value = "";
 updateReleaseTutorRow();
@@ -7940,7 +8057,7 @@ function tdTagsId_(id) { return tdTags_((crmData.tutors || []).find(x => String(
 function tdBar_(t) { return !!t && !!currentUser && currentUser.role !== "director" && (hasActiveFlag(t) || isTerminatedTutor(t)); } // only the Director may choose a flagged or terminated teacher
 function tdBlocked_(t, was) { return !!t && (!tdDocs_(t) || tdBar_(t)) && String(t.id) !== String(was || ""); }
 async function tdStop_(t) {
-  if (tdBar_(t)) { await uiConfirm_((t.name || "This teacher") + " cannot be chosen\n\n" + (isTerminatedTutor(t) ? "This teacher is terminated." : flagLine_(t)) + "\n\nइस टीचर को सिर्फ़ Rahul Sir चुन सकते हैं।", { icon: "🚩", ok: "OK" }); return; }
+  if (tdBar_(t)) { await uiConfirm_((t.name || "This teacher") + " cannot be chosen\n\n" + (isTerminatedTutor(t) ? "This teacher is terminated." : flagLine_(t)) + "\n\nOnly Rahul Sir can choose this teacher.", { icon: "🚩", ok: "OK" }); return; }
   const pay = tdDue_(t).filter(x => x !== "Documents due" && x !== "Documents to check"), ph = trTel_(t.phone);
   const ok = await uiConfirm_((t.name || "This teacher") + " cannot be assigned yet\n\nDocuments are not verified (now: " + (t.docStatus || "Pending") + ")." + (pay.length ? "\n" + (pay[0] === "Payment due" ? "The ₹400 registration payment is also due." : "Registration payment: " + pay[0] + ".") : "") + "\n\nTalk to the teacher and get the documents. " + "You can assign as soon as the documents are marked Verified in the teacher's details.", { icon: "🚩", ok: "📞 Call teacher", cancel: "Close" });
   if (ok && ph) location.href = "tel:" + ph;
@@ -7995,8 +8112,8 @@ const targetId = preferredTutorId !== undefined
 : (leadTutorReleased ? "" : (tutSel.options[tutSel.selectedIndex]?.dataset?.tid || activeLeadModalData?.assignedTutorId || ""));
 const matchesSearch = (t) => {
 if (!tokens.length) return true;
-const hay = `${t.name || ""} ${t.subjects || ""} ${t.classes || ""} ${t.area || ""} ${t.slots || ""} ${t.phone || ""} ${t.gender || ""} ${t.qualification || ""} ${t.feesRange || ""} ${t.preferredTiming || ""}`.toLowerCase();
-return tokens.every(tok => hay.includes(tok));
+const hay = `${t.id || ""} ${t.name || ""} ${t.subjects || ""} ${t.classes || ""} ${t.area || ""} ${t.slots || ""} ${t.phone || ""} ${t.gender || ""} ${t.qualification || ""} ${t.feesRange || ""} ${t.preferredTiming || ""}`.toLowerCase();
+return tokens.every(tok => hay.includes(tok)) || phHit_(rawQuery, [t.phone]);
 };
 const allNonHidden = crmData.tutors.filter(t => !isHiddenRecord(t));
 const searchMatchedAll = allNonHidden.filter(matchesSearch);
@@ -8006,7 +8123,7 @@ const label = getTutorLabel(t);
 const isCurrentlyAssigned = (targetId && String(t.id) === String(targetId))
 || (targetLabel && label === targetLabel);
 if (tokens.length && !matchesSearch(t)) return false;
-if (onlyVerified && !isTutorVerified(t) && !isCurrentlyAssigned) return false;
+if (onlyVerified && !tokens.length && !isTutorVerified(t) && !tdDocs_(t) && !isCurrentlyAssigned) return false; // what is typed is looked for in all teachers
 return true;
 })
 .slice()
@@ -8044,10 +8161,6 @@ const dueWarn = tdDue_(t).map(x => ` [🚩 ${x}]`).join("");
 const isSelected = (targetId && String(t.id) === String(targetId)) || (targetLabel && targetLabel === label);
 return `<option value="${esc(label)}" data-tid="${esc(t.id)}" data-phone="${esc(t.phone || "")}" ${isSelected ? "selected" : ""}>${esc(verTag + trustTag + label + termWarn + flagWarn + dueWarn)}</option>`;
 }).join("");
-if (tokens.length && eligibleTutors.length === 1 && !tutSel.value && !leadTutorReleased && tdDocs_(eligibleTutors[0])) {
-tutSel.selectedIndex = 1;
-onLeadTutorChange();
-}
 updateReleaseTutorRow();
 }
 function renderLeadModalHistory() {
@@ -9184,8 +9297,8 @@ assignedTutorPhone: liveTutorOpt?.dataset?.phone || l.assignedTutorPhone || ""
 };
 const tut = resolveAssignedTutor(liveLeadView);
 const coord = getCoordinatorContact(liveLeadView.assignedStaff, liveLeadView);
-const demoDate = (isFromModal ? (document.getElementById("lmDemoDate")?.value || l.demoDate) : l.demoDate) || "As discussed";
-const demoTime = (isFromModal ? (document.getElementById("lmDemoTime")?.value || l.demoTime) : l.demoTime) || l.timing || "As discussed";
+const demoDate = (isFromModal && document.getElementById("lmDemoDate") ? document.getElementById("lmDemoDate").value : l.demoDate) || "As discussed";
+const demoTime = (isFromModal && document.getElementById("lmDemoTime") ? document.getElementById("lmDemoTime").value : l.demoTime) || l.timing || "As discussed";
 const classTiming = (isFromModal ? (document.getElementById("lmClassTiming")?.value || l.classTiming) : l.classTiming) || "";
 const portalUrl = buildParentPortalDeepLink(liveLeadView, false);
 const payUrl = getOfficialTuitionPaymentUrl(liveLeadView);
@@ -9231,8 +9344,8 @@ return { unassigned: true };
 }
 const liveTutor = isFromModal ? (document.getElementById("lmTutor")?.value || l.assignedTutor) : l.assignedTutor;
 const liveStatus = isFromModal ? (document.getElementById("lmStatus")?.value || l.status) : l.status;
-const liveDemoDate = isFromModal ? (document.getElementById("lmDemoDate")?.value || l.demoDate) : l.demoDate;
-const liveDemoTime = isFromModal ? (document.getElementById("lmDemoTime")?.value || l.demoTime) : l.demoTime;
+const liveDemoDate = isFromModal && document.getElementById("lmDemoDate") ? document.getElementById("lmDemoDate").value : l.demoDate;
+const liveDemoTime = isFromModal && document.getElementById("lmDemoTime") ? document.getElementById("lmDemoTime").value : l.demoTime;
 const coord = getCoordinatorContact(staffName, { ...l, assignedStaff: staffName });
 const msg = `🔔 *Coordinator Lead Alert — Alenn Tuition Bureau*\nHi ${coord.name}, a parent lead is assigned to you:\n• *Lead ID:* ${l.id}\n• *Parent:* ${l.name} (+91 ${cleanWaPhone(l.phone)})\n• *Class/Exam:* ${l.classExam} (${l.subjects})\n• *Area:* ${l.area}${l.address ? `\n• *Address:* ${l.address}` : ""}\n• *Status:* ${liveStatus}\n• *Assigned Tutor:* ${liveTutor || "Pending"}\n${liveDemoDate || liveDemoTime ? `• *Demo:* ${liveDemoDate || "TBD"} ${liveDemoTime || ""}\n` : ""}${l.parentDemoVerdict || l.parentFeedback ? `• *Parent Feedback:* ${l.parentDemoVerdict || ""} ${l.parentFeedback || ""}\n` : ""}🔒 Fee is taken only through the parent's official PhonePe / Razorpay link or the Parent Portal — never in a personal account. To send it, use "Send Official Fee Payment Link to Parent" in the CRM.\nPlease coordinate with the parent & update CRM.`;
 return {
@@ -9259,8 +9372,8 @@ const isFromModal = !overrideLeadId && !!document.getElementById("leadModal")?.c
 const staffName = resolveStaffName(isFromModal ? (document.getElementById("lmStaff")?.value || l.assignedStaff) : l.assignedStaff);
 const liveTutor = isFromModal ? (document.getElementById("lmTutor")?.value || l.assignedTutor) : l.assignedTutor;
 const liveStatus = isFromModal ? (document.getElementById("lmStatus")?.value || l.status) : l.status;
-const liveDemoDate = isFromModal ? (document.getElementById("lmDemoDate")?.value || l.demoDate) : l.demoDate;
-const liveDemoTime = isFromModal ? (document.getElementById("lmDemoTime")?.value || l.demoTime) : l.demoTime;
+const liveDemoDate = isFromModal && document.getElementById("lmDemoDate") ? document.getElementById("lmDemoDate").value : l.demoDate;
+const liveDemoTime = isFromModal && document.getElementById("lmDemoTime") ? document.getElementById("lmDemoTime").value : l.demoTime;
 const dir = getCoordinatorContact("Rahul Sir");
 const msg = `👑 *Director Lead Update — Alenn Tuition Bureau*\n• *Lead ID:* ${l.id}\n• *Parent:* ${l.name} (+91 ${cleanWaPhone(l.phone)})\n• *Class/Exam:* ${l.classExam} (${l.subjects})\n• *Area:* ${l.area}${l.address ? `\n• *Address:* ${l.address}` : ""}\n• *Coordinator:* ${staffName}\n• *Assigned Tutor:* ${liveTutor || "Pending"}\n• *Status:* ${liveStatus}\n${liveDemoDate || liveDemoTime ? `• *Demo:* ${liveDemoDate || "TBD"} ${liveDemoTime || ""}\n` : ""}• *Updated By:* ${currentUser?.name || "Staff"}`;
 return {
@@ -10235,8 +10348,8 @@ if (!liveTutorLabel || !tutPhone) {
 return { missingTutor: true, phone: "", url: "", label: "🎓 WA Assigned Tutor" };
 }
 const coord = getCoordinatorContact(liveLeadView.assignedStaff, liveLeadView);
-const demoDate = (isFromModal ? (document.getElementById("lmDemoDate")?.value || l.demoDate) : l.demoDate) || "";
-const demoTime = (isFromModal ? (document.getElementById("lmDemoTime")?.value || l.demoTime) : l.demoTime) || "";
+const demoDate = (isFromModal && document.getElementById("lmDemoDate") ? document.getElementById("lmDemoDate").value : l.demoDate) || "";
+const demoTime = (isFromModal && document.getElementById("lmDemoTime") ? document.getElementById("lmDemoTime").value : l.demoTime) || "";
 const classTiming = (isFromModal ? (document.getElementById("lmClassTiming")?.value || l.classTiming) : l.classTiming) || "";
 const monthlyFee = (isFromModal ? (document.getElementById("lmMonthlyFee")?.value || l.monthlyFee) : l.monthlyFee) || "";
 const classLabel = l.specificClass ? `${l.classExam} (${l.specificClass})` : (l.classExam || "-");
@@ -10320,6 +10433,11 @@ return htmlOut;
 saveLeadChanges = async function() {
 const id = document.getElementById("lmId").value;
 const l = crmData.leads.find(x => String(x.id) === String(id));
+if (l && leadSwap_(l) && !/^Closed/.test(document.getElementById("lmStatus").value) && !(leadIsConfirmed(l) && !l.assignedTutor)) { // 29 Dec 2026: a new teacher never takes the earlier teacher's demo date
+const od_ = String(l.demoDate || "").slice(0, 10);
+if (od_ && od_ < crmTodayIso_() && document.getElementById("lmDemoDate")?.value === od_ && typeof crmDemoBox_ === "function") { crmDemoBox_(); toast("📅 New teacher: choose the new demo date."); return; }
+leadReconf_(l);
+}
 const shouldNotifyParentWa = !!document.getElementById("lmAutoNotifyParentWa")?.checked;
 const shouldNotifyTutorWa = !!document.getElementById("lmAutoNotifyTutorWa")?.checked;
 const shouldNotifyCoordWa = !!document.getElementById("lmAutoNotifyCoordWa")?.checked;
@@ -10917,7 +11035,7 @@ if(tt){var chk=function(){var end=document.documentElement.scrollHeight-(window.
   let last = null, cur = "all";
   window.llPage_ = async function (box) {
     const isDir = !!(currentUser && currentUser.role === "director"), who = (currentUser || {}).name, pg = document.createElement("div"); pg.className = "ll-pg"; box.appendChild(pg);
-    const keep = last && last.who === who ? last.rows : null; if (!keep) cur = "all";
+    lkSeen_(); const keep = last && last.who === who ? last.rows : Array.isArray(crmData.linkLeads) && crmData.linkLeads.length ? crmData.linkLeads : null; if (!keep) cur = "all";
     const short = n => String(n || "").replace(/ Sir$/, " Sir").split(" ")[0] + (/ Sir$/.test(n) ? " Sir" : "");
     const show = function (rows) {
       const mineIds = new Set((crmData.leads || []).map(l => String(l.id)));
@@ -11243,7 +11361,7 @@ if(tt){var chk=function(){var end=document.documentElement.scrollHeight-(window.
     else if (/Tuition Confirmed|Payment Pending/i.test(s)) { dr = $("lmcDr_fee"); target = $("lmMonthlyFee"); }
     else if (/Closed/i.test(s)) return; // the reason has its own box now
     else if (/Declined|On Hold/i.test(s)) { dr = $("lmcDr_notes"); target = $("lmNotes"); }
-    if (dr) dr.open = true;
+    if (dr) { var pm_ = dr.parentNode.closest("details"); if (pm_) pm_.open = true; dr.open = true; }
     if (!target) return;
     try { target.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {}
     target.classList.add("lmc-hi"); setTimeout(function () { target.classList.remove("lmc-hi"); }, 2200);
@@ -11601,7 +11719,8 @@ async function crmDemoFail_() {
   const search = document.getElementById("lmTutorSearch"); if (search) search.value = "";
   populateLeadTutorDropdown("", "");
   tutSel.value = "";
-  const st = document.getElementById("lmStatus"); if (st) st.value = "New Lead";
+  const st = document.getElementById("lmStatus"); if (st && !(leadIsConfirmed(l) && leadMoneyIn_(l))) { st.value = "New Lead"; const cd_ = document.getElementById("lmConfirmedDate"); if (cd_) cd_.value = ""; }
+  leadDemoClear_();
   const ad = document.getElementById("lmAssignedDate"); if (ad) ad.value = "";
   updateReleaseTutorRow();
   window.__crmDemoFail = true;
@@ -11929,7 +12048,7 @@ function crmTutorCardTidy_(h, t) {
       ["📚", "Subjects", t.subjects], ["🎓", "Classes", t.classes], ["📍", "Area", t.area], ["🚻", "Gender", t.gender],
       ["💰", "Fee", t.feesRange], ["⏰", "Timing", t.preferredTiming], ["📆", tutorFull_(t) ? "Full right now" : "Available", tutorAvailSince_(t)], ["🏠", "Mode", t.slots],
       ["🎓", "Qualification", [t.qualification, t.experience ? "(" + t.experience + ")" : ""].filter(Boolean).join(" ")],
-      ["🛵", "Conveyance", t.vehicle], ["📞", "Phone", t.phone], ["✉️", "Email", t.email], ["🏡", "Address", t.address],
+      ["🛵", "Conveyance", t.vehicle], ["📞", "Phone", t.phone], ["✉️", "Email", t.email], ["🏡", "Address", t.address], ["🏨", "Stays in", t.stayIn],
       ["👤", "Coordinator", t.assignedStaff && t.assignedStaff !== "Unassigned" ? t.assignedStaff : ""],
       ["✅", "New terms", newTermsDate_(t)], ["🧾", "Payment record", (String(t.notes || "").match(PAY_TAG_) || []).join(" ")]
     ].filter(r => String(r[2] || "").trim());
@@ -12761,11 +12880,11 @@ function crmSrcReasonSheet_(from, to) {
     var all = scored(l, pool);
     // 27 Dec 2026: who can be assigned today comes first; inside each group the nearest first, as before. A nearby teacher whose documents are due still shows below.
     var can = function (x) { return !tdBlocked_(x.t, l.assignedTutorId); }, two = function (a, n) { var v = a.filter(can).slice(0, n); return v.concat(a.filter(function (x) { return !can(x); }).slice(0, Math.max(1, n - v.length))); };
-    var near = two(all.filter(function (x) { return x.tier >= 1 && x.fit; }), 3);
+    var near = two(all.filter(function (x) { return x.tier >= 1 && x.fit; }), 8);
     var far = two(all.filter(function (x) { return x.tier === 0 && x.fit && x.s > -10; }), 5);
     var card = function (x) { return '<div class="sl-best"><div><b>' + esc(x.t.name || "Tutor") + "</b><small>" + tierTag(x) + " " + esc(x.w.join(" · ")) + tdLine_(x.t) + '</small></div><div class="sl-btns">' + (cleanWaPhone(x.t.phone) ? '<a class="sl-b call" href="tel:' + esc(trTel_(x.t.phone)) + '" onclick="crmTap_(\'' + esc(x.t.id) + '\')">📞 Call</a>' : "") + '<button type="button" class="sl-b" onclick="crmShortAdd_(\'' + id + "','" + esc(x.t.id) + '\')">⭐ Shortlist</button><button type="button" class="sl-b as' + (can(x) ? "" : " lk") + '" onclick="crmShortAssign_(\'' + esc(x.t.id) + '\')">🎯 Assign</button></div></div>'; };
     var tell_ = [l.specificClass || String(l.classExam || "").replace(/\s*\(.*\)\s*$/, ""), l.subjects, l.area, l.timing, leadFeeForTutor_(l).replace("/month", " / month")].filter(Boolean).join(" · ");
-    var h = laLine_(l) + (tell_ ? '<div class="sl-tell"><small>Tell the teacher</small>' + esc(tell_) + "</div>" : "");
+    var h = laLine_(l) + (tell_ ? '<button type="button" class="sl-tell" data-t="' + esc(tell_) + '" onclick="copyText(this.dataset.t, \'Copied. Paste it to the teacher.\')">📋 Copy for teacher</button>' : "");
     var waited = false;
     try {
       var sentAt = l.outreachSentAt ? new Date(l.outreachSentAt) : null;
@@ -12783,11 +12902,12 @@ function crmSrcReasonSheet_(from, to) {
     var l = (crmData.leads || []).find(function (x) { return String(x.id) === String(leadId); }); if (!l) return;
     var id = esc(String(l.id));
     var draw = function (q) {
-      q = String(q || "").toLowerCase().trim();
-      var inList = {}; crmShortGet_(l).forEach(function (e) { inList[e.tid] = 1; });
-      var arr = scored(l, (crmData.tutors || []).filter(function (t) { return !isHiddenRecord(t) && !inList[t.id]; }))
-        .filter(function (x) { return q || x.fit && x.s > -10; }).filter(function (x) { return !q || (x.t.name + " " + x.t.area + " " + x.t.subjects + " " + x.t.classes + " " + x.t.phone).toLowerCase().indexOf(q) !== -1; }).slice(0, 30);
-      return arr.map(function (x) { return '<div class="sl-best"><div><b>' + esc(x.t.name || "Tutor") + "</b><small>" + tierTag(x) + " " + (x.fit ? esc(x.w.join(" · ")) : "<em class=\"nofit\">" + esc(x.w[0] || "") + "</em> " + esc([x.t.classes, x.t.subjects].filter(Boolean).join(" · "))) + tdLine_(x.t) + '</small></div><div style="display:flex;gap:6px;flex-shrink:0;"><button type="button" class="sl-b" style="border:1px solid #cbd5e1;background:#fff;" onclick="crmShortAdd_(\'' + id + "','" + esc(x.t.id) + "');this.closest('.sl-best').remove();\">⭐ Add</button><button type=\"button\" class=\"sl-b as\" onclick=\"crmShortAdd_('" + id + "','" + esc(x.t.id) + "');document.getElementById('crmPickSheet')?.remove();crmShortAssign_('" + esc(x.t.id) + "');\">🎯 Assign</button></div></div>"; }).join("") || '<div class="sl-empty">No tutor found.</div>';
+      q = String(q || "").toLowerCase().trim().replace(/\s+/g, " ");
+      var inList = {}, cur = String((($("lmTutor") || {}).selectedOptions || [])[0] ? $("lmTutor").selectedOptions[0].dataset.tid || "" : ""); crmShortGet_(l).forEach(function (e) { inList[e.tid] = 1; });
+      var arr = scored(l, (crmData.tutors || []).filter(function (t) { return !isHiddenRecord(t); }))
+        .filter(function (x) { return q || x.fit && x.s > -10; }).filter(function (x) { return !q || (x.t.id + " " + x.t.name + " " + x.t.area + " " + x.t.subjects + " " + x.t.classes + " " + x.t.phone).toLowerCase().replace(/\s+/g, " ").indexOf(q) !== -1 || phHit_(q, [x.t.phone]); });
+      arr = arr.filter(function (x) { return inList[x.t.id]; }).concat(arr.filter(function (x) { return !inList[x.t.id]; })).slice(0, 30); // the shortlisted ones first; they are never hidden
+      return arr.map(function (x) { return '<div class="sl-best"><div><b>' + esc(x.t.name || "Tutor") + "</b><small>" + tierTag(x) + " " + (x.fit ? esc(x.w.join(" · ")) : "<em class=\"nofit\">" + esc(x.w[0] || "") + "</em> " + esc([x.t.classes, x.t.subjects].filter(Boolean).join(" · "))) + tdLine_(x.t) + (inList[x.t.id] ? '<span class="sl-in">⭐ In shortlist</span>' : "") + '</small></div><div style="display:flex;gap:6px;flex-shrink:0;">' + (String(x.t.id) === cur ? '<span class="sl-in">Current tutor</span></div></div>' : (inList[x.t.id] ? "" : '<button type="button" class="sl-b" style="border:1px solid #cbd5e1;background:#fff;" onclick="crmShortAdd_(\'' + id + "','" + esc(x.t.id) + "');this.closest('.sl-best').remove();\">⭐ Add</button>") + "<button type=\"button\" class=\"sl-b as\" onclick=\"" + (inList[x.t.id] ? "" : "crmShortAdd_('" + id + "','" + esc(x.t.id) + "');") + "document.getElementById('crmPickSheet')?.remove();crmShortAssign_('" + esc(x.t.id) + "');\">🎯 Assign</button></div></div>"); }).join("") || '<div class="sl-empty">No tutor found.</div>';
     };
     var sh = crmSheet_("➕ Add or assign a tutor", '<p style="font-size:12px;color:#64748b;margin:0 0 6px;">These fit the class, subject and gender. Nearby first, far ones at the bottom. To add anyone else, search the name.</p><input class="input" id="slQ" placeholder="🔍 Search name, area, subject, phone" style="margin:6px 0 8px;"><div id="slRes">' + draw("") + "</div>");
     var qi = sh.querySelector("#slQ"); qi.oninput = function () { sh.querySelector("#slRes").innerHTML = draw(qi.value); };
@@ -12804,13 +12924,14 @@ function crmSrcReasonSheet_(from, to) {
     }
     var s2 = $("lmTutorSum"), v = sel.value, l = activeLeadModalData || {};
     var dO = v && sel.options[sel.selectedIndex], dH = dO && dO.dataset.tid ? tdTagsId_(dO.dataset.tid) : "";
-    s2.innerHTML = (v ? "✅ Tutor: <b>" + esc(v) + "</b>" + (dH ? '<div class="du-l">' + dH + "</div>" : "") + leadTeach_(l, dO) : '<span class="lmts-none">No tutor yet. Pick one from the ⭐ Shortlist below (🎯 Assign), or ➕ Add tutor.</span>') +
-      (v ? '<button type="button" class="lmts-b" onclick="crmShortPick_(\'' + esc(String(l.id || "")) + '\')">🔁 Change tutor</button>' : "") +
+    s2.innerHTML = (v ? (function () { var x = (crmData.tutors || []).find(function (y) { return dO && String(y.id) === String(dO.dataset.tid || ""); }), a = String((x && x.subjects) || "").replace(/\([^)]*\)/g, "").split(",").map(function (y) { return y.trim(); }).filter(function (y, i, z) { return y && z.indexOf(y) === i; }); return x ? '<b class="ts-n">✅ ' + esc(x.name || "") + '</b><span class="ts-s">' + esc([a.slice(0, 4).join(", ") + (a.length > 4 ? " +" + (a.length - 4) : ""), String(x.area || "").slice(0, 60)].filter(Boolean).join(" · ")) + "</span>" : "✅ Tutor: <b>" + esc(v) + "</b>"; })() + (dH ? '<div class="du-l">' + dH + "</div>" : "") + leadTeach_(l, dO) : '<span class="lmts-none">No tutor yet. Pick one from the ⭐ Shortlist below (🎯 Assign), or ➕ Add tutor.</span>') +
+      (v ? '<button type="button" class="lmts-b" onclick="rpChange_(\'' + esc(String(l.id || "")) + '\')">🔁 Change tutor</button>' : "") +
       (v ? '<button type="button" class="lmts-s" onclick="crmRemoveTutor_()">Remove tutor</button>' : "") +
       '<button type="button" class="lmts-s" onclick="var b=this.closest(\'.lm-pick\');b.classList.toggle(\'lm-show\');this.textContent=b.classList.contains(\'lm-show\')?\'Hide full list\':\'Full tutor list\';">Full tutor list</button>';
+    s2.innerHTML += rpBtn_(l); // 29 Dec 2026: under the teacher, not beside the daily buttons
     // 19 Dec 2026: one clear way: Demo failed is inside "📝 Demo result"; any other change = "🔁 Change tutor" or the small "Remove tutor" link.
     // The two big buttons stay in the page (hidden), so nothing is lost.
-    var rr = $("lmReleaseTutorRow"); if (rr) rr.classList.add("lm-hide");
+    var rr = $("lmReleaseTutorRow"); if (rr) rr.classList.add("lm-hide"); if (window.lpSort_) lpSort_();
     try { stepDraw(); } catch (e) {}
   }
   window.crmRemoveTutor_ = function () {
@@ -12840,7 +12961,7 @@ function crmSrcReasonSheet_(from, to) {
       var o = sel.options[sel.selectedIndex]; if (!o || String((o.dataset || {}).tid || "") !== String(t.id)) return;
       crmDemoBox_();
     };
-    if (String(t.id) !== was && !/^(Tuition Confirmed|Payment Pending|Closed)/.test(stv)) setTimeout(function () { ask(0); }, 350);
+    if (String(t.id) !== was && !/^Closed/.test(stv) && !(leadIsConfirmed(L) && !L.assignedTutor)) setTimeout(function () { ask(0); }, 350);
   };
   /* ---------- step-by-step strip ---------- */
   var val = function (id) { var e = $(id); return e ? String(e.value || "").trim() : ""; };
@@ -12855,7 +12976,7 @@ function crmSrcReasonSheet_(from, to) {
     return { k: called ? "tutor" : "call" };
   }
   var STEPS = [["call", "📞", "Call"], ["tutor", "🎓", "Tutor"], ["demo", "📅", "Demo"], ["result", "✅", "Confirm"], ["fee", "💰", "Fee"]];
-  var GO = { call: "📞 Call the parent", tutor: "🎓 Choose a tutor", demo: "📅 Fix the demo", result: "📝 Demo result", fee: "💰 Fee received?", done: "✅ All done — fee received" };
+  var GO = { call: "📝 Parent called? Write it here", tutor: "🎓 Choose a tutor", demo: "📅 Fix the demo", result: "📝 Demo result", fee: "💰 Fee received?", done: "✅ All done — fee received" };
   var TIP = { call: "Talk to the parent and note what they need.", tutor: "Pick a nearby tutor from the Shortlist and tap 🎯 Assign, then Save.", demo: "Set the demo date and time. Ready WhatsApp messages come next.", result: "Tell us how the demo went.", fee: "When the first-month commission comes, mark it here.", done: "This tuition is running. Nothing to do now." };
   function stepDraw() {
     var M = $("leadModal"); if (!M || !M.classList.contains("open")) return;
@@ -12900,12 +13021,12 @@ function crmSrcReasonSheet_(from, to) {
   window.crmDemoBox_ = function () {
       var l = activeLeadModalData || {}, ph = cleanWaPhone(l.phone || ""), old = val("lmDemoDate"), td = new Date(Date.now() + 19800000).toISOString().slice(0, 10), past = old && old < td;
       var sh2 = sheet("📅 Fix the demo", '<div class="stp-f">' + (val("lmTutor") ? '<p class="stp-t">Tutor: <b>' + esc(val("lmTutor").split("(")[0].trim()) + "</b></p>" : "") + '<label>Demo date</label><input type="date" class="input" id="stpD" value="' + esc(past ? "" : old) + '"><label>Demo time</label><input type="time" class="input" id="stpT" value="' + esc(past ? "" : to24(val("lmDemoTime"))) + '"></div><button type="button" class="stp-ok" id="stpOk">✅ Save demo & get WhatsApp messages</button><button type="button" class="stp-lt" id="stpLt">Save the tutor, set the date later</button>');
-      sh2.querySelector("#stpLt").onclick = function () { closeSheet(); if (past) { $("lmDemoDate").value = ""; $("lmDemoTime").value = ""; if ($("lmDemoTimePicker")) $("lmDemoTimePicker").value = ""; } save(); };
+      sh2.querySelector("#stpLt").onclick = function () { closeSheet(); if (past) { $("lmDemoDate").value = ""; $("lmDemoTime").value = ""; if ($("lmDemoTimePicker")) $("lmDemoTimePicker").value = ""; } if (leadSwap_(l)) leadReconf_(l); save(); };
       sh2.querySelector("#stpOk").onclick = function () {
         var d = sh2.querySelector("#stpD").value, t = sh2.querySelector("#stpT").value;
         if (!d || !t) { toast("⚠ Choose the date and the time"); return; }
         $("lmDemoDate").value = d; $("lmDemoTime").value = nfTo12h(t); if ($("lmDemoTimePicker")) $("lmDemoTimePicker").value = t;
-        $("lmStatus").value = "Demo Scheduled"; try { onLeadStatusChange(); } catch (e) {}
+        if (leadIsConfirmed(l) && leadSwap_(l)) { leadReconf_(l); if (leadMoneyIn_(l)) toast("Commission is already received, so this lead stays in Confirmed."); } else $("lmStatus").value = "Demo Scheduled"; try { onLeadStatusChange(); } catch (e) {}
         var info = { parent: l.name || "", parentPh: cleanWaPhone(leadWaPhone_(l)) || ph, cls: [l.classExam, l.subjects].filter(Boolean).join(", "), area: l.area || "", addr: val("lmAddress"), tutor: (function () { var o = $("lmTutor").options[$("lmTutor").selectedIndex], t = o && (crmData.tutors || []).find(function (x) { return String(x.id) === String((o.dataset || {}).tid || ""); }); return (t && t.name) || val("lmTutor").replace(/\s*\(.*\)\s*$/, ""); })(), tutorPh: cleanWaPhone((($("lmTutor").options[$("lmTutor").selectedIndex] || {}).dataset || {}).phone || ""), d: d, t: nfTo12h(t) };
         closeSheet(); save().then(function () { setTimeout(function () { demoMsgs(info, l); }, 400); });
       };
@@ -12955,7 +13076,17 @@ function crmSrcReasonSheet_(from, to) {
     }
   };
   /* ready WhatsApp messages after a demo is fixed (sent from the coordinator's own WhatsApp — no Meta cost) */
-  function demoMsgs(i, l) {
+  function dmGet_() { try { return JSON.parse(sessionStorage.getItem("alennDemoMsg") || "null"); } catch (e) { return null; } }
+  function dmSet_(o) { try { o ? sessionStorage.setItem("alennDemoMsg", JSON.stringify(o)) : sessionStorage.removeItem("alennDemoMsg"); } catch (e) {} dmBar_(); }
+  function dmBar_() { // a small line until the parent's message is opened or closed with the cross
+    var o = dmGet_(), b = $("dmBar"), on = !!(o && !o.p && o.i && o.who === ((currentUser && currentUser.name) || "") && Date.now() - o.at < 6 * 3600000 && document.body.classList.contains("crm-open") && !$("dmSheet") && !$("nsBar") && !document.querySelector(".modal-bg.open"));
+    if (!on) { if (b) b.remove(); return; }
+    if (b) return;
+    b = document.createElement("div"); b.id = "dmBar"; b.innerHTML = '<div><b></b><small>Demo message not sent to the parent</small></div><button type="button" class="ns-y">Send</button><button type="button" class="ns-x" aria-label="Close">✕</button>'; b.querySelector("b").textContent = o.i.parent || "Parent"; document.body.appendChild(b);
+    b.querySelector(".ns-y").onclick = function () { var x = dmGet_(); b.remove(); if (x) demoMsgs(x.i, { assignedStaff: x.co }, x); }; b.querySelector(".ns-x").onclick = function () { dmSet_(null); };
+  }
+  setInterval(dmBar_, 1500);
+  function demoMsgs(i, l, had) {
     var coord = resolveStaffName((l && l.assignedStaff) || (currentUser && currentUser.name) || ""), cph = "";
     try { cph = cleanWaPhone(getStaffPhones()[coord] || ""); } catch (e) {}
     var dd = i.d.split("-").reverse().join("-");
@@ -12965,7 +13096,10 @@ function crmSrcReasonSheet_(from, to) {
     var link = function (ph, m) { return ph ? "https://wa.me/91" + ph + "?text=" + encodeURIComponent(m) : "https://wa.me/?text=" + encodeURIComponent(m); };
     crmSheet_("💬 Send demo messages", '<p style="font-size:12.5px;color:#64748b;margin:0 0 4px;">Demo saved. Tap to open WhatsApp with the message ready, then press Send.</p>' +
       '<a class="stp-wa" target="_blank" rel="noopener" href="' + link(i.tutorPh, tMsg) + '">💬 Message the tutor' + (i.tutor ? " (" + esc(i.tutor) + ")" : "") + "</a><div class=\"stp-pre\">" + esc(tMsg) + "</div>" +
-      '<a class="stp-wa" target="_blank" rel="noopener" href="' + link(i.parentPh, pMsg) + '">💬 Message the parent' + (i.parent ? " (" + esc(i.parent) + ")" : "") + "</a><div class=\"stp-pre\">" + esc(pMsg) + "</div>");
+      '<a class="stp-wa" target="_blank" rel="noopener" href="' + link(i.parentPh, pMsg) + '">💬 Message the parent' + (i.parent ? " (" + esc(i.parent) + ")" : "") + "</a><div class=\"stp-pre\">" + esc(pMsg) + "</div><span id=\"dmSheet\" hidden></span>");
+    dmSet_(had || { i: i, co: coord, who: (currentUser && currentUser.name) || "", at: Date.now(), t: 0, p: 0 });
+    var lk = $("crmPickSheet").querySelectorAll(".stp-wa"), mark = function () { var o = dmGet_() || {}; [o.t, o.p].forEach(function (v, n) { if (v && lk[n] && !lk[n].querySelector("em")) lk[n].insertAdjacentHTML("beforeend", "<em>✓ Opened</em>"); }); };
+    [].forEach.call(lk, function (a, n) { a.addEventListener("click", function () { var o = dmGet_(); if (o) { o[n ? "p" : "t"] = 1; dmSet_(o); } setTimeout(mark, 0); }); }); mark();
   }
   window.crmDemoMsgs_ = demoMsgs;
   /* ---------- How it works ---------- */
@@ -13032,8 +13166,8 @@ function crmSrcReasonSheet_(from, to) {
     var M = $(mid); if (!M) return;
     var mark = function (on) { var b = M.querySelector(".lmc-save, .tmc-save"); if (b) b.classList.toggle("dirty", !!on); };
     var ready = false;
-    M.addEventListener("input", function (e) { if (ready && e.isTrusted) mark(true); }, true);
-    M.addEventListener("change", function (e) { if (ready && e.isTrusted) mark(true); }, true);
+    M.addEventListener("input", function (e) { if (ready && e.isTrusted && e.target.id !== "lpQ") mark(true); }, true);
+    M.addEventListener("change", function (e) { if (ready && e.isTrusted && e.target.id !== "lpQ") mark(true); }, true);
     new MutationObserver(function () { if (M.classList.contains("open")) { ready = false; mark(false); setTimeout(function () { ready = true; }, 600); } else mark(false); }).observe(M, { attributes: true, attributeFilter: ["class"] });
   });
   window.crmMarkDirty_ = function () { var b = document.querySelector("#leadModal .lmc-save"); if (b) b.classList.add("dirty"); };
@@ -13499,12 +13633,15 @@ function crmSrcReasonSheet_(from, to) {
       paid: /^paid/i.test(String(t.payment || "").trim()), docs: /verified|received|submitted|complete/.test(d) && !/partial|pending|reject|missing/.test(d),
       flag: /^(payment due|unresponsive)$/i.test(String(t.flag || "").trim()) ? String(t.flag).trim() : "", consent: /^(yes|y|true|haan|haa|ha|हाँ|हां)(?![a-z])/i.test(c), stopped: /^(no|false|stop)/i.test(c), refused: Number(t.unconfirmedCount) || 0, running: Number(t.activeTuitionsCount) || 0 };
   }
+  function stale_(it) { return !!it.open && it.ageH > 168 && it.ageH < 9999 && /^sent/i.test(String(it.status || "")) && !/seen/i.test(it.status) && it.teachers.some(function (t) { return t.sentAt; }); } // sent more than 7 days ago, still no teacher
+  function stuck_(it) { return it.open && it.ageH > 168 && it.ageH < 9999 && it.status !== "New" && tab_(it) !== "old" ? it.ageH : 0; } // more than 7 days without a teacher: on top, oldest first
   // which tab a lead belongs to
   function tab_(it) {
     var s = String(it.status || "");
     // a teacher is waiting for a call, or tapped Interested in the last 7 days: stays under Sent until the lead gets a teacher
     if (it.open && it.status !== "Pending" && (it.callH || (!/waiting|failed|sending/i.test(s) && it.teachers.some(function (t) { return t.interested && Date.now() - when_(t.interested) < 604800000 && when_(t.interested) < 9e15; })))) return "sent";
-    if (!it.open || (it.ageH > 168 && it.status !== "New") || /seen|skipped|replaced/i.test(s)) return "old";
+    if (!it.open || /seen|skipped|replaced/i.test(s)) return "old"; // has a teacher, closed, or removed by hand
+    if (stale_(it)) return "sent"; // 28 Dec 2026: age alone never hides a lead that still needs a teacher
     if (it.status === "Pending" || s === "New" || it.noreply || /waiting|failed|sending/i.test(s)) return "todo";
     if (/no match/i.test(s)) return it.more.length ? "todo" : "none";
     return "sent";
@@ -13633,13 +13770,14 @@ function crmSrcReasonSheet_(from, to) {
     box.firstChild.onclick = function () { window.__slOpen[l.id] = shut; crmShortFold_(); };
   };
   function say_(it) { // one plain sentence: what is the position of this lead
-    var n = nums_(it), t = tab_(it), L = it.lead, r = function (c, i, x) { return '<div class="tm-say ' + c + '">' + ic_(i) + "<span>" + x + "</span></div>"; };
+    var n = nums_(it), t = tab_(it), L = it.lead, sk = stuck_(it) && !stale_(it) ? Math.floor(it.ageH / 24) + " days, still no teacher. " : "", r = function (c, i, x) { return '<div class="tm-say ' + (sk ? "r" : c) + '">' + ic_(i) + "<span>" + sk + x + "</span></div>"; };
     if (t === "old") {
       if (it.gone) return r("", "box", "This lead was deleted.");
       if (L.tutor) return r("g", "tick", "Tutor given: " + e_(String(L.tutor).split("(")[0].trim()));
       if (!it.open) return r("", "box", "Lead closed.");
-      return r("", "clock", n.s ? "Sent to " + pl_(n.s, "teacher") + (n.i ? ", " + n.i + " interested" : "") + ". Older than 7 days or removed from the list." : "Not sent. Older than 7 days or removed from the list.");
+      return r("", "clock", n.s ? "Sent to " + pl_(n.s, "teacher") + (n.i ? ", " + n.i + " interested" : "") + ". Removed from the list." : "Not sent. Removed from the list.");
     }
+    if (stale_(it)) { var g1 = ranked_(it).good[0]; return r("r", "clock", "Sent " + Math.floor(it.ageH / 24) + " days ago, still no teacher." + (g1 ? " " + e_(g1.name) + (n.i > 1 ? " and " + (n.i - 1) + " more" : "") + " tapped Interested." : " Nobody is interested yet.")); }
     if (it.callH) return r("r", "call", "A teacher tapped Interested " + (it.callH > 47 ? Math.floor(it.callH / 24) + " days" : pl_(it.callH, "hour")) + " ago. Nobody has called yet.");
     if (noCoord_(it) && t !== "sent") return r("a", "user", "Give this lead to a coordinator first, then send.");
     if (it.noreply) return r("r", "clock", "Sent to " + pl_(n.s, "teacher") + ". Nobody answered in " + (it.hours > 47 ? Math.floor(it.hours / 24) + " days" : it.hours + " hours") + "." + (it.more.length ? " Send to the next ones." : ""));
@@ -13693,6 +13831,10 @@ function crmSrcReasonSheet_(from, to) {
       '<div class="tm-mt">' + (L.parent ? "Parent <em>" + e_(L.parent) + "</em> · " : "") + "Coordinator <em>" + e_(L.coord || "Unassigned") + "</em></div>" + say_(it) +
       (n.s ? '<div class="tm-fn"><span><b>' + n.s + "</b>Sent</span><span><b>" + n.d + "</b>Delivered</span><span><b>" + n.r + '</b>Read</span><span class="i"><b>' + n.i + "</b>Interested</span></div>" : "") + "</button>";
     var la = it.open ? laLine_((crmData.leads || []).filter(function (x) { return String(x.id) === String(L.id); })[0], "laBoard_") : ""; if (la) h += '<div class="la-b">' + la + "</div>";
+    if (!open && stale_(it)) { // the two next steps, without opening the card
+      var s1 = ranked_(it).good[0], sp = s1 && last10_(s1.phone);
+      h += '<div class="tm-in tm-sg"><div class="tm-ac">' + (sp && sp.length === 10 ? '<a class="tm-b pri" data-tmcall="' + e_(s1.id) + '" data-tmcl="' + e_(L.id) + '" href="tel:' + sp + '">' + ic_("call") + "Call " + e_(String(s1.name).split(" ")[0]) + "</a>" : "") + '<button type="button" class="tm-b am" data-tmagain="' + e_(L.id) + '">' + ic_("send") + "Send again</button></div></div>";
+    }
     if (!open) return h + "</section>";
     var g = function (title, note, arr) { return arr.length ? '<div class="tm-g"><span>' + title + " (" + arr.length + ")</span>" + (note ? "<small>" + note + "</small>" : "") + "</div>" + arr.map(function (x) { return row_(it, x); }).join("") : ""; };
     var used = {}, take = function (arr, f) { return arr.filter(function (x) { if (used[x.id] || (f && !f(x))) return false; used[x.id] = 1; return true; }); };
@@ -13713,11 +13855,11 @@ function crmSrcReasonSheet_(from, to) {
       h += '<div class="tm-add"><div class="tm-g" style="margin-top:0;"><span>Add another teacher</span></div><input type="search" autocomplete="off" placeholder="Type a name or phone number" data-tms="' + e_(L.id) + '"><div class="tm-res" hidden></div></div>';
     }
     h += '<div class="tm-ft">' + (it.gone ? "" : '<button type="button" class="tm-b gh" data-tmlead="' + e_(L.id) + '">Open parent card</button>') +
-      (it.row && isDir_() && t !== "old" && (it.status === "Pending" || /^no match$/i.test(it.status) || it.noreply) ? '<button type="button" class="tm-b ln" data-tmrm="' + e_(L.id) + '">' + (it.status === "Pending" ? "Do not send" : "Remove from list") + "</button>" : "") + "</div>";
+      (it.row && isDir_() && t !== "old" && (it.status === "Pending" || /^no match$/i.test(it.status) || it.noreply || stale_(it)) ? '<button type="button" class="tm-b ln" data-tmrm="' + e_(L.id) + '">' + (it.status === "Pending" ? "Do not send" : "Remove from list") + "</button>" : "") + "</div>";
     return h + '<div class="tm-id">' + e_(L.id) + (it.sentAt && it.by ? " · sent by " + e_(it.by) + ", " + e_(shortT_(it.sentAt)) : "") + "</div></div></section>";
   }
   function find_(id) { return OB.items.filter(function (x) { return x.lead.id === id; })[0]; }
-  function count_() { var c = { todo: 0, sent: 0, none: 0, old: 0 }; OB.items.forEach(function (x) { c[tab_(x)]++; }); return c; }
+  function count_() { var c = { todo: 0, sent: 0, none: 0, old: 0 }; OB.items.forEach(function (x) { if (!x.gone) c[tab_(x)]++; }); return c; } // a deleted lead is not counted
   function bar_() {
     var b = document.getElementById("tmBar"), it = OB.open && find_(OB.open); if (!b) return;
     var p = it && it.open && document.querySelector('.tm-c[data-tml="' + (window.CSS && CSS.escape ? CSS.escape(it.lead.id) : it.lead.id) + '"]') ? picks_(it) : [];
@@ -13733,19 +13875,21 @@ function crmSrcReasonSheet_(from, to) {
     tabs.innerHTML = [["todo", "To send"], ["sent", "Sent"], ["none", "No teacher"], ["old", "Old"]].map(function (x) { return '<button type="button" role="tab" class="tm-tab' + (!one && !q && OB.tab === x[0] ? " on" : "") + '" aria-selected="' + (OB.tab === x[0]) + '" data-tmt="' + x[0] + '"><b>' + (one ? "·" : c[x[0]]) + "</b>" + x[1] + (x[0] === "sent" && wn && !one ? '<i class="tm-dot">' + wn + " to call</i>" : "") + "</button>"; }).join("");
     var list = OB.items.filter(function (it) {
       if (one) return true;
-      if (!q) return tab_(it) === OB.tab;
+      if (!q) return tab_(it) === OB.tab && (!it.gone || OB.gone);
       var L = it.lead; return [L.id, L.parent, L.area, L.subjects, L.cls, L.coord].concat(it.teachers.map(function (t) { return t.name; })).join(" ").toLowerCase().indexOf(q) !== -1;
     });
-    if (!q && OB.tab === "sent" && !one) list = list.slice().sort(function (a, b) { return (b.sortH || 0) - (a.sortH || 0) || (nums_(b).i ? 1 : 0) - (nums_(a).i ? 1 : 0); });
+    if (!q && OB.tab !== "sent" && OB.tab !== "old" && !one) list = list.slice().sort(function (a, b) { return stuck_(b) - stuck_(a); });
+    if (!q && OB.tab === "sent" && !one) list = list.slice().sort(function (a, b) { return (b.sortH === 1e6) - (a.sortH === 1e6) || stuck_(b) - stuck_(a) || (b.sortH || 0) - (a.sortH || 0) || (nums_(b).i ? 1 : 0) - (nums_(a).i ? 1 : 0); });
     var h = "";
     if (OB.help) h += '<div class="tm-help"><b>How it works</b><ol><li>Tap a lead. Matching teachers are ticked for you.</li><li>Tick or untick, or add another teacher.</li><li>Tap <b>Send</b>. The answers show on the same card.</li><li>Many interested? The best match is on top: same area, right subject and class, ₹400 paid, documents OK. You decide: tap <b>First choice</b> or <b>Not suitable</b>, then <b>Fix demo</b>.</li><li>If nobody calls an interested teacher in 2 hours, the lead turns red and shows "to call".</li></ol>The teacher sees only class, subjects, area and fee, never the parent\'s name, phone or address. A teacher who taps Interested gets the coordinator\'s number.<br><br>' +
       (OB.coordView ? "You see only the leads given to you." : "Sending: <b>" + (OB.mode === "auto" ? "automatic" : OB.mode === "approve" ? "you approve each lead first" : "only when you press Send") + "</b>.") + "</div>";
     if (OB.noConsent && isDir_() && !q && (one || OB.tab === "todo" || OB.tab === "none")) h += '<div class="tm-cons"><b>' + pl_(OB.noConsent, "teacher") + " not allowed yet</b>" + (function () { var n = (crmData.tutors || []).filter(function (t) { return !isHiddenRecord(t) && !String(t.waConsent || "").trim() && !/terminat|block|reject|suspend|banned/i.test(String(t.status || "")) && getNormalizedFlag(t) === "None"; }).map(function (t) { return t.name || "Teacher"; }); return n.length ? e_(n.slice(0, 4).join(", ")) + (n.length > 4 ? " and " + (n.length - 4) + " more" : "") + ". " : ""; })() + 'Their WhatsApp permission is not saved yet. Everybody you allowed before stays allowed. If these have said yes to you, allow them once.<button type="button" class="tm-b am" id="tmAll">' + ic_("tick") + "Allow WhatsApp for all " + OB.noConsent + "</button></div>";
     if (!list.length) {
-      var em = q ? ["Nothing found", "Check the spelling, or search the full Lead ID."] : { todo: ["All done", "No lead is waiting to be sent."], sent: ["Nothing sent in the last 7 days", "Leads you send appear here with the answers."], none: ["Every lead has a matching teacher", ""], old: ["Nothing here", "Closed leads and leads older than 7 days come here."] }[OB.tab];
+      var em = q ? ["Nothing found", "Check the spelling, or search the full Lead ID."] : { todo: ["All done", "No lead is waiting to be sent."], sent: ["Nothing sent in the last 7 days", "Leads you send appear here with the answers."], none: ["Every lead has a matching teacher", ""], old: ["Nothing here", "Leads that got a teacher and closed leads come here."] }[OB.tab];
       h += '<div class="tm-e">' + ic_(q ? "srch" : OB.tab === "todo" ? "tick" : "box") + "<b>" + em[0] + "</b>" + em[1] + (q ? '<br><button type="button" class="tm-b gh" id="tmFind" style="margin-top:14px;">Find lead ' + e_(OB.q.trim()) + "</button>" : "") + "</div>";
     }
-    bd.innerHTML = h + list.map(card_).join("") + (one ? '<button type="button" class="tm-b ln" id="tmShowAll" style="width:100%;">Show all leads</button>' : "");
+    var gn = !q && !one && OB.tab === "old" ? OB.items.filter(function (x) { return x.gone; }).length : 0;
+    bd.innerHTML = h + list.map(card_).join("") + (gn ? '<button type="button" class="tm-gone" id="tmGone">' + (OB.gone ? "Hide deleted" : "Show deleted (" + gn + ")") + "</button>" : "") + (one ? '<button type="button" class="tm-b ln" id="tmShowAll" style="width:100%;">Show all leads</button>' : "");
     scr.scrollTop = top; bar_();
   }
   function take_(r, fresh) {
@@ -13781,6 +13925,14 @@ function crmSrcReasonSheet_(from, to) {
     if (OB.leadId && OB.items[0]) OB.open = OB.items[0].lead.id;
     var a = document.activeElement; if (a && a.getAttribute && a.getAttribute("data-tms") && a.value) return; // typing a teacher's name: do not redraw under the finger
     draw_();
+  }
+  // "Send again": the next matching teachers are ticked; those who already got this lead do not get it twice
+  async function againId_(id) {
+    var it = find_(id); if (!it) return; OB.open = id;
+    if (!it.more.filter(canPick_).length && !OB.leadId) { OB.leadId = id; await load_(); it = find_(id); if (!it) return; } // older leads: fetch the matching teachers of this one
+    var a = it.more.filter(canPick_).slice(0, 5); a.forEach(function (t) { OB.picked[id + "|" + t.id] = true; }); draw_();
+    var c = document.querySelector(".tm-c.open"); if (c) c.scrollIntoView({ block: "start" });
+    toast(a.length ? pl_(a.length, "new teacher") + " ticked. Check and tap Send." : "⚠ No new matching teacher. Add one by name, or call the interested one.");
   }
   async function send_() {
     var it = find_(OB.open); if (!it || OB.busy) return;
@@ -13896,7 +14048,9 @@ function crmSrcReasonSheet_(from, to) {
         OB.picked[it.lead.id + "|" + tid] = true; draw_();
         toast(known.consent === false ? "⚠ " + (t.name || "Teacher") + " added. Allow WhatsApp first." : "✅ " + (t.name || "Teacher") + " added and ticked"); return;
       }
-      if ((b = g("[data-tmcall]"))) { touch_(OB.open, b.getAttribute("data-tmcall")); return; } // the link itself still opens
+      if ((b = g("[data-tmagain]"))) { againId_(b.getAttribute("data-tmagain")); return; }
+      if (g("#tmGone")) { OB.gone = !OB.gone; draw_(); return; }
+      if ((b = g("[data-tmcall]"))) { touch_(b.getAttribute("data-tmcl") || OB.open, b.getAttribute("data-tmcall")); return; } // the link itself still opens
       if ((b = g("[data-tmpick]"))) { setPick_(b.getAttribute("data-tid"), b.getAttribute("data-tmpick")); return; }
       if ((b = g("[data-tmdemo]"))) { demo_(b.getAttribute("data-tmdemo")); return; }
       if ((b = g("[data-tmlead]"))) { var lid = b.getAttribute("data-tmlead"); window.__obFromNeeds = false; shClose_(); setTimeout(function () { openLeadModal(lid); }, 250); return; }
@@ -14914,7 +15068,7 @@ function appInstall_() {
   var ov = document.createElement("div"); ov.id = "appHowOv";
   ov.style.cssText = "position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:100001;display:flex;align-items:center;justify-content:center;padding:16px;";
   ov.innerHTML = '<div style="background:#fff;color:#0f172a;border-radius:16px;max-width:360px;width:100%;padding:20px;font-size:14.5px;line-height:1.7;"><b style="font-size:17px;">📲 Install App</b><br>' +
-    (ios ? 'iPhone पर Safari में:<br>1. नीचे <b>Share</b> (⬆️) दबाइए<br>2. <b>Add to Home Screen</b> चुनिए' : 'Chrome में:<br>1. ऊपर <b>⋮</b> (तीन बिंदु) दबाइए<br>2. <b>Install app</b> या <b>Add to Home screen</b> चुनिए<br>3. <b>Install</b> दबाइए') +
+    (ios ? 'On iPhone, in Safari:<br>1. Tap <b>Share</b> (⬆️) at the bottom<br>2. Choose <b>Add to Home Screen</b>' : 'In Chrome:<br>1. Tap <b>⋮</b> (three dots) at the top<br>2. Choose <b>Install app</b> or <b>Add to Home screen</b><br>3. Tap <b>Install</b>') +
     '<button type="button" style="display:block;width:100%;margin-top:12px;padding:11px;border:0;border-radius:10px;background:#14296b;color:#fff;font-weight:800;">OK</button></div>';
   ov.querySelector("button").onclick = function () { ov.remove(); };
   document.body.appendChild(ov);
@@ -14942,11 +15096,11 @@ function appInstall_() {
     var cs = normalizeCommStatus(l.commissionStatus), c5 = Math.round(commOf_(fee, 0.5, id)), c3 = Math.round(commOf_(fee, 0.3, id)), back = c5 - c3;
     var st = "border:1.5px solid #fdba74;background:#fff7ed;border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:13px;line-height:1.55;";
     var btn = function (i, t) { return '<button type="button" id="' + i + '" class="btn btn-sm" style="width:100%;margin-top:8px;">' + t + "</button>"; };
-    if (!m) { box.innerHTML = '<details class="lmc-dr" id="omFold"><summary>⏹ Tuition stopped early?</summary><div class="lmc-in"><p class="om-q">पहले 30 दिन के अंदर ट्यूशन किसने बंद की?</p><button type="button" class="om-c" id="omMark"><b>Parent stopped it: 1 month only (30%)</b><small>कमीशन ' + rs(c5) + " की जगह " + rs(c3) + '</small></button><button type="button" class="om-c" id="omTeacher"><b>Teacher left, or it was because of the teacher (50%)</b><small>कमीशन ' + rs(c5) + " ही रहेगा</small></button></div></details>"; }
+    if (!m) { box.innerHTML = '<details class="lmc-dr" id="omFold"><summary>⏹ Tuition stopped early?</summary><div class="lmc-in"><p class="om-q">Who stopped the tuition within the first 30 days?</p><button type="button" class="om-c" id="omMark"><b>Parent stopped it: 1 month only (30%)</b><small>Commission ' + rs(c3) + " in place of " + rs(c5) + '</small></button><button type="button" class="om-c" id="omTeacher"><b>Teacher left, or it was because of the teacher (50%)</b><small>Commission stays ' + rs(c5) + "</small></button></div></details>"; }
     else {
-      var due = m.returnedAt ? "✅ " + rs(back) + " टीचर को लौटा दिया (" + policyDmy_(String(m.returnedAt).slice(0, 10)) + ")"
-        : cs === "Collected" ? !back ? "टीचर को कुछ लौटाना नहीं है" : "टीचर को <b>" + rs(back) + "</b> लौटाना है" : cs === "Partially Collected" ? "जो पैसा मिला है, उसमें से " + rs(c3) + " रखकर बाकी लौटाएँ" : "टीचर से सिर्फ़ " + rs(c3) + " लेना है";
-      box.innerHTML = '<div style="' + st + '"><b>1 month only: कमीशन 30% (' + rs(c3) + ")</b><br>" + (dir ? due : "पेरेंट ने पहले महीने में ट्यूशन बंद की।")
+      var due = m.returnedAt ? "✅ " + rs(back) + " returned to the teacher (" + policyDmy_(String(m.returnedAt).slice(0, 10)) + ")"
+        : cs === "Collected" ? !back ? "Nothing to return to the teacher" : "Return <b>" + rs(back) + "</b> to the teacher" : cs === "Partially Collected" ? "Keep " + rs(c3) + " from the money received and return the rest" : "Take only " + rs(c3) + " from the teacher";
+      box.innerHTML = '<div style="' + st + '"><b>1 month only: commission 30% (' + rs(c3) + ")</b><br>" + (dir ? due : "The parent stopped the tuition in the first month.")
         + (dir && !m.returnedAt && cs === "Collected" && back ? btn("omBack", "Returned to teacher") : "") + (dir && !m.returnedAt ? btn("omUndo", "Undo (50%)") : "") + "</div>";
     }
     var act = function (op, on, ask, msg) { return async function () {
@@ -14958,10 +15112,10 @@ function appInstall_() {
       saveLocalCrm(); draw(); try { renderLeads(); } catch (e) {}
     }; };
     var q = function (i) { return box.querySelector("#" + i); };
-    if (q("omMark")) q("omMark").onclick = act("oneMonth", true, "Parent stopped within 30 days?\n\nकमीशन 50% (" + rs(c5) + ") से 30% (" + rs(c3) + ") हो जाएगा।" + (cs === "Collected" && back ? "\nटीचर को " + rs(back) + " लौटाना होगा।" : "") + "\nग़लती हो जाए तो Undo (50%) दबा सकते हैं।", "1 month only: 30%");
-    if (q("omTeacher")) q("omTeacher").onclick = function () { q("omFold").open = false; toast("कमीशन 50% ही रहेगा, कुछ बदलना नहीं है।"); };
-    if (q("omBack")) q("omBack").onclick = act("oneMonthReturned", true, rs(back) + " टीचर को लौटा दिया?", "Saved");
-    if (q("omUndo")) q("omUndo").onclick = act("oneMonth", false, "वापस 50% कर दें?", "Back to 50%");
+    if (q("omMark")) q("omMark").onclick = act("oneMonth", true, "Parent stopped within 30 days?\n\nThe commission changes from 50% (" + rs(c5) + ") to 30% (" + rs(c3) + ")." + (cs === "Collected" && back ? "\nReturn " + rs(back) + " to the teacher." : "") + "\nA mistake can be put right with Undo (50%).", "1 month only: 30%");
+    if (q("omTeacher")) q("omTeacher").onclick = function () { q("omFold").open = false; toast("Commission stays 50%. Nothing to change."); };
+    if (q("omBack")) q("omBack").onclick = act("oneMonthReturned", true, rs(back) + " returned to the teacher?", "Saved");
+    if (q("omUndo")) q("omUndo").onclick = act("oneMonth", false, "Change back to 50%?", "Back to 50%");
   }
   var open = window.openLeadModal;
   if (typeof open === "function") { window.openLeadModal = function () { var r = open.apply(this, arguments); try { draw(); } catch (e) {} return r; }; try { openLeadModal = window.openLeadModal; } catch (e) {} }
@@ -14969,7 +15123,7 @@ function appInstall_() {
   if (typeof add === "function") { window.feeLinkAdd_ = function (sh, code, me) {
     var r = add.apply(this, arguments), host = sh.querySelector(".fee-box"); if (!host) return r;
     var d = document.createElement("div"); d.className = "fee-box terms-box";
-    d.innerHTML = '<h4>📄 Agreed terms</h4><p>टीचर बहस करे, तो उसका टिक किया हुआ नियम उसे भेजें।</p><input class="input" id="termsQ" placeholder="टीचर का नाम या फ़ोन लिखें" aria-label="Teacher name or phone"><div id="termsList"></div>';
+    d.innerHTML = '<h4>📄 Agreed terms</h4><p>If a teacher argues, send the rule that he ticked.</p><input class="input" id="termsQ" placeholder="Teacher name or phone" aria-label="Teacher name or phone"><div id="termsList"></div>';
     host.parentElement.appendChild(d);
     var q = d.querySelector("#termsQ"), list = d.querySelector("#termsList");
     q.oninput = function () {
@@ -15047,7 +15201,7 @@ function appInstall_() {
       var M = document.querySelector("#tutorModal .modal"), b = document.getElementById("tmAppOut"), h = document.getElementById("tmcDr_hist"); if (!M) return;
       if (!currentUser || currentUser.role !== "director") { if (b) b.remove(); return; }
       if (!b) { b = document.createElement("button"); b.type = "button"; b.id = "tmAppOut"; if (h) h.after(b); else M.appendChild(b); }
-      b.disabled = false; b.innerHTML = "📵 Log out from all phones<small>फ़ोन खो गया हो तो। अगली बार उसे code से login करना होगा।</small>";
+      b.disabled = false; b.innerHTML = "📵 Log out from all phones<small>For a lost phone. Next time the teacher logs in with the email code.</small>";
       b.onclick = async function () {
         if (!(await uiConfirm_("Log this teacher out of the Tutor app on every phone?\n\nThe teacher can log in again with the email code."))) return;
         b.disabled = true; var r = await postToBackend({ action: "staffPolicyAdmin", data: { op: "tutorLogoutAll", id: String(document.getElementById("tmId").value || id) } }); b.disabled = false;
@@ -15185,7 +15339,7 @@ body:has(#view-crm.active>#crmLoginBox:not([style*="display: none"])) #view-crm>
     Promise.resolve(postToBackend({ action: "staffPolicyAdmin", data: { op: "leadMilestone", leadId: String(id), step: step } })).then(function (r) { if (!r || (r.status !== "ok" && r.status !== "offline_queued" && !/already marked|time tracking/.test(r.message || ""))) throw 0; }).catch(function () { x.canAccept = was[0]; x.canCall = was[1]; toast("⚠ Call time not saved. Check the internet and tap Called again."); try { crmTodayRender_(); } catch (e) {} });
   };
   window.crmCalled_ = async function (id) {
-    var l = live(id); if (!l || !await uiConfirm_("Did you call " + (l.name || "this parent") + "?\n\nपेरेंट को कॉल कर लिया? समय अभी सेव हो जाएगा।")) return;
+    var l = live(id); if (!l || !await uiConfirm_("Did you call " + (l.name || "this parent") + "?\n\nThe time is saved now.")) return;
     crmCallMark_(id); if (fresh(l)) crmTodayDone_(id, "fresh"); crmTodayRender_();
   };
   function age(box) { // new leads: how old, not the date; red after 24 hours
@@ -15311,15 +15465,15 @@ body:has(#view-crm.active>#crmLoginBox:not([style*="display: none"])) #view-crm>
 /* 27 Dec 2026: "?" = what this page is for, in two or three lines. Closed until tapped. */
 (function () {
   var T = {
-    today: ["Today: आज के काम", "सबसे ऊपर वाले काम से शुरू करें। किसी डिब्बे को दबाएँ, नाम वहीं खुल जाएँगे।", "हर लीड एक ही जगह दिखेगी। नाम के आगे से सीधे Call या WhatsApp करें।", "नई लीड में कॉल के बाद Called दबाएँ, बाकी काम में Done।"],
-    leads: ["Parents: आपकी सारी लीड", "Active में वे लीड हैं जिन पर काम बाकी है।", "लीड खोलने के लिए Assign / Update दबाएँ। वहीं teacher चुनें, डेमो की तारीख़ और फ़ीस लिखें।", "पुरानी लीड ढूँढनी हो, तो ऊपर खोज में नाम या फ़ोन लिखें।"],
-    tutors: ["Tutors: सारे teacher", "Fully ready वाले teacher को तुरंत लीड दी जा सकती है।", "Payment due या Docs due हो, तो पहले उसे पूरा करवाएँ।", "नए teacher को फ़ॉर्म या ऐप भेजने के लिए Link दबाएँ।"],
-    money: ["Money: आपका पैसा", "ऊपर आपकी कमाई और बाकी रकम दिखती है।", "किसी parent या teacher ने सीधे पैसे दिए हों, तो Add entry से लिखें।", "हर रुपये का हिसाब My ledger में है।"]
+    today: [["Today: the work of the day", "Start with the first job. Tap a box: the names open right there.", "Each lead shows in one place only. Call or WhatsApp straight from the name.", "New lead: press Called after the call. Other jobs: press Done."], ["आज के काम", "सबसे ऊपर वाले काम से शुरू करें। किसी डिब्बे को दबाएँ, नाम वहीं खुल जाएँगे।", "हर लीड एक ही जगह दिखेगी। नाम के आगे से सीधे Call या WhatsApp करें।", "नई लीड में कॉल के बाद Called दबाएँ, बाकी काम में Done।"]],
+    leads: [["Parents: all your leads", "Active has the leads that still need work.", "Tap Assign / Update to open a lead. Choose the teacher, then set the demo date and the fee.", "To find an old lead, type the name or phone in the search on top."], ["आपकी सारी लीड", "Active में वे लीड हैं जिन पर काम बाकी है।", "लीड खोलने के लिए Assign / Update दबाएँ। वहीं teacher चुनें, डेमो की तारीख़ और फ़ीस लिखें।", "पुरानी लीड ढूँढनी हो, तो ऊपर खोज में नाम या फ़ोन लिखें।"]],
+    tutors: [["Tutors: all teachers", "A teacher in Fully ready can be given a lead at once.", "Payment due or Docs due: get that done first.", "To send the form or the app to a new teacher, tap Link."], ["सारे teacher", "Fully ready वाले teacher को तुरंत लीड दी जा सकती है।", "Payment due या Docs due हो, तो पहले उसे पूरा करवाएँ।", "नए teacher को फ़ॉर्म या ऐप भेजने के लिए Link दबाएँ।"]],
+    money: [["Money: your money", "Your earning and what is still to come are on top.", "If a parent or teacher paid you directly, write it in Add entry.", "Every rupee is in My ledger."], ["आपका पैसा", "ऊपर आपकी कमाई और बाकी रकम दिखती है।", "किसी parent या teacher ने सीधे पैसे दिए हों, तो Add entry से लिखें।", "हर रुपये का हिसाब My ledger में है।"]]
   };
   var $ = function (i) { return document.getElementById(i); }, key = function () { var d = $("crmDashboard"), t = d && d.dataset.tab; return t === "policies" ? (d.dataset.ptab === "money" ? "money" : "") : t; };
   function shut() { var h = $("coHelp"), b = $("coHelpB"); if (h) h.hidden = true; if (b) b.setAttribute("aria-expanded", "false"); }
   function see() { var b = $("coHelpB"); if (b) b.style.visibility = T[key()] ? "" : "hidden"; }
-  window.coHelp_ = function () { var h = $("coHelp"), x = T[key()]; if (!h.hidden || !x) { shut(); return; } h.innerHTML = "<b>" + x[0] + "</b><ol>" + x.slice(1).map(function (l) { return "<li>" + l + "</li>"; }).join("") + "</ol>"; h.hidden = false; $("coHelpB").setAttribute("aria-expanded", "true"); };
+  window.coHelp_ = function () { var h = $("coHelp"), x = T[key()]; if (!h.hidden || !x) { shut(); return; } h.innerHTML = x.map(function (y, n) { return "<div" + (n ? ' lang="hi" class="hi"' : "") + "><b>" + y[0] + "</b><ol>" + y.slice(1).map(function (l) { return "<li>" + l + "</li>"; }).join("") + "</ol></div>"; }).join(""); h.hidden = false; $("coHelpB").setAttribute("aria-expanded", "true"); };
   var d = $("crmDashboard"); if (d) new MutationObserver(function () { shut(); see(); }).observe(d, { attributes: true, attributeFilter: ["data-tab", "data-ptab"] });
 })();
 </script>
@@ -15343,6 +15497,140 @@ body:has(#view-crm.active>#crmLoginBox:not([style*="display: none"])) #view-crm>
 <style id="r79">.lcx-m{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:7px;font-size:13.5px;font-weight:600;line-height:1.45;color:#334155}.lcx-m .ok{color:#166534}.lcx-m .due{color:#92400e}.lcx-m .late{color:#b91c1c}.lcx-go.vw{flex:0 0 auto!important;width:auto;min-width:86px;margin-right:auto;border-color:#cbd5e1!important;background:#fff!important;text-align:center}.lcx-go.vw b{color:#334155}.co-ui #crmTodayBox .fe{margin:8px 0 0;box-shadow:none;border:1px solid #e2e8f0}</style>
 <style id="r81">.co-ui .dir-f{display:none!important}</style>
 <style id="r85">.dc-r{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 9px;padding:12px 14px;border:1px solid #dbe3ef;border-radius:14px;background:#fff;text-align:left;font-family:inherit;cursor:pointer}.dc-r span{flex:1;min-width:0}.dc-r b{display:block;font-size:15.5px;color:#0f172a}.dc-r small{display:block;margin-top:2px;font-size:13px;color:#475569}.dc-r i{font-style:normal;font-weight:700;font-size:14px;color:#1d4ed8;white-space:nowrap}</style>
-<script>window.__crmWhole = 1; window.__crmVer = "5b196ff3da0f";</script>
+<style id="r88">.tm-sg{padding-top:12px!important}.tm-sg .tm-ac{margin-top:0}.tm-gone{display:block;margin:6px auto 14px;min-height:44px;padding:0 14px;border:0;background:none;color:#475569;font-family:inherit;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}</style>
+<style id="r95">.gv-r{display:flex;flex-direction:column;gap:10px;margin:0 0 10px;padding:13px 14px;border:1px solid #dbe3ef;border-radius:14px;background:#fff}.gv-r b{display:block;font-size:15.5px;color:#0f172a}.gv-r small{display:block;margin-top:2px;font-size:13px;color:#475569}.gv-b{display:flex;align-items:center;gap:14px}.gv-a{background:#15803d!important;color:#fff!important;border:0!important;min-height:44px;padding:10px 16px!important;border-radius:11px!important;font-weight:700!important}.gv-c{width:100%;margin-top:8px}.gv-n,.gv-u{border:0;background:none;color:#1d4ed8;font-family:inherit;font-weight:600;font-size:14px;min-height:44px;padding:6px 4px;cursor:pointer}.gv-n{color:#64748b}.gv-ok{font-weight:700;color:#15803d;font-size:15px}.gv-r button:disabled{opacity:.55}@media(min-width:760px){.gv-r{flex-direction:row;align-items:center;justify-content:space-between}}</style>
+<style id="r96">.sl-in{display:inline-block;margin:4px 0 0 6px;padding:3px 9px;border-radius:999px;background:#fef3c7;color:#92400e;font-size:12.5px;font-weight:700;white-space:nowrap}.stp-wa em{font-style:normal;margin-left:8px;font-size:12.5px;opacity:.95}#dmBar{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:9000;max-width:520px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:11px 10px 11px 16px;border-radius:16px;background:#0f2a5f;color:#fff;box-shadow:0 10px 30px rgba(15,23,42,.35)}#dmBar div{flex:1;min-width:0}#dmBar b{display:block;font-size:15px;overflow-wrap:anywhere}#dmBar small{display:block;font-size:13px;opacity:.92}#dmBar button{min-height:44px;border:0;border-radius:12px;font-weight:800;font-size:14.5px;cursor:pointer}#dmBar .ns-y{padding:0 18px;background:#16803c;color:#fff}#dmBar .ns-x{min-width:44px;background:transparent;color:#fff}</style>
+<style id="r99">#leadsQuickChips>.lk-ln{margin-top:10px}.rp-b{display:block;width:100%;min-height:46px;margin:12px 0 0;border:1.5px solid #15803d;border-radius:12px;background:#fff;color:#166534;font-weight:800;font-size:14.5px;line-height:1.3;font-family:inherit;cursor:pointer}.lk-ln{display:flex;align-items:center;gap:10px;width:100%;max-width:640px;min-height:46px;margin:0 0 10px;padding:6px 14px;border:1px solid #dbe3ef;border-radius:14px;background:#fff;color:#14296b;font-weight:700;font-size:14.5px;line-height:1.3;font-family:inherit;text-align:left;cursor:pointer}.lk-ln span{flex:1;min-width:0}.lk-ln b{font-size:16px}.lk-ln i{font-style:normal;color:#64748b;font-size:18px}.lk-ln em{font-style:normal;padding:3px 9px;border-radius:999px;background:#dc2626;color:#fff;font-size:12.5px;font-weight:800;white-space:nowrap}#panel-tutors>#lkTut{order:1!important}.gs-q :is(.lk-ln,#lkTut){display:none!important}.lk-t{display:block;width:100%;margin:0 0 9px;padding:12px 14px;border:1px solid #dbe3ef;border-radius:14px;background:#fff;text-align:left;font-family:inherit;cursor:pointer}.lk-t b{display:block;font-size:15.5px;color:#0f172a}.lk-t small{display:block;margin-top:2px;font-size:13px;line-height:1.45;color:#475569}.lk-t span{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.lk-t i{font-style:normal;padding:3px 9px;border-radius:999px;background:#fef3c7;color:#92400e;font-size:12.5px;font-weight:700}.lk-t i.g{background:#dcfce7;color:#166534}.lk-ln:focus-visible,.lk-t:focus-visible,.rp-b:focus-visible{outline:3px solid #93c5fd;outline-offset:1px}</style>
+<style id="r100">
+#tutorModal,#leadModal{align-items:stretch;padding:0;background:#eef2f9}
+#tutorModal>.modal,#leadModal>.modal{width:100%!important;max-width:760px!important;height:100vh;height:100dvh;max-height:none!important;margin:0 auto!important;padding:0 16px!important;border-radius:0!important;background:#eef2f9;box-shadow:none}
+.pgh{position:sticky;top:0;z-index:7;display:flex;align-items:center;gap:12px;margin:0 -16px 12px;padding:10px 16px;border-bottom:1px solid #dbe3ef;background:#eef2f9}.pgh h3{margin:0!important;font-size:18px;line-height:1.25;color:#0f172a;overflow-wrap:anywhere}.pgh>div,.pgh>h3{flex:1;min-width:0}.pgh .btn-menu{display:none}.pgh .pg-b{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:0 14px 0 10px;border:1px solid #cbd5e1;border-radius:13px;background:#fff;color:#14296b;font-weight:800;font-size:15px;line-height:1;font-family:inherit;cursor:pointer}
+#tutorModal>.modal,#leadModal>.modal{overflow-x:hidden}#dpDate{margin-top:12px}#tutorModal .lmc-bar,#leadModal .lmc-bar{margin:12px -16px 0!important;padding:10px 16px calc(10px + env(safe-area-inset-bottom))!important;grid-auto-columns:74px!important}
+#tutorModal .lmc-bar .tmc-save,#leadModal .lmc-bar .lmc-save{background:#14296b!important;color:#fff!important;box-shadow:none!important}#tutorModal .lmc-bar .dirty,#leadModal .lmc-bar .dirty{background:#b45309!important}
+#tutorModal .lmc-bar a.lmc-call,#leadModal .lmc-bar a.lmc-call{background:#1d4ed8!important;color:#fff!important}#tutorModal .lmc-bar a.lmc-wa,#leadModal .lmc-bar a.lmc-wa{background:#15803d!important;color:#fff!important}#tutorModal .lmc-bar a small,#leadModal .lmc-bar a small{color:#fff!important;font-size:12px!important}
+.pgx .lmc-hd,.pgx #tmQuick,.pgx #tmVerifyBox,.pgx .pg-off{display:none!important}
+.pgx details.lmc-dr{margin:0 0 10px!important;border:1px solid #d5deec!important;border-radius:15px!important;background:#fff!important;box-shadow:none!important}.pgx details.lmc-dr>summary{min-height:56px;color:#14296b!important;font-size:15.5px!important}.pgx details.lmc-dr .lmc-sum{color:#475569!important;font-size:13px!important}.pgx details.lmc-dr>summary:active{background:#eef4ff}.pgx details.lmc-dr.lmc-need{border-color:#f59e0b!important}
+.pgx details.pg-more{background:#e5ebf5!important}.pgx details.pg-more>.lmc-in{padding-top:8px!important}.pgx details.pg-dir{border-color:#fecaca!important}.pgx details.pg-dir>summary{color:#991b1b!important}.pgx .pg-dir :is(.director-danger-box,.taught-box){margin:0 0 10px!important}
+#lmcDr_wa{border:0!important;background:#15803d!important}#lmcDr_wa>summary,#lmcDr_wa>summary::after,#lmcDr_wa .lmc-sum{color:#fff!important}#lmcDr_wa>.lmc-in{margin:0 2px 2px;padding:12px!important;border-radius:0 0 13px 13px;background:#fff}#leadModal details#lmcDr_wa>summary:active{background:#166534}
+/* tutor page */
+#tmTeach .te-s{display:block;font-size:15px;color:#0f172a}#tmTeach u{color:#1d4ed8;font-weight:700;text-decoration:none}#tmTeach i{font-style:normal;font-weight:800}.te-f summary{list-style:none;cursor:pointer}.te-f summary::-webkit-details-marker{display:none}.te-f[open] u{display:none}.te-f div{margin-top:6px;font-size:13.5px;line-height:1.5;color:#475569}
+#tmTags{display:flex;flex-wrap:nowrap;gap:6px;margin:0 0 12px;overflow-x:auto;scrollbar-width:none}#tmTags::-webkit-scrollbar{display:none}#tmTags span{flex:none;padding:6px 11px;border-radius:999px;background:#e2e8f0;color:#334155;font-size:13px;font-weight:800;white-space:nowrap}#tmTags .g{background:#dcfce7;color:#166534}#tmTags .y{background:#fef3c7;color:#92400e}#tmTags .r{background:#fee2e2;color:#991b1b}
+.dp-h{margin:4px 0 8px;font-size:14px;font-weight:800;color:#14296b}.dp-h+*{margin-top:0}.dp-p{margin-top:16px!important;padding-top:14px;border-top:1px solid #e2e8f0}.dp-b{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;margin:10px 0 0;padding:8px 12px;border:0;border-radius:13px;background:#15803d;color:#fff;font-weight:800;font-size:15.5px;line-height:1.25;font-family:inherit;cursor:pointer}.dp-b.am{background:#b45309}.dp-b.ol{border:1.5px solid #15803d;background:#fff;color:#166534}.dp-l{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;border:0;background:none;color:#1d4ed8;font-weight:700;font-size:14px;line-height:1.2;font-family:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.dp-ok{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 0;padding:9px 13px;border-radius:13px;background:#dcfce7;color:#14532d;font-size:15px;font-weight:800;line-height:1.35}.dp-ok.y{background:#fef3c7;color:#713f12}.dp-ok small{display:block;font-size:13px;font-weight:600}
+#tutorModal .dp-show .tq-hide{display:block!important}.dp-hand{margin-top:10px;border-top:1px solid #e2e8f0}.dp-hand>summary{min-height:44px;display:flex;align-items:center;color:#475569;font-size:13.5px;font-weight:700;cursor:pointer}#tmcDr_docs .doc-check-item{min-height:46px;font-size:14px}#tmcDr_docs .doc-check-item input{flex:none;width:20px;height:20px;accent-color:#15803d}#lmStep .st-tip button{flex:none;white-space:nowrap}#lmTutorSum .ts-n{display:block;font-size:17px;color:#0f172a}#lmTutorSum .ts-s{display:block;margin:1px 0 6px;font-size:13.5px;line-height:1.45;color:#475569}#tmcDr_docs #tmDocInfo{margin:0 0 10px!important}
+/* lead page: one tutor part */
+#lpTut{margin:0 0 12px;padding:14px;border:1.5px solid #bfdbfe;border-radius:18px;background:#fff}#lpTut>h4{margin:0 0 8px;font-size:16.5px;color:#14296b}#lpTut .lm-pick{margin:0!important;padding:0!important;border:0!important;background:none!important}#lpQ{min-height:48px;margin:0 0 10px;font-size:16px!important}#lpRes .sl-best{display:block;margin:0 0 8px;padding:11px 12px;border:1px solid #bfdbfe;border-radius:13px;background:#f8fbff}#lpRes .sl-best b{display:block;font-size:16px;color:#0f172a}#lpRes .sl-best small{display:block;margin-top:3px;font-size:13px;line-height:1.5;color:#475569}#lpRes .sl-btns{display:flex;gap:8px;margin-top:9px}#lpRes .sl-btns .sl-b{flex:1;justify-content:center;min-height:44px;font-size:14px}.lp-n{margin:0 0 10px;font-size:13.5px;color:#475569}#lpTut #lmReleaseTutorRow{display:none!important}#lpTut .lm-pick>div:first-child{display:none!important}#lpTut .lm-pick.lm-show>div:first-child{display:flex!important}#lpTut #lmShortBox{margin:10px 0 0!important;padding:0!important;border:0!important;background:none!important}#lpTut #lmShortBox.sl-shut{padding:0!important}
+#lpTut .sl-b.call{border:1.5px solid #1d4ed8;background:#dbeafe;color:#1e3a8a}#lpTut .sl-b.wa{border:1.5px solid #15803d;background:#dcfce7;color:#14532d}#lpTut .sl-b.as:not(.lk){border-color:#14296b;background:#14296b;color:#fff}#lpTut .sl-b.x{border:1.5px solid #dc2626;background:#fff;color:#b91c1c}#lpTut .sl-btns>.sl-b:not(.call):not(.wa):not(.as):not(.x){border:1.5px solid #d97706;background:#fffbeb;color:#92400e}
+#lpTut button.sl-tell{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;margin:10px 0 4px;padding:6px 12px;border:1.5px solid #94a3b8;border-radius:12px;background:#fff;color:#1e293b;font-weight:700;font-size:14px;line-height:1.2;font-family:inherit;cursor:pointer}
+#lpTut details.sl-far>summary{min-height:46px;display:flex;align-items:center;font-weight:800;color:#1d4ed8;cursor:pointer}#lpTut .lmts-s{color:#1d4ed8}
+.pgx :is(button,summary,.sl-b,.dp-b,a):active{filter:brightness(.93)}
+#coHelp .hi{margin-top:12px;padding-top:10px;border-top:1px solid #bfdbfe}
+@media(min-width:760px){#tutorModal>.modal,#leadModal>.modal{border-left:1px solid #dbe3ef;border-right:1px solid #dbe3ef}}
+</style>
+<script id="r100-js">
+/* 29 Dec 2026: Manage Tutor and Assign / Update as pages. The same boxes and ids as before, only moved into the order of the work. */
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, fld = function (i) { var e = $(i); return e ? e.closest(".field") : null; }, E = function (x) { return esc(String(x == null ? "" : x)); }, dir = function () { return !!currentUser && currentUser.role === "director"; };
+  var dmy = function (v) { return policyDmy_(String(v || "").slice(0, 10)); };
+  function head(M, id) { // Back in place of the cross
+    var h = M.querySelector(".modal").firstElementChild; h.className = "pgh"; h.removeAttribute("style");
+    h.insertAdjacentHTML("afterbegin", '<button type="button" class="pg-b" onclick="closeModal(\'' + id + '\')"><svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button>'); M.classList.add("pgx");
+  }
+  function mk(id, title, cls) { var d = document.createElement("details"); d.className = "lmc-dr " + (cls || ""); d.id = id; d.innerHTML = "<summary>" + title + ' <span class="lmc-sum" id="' + id + 'S"></span></summary><div class="lmc-in"></div>'; return d; }
+  var inn = function (d) { return d.querySelector(":scope>.lmc-in"); }, name = function (d, t) { var n = d.querySelector("summary").firstChild; if (n) n.textContent = t + " "; };
+  var fire = function (e, t) { e.dispatchEvent(new Event(t || "change", { bubbles: true })); }, dirty = function (m) { var b = document.querySelector(m + " .lmc-bar .btn"); if (b) b.classList.add("dirty"); };
+  /* ---------------- tutor ---------------- */
+  function tutorBuild() {
+    var M = $("tutorModal"); if (!M || M.__pg || !$("tmcDr_docs")) return; M.__pg = 1; head(M, "tutorModal");
+    var bar = M.querySelector(".lmc-bar"), dp = $("tmcDr_docs"), I = inn(dp), put = function (d) { if (d) bar.parentNode.insertBefore(d, bar); };
+    var tags = document.createElement("div"); tags.id = "tmTags"; $("tmDocInfo").before(tags);
+    name(dp, "📑 Documents & payment");
+    var hd = I.firstElementChild.firstElementChild; hd.querySelector("label").className = "dp-h"; hd.querySelector("label").removeAttribute("style"); hd.querySelector("label").textContent = "Documents";
+    I.insertBefore($("tmDocInfo"), I.firstChild); var rq = hd.querySelector('[onclick="requestMissingDocsWa()"]'), ask = $("btnAskRegFeeWa"); [rq, ask].forEach(function (b) { b.className = "dp-b ol"; b.removeAttribute("style"); });
+    rq.textContent = "💬 Ask for the missing documents"; I.insertAdjacentHTML("beforeend", '<div id="dpVer"></div><div class="dp-h dp-p">₹400 registration</div><div id="dpPay"></div><div id="dpPart" class="dp-show"></div><div id="dpDate" class="dp-show"></div><div id="dpEnd"></div><details class="dp-hand"><summary>Change by hand</summary><div class="dp-show" id="dpOld"></div></details>');
+    $("dpVer").before(rq); $("dpEnd").after(ask); $("dpPart").appendChild($("tmRegPaidBox")); $("dpDate").appendChild(fld("tmPaidOn")); fld("tmPaidOn").querySelector("label").textContent = "Paid on";
+    [fld("tmPay"), fld("tmValidUntil"), fld("tmDoc")].forEach(function (f) { $("dpOld").appendChild(f); });
+    var tr = $("tmcDr_trust"), hi = $("tmcDr_hist"); name(tr, "⭐ Trust & tuition history"); inn(tr).appendChild($("tmHistoryPreview")); hi.classList.add("pg-off");
+    var co = $("tmcDr_coord"); name(co, "👤 Coordinator & status"); inn(co).classList.add("dp-show"); inn(co).appendChild(fld("tmStatus"));
+    var dg = mk("tmcDr_dir", "🔒 Log out, hide or delete", "pg-dir");
+    [dp, $("tmcDr_notes"), $("tmcDr_fee"), tr, co, $("tmcDr_ref"), $("tmcDr_flag"), hi, dg].forEach(put); inn(dg).appendChild($("tmDirectorControls"));
+    M.addEventListener("change", function () { setTimeout(tutorDraw, 0); }); M.addEventListener("input", function (e) { if (e.target.id === "tmRegPaid") setTimeout(tutorDraw, 0); });
+    $("dpPay").addEventListener("click", payTap); $("dpEnd").addEventListener("click", payTap); $("dpVer").addEventListener("click", verTap);
+  }
+  var tut = function () { return (crmData.tutors || []).find(function (x) { return String(x.id) === String(($("tmId") || {}).value); }) || {}; };
+  function nDocs() { return ["tmDocAadhaar", "tmDocSelfie", "tmDocMarksheet", "tmDocAddress"].filter(function (k) { return $(k) && $(k).checked; }).length; }
+  function setPay(v) { $("tmPay").value = v; onTutorPayChange(); fire($("tmPay")); dirty("#tutorModal"); }
+  function payTap(e) {
+    var b = e.target.closest("[data-p]"); if (!b) return; var k = b.dataset.p;
+    if (k === "full") { setPay("Paid"); toast("Marked as received. Check the date, then press Save changes."); }
+    if (k === "part") { setPay("Part Paid"); setTimeout(function () { try { $("tmRegPaid").focus(); } catch (x) {} }, 60); }
+    if (k === "none") { $("tmPaidOn").value = ""; setPay("Unpaid"); }
+    if (k === "renew") { renewTutor365(); fire($("tmValidUntil")); dirty("#tutorModal"); }
+  }
+  async function verTap(e) {
+    var b = e.target.closest("[data-v]"); if (!b || !dir()) return; var c = $("tmIsVerified"), n = nDocs();
+    if (b.dataset.v === "no") { c.checked = false; fire(c); dirty("#tutorModal"); toast("Not verified now. Press Save changes."); return; }
+    if (n < 4 && !(await policyConfirm_({ icon: "🛡️", title: "Only " + n + " of 4 documents are ticked", lines: ["Verify this teacher anyway?"], ok: "Yes, verify", cancel: "No" }))) return;
+    c.checked = true; if (!/Verified/.test($("tmDoc").value)) $("tmDoc").value = "Verified (Manual Approved)"; fire(c); dirty("#tutorModal"); toast("Verified. Press Save changes.");
+  }
+  function tutorDraw() {
+    if (!$("tmTags") || !$("tutorModal").classList.contains("open")) return; var t = tut(), n = nDocs(), ver = $("tmIsVerified").checked, dv = /Verified/.test($("tmDoc").value), pay = $("tmPay").value, po = $("tmPaidOn").value, vu = $("tmValidUntil").value, got = Math.round(Number($("tmRegPaid").value) || 0), days = vu ? Math.round((Date.parse(vu) - Date.parse(crmTodayIso_())) / 864e5) : null, st = $("tmStatus").value;
+    var docT = dv ? "Documents ✓" : n + " of 4 documents", payT = pay === "Paid" ? (days !== null && days < 0 ? "Validity ended" : "₹400 paid") : pay === "Part Paid" ? "₹" + Math.max(0, 400 - got) + " due" : "₹400 due", chip = function (c, x) { return x ? '<span class="' + c + '">' + E(x) + "</span>" : ""; };
+    $("tmTags").innerHTML = chip(dv ? "g" : "y", docT) + chip(pay === "Paid" ? (days !== null && days < 0 ? "r" : "g") : "y", payT) + chip(/terminat/i.test(st) ? "r" : "", st) + (ver ? "" : chip("y", "Not verified")) + (vu && pay !== "Unpaid" && days <= 30 ? chip(days < 0 ? "r" : days <= 30 ? "y" : "", (days < 0 ? "Ended " : "Till ") + dmy(vu)) : "");
+    $("tmcSum_docs").textContent = docT + " · " + payT;
+    $("dpVer").innerHTML = ver ? '<div class="dp-ok"><span>🛡️ Verified' + (t.directorVerifiedBy ? "<small>by " + E(t.directorVerifiedBy) + "</small>" : "") + "</span>" + (dir() ? '<button type="button" class="dp-l" data-v="no">Remove</button>' : "") + "</div>" : dir() ? '<button type="button" class="dp-b" data-v="yes">🛡️ Verify this teacher</button>' : '<div class="dp-ok y"><span>Not verified yet<small>Rahul Sir verifies after checking the documents.</small></span></div>';
+    var was = isRegActiveTutor(t), on = pay !== "Unpaid"; $("dpPart").hidden = pay !== "Part Paid"; $("dpDate").hidden = !on;
+    $("dpPay").innerHTML = pay === "Unpaid" ? '<button type="button" class="dp-b" data-p="full">₹400 received</button><button type="button" class="dp-l" data-p="part">Only a part received</button>' : pay === "Paid" ? '<div class="dp-ok' + (days !== null && days <= 30 ? " y" : "") + '"><span>₹400 received<small>' + (vu ? (days < 0 ? "Validity ended on " : "Valid till ") + E(dmy(vu)) + (days >= 0 ? ", set by itself" : "") : "One year starts from the date below") + "</small></span></div>" : '<div class="dp-ok y"><span>Part received<small>₹' + Math.max(0, 400 - got) + " is left" + (vu ? ". Valid till " + E(dmy(vu)) : "") + "</small></span></div>";
+    $("dpEnd").innerHTML = (pay === "Part Paid" ? '<button type="button" class="dp-b" data-p="full">Full ₹400 received now</button>' : "") + (pay === "Paid" && days !== null && days <= 30 ? '<button type="button" class="dp-b am" data-p="renew">🔄 Renew for 1 year</button>' : "") + (on && !was ? '<button type="button" class="dp-l" data-p="none">Not received, undo</button>' : "");
+    var ask = $("btnAskRegFeeWa"); ask.classList.toggle("pg-off", pay === "Paid" && days !== null && days > 30); if (!ask.disabled) ask.textContent = "💬 Ask for the " + (pay === "Paid" ? "renewal" : pay === "Part Paid" ? "balance" : "₹400") + " on WhatsApp";
+    document.querySelector('#tmcDr_docs [onclick="requestMissingDocsWa()"]').classList.toggle("pg-off", dv || n === 4); $("tmcSum_coord").textContent = $("tmStaff").value + " · " + st; $("tmcDr_dir").classList.toggle("pg-off", !dir());
+    var ao = $("tmAppOut"); if (ao && ao.parentNode !== inn($("tmcDr_dir"))) inn($("tmcDr_dir")).prepend(ao);
+    var rf = $("tmReferredBy").value.trim(); $("tmcSum_ref").textContent = rf || "Nobody"; if (!$("tmNotes").value.trim()) $("tmcSum_notes").textContent = "No note";
+  }
+  function tutorOpen() { tutorBuild(); tutorDraw(); var t = tut(), d = $("tmcDr_docs"); if (d) d.open = !tdDocs_(t) || !isTutorVerified(t) || !isPaidTutor(t) || getValidityMeta(t).days <= 30; }
+  /* ---------------- lead ---------------- */
+  function leadBuild() {
+    var M = $("leadModal"); if (!M || M.__pg || !$("lmcDr_wa")) return; M.__pg = 1; M.__ord = 1; head(M, "leadModal");
+    var pick = $("lmTutor").closest(".field"), sec = document.createElement("div"); sec.id = "lpTut"; sec.innerHTML = '<h4>🎓 Tutor</h4><input id="lpQ" class="input" type="search" autocomplete="off" placeholder="🔍 Name, phone or Tutor ID" aria-label="Search all teachers"><div id="lpRes"></div>'; pick.before(sec); sec.appendChild(pick); if ($("lmShortBox")) sec.appendChild($("lmShortBox"));
+    var demo = $("lmDemoDate").closest(".grid-2"); demo.id = "lpDemo"; sec.after(demo);
+    var bar = M.querySelector(".lmc-bar"), more = mk("lpMore", "📂 More", "pg-more"), dr = mk("lpDir", "🔒 Director: who taught, hide, delete", "pg-dir"); bar.before(more); bar.before(dr); inn(dr).appendChild($("lmTaughtBox")); inn(dr).appendChild($("lmDirectorControls"));
+    if ($("lmOneMonth")) inn($("lmcDr_fee")).appendChild($("lmOneMonth"));
+    M.addEventListener("change", function (e) { if (e.target.id !== "lpQ") setTimeout(leadSort, 0); });
+    $("lpQ").addEventListener("input", function (e) { e.stopPropagation(); find(); }); $("lpQ").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); this.blur(); } });
+    $("lpRes").addEventListener("click", function (e) { var b = e.target.closest("[data-as]"), l = activeLeadModalData; if (!b || !l) return; var id = b.dataset.as, t = (crmData.tutors || []).find(function (x) { return String(x.id) === id; }); if (!t) return; if (tdBlocked_(t, l.assignedTutorId)) { tdStop_(t); return; } if (!crmShortGet_(l).some(function (x) { return String(x.tid) === id; })) crmShortAdd_(String(l.id), id); $("lpQ").value = ""; find(); crmShortAssign_(id); });
+  }
+  function find() { // every teacher in the CRM: name, phone, Tutor ID, subject or area; nobody is left out
+    var q = $("lpQ").value.trim().toLowerCase().replace(/\s+/g, " "), box = $("lpRes"), l = activeLeadModalData || {}; if (q.length < 2) { box.innerHTML = ""; return; }
+    var w = q.split(" "), cur = String((($("lmTutor").selectedOptions || [])[0] || { dataset: {} }).dataset.tid || ""), first = function (t) { return String(t.name || "").toLowerCase().indexOf(q) === 0 ? 0 : String(t.name || "").toLowerCase().indexOf(q) > 0 ? 1 : 2; };
+    var a = (crmData.tutors || []).filter(function (t) { if (isHiddenRecord(t)) return false; var h = [t.id, t.name, t.phone, t.waPhone, t.area, t.subjects].join(" ").toLowerCase(); return w.every(function (x) { return h.indexOf(x) !== -1; }) || phHit_(q, [t.phone, t.waPhone]); }).sort(function (x, y) { return first(x) - first(y) || (tdBlocked_(x) ? 1 : 0) - (tdBlocked_(y) ? 1 : 0) || String(x.name || "").localeCompare(String(y.name || "")); });
+    box.innerHTML = a.slice(0, 8).map(function (t) { var id = String(t.id), tag = ""; try { tag = '<span class="sl-tier t' + crmAreaTier_(t, l).tier + '">' + E(crmAreaTier_(t, l).label) + "</span> "; } catch (e) {} var sj = String(t.subjects || "").replace(/\([^)]*\)/g, "").split(",").map(function (x) { return x.trim(); }).filter(Boolean); return '<div class="sl-best"><div><b>' + E(t.name || "Tutor") + "</b><small>" + tag + E([sj.slice(0, 4).join(", ") + (sj.length > 4 ? " +" + (sj.length - 4) : ""), t.phone].filter(Boolean).join(" · ")) + tdLine_(t) + '</small></div><div class="sl-btns">' + (cleanWaPhone(t.phone) ? '<a class="sl-b call" href="tel:' + E(trTel_(t.phone)) + '">📞 Call</a>' : "") + (id === cur ? '<span class="sl-in">Current tutor</span>' : '<button type="button" class="sl-b as' + (tdBlocked_(t, l.assignedTutorId) ? " lk" : "") + '" data-as="' + E(id) + '">🎯 Assign</button>') + "</div></div>"; }).join("") + (a.length > 8 ? '<p class="lp-n">' + (a.length - 8) + " more. Type more of the name.</p>" : a.length ? "" : '<p class="lp-n">No teacher found for “' + E(q) + "”.</p>");
+  }
+  var KEYS = ["fee", "pfb", "rep", "notes", "time", "src", "hist", "flag"];
+  function leadSort() {
+    var M = $("leadModal"); if (!M || !M.__pg || !M.classList.contains("open")) return; var l = activeLeadModalData || {}, st = $("lmStatus").value, has = !!$("lmTutor").value, td = crmTodayIso_(), dd = $("lmDemoDate").value, conf = /Tuition Confirmed|Payment Pending/.test(st), done = conf || /Completed|Hold|Declined/.test(st) || (st === "Demo Scheduled" && !!dd && dd <= td);
+    if ($("lmShortBox") && $("lmShortBox").parentNode !== $("lpTut")) $("lpTut").appendChild($("lmShortBox"));
+    $("lpDemo").classList.toggle("pg-off", !has && !dd); // the demo comes after a teacher is chosen
+    var out = { fee: conf || has, pfb: done || !!(l.parentFeedback || l.parentDemoVerdict), rep: done || hasTutorReport(l) }, more = $("lpMore"), at = $("lpDemo"), next = function (d) { if (at.nextElementSibling !== d) at.after(d); at = d; }; next($("lmcDr_wa"));
+    KEYS.forEach(function (k) { var d = $("lmcDr_" + k); if (d && (out[k] || d.classList.contains("lmc-need"))) next(d); });
+    var last = null; KEYS.forEach(function (k) { var d = $("lmcDr_" + k), I = inn(more); if (!d || out[k] || d.classList.contains("lmc-need")) return; if (d.parentNode !== I || d.previousElementSibling !== last) { if (last) last.after(d); else I.prepend(d); } last = d; });
+    $("lpMoreS").textContent = KEYS.filter(function (k) { return $("lmcDr_" + k) && $("lmcDr_" + k).parentNode === inn(more); }).map(function (k) { return { fee: "Fee", pfb: "Feedback", rep: "Tutor report", notes: "Notes", time: "Timing", src: "Source", hist: "History", flag: "Flag" }[k]; }).slice(0, 4).join(", ");
+    $("lpDir").classList.toggle("pg-off", !dir());
+  }
+  window.lpSort_ = leadSort;
+  function leadOpen(first) { leadBuild(); if (first && $("lpQ")) { $("lpQ").value = ""; $("lpRes").innerHTML = ""; } if (first) ["lpMore", "lpDir"].forEach(function (i) { if ($(i)) $(i).open = false; }); leadSort(); }
+  /* the three best teachers, the others under one line */
+  var sr = crmShortRender_; crmShortRender_ = window.crmShortRender_ = function () {
+    var r = sr.apply(this, arguments);
+    try {
+      var box = $("lmShortBox"); if (!box) return r; if ($("lpTut") && box.parentNode !== $("lpTut")) $("lpTut").appendChild(box);
+      var near = [].slice.call(box.querySelectorAll(":scope>.sl-best")), far = box.querySelector(":scope>.sl-far"), ex = near.slice(3);
+      if (ex.length && !far) { far = document.createElement("details"); far.className = "sl-far"; far.innerHTML = "<summary></summary>"; near[near.length - 1].after(far); }
+      if (far) { ex.reverse().forEach(function (e) { far.querySelector("summary").after(e); }); far.querySelector("summary").textContent = "More tutors (" + far.querySelectorAll(".sl-best").length + "), nearest first"; }
+    } catch (e) {}
+    return r;
+  };
+  [["tutorModal", tutorOpen], ["leadModal", leadOpen]].forEach(function (x) { var M = $(x[0]); if (M) new MutationObserver(function () { if (M.classList.contains("open")) { setTimeout(function () { x[1](true); }, 45); setTimeout(function () { x[1](); }, 380); } }).observe(M, { attributes: true, attributeFilter: ["class"] }); });
+})();
+</script>
+<script>window.__crmWhole = 1; window.__crmVer = "76b44e901278";</script>
 </body>
 </html>
