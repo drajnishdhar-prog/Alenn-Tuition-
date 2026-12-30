@@ -5618,6 +5618,11 @@ if (ref && LEAD_REF_CODES[String(ref).toLowerCase()]) sessionStorage.setItem("al
 else if (ref && /^[a-z]{2,12}\d{0,2}$/i.test(ref)) sessionStorage.setItem("alennStaffTry", String(ref).toLowerCase()); // a newer staff link: used only after the server has confirmed the code (teamWeb_)
 } catch (e) {}
 })();
+/* 30 Dec 2026: the link's coordinator for one form ("inq" / "tut"): this visit's link, otherwise the link this unfinished form was started from (7 days on this phone, gone when the form is submitted). */
+function formLinkGet_(k) {
+  try { const now = sessionStorage.getItem("alennStaffRef") || ""; if (now) return now; if (window.__formOnCall === k) return ""; const o = JSON.parse(localStorage.getItem("alennFormBy_" + k) || "null"); if (o && Date.now() - o.t < 7 * 864e5 && LEAD_REF_CODES[o.c]) return o.c; if (o && !(Date.now() - o.t < 7 * 864e5)) localStorage.removeItem("alennFormBy_" + k); } catch (e) {} return "";
+}
+function formLinkKeep_(k) { try { const c = formLinkGet_(k); if (c && LEAD_REF_CODES[c]) localStorage.setItem("alennFormBy_" + k, JSON.stringify({ c: c, t: Date.now() })); } catch (e) {} }
 /* 23 Dec 2026: the public list of coordinators comes with getConfig. Nothing changes on this page until somebody is added or has left. */
 function teamWeb_(list) {
   if (!Array.isArray(list)) return;
@@ -5662,8 +5667,7 @@ return { text: text, code: code };
 }
 function heardFromSuffix_(px) {
 let h = heardFromParts_(px);
-let link = "";
-try { link = sessionStorage.getItem("alennStaffRef") || ""; } catch (e) {}
+let link = formLinkGet_(px);
 // 16 Dec 2026: a staff link decides the source; the parent's own note is kept.
 if (link && LEAD_REF_CODES[link]) { const ni = h.text.indexOf("Note: "); h = { text: "Staff: " + LEAD_REF_CODES[link] + (ni >= 0 ? " | " + h.text.slice(ni) : ""), code: link }; }
 let out = h.text ? " | Heard: " + h.text : "";
@@ -5681,8 +5685,7 @@ return (nm + (ph ? " " + ph : "")).trim().slice(0, 120);
 }
 function heardFromTutorValue_() {
 const h = heardFromParts_("tut");
-let link = "";
-try { link = sessionStorage.getItem("alennStaffRef") || ""; } catch (e) {}
+let link = formLinkGet_("tut");
 if (link && LEAD_REF_CODES[link]) { const ni = h.text.indexOf("Note: "); h.text = "Staff: " + LEAD_REF_CODES[link] + (ni >= 0 ? " | " + h.text.slice(ni) : ""); h.code = ""; } // 28 Dec 2026: the link decides, as on the parent form
 let out = h.text || (link ? "Staff: " + (LEAD_REF_CODES[link] || link) : "");
 if (link && link !== h.code) out += (out ? " | " : "") + "link:" + link;
@@ -6032,7 +6035,7 @@ upiAccountName: "RAJNISH DHAR DWIVEDI"
 };
 const DEFAULT_STAFF_PHONES = {
 "Rahul Sir": "9919991185",
-"Vaibhav Mishra": "8081374926",
+"Vaibhav Mishra": "8887476597",
 "Amar Srivastava": "9919666650",
 "Rishikesh Pandey": "9919991157"
 };
@@ -6472,7 +6475,6 @@ name: matched[0].name || "Parent",
 focusPay: !!autoOpts?.focusPay
 };
 renderParentPortalDashboard();
-toast("✅ Parent Dashboard loaded!");
 if (autoOpts?.focusPay) {
 const focusLead = matched.find(x => String(x.id).toLowerCase() === String(activeParentSession.leadId || "").toLowerCase()) || matched[0];
 setTimeout(() => {
@@ -8307,10 +8309,12 @@ function payChooser_() {
   var PX = ["inq", "tut", "lp", "pf", "p", "pSrc", "inqSrc"];
   function link() { try { var l = String(sessionStorage.getItem("alennStaffRef") || "").toLowerCase(); return CODES[l] ? l : ""; } catch (e) { return ""; } }
   function apply() {
-    var l = link(); if (!l) return;
+    var now = link();
     PX.forEach(function (px) {
       var s = document.getElementById(px + "Heard"), st = document.getElementById(px + "HeardStaff");
       if (!s || !st) return;
+      var l = now || (px === "inq" || px === "tut" ? formLinkGet_(px) : ""), old = document.getElementById(px + "HeardLock");
+      if (!l) { if (old) { old.remove(); s.disabled = st.disabled = false; s.value = ""; st.value = ""; heardFromToggle_(px); } return; } // submitted, or the 7 days are over
       if (s.value !== "staff") { s.value = "staff"; if (px === "tut") heardFromToggle_(px); }
       if (st.value !== l) st.value = l;
       st.style.display = "block";
@@ -10155,7 +10159,7 @@ details.tpx-pg>summary h3{display:flex;align-items:center;gap:10px;margin:0!impo
     [].forEach.call(f.querySelectorAll(".loc-drop.open,.tsp-drop.open"), function (d) { d.classList.remove("open"); });
   }
   function ready4(k, o) { return String(o[k + "Name"] || "").trim().length > 1 && /^[6-9]\d{9}$/.test(cleanWaPhone(o[k + "Phone"] || "")) || /^\+(?!91)\d[\d\s-]{7,}/.test(o[k + "Phone"] || "") && !!o[k + "Name"]; }
-  function payload(k, o) { var src = ""; try { src = sessionStorage.getItem("alennStaffRef") || ""; } catch (e) {} return Object.assign({ action: "saveFormDraft", data: { key: CUR[k].key, kind: F[k].kind, src: src, fields: o } }, typeof __botSig === "function" ? __botSig() : {}); }
+  function payload(k, o) { var src = formLinkGet_(k); return Object.assign({ action: "saveFormDraft", data: { key: CUR[k].key, kind: F[k].kind, src: src, fields: o } }, typeof __botSig === "function" ? __botSig() : {}); }
   function send(k, bye) {
     var c = CUR[k], o = read(k), j = JSON.stringify(o); if (!c || c.stop || !ready4(k, o) || c.sent === j || c.n >= 25) return;
     c.n++;
@@ -10167,9 +10171,9 @@ details.tpx-pg>summary h3{display:flex;align-items:center;gap:10px;margin:0!impo
     var c = CUR[k]; if (!ready || !c || c.stop) return; var o = read(k), j = JSON.stringify(o);
     if (j === c.seen) return; c.seen = j; c.at = Date.now();
     if (fill && fill.k === k && fill.call) return; // a coordinator's own phone does not keep the parent's details
-    if (started(k, o)) wr(k, { t: Date.now(), key: c.key, f: o }); else wr(k, null);
+    if (started(k, o)) { wr(k, { t: Date.now(), key: c.key, f: o }); formLinkKeep_(k); } else wr(k, null);
   }
-  function done(k) { wr(k, null); CUR[k] = { key: newKey(), n: 0, seen: "", sent: "", at: 0 }; if (fill && fill.k === k) fill = null; var n = $("fdNote-" + k); if (n) n.remove(); home(); }
+  function done(k) { wr(k, null); try { localStorage.removeItem("alennFormBy_" + k); } catch (e) {} CUR[k] = { key: newKey(), n: 0, seen: "", sent: "", at: 0 }; if (fill && fill.k === k) fill = null; var n = $("fdNote-" + k); if (n) n.remove(); home(); }
   function box(cls, id, html) { var d = document.createElement("div"); d.className = "fd-box " + cls; d.id = id; d.setAttribute("role", "status"); d.innerHTML = html; return d; }
   function note(k, cls, title, text, btns) {
     var f = $(F[k].form), old = $("fdNote-" + k); if (old) old.remove();
@@ -10202,7 +10206,7 @@ details.tpx-pg>summary h3{display:flex;align-items:center;gap:10px;margin:0!impo
       if (r && r.status === "done") return dead("✅ This form is already submitted. Thank you.");
       if (!r || r.status === "gone") return dead("⚠ This link is not valid any more. Please fill the form once again.");
       if (r.status !== "ok") return dead("⚠ Could not open your form. Please check the internet and open the link again.");
-      var k = r.kind === "tutor" ? "tut" : "inq"; fill = { k: k, token: tok, call: !!r.call };
+      var k = r.kind === "tutor" ? "tut" : "inq"; fill = { k: k, token: tok, call: !!r.call }; window.__formOnCall = k; // this form came from a CRM link: only that link's name counts
       try { if (r.src && LEAD_REF_CODES[r.src]) sessionStorage.setItem("alennStaffRef", r.src); else if (r.call || !r.src) sessionStorage.removeItem("alennStaffRef"); sessionStorage.removeItem("alennStaffTry"); } catch (e) {}
       $(F[k].form).reset(); CUR[k].key = r.key; if ($("cbBox")) $("cbBox").remove(); navigateTo(F[k].view);
       setTimeout(function () {
@@ -10964,7 +10968,12 @@ body.in-app .tpx-c{border-radius:20px;padding-left:16px;padding-right:16px}body.
   }
   function fold(el, icon, title, sub, open) { var d = document.createElement("details"); d.className = "ppx-d"; d.open = !!open; d.innerHTML = "<summary><i></i><span><em></em><small></small></span></summary>"; d.querySelector("i").textContent = icon; var em = d.querySelector("em"); em.style.fontStyle = "normal"; em.textContent = title; d.querySelector("small").textContent = sub; el.before(d); d.appendChild(el); return d; }
   var SHORT = { "Liked Tutor - Confirm Classes": "👍 Liked, start classes", "Classes Going Well": "😊 Classes going well", "Demo On Hold": "⏸️ Deciding later", "Reschedule Demo": "🔄 Change demo time", "Demo Declined / Rejected": "❌ Not suitable", "Need Another Tutor / Replacement": "🔁 Need another teacher", "Issue / Complaint": "⚠️ Report a problem" };
+  function demoOver_(l, st) { // is the demo behind us? (India time)
+    if (st.started || st.payDue || st.now >= 4) return true; var d = String(l.demoDate || "").slice(0, 10), n = new Date(Date.now() + 198e5).toISOString(), td = n.slice(0, 10); if (!/^\d{4}-\d\d-\d\d$/.test(d) || d > td) return false; if (d < td) return true;
+    var m = /(\d{1,2})(?:[:.](\d\d))?\s*([ap])?\.?m?/i.exec(String(l.demoTime || "")); if (!m) return true; var h = Number(m[1]), ap = (m[3] || "").toLowerCase(); if (ap === "p" && h < 12 || !ap && h < 7) h += 12; if (ap === "a" && h === 12) h = 0; return Number(n.slice(11, 13)) * 60 + Number(n.slice(14, 16)) >= h * 60 + Number(m[2] || 0);
+  }
   function feedback(box, l, st, hasT, key) {
+    var over = demoOver_(l, st) || !!(l.parentRating || l.parentDemoVerdict); // before the demo there is nothing to rate
     var rate = $("ppRate-" + key), ver = $("ppVerdict-" + key); if (!rate || !ver) return;
     box.firstElementChild.classList.add("ppx-hid"); var g = rate.closest(".grid-2"); g.classList.add("ppx-hid");
     var lb = box.querySelectorAll(":scope > .field label"); if (lb[0]) lb[0].textContent = "Class timing"; if (lb[1]) lb[1].textContent = hasT ? "Your message (optional)" : "Your message";
@@ -10974,14 +10983,15 @@ body.in-app .tpx-c{border-radius:20px;padding-left:16px;padding-right:16px}body.
       var words = ["", "Not satisfied", "Needs improvement", "Average", "Good", "Excellent"], u = document.createElement("div");
       u.innerHTML = '<div class="ppx-l">How is the teacher?</div><div class="ppx-s" role="group" aria-label="Rating">' + [1, 2, 3, 4, 5].map(function (n) { return '<button type="button" data-n="' + n + '" aria-label="' + n + " star, " + words[n] + '">★</button>'; }).join("") + '</div><div class="ppx-w"></div><div class="ppx-l">Your decision</div><div class="ppx-c"></div>';
       var paint = function () { var n = Number(String(rate.value)[0]) || 0; [].forEach.call(u.querySelectorAll(".ppx-s button"), function (b) { b.classList.toggle("on", Number(b.dataset.n) <= n); b.setAttribute("aria-pressed", String(Number(b.dataset.n) === n)); }); u.querySelector(".ppx-w").textContent = words[n]; [].forEach.call(u.querySelectorAll(".ppx-c [data-v]"), function (b) { b.classList.toggle("on", b.dataset.v === ver.value); b.setAttribute("aria-pressed", String(b.dataset.v === ver.value)); }); };
-      var first = st.started || st.payDue ? ["Classes Going Well", "Need Another Tutor / Replacement", "Issue / Complaint"] : st.now === 4 ? ["Liked Tutor - Confirm Classes", "Demo On Hold", "Demo Declined / Rejected", "Need Another Tutor / Replacement"] : ["Reschedule Demo", "Liked Tutor - Confirm Classes", "Demo Declined / Rejected"], c = u.querySelector(".ppx-c");
+      var first = st.started || st.payDue ? ["Classes Going Well", "Need Another Tutor / Replacement", "Issue / Complaint"] : st.now === 4 ? ["Liked Tutor - Confirm Classes", "Demo On Hold", "Demo Declined / Rejected", "Need Another Tutor / Replacement"] : over ? ["Liked Tutor - Confirm Classes", "Demo Declined / Rejected", "Reschedule Demo"] : ["Reschedule Demo"], c = u.querySelector(".ppx-c");
+      if (!over) { [].forEach.call([0, 1, 2], function (i) { u.children[i].style.display = "none"; }); u.children[3].textContent = "Your demo"; }
       var vals = [].map.call(ver.options, function (o) { return o.value; }).filter(Boolean); first.concat(vals.filter(function (v) { return first.indexOf(v) === -1; })).forEach(function (v) { var b = document.createElement("button"); b.type = "button"; b.dataset.v = v; b.textContent = SHORT[v] || v; if (first.indexOf(v) === -1) b.className = "x"; c.appendChild(b); });
       var m = document.createElement("button"); m.type = "button"; m.className = "m"; m.textContent = "More"; c.appendChild(m);
       u.onclick = function (e) { var b = e.target.closest("button"); if (!b) return; if (b === m) { c.classList.add("all"); return; } if (b.dataset.n) { var o = [].filter.call(rate.options, function (o) { return o.value[0] === b.dataset.n; })[0], v = o ? o.value : ""; rate.value = rate.value === v ? "" : v; } else ver.value = ver.value === b.dataset.v ? "" : b.dataset.v; paint(); };
       g.before(u); paint();
     }
     var done = l.parentRating || l.parentDemoVerdict;
-    return fold(box, hasT ? "⭐" : "⏰", hasT ? (st.now === 4 && !l.parentDemoVerdict ? "How was the demo?" : "Rate teacher or change timing") : "Change timing or send a message", hasT ? (done ? "Last: " + [l.parentRating, l.parentDemoVerdict && (SHORT[l.parentDemoVerdict] || l.parentDemoVerdict).replace(/^\S+ /, "")].filter(Boolean).join(", ") : "Your coordinator gets it at once") : (l.parentPreferredTutorTiming || l.classTiming || l.timing || "For your coordinator"), hasT && st.now === 4 && !l.parentDemoVerdict);
+    return fold(box, hasT && over ? "⭐" : "⏰", hasT ? (st.now === 4 && !l.parentDemoVerdict ? "How was the demo?" : over ? "Rate teacher or change timing" : "Change timing or send a message") : "Change timing or send a message", hasT ? (done ? "Last: " + [l.parentRating, l.parentDemoVerdict && (SHORT[l.parentDemoVerdict] || l.parentDemoVerdict).replace(/^\S+ /, "")].filter(Boolean).join(", ") : "Your coordinator gets it at once") : (l.parentPreferredTutorTiming || l.classTiming || l.timing || "For your coordinator"), hasT && st.now === 4 && !l.parentDemoVerdict);
   }
   function pay(box, l, key, ok, paid) {
     var amt = document.createElement("div"); amt.className = "ppx-fee"; amt.innerHTML = "<small></small><b></b>"; amt.firstChild.textContent = ok ? "First-month fee to pay" : "First-month fee"; amt.lastChild.textContent = Number(l.monthlyFee) >= 100 ? "₹" + Number(l.monthlyFee).toLocaleString("en-IN") : "Not fixed yet"; if (paid) amt.firstChild.textContent = "First-month fee, paid";
@@ -10990,8 +11000,7 @@ body.in-app .tpx-c{border-radius:20px;padding-left:16px;padding-right:16px}body.
     fold(rest, "💳", "Other ways to pay", "Razorpay, Paytm, GPay, or fee already paid", tab !== "phonepe");
   }
   function ask_(c, l, st, hasT, key) { // from the demo day until the classes start
-    var d = String(l.demoDate || "").slice(0, 10), td = new Date(Date.now() + 198e5).toISOString().slice(0, 10);
-    if (!hasT || activeParentReadOnly || st.started || st.closed || st.rejected || st.hold || !(st.now === 4 || (d && d <= td && st.now === 3))) return;
+    if (!hasT || activeParentReadOnly || st.started || st.closed || st.rejected || st.hold || !(st.now === 4 || (st.now === 3 && demoOver_(l, st)))) return;
     var v = l.parentDemoVerdict, e = document.createElement("div"); e.className = "ppx-ask"; e.dataset.p = "home";
     e.innerHTML = v ? "<b>Your answer: " + esc((SHORT[v] || v).replace(/^\S+ /, "")) + '</b><p>Your coordinator has it. You can change it in Teacher.</p>' : '<b>Did you like the demo?</b><div><button type="button" data-v="Liked Tutor - Confirm Classes" class="y">👍 Yes, liked it</button><button type="button" data-v="Need Another Tutor / Replacement">🔁 No, change teacher</button></div>';
     e.onclick = async function (x) {
@@ -11098,5 +11107,14 @@ body.in-app #view-home>*:not(.app-back):not(#paymentHub):not(:has(#paymentHub)),
 })();
 </script>
 <style id="r89">[data-sf] .sf-trust{font-size:clamp(10.5px,3.05vw,13px)!important;font-weight:600!important;letter-spacing:-.015em;text-align:center}@media(max-width:640px){[data-sf] .sf-trust{margin-left:-14px;margin-right:-14px;font-size:clamp(10px,2.95vw,13px)!important}}</style>
+<style id="ta-grow">textarea.input{resize:none!important;display:block;width:100%!important;min-height:92px;field-sizing:content;max-height:60vh;line-height:1.45}</style>
+<script id="ta-grow-js">/* browsers without field-sizing: the box grows with the text */
+(function () { if (window.CSS && CSS.supports && CSS.supports("field-sizing", "content")) return;
+  function g(e) { if (!e.offsetHeight) return; e.style.height = "auto"; e.style.height = e.scrollHeight + e.offsetHeight - e.clientHeight + "px"; }
+  function all() { [].forEach.call(document.querySelectorAll("textarea.input"), function (e) { if (e.value) g(e); }); }
+  ["input", "change", "focusin"].forEach(function (t) { document.addEventListener(t, function (e) { if (e.target.matches && e.target.matches("textarea.input")) g(e.target); }, true); });
+  document.addEventListener("click", function () { setTimeout(all, 120); }, true); window.addEventListener("hashchange", function () { setTimeout(all, 200); }); window.addEventListener("load", function () { setTimeout(all, 600); }); window.addEventListener("resize", all);
+  document.addEventListener("reset", function () { setTimeout(function () { [].forEach.call(document.querySelectorAll("textarea.input"), function (e) { e.style.height = ""; }); }, 0); }, true);
+})();</script>
 </body>
 </html>

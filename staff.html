@@ -1082,6 +1082,7 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
             <p id="crmSyncStatus" style="font-size:12px;color:#bfdbfe;">Ready to sync with Google Sheets</p>
           </div>
         </div>
+        <button type="button" id="crRepB" aria-label="Report a problem" title="Report a problem" onclick="crmReport_()"><svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2.500 20h19zM12 10v4.500M12 17.300v.2"/></svg><small>Report</small></button>
         <button type="button" id="coHelpB" aria-label="Help for this page" aria-expanded="false" onclick="coHelp_()">?</button>
         <button type="button" id="crmFindBtn" aria-label="Search tutor or parent" title="Search tutor or parent" onclick="crmFindOpen_()"><svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg></button>
       </div>
@@ -1633,10 +1634,10 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
     </div>
     <!-- DIRECTOR-ONLY CONTROLS (PIN PROTECTED) -->
     <div id="tmDirectorControls" class="director-danger-box" style="display:none;">
-      <p style="font-size:12px;font-weight:800;color:#991b1b;margin-bottom:8px;">👑 Director Controls (Rahul Sir Only — 🔒 PIN Protected)</p>
+      <p style="font-size:12px;font-weight:800;color:#991b1b;margin-bottom:8px;">Hide or delete <span class="dr-pin">PIN needed</span></p>
       <div class="grid-2">
         <button type="button" id="tmHideBtn" class="btn btn-navy btn-sm" style="width:100%" onclick="toggleHideCurrentTutor()">🙈 Hide Tutor</button>
-        <button type="button" class="btn btn-red btn-sm" style="width:100%" onclick="deleteCurrentTutor()">🗑️ Delete Permanently</button>
+        <button type="button" class="btn btn-red btn-sm" style="width:100%" onclick="deleteCurrentTutor()"><svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>Delete</button>
       </div>
     </div>
   </div>
@@ -1908,11 +1909,11 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
     </div>
     <!-- DIRECTOR-ONLY: WHO TAUGHT THIS LEAD (14 Dec 2026) -->
     <div id="lmTaughtBox" class="taught-box" style="display:none;">
-      <p class="taught-h">🎓 Who taught this lead? (Director only)</p>
+      <p class="taught-h">Who taught this lead?</p>
       <div id="lmTaughtNow" class="taught-now" style="display:none;"></div>
       <div class="grid-2">
-        <button type="button" class="btn btn-navy btn-sm" style="width:100%" onclick="leadTaughtBy_('Rahul Sir')">🎓 Director taught this lead</button>
-        <button type="button" class="btn btn-primary btn-sm" style="width:100%" onclick="leadTaughtPick_(true)">👤 Staff taught this lead</button>
+        <button type="button" class="btn btn-navy btn-sm" style="width:100%" onclick="leadTaughtBy_('Rahul Sir')"><svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11.500V16c3 2.500 9 2.500 12 0v-4.500"/></svg><span>Director<small>No commission</small></span></button>
+        <button type="button" class="btn btn-primary btn-sm" style="width:100%" onclick="leadTaughtPick_(true)"><svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.500 3.500-7 8-7s8 2.500 8 7"/></svg><span>Staff<small>Choose who</small></span></button>
       </div>
       <button type="button" id="lmTaughtOff" style="display:none" onclick="crmNotTeach_()">↩ Not teaching now</button>
       <div id="lmTaughtPick" class="taught-pick">
@@ -1924,14 +1925,14 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
           <button type="button" class="btn btn-outline btn-sm" style="color:#64748b" onclick="leadTaughtPick_(false)">✖ Cancel</button>
         </div>
       </div>
-      <p class="taught-hint">Director: no commission (Rule 10). Staff: pays 30% of the first month (Rule 8; no commission on their own lead). You see everything before it saves.</p>
+      <details class="taught-hint"><summary>What happens to the commission?</summary>Director: no commission (Rule 10). Staff: pays 30% of the first month (Rule 8; no commission on their own lead). You see everything before it saves.</details>
     </div>
     <!-- DIRECTOR-ONLY CONTROLS (PIN PROTECTED) -->
     <div id="lmDirectorControls" class="director-danger-box" style="display:none;">
-      <p style="font-size:12px;font-weight:800;color:#991b1b;margin-bottom:8px;">👑 Director Controls (Rahul Sir Only — 🔒 PIN Protected)</p>
+      <p style="font-size:12px;font-weight:800;color:#991b1b;margin-bottom:8px;">Hide or delete <span class="dr-pin">PIN needed</span></p>
       <div class="grid-2">
         <button type="button" id="lmHideBtn" class="btn btn-navy btn-sm" style="width:100%" onclick="toggleHideCurrentLead()">🙈 Hide Lead</button>
-        <button type="button" class="btn btn-red btn-sm" style="width:100%" onclick="deleteCurrentLead()">🗑️ Delete Permanently</button>
+        <button type="button" class="btn btn-red btn-sm" style="width:100%" onclick="deleteCurrentLead()"><svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>Delete</button>
       </div>
     </div>
   </div>
@@ -3851,7 +3852,7 @@ function clmCardHtml_(t) {
   if (x.claimable) return `<div class="clm clm-card"><div><b>₹400 paid online</b><small>Did you get this paid? Press the button</small></div>${clmBtn_(x)}</div>`;
   if (x.canObject) return `<div class="clm clm-card soft"><div><b>₹400 claimed by ${esc(clmFirst_(x.claimedBy))}</b><small>Was this yours?</small></div>${clmObj_(x)}</div>`;
   if (x.objected) return `<div class="clm clm-done">⏳ ₹400 · Director will decide</div>`;
-  return `<div class="clm clm-done">✅ You claimed this ₹400 · ${x.myShare ? policyRupees_(x.myShare) + " added" : x.waiting ? "added after 24 hours if nobody objects" : "waiting for Director"}${x.bankWait ? "<br><small>🏦 PhonePe / Razorpay money reaches the bank in 2–3 days. It is already in the accounts</small>" : ""}</div>`;
+  return `<div class="clm clm-done">✅ You claimed this ₹400 · ${x.myShare ? policyRupees_(x.myShare) + " added" : x.waiting ? "added after 24 hours if nobody objects" : "waiting for Director"}${x.bankWait ? "<br><small>🏦 The payment has come. It reaches the bank in 2–3 days, and you are paid after that</small>" : ""}</div>`;
 }
 function clmStripHtml_() {
   const l = clmRows_().filter(x => x.claimable || x.canObject); if (!l.length) return "";
@@ -4005,7 +4006,7 @@ let staffTopHtml = "";
 if (me2 && !r.isDirector) {
 staffTopHtml = `<div class="card pol-mhero">
 <h3 style="font-size:15px;color:#0b1530;">💰 My money — ${esc(monthLabel)}</h3>
-<p style="font-size:12.5px;margin:0;">${led.pending > 0 && led.oldestUnpaid ? `Oldest unpaid earning is from ${esc(led.oldestUnpaid)}.` : "Nothing is waiting to be paid. 👍"}${r.myStrikes ? ` <span style="color:#b45309;">⏰ Late marks this month: ${r.myStrikes}${r.myStrikes >= 3 ? " (three in a month, Rule 14)" : ""}.</span>` : ""}</p>
+<p style="font-size:12.5px;margin:0;">${led.pending > 0 && led.oldestUnpaid ? `Oldest unpaid earning is from ${esc(led.oldestUnpaid)}.` : led.onWay ? "" : "Nothing is waiting to be paid. 👍"}${r.myStrikes ? ` <span style="color:#b45309;">⏰ Late marks this month: ${r.myStrikes}${r.myStrikes >= 3 ? " (three in a month, Rule 14)" : ""}.</span>` : ""}</p>${bankMine_(led)}
 </div>`;
 const tgt = Number(me2.target || 0);
 const done = me2.month.confirmed;
@@ -4049,10 +4050,10 @@ const teamMonths_ = [[r.month, ""]].concat((r.isDirector && r.summary && r.summa
 const teamHtml = r.isDirector && r.team ? `<div class="card pol-mcard" id="polTeamCard">
 <h3 style="font-size:15px;">👑 Team</h3>
 ${teamMonths_.length > 1 ? `<div class="xp-ch tm-mon" role="group" aria-label="Month">${teamMonths_.slice(0, 6).map((m, i) => `<button type="button" data-tm="${esc(m[0])}" class="${i ? "" : "on"}" onclick="policyTeamMonth_('${esc(m[0])}')">${esc(policyMonthName_(m[0]).replace(/^(\w{3})\w* 20(\d\d)$/, "$1 $2"))}</button>`).join("")}</div>` : ""}
-<div id="polTeamBody">${teamCards_(r)}</div>
+${bankLine_(r)}<div id="polTeamBody">${teamCards_(r)}</div>
 ${r.notTagged ? `<button type="button" class="tm-fix" onclick="crmSrcSheet_()">⚠ ${r.notTagged} lead${r.notTagged === 1 ? " has" : "s have"} no Lead Source yet <b>Open</b></button>` : ""}
 ${r.ledgerTotals ? policyMarkPaidForm_(todayIso) : ""}
-<details class="how"><summary>How this is worked out</summary><p>Shares of the 85% left after the 15% fund: Director 40%, setter 40%, lead source 20% (source counted only after the parent form is in the CRM and the lead is allotted). "Earned" = commission collected. Your own share is not paid to you separately, so it has no Paid or To pay. Rank is by confirmed tuitions, then conversion %, then ₹400 registrations completed; "Confirmed" there counts leads given in that month. Coordinators see only counts of each other${r.settings && r.settings.showAmounts ? " and, because you turned it on in Settings, the amounts" : ""}.</p></details>
+<details class="how"><summary>How this is worked out</summary><p>Shares of the 85% left after the 15% fund: Director 40%, setter 40%, lead source 20% (source counted only after the parent form is in the CRM and the lead is allotted). "Earned" = commission collected. "On the way" = paid online, not in the bank yet (2 to 3 days). "To pay" = can be paid now. Your own share is not paid to you separately, so it has no Paid or To pay. Rank is by confirmed tuitions, then conversion %, then ₹400 registrations completed; "Confirmed" there counts leads given in that month. Coordinators see only counts of each other${r.settings && r.settings.showAmounts ? " and, because you turned it on in Settings, the amounts" : ""}.</p></details>
 </div>` : "";
 const sm = r.summary || null;
 const expRows = (sm && sm.expenses) || [];
@@ -4227,11 +4228,11 @@ const flags = (outC_.length ? [{ kind: "outcallb", key: "outcallb", canResolve: 
   detail: outC_.slice(0, 4).map(f => nm_(f.leadId) + ": " + f.detail).join("\n") + (outC_.length > 4 ? "\n…and " + (outC_.length - 4) + " more" : "") }] : []).concat(flagsAll_.filter(f => f.kind !== "outreach" && f.kind !== "outnomatch" && f.kind !== "outnoreply" && f.kind !== "outcall")).concat(outF_.length ? [{ kind: "outboard", key: "outboard", canResolve: false,
   title: outF_.length + " lead" + (outF_.length === 1 ? "" : "s") + " to send to teachers",
   detail: outF_.slice(0, 4).map(f => f.title).join("\n") + (outF_.length > 4 ? "\n…and " + (outF_.length - 4) + " more" : "") + "\nOpen the screen: see the teachers, tick or add, and send." }] : []);
-const flagIcon = k => ({ outcallb: "📞", outboard: "📤", payunlinked: "🔗", outnomatch: "📭", outreach: "📨", round: "🔁", rule: "⚖️", person: "🙅", pending: "⏳", suggestion: "💡", regs: "🧾", manual: "🧾", dispute: "⚠️", leadsrc: "📞", srcreq: "🔒", late: "⏰", close: "📅", unpaid: "💸", pcash: "💵" })[k] || "🚩";
+const flagIcon = k => ({ bank: "🏦", issue: "🛠️", outcallb: "📞", outboard: "📤", payunlinked: "🔗", outnomatch: "📭", outreach: "📨", round: "🔁", rule: "⚖️", person: "🙅", pending: "⏳", suggestion: "💡", regs: "🧾", manual: "🧾", dispute: "⚠️", leadsrc: "📞", srcreq: "🔒", late: "⏰", close: "📅", unpaid: "💸", pcash: "💵" })[k] || "🚩";
 const flagsHtml = r.isDirector ? `<details class="card pol-alert" style="border:2px solid ${flags.length ? "#f87171" : "#86efac"};background:${flags.length ? "#fef2f2" : "#f0fdf4"};"${flags.length && flags.length <= 2 ? " open" : ""}>
 <summary class="pol-alert-s" style="color:${flags.length ? "#991b1b" : "#166534"};">🚩 Needs attention (${flags.length})${flags.length ? ` <span class="pol-alert-h">Tap to ${flags.length <= 2 ? "close" : "open"}</span>` : ""}</summary>
 ${r.rulesEdited ? `<div style="margin:6px 0 10px;padding:8px;border-radius:8px;background:#fff7ed;font-size:13px;">You changed the rules after the last agreement round. When you are ready, start a new round. Everyone (you too) will then answer again, once.<br><button type="button" class="btn btn-sm" style="margin-top:6px;background:#ea580c;color:#fff;" onclick="policyOpenRound()">🔁 Start new agreement round</button></div>` : ""}
-${flags.length ? (() => { const rowF_ = f => `<div style="padding:8px 0;border-top:1px solid #fecaca;font-size:13px;"><b>${flagIcon(f.kind)} ${esc(f.title)}</b><div style="white-space:pre-line;color:#334155;margin-top:2px;">${esc(String(f.detail || "").replace("in Settings on the policies page", "in More > Director Settings"))}</div><div style="margin-top:4px;display:flex;gap:6px;flex-wrap:wrap;">${f.kind === "rule" && f.ruleNo && f.key.indexOf("discuss|") === 0 ? `<button type="button" class="btn btn-outline btn-sm" onclick="policyRuleStatus('${esc(f.ruleNo)}','Agreed')">✅ Mark rule as agreed (final)</button>` : ""}${f.kind === "outcallb" ? `<button type="button" class="btn btn-green btn-sm" onclick="crmOutBoard_('', null, 'sent')">📞 Open and call</button>` : ""}${f.kind === "outboard" ? `<button type="button" class="btn btn-green btn-sm" onclick="crmOutBoard_()">📤 Open</button>` : ""}${f.kind === "payunlinked" ? `<button type="button" class="btn btn-green btn-sm" onclick="crmPayLink_()">🔗 Open</button>` : ""}${f.kind === "outnomatch" ? `<button type="button" class="btn btn-outline btn-sm" onclick="policyAdmin_({ op: 'outreachDecide', row: ${Number(f.objRow)}, decision: 'dismiss' }, '✓ Removed.')">✕ OK, remove</button>` : ""}${f.kind === "outreach" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyOutreach(${Number(f.objRow)},'send')">✅ Send</button><button type="button" class="btn btn-outline btn-sm" onclick="policyOutreach(${Number(f.objRow)},'edit')">✏️ Edit</button><button type="button" class="btn btn-red btn-sm" onclick="policyOutreach(${Number(f.objRow)},'skip')">⏭ Skip</button>` : ""}${f.kind === "srcreq" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyDecideSource(${Number(f.objRow)},'approve')">✅ Approve change</button><button type="button" class="btn btn-red btn-sm" onclick="policyDecideSource(${Number(f.objRow)},'reject')">❌ Keep old source</button>${f.leadId && (crmData.leads || []).some(x => String(x.id) === String(f.leadId)) ? `<button type="button" class="btn btn-primary btn-sm" onclick="openLeadModal('${esc(f.leadId)}')">📂 Open lead</button>` : ""}` : ""}${(f.kind === "dispute" && f.restoreTo && f.leadId) ? `<button type="button" class="btn btn-green btn-sm" data-to="${esc(f.restoreTo)}" onclick="policyDecideSource(${Number(f.objRow)},'restore',this.dataset.to)">↩ Put back ${esc(f.restoreTo)}</button>` : ""}${f.kind === "leadsrc" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyConfirmLeadSource('${esc(f.leadId)}','Confirmed')">Confirm source</button><button type="button" class="btn btn-red btn-sm" onclick="policyConfirmLeadSource('${esc(f.leadId)}','Rejected')">Remove source</button>` : ""}${f.kind === "manual" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyReviewManual('${esc(f.paymentId)}','Confirmed')">Confirm</button><button type="button" class="btn btn-red btn-sm" onclick="policyReviewManual('${esc(f.paymentId)}','Rejected')">Reject</button>` : ""}${f.kind === "pcash" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyReviewParentFee('${esc(f.entryId)}','Confirmed')">Confirm</button><button type="button" class="btn btn-red btn-sm" onclick="policyReviewParentFee('${esc(f.entryId)}','Rejected')">Reject</button>` : ""}${f.kind === "late" && f.lateKey ? `<button type="button" class="btn btn-outline btn-sm" onclick="policyExcuseLate('${esc(f.lateKey)}')">Excuse</button>` : ""}${f.kind === "close" && f.month ? `<button type="button" class="btn btn-primary btn-sm" onclick="policyCloseMonth('${esc(f.month)}')">Close ${esc(policyMonthName_(f.month))}</button>` : ""}${f.canResolve ? `<button type="button" class="btn btn-outline btn-sm" onclick="policyResolveFlag('${esc(f.key)}', this.dataset.title)" data-title="${esc(f.title)}">✔ Mark resolved</button>` : ""}</div></div>`; const late_ = flags.filter(f => f.kind === "late" && / was late on lead /.test(f.title || "")), other_ = flags.filter(f => late_.indexOf(f) === -1); const by_ = {}; late_.forEach(f => { const n = String(f.title).split(" was late on lead ")[0]; (by_[n] = by_[n] || []).push(f); }); const sumOf_ = n => other_.filter(f => f.kind === "late" && String(f.title || "").indexOf(n + " has ") === 0); const usedSum_ = [];
+${flags.length ? (() => { const rowF_ = f => `<div style="padding:8px 0;border-top:1px solid #fecaca;font-size:13px;"><b>${flagIcon(f.kind)} ${esc(f.title)}</b><div style="white-space:pre-line;color:#334155;margin-top:2px;">${esc(String(f.detail || "").replace("in Settings on the policies page", "in More > Director Settings"))}</div><div style="margin-top:4px;display:flex;gap:6px;flex-wrap:wrap;">${f.kind === "rule" && f.ruleNo && f.key.indexOf("discuss|") === 0 ? `<button type="button" class="btn btn-outline btn-sm" onclick="policyRuleStatus('${esc(f.ruleNo)}','Agreed')">✅ Mark rule as agreed (final)</button>` : ""}${f.kind === "issue" ? `<button type="button" class="btn btn-navy btn-sm" onclick="document.getElementById('crmNeedsSheet')&&(document.getElementById('crmNeedsSheet').style.display='none');crmIssues_()">See reports</button>` : ""}${f.kind === "bank" ? `<button type="button" class="btn btn-green btn-sm" onclick="document.getElementById('crmNeedsSheet')&&(document.getElementById('crmNeedsSheet').style.display='none');crmBank_()">🏦 Reached bank</button>` : ""}${f.kind === "outcallb" ? `<button type="button" class="btn btn-green btn-sm" onclick="crmOutBoard_('', null, 'sent')">📞 Open and call</button>` : ""}${f.kind === "outboard" ? `<button type="button" class="btn btn-green btn-sm" onclick="crmOutBoard_()">📤 Open</button>` : ""}${f.kind === "payunlinked" ? `<button type="button" class="btn btn-green btn-sm" onclick="crmPayLink_()">🔗 Open</button>` : ""}${f.kind === "outnomatch" ? `<button type="button" class="btn btn-outline btn-sm" onclick="policyAdmin_({ op: 'outreachDecide', row: ${Number(f.objRow)}, decision: 'dismiss' }, '✓ Removed.')">✕ OK, remove</button>` : ""}${f.kind === "outreach" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyOutreach(${Number(f.objRow)},'send')">✅ Send</button><button type="button" class="btn btn-outline btn-sm" onclick="policyOutreach(${Number(f.objRow)},'edit')">✏️ Edit</button><button type="button" class="btn btn-red btn-sm" onclick="policyOutreach(${Number(f.objRow)},'skip')">⏭ Skip</button>` : ""}${f.kind === "srcreq" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyDecideSource(${Number(f.objRow)},'approve')">✅ Approve change</button><button type="button" class="btn btn-red btn-sm" onclick="policyDecideSource(${Number(f.objRow)},'reject')">❌ Keep old source</button>${f.leadId && (crmData.leads || []).some(x => String(x.id) === String(f.leadId)) ? `<button type="button" class="btn btn-primary btn-sm" onclick="openLeadModal('${esc(f.leadId)}')">📂 Open lead</button>` : ""}` : ""}${(f.kind === "dispute" && f.restoreTo && f.leadId) ? `<button type="button" class="btn btn-green btn-sm" data-to="${esc(f.restoreTo)}" onclick="policyDecideSource(${Number(f.objRow)},'restore',this.dataset.to)">↩ Put back ${esc(f.restoreTo)}</button>` : ""}${f.kind === "leadsrc" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyConfirmLeadSource('${esc(f.leadId)}','Confirmed')">Confirm source</button><button type="button" class="btn btn-red btn-sm" onclick="policyConfirmLeadSource('${esc(f.leadId)}','Rejected')">Remove source</button>` : ""}${f.kind === "manual" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyReviewManual('${esc(f.paymentId)}','Confirmed')">Confirm</button><button type="button" class="btn btn-red btn-sm" onclick="policyReviewManual('${esc(f.paymentId)}','Rejected')">Reject</button>` : ""}${f.kind === "pcash" ? `<button type="button" class="btn btn-green btn-sm" onclick="policyReviewParentFee('${esc(f.entryId)}','Confirmed')">Confirm</button><button type="button" class="btn btn-red btn-sm" onclick="policyReviewParentFee('${esc(f.entryId)}','Rejected')">Reject</button>` : ""}${f.kind === "late" && f.lateKey ? `<button type="button" class="btn btn-outline btn-sm" onclick="policyExcuseLate('${esc(f.lateKey)}')">Excuse</button>` : ""}${f.kind === "close" && f.month ? `<button type="button" class="btn btn-primary btn-sm" onclick="policyCloseMonth('${esc(f.month)}')">Close ${esc(policyMonthName_(f.month))}</button>` : ""}${f.canResolve ? `<button type="button" class="btn btn-outline btn-sm" onclick="policyResolveFlag('${esc(f.key)}', this.dataset.title)" data-title="${esc(f.title)}">✔ Mark resolved</button>` : ""}</div></div>`; const late_ = flags.filter(f => f.kind === "late" && / was late on lead /.test(f.title || "")), other_ = flags.filter(f => late_.indexOf(f) === -1); const by_ = {}; late_.forEach(f => { const n = String(f.title).split(" was late on lead ")[0]; (by_[n] = by_[n] || []).push(f); }); const sumOf_ = n => other_.filter(f => f.kind === "late" && String(f.title || "").indexOf(n + " has ") === 0); const usedSum_ = [];
  return other_.filter(f => f.kind !== "late").map(rowF_).join("") + Object.keys(by_).map(n => { if (by_[n].length === 1) return rowF_(by_[n][0]); const sm = sumOf_(n); sm.forEach(f => usedSum_.push(f)); return `<details class="pol-late-grp"><summary><span>⏰ <b>${esc(n)}</b> — ${by_[n].length} late marks</span><small>Tap to see all</small></summary>${sm.map(rowF_).join("")}${by_[n].map(rowF_).join("")}</details>`; }).join("") + other_.filter(f => f.kind === "late" && usedSum_.indexOf(f) === -1).map(rowF_).join(""); })() : `<p style="font-size:13px;color:#166534;">Nothing needs your attention right now. 👍</p>`}
 <p class="fin-r" style="font-size:11.5px;color:var(--muted);margin-top:6px;">After you discuss and finalise a rule: edit its text in the StaffPolicy sheet if needed, mark it as agreed here, then start a new agreement round.</p>
 </details>` : "";
@@ -4990,17 +4991,59 @@ else toast("⚠ " + ((r && r.message) || "Could not do it."));
 });
 }
 // Printable monthly summary for the team meeting
+/* 29 Dec 2026: ON THE WAY TO THE BANK (online payments only). Nobody's share changes; it only says what can be paid today. */
+/* 30 Dec 2026: MONTHLY CHECK (Director only): the month's online payments beside the PhonePe / Razorpay report. It changes no payment and no share. */
+function mcLine_(r) { const m = r && r.monthCheck; if (!m || !m.show || !currentUser || currentUser.role !== "director") return ""; const n = policyEsc_(policyMonthName_(m.month)); return `<button type="button" class="bk-l mc-l${m.done ? " ok" : ""}" onclick="event.stopPropagation();crmMonthCheck_('${policyEsc_(m.month)}')"><span><b>${m.done ? "✓ " + n + " is checked" : "Monthly check: " + n}</b><small>${m.done ? "Tap to see it again" : "Match the PhonePe and Razorpay reports"}</small></span><i>›</i></button>`; }
+async function crmMonthCheck_(month) {
+  if (!currentUser || currentUser.role !== "director") return;
+  const E = policyEsc_, R = policyRupees_, sh = crmSheet_("Monthly check", '<div id="mkB"><p class="te-old">Loading…</p></div>'); crmPage_(sh); const B = sh.querySelector("#mkB"), KEY = "alennMonthCheck_" + month; let r = null, st = { pp: "", rz: "", note: "", tick: {} };
+  try { st = Object.assign(st, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {} const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+  const num = v => { const x = String(v).replace(/[₹,\s]/g, ""); return /^\d+(\.\d{1,2})?$/.test(x) ? Number(x) : null; }, G = [["pp", "PhonePe", "PhonePe Business"], ["rz", "Razorpay", "Razorpay"]];
+  const say = k => { const v = num(st[k]), c = Number(r[k] || 0), d = v === null ? 0 : Math.round((v - c) * 100) / 100; return v === null ? ["", String(st[k]).trim() ? "Write only the amount" : ""] : Math.abs(d) <= 0.5 ? ["ok", "✓ Same"] : d > 0 ? ["bad", R(d) + " more in the report. A payment may be missing in the CRM."] : ["bad", R(-d) + " less in the report. Look for the payment that is not in the report."]; };
+  const upd = () => { G.forEach(g => { const x = say(g[0]), e = sh.querySelector("#mk_" + g[0]); if (e) { e.className = "mk-r " + x[0]; e.textContent = x[1]; } }); const off = G.some(g => say(g[0])[0] === "bad"), w = sh.querySelector("#mkNW"), go = sh.querySelector("#mkGo"); if (w) w.hidden = !off; if (go) { go.disabled = r.open || G.some(g => num(st[g[0]]) === null); go.textContent = r.open ? "Finish on or after the 1st" : "Month checked: save"; } G.forEach(g => { const l = r.rows.filter(x => x.gw === g[1]), e = sh.querySelector("#mkc_" + g[0]); if (e) e.textContent = l.filter(x => st.tick[x.id]).length + " of " + l.length + " found"; }); };
+  const row = x => `<label class="${st.tick[x.id] ? "on" : ""}"><input type="checkbox" value="${E(x.id)}"${st.tick[x.id] ? " checked" : ""}><span><b>${E(x.who)}</b><small>${E(policyDmy_(x.date))}${x.kind ? " · " + E(x.kind) : ""}${x.cancelled ? " · cancelled in the CRM" : ""}${x.way && !x.cancelled ? " · on the way" : ""}</small><small class="mk-id">${E(x.id)}</small></span><em>${R(x.amount)}</em></label>`;
+  const draw = () => {
+    const late = r.rows.filter(x => x.way && x.joined && !x.cancelled && x.days >= 3), lone = r.rows.filter(x => !x.joined && !x.cancelled), l = r.last, days = new Date(Number(month.slice(0, 4)), Number(month.slice(5, 7)), 0).getDate(), my = month.split("-").reverse().join("-");
+    B.innerHTML = `<div class="cg-k big"><span>${E(policyMonthName_(month))}: online payments in the CRM</span><b>${R(Number(r.pp) + Number(r.rz))}</b></div>` + (l ? `<p class="mk-d">✓ Checked on ${E(l.when)}${Number(l.diff) ? ". Difference: " + (Number(l.diff) < 0 ? "−" : "") + R(Math.abs(Number(l.diff))) : ". No difference"}${l.note ? ". " + E(l.note) : ""}</p>` : "") + (r.open ? `<p class="cg-w mk-o">This month is not over yet. You can look now. Finish it on or after the 1st.</p>` : "") +
+      `<h5>1. Write the totals from the reports</h5><p class="te-old">Open PhonePe Business and Razorpay. Choose 01-${my} to ${days}-${my}. Write the total received, before their charge. Write 0 if there is none.</p>` + G.map(g => `<div class="mk-g"><div><b>${g[2]}</b><small>In the CRM: ${R(r[g[0]])}</small></div><input class="input" id="mki_${g[0]}" inputmode="decimal" maxlength="12" placeholder="₹ report total" aria-label="${g[2]} report total" value="${E(st[g[0]])}"><p class="mk-r" id="mk_${g[0]}"></p></div>`).join("") +
+      `<h5>2. If the totals are different, find the payment</h5><p class="te-old">Tick each payment that you see in the report. What stays without a tick is not in the report. What is in the report but not here is missing in the CRM.</p>` + G.map(g => { const a = r.rows.filter(x => x.gw === g[1]); return a.length ? `<details class="mk-s"><summary><b>${g[2]}</b><span id="mkc_${g[0]}"></span></summary><div class="bk-r">${a.map(row).join("")}</div></details>` : `<p class="mk-n">${g[2]}: no payment in the CRM this month</p>`; }).join("") +
+      (late.length || lone.length ? `<h5>3. Needs your attention</h5>` + (late.length ? `<button type="button" class="cg-old" data-bank><span><b>${late.length} ${late.length === 1 ? "payment is" : "payments are"} on the way for 3 days or more</b><small>${R(late.reduce((t, x) => t + x.amount, 0))}. If it is in the bank, mark it.</small></span><i>Open ›</i></button>` : "") + (lone.length ? `<div class="cg-old" style="cursor:default"><span><b>${lone.length} ${lone.length === 1 ? "payment is" : "payments are"} not joined to a parent or tutor</b><small>${lone.map(x => E(x.who) + ": " + R(x.amount)).join("<br>")}</small></span></div>` : "") : "") +
+      `<div id="mkNW" hidden><label for="mkN">Why are the totals different?</label><textarea id="mkN" class="input" rows="2" maxlength="400" placeholder="For example: one refund of ₹400">${E(st.note)}</textarea></div><p class="te-old">Cash and direct UPI entries are not in these reports. This check changes no payment and no share.</p><div class="te-go"><button type="button" class="stp-ok" id="mkGo"></button></div>`; upd();
+  };
+  sh.oninput = e => { const i = e.target.id; if (i === "mki_pp" || i === "mki_rz") st[i.slice(4)] = e.target.value; else if (i === "mkN") st.note = e.target.value; else return; keep(); upd(); };
+  sh.onchange = e => { if (e.target.type !== "checkbox") return; st.tick[e.target.value] = e.target.checked; e.target.closest("label").classList.toggle("on", e.target.checked); keep(); upd(); };
+  sh.onclick = async e => {
+    if (e.target.closest("[data-again]")) { load(); return; } if (e.target.closest("[data-bank]")) { crmBank_(); return; }
+    const go = e.target.closest("#mkGo"); if (!go || go.disabled) return; if (G.some(g => say(g[0])[0] === "bad") && st.note.trim().length < 3) { toast("⚠ The totals are different. Write one line why."); sh.querySelector("#mkN").focus(); return; }
+    go.disabled = true; go.textContent = "Saving…"; if (await policyAdmin_({ op: "monthCheckSave", month: month, pp: st.pp, rz: st.rz, note: G.some(g => say(g[0])[0] === "bad") ? st.note : "" }, "✅ " + policyMonthName_(month) + " is checked")) { try { localStorage.removeItem(KEY); } catch (x) {} sh.remove(); document.documentElement.classList.remove("crm-lock"); try { crmMyBar_(); } catch (x) {} } else upd();
+  };
+  const load = async () => { B.innerHTML = '<p class="te-old">Loading…</p>'; let x = null; try { x = await postToBackend({ action: "staffPolicyAdmin", data: { op: "monthCheck", month: month } }); } catch (e) {} if (!sh.isConnected) return; if (!x || x.status !== "ok") { B.innerHTML = '<p class="te-old">Could not load. Check the internet.</p><div class="is-b"><button type="button" data-again>Try again</button></div>'; return; } r = x; draw(); }; load();
+}
+function bankLine_(r) { const a = r.bankPend || []; return a.length ? `<button type="button" class="bk-l" onclick="crmBank_()"><span><b>${policyRupees_(a.reduce((t, x) => t + Number(x.amount || 0), 0))} is on the way to the bank</b><small>Tap when it has reached</small></span><i>›</i></button>` : (r.bankDone || []).length ? `<button type="button" class="bk-u" onclick="crmBank_()">Online payments: all reached the bank</button>` : ""; }
+function bankMine_(led) { return led.onWay ? `<div class="bk-m"><b>${policyRupees_(led.onWay)} is on the way</b><p>The payment has come online. PhonePe takes 2 to 3 days to send it to the bank. You are paid after that.</p>${(led.way || []).length ? `<ul>${led.way.map(x => `<li><span>${policyEsc_(x.who)}<small>Paid on ${policyEsc_(policyDmy_(x.date))}</small></span><b>${policyRupees_(x.amount)}</b></li>`).join("")}</ul>` : ""}<details><summary>हिंदी में</summary><p>Payment online आ गया है। PhonePe से bank में पहुँचने में 2 से 3 दिन लगते हैं। उसके बाद आपका हिस्सा मिलेगा।</p></details></div>` : ""; }
+function crmBank_() {
+  const r = staffPolicyCache || {}, E = policyEsc_, R = policyRupees_, a = (r.bankPend || []).slice().sort((x, y) => y.days - x.days), nm = x => x.kind === "lead" ? polLeadNm_(String(x.who).replace(/^Lead /, "")) || x.who : x.who, ago = n => n === 0 ? "today" : n === 1 ? "yesterday" : n + " days ago";
+  const sh = crmSheet_("Reached bank", (a.length ? `<p class="te-old">Look in the bank account first. Tick what has come, then tap the button. PhonePe may keep its charge, so the bank amount can be a little less.</p><div class="bk-r">${a.map(x => `<label><input type="checkbox" value="${E(x.id)}" data-a="${Number(x.amount) || 0}"${x.days >= 2 ? " checked" : ""}><span><b>${E(nm(x))}</b><small>${x.kind === "lead" ? "Tuition fee" : "Registration"} · paid online ${ago(x.days)}</small></span><em>${R(x.amount)}</em></label>`).join("")}</div>` : `<p class="te-old">No online payment is on the way now.</p>`) +
+    ((r.bankDone || []).length ? `<details class="how"><summary>Marked as reached (last ${r.bankDone.length})</summary><div class="bk-r">${r.bankDone.map(x => `<div><span><b>${E(nm(x))}</b><small>${R(x.amount)} · ${E(policyDmy_(x.date))}</small></span><button type="button" data-u="${E(x.id)}">Undo</button></div>`).join("")}</div></details>` : "") + (a.length ? `<div class="te-go"><button type="button" class="stp-ok" id="bkGo">Reached bank</button></div>` : ""));
+  crmPage_(sh); const go = sh.querySelector("#bkGo"), on = () => [...sh.querySelectorAll(".bk-r input:checked")], say = () => { if (go) { const b = on(); go.disabled = !b.length; go.textContent = b.length ? "Reached bank: " + R(b.reduce((t, x) => t + Number(x.dataset.a), 0)) : "Tick what has reached"; } };
+  const shut = () => { sh.remove(); document.documentElement.classList.remove("crm-lock"); }; sh.onchange = say; say();
+  sh.onclick = async e => {
+    const u = e.target.closest("[data-u]"); if (u) { if (!await uiConfirm_("Undo this?\n\nIt goes back to “on the way to the bank”.")) return; u.disabled = true; if (await policyAdmin_({ op: "bankReached", ids: [u.dataset.u], undo: true }, "✅ Undone")) shut(); else u.disabled = false; return; }
+    if (!e.target.closest("#bkGo") || !go || go.disabled) return; const ids = on().map(x => x.value); go.disabled = true; go.textContent = "Saving…";
+    if (await policyAdmin_({ op: "bankReached", ids: ids }, "✅ Saved. The team's share can be paid now.")) shut(); else say();
+  };
+}
 function teamCards_(r, rep) { // rep = an earlier month's report; without it: this month
   const E = policyEsc_, R = policyRupees_, bd = {}, lt = {}; ((rep ? rep.board : r.leaderboard) || []).forEach(b => { bd[b.name] = b; }); (r.ledgerTotals || []).forEach(x => { if (x && x.name) lt[x.name] = x; });
   const names = r.team.map(x => x.name), co = names.filter(n => n !== "Rahul Sir").sort((a, b) => ((bd[a] || {}).rank || 9) - ((bd[b] || {}).rank || 9)), order = names.filter(n => n === "Rahul Sir").concat(co), row = (k, v) => `<div><span>${k}</span><b>${v}</b></div>`;
   return `<div class="tmc">${order.map(n => {
     const x = r.team.find(t => t.name === n), b = bd[n], l = lt[n], me = n === "Rahul Sir", any = b && (b.confirmed || b.regs);
-    const earned = rep ? Number((rep.earnings || {})[n] || 0) : Number(x.month.earnedDue || 0), conf = rep ? (b ? b.confirmed || 0 : null) : Number(x.month.confirmed || 0), due = me ? 0 : Number((rep ? (rep.pending || {})[n] : l && l.pending) || 0);
+    const earned = rep ? Number((rep.earnings || {})[n] || 0) : Number(x.month.earnedDue || 0), conf = rep ? (b ? b.confirmed || 0 : null) : Number(x.month.confirmed || 0), way = me ? 0 : Number((rep ? (rep.onWay || {})[n] : l && l.onWay) || 0), due = me ? 0 : Number((rep ? (rep.pending || {})[n] : l && l.pending) || 0) - way;
     const led = l ? Math.round(Number(l.earned || 0)) : null, all = Math.round(Number(x.all.earnedDue || 0));
-    const more = (rep ? "" : row("Expected from confirmed tuitions", R(x.all.expected))) + (me ? "" : (rep ? row("Paid in this month", R((rep.paid || {})[n] || 0)) : l ? row("Paid so far", R(l.paid)) : "") + row("To pay this person", R(due))) + (rep ? "" : row("Earned all time", R(all) + (l && led !== all ? ` <i>(ledger ${R(l.earned)})</i>` : "")) + row("Confirmed in all", x.all.confirmed) + row("Leads brought in all", x.all.leadsBrought))
+    const more = (rep ? "" : row("Expected from confirmed tuitions", R(x.all.expected))) + (me ? "" : (rep ? row("Paid in this month", R((rep.paid || {})[n] || 0)) : l ? row("Paid so far", R(l.paid)) : "") + (way ? row("On the way to the bank", R(way)) : "") + row("To pay this person", R(due))) + (rep ? "" : row("Earned all time", R(all) + (l && led !== all ? ` <i>(ledger ${R(l.earned)})</i>` : "")) + row("Confirmed in all", x.all.confirmed) + row("Leads brought in all", x.all.leadsBrought))
       + (b ? row("Leads given this month", b.assigned || 0) + row("Conversion", b.assigned ? b.conversion + "%" : "-") + row("₹400 registrations", b.regs || 0) + row("Leads brought this month", b.leadsBrought || 0) : "") + (!rep && x.target ? row("Target", typeof x.target === "object" ? x.target.need || "-" : x.target) : "");
     const fix = (k, t, ids) => k ? `<button type="button" class="tm-w" onclick="event.preventDefault();event.stopPropagation();crmLeadsSheet_('${t}', ((staffPolicyCache || {}).team || []).filter(t => t.name === '${E(n)}').map(t => t.${ids} || [])[0])">⚠ ${k} ${k === 1 ? "lead" : "leads"}: ${t.toLowerCase()} ›</button>` : "", warn = rep ? "" : fix(x.all.feeMissing, "No monthly fee written", "fixIds") + fix(x.all.partial, "Commission partly collected", "partIds");
-    return `<details class="tmc-p${me ? " me" : ""}"><summary><div class="tmc-h"><b>${E(n)}</b>${me ? "<span>You</span>" : any ? `<span>${["🥇", "🥈", "🥉"][b.rank - 1] || ""} #${b.rank}</span>` : ""}</div><div class="tmc-l">${conf === null ? "" : `<span><b>${conf}</b> confirmed</span>`}<span>Earned <b>${R(earned)}</b></span>${me ? "" : `<span class="${due > 0 ? "due" : ""}">To pay <b>${R(due)}</b></span>`}</div>${warn}</summary><div class="tmc-m">${more}</div></details>`; }).join("")}</div>`;
+    return `<details class="tmc-p${me ? " me" : ""}"><summary><div class="tmc-h"><b>${E(n)}</b>${me ? "<span>You</span>" : any ? `<span>${["🥇", "🥈", "🥉"][b.rank - 1] || ""} #${b.rank}</span>` : ""}</div><div class="tmc-l">${conf === null ? "" : `<span><b>${conf}</b> confirmed</span>`}<span>Earned <b>${R(earned)}</b></span>${way ? `<span class="way">On the way <b>${R(way)}</b></span>` : ""}${me ? "" : `<span class="${due > 0 ? "due" : ""}">To pay <b>${R(due)}</b></span>`}</div>${warn}</summary><div class="tmc-m">${more}</div></details>`; }).join("")}</div>`;
 }
 async function policyTeamMonth_(m) {
   const r = staffPolicyCache, body = document.getElementById("polTeamBody"); if (!r || !body) return;
@@ -5044,9 +5087,23 @@ function crmSrcSheet_(done) {
 function crmComing_() {
   const c = staffPolicyCache || {}, E = policyEsc_, dir = !!c.isDirector;
   if (!Array.isArray(c.coming)) { crmMoneyCard_(dir ? "team" : "earn", dir ? "#polTeamCard" : ".pol-mhero"); return; } // old StaffPolicy.gs
-  const a = c.coming.slice().sort((x, y) => y.amt - x.amt), sum = a.reduce((t, x) => t + Number(x.amt || 0), 0);
-  const sh = crmSheet_("Coming (confirmed)", a.length ? `<div class="lk-l cm-l" style="margin-top:8px;">${a.map(x => `<button type="button" data-id="${E(x.id)}"><span><b>${E(x.name || "Parent")}</b><small>${E([dir ? x.staff || "No coordinator" : "", x.fee ? "Commission " + policyRupees_(x.commission) : "Monthly fee not filled in"].filter(Boolean).join(" · "))}</small>${x.left ? `<small class="wa">Part received. ${policyRupees_(x.left)} left</small>` : ""}${x.partNoAmt ? `<small class="wa">Part received, but the amount is not entered</small>` : ""}${dir && x.noSource ? `<small class="wa">20% waits: Lead Source not set</small>` : ""}</span><i>${policyRupees_(x.amt)}</i></button>`).join("")}</div><div class="cm-t"><span>Total</span><b>${policyRupees_(sum)}</b></div><p class="ff-note">${dir ? "The team's share (yours included) after the 15% fund." : "Your share."} It is counted when the commission is received. Of a part payment, only the rest is here.</p>` : `<p class="ff-note">No confirmed tuition is waiting for its commission.</p>`);
-  sh.querySelectorAll("[data-id]").forEach(b => { b.onclick = () => crmOpenFrom_(sh, b.dataset.id); });
+  const R = policyRupees_, me = (currentUser || {}).name || "", now = crmTodayIso_().slice(0, 7), find = id => (crmData.leads || []).find(l => String(l.id) === String(id)), short = m => m ? policyMonthName_(m).replace(/^([A-Za-z]{3})[a-z]*\s+(\d{4})$/, "$1 $2") : "No date";
+  const all = c.coming.map(x => { const l = find(x.id), d = String(x.date || (l && l.confirmedDate) || "").slice(0, 10), due = x.partNoAmt || !x.fee ? 0 : Number(x.left || x.commission || 0), cutF = Math.round(due * 0.15), rest = Math.max(0, due - Number(x.amt || 0)), hold = dir && (x.noSource || x.noSetter) ? Math.max(0, rest - cutF) : 0; return { x, l, d, m: /^\d{4}-\d{2}/.test(d) ? d.slice(0, 7) : "", due, hold, fund: rest - hold }; }).sort((p, q) => q.due - p.due);
+  const ms = all.map(o => o.m).filter((m, i, y) => y.indexOf(m) === i).sort((p, q) => (q || "0").localeCompare(p || "0")), sum = (l, k) => l.reduce((t, o) => t + Number(k === "amt" ? o.x.amt || 0 : o[k]), 0);
+  let cur = ms.indexOf(now) > -1 ? now : "all";
+  const sh = crmSheet_("Coming (confirmed)", '<div id="cgB"></div>'); crmPage_(sh);
+  const sv = p => `<svg class="nv" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`, days = d => { const n = Math.round((new Date(crmTodayIso_() + "T12:00:00") - new Date(d + "T12:00:00")) / 864e5); return n < 0 ? "Starts " + policyDmy_(d) : n === 0 ? "Confirmed today" : `Confirmed ${n} ${n === 1 ? "day" : "days"} ago`; };
+  const card = o => { const x = o.x, mine = dir || x.staff === me, ph = mine && o.l ? cleanWaPhone(o.l.phone) : "";
+    return `<article class="cg-c"><button type="button" class="cg-o" data-id="${E(x.id)}"><b>${E(x.name || "Parent")}</b><i>›</i><small>${E([dir ? x.staff || "No coordinator" : x.staff && x.staff !== me ? x.staff + " collects this" : "", o.d ? days(o.d) : ""].filter(Boolean).join(" · "))}</small></button>` +
+      (x.partNoAmt ? `<p class="cg-w">Part received, but the amount is not entered</p>` : !x.fee ? `<p class="cg-w">Monthly fee not filled in</p>` : `<div class="cg-n"><span>To collect<b>${R(o.due)}</b></span><span>${dir ? "Team share" : "Your share"}<b>${R(x.amt)}</b></span></div>`) +
+      (x.left ? `<p class="cg-w">Part received. ${R(x.left)} left</p>` : "") + (dir && x.noSource ? `<p class="cg-w">20% waits: Lead Source not set</p>` : "") + (dir && x.noSetter ? `<p class="cg-w">No coordinator on this lead</p>` : "") +
+      (ph || (dir && x.noSource) ? `<div class="cg-a">${ph ? `<a class="cl" href="tel:${E(trTel_(o.l.phone))}">${sv('<path d="M6 3h3l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/>')}Call</a><a class="wa" target="_blank" rel="noopener" href="${E(buildWaUrl(leadWaPhone_(o.l), ""))}">${sv('<path d="M4 20l1.500-4.500A8 8 0 1 1 8.500 18.500zM9 10h6M9 13.500h4"/>')}WhatsApp</a>` : ""}${dir && x.noSource ? `<button type="button" class="sr">Set Lead Source</button>` : ""}</div>` : "") + `</article>`; };
+  const draw = () => { const l = cur === "all" ? all : all.filter(o => o.m === cur), old = cur === "all" ? [] : all.filter(o => o.m !== cur && (!o.m || o.m < cur)), hold = sum(l, "hold");
+    sh.querySelector("#cgB").innerHTML = !all.length ? `<p class="ff-note">No confirmed tuition is waiting for its commission.</p>` : `<div class="cg-m" role="group" aria-label="Month"><button type="button" data-m="all" class="${cur === "all" ? "on" : ""}" aria-pressed="${cur === "all"}">All<b>${all.length}</b></button>${ms.map(m => `<button type="button" data-m="${E(m)}" class="${cur === m ? "on" : ""}" aria-pressed="${cur === m}">${E(short(m))}<b>${all.filter(o => o.m === m).length}</b></button>`).join("")}</div>` +
+      `<div class="cg-s"><div class="cg-k big"><span>To collect from parents</span><b>${R(sum(l, "due"))}</b></div>${dir ? `<div class="cg-k"><span>15% fund</span><b>${R(sum(l, "fund"))}</b></div>` : ""}<div class="cg-k cm-t ok"><span>${dir ? "Team share" : "Your share"}</span><b>${R(sum(l, "amt"))}</b></div>${hold ? `<div class="cg-k wt"><span>Waiting: ${l.some(o => o.x.noSetter) ? "Lead Source or coordinator" : "Lead Source"} not set</span><b>${R(hold)}</b></div>` : ""}</div>` +
+      (old.length ? `<button type="button" class="cg-old" data-m="${ms.filter(m => m !== cur && (!m || m < cur)).length === 1 ? E(old[0].m) : "all"}"><span><b>${old.length} older ${old.length === 1 ? "tuition is" : "tuitions are"} still to be collected</b><small>${R(sum(old, "due"))} to collect</small></span><i>See ›</i></button>` : "") +
+      `<div class="cg-l">${l.map(card).join("")}</div><details class="how cg-h"><summary>How is this counted?</summary><p>${dir ? "To collect: the commission still to come from the parent. 15% goes to the fund. Team share is what is left for everybody, yours included. " : "To collect: the commission still to come from the parent. Your share: what you get from it. "}It is counted as earned when the commission is received. Of a part payment, only the rest is here. The month is the month in which the tuition was confirmed.</p><p>${dir ? "To collect: parent से अभी लेना बाकी commission। उसमें से 15% fund में जाता है। Team share: बाकी रकम, जो सबमें बँटती है और उसमें आपका हिस्सा भी है। " : "To collect: parent से अभी लेना बाकी commission। Your share: उसमें से आपका हिस्सा। "}Commission आने पर ही यह कमाई में गिना जाता है। आधा पैसा आ चुका हो तो यहाँ सिर्फ बाकी दिखता है। महीना वह है जिसमें tuition पक्की हुई।</p></details>`; };
+  draw(); sh.onchange = null; sh.onclick = e => { const m = e.target.closest("[data-m]"); if (m) { cur = m.dataset.m; draw(); const b = sh.querySelector(".crm-cr-box"); if (b) b.scrollTop = 0; return; } if (e.target.closest(".sr")) { crmSrcSheet_(); return; } const o = e.target.closest("[data-id]"); if (!o) return; if (find(o.dataset.id)) crmOpenFrom_(sh, o.dataset.id); else toast("ℹ️ This lead is with another coordinator."); };
 }
 function crmLeadsSheet_(title, ids) { // the leads behind a warning; a tap opens the lead
   const a = (ids || []).map(id => (crmData.leads || []).find(l => String(l.id) === String(id))).filter(Boolean), E = policyEsc_;
@@ -5440,7 +5497,7 @@ function crmLinkSheet_(k) {
   const me = (currentUser || {}).name || "", code = Object.keys(LEAD_REF_CODES).find(x => LEAD_REF_CODES[x] === me); if (!code) { toast("⚠ Your link is not ready yet. Tap Sync and try again."); return; }
   const url = "https://mytuitiontutor.com/?ref=" + code + (k === "t" ? "#tutor-registration" : "#book-free-demo");
   const msg = (k === "t" ? "Namaste 🙏\nPlease fill this short form to register as a home tutor with Alenn Tuition Bureau:\n" : "Namaste 🙏\nPlease fill this short form for the free demo class. We will then call you with suitable tutors:\n") + url + "\n— " + me + ", Alenn Tuition Bureau";
-  const sh = crmSheet_(k === "t" ? "Tutor links" : "Parent links", `<h4 class="lkx-h">📝 ${k === "t" ? "Tutor" : "Parent"} form link</h4><p class="lkx-u">${esc(url)}</p><a class="stp-wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(msg)}">Send on WhatsApp</a><button type="button" class="lkx-c">Copy link</button><p class="ff-note">A form filled from this link comes in your name.</p>`);
+  const sh = crmSheet_(k === "t" ? "Tutor links" : "Parent links", lkInSheet_(k) + `<h4 class="lkx-h">📝 ${k === "t" ? "Tutor" : "Parent"} form link</h4><p class="lkx-u">${esc(url)}</p><a class="stp-wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(msg)}">Send on WhatsApp</a><button type="button" class="lkx-c">Copy link</button><p class="ff-note">A form filled from this link comes in your name.</p>`);
   sh.querySelector(".lkx-c").onclick = function () { policyCopyLink_(this, url); };
   if (k === "t") feeLinkAdd_(sh, code, me);
   if (k === "t") { // 26 Dec 2026: the Tutor app, for teachers who are registered already
@@ -5624,7 +5681,7 @@ function crmTodayRenderStaff_(box) {
   if (!r) earnRow = row("", "💰", "Money earned today", "loading…", "…", "crmMoneyCard_('earn','#polMyLedger')");
   else {
     const lbl = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
-    const lines = ((r.myLedger || {}).lines || []).filter(x => String(x.when || "").indexOf(lbl) === 0 && !/cancel/i.test(x.status || ""));
+    const lines = ((r.myLedger || {}).lines || []).filter(x => String(x.when || "").indexOf(lbl) === 0 && !/cancel|^paid$/i.test(x.status || ""));
     const tot = lines.reduce((a, x) => a + Number(x.amount || 0), 0);
     earnRow = row(lines.length ? "warn" : "", "💰", "Money earned today", lines.length ? "tuition payments completed for your leads" : "nothing new today", R(tot), "crmMoneyCard_('earn','#polMyLedger')")
       + list(lines, x => `<div class="crm-tlead" onclick="crmMoneyCard_('earn','#polMyLedger')">💵 ${esc(x.related || x.type || "Payment")} · <b>${R(x.amount)}</b></div>`);
@@ -5898,25 +5955,25 @@ function crmMyBar_() {
       const t = (r.team || []);
       const earnedM = t.reduce((a, x) => a + Number((x.month || {}).earnedDue || 0), 0);
       const coming = t.reduce((a, x) => a + Number((x.all || {}).expected || 0), 0);
-      const pend = (r.ledgerTotals || []).filter(x => x.name !== "Rahul Sir").reduce((a, x) => a + Number(x.pending || 0), 0);
+      const pend = (r.ledgerTotals || []).filter(x => x.name !== "Rahul Sir").reduce((a, x) => a + Number(x.toPay === undefined ? x.pending || 0 : x.toPay), 0);
       const todayIn = (r.parentPays || []).filter(x => x.date === today).reduce((a, x) => a + Number(x.amount || 0), 0)
         + (r.parentCash || []).filter(x => x.date === today && !x.cancelled && !x.pending && !x.rejected).reduce((a, x) => a + Number(x.amount || 0), 0)
         + (r.regs || []).filter(x => x.date === today && !x.pending && !x.cancelled).reduce((a, x) => a + Number(x.amount || 0), 0);
       const mineM = Number((((t.find(x => x.name === "Rahul Sir") || {}).month) || {}).earnedDue || 0);
-      lines = netLine + (pend > 0 ? moneyLine_("due", "👥 Staff to be paid", [], R(pend), "crmMoneyCard_('team','#polTeamCard')") : "");
+      lines = netLine + (pend > 0 ? moneyLine_("due", "👥 Staff to be paid", [], R(pend), "crmMoneyCard_('team','#polTeamCard')") : "") + mcLine_(r);
       cards = moneyBox_("today", "Today in", R(todayIn), "crmMoneyCard_('sum','.pol-fsum')") + moneyBox_("", "Collected this month", R(sm.totalCollection), "crmMoneyCard_('sum','.pol-fsum')") + moneyBox_("", "👑 You earned this month", R(mineM), "crmMoneyCard_('team','#polTeamCard')") + moneyBox_("", "Coming (confirmed)", R(coming), "crmComing_()");
       more = moneyBox_("", "Team earned this month", R(earnedM - mineM), "crmMoneyCard_('team','#polTeamCard')", "Coordinators only, without your share") + moneyBox_("", "Everybody earned (you + team)", R(earnedM), "crmMoneyCard_('team','#polTeamCard')") + (pend > 0 ? "" : moneyBox_("", "Staff to be paid", R(pend), "crmMoneyCard_('team','#polTeamCard')")) + newBox;
     } else {
       const m = r.me || {}, lg = r.myLedger || {};
       const lbl = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
-      const todayEarned = (lg.lines || []).filter(x => String(x.when || "").indexOf(lbl) === 0 && !/cancel/i.test(x.status || "")).reduce((a, x) => a + Number(x.amount || 0), 0);
+      const todayEarned = (lg.lines || []).filter(x => String(x.when || "").indexOf(lbl) === 0 && !/cancel|^paid$/i.test(x.status || "")).reduce((a, x) => a + Number(x.amount || 0), 0);
       if (nw) {
       lines = ""; // 27 Dec 2026: the bureau's net is in the closed "Bureau" box at the bottom
       } else {
       lines = moneyLine_("", "💰 You earned this month", ["Received this month: " + R(lg.paidMonth)], R((m.month || {}).earnedDue), "crmMoneyCard_('earn','#polMyLedger')") + moneyLine_("", "⏳ Still to receive", ["All months"], R(Math.max(0, Number(lg.pending || 0))), "crmMoneyCard_('earn','#polMyLedger')") + netLine;
       }
       if (nw) {
-      cards = moneyBox_("today", "Earned today", R(todayEarned), "crmMoneyCard_('earn','#polMyLedger')") + moneyBox_("", "💰 You earned this month", R((m.month || {}).earnedDue), "crmMoneyCard_('earn','#polMyLedger')") + moneyBox_("", "Still to receive", R(Math.max(0, Number(lg.pending || 0))), "crmMoneyCard_('earn','#polMyLedger')", "All months") + moneyBox_("", "Coming (confirmed)", R((m.all || {}).expected), "crmComing_()");
+      cards = moneyBox_("today", "Earned today", R(todayEarned), "crmMoneyCard_('earn','#polMyLedger')") + moneyBox_("", "💰 You earned this month", R((m.month || {}).earnedDue), "crmMoneyCard_('earn','#polMyLedger')") + moneyBox_("", "Still to receive", R(Math.max(0, Number(lg.pending || 0))), "crmMoneyCard_('earn','#polMyLedger')", lg.onWay ? R(lg.onWay) + " is on the way to the bank" : "All months") + moneyBox_("", "Coming (confirmed)", R((m.all || {}).expected), "crmComing_()");
       more = moneyBox_("", "Received this month", R(lg.paidMonth), "crmMoneyCard_('earn','#polMyLedger')") + moneyBox_("ok", "Received (all time)", R(lg.paid), "crmMoneyCard_('earn','#polMyLedger')");
       } else {
       cards = `<div class="crm-mc today" role="button" tabindex="0" onclick="event.stopPropagation();crmMoneyCard_('earn','#polMyLedger');"><span>Earned today</span><b>${R(todayEarned)}</b></div><div class="crm-mc" role="button" tabindex="0" onclick="event.stopPropagation();crmMoneyCard_('earn','.pol-mhero');"><span>Coming (confirmed)</span><b>${R((m.all || {}).expected)}</b></div><div class="crm-mc ok" role="button" tabindex="0" onclick="event.stopPropagation();crmMoneyCard_('earn','#polMyLedger');"><span>Received (all time)</span><b>${R(lg.paid)}</b></div>` + newBox;
@@ -5971,14 +6028,18 @@ function lkNew_() { let seen = null; try { seen = JSON.parse(localStorage.getIte
 function lkSeen_() { try { localStorage.setItem(lkKey_(), JSON.stringify(lkRows_().map(x => String(x.id)))); } catch (e) {} }
 function lkLine_(t, n, nw, fn) { return n ? `<button type="button" class="lk-ln" onclick="${fn}"><svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"/></svg><span>${t}</span>${nw ? `<em>${nw} new</em>` : ""}<b>${n}</b><i>›</i></button>` : ""; }
 function lkParents_() { const dir = currentUser && currentUser.role === "director"; return lkLine_(dir ? "Forms from staff links" : "Forms from my link", lkRows_().length, lkNew_(), "lkOpen_()"); }
-function lkOpen_() { lkSeen_(); crmLinkLeadsOpen_(); }
+function lkBadge_(p, n) { const b = document.querySelector("#" + p + " .lkb"); if (!b) return; let e = b.querySelector("em"); if (!n) { if (e) e.remove(); return; } if (!e) { e = document.createElement("em"); b.appendChild(e); } e.textContent = n > 99 ? "99+" : n; e.setAttribute("aria-label", n + " new forms from links"); }
+function lkTKey_() { return "alennLinkSeenT_" + String((currentUser || {}).name || ""); }
+function lkTNew_() { let seen = null; try { seen = JSON.parse(localStorage.getItem(lkTKey_()) || "null"); } catch (e) {} const wk = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10); return lkTutors_().filter(x => seen ? seen.indexOf(String(x.t.id)) < 0 : String(x.t.createdAt).slice(0, 10) >= wk).length; }
+function lkInSheet_(k) { const dir = currentUser && currentUser.role === "director"; return k === "t" ? lkLine_(dir ? "Teachers from staff links" : "Teachers from my link", lkTutors_().length, lkTNew_(), "lkTutOpen_()") : lkParents_(); }
+function lkOpen_() { const o = document.getElementById("crmPickSheet"); if (o) o.remove(); document.documentElement.classList.remove("crm-lock"); lkSeen_(); crmLinkLeadsOpen_(); }
 function lkTutWho_(t) { const s = String((t && t.spokeWith) || ""), m = s.match(/\b(?:link|ref):\s*([a-z0-9_-]+)/i), h = s.match(/staff:\s*([^|(]+)/i), a = m && LEAD_REF_CODES[m[1].toLowerCase()]; if (a) return a; const n = h ? resolveStaffName(h[1].trim()) : ""; return teamB_(true).indexOf(n) > -1 ? n : ""; }
 function lkTutors_() { const dir = currentUser && currentUser.role === "director", d = new Date(Date.now() - 90 * 864e5).toISOString().slice(0, 10); return (crmData.tutors || []).filter(t => !isHiddenRecord(t) && String(t.createdAt || "").slice(0, 10) >= d).map(t => ({ t: t, w: lkTutWho_(t) })).filter(x => x.w && (dir || x.w === currentUser.name)).sort((a, b) => String(b.t.createdAt).localeCompare(String(a.t.createdAt))); }
 function lkTutLine_() {
-  const tb = document.getElementById("tdTabs"); if (!tb || !currentUser) return; let b = document.getElementById("lkTut"); const dir = currentUser.role === "director", h = lkLine_(dir ? "Teachers from staff links" : "Teachers from my link", lkTutors_().length, 0, "lkTutOpen_()");
-  if (!h) { if (b) b.remove(); return; } if (!b) { b = document.createElement("div"); b.id = "lkTut"; } if (tb.nextElementSibling !== b) tb.after(b); if (b.__h !== h) { b.__h = h; b.innerHTML = h; }
+  if (currentUser) lkBadge_("panel-tutors", lkTNew_());
 }
 function lkTutOpen_() {
+  try { localStorage.setItem(lkTKey_(), JSON.stringify(lkTutors_().map(x => String(x.t.id)))); } catch (e) {} lkBadge_("panel-tutors", 0);
   const a = lkTutors_(), dir = currentUser.role === "director", E = x => esc(String(x == null ? "" : x)), d = x => policyDmy_(String(x || "").slice(0, 10));
   const sh = crmSheet_((dir ? "Teachers from staff links" : "Teachers from my link") + " (" + a.length + ")", `<p class="ff-note" style="margin-top:0">Last 90 days. Tap a name to open.</p>` + a.map(x => `<button type="button" class="lk-t" data-id="${E(x.t.id)}"><b>${E(x.t.name || "Teacher")}</b><small>${E([x.t.phone, x.t.area, d(x.t.createdAt)].filter(Boolean).join(" · "))}${dir ? "<br>" + E(x.w) + "'s link or name" : ""}</small><span>${tdDocs_(x.t) ? '<i class="g">Documents verified</i>' : '<i>' + (tdRecv_(x.t) ? "Documents to check" : "Documents due") + "</i>"}${isPaidTutor(x.t) ? '<i class="g">₹400 paid</i>' : "<i>" + (tutorRegDue(x.t) ? "₹" + tutorRegDue(x.t) + " due" : "Payment due") + "</i>"}</span></button>`).join(""));
   sh.addEventListener("click", e => { const b = e.target.closest(".lk-t"); if (!b) return; sh.remove(); document.documentElement.classList.remove("crm-lock"); openTutorModal(b.dataset.id); });
@@ -5992,7 +6053,7 @@ function leadQuickChips_(pool, parked, statusF) {
   const tile = (v, label, icon, col) => { const n = c(v), on = statusF === v; return `<button type="button" class="wk-t${on ? " on" : ""}${n ? "" : " zero"}" aria-pressed="${on}" style="--wk:${col}" onclick="stepGo_('ls','${on ? "ACTIVE" : v}')"><span class="wk-n">${icon}${n}</span><span class="wk-l">${label}</span></button>`; };
   const more = (hold || statusF === "Demo On Hold" ? chip("Demo On Hold", "Demo on hold", hold) : "") + (decl || statusF === "Demo Declined / Rejected" ? chip("Demo Declined / Rejected", "Demo declined", decl) : "");
   const stuck = leadsStuckNew_(pool);
-  const lines = `<div class="lq-main">` + chip("ACTIVE", "Active", pool.filter(leadIsActive_).length, "big", true) + chip("CONFIRMED", "Confirmed", pool.filter(l => leadIsConfirmed(l) && !leadCompleted_(l)).length, "big") + chip("Closed / Cancelled", "Closed", c("Closed / Cancelled"), "big") + chip("", "All", pool.length, "big") + `</div>` + lkParents_();
+  const lines = `<div class="lq-main">` + chip("ACTIVE", "Active", pool.filter(leadIsActive_).length, "big", true) + chip("CONFIRMED", "Confirmed", pool.filter(l => leadIsConfirmed(l) && !leadCompleted_(l)).length, "big") + chip("Closed / Cancelled", "Closed", c("Closed / Cancelled"), "big") + chip("", "All", pool.length, "big") + `</div>`; lkBadge_("panel-leads", lkNew_());
   if (!inAct) { box.innerHTML = lines; return; }
   box.innerHTML = lines + `<div class="lq-in" role="group" aria-label="Active: stages">` + (stuck.length ? `<div class="lq-stuck"><span><b>${stuck.length} lead${stuck.length === 1 ? " has" : "s have"} a tutor but ${stuck.length === 1 ? "is" : "are"} still in New</b><small>${esc(stuck.slice(0, 3).map(l => l.name || "Parent").join(", "))}${stuck.length > 3 ? " +" + (stuck.length - 3) : ""}</small></span><button type="button" onclick="leadsMoveStuck_()">Move to Demo scheduled</button></div>` : "") + `<div class="wk">` + tile("New Lead", "New / to assign", `<svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="3.500"/><path d="M3.500 20c.6-3.600 3.200-5.500 6.500-5.500 1.600 0 3 .4 4.100 1.300M18 14v6M15 17h6"/></svg>`, "#1d4ed8") + tile("Demo Scheduled", "Demo scheduled", `<svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.500" width="16" height="15" rx="2.500"/><path d="M4 10.500h16M8.500 3.500v4M15.500 3.500v4"/></svg>`, "#7c3aed") + tile("Demo Completed", "Demo done", `<svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.300 2.800 2.700L16 9.500"/></svg>`, "#15803d") + tile("Payment Pending", "Payment pending", `<svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.500"/><path d="M3 10.500h18M7 15h4"/></svg>`, "#b45309") + `</div>` +
     (more ? `<div class="wk-more">${more}</div>` : "") + `</div>`;
@@ -7841,7 +7902,7 @@ onRejectionSelectChange();
 const dirBox = document.getElementById("tmDirectorControls");
 dirBox.style.display = isDir ? "block" : "none";
 if (isDir) {
-document.getElementById("tmHideBtn").textContent = isHiddenRecord(t) ? "👁️ Unhide Tutor" : "🙈 Hide Tutor";
+document.getElementById("tmHideBtn").innerHTML = '<svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM4 20L20 4"/></svg>' + (isHiddenRecord(t) ? "Unhide tutor" : "Hide tutor");
 }
 document.getElementById("tutorModal").classList.add("open");
 }
@@ -8491,7 +8552,7 @@ const dirBox = document.getElementById("lmDirectorControls");
 dirBox.style.display = isDir ? "block" : "none";
 try { leadTaughtRefresh_(l, isDir); } catch (e) {}
 if (isDir) {
-document.getElementById("lmHideBtn").textContent = isHiddenRecord(l) ? "👁️ Unhide Lead" : "🙈 Hide Lead";
+document.getElementById("lmHideBtn").innerHTML = '<svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM4 20L20 4"/></svg>' + (isHiddenRecord(l) ? "Unhide lead" : "Hide lead");
 }
 document.getElementById("leadModal").classList.add("open");
 }
@@ -9041,7 +9102,7 @@ upiAccountName: "RAJNISH DHAR DWIVEDI"
 };
 const DEFAULT_STAFF_PHONES = {
 "Rahul Sir": "9919991185",
-"Vaibhav Mishra": "8081374926",
+"Vaibhav Mishra": "8887476597",
 "Amar Srivastava": "9919666650",
 "Rishikesh Pandey": "9919991157"
 };
@@ -9280,6 +9341,45 @@ toast("⚠ Syncing latest Google Sheet data...");
 await syncFromSheet();
 if (btn) { btn.disabled = false; btn.textContent = "Scan Gmail docs"; }
 }
+/* 29 Dec 2026: one short text for each person. The same words come after "Save demo", after a tick and from the WA buttons. */
+function waJi_(n) { n = String(n || "").trim(); return !n ? "जी" : /(sir|madam|ma'?am|ji)$/i.test(n) ? n : n + " जी"; }
+function waCls_(l) { return String(l.specificClass || String(l.classExam || "").replace(/\s*\((Board|Primary|Middle School)\)\s*$/i, "")).trim(); }
+function waNet_(l) { return /online/i.test(l.mode || "") && !/hybrid|home/i.test(l.mode || ""); }
+function waDay_(d) { d = String(d || "").slice(0, 10); return /^\d{4}-\d{2}-\d{2}$/.test(d) ? d.split("-").reverse().join("-") : d; }
+function waHelp_(c) { return c && c.name ? c.name + (c.phone ? ": " + c.phone : "") : "Alenn Tuition Bureau"; }
+function waTutorMsg_(o) { // o: tutor, l (lead with the values on the screen), ph, demoDate, demoTime, timing, fee, coord
+  const l = o.l, net = waNet_(l), conf = leadIsConfirmed(l), demo = !conf && (o.demoDate || o.demoTime), adr = leadAddrText_(l.address), map = leadMapUrl_(l), a = [];
+  a.push("नमस्ते " + waJi_(o.tutor) + " 🙏 " + (demo ? "आपका demo तय है।" : conf ? "यह tuition आपकी है।" : "आपके लिए एक tuition है।"));
+  a.push("📅 *" + (demo ? [waDay_(o.demoDate), o.demoTime].filter(Boolean).join(", ") : o.timing || l.timing || "समय parent से तय करें") + "*");
+  a.push("📞 *" + (l.name || "Parent") + (o.ph ? ": " + o.ph : "") + "*");
+  a.push("📚 *" + [waCls_(l), l.board].filter(Boolean).join(", ") + "*" + (l.subjects ? ", " + l.subjects : ""));
+  a.push(net ? "💻 *Online class*" : "📍 *" + (l.area || "-") + "*" + (adr && adr !== String(l.area || "").trim() ? "\n" + adr : "") + (map ? "\n" + map : ""));
+  if (demo && o.timing) a.push("⏰ रोज़ का समय: " + o.timing);
+  a.push("💰 Fee: " + (!o.fee || /discuss/i.test(o.fee) ? "coordinator बताएँगे" : o.fee));
+  a.push((demo ? (net ? "5 मिनट पहले तैयार रहें। " : "5 मिनट पहले पहुँचें। ") : "") + "दिक्कत हो तो " + waHelp_(o.coord));
+  if (demo) a.push("Demo के बाद Teacher App में बताएँ कि कैसा रहा।");
+  return a.join("\n");
+}
+function waParentMsg_(o) {
+  const l = o.l; return ["नमस्ते " + waJi_(l.name) + " 🙏 आपका *free demo* तय है।", "👩‍🏫 Teacher: *" + (o.tutor || "-") + "*", "📅 *" + [waDay_(o.demoDate), o.demoTime].filter(Boolean).join(", ") + "*", "📚 " + [waCls_(l), l.subjects].filter(Boolean).join(", "), "समय बदलना हो या कोई दिक्कत हो तो " + waHelp_(o.coord), "Alenn Tuition Bureau"].join("\n");
+}
+function waMissing_(l) { // only what is really missing in this lead
+  const a = [], conf = leadIsConfirmed(l), fee = String(l.monthlyFee || "").trim(), ok = l.feeConfirmed === true || String(l.feeConfirmed).toLowerCase() === "true"; if (/^Closed/.test(l.status || "")) return a;
+  if (ldNeed_(l) || !waCls_(l)) a.push("पक्की class"); if (!String(l.subjects || "").trim()) a.push("Subjects");
+  if (!fee) a.push("Monthly fee"); else if (!ok && !conf) a.push("Monthly fee ₹" + fee + " पर parent की हाँ");
+  if (!waNet_(l) && !leadAddrText_(l.address)) a.push("घर का पूरा पता");
+  if (!String(l.assignedTutor || "").trim()) a.push("Teacher चुनना"); else if (!conf && !String(l.demoDate || "").trim()) a.push("Demo की date और time");
+  return a;
+}
+function waCoordMsg_(l, coord) {
+  const first = /sir$/i.test(coord.name) ? coord.name : String(coord.name || "").split(" ")[0], st = String(l.status || "New Lead"), tn = String(l.assignedTutor || "").replace(/\s*\(.*$/, "").trim(), dm = [waDay_(l.demoDate), l.demoTime].filter(Boolean).join(", "), miss = waMissing_(l), a = [];
+  a.push("नमस्ते " + waJi_(first) + ", यह lead आपकी है।"); a.push("📞 *" + (l.name || "Parent") + ": " + cleanWaPhone(l.phone) + "*");
+  a.push("📚 " + [waCls_(l), l.board].filter(Boolean).join(", ") + (l.subjects ? ", " + l.subjects : "")); a.push("📍 " + (waNet_(l) ? "Online" : l.area || "-") + (l.timing ? " · " + String(l.timing).replace(/\s*\(.*$/, "") : ""));
+  if (l.genderPref && !/^any/i.test(l.genderPref)) a.push("🙋 " + l.genderPref); if (tn) a.push("👩‍🏫 " + tn + (dm && !leadIsConfirmed(l) ? " · 📅 " + dm : "")); if (!/^(New Lead|Demo Scheduled)$/.test(st)) a.push("📌 " + st);
+  if (l.parentDemoVerdict || l.parentFeedback) a.push("💬 Parent ने कहा: " + [l.parentDemoVerdict, l.parentFeedback].filter(Boolean).join(" · "));
+  if (miss.length) { a.push("", "⚠️ *पहले ये तय करें:*"); miss.forEach((x, i) => a.push((i + 1) + ". " + x)); a.push("Parent से बात करके CRM में भर दें।"); } else a.push("", "सब जानकारी पूरी है। Parent से बात करके आगे बढ़ाएँ और CRM में लिखें।");
+  a.push("Fee सिर्फ official link से लें।"); return a.join("\n");
+}
 function buildParentAssignmentWaPayload(overrideLeadId) {
 const id = overrideLeadId || document.getElementById("lmId")?.value;
 const l = crmData.leads.find(x => String(x.id) === String(id));
@@ -9347,7 +9447,8 @@ const liveStatus = isFromModal ? (document.getElementById("lmStatus")?.value || 
 const liveDemoDate = isFromModal && document.getElementById("lmDemoDate") ? document.getElementById("lmDemoDate").value : l.demoDate;
 const liveDemoTime = isFromModal && document.getElementById("lmDemoTime") ? document.getElementById("lmDemoTime").value : l.demoTime;
 const coord = getCoordinatorContact(staffName, { ...l, assignedStaff: staffName });
-const msg = `🔔 *Coordinator Lead Alert — Alenn Tuition Bureau*\nHi ${coord.name}, a parent lead is assigned to you:\n• *Lead ID:* ${l.id}\n• *Parent:* ${l.name} (+91 ${cleanWaPhone(l.phone)})\n• *Class/Exam:* ${l.classExam} (${l.subjects})\n• *Area:* ${l.area}${l.address ? `\n• *Address:* ${l.address}` : ""}\n• *Status:* ${liveStatus}\n• *Assigned Tutor:* ${liveTutor || "Pending"}\n${liveDemoDate || liveDemoTime ? `• *Demo:* ${liveDemoDate || "TBD"} ${liveDemoTime || ""}\n` : ""}${l.parentDemoVerdict || l.parentFeedback ? `• *Parent Feedback:* ${l.parentDemoVerdict || ""} ${l.parentFeedback || ""}\n` : ""}🔒 Fee is taken only through the parent's official PhonePe / Razorpay link or the Parent Portal — never in a personal account. To send it, use "Send Official Fee Payment Link to Parent" in the CRM.\nPlease coordinate with the parent & update CRM.`;
+const gv_ = (i, k) => { const e = isFromModal && document.getElementById(i); return e ? String(e.value || "").trim() : l[k]; };
+const msg = waCoordMsg_({ ...l, assignedTutor: liveTutor, status: liveStatus, demoDate: liveDemoDate, demoTime: liveDemoTime, monthlyFee: gv_("lmMonthlyFee", "monthlyFee"), address: gv_("lmAddress", "address") }, coord);
 return {
 phone: coord.phone,
 msg,
@@ -10352,29 +10453,9 @@ const demoDate = (isFromModal && document.getElementById("lmDemoDate") ? documen
 const demoTime = (isFromModal && document.getElementById("lmDemoTime") ? document.getElementById("lmDemoTime").value : l.demoTime) || "";
 const classTiming = (isFromModal ? (document.getElementById("lmClassTiming")?.value || l.classTiming) : l.classTiming) || "";
 const monthlyFee = (isFromModal ? (document.getElementById("lmMonthlyFee")?.value || l.monthlyFee) : l.monthlyFee) || "";
-const classLabel = l.specificClass ? `${l.classExam} (${l.specificClass})` : (l.classExam || "-");
-const demoLine = (demoDate || demoTime)
-? `${demoDate || "TBD"}${demoTime ? " at " + demoTime : ""}`
-: (l.timing || "As discussed");
 const feeLine = leadFeeForTutor_(l, monthlyFee);
 const parentPhoneClean = cleanWaPhone(l.phone || "");
-const tutorPortalUrl = (OFFICIAL_PAYMENT_CONFIG.websiteUrl || "https://mytuitiontutor.com").replace(/\/+$/, "") + "/#update-tutor-profile";
-const msg =
-`🎓 *New Tuition Allotted — Alenn Tuition Bureau (Varanasi)*\n` +
-`Hello ${tut?.name || "Tutor"} ji,\n\n` +
-`A tuition inquiry has been allotted to you. You may receive a call from the parent or coordinator shortly:\n` +
-`• *Lead ID:* ${l.id}\n` +
-`• *Student / Parent:* ${l.name || "-"}${parentPhoneClean ? ` (+91 ${parentPhoneClean})` : ""}\n` +
-`• *Class / Exam:* ${classLabel}${l.board ? ` (${l.board})` : ""}\n` +
-`• *Subjects:* ${l.subjects || "-"}\n` +
-`• *Area / Mode:* ${l.area || "-"} (${l.mode || "Home Tuition"})\n` +
-`${l.address ? `• *Address:* ${l.address}\n` : ""}` +
-`• *Demo Schedule:* ${demoLine}\n` +
-`${classTiming ? `• *Regular Timing:* ${classTiming}\n` : ""}` +
-`• *Fee / Budget:* ${feeLine}\n` +
-`• *Assigned Coordinator:* ${coord.name} (+91 ${coord.phone})\n\n` +
-`📝 *Update Demo, Joining & Fee Status on Your Tutor Portal:*\n${tutorPortalUrl}\n` +
-`Please confirm your availability with ${coord.name}.`;
+const msg = waTutorMsg_({ tutor: tut?.name || "", l: { ...liveLeadView, status: isFromModal ? (document.getElementById("lmStatus")?.value || l.status) : l.status, address: isFromModal && document.getElementById("lmAddress") ? document.getElementById("lmAddress").value : l.address }, ph: parentPhoneClean, demoDate, demoTime, timing: classTiming, fee: feeLine, coord });
 return {
 phone: tutPhone,
 tutorName: tut?.name || "Assigned Tutor",
@@ -10478,6 +10559,13 @@ if (!alreadySamePhone) {
 waLinks.push({ label: dirWa.label, shortLabel: "Director (Rahul Sir)", url: dirWa.url, cls: "btn-navy", alreadyOpened: false });
 }
 }
+let demoInfo_ = null; // 29 Dec 2026: a demo is saved: nothing opens by itself, all the messages are on one page after the save
+if (l) {
+const tid_ = String(document.getElementById("lmTutor")?.selectedOptions?.[0]?.dataset?.tid || ""), hasT_ = !!document.getElementById("lmTutor")?.value, c_ = v => String(v || "").replace(/\s+/g, " ").trim().toUpperCase();
+const demoSave_ = hasT_ && nextDemoDate && nextDemoTime && document.getElementById("lmStatus")?.value === "Demo Scheduled" && (nextDemoDate !== String(l.demoDate || "").slice(0, 10) || c_(nextDemoTime) !== c_(l.demoTime) || (tid_ && tid_ !== prevTutorIdBefore));
+if (window.__dmBox || demoSave_) waLinks.length = 0;
+if (!window.__dmBox && demoSave_) demoInfo_ = crmDemoInfo_(l, nextDemoDate, nextDemoTime);
+}
 let openedFirstWin = false;
 let blockedAnyWin = false;
 if (waLinks.length > 0) {
@@ -10565,6 +10653,7 @@ coordinatorPhone: coord.phone,
 directorPhone: dir.phone,
 data: prepareLeadPayload(l)
 });
+if (demoInfo_) setTimeout(() => crmDemoMsgs_(demoInfo_, l), 400);
 }
 };
 function computeLocalDuplicateReport() {
@@ -10943,6 +11032,23 @@ if(tt){var chk=function(){var end=document.documentElement.scrollHeight-(window.
     }
     Object.defineProperty(n, "value", { configurable: true, get: function () { return nat(); }, set: function (v) { setNat(v); paint(); } });
     function inRange(iso) { var mn = n.getAttribute("min"), mx = n.getAttribute("max"); return !((mn && iso < mn) || (mx && iso > mx)); }
+    /* 29 Dec 2026: a tap on a full date marks only the day, the month or the year; what is typed replaces only that part, then the next part is marked */
+    var SEG = [[0, 2], [3, 5], [6, 10]], seg = -1, pre = "", suf = "";
+    function mark(i) { seg = i; pre = txt.value.slice(0, SEG[i][0]); suf = txt.value.slice(SEG[i][1]); try { txt.setSelectionRange(SEG[i][0], SEG[i][1]); } catch (e) {} }
+    function commit() {
+      var iso = parseDmy(txt.value); if (iso && !inRange(iso)) iso = ""; var old = nat(); setNat(iso); txt.classList.toggle("dmy-bad", !iso);
+      if (old !== iso) { n.dispatchEvent(new Event("input", { bubbles: true })); n.dispatchEvent(new Event("change", { bubbles: true })); }
+    }
+    txt.addEventListener("click", function () { seg = -1; if (txt.readOnly || !/^\d{2}-\d{2}-\d{4}$/.test(txt.value)) return; var go = function () { if (document.activeElement !== txt || txt.value.length !== 10) return; var c = txt.selectionStart === txt.selectionEnd ? txt.selectionStart : -1; if (c >= 0) mark(c >= 10 || c < 3 ? 0 : c < 6 ? 1 : 2); }; go(); setTimeout(go, 0); });
+    txt.addEventListener("input", function (ev) {
+      if (seg < 0) return; var v = txt.value, len = SEG[seg][1] - SEG[seg][0];
+      if (v.length < pre.length + suf.length || v.slice(0, pre.length) !== pre || (suf && v.slice(-suf.length) !== suf)) { seg = -1; return; }
+      ev.stopImmediatePropagation(); var d = v.slice(pre.length, v.length - suf.length).replace(/\D/g, "").slice(0, len), old = nat();
+      txt.value = pre + d + suf; txt.classList.remove("dmy-bad");
+      if (d.length < len) { setNat(""); if (old) n.dispatchEvent(new Event("input", { bubbles: true })); try { txt.setSelectionRange(pre.length + d.length, pre.length + d.length); } catch (e) {} return; }
+      var i = seg; commit(); if (nat() && i < 2) mark(i + 1); else mark(i);
+    });
+    txt.addEventListener("blur", function () { if (seg > -1 && seg < 2) { var d = txt.value.slice(pre.length, txt.value.length - suf.length); if (/^[1-9]$/.test(d)) { txt.value = pre + "0" + d + suf; commit(); } } seg = -1; });
     txt.addEventListener("input", function () {
       var digits = txt.value.replace(/\D/g, "").slice(0, 8);
       txt.value = fmtDigits(digits);
@@ -11209,8 +11315,8 @@ if(tt){var chk=function(){var end=document.documentElement.scrollHeight-(window.
       if (c) c.href = ph ? "tel:+91" + ph : "#";
       if (w) w.href = ph ? "https://wa.me/91" + String(leadWaPhone_(l)).replace(/\D/g, "").slice(-10) : "#";
       var src = txt("lmLeadBy"); setSum("src", (src && src.indexOf("Not set") === -1 ? src : "Not set") + (/locked|confirmed/i.test(txt("lmLeadByHint")) ? " 🔒" : ""));
-      setSum("time", txt("lmClassTiming") || (txt("lmAddress") ? "Address saved" : "—"));
-      var fee = txt("lmMonthlyFee"); setSum("fee", (fee ? "₹" + fee : "Fee —") + " · " + (txt("lmCommStatus").replace(/^[^A-Za-z]+/, "").split("(")[0].trim()));
+      setSum("time", txt("lmClassTiming") || (txt("lmAddress") ? "Address saved" : "Not written yet"));
+      var fee = txt("lmMonthlyFee"); setSum("fee", (fee ? "₹" + fee : "Fee not set") + " · " + (txt("lmCommStatus").replace(/^[^A-Za-z]+/, "").split("(")[0].trim()));
       var fb = txt("lmParentFbBadge"); var fbNew = !!(typeof hasUnreadParentFeedback === "function" && hasUnreadParentFeedback(l));
       setSum("pfb", fb, fbNew);
       var repNeed = !!(typeof isPendingTutorReport === "function" && isPendingTutorReport(l) && l.status !== "Closed / Cancelled");
@@ -11794,6 +11900,7 @@ async function crmDemoFail_() {
 /* 23 Dec 2026 (Director asked): the Notes column is read as (a) form details and (b) dated notes with the name. Nothing is changed in the sheet; this is only a clear way to read it. */
 function noteWho_() { return new RegExp("\\s*\\((" + teamA_(true).concat("Staff").map(n => n.replace(/[.]/g, "\\.")).join("|") + ")\\)\\s*$"); }
 const NOTE_KINDS_ = [
+  [/^✏️ Details changed:\s*/, "Details changed", "edit"],
   [/^📞 Parent called \(talked\):?\s*/, "Talked", "talk"], [/^📞 Parent called:?\s*/, "Talked", "talk"], [/^📵 Parent did not answer\s*/, "No answer", "na"],
   [/^🔁 Parent asked to call back:?\s*/, "Call back later", "later"], [/^🚫 Wrong number \/ switched off:?\s*/, "Wrong number / off", "na"],
   [/^📅 Next:\s*/, "Next date set", "next"], [/^✅ Done:\s*/, "Done", "done"], [/^💵 Final fee:\s*/, "Final fee", "fee"], [/^📝\s*/, "Note", "note"] ];
@@ -11821,7 +11928,7 @@ function leadNotes_(notes) {
   return { list, form, free };
 }
 function noteDay_(iso) { const t = crmTodayIso_(), y = new Date(t + "T12:00:00"); y.setDate(y.getDate() - 1); const yi = y.getFullYear() + "-" + ("0" + (y.getMonth() + 1)).slice(-2) + "-" + ("0" + y.getDate()).slice(-2), dm = iso.split("-").reverse().join("-"); return iso === t ? "Today" : iso === yi ? "Yesterday" : dm; }
-function noteLatest_(notes) { const p = leadNotes_(notes), a = p.list.filter(x => x.k !== "next"); return a.length ? a[a.length - 1] : p.free ? { d: "", who: "", cb: "", lab: "", k: "form", t: p.free } : null; }
+function noteLatest_(notes) { const p = leadNotes_(notes), a = p.list.filter(x => x.k !== "next" && x.k !== "edit"); return a.length ? a[a.length - 1] : p.free ? { d: "", who: "", cb: "", lab: "", k: "form", t: p.free } : null; }
 function noteLine_(notes) { const x = noteLatest_(notes); return x ? (x.d ? noteDay_(x.d) + " · " : "") + (x.k === "fee" ? "Final fee " : "") + (x.t || x.lab) : ""; }
 function noteChip_(x) { return x.lab ? `<em class="nk ${x.k}">${esc(x.lab)}</em>` : ""; }
 // newest first, one block per day
@@ -11838,10 +11945,57 @@ function feeRow_(l) {
   return `<div class="nc-fee"><span><small>Parent's budget</small><b class="bd">${esc(!b ? "Not written" : /discuss/i.test(b) ? "Discuss on call" : b)}</b></span><span><small>Final fee</small><b class="${ok || (f && !act) ? "ok" : ""}">${f ? rs(f) + (ok ? " ✅" : "") : "Not set"}</b></span>${can ? `<button type="button" onclick="crmFinalFee_('${esc(String(l.id))}')">${ok ? "Change" : f ? "Confirm" : "Set fee"}</button>` : ""}${f ? `<small class="nf">${act && !ok ? "Parent has not agreed yet. " : ""}First month: teacher ${rs(f - c)}, bureau ${rs(c)}</small>` : ""}</div>`;
 }
 /* 27 Dec 2026: what the coordinator needs on a call, first thing in the lead window */
+/* 29 Dec 2026: correct what the parent's form said (class, subjects, area, time, teacher, mode, budget; name and phone: Director only). Only these cells are written. */
+const LD_CLS_ = ["Pre-Primary (Nursery / LKG / UKG)", "Class 1 to 5 (Primary)", "Class 6 to 8 (Middle School)", "Class 9", "Class 10 (Board)", "Class 11", "Class 12 (Board)", "NEET UG (Class 11 / 12 / Dropper)", "IIT-JEE Mains & Adv (11 / 12 / Dropper)", "NEET UG / IIT-JEE Quick Revision & Crash Course", "NIOS Open School (Class 10 / 12)", "Arts / Humanities (Class 11–12)", "CUET / NDA / BHU CHS Entrance", "Commerce / B.Com / B.Sc. / Other", "Olympiad / NTSE", "Extracurricular / Dance / Hobby"];
+const LD_BRD_ = ["CBSE", "ICSE / ISC", "UP Board", "IB / IGCSE", "NIOS (Open School)", "NEET UG (Medical)", "IIT-JEE (Engineering)", "Commerce / B.Com / B.Sc.", "Arts / Humanities / Psychology", "CUET / NDA / BHU CHS", "Extracurricular / Dance / Music / Spoken English"];
+const LD_GEN_ = ["Any (Male / Female)", "Female Tutor Preferred", "Male Tutor Preferred"], LD_MODE_ = ["Home Tuition (1-on-1 at Home)", "Small Group Batch", "Online 1-on-1 Live", "Hybrid (Home + Online Doubt Sessions)"];
+const LD_TIME_ = ["Morning (6:00 AM – 11:00 AM)", "Afternoon (1:00 PM – 4:00 PM)", "Evening (4:00 PM – 8:00 PM)", "Flexible / Discuss on Call"], LD_SUBJ_ = ["All Subjects", "Maths", "Science", "English", "Hindi", "Social Science", "Physics", "Chemistry", "Biology", "Accounts", "Economics", "Computer"];
+function ldCan_(l) { if (!l || !l.id || !currentUser) return false; const w = resolveStaffName(l.assignedStaff || "Unassigned"); return currentUser.role === "director" || w === currentUser.name || w === "Unassigned"; }
+function ldNeed_(l) { const v = String((l && (l.specificClass || l.classExam)) || ""); return !!l && l.status !== "Closed / Cancelled" && /\d\s*(to|-|–|—)\s*\d|pre-?primary/i.test(v) && !/\b(class|grade|year)\s*\d/i.test(String(l.subjects || "")); }
+function ldOpts_(g) { // the classes to tap; a school class changes its group by itself
+  if (!g || /^(pre-?primary|class|\d)/i.test(g)) return ["Nursery", "LKG", "UKG"].concat([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(n => "Class " + n));
+  return /NEET|JEE/i.test(g) ? ["Class 11", "Class 12", "Dropper"] : /NIOS/i.test(g) ? ["Class 10", "Class 12"] : /^Arts/i.test(g) ? ["Class 11", "Class 12"] : /CUET/i.test(g) ? ["Class 12", "Dropper", "Class 9 (BHU CHS)", "Class 6 (BHU CHS)"] : /^Commerce/i.test(g) ? ["Class 11", "Class 12", "B.Com", "B.Sc.", "Graduate / Other"] : /^Olympiad/i.test(g) ? ["Class 3", "Class 5", "Class 6", "Class 8", "Class 10"] : /^Extra/i.test(g) ? ["Kids (below 10)", "Teen (10–18)", "Adult"] : [];
+}
+function crmLeadEdit_(id) {
+  const l = (crmData.leads || []).find(x => String(x.id) === String(id)); if (!ldCan_(l)) return;
+  const E = x => esc(String(x == null ? "" : x)), dir = currentUser.role === "director", v0 = k => String(l[k] == null ? "" : l[k]).trim();
+  const op = (a, v) => (v ? "" : '<option value="">Not written</option>') + (v && a.indexOf(v) < 0 ? [v] : []).concat(a).map(n => `<option value="${E(n)}"${n === v ? " selected" : ""}>${E(n)}</option>`).join("");
+  let areas = []; try { const a = crmAreaApi_.all(); areas = Object.keys(a).map(k => a[k]).sort(); } catch (e) {}
+  const sh = crmSheet_("Edit details", `<div class="te-w ld-w"><p><b>${E(l.name || "Parent")}</b><small>Correct what the form says after talking to the parent. No message goes to anybody.</small></p>${cleanWaPhone(l.phone) ? `<a class="te-call" href="tel:${E(trTel_(l.phone))}">📞 Call</a>` : ""}</div><div class="stp-f ld-f">
+<h5>Class</h5><div class="ld-c" data-noguard id="ldX"></div><label for="ldS">Exact class or batch</label><input class="input" id="ldS" maxlength="120" value="${E(l.specificClass)}" placeholder="Tap above, or write"><div class="ld-2"><div><label for="ldG">Class group or exam</label><select class="input" id="ldG">${op(LD_CLS_, v0("classExam"))}</select></div><div><label for="ldB">Board</label><select class="input" id="ldB">${op(LD_BRD_, v0("board"))}</select></div></div>
+<h5>Subjects</h5><div class="ld-c" data-noguard id="ldJ"></div><textarea class="input" id="ldU" rows="2" maxlength="900" aria-label="Subjects">${E(l.subjects)}</textarea>
+<h5>Area and time</h5><label for="ldA">Area</label><input class="input" id="ldA" maxlength="300" list="ldAL" autocomplete="off" value="${E(l.area)}"><datalist id="ldAL">${areas.map(a => `<option value="${E(a)}">`).join("")}</datalist><label for="ldT">Time the parent wants</label><div class="ld-c" data-noguard id="ldTC"></div><input class="input" id="ldT" maxlength="200" value="${E(l.timing)}">
+<h5>Teacher and budget</h5><div class="ld-2"><div><label for="ldW">Teacher wanted</label><select class="input" id="ldW">${op(LD_GEN_, v0("genderPref"))}</select></div><div><label for="ldM">Mode</label><select class="input" id="ldM">${op(LD_MODE_, v0("mode"))}</select></div></div><label for="ldR">Parent's budget</label><input class="input" id="ldR" maxlength="200" value="${E(l.budget)}">
+${dir ? `<h5>Name and phone <small>Director only</small></h5><div class="ld-2"><div><label for="ldN">Name</label><input class="input" id="ldN" maxlength="80" value="${E(l.name)}"></div><div><label for="ldP">Phone</label><input class="input" id="ldP" type="tel" maxlength="20" value="${E(l.phone)}"></div></div>` : ""}</div><div class="te-go"><button type="button" class="stp-ok" id="ldGo">Save details</button></div>`);
+  crmPage_(sh); const q = i => sh.querySelector(i), F = { specificClass: "#ldS", classExam: "#ldG", board: "#ldB", subjects: "#ldU", area: "#ldA", timing: "#ldT", genderPref: "#ldW", mode: "#ldM", budget: "#ldR" }; if (dir) { F.name = "#ldN"; F.phone = "#ldP"; }
+  const val = k => q(F[k]).value.replace(/\s+/g, " ").trim(), first = {}; Object.keys(F).forEach(k => { first[k] = val(k); });
+  const chip = (t, on, s) => `<button type="button" data-v="${E(t)}" class="${on ? "on" : ""}" aria-pressed="${!!on}">${E(s || t)}</button>`, subs = () => q("#ldU").value.split(",").map(x => x.trim()).filter(Boolean), has = t => subs().some(x => x.toLowerCase() === t.toLowerCase());
+  const school = () => /^(pre-?primary|class|\d)|^$/i.test(q("#ldG").value), setG = g => { const e = q("#ldG"); if (![...e.options].some(o => o.value === g)) e.add(new Option(g, g)); e.value = g; };
+  const group = () => { const x = val("specificClass"); if (!x || !school()) return; setG(/^(nursery|lkg|ukg)/i.test(x) ? LD_CLS_[0] : rpClass_(x, q("#ldG").value)); };
+  const draw = () => { const x = val("specificClass"); q("#ldX").innerHTML = ldOpts_(q("#ldG").value).map(t => chip(t, x.toLowerCase() === t.toLowerCase(), /^Class \d+$/.test(t) && school() ? t.slice(6) : t)).join(""); q("#ldX").hidden = !q("#ldX").innerHTML; q("#ldJ").innerHTML = LD_SUBJ_.map(t => chip(t, has(t))).join(""); q("#ldTC").innerHTML = LD_TIME_.map(t => chip(t, val("timing") === t, t.replace(/ \(.*| \/.*/, ""))).join(""); };
+  draw(); sh.oninput = e => { if (/^ld[SUT]$/.test(e.target.id)) draw(); }; q("#ldS").onchange = () => { const x = val("specificClass"); if (/^\d{1,2}$/.test(x)) q("#ldS").value = "Class " + x; group(); draw(); };
+  q("#ldG").onchange = () => { const o = ldOpts_(q("#ldG").value), g = q("#ldG").value, x = val("specificClass"); if (school() ? (x && !/^(nursery|lkg|ukg)/i.test(x) ? rpClass_(x, "") : x ? LD_CLS_[0] : g) !== g : o.indexOf(x) < 0) q("#ldS").value = /^Class (9|10|11|12)\b/.test(g) && !/to/.test(g) ? g.replace(/ \(.*/, "") : ""; draw(); };
+  sh.onchange = null; sh.onclick = async e => {
+    const c = e.target.closest(".ld-c [data-v]"); if (c) { const t = c.dataset.v, w = c.parentNode.id;
+      if (w === "ldX") { q("#ldS").value = val("specificClass") === t ? "" : t; group(); } else if (w === "ldTC") q("#ldT").value = t; else { let a = subs(); if (has(t)) a = a.filter(x => x.toLowerCase() !== t.toLowerCase()); else if (t === "All Subjects") a = [t]; else a = a.filter(x => x.toLowerCase() !== "all subjects").concat(t); q("#ldU").value = a.join(", "); } draw(); return; }
+    const b = e.target.closest("#ldGo"); if (!b || b.disabled) return; if (/^\d{1,2}$/.test(val("specificClass"))) { q("#ldS").value = "Class " + val("specificClass"); group(); draw(); }
+    const d = {}; Object.keys(F).forEach(k => { const v = val(k); if (v !== first[k]) d[k] = v; }); if (!Object.keys(d).length) { toast("Nothing was changed"); return; }
+    if (!val("classExam") && !val("specificClass")) { toast("⚠ Choose the class"); return; } if (!val("subjects")) { toast("⚠ Write the subjects"); q("#ldU").focus(); return; } if (!val("area")) { toast("⚠ Write the area"); q("#ldA").focus(); return; } if (dir && !val("name")) { toast("⚠ Write the name"); return; }
+    if (d.phone !== undefined && !(await policyConfirm_({ icon: "📱", title: "Change the parent's phone?", lines: [`<b>${E(l.phone)}</b> → <b>${E(d.phone)}</b>`, "Calls, WhatsApp messages and the parent's login will use the new number for this lead."], ok: "Yes, change", cancel: "No" }))) return;
+    const key = "updateLead|" + l.id; b.disabled = true; b.textContent = "Saving…"; svAt_[key] = Infinity; let r = null;
+    try { r = await postToBackend({ action: "staffPolicyAdmin", data: Object.assign({ op: "setLeadDetails", id: String(l.id) }, d) }); } finally { svAt_[key] = Date.now(); }
+    if (!r || r.status !== "ok" || !r.lead) { b.disabled = false; b.textContent = "Save details"; toast("⚠ " + ((r && r.status !== "offline_queued" && !/unknown|only the director can do/i.test(r.message || "") && r.message) || "Not saved. Check the internet and try again.")); return; }
+    const live = (crmData.leads || []).find(x => String(x.id) === String(id)) || l, put = x => { if (x) Object.keys(r.lead).forEach(k => { x[k] = r.lead[k]; }); }, am = activeLeadModalData && String(activeLeadModalData.id) === String(id) && document.getElementById("leadModal").classList.contains("open");
+    if (am) noteTake_(live); live.notes = noteSync_(live.id, r.notes, live); put(live); if (am && activeLeadModalData !== live) { put(activeLeadModalData); activeLeadModalData.notes = live.notes; }
+    if (am) { const n = document.getElementById("lmNotes"); if (n) n.value = n.dataset.b = live.notes || ""; const t = document.getElementById("lmTitle"); if (t && r.lead.name) t.textContent = "Assign Tuition: " + live.name; if (r.lead.phone) { const p = String(live.phone).replace(/\D/g, "").slice(-10), c = document.getElementById("lmcCall"), w = document.getElementById("lmcWa"); if (c) c.href = "tel:" + trTel_(live.phone); if (w) w.href = "https://wa.me/" + (cleanWaPhone(leadWaPhone_(live)).length === 10 ? "91" : "") + cleanWaPhone(leadWaPhone_(live)); } }
+    try { saveLocalCrm(); } catch (er) {} sh.remove(); document.documentElement.classList.remove("crm-lock"); toast("✅ Details saved");
+    try { if (am) { crmStepDraw_(); crmShortRender_(); } } catch (er) {} try { renderLeads(); } catch (er) {} try { if (document.getElementById("crmDashboard").getAttribute("data-tab") === "today") crmTodayRender_(); } catch (er) {}
+  };
+}
 function leadTop_(l) {
   if (!l) return ""; const E = v => esc(String(v == null ? "" : v).trim()), cls = [l.specificClass || String(l.classExam || "").replace(/\s*\(.*\)\s*$/, ""), l.board].filter(Boolean).join(" · "), adr = leadAddrText_(l.address), map = leadMapUrl_(l);
   const it = (t, v, full) => String(v || "").trim() ? `<div${full ? ' class="f"' : ""}><small>${t}</small><b>${v}</b></div>` : "";
-  return `<div class="li-c"><div class="li-g">${it("Class", E(cls))}${it("Subjects", E(l.subjects))}${it("Place", E(l.area) + (adr && adr !== String(l.area || "").trim() ? `<i>${E(adr)}</i>` : "") + (map ? ` <a href="${E(map)}" target="_blank" rel="noopener">Map</a>` : ""), true)}${it("Time", E(l.timing))}${it("Teacher wanted", E(/^(any|no pref)/i.test(l.genderPref || "") ? "Any" : l.genderPref) + (l.mode && !/^home/i.test(l.mode) ? " · " + E(l.mode) : ""))}</div>${feeRow_(l)}</div>`;
+  return `<div class="li-c"><div class="li-g">${ldCan_(l) ? `<button type="button" class="li-e" onclick="crmLeadEdit_('${E(l.id)}')" aria-label="Edit class, subjects and other details"><svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.500 6.500l4 4"/></svg>Edit</button>` : ""}${it("Class", E(cls) + (ldNeed_(l) ? ` <button type="button" class="li-x" onclick="crmLeadEdit_('${E(l.id)}')">Exact class?</button>` : ""))}${it("Subjects", E(l.subjects))}${it("Place", E(l.area) + (adr && adr !== String(l.area || "").trim() ? `<i>${E(adr)}</i>` : "") + (map ? ` <a href="${E(map)}" target="_blank" rel="noopener">Map</a>` : ""), true)}${it("Time", E(l.timing))}${it("Teacher wanted", E(/^(any|no pref)/i.test(l.genderPref || "") ? "Any" : l.genderPref) + (l.mode && !/^home/i.test(l.mode) ? " · " + E(l.mode) : ""))}</div>${feeRow_(l)}</div>`;
 }
 function noteCard_(l, notes) {
   if (!l || !l.id) return "";
@@ -13017,18 +13171,23 @@ function crmSrcReasonSheet_(from, to) {
   var noteAdd = function (txt) { var n = $("lmNotes"); if (!n) return; var d = new Date(Date.now() + 19800000).toISOString().slice(0, 10).split("-").reverse().join("-"); n.value = (n.value ? n.value.replace(/\s+$/, "") + "\n" : "") + d + " " + txt + " (" + ((currentUser && currentUser.name) || "Staff") + ")"; };
   var save = function () { return Promise.resolve(saveLeadChanges()); };
   var to24 = function (t12) { var m = String(t12 || "").match(/(\d{1,2}):(\d{2})\s*([AP]M)?/i); if (!m) return ""; var h = +m[1]; if (m[3]) { if (/pm/i.test(m[3]) && h < 12) h += 12; if (/am/i.test(m[3]) && h === 12) h = 0; } return ("0" + h).slice(-2) + ":" + m[2]; };
+  window.crmDemoInfo_ = function (l, d, t) { return { parent: l.name || "", parentPh: cleanWaPhone(leadWaPhone_(l)) || cleanWaPhone(l.phone || ""), L: { name: l.name, phone: l.phone, classExam: l.classExam, specificClass: l.specificClass, board: l.board, subjects: l.subjects, area: l.area, mode: l.mode, budget: l.budget, monthlyFee: val("lmMonthlyFee"), timing: l.timing, address: val("lmAddress") }, ct: val("lmClassTiming"), cls: [l.specificClass || l.classExam, l.subjects].filter(Boolean).join(", "), area: l.area || "", addr: val("lmAddress"), tutor: (function () { var o = $("lmTutor").options[$("lmTutor").selectedIndex], t = o && (crmData.tutors || []).find(function (x) { return String(x.id) === String((o.dataset || {}).tid || ""); }); return (t && t.name) || val("lmTutor").replace(/\s*\(.*\)\s*$/, ""); })(), tutorPh: cleanWaPhone((($("lmTutor").options[$("lmTutor").selectedIndex] || {}).dataset || {}).phone || ""), d: d, t: t }; };
+  window.crmDemoMsgs_ = function (i, l) { demoMsgs(i, l); };
   // the demo box: comes by itself after Assign, and from the blue button
   window.crmDemoBox_ = function () {
       var l = activeLeadModalData || {}, ph = cleanWaPhone(l.phone || ""), old = val("lmDemoDate"), td = new Date(Date.now() + 19800000).toISOString().slice(0, 10), past = old && old < td;
-      var sh2 = sheet("📅 Fix the demo", '<div class="stp-f">' + (val("lmTutor") ? '<p class="stp-t">Tutor: <b>' + esc(val("lmTutor").split("(")[0].trim()) + "</b></p>" : "") + '<label>Demo date</label><input type="date" class="input" id="stpD" value="' + esc(past ? "" : old) + '"><label>Demo time</label><input type="time" class="input" id="stpT" value="' + esc(past ? "" : to24(val("lmDemoTime"))) + '"></div><button type="button" class="stp-ok" id="stpOk">✅ Save demo & get WhatsApp messages</button><button type="button" class="stp-lt" id="stpLt">Save the tutor, set the date later</button>');
+      var sh2 = sheet("📅 Fix the demo", '<div class="stp-f">' + (val("lmTutor") ? '<p class="stp-t">Tutor: <b>' + esc(val("lmTutor").split("(")[0].trim()) + "</b></p>" : "") + '<label>Demo date</label><input type="date" class="input" id="stpD" value="' + esc(past ? "" : old) + '"><div class="ld-c dq-c" data-noguard id="stpDq">' + [0, 1, 2, 3, 4].map(function (i) { var z = new Date(Date.now() + 19800000 + i * 864e5); return '<button type="button" data-v="' + z.toISOString().slice(0, 10) + '">' + (i === 0 ? "Today" : i === 1 ? "Tomorrow" : ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][z.getUTCDay()]) + "<small>" + z.getUTCDate() + "</small></button>"; }).join("") + '</div><label>Demo time</label><input type="time" class="input" id="stpT" value="' + esc(past ? "" : to24(val("lmDemoTime"))) + '"></div><button type="button" class="stp-ok" id="stpOk">✅ Save demo & get WhatsApp messages</button><button type="button" class="stp-lt" id="stpLt">Save the tutor, set the date later</button>');
+      var dqOn = function () { [].forEach.call(sh2.querySelectorAll("#stpDq button"), function (b) { b.classList.toggle("on", b.dataset.v === sh2.querySelector("#stpD").value); }); };
+      sh2.querySelector("#stpDq").onclick = function (e) { var b = e.target.closest("[data-v]"); if (!b) return; sh2.querySelector("#stpD").value = b.dataset.v; dqOn(); };
+      sh2.querySelector("#stpD").addEventListener("input", dqOn); sh2.querySelector("#stpD").addEventListener("change", dqOn); dqOn();
       sh2.querySelector("#stpLt").onclick = function () { closeSheet(); if (past) { $("lmDemoDate").value = ""; $("lmDemoTime").value = ""; if ($("lmDemoTimePicker")) $("lmDemoTimePicker").value = ""; } if (leadSwap_(l)) leadReconf_(l); save(); };
       sh2.querySelector("#stpOk").onclick = function () {
         var d = sh2.querySelector("#stpD").value, t = sh2.querySelector("#stpT").value;
         if (!d || !t) { toast("⚠ Choose the date and the time"); return; }
         $("lmDemoDate").value = d; $("lmDemoTime").value = nfTo12h(t); if ($("lmDemoTimePicker")) $("lmDemoTimePicker").value = t;
         if (leadIsConfirmed(l) && leadSwap_(l)) { leadReconf_(l); if (leadMoneyIn_(l)) toast("Commission is already received, so this lead stays in Confirmed."); } else $("lmStatus").value = "Demo Scheduled"; try { onLeadStatusChange(); } catch (e) {}
-        var info = { parent: l.name || "", parentPh: cleanWaPhone(leadWaPhone_(l)) || ph, cls: [l.classExam, l.subjects].filter(Boolean).join(", "), area: l.area || "", addr: val("lmAddress"), tutor: (function () { var o = $("lmTutor").options[$("lmTutor").selectedIndex], t = o && (crmData.tutors || []).find(function (x) { return String(x.id) === String((o.dataset || {}).tid || ""); }); return (t && t.name) || val("lmTutor").replace(/\s*\(.*\)\s*$/, ""); })(), tutorPh: cleanWaPhone((($("lmTutor").options[$("lmTutor").selectedIndex] || {}).dataset || {}).phone || ""), d: d, t: nfTo12h(t) };
-        closeSheet(); save().then(function () { setTimeout(function () { demoMsgs(info, l); }, 400); });
+        var info = crmDemoInfo_(l, d, nfTo12h(t));
+        closeSheet(); window.__dmBox = true; save().then(function () { window.__dmBox = false; setTimeout(function () { demoMsgs(info, l); }, 400); }, function () { window.__dmBox = false; });
       };
   };
   // "Next" on a lead card: opens the lead and, on it, the box of that step
@@ -13089,17 +13248,18 @@ function crmSrcReasonSheet_(from, to) {
   function demoMsgs(i, l, had) {
     var coord = resolveStaffName((l && l.assignedStaff) || (currentUser && currentUser.name) || ""), cph = "";
     try { cph = cleanWaPhone(getStaffPhones()[coord] || ""); } catch (e) {}
-    var dd = i.d.split("-").reverse().join("-");
-    var help = coord ? "\nFor any problem, please call your coordinator " + coord + (cph ? " on " + cph : "") + "." : "";
-    var tMsg = "Namaste " + (i.tutor || "Sir/Madam") + " 🙏\nYour demo class is fixed.\n• Student: " + i.cls + "\n• Area: " + i.area + (i.addr ? "\n• Address: " + i.addr : "") + "\n• Demo: " + dd + ", " + i.t + "\nPlease reach 5 minutes early." + help + "\n— Alenn Tuition Bureau";
-    var pMsg = "Namaste " + (i.parent || "") + " ji 🙏\nYour free demo class is fixed.\n• Tutor: " + (i.tutor || "-") + "\n• Class: " + i.cls + "\n• Demo: " + dd + ", " + i.t + help + "\n— Alenn Tuition Bureau";
+    var L = i.L || { name: i.parent, phone: i.parentPh, classExam: i.cls, area: i.area, address: i.addr }, co = { name: coord, phone: cph };
+    var tMsg = waTutorMsg_({ tutor: i.tutor, l: L, ph: cleanWaPhone(L.phone || ""), demoDate: i.d, demoTime: i.t, timing: i.ct, fee: leadFeeForTutor_(L), coord: co });
+    var pMsg = waParentMsg_({ tutor: i.tutor, l: L, demoDate: i.d, demoTime: i.t, coord: co });
+    var cMsg = i.cMsg || "", me = (currentUser && currentUser.name) || "", live = l && l.id ? l : null;
+    if (!had && live && coord && coord !== "Unassigned" && coord !== me && cph) cMsg = i.cMsg = waCoordMsg_(Object.assign({}, live, { assignedTutor: i.tutor, status: "Demo Scheduled", demoDate: i.d, demoTime: i.t, monthlyFee: L.monthlyFee || live.monthlyFee, address: L.address }), co);
     var link = function (ph, m) { return ph ? "https://wa.me/91" + ph + "?text=" + encodeURIComponent(m) : "https://wa.me/?text=" + encodeURIComponent(m); };
-    crmSheet_("💬 Send demo messages", '<p style="font-size:12.5px;color:#64748b;margin:0 0 4px;">Demo saved. Tap to open WhatsApp with the message ready, then press Send.</p>' +
+    crmSheet_("💬 Send demo messages", '<p style="font-size:12.5px;color:#64748b;margin:0 0 4px;">Demo saved. Tap each green button once and press Send in WhatsApp.</p>' +
       '<a class="stp-wa" target="_blank" rel="noopener" href="' + link(i.tutorPh, tMsg) + '">💬 Message the tutor' + (i.tutor ? " (" + esc(i.tutor) + ")" : "") + "</a><div class=\"stp-pre\">" + esc(tMsg) + "</div>" +
-      '<a class="stp-wa" target="_blank" rel="noopener" href="' + link(i.parentPh, pMsg) + '">💬 Message the parent' + (i.parent ? " (" + esc(i.parent) + ")" : "") + "</a><div class=\"stp-pre\">" + esc(pMsg) + "</div><span id=\"dmSheet\" hidden></span>");
+      '<a class="stp-wa" target="_blank" rel="noopener" href="' + link(i.parentPh, pMsg) + '">💬 Message the parent' + (i.parent ? " (" + esc(i.parent) + ")" : "") + "</a><div class=\"stp-pre\">" + esc(pMsg) + "</div>" + (cMsg ? '<a class="stp-wa" target="_blank" rel="noopener" href="' + link(cph, cMsg) + '">💬 Message the coordinator (' + esc(coord) + ")</a><div class=\"stp-pre\">" + esc(cMsg) + "</div>" : "") + "<span id=\"dmSheet\" hidden></span>");
     dmSet_(had || { i: i, co: coord, who: (currentUser && currentUser.name) || "", at: Date.now(), t: 0, p: 0 });
-    var lk = $("crmPickSheet").querySelectorAll(".stp-wa"), mark = function () { var o = dmGet_() || {}; [o.t, o.p].forEach(function (v, n) { if (v && lk[n] && !lk[n].querySelector("em")) lk[n].insertAdjacentHTML("beforeend", "<em>✓ Opened</em>"); }); };
-    [].forEach.call(lk, function (a, n) { a.addEventListener("click", function () { var o = dmGet_(); if (o) { o[n ? "p" : "t"] = 1; dmSet_(o); } setTimeout(mark, 0); }); }); mark();
+    var lk = $("crmPickSheet").querySelectorAll(".stp-wa"), mark = function () { var o = dmGet_() || {}; [o.t, o.p, o.c].forEach(function (v, n) { if (v && lk[n] && !lk[n].querySelector("em")) lk[n].insertAdjacentHTML("beforeend", "<em>✓ Opened</em>"); }); };
+    [].forEach.call(lk, function (a, n) { a.addEventListener("click", function () { var o = dmGet_(); if (o) { o[["t", "p", "c"][n]] = 1; dmSet_(o); } setTimeout(mark, 0); }); }); mark();
   }
   window.crmDemoMsgs_ = demoMsgs;
   /* ---------- How it works ---------- */
@@ -13170,6 +13330,12 @@ function crmSrcReasonSheet_(from, to) {
     M.addEventListener("change", function (e) { if (ready && e.isTrusted && e.target.id !== "lpQ") mark(true); }, true);
     new MutationObserver(function () { if (M.classList.contains("open")) { ready = false; mark(false); setTimeout(function () { ready = true; }, 600); } else mark(false); }).observe(M, { attributes: true, attributeFilter: ["class"] });
   });
+  document.addEventListener("change", function (e) {
+    if (!e.target || e.target.id !== "lmStaff" || !activeLeadModalData) return; var c = $("lmAutoNotifyCoordWa"), n = resolveStaffName(e.target.value || "Unassigned"), was = resolveStaffName(activeLeadModalData.assignedStaff || "Unassigned"); if (!c) return;
+    c.checked = n !== was && n !== "Unassigned" && n !== (currentUser || {}).name; if (c.checked) toast("After saving, the WhatsApp message for " + n + " opens."); waSum_();
+  });
+  var waSum_ = function () { var x = $("lmcSum_wa"), k = ["Parent", "Tutor", "Coord", "Director"].filter(function (z) { var c = $("lmAutoNotify" + z + "Wa"); return c && c.checked; }).map(function (z) { return z === "Coord" ? "Coordinator" : z; }); if (x) x.textContent = k.length ? "Opens after saving: " + k.join(", ") : "Send alerts"; };
+  document.addEventListener("change", function (e) { if (e.target && /^lmAutoNotify/.test(e.target.id || "")) waSum_(); });
   window.crmMarkDirty_ = function () { var b = document.querySelector("#leadModal .lmc-save"); if (b) b.classList.add("dirty"); };
   /* tutor form: "Renew 1 yr" sits next to "Valid Until" (it is used once a year); the bottom bar keeps Save, Call, WhatsApp */
   (function () {
@@ -15533,7 +15699,7 @@ body:has(#view-crm.active>#crmLoginBox:not([style*="display: none"])) #view-crm>
   var dmy = function (v) { return policyDmy_(String(v || "").slice(0, 10)); };
   function head(M, id) { // Back in place of the cross
     var h = M.querySelector(".modal").firstElementChild; h.className = "pgh"; h.removeAttribute("style");
-    h.insertAdjacentHTML("afterbegin", '<button type="button" class="pg-b" onclick="closeModal(\'' + id + '\')"><svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button>'); M.classList.add("pgx");
+    h.insertAdjacentHTML("afterbegin", '<button type="button" class="pg-b" onclick="closeModal(\'' + id + '\')"><svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button>'); h.insertAdjacentHTML("beforeend", '<button type="button" class="pg-r" aria-label="Report a problem" onclick="crmReport_()"><svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2.500 20h19zM12 10v4.500M12 17.300v.2"/></svg><small>Report</small></button>'); M.classList.add("pgx");
   }
   function mk(id, title, cls) { var d = document.createElement("details"); d.className = "lmc-dr " + (cls || ""); d.id = id; d.innerHTML = "<summary>" + title + ' <span class="lmc-sum" id="' + id + 'S"></span></summary><div class="lmc-in"></div>'; return d; }
   var inn = function (d) { return d.querySelector(":scope>.lmc-in"); }, name = function (d, t) { var n = d.querySelector("summary").firstChild; if (n) n.textContent = t + " "; };
@@ -15551,7 +15717,7 @@ body:has(#view-crm.active>#crmLoginBox:not([style*="display: none"])) #view-crm>
     [fld("tmPay"), fld("tmValidUntil"), fld("tmDoc")].forEach(function (f) { $("dpOld").appendChild(f); });
     var tr = $("tmcDr_trust"), hi = $("tmcDr_hist"); name(tr, "⭐ Trust & tuition history"); inn(tr).appendChild($("tmHistoryPreview")); hi.classList.add("pg-off");
     var co = $("tmcDr_coord"); name(co, "👤 Coordinator & status"); inn(co).classList.add("dp-show"); inn(co).appendChild(fld("tmStatus"));
-    var dg = mk("tmcDr_dir", "🔒 Log out, hide or delete", "pg-dir");
+    var dg = mk("tmcDr_dir", "🔒 Director only", "pg-dir");
     [dp, $("tmcDr_notes"), $("tmcDr_fee"), tr, co, $("tmcDr_ref"), $("tmcDr_flag"), hi, dg].forEach(put); inn(dg).appendChild($("tmDirectorControls"));
     M.addEventListener("change", function () { setTimeout(tutorDraw, 0); }); M.addEventListener("input", function (e) { if (e.target.id === "tmRegPaid") setTimeout(tutorDraw, 0); });
     $("dpPay").addEventListener("click", payTap); $("dpEnd").addEventListener("click", payTap); $("dpVer").addEventListener("click", verTap);
@@ -15592,7 +15758,7 @@ body:has(#view-crm.active>#crmLoginBox:not([style*="display: none"])) #view-crm>
     var M = $("leadModal"); if (!M || M.__pg || !$("lmcDr_wa")) return; M.__pg = 1; M.__ord = 1; head(M, "leadModal");
     var pick = $("lmTutor").closest(".field"), sec = document.createElement("div"); sec.id = "lpTut"; sec.innerHTML = '<h4>🎓 Tutor</h4><input id="lpQ" class="input" type="search" autocomplete="off" placeholder="🔍 Name, phone or Tutor ID" aria-label="Search all teachers"><div id="lpRes"></div>'; pick.before(sec); sec.appendChild(pick); if ($("lmShortBox")) sec.appendChild($("lmShortBox"));
     var demo = $("lmDemoDate").closest(".grid-2"); demo.id = "lpDemo"; sec.after(demo);
-    var bar = M.querySelector(".lmc-bar"), more = mk("lpMore", "📂 More", "pg-more"), dr = mk("lpDir", "🔒 Director: who taught, hide, delete", "pg-dir"); bar.before(more); bar.before(dr); inn(dr).appendChild($("lmTaughtBox")); inn(dr).appendChild($("lmDirectorControls"));
+    var bar = M.querySelector(".lmc-bar"), more = mk("lpMore", "📂 More", "pg-more"), dr = mk("lpDir", "🔒 Director only", "pg-dir"); bar.before(more); bar.before(dr); inn(dr).appendChild($("lmTaughtBox")); inn(dr).appendChild($("lmDirectorControls"));
     if ($("lmOneMonth")) inn($("lmcDr_fee")).appendChild($("lmOneMonth"));
     M.addEventListener("change", function (e) { if (e.target.id !== "lpQ") setTimeout(leadSort, 0); });
     $("lpQ").addEventListener("input", function (e) { e.stopPropagation(); find(); }); $("lpQ").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); this.blur(); } });
@@ -15604,7 +15770,7 @@ body:has(#view-crm.active>#crmLoginBox:not([style*="display: none"])) #view-crm>
     var a = (crmData.tutors || []).filter(function (t) { if (isHiddenRecord(t)) return false; var h = [t.id, t.name, t.phone, t.waPhone, t.area, t.subjects].join(" ").toLowerCase(); return w.every(function (x) { return h.indexOf(x) !== -1; }) || phHit_(q, [t.phone, t.waPhone]); }).sort(function (x, y) { return first(x) - first(y) || (tdBlocked_(x) ? 1 : 0) - (tdBlocked_(y) ? 1 : 0) || String(x.name || "").localeCompare(String(y.name || "")); });
     box.innerHTML = a.slice(0, 8).map(function (t) { var id = String(t.id), tag = ""; try { tag = '<span class="sl-tier t' + crmAreaTier_(t, l).tier + '">' + E(crmAreaTier_(t, l).label) + "</span> "; } catch (e) {} var sj = String(t.subjects || "").replace(/\([^)]*\)/g, "").split(",").map(function (x) { return x.trim(); }).filter(Boolean); return '<div class="sl-best"><div><b>' + E(t.name || "Tutor") + "</b><small>" + tag + E([sj.slice(0, 4).join(", ") + (sj.length > 4 ? " +" + (sj.length - 4) : ""), t.phone].filter(Boolean).join(" · ")) + tdLine_(t) + '</small></div><div class="sl-btns">' + (cleanWaPhone(t.phone) ? '<a class="sl-b call" href="tel:' + E(trTel_(t.phone)) + '">📞 Call</a>' : "") + (id === cur ? '<span class="sl-in">Current tutor</span>' : '<button type="button" class="sl-b as' + (tdBlocked_(t, l.assignedTutorId) ? " lk" : "") + '" data-as="' + E(id) + '">🎯 Assign</button>') + "</div></div>"; }).join("") + (a.length > 8 ? '<p class="lp-n">' + (a.length - 8) + " more. Type more of the name.</p>" : a.length ? "" : '<p class="lp-n">No teacher found for “' + E(q) + "”.</p>");
   }
-  var KEYS = ["fee", "pfb", "rep", "notes", "time", "src", "hist", "flag"];
+  var KEYS = ["notes", "time", "fee", "pfb", "rep", "src", "hist", "flag"]; // 29 Dec 2026: daily work first
   function leadSort() {
     var M = $("leadModal"); if (!M || !M.__pg || !M.classList.contains("open")) return; var l = activeLeadModalData || {}, st = $("lmStatus").value, has = !!$("lmTutor").value, td = crmTodayIso_(), dd = $("lmDemoDate").value, conf = /Tuition Confirmed|Payment Pending/.test(st), done = conf || /Completed|Hold|Declined/.test(st) || (st === "Demo Scheduled" && !!dd && dd <= td);
     if ($("lmShortBox") && $("lmShortBox").parentNode !== $("lpTut")) $("lpTut").appendChild($("lmShortBox"));
@@ -15631,6 +15797,114 @@ body:has(#view-crm.active>#crmLoginBox:not([style*="display: none"])) #view-crm>
   [["tutorModal", tutorOpen], ["leadModal", leadOpen]].forEach(function (x) { var M = $(x[0]); if (M) new MutationObserver(function () { if (M.classList.contains("open")) { setTimeout(function () { x[1](true); }, 45); setTimeout(function () { x[1](); }, 380); } }).observe(M, { attributes: true, attributeFilter: ["class"] }); });
 })();
 </script>
-<script>window.__crmWhole = 1; window.__crmVer = "76b44e901278";</script>
+<style id="r101">
+.li-g{position:relative}.li-e{position:absolute;top:9px;right:10px;display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:0 12px 0 9px;border:1px solid #bfdbfe;border-radius:999px;background:#eff6ff;color:#1d4ed8;font-weight:700;font-size:14px;line-height:1;font-family:inherit;cursor:pointer}.li-e::after{content:"";position:absolute;inset:-6px}.li-e .nv{width:16px;height:16px}.li-e:active{background:#dbeafe}.li-g>.li-e~div:nth-of-type(2){padding-right:0}.li-e~div b{padding-top:1px}.li-e+div,.li-e+div+div{padding-top:0}.li-e+div+div b{margin-top:9px}.li-e+div b{margin-top:9px}
+.li-x{display:inline-flex;align-items:center;min-height:30px;margin:4px 0 0;padding:0 11px;border:1px solid #fca5a5;border-radius:999px;background:#fef2f2;color:#b91c1c;font-weight:700;font-size:13px;line-height:1;font-family:inherit;cursor:pointer}
+.pg .te-w.ld-w{margin:0 0 4px;padding:14px;border-bottom:1px solid #dbe3ef;border-radius:18px}.ld-f h5{margin:20px 0 8px;font-size:15.5px;color:#14296b}.ld-f h5:first-child{margin-top:6px}.ld-f h5 small{font-size:12.5px;font-weight:600;color:#64748b}.ld-f .input{min-height:48px;font-size:16px}.ld-f label{font-size:13px;margin:10px 0 4px}.ld-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:end}.ld-c{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}.ld-c[hidden]{display:none}.ld-c button{min-width:44px;min-height:42px;padding:0 13px;border:1.5px solid #cbd5e1;border-radius:12px;background:#fff;color:#1e293b;font-weight:700;font-size:14.5px;line-height:1.1;font-family:inherit;cursor:pointer}.ld-c button.on{border-color:#14296b;background:#14296b;color:#fff}
+.dq-c{display:grid!important;grid-template-columns:1fr 1.35fr 1fr 1fr 1fr;gap:6px;margin:8px 0 4px}.dq-c button{min-width:0;padding:6px 2px;font-size:13px}.dq-c small{display:block;margin-top:2px;font-size:15px;font-weight:700;color:inherit}
+.nk.edit{background:#e0e7ff;color:#3730a3}
+/* drawers */
+:is(#leadModal,#tutorModal).pgx details.lmc-dr{--c:#475569;--t:#f1f5f9;overflow:hidden;border:1px solid #dfe6f1!important;border-radius:18px!important;box-shadow:0 1px 2px rgba(15,23,42,.05),0 8px 20px -14px rgba(15,23,42,.28)!important;transition:box-shadow .2s,border-color .2s}
+:is(#leadModal,#tutorModal).pgx details.lmc-dr>summary{display:grid!important;grid-template-columns:44px minmax(0,1fr) 30px;grid-template-rows:auto auto;column-gap:13px;align-items:center;min-height:68px!important;padding:12px 14px!important;font-size:16px!important;font-weight:700!important;line-height:1.25;-webkit-tap-highlight-color:transparent;transition:background .15s}
+.dr-i{grid-column:1;grid-row:1/3;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:14px;background:var(--t);color:var(--c)}.dr-i .nv{width:23px;height:23px}
+.dr-t{grid-column:2;grid-row:1;color:#0f172a;overflow-wrap:anywhere}:is(#leadModal,#tutorModal).pgx details.lmc-dr>summary>.lmc-sum{grid-column:2;grid-row:2;max-width:100%!important;margin:2px 0 0!important;padding:0!important;font-size:13.5px!important;font-weight:500!important;color:#52617a!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left!important}:is(#leadModal,#tutorModal).pgx details.lmc-dr>summary>.lmc-sum:empty{display:none!important}:is(#leadModal,#tutorModal).pgx details.lmc-dr>summary:has(.lmc-sum:empty) .dr-t{grid-row:1/3}
+:is(#leadModal,#tutorModal).pgx details.lmc-dr>summary::after{content:""!important;grid-column:3;grid-row:1/3;justify-self:end;width:30px;height:30px;margin:0!important;border-radius:50%;background:#f1f5f9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E") center/18px no-repeat;transition:transform .22s}:is(#leadModal,#tutorModal).pgx details.lmc-dr[open]>summary::after{content:""!important;transform:rotate(180deg)}
+:is(#leadModal,#tutorModal).pgx details.lmc-dr[open]{border-color:var(--c)!important}:is(#leadModal,#tutorModal).pgx details.lmc-dr[open]>summary{background:var(--t)}:is(#leadModal,#tutorModal).pgx details.lmc-dr[open]>summary .dr-i{background:var(--c);color:#fff}:is(#leadModal,#tutorModal).pgx details.lmc-dr>summary:active{background:var(--t)}:is(#leadModal,#tutorModal).pgx details.lmc-dr>.lmc-in{padding:12px 14px 14px!important}:is(#leadModal,#tutorModal).pgx details.lmc-dr[open]>.lmc-in{animation:drIn .2s ease-out}@keyframes drIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+#lmcDr_notes,#tmcDr_notes{--c:#b45309!important;--t:#fef3e2!important}#lmcDr_time{--c:#0e7490!important;--t:#e0f5fa!important}#lmcDr_fee,#tmcDr_fee{--c:#15803d!important;--t:#e5f6eb!important}#lmcDr_pfb,#tmcDr_trust{--c:#be185d!important;--t:#fdeaf3!important}#lmcDr_rep,#tmcDr_docs{--c:#4338ca!important;--t:#ebebfd!important}#lmcDr_src,#tmcDr_ref{--c:#1d4ed8!important;--t:#e6eefe!important}#lmcDr_hist,#tmcDr_hist,#tmcDr_coord{--c:#475569!important;--t:#eef2f7!important}#lmcDr_flag,#tmcDr_flag,.pg-dir{--c:#b91c1c!important;--t:#fdecec!important}#lpMore{--c:#14296b!important;--t:#e3e9f8!important}
+:is(#leadModal,#tutorModal).pgx details.pg-more{background:#fff!important}:is(#leadModal,#tutorModal).pgx details.pg-more>.lmc-in{padding:12px 10px 4px!important;background:#f3f6fb}:is(#leadModal,#tutorModal).pgx details.pg-more .lmc-dr{box-shadow:0 1px 2px rgba(15,23,42,.05)!important}:is(#leadModal,#tutorModal).pgx details.pg-dir{border-color:#f3c9c9!important}:is(#leadModal,#tutorModal).pgx details.pg-dir>summary .dr-t{color:#991b1b}
+#leadModal details#lmcDr_wa{--c:#15803d;--t:rgba(255,255,255,.18);border:0!important;background:linear-gradient(135deg,#166534,#15803d 55%,#1f9d4d)!important}#leadModal details#lmcDr_wa>summary,#leadModal details#lmcDr_wa[open]>summary{background:none}#leadModal #lmcDr_wa .dr-t,#leadModal #lmcDr_wa .dr-i{color:#fff}#leadModal details#lmcDr_wa>summary>.lmc-sum{color:#e3f7ea!important}#leadModal details#lmcDr_wa>summary .dr-i{background:rgba(255,255,255,.18)}#lmcDr_wa>.lmc-in{border-radius:0 0 16px 16px!important}
+/* Director box */
+:is(#leadModal,#tutorModal).pgx .pg-dir :is(.director-danger-box,.taught-box){margin:0 0 12px!important;padding:14px!important;border:1px solid #e2e8f0!important;border-radius:16px!important;background:#f8fafc!important}:is(#leadModal,#tutorModal).pgx .pg-dir :is(.director-danger-box,.taught-box):last-child{margin-bottom:0!important}:is(#leadModal,#tutorModal).pgx .pg-dir .taught-h,:is(#leadModal,#tutorModal).pgx .pg-dir .director-danger-box>p{display:flex;align-items:center;justify-content:space-between;margin:0 0 11px!important;font-size:15px!important;font-weight:700!important;color:#0f172a!important}.dr-pin{padding:4px 10px;border-radius:999px;background:#fdecec;color:#991b1b;font-size:12.5px;font-weight:700}
+:is(#leadModal,#tutorModal).pgx .pg-dir .grid-2{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;margin:0!important}:is(#leadModal,#tutorModal).pgx .pg-dir .grid-2>.btn{display:flex;align-items:center;justify-content:flex-start;gap:10px;min-height:62px;padding:9px 12px!important;border:0!important;border-radius:15px!important;font-size:15px!important;font-weight:700!important;line-height:1.2;text-align:left;box-shadow:0 10px 18px -12px rgba(15,23,42,.6),inset 0 1px 0 rgba(255,255,255,.16)!important;transition:transform .12s}:is(#leadModal,#tutorModal).pgx .pg-dir .grid-2>.btn:active{transform:scale(.97)}:is(#leadModal,#tutorModal).pgx .pg-dir .grid-2>.btn small{display:block;margin-top:2px;font-size:12.5px;font-weight:500;color:#fff}:is(#leadModal,#tutorModal).pgx .pg-dir .grid-2>.btn .nv{width:22px;height:22px;color:inherit}
+:is(#leadModal,#tutorModal).pgx .pg-dir .taught-box .btn-navy{background:linear-gradient(135deg,#0f1f55,#24408f)!important;color:#fff!important}:is(#leadModal,#tutorModal).pgx .pg-dir .taught-box .btn-primary{background:linear-gradient(135deg,#1d4ed8,#3166e6)!important;color:#fff!important}:is(#leadModal,#tutorModal).pgx .pg-dir .director-danger-box .grid-2>.btn{min-height:52px;justify-content:center;box-shadow:none!important}:is(#leadModal,#tutorModal).pgx .pg-dir .director-danger-box .btn-navy{border:1.5px solid #cbd5e1!important;background:#fff!important;color:#1e293b!important}:is(#leadModal,#tutorModal).pgx .pg-dir .director-danger-box .btn-red{border:1.5px solid #f1b4b4!important;background:#fff5f5!important;color:#b91c1c!important}
+.taught-hint summary{display:inline-flex;align-items:center;min-height:36px;color:#1d4ed8;font-size:13.5px;font-weight:600;cursor:pointer;list-style:none}.taught-hint summary::-webkit-details-marker{display:none}.taught-hint{margin:6px 0 0!important;font-size:13.5px!important}
+/* bottom bar */
+:is(#leadModal,#tutorModal).pgx .lmc-bar{gap:10px!important;padding:12px 16px calc(12px + env(safe-area-inset-bottom))!important;grid-auto-columns:78px!important;border-radius:24px 24px 0 0!important;background:rgba(255,255,255,.96)!important}:is(#leadModal,#tutorModal).pgx .lmc-bar>*{min-height:60px!important;border-radius:18px!important}:is(#leadModal,#tutorModal).pgx .lmc-bar .nv{width:22px;height:22px;color:inherit}
+#leadModal.pgx .lmc-bar .lmc-save,#tutorModal.pgx .lmc-bar .tmc-save{background:linear-gradient(135deg,#0f1f55,#1d3a94)!important;font-size:16px!important;font-weight:700!important;box-shadow:0 12px 22px -12px rgba(15,31,85,.8),inset 0 1px 0 rgba(255,255,255,.16)!important}#leadModal.pgx .lmc-bar .dirty,#tutorModal.pgx .lmc-bar .dirty{background:linear-gradient(135deg,#9a3f06,#c2570c)!important;box-shadow:0 0 0 3px rgba(245,158,11,.4),0 12px 22px -12px rgba(154,63,6,.8)!important;animation:none!important}#leadModal.pgx .lmc-bar .dirty::after,#tutorModal.pgx .lmc-bar .dirty::after{content:"Not saved yet";color:#fff;font-size:12.5px;font-weight:600}.sv-l{display:inline-flex;align-items:center;gap:9px}
+#leadModal.pgx .lmc-bar a.lmc-call,#tutorModal.pgx .lmc-bar a.lmc-call{background:linear-gradient(160deg,#2f66ea,#1b48c8)!important;border:0!important;box-shadow:0 12px 20px -12px rgba(27,72,200,.8),inset 0 1px 0 rgba(255,255,255,.2)!important}#leadModal.pgx .lmc-bar a.lmc-wa,#tutorModal.pgx .lmc-bar a.lmc-wa{background:linear-gradient(160deg,#17803e,#116331)!important;border:0!important;box-shadow:0 12px 20px -12px rgba(17,99,49,.8),inset 0 1px 0 rgba(255,255,255,.2)!important}:is(#leadModal,#tutorModal).pgx .lmc-bar a small{font-size:12.5px!important;font-weight:600!important}
+:is(#leadModal,#tutorModal).pgx details.lmc-dr.lmc-need{border-color:#f59e0b!important}
+@media (prefers-reduced-motion:reduce){:is(#leadModal,#tutorModal).pgx details.lmc-dr>.lmc-in{animation:none!important}:is(#leadModal,#tutorModal).pgx details.lmc-dr>summary::after{transition:none}}
+</style>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, sv = function (p) { return '<svg class="nv" viewBox="0 0 24 24" aria-hidden="true">' + p + "</svg>"; };
+  var note = '<path d="M5 4h14v11l-5 5H5zM14 20v-5h5M9 9h6M9 13h3"/>', doc = '<path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/>', money = '<path d="M7 5h10M7 9h10M7 5h3.500a4 4 0 0 1 0 8H7l7 7"/>', flag = '<path d="M6 21V4h12l-3 4 3 4H6"/>', user = '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.500 3.500-7 8-7s8 2.500 8 7"/>', link = '<path d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"/>', chat = '<path d="M4 20l1.500-4.500A8 8 0 1 1 8.500 18.500zM9 10h6M9 13.500h4"/>', hist = '<path d="M4 5v5h5M4.500 10A8 8 0 1 1 4 13M12 8v5l3 2"/>', lock = '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', tel = '<path d="M6 3h3l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/>', save = '<path d="M5 3h11l3 3v15H5zM8 3v5h7V3M8 21v-7h8v7"/>', star = '<path d="M12 3l2.700 5.700 6.300.8-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500l6.300-.8z"/>';
+  var IC = { lmcDr_notes: note, tmcDr_notes: note, lmcDr_time: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', lmcDr_fee: money, tmcDr_fee: money, lmcDr_pfb: '<path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/>', lmcDr_rep: doc, tmcDr_docs: doc, lmcDr_src: link, tmcDr_ref: link, lmcDr_hist: hist, tmcDr_hist: hist, lmcDr_flag: flag, tmcDr_flag: flag, lmcDr_wa: chat, lpMore: '<rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/>', lpDir: lock, tmcDr_dir: lock, tmcDr_coord: user, tmcDr_trust: star };
+  function look(m) {
+    var M = $(m); if (!M || !M.classList.contains("pgx")) return;
+    [].forEach.call(M.querySelectorAll("details.lmc-dr"), function (d) {
+      var s = d.querySelector(":scope>summary"), n = s && s.firstChild; if (!s || s.querySelector(".dr-t") || !n || n.nodeType !== 3) return;
+      var t = document.createElement("span"), i = document.createElement("span"); t.className = "dr-t"; t.textContent = n.data.replace(/^[^A-Za-z₹]+/, "").trim(); i.className = "dr-i"; i.innerHTML = sv(IC[d.id] || doc); n.remove(); s.prepend(t); s.prepend(i);
+    });
+    if ($("lpDirS")) $("lpDirS").textContent = "Who taught, hide, delete"; if ($("tmcDr_dirS")) $("tmcDr_dirS").textContent = "Log out, hide, delete";
+    var b = M.querySelector(".lmc-bar .lmc-save, .lmc-bar .tmc-save"); if (b && !b.querySelector(".sv-l")) b.innerHTML = '<span class="sv-l">' + sv(save) + "Save changes</span>";
+    [["call", tel, "Call"], ["wa", chat, "WhatsApp"]].forEach(function (x) { var a = M.querySelector(".lmc-bar a.lmc-" + x[0]); if (a && !a.querySelector("svg")) a.innerHTML = sv(x[1]) + "<small>" + x[2] + "</small>"; });
+  }
+  ["leadModal", "tutorModal"].forEach(function (m) { var M = $(m); if (M) new MutationObserver(function () { if (M.classList.contains("open")) [60, 400].forEach(function (w) { setTimeout(function () { look(m); }, w); }); }).observe(M, { attributes: true, attributeFilter: ["class"] }); });
+})();
+</script>
+<style id="r102">.tl-open.lkb{position:relative}.tl-open.lkb em{position:absolute;top:-9px;right:3px;display:flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;border:2px solid #fff;border-radius:999px;background:#c81e1e;color:#fff;font-style:normal;font-weight:700;font-size:12.5px;line-height:1}#crmPickSheet .lk-ln{margin:4px 0 16px;background:#eff6ff;border-color:#bfdbfe;min-height:52px}</style>
+<style id="r103">
+.cg-m{display:flex;gap:8px;margin:0 -16px 14px;padding:2px 16px;overflow-x:auto;scrollbar-width:none}.cg-m::-webkit-scrollbar{display:none}.cg-m button{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 15px;border:1px solid #cbd5e1;border-radius:999px;background:#fff;color:#334155;font-weight:700;font-size:14.5px;line-height:1;font-family:inherit;cursor:pointer}.cg-m button b{font-weight:700;color:#64748b}.cg-m .on{border-color:#14296b;background:#14296b;color:#fff}.cg-m .on b{color:#dbe4ff}
+.cg-s{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 14px}.cg-k,.cg-k.cm-t{display:block;padding:12px 14px;border:1px solid #dfe6f1;border-radius:16px;background:#fff}.cg-k span{display:block;font-size:13.5px;font-weight:500;color:#52617a}.cg-k b{display:block;margin-top:3px;font-size:20px!important;font-weight:700;color:#0f172a}.cg-k.big{grid-column:1/-1;border:0;background:linear-gradient(135deg,#0f1f55,#24408f)}.cg-k.big span{color:#dbe4ff}.cg-k.big b{font-size:28px!important;color:#fff}.cg-k.ok b{color:#166534}.cg-k.wt{grid-column:1/-1;border-color:#f3d08a;background:#fffaf0}.cg-k.wt b{color:#92400e}.cg-s .big+.ok:last-child{grid-column:1/-1}
+.cg-old{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin:0 0 14px;padding:12px 14px;border:1px solid #f1b4b4;border-radius:16px;background:#fff5f5;color:#991b1b;text-align:left;font-family:inherit;cursor:pointer}.cg-old b{display:block;font-size:14.5px;font-weight:700}.cg-old small{font-size:13.5px}.cg-old i{flex:none;font-style:normal;font-weight:700;font-size:14.5px}
+.cg-l{display:grid;gap:12px}@media(min-width:700px){.cg-l{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}.cg-c{border:1px solid #dfe6f1;border-radius:18px;background:#fff;box-shadow:0 8px 20px -16px rgba(15,23,42,.35);overflow:hidden}.cg-o{display:grid;grid-template-columns:minmax(0,1fr) auto;width:100%;padding:13px 14px 10px;border:0;background:none;text-align:left;font-family:inherit;cursor:pointer}.cg-o b{font-size:17px;font-weight:700;color:#0f172a}.cg-o i{font-style:normal;font-size:20px;line-height:1;color:#64748b}.cg-o small{grid-column:1/-1;margin-top:3px;font-size:13.5px;color:#52617a}
+.cg-n{display:grid;grid-template-columns:1fr 1fr;margin:0 14px;border-radius:13px;background:#f3f6fb}.cg-n span{padding:9px 12px;font-size:13px;color:#52617a}.cg-n span+span{border-left:1px solid #dfe6f1}.cg-n b{display:block;margin-top:1px;font-size:19px;font-weight:700;color:#0f172a}.cg-n span+span b{color:#166534}#crmPickSheet .cg-c .cg-w{margin:10px 14px 0;font-size:13.5px;font-weight:600;color:#92400e}
+.cg-a{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px 14px}.cg-a>*{flex:1 1 118px;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:46px;border:0;border-radius:13px;font-weight:700;font-size:14.5px;line-height:1.1;text-decoration:none;font-family:inherit;cursor:pointer}.cg-a .nv{width:19px;height:19px;color:inherit}.cg-a .cl{background:#1d4ed8;color:#fff}.cg-a .wa{background:#15803d;color:#fff}.cg-a .sr{flex-basis:100%;border:1.5px solid #d97706;background:#fffaf0;color:#92400e}.cg-c>:last-child:not(.cg-a){margin-bottom:14px}.cg-h{margin:16px 0 0!important}.cg-h p{font-size:14px;line-height:1.55;color:#334155}
+</style>
+<style id="r104">.tmc-l .way,.tmc-l .way b{color:#1d4ed8}.bk-l{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:58px;margin:10px 0 12px;padding:10px 14px;border:1px solid #bfdbfe;border-radius:16px;background:#eff6ff;color:#14296b;text-align:left;font-family:inherit;cursor:pointer}.bk-l b{display:block;font-size:15px;font-weight:700}.bk-l small{font-size:13.5px;color:#334155}.bk-l i{font-style:normal;font-size:22px}.bk-u{display:inline-flex;align-items:center;min-height:40px;margin:2px 0 6px;padding:0;border:0;background:none;color:#475569;font-size:13.5px;text-decoration:underline;text-underline-offset:3px;font-family:inherit;cursor:pointer}
+.bk-m{margin:12px 0 0;padding:13px 14px;border:1px solid #bfdbfe;border-radius:16px;background:#eff6ff}.bk-m>b{font-size:16px;color:#14296b}.bk-m p{margin:4px 0 0;font-size:14px;line-height:1.5;color:#334155}.bk-m ul{margin:10px 0 0;padding:0;list-style:none}.bk-m li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid #d6e4fb;font-size:14.5px;color:#0f172a}.bk-m small{display:block;font-size:13px;color:#52617a}.bk-m summary{display:inline-flex;align-items:center;min-height:38px;font-size:13.5px;font-weight:600;color:#1d4ed8;cursor:pointer;list-style:none}
+.bk-r{display:grid;gap:10px;margin:0 0 12px}.bk-r>*{display:flex;align-items:center;gap:12px;min-height:62px;padding:10px 14px;border:1px solid #dfe6f1;border-radius:16px;background:#fff;cursor:pointer}.bk-r span{flex:1;min-width:0}.bk-r b{display:block;font-size:15.5px;font-weight:700;color:#0f172a}.bk-r small{font-size:13.5px;color:#52617a}.bk-r em{font-style:normal;font-size:17px;font-weight:700;color:#0f172a}.bk-r input{flex:none;width:24px;height:24px;accent-color:#15803d}.bk-r button{min-height:42px;padding:0 14px;border:1px solid #cbd5e1;border-radius:12px;background:#fff;color:#334155;font-weight:700;font-size:14px;font-family:inherit;cursor:pointer}#bkGo:disabled{opacity:.55}</style>
+<style id="r106">
+#crRepB,.pg-r{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:52px;height:46px;padding:0;border-radius:14px;font-family:inherit;cursor:pointer}#crRepB .nv,.pg-r .nv{width:19px;height:19px;color:inherit}#crRepB small,.pg-r small{font-size:11.5px;font-weight:700;line-height:1.1}
+#crRepB{position:absolute;right:66px;top:50%;transform:translateY(-50%);border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff}#crmDashboard[data-tab="leads"] #crRepB,#crmDashboard[data-tab="tutors"] #crRepB{right:12px}.co-ui #crRepB{right:118px!important}.co-ui[data-tab="leads"] #crRepB,.co-ui[data-tab="tutors"] #crRepB{right:64px!important}
+#crmDashboard .crm-hero>div{padding-right:120px}#crmDashboard[data-tab="leads"] .crm-hero>div,#crmDashboard[data-tab="tutors"] .crm-hero>div{padding-right:62px}#crmDashboard.co-ui .crm-hero>div{padding-right:166px}#crmDashboard.co-ui[data-tab="leads"] .crm-hero>div,#crmDashboard.co-ui[data-tab="tutors"] .crm-hero>div{padding-right:112px}
+.co-ui #crmRoleBadge{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10.5px!important}
+.pg-r{flex:none;border:1px solid #cbd5e1;background:#fff;color:#92400e}
+.ir-w{margin:0 0 12px;padding:10px 13px;border-radius:13px;background:#eef2f9;font-size:14px;line-height:1.5;color:#334155}#irT{width:100%;min-height:104px;font-size:16px;line-height:1.5}.ir-p{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.ir-p>div{position:relative;width:84px;height:120px;border:1px solid #cbd5e1;border-radius:12px;overflow:hidden;background:#fff}.ir-p img{width:100%;height:100%;object-fit:cover}.ir-p button{position:absolute;top:0;right:0;width:36px;height:36px;border:0;border-radius:0 0 0 12px;background:rgba(15,23,42,.82);color:#fff;font-size:17px;cursor:pointer}
+.ir-a{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:52px;margin:12px 0 0;border:1.5px dashed #1d4ed8;border-radius:14px;background:#eff6ff;color:#1d4ed8;font-weight:700;font-size:15px;font-family:inherit;cursor:pointer}.ir-a .nv{width:21px;height:21px;color:inherit}.ir-l{display:block;width:100%;min-height:46px;margin:8px 0 0;border:0;background:none;color:#1d4ed8;font-weight:600;font-size:14.5px;font-family:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.is-t{display:flex;gap:8px;margin:0 0 14px}.is-t button{min-height:44px;padding:0 16px;border:1px solid #cbd5e1;border-radius:999px;background:#fff;color:#334155;font-weight:700;font-size:14.5px;font-family:inherit;cursor:pointer}.is-t .on{border-color:#14296b;background:#14296b;color:#fff}.is-c{margin:0 0 12px;padding:14px;border:1px solid #dfe6f1;border-radius:18px;background:#fff}.is-c h5{margin:0;font-size:15.5px;color:#0f172a}.is-c small{display:block;margin-top:2px;font-size:13px;color:#52617a}.is-c p{margin:9px 0 0;font-size:15px;line-height:1.5;color:#1e293b;white-space:pre-line;overflow-wrap:anywhere}.is-c .ok{padding:9px 12px;border-radius:12px;background:#e5f6eb;color:#14532d;font-size:14px}.is-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.is-b button{flex:1 1 130px;min-height:46px;border:1px solid #cbd5e1;border-radius:13px;background:#fff;color:#1e293b;font-weight:700;font-size:14.5px;font-family:inherit;cursor:pointer}.is-b .go{border:0;background:#15803d;color:#fff}.is-c img{display:block;width:100%;max-width:420px;margin:12px 0 0;border:1px solid #dfe6f1;border-radius:12px}
+</style>
+<script id="r106-js">
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, E = function (v) { return esc(String(v == null ? "" : v)); }, api = function (d) { return postToBackend({ action: "staffPolicyAdmin", data: d }); }, keep = null;
+  function where() { // the page is written by itself
+    var d = $("crmDashboard") || { dataset: {} }, t = d.dataset.tab, L = $("leadModal"), T = $("tutorModal"), sh = $("crmPickSheet"), h = sh && sh.querySelector("h4"), x = { today: "Today", leads: "Parents", tutors: "Tutors", trusted: "Trusted tutors", flagged: "Flagged", commissions: "50% fee reminders", renewals: "365-day renewals", alerts: "Alerts", settings: "Settings" }[t] || (t === "policies" ? (d.dataset.ptab === "money" ? "Money" : "Staff rules") : "CRM");
+    if (L && L.classList.contains("open")) x = "Assign / Update: " + (($("lmTitle") || {}).textContent || "").replace(/^.*?:\s*/, "") + " (" + (($("lmId") || {}).value || "") + ")"; else if (T && T.classList.contains("open")) x = "Manage tutor (" + (($("tmId") || {}).value || "") + ")"; return h && !sh.querySelector("#irT,#isB") ? x + " › " + h.textContent.trim() : x;
+  }
+  function phone() { var u = navigator.userAgent, m = u.match(/Android [\d.]+|iPhone OS [\d_]+|Windows NT [\d.]+|Mac OS X/), c = u.match(/(?:Chrome|CriOS|Version)\/(\d+)/); return [m ? m[0].replace(/_/g, ".") : "", c ? "browser " + c[1] : "", innerWidth + "×" + innerHeight, "CRM " + (window.__crmVer || "")].filter(Boolean).join(", "); }
+  window.crmReport_ = function () {
+    if (!currentUser) return; var d = keep = keep && keep.who === currentUser.name ? keep : { who: currentUser.name, text: "", pics: [], cid: Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8) }; d.page = where(); d.info = phone();
+    var dir = currentUser.role === "director", r = staffPolicyCache || {}, n = ((r.flags || []).find(function (f) { return f.kind === "issue"; }) || {}).title;
+    var sh = crmSheet_("Report a problem", '<p class="ir-w">Page: <b>' + E(d.page) + "</b><br>From: <b>" + E(currentUser.name) + '</b></p><label for="irT" style="display:block;margin:0 0 6px;font-weight:700;font-size:14.5px">What went wrong?</label><textarea id="irT" class="input" maxlength="1500" placeholder="Write in Hindi or English. Two lines are enough."></textarea><div class="ir-p" id="irP"></div><input type="file" id="irF" accept="image/*" multiple hidden><button type="button" class="ir-a" id="irA"><svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.500"/><circle cx="9" cy="10.500" r="1.700"/><path d="M4 17.500l5-4 3.500 2.500 3.500-3.500 4.500 4"/></svg><span></span></button><button type="button" class="stp-ok" id="irGo">Send report</button><button type="button" class="ir-l" id="irL">' + (dir ? "All reports" + (n ? " (" + E(n) + ")" : "") : "My reports") + "</button>");
+    var T = sh.querySelector("#irT"), F = sh.querySelector("#irF"), go = sh.querySelector("#irGo"); T.value = d.text; T.oninput = function () { d.text = T.value; };
+    var draw = function () { sh.querySelector("#irP").innerHTML = d.pics.map(function (p, i) { return '<div><img alt="Screenshot ' + (i + 1) + '" src="data:' + p.type + ";base64," + p.data + '"><button type="button" data-rm="' + i + '" aria-label="Remove screenshot ' + (i + 1) + '">✕</button></div>'; }).join(""); sh.querySelector("#irA span").textContent = d.pics.length ? "Add another screenshot" : "Add screenshot"; sh.querySelector("#irA").hidden = d.pics.length >= 3; sh.querySelector("#irA").style.display = d.pics.length >= 3 ? "none" : ""; }; draw();
+    F.onchange = async function () { var f = [].slice.call(F.files || []), bad = 0; F.value = ""; for (var i = 0; i < f.length && d.pics.length < 3; i++) { var x = /^image\//.test(f[i].type) || !f[i].type ? await policyCompressImage_(f[i]) : null; if (x && x.data) d.pics.push(x); else bad++; } draw(); if (bad) toast("⚠ This picture could not be read. Try another one."); };
+    sh.onchange = null; sh.onclick = async function (e) {
+      if (e.target.closest("#irA")) { F.click(); return; } var m = e.target.closest("[data-rm]"); if (m) { d.pics.splice(Number(m.dataset.rm), 1); draw(); return; } if (e.target.closest("#irL")) { crmIssues_(); return; }
+      if (!e.target.closest("#irGo") || go.disabled) return; if (T.value.trim().length < 3 && !d.pics.length) { toast("⚠ Write what went wrong, or add a screenshot"); T.focus(); return; }
+      go.disabled = true; go.textContent = "Sending…"; var r = null; try { r = await api({ op: "issueAdd", text: T.value.trim(), page: d.page, info: d.info, photos: d.pics, cid: d.cid }); } catch (x) {}
+      if (!r || r.status !== "ok") { go.disabled = false; go.textContent = "Send report"; toast("⚠ " + ((r && r.status !== "offline_queued" && !/unknown|only the director/i.test(r.message || "") && r.message) || "Not sent. Check the internet and try again.")); return; }
+      keep = null; if (sh.isConnected && sh.querySelector("#irGo")) { sh.remove(); document.documentElement.classList.remove("crm-lock"); } toast(r.lost ? "✅ Report sent, but a screenshot was not saved" : dir ? "✅ Report saved" : "✅ Report sent to Rahul Sir"); if (dir) try { loadStaffPolicies(true); } catch (x) {}
+    };
+  };
+  window.crmIssues_ = async function () {
+    var dir = currentUser && currentUser.role === "director", tab = 0, rows = [], sh = crmSheet_(dir ? "Reported problems" : "My reports", '<div id="isB"><p class="te-old">Loading…</p></div>'); crmPage_(sh); var B = sh.querySelector("#isB");
+    var get = async function () { var r = null; try { r = await api({ op: "issueList" }); } catch (e) {} if (!sh.isConnected) return; if (!r || r.status !== "ok") { B.innerHTML = '<p class="te-old">Could not load. Check the internet.</p><div class="is-b"><button type="button" data-again>Try again</button></div>'; return; } rows = r.rows || []; draw(); };
+    var day = function (v) { return E(v); }, draw = function () { var o = rows.filter(function (x) { return !x.fixed; }), f = rows.filter(function (x) { return x.fixed; }), l = tab ? f : o;
+      B.innerHTML = '<div class="is-t" role="group" aria-label="Which reports"><button type="button" data-tb="0" class="' + (tab ? "" : "on") + '">Open ' + o.length + '</button><button type="button" data-tb="1" class="' + (tab ? "on" : "") + '">Fixed ' + f.length + "</button></div>" + (l.length ? l.map(function (x) { return '<article class="is-c" data-id="' + E(x.id) + '"><h5>' + E(dir ? x.from : x.page) + "</h5><small>" + (dir ? E(x.page) + " · " : "") + day(x.when) + "</small>" + (x.text ? "<p>" + E(x.text) + "</p>" : "") + (x.fixed ? '<p class="ok">Fixed' + (x.on ? " on " + E(policyDmy_(x.on)) : "") + (x.reply ? ": " + E(x.reply) : "") + "</p>" : "") + (x.gone ? "<small>The screenshot was removed after 90 days.</small>" : "") + '<div class="is-p"></div><div class="is-b">' + (x.n ? '<button type="button" data-ph="' + x.n + '">See screenshot' + (x.n > 1 ? "s (" + x.n + ")" : "") + "</button>" : "") + (dir ? '<button type="button" ' + (x.fixed ? 'data-fx="0">Open again' : 'class="go" data-fx="1">Mark fixed') + "</button>" : "") + "</div></article>"; }).join("") : '<p class="te-old">' + (tab ? "Nothing is fixed yet." : "No open report. 👍") + "</p>") + (dir && !tab && o.length ? '<button type="button" class="ir-l" data-cp>Copy all open reports as text</button>' : ""); };
+    sh.onchange = null; sh.onclick = async function (e) {
+      if (e.target.closest("[data-again]")) { B.innerHTML = '<p class="te-old">Loading…</p>'; get(); return; } var t = e.target.closest("[data-tb]"); if (t) { tab = Number(t.dataset.tb); draw(); return; }
+      var cp = e.target.closest("[data-cp]"); if (cp) { (function (t) { if (!(navigator.clipboard && navigator.clipboard.writeText)) { toast("Copy failed"); return; } navigator.clipboard.writeText(t).then(function () { toast("✅ Copied"); }, function () { toast("Copy failed"); }); })(rows.filter(function (x) { return !x.fixed; }).map(function (x, i) { return (i + 1) + ". " + x.from + ", " + x.page + ", " + x.when + "\n" + (x.text || "(only a screenshot)") + (x.info ? "\n[" + x.info + "]" : ""); }).join("\n\n")); return; }
+      var c = e.target.closest(".is-c"), b = e.target.closest("button"); if (!c || !b || b.disabled) return; var id = c.dataset.id, x = rows.find(function (y) { return y.id === id; });
+      if (b.dataset.ph) { var n = Number(b.dataset.ph), w = b.textContent, box = c.querySelector(".is-p"); if (box.childElementCount) { box.innerHTML = ""; b.textContent = "See screenshot" + (n > 1 ? "s (" + n + ")" : ""); return; } b.disabled = true; b.textContent = "Opening…"; var bad = 0; for (var i = 0; i < n; i++) { var r = null; try { r = await api({ op: "issuePhoto", id: id, n: i }); } catch (z) {} if (r && r.status === "ok" && /^image\//.test(r.type)) { var im = document.createElement("img"); im.alt = "Screenshot " + (i + 1); im.src = "data:" + r.type + ";base64," + r.data; box.appendChild(im); } else bad++; } b.disabled = false; b.textContent = box.childElementCount ? "Hide" : w; if (bad) toast("⚠ A screenshot could not be opened"); return; }
+      if (b.dataset.fx) { var open = b.dataset.fx === "0", say = open ? "" : await uiPrompt_("Mark this report as fixed?\n\nYou can write one line for " + String(x.from).split(" ")[0] + " (optional).", "", { title: "Mark fixed", ok: "Fixed", label: "Reply" }); if (say === false || say === null) return; b.disabled = true; var q = null; try { q = await api({ op: "issueFix", id: id, open: open, reply: say || "" }); } catch (z) {} if (!q || q.status !== "ok") { b.disabled = false; toast("⚠ Not saved. Check the internet and try again."); return; } toast(open ? "Opened again" : "✅ Marked as fixed"); get(); try { loadStaffPolicies(true); } catch (z) {} }
+    }; get();
+  };
+})();
+</script>
+<style id="r108">#crmMyBar .mc-l{margin:0;border:0;border-radius:0;background:none;padding:10px 14px}#crmMyBar .mny-l+.mc-l{border-top:1px solid #e2e8f0}.mc-l.ok{color:#14532d}#mkB h5{margin:22px 0 6px;font-size:16px;color:#14296b}#mkB .te-old{margin:0 0 12px!important;padding:0!important;background:none!important;font-size:14px;line-height:1.5}#mkB .mk-d{margin:12px 0 0;padding:11px 14px;border-radius:14px;background:#e5f6eb;color:#14532d;font-size:14.5px;font-weight:600}#mkB .mk-o{margin:12px 0 0;font-size:14px;font-weight:600;color:#92400e}.mk-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 12px;align-items:center;margin:0 0 10px;padding:12px 14px;border:1px solid #dfe6f1;border-radius:16px;background:#fff}.mk-g b{font-size:15.5px;color:#0f172a}.mk-g small{display:block;margin-top:2px;font-size:13.5px;color:#52617a}.mk-g .input{min-height:48px;font-size:17px;font-weight:700}#mkB .mk-r{grid-column:1/-1;margin:4px 0 0;font-size:14px;font-weight:600;color:#52617a}.mk-r:empty{display:none}#mkB .mk-r.ok{color:#166534}#mkB .mk-r.bad{color:#b45309}
+.mk-s{margin:0 0 10px;border:1px solid #dfe6f1;border-radius:16px;background:#fff}.mk-s summary{display:flex;align-items:center;justify-content:space-between;min-height:54px;padding:8px 16px;font-size:15px;cursor:pointer;list-style:none}.mk-s summary::-webkit-details-marker{display:none}.mk-s summary span{font-size:14px;color:#1d4ed8;font-weight:600}.mk-s .bk-r{margin:0;padding:0 10px 10px}.mk-s label.on{border-color:#86d3a2;background:#eefaf2}.mk-s .mk-id{display:block;overflow-wrap:anywhere;font-size:12.5px;color:#64748b}.bk-r span small{display:block}#mkB .mk-n{margin:0 0 10px;font-size:14px;color:#52617a}#mkNW{margin:14px 0}#mkNW[hidden]{display:none}#mkNW label{display:block;margin:0 0 6px;font-weight:700;font-size:14.5px}#mkN{width:100%;font-size:16px}#mkGo:disabled{opacity:.55}</style>
+<script>window.__crmWhole = 1; window.__crmVer = "5d6cd0f1c2e3";</script>
 </body>
 </html>
