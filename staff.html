@@ -1669,18 +1669,19 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
       </select>
     </div>
     <div class="field">
-      <label for="lmLeadBy">📞 Lead Source (who took the parent's first call) <span id="lmLeadByHint" style="font-size:11px;color:var(--muted);"></span></label>
-      <select id="lmLeadBy" class="input" aria-label="Lead Source">
+      <label for="lmLeadBy">Lead source <small class="lb-n">Who took the parent's first call. Gets the lead share.</small></label>
+      <select id="lmLeadBy" class="input" aria-label="Lead Source" aria-describedby="lmLeadByHint">
         <option value="">— Not set —</option>
         <option value="Rahul Sir">Rahul Sir (Director)</option>
         <option value="Amar Srivastava">Amar Srivastava</option>
         <option value="Rishikesh Pandey">Rishikesh Pandey</option>
         <option value="Vaibhav Mishra">Vaibhav Mishra</option>
       </select>
+      <p id="lmLeadByHint" class="lb-h"></p>
       <div id="lmFormSaid" style="display:none;margin-top:6px;font-size:12px;line-height:1.45;color:#334155;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:7px 9px;"></div>
     </div>
     <div class="field">
-      <label for="lmHeard">🧭 Where did this lead come from? <span style="font-size:11px;color:var(--muted);">(for the Director's report; only "Lead Source" above gives a share)</span></label>
+      <label for="lmHeard">How did the parent find us? <small class="lb-n">Only for the report. Gives no share.</small></label>
       <select id="lmHeard" class="input">
         <option value="">— Not set —</option>
         <option>Spoke with our team</option>
@@ -1744,11 +1745,11 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
       </div>
     </div>
     <div class="field">
-      <label for="lmClassTiming">⏰ Confirmed Regular Tutor Timing (Visible to Parent & Tutor)</label>
+      <label for="lmClassTiming">Class time <small class="lb-n">Parent and tutor can see this</small></label>
       <input id="lmClassTiming" class="input" placeholder="e.g., Mon–Sat, 6:00 PM – 7:30 PM" aria-label="Confirmed Regular Tutor Timing">
     </div>
     <div class="field">
-      <label for="lmAddress">🏠 Parent Full Address (shared with assigned tutor)</label>
+      <label for="lmAddress">Full address <small class="lb-n">The assigned tutor can see this</small></label>
       <textarea id="lmAddress" class="input" rows="2" maxlength="300" placeholder="House No., Gali, Colony, Landmark" aria-label="Parent Full Address"></textarea>
     </div>
     <div class="grid-2 modal-field-row">
@@ -1762,17 +1763,17 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
       </div>
     </div>
     <div id="lmFeeBox" style="background:#f5f3ff;border:1.5px solid #c4b5fd;border-radius:12px;padding:10px 12px;margin-bottom:12px;">
-      <button type="button" id="lmFeeConfirmBtn" class="btn btn-sm" style="width:100%;background:#15803d;color:#fff;" onclick="confirmLeadFee()">✅ Fee Confirmed — Enable Parent's Online Payment</button>
+      <button type="button" id="lmFeeConfirmBtn" class="btn btn-sm" style="width:100%;background:#15803d;color:#fff;" onclick="confirmLeadFee()">Confirm fee and open online payment</button>
       <div id="lmFeeInfo" style="font-size:12.5px;color:#4c1d95;margin-top:8px;line-height:1.5;"></div>
     </div>
     <div id="lmOneMonth" style="display:none;"></div>
     <div class="field">
-      <label for="lmCommStatus">50% First-Month Commission Status</label>
+      <label for="lmCommStatus">First-month commission</label>
       <select id="lmCommStatus" class="input" aria-label="50% First-Month Commission Status">
-        <option value="Payment Pending">⏳ Payment Pending (Reminder 5d before 30-day mark)</option>
-        <option value="Partially Collected">🌗 Partially Collected (Balance Due)</option>
-        <option value="Collected">✅ Collected (50% Settled)</option>
-        <option value="Waived">🏳️ Waived (No Commission)</option>
+        <option value="Payment Pending">Pending</option>
+        <option value="Partially Collected">Part received</option>
+        <option value="Collected">Received</option>
+        <option value="Waived">No commission</option>
       </select>
     </div>
     <!-- PARENT PORTAL FEEDBACK & PAYMENT CLAIM SECTION -->
@@ -1783,12 +1784,12 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
       </div>
       <div id="lmParentFeedbackSummary" style="font-size:12px;color:#334155;background:#fff;border:1px solid #fde68a;border-radius:9px;padding:8px 10px;margin-bottom:8px;">No parent feedback submitted yet.</div>
       <div class="field" style="margin-bottom:8px;">
-        <label for="lmCoordinatorFeedback">Coordinator Transparent Remark (Visible to Parent & Tutor)</label>
-        <input id="lmCoordinatorFeedback" class="input" placeholder="e.g., Verified tutor assigned; demo confirmed for 5:30 PM..." aria-label="Coordinator Transparent Remark">
+        <label for="lmCoordinatorFeedback">Our remark <small class="lb-n">Parent and tutor can see this</small></label>
+        <input id="lmCoordinatorFeedback" class="input" placeholder="e.g. Demo fixed for 5:30 PM" aria-label="Coordinator Transparent Remark">
       </div>
       <label class="toggle-inline" style="background:#fff;border-color:#86efac;width:100%;" for="lmParentFbSeen">
         <input id="lmParentFbSeen" type="checkbox" style="accent-color:#16a34a;" />
-        <span>✅ Mark Parent Feedback / Payment Claim as Reviewed</span>
+        <span>Reviewed</span>
       </label>
     </div>
     <!-- TUTOR SELF-REPORT & PARENT-CALL VERIFICATION SECTION -->
@@ -1838,8 +1839,8 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
         </div>
       </div>
       <div class="field" style="margin-bottom:0;">
-        <label for="lmTutorReportVerifyNote">Parent Verification Remark (After Calling Parent)</label>
-        <input id="lmTutorReportVerifyNote" class="input" placeholder="e.g., Called parent — confirmed classes active / closed on date / fee paid..." aria-label="Parent Verification Remark">
+        <label for="lmTutorReportVerifyNote">What the parent said</label>
+        <input id="lmTutorReportVerifyNote" class="input" placeholder="e.g. Classes are running, fee paid" aria-label="Parent Verification Remark">
       </div>
     </div>
     <!-- PAST TUTOR & COORDINATOR ASSIGNMENT HISTORY (NON-OVERWRITING • DIRECTOR CUSTOMIZABLE) -->
@@ -1859,9 +1860,9 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
     <!-- RISK & ALERT FLAG SECTION -->
     <div class="flag-section-box">
       <div class="field" style="margin-bottom:8px;">
-        <label>🚩 Parent / Lead Flag (Visible to All Staff)</label>
+        <label for="lmFlag">Flag <small class="lb-n">All staff can see this</small></label>
         <select id="lmFlag" class="input" aria-label="Parent or Lead Flag">
-          <option value="None">✅ None (Clean / Normal)</option>
+          <option value="None">No flag</option>
           <option value="High Priority">🔥 High Priority</option>
           <option value="Verification Pending">⏳ Verification Pending</option>
           <option value="Payment Due">💸 Payment Due</option>
@@ -1872,7 +1873,7 @@ body.crm-dash #policyBox .pol-rbar{top:62px}
         </select>
       </div>
       <div class="field" style="margin-bottom:0;">
-        <label for="lmFlagReason">Flag Reason / Remark (Optional)</label>
+        <label for="lmFlagReason">Reason</label>
         <input id="lmFlagReason" class="input" placeholder="e.g., Urgent demo needed, verify parent address, fee pending..." aria-label="Parent or Lead Flag Reason">
       </div>
     </div>
@@ -2542,6 +2543,9 @@ if (currentUser.role === "director") return true;
 const owner = resolveStaffName(l.assignedStaff || "Unassigned");
 return owner === currentUser.name && !isLeadFeePaid(l);
 }
+function leadFeeBtn_(l) { // the green button only when there is something to confirm
+const b = document.getElementById("lmFeeConfirmBtn"), v = Math.round(Number((document.getElementById("lmMonthlyFee") || {}).value) || 0); l = l || activeLeadModalData; if (b && l) b.style.display = l.feeConfirmed && v === Math.round(Number(l.monthlyFee) || 0) ? "none" : "";
+}
 function renderLeadFeeBox_(l) {
 const btn = document.getElementById("lmFeeConfirmBtn");
 const info = document.getElementById("lmFeeInfo");
@@ -2552,19 +2556,22 @@ btn.disabled = !allowed;
 btn.style.opacity = allowed ? "1" : "0.55";
 if (feeInp) feeInp.readOnly = !allowed;
 const fee = Number(l.monthlyFee) || 0;
-const lines = [];
-if (l.feeConfirmed && fee) lines.push(`✅ <b>Fee confirmed: ₹${fee.toLocaleString("en-IN")}</b> by ${esc(l.feeConfirmedBy || "-")}${l.feeConfirmedAt ? " on " + esc(String(l.feeConfirmedAt).slice(0, 16)) : ""} — parent can now pay online.`);
-else lines.push("⏳ Fee not confirmed yet — the parent cannot pay online until you tap the green button.");
-lines.push(`💳 Parent payment: <b>${esc(l.parentPaymentStatus || "Not paid yet")}</b>${l.parentPaymentNote ? " <span style='color:#6b7280'>(" + esc(l.parentPaymentNote) + ")</span>" : ""}`);
-if (fee) lines.push(`👨‍🏫 Tutor share: <b>₹${(fee - commAmtL_(l)).toLocaleString("en-IN")}</b> · Bureau ₹${commAmtL_(l).toLocaleString("en-IN")} — paid by the Director within 24 hours of the parent's payment.`);
-if (!allowed) lines.push(isLeadFeePaid(l) ? "🔒 Payment done — only the Director can change the fee now." : "🔒 Only the Director or this lead's coordinator can change / confirm the fee.");
+const rs_ = n => "₹" + Number(n).toLocaleString("en-IN"), paid_ = isLeadFeePaid(l), lines = [];
+let top_ = fee ? `<div class="fe-t"><b>${rs_(fee)}<small> / month</small></b><span class="fe-p${paid_ ? " ok" : ""}">${esc(l.parentPaymentStatus || "Not paid yet")}</span></div><div class="fe-2"><span>Tutor <b>${rs_(fee - commAmtL_(l))}</b></span><span>Bureau <b>${rs_(commAmtL_(l))}</b></span></div>` : `<p class="fe-w">Fee not set yet</p>`;
+if (l.feeConfirmed && fee) top_ += `<p class="fe-ok">✓ Confirmed by ${esc(l.feeConfirmedBy || "-")}${l.feeConfirmedAt ? `, <span style="white-space:nowrap">${esc(String(l.feeConfirmedAt).slice(0, 10))}</span>` : ""}. The parent can pay online.</p>`;
+else top_ += `<p class="fe-w">Not confirmed. The parent cannot pay online yet.</p>`;
+if (!allowed) top_ += `<p class="fe-w">${paid_ ? "🔒 Payment done. Only the Director can change the fee now." : "🔒 Only the Director or this lead's coordinator can change the fee."}</p>`;
+if (l.parentPaymentNote) lines.push("Payment note: " + esc(l.parentPaymentNote));
+if (l.feeConfirmed && l.feeConfirmedAt) lines.push("Fee confirmed on " + esc(String(l.feeConfirmedAt).slice(0, 16)));
+if (fee) lines.push("The Director pays the tutor within 24 hours of the parent's payment.");
 let hist = [];
 try { hist = JSON.parse(l.feeHistory || "[]"); } catch (e) { hist = []; }
 if (Array.isArray(hist) && hist.length) {
-lines.push("<details style='margin-top:4px;'><summary style='cursor:pointer;'>📜 Fee change history (" + hist.length + ")</summary>" +
-hist.slice().reverse().map(h => `<div>• ${esc(String(h.at || ""))} — ${esc(h.by || "-")}: ₹${esc(String(h.from || "0"))} → ₹${esc(String(h.to || ""))} (${esc(h.note || "")})</div>`).join("") + "</details>");
+lines.push("<b>Fee changes (" + hist.length + ")</b>" +
+hist.slice().reverse().map(h => `<div>• ${esc(String(h.at || ""))} — ${esc(h.by || "-")}: ₹${esc(String(h.from || "0"))} → ₹${esc(String(h.to || ""))} (${esc(h.note || "")})</div>`).join(""));
 }
-info.innerHTML = lines.join("<br>");
+info.innerHTML = top_ + (lines.length ? `<details class="lb-m"><summary>More details</summary><div>${lines.join("<br>")}</div></details>` : "");
+try { leadFeeBtn_(l); } catch (e) {}
 }
 async function confirmLeadFee() {
 const id = (typeof activeLeadModalData !== "undefined" && activeLeadModalData && activeLeadModalData.id) || document.getElementById("lmId")?.value || "";
@@ -2577,7 +2584,7 @@ if (!await uiConfirm_(`Confirm ₹${fee.toLocaleString("en-IN")} as this parent'
 const btn = document.getElementById("lmFeeConfirmBtn");
 if (btn) { btn.disabled = true; btn.textContent = "⏳ Confirming..."; }
 const r = await postToBackend({ action: "confirmLeadFee", data: { id: l.id, fee: fee } });
-if (btn) btn.textContent = "✅ Fee Confirmed — Enable Parent's Online Payment";
+if (btn) btn.textContent = "Confirm fee and open online payment";
 if (r && r.status === "ok") {
 l.monthlyFee = String(r.monthlyFee); l.feeConfirmed = true; l.feeConfirmedBy = r.feeConfirmedBy || currentUser.name; l.feeConfirmedAt = r.feeConfirmedAt || ""; l.feeHistory = r.feeHistory || l.feeHistory;
 try { saveLocalCrm(); } catch (e) {}
@@ -3625,7 +3632,7 @@ crmData.tutorHistoryMap = json.tutorHistoryMap;
 }
 saveLocalCrm();
 crmSyncOkAt_ = Date.now(); if (!document.querySelector("#crmQnSync.go")) crmQnSyncT_();
-statusEl.textContent = `✔ Live synced with Google Sheets (${crmData.tutors.length} Tutors, ${crmData.leads.length} Leads)`;
+statusEl.textContent = `✔ Live synced (${crmData.tutors.length} Tutors, ${crmData.leads.length} Leads)`;
 refreshCrmUI();
 } else {
 statusEl.textContent = "⚠ Using cached CRM data (check Apps Script deployment)";
@@ -8224,6 +8231,10 @@ return `<option value="${esc(label)}" data-tid="${esc(t.id)}" data-phone="${esc(
 }).join("");
 updateReleaseTutorRow();
 }
+function leadHistCard_(leadId, h, isDir) { // name, result, date, reason; the rest and Edit / Hide / Delete under "More details"
+const nm = String(h.tutorName || "").replace(/\s*\([^()]*\)\s*$/, "").trim() || String(h.coordinator || "").trim() || "Record", ty = String(h.type || "Past assignment"), bad = /fail|declin|reject|not interested/i.test(ty + " " + (h.demoStatus || "")), res = /demo fail/i.test(ty) ? "Demo failed" : ty, why = String(h.note || "").replace(/^\s*reason:\s*/i, "").trim();
+return `<article class="hs-c${h.hidden ? " hid" : ""}"><div><b>${esc(nm)}</b><time>${esc(h.endedDate || h.recordedAt || "")}</time></div><span class="hs-r${bad ? " bad" : ""}">${esc(res)}</span>${h.hidden ? `<span class="hs-r">Hidden</span>` : ""}${why ? `<p>${esc(why)}</p>` : ""}<details class="lb-m hs-m"><summary>More details</summary>${historyEntryHtml(leadId, h, isDir)}</details></article>`;
+}
 function renderLeadModalHistory() {
 const l = activeLeadModalData;
 const listEl = document.getElementById("lmHistoryList");
@@ -8245,13 +8256,8 @@ const coNames = new Set(hist.map(h => String(h.coordinator || "").trim()).filter
 if (l.assignedStaff && l.assignedStaff !== "Unassigned") coNames.add(String(l.assignedStaff).trim());
 const nRej = hist.filter(h => /declin|reject|not\s*interested|cancel/i.test(`${h.demoStatus || ""} ${h.leadStatus || ""} ${h.parentDecision || ""}`)).length;
 const nFb = hist.filter(h => h.parentFeedback || h.note).length;
-const summary = `<div style="display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 6px;font-size:11.5px;">
-  <span class="badge b-blue">👩‍🏫 ${tutNames.size} tutor tried</span>
-  <span class="badge b-gray">🧑‍💼 ${coNames.size} coordinator${coNames.size === 1 ? "" : "s"}</span>
-  ${nRej ? `<span class="badge b-amber">❌ ${nRej} declined/rejected</span>` : ""}
-  ${nFb ? `<span class="badge b-green">📝 ${nFb} with feedback/note</span>` : ""}
-  <span class="badge b-gray">🔒 Previously released tutors will not be offered again</span></div>`;
-listEl.innerHTML = summary + hist.map(h => historyEntryHtml(l.id, h, isDir)).join("");
+const summary = `<p class="hs-n">${[tutNames.size + (tutNames.size === 1 ? " tutor tried" : " tutors tried"), coNames.size + (coNames.size === 1 ? " coordinator" : " coordinators"), nRej ? nRej + " declined" : "", nFb ? nFb + " with a note" : ""].filter(Boolean).join(" · ")}</p>`;
+listEl.innerHTML = summary + hist.map(h => leadHistCard_(l.id, h, isDir)).join("") + `<p class="hs-n">🔒 Released tutors are not offered again for this lead.</p>`;
 }
 function openHistoryEditorModal(entryId, overrideLeadId) {
 if (currentUser?.role !== "director") {
@@ -8480,7 +8486,7 @@ l.assignmentHistory = parseAssignmentHistory(l.assignmentHistory);
 activeLeadModalData = l;
 const isDir = currentUser.role === "director";
 document.getElementById("lmId").value = l.id;
-document.getElementById("lmTitle").textContent = "Assign Tuition: " + l.name;
+document.getElementById("lmTitle").textContent = l.name || "Parent";
 const staffSel = document.getElementById("lmStaff");
 staffSel.value = l.assignedStaff || (isDir ? "Unassigned" : currentUser.name);
 staffSel.disabled = !isDir && l.assignedStaff && l.assignedStaff !== "Unassigned";
@@ -8532,7 +8538,7 @@ repSummary.innerHTML = `
         <b>Tutor Remark:</b> ${esc(l.tutorReportNote || "No additional note")}
       `;
 } else {
-repSummary.textContent = "No report submitted by the tutor from Tutor Portal yet. You can also update these fields directly after calling the parent.";
+repSummary.textContent = "No report yet";
 }
 }
 setSelectValueWithFallback("lmTutorDemoReport", l.tutorDemoReport || "");
@@ -9670,7 +9676,7 @@ sumEl.innerHTML = `
 } else {
 badgeEl.className = "badge b-gray";
 badgeEl.textContent = "No Feedback Yet";
-sumEl.textContent = "No feedback submitted from Parent Portal yet.";
+sumEl.textContent = "No feedback yet";
 }
 }
 };
@@ -11298,6 +11304,7 @@ if(tt){var chk=function(){var end=document.documentElement.scrollHeight-(window.
     box.appendChild(bar);
   }
   function txt(id) { var e = $(id); if (!e) return ""; if (e.tagName === "SELECT") { var o = e.options[e.selectedIndex]; return o ? o.text : ""; } return String(e.value || e.textContent || "").trim(); }
+  function mark(k, ok) { var d = $("lmcDr_" + k); if (d) { d.classList.toggle("st-ok", ok); d.classList.toggle("st-no", !ok); } }
   function setSum(k, t, need) {
     var s = $("lmcSum_" + k), d = $("lmcDr_" + k); if (s) s.textContent = t || "";
     if (d) { d.classList.toggle("lmc-need", !!need); if (need) d.open = true; }
@@ -11315,16 +11322,16 @@ if(tt){var chk=function(){var end=document.documentElement.scrollHeight-(window.
       if (c) c.href = ph ? "tel:+91" + ph : "#";
       if (w) w.href = ph ? "https://wa.me/91" + String(leadWaPhone_(l)).replace(/\D/g, "").slice(-10) : "#";
       var src = txt("lmLeadBy"); setSum("src", (src && src.indexOf("Not set") === -1 ? src : "Not set") + (/locked|confirmed/i.test(txt("lmLeadByHint")) ? " 🔒" : ""));
-      setSum("time", txt("lmClassTiming") || (txt("lmAddress") ? "Address saved" : "Not written yet"));
-      var fee = txt("lmMonthlyFee"); setSum("fee", (fee ? "₹" + fee : "Fee not set") + " · " + (txt("lmCommStatus").replace(/^[^A-Za-z]+/, "").split("(")[0].trim()));
+      var tm = txt("lmClassTiming"), pl = String(l.area || "").trim() || txt("lmAddress"); setSum("time", (tm || "Time not set") + (pl ? " · " + pl : "")); mark("time", !!tm);
+      var fee = Number(txt("lmMonthlyFee")) || 0, on = /Tuition Confirmed|Payment Pending/.test(($("lmStatus") || {}).value || "") || !!l.confirmedDate; setSum("fee", (fee ? "₹" + fee.toLocaleString("en-IN") + " / month" : "Fee not set") + (on ? " · Commission: " + txt("lmCommStatus").toLowerCase() : "")); mark("fee", !!fee);
       var fb = txt("lmParentFbBadge"); var fbNew = !!(typeof hasUnreadParentFeedback === "function" && hasUnreadParentFeedback(l));
-      setSum("pfb", fb, fbNew);
+      setSum("pfb", /^no feedback/i.test(fb) ? "No feedback yet" : fb, fbNew);
       var repNeed = !!(typeof isPendingTutorReport === "function" && isPendingTutorReport(l) && l.status !== "Closed / Cancelled");
-      setSum("rep", txt("lmTutorReportVerified"), repNeed);
-      var n = txt("lmNotes"), nl = noteLine_(($("lmNotes") || {}).value || n); setSum("notes", nl ? nl.slice(0, 70) : n ? n.slice(0, 40) : "—");
+      setSum("rep", hasTutorReport(l) || !/^not applicable/i.test(txt("lmTutorReportVerified")) ? txt("lmTutorReportVerified").replace(/^[^A-Za-z]+/, "") : "No report yet", repNeed);
+      var n = txt("lmNotes"), nl = noteLine_(($("lmNotes") || {}).value || n); setSum("notes", nl ? nl.slice(0, 70) : n ? n.slice(0, 40) : "No note yet");
       var fl = $("lmFlag"), flagged = fl && fl.value && !/^none/i.test(fl.value);
-      setSum("flag", flagged ? txt("lmFlag") : "None", flagged);
-      setSum("hist", (txt("lmHistoryCount") || "0") + " entries");
+      setSum("flag", flagged ? txt("lmFlag").replace(/^[^A-Za-z]+/, "") + (txt("lmFlagReason") ? ": " + txt("lmFlagReason") : "") : "No flag"); if ($("lmcDr_flag")) $("lmcDr_flag").classList.toggle("fl-on", !!flagged);
+      var hn = Number(txt("lmHistoryCount")) || 0; setSum("hist", hn ? hn + (hn === 1 ? " entry" : " entries") : "No entry"); try { leadInner_(l); } catch (e) { console.error(e); }
       setSum("wa", "Send alerts");
       var mb = document.querySelector("#leadModal .modal"); if (mb) mb.scrollTop = 0;
     } catch (e) {}
@@ -11987,7 +11994,7 @@ ${dir ? `<h5>Name and phone <small>Director only</small></h5><div class="ld-2"><
     if (!r || r.status !== "ok" || !r.lead) { b.disabled = false; b.textContent = "Save details"; toast("⚠ " + ((r && r.status !== "offline_queued" && !/unknown|only the director can do/i.test(r.message || "") && r.message) || "Not saved. Check the internet and try again.")); return; }
     const live = (crmData.leads || []).find(x => String(x.id) === String(id)) || l, put = x => { if (x) Object.keys(r.lead).forEach(k => { x[k] = r.lead[k]; }); }, am = activeLeadModalData && String(activeLeadModalData.id) === String(id) && document.getElementById("leadModal").classList.contains("open");
     if (am) noteTake_(live); live.notes = noteSync_(live.id, r.notes, live); put(live); if (am && activeLeadModalData !== live) { put(activeLeadModalData); activeLeadModalData.notes = live.notes; }
-    if (am) { const n = document.getElementById("lmNotes"); if (n) n.value = n.dataset.b = live.notes || ""; const t = document.getElementById("lmTitle"); if (t && r.lead.name) t.textContent = "Assign Tuition: " + live.name; if (r.lead.phone) { const p = String(live.phone).replace(/\D/g, "").slice(-10), c = document.getElementById("lmcCall"), w = document.getElementById("lmcWa"); if (c) c.href = "tel:" + trTel_(live.phone); if (w) w.href = "https://wa.me/" + (cleanWaPhone(leadWaPhone_(live)).length === 10 ? "91" : "") + cleanWaPhone(leadWaPhone_(live)); } }
+    if (am) { const n = document.getElementById("lmNotes"); if (n) n.value = n.dataset.b = live.notes || ""; const t = document.getElementById("lmTitle"); if (t && r.lead.name) t.textContent = live.name; if (r.lead.phone) { const p = String(live.phone).replace(/\D/g, "").slice(-10), c = document.getElementById("lmcCall"), w = document.getElementById("lmcWa"); if (c) c.href = "tel:" + trTel_(live.phone); if (w) w.href = "https://wa.me/" + (cleanWaPhone(leadWaPhone_(live)).length === 10 ? "91" : "") + cleanWaPhone(leadWaPhone_(live)); } }
     try { saveLocalCrm(); } catch (er) {} sh.remove(); document.documentElement.classList.remove("crm-lock"); toast("✅ Details saved");
     try { if (am) { crmStepDraw_(); crmShortRender_(); } } catch (er) {} try { renderLeads(); } catch (er) {} try { if (document.getElementById("crmDashboard").getAttribute("data-tab") === "today") crmTodayRender_(); } catch (er) {}
   };
@@ -15770,15 +15777,17 @@ body:has(#view-crm.active>#crmLoginBox:not([style*="display: none"])) #view-crm>
     var a = (crmData.tutors || []).filter(function (t) { if (isHiddenRecord(t)) return false; var h = [t.id, t.name, t.phone, t.waPhone, t.area, t.subjects].join(" ").toLowerCase(); return w.every(function (x) { return h.indexOf(x) !== -1; }) || phHit_(q, [t.phone, t.waPhone]); }).sort(function (x, y) { return first(x) - first(y) || (tdBlocked_(x) ? 1 : 0) - (tdBlocked_(y) ? 1 : 0) || String(x.name || "").localeCompare(String(y.name || "")); });
     box.innerHTML = a.slice(0, 8).map(function (t) { var id = String(t.id), tag = ""; try { tag = '<span class="sl-tier t' + crmAreaTier_(t, l).tier + '">' + E(crmAreaTier_(t, l).label) + "</span> "; } catch (e) {} var sj = String(t.subjects || "").replace(/\([^)]*\)/g, "").split(",").map(function (x) { return x.trim(); }).filter(Boolean); return '<div class="sl-best"><div><b>' + E(t.name || "Tutor") + "</b><small>" + tag + E([sj.slice(0, 4).join(", ") + (sj.length > 4 ? " +" + (sj.length - 4) : ""), t.phone].filter(Boolean).join(" · ")) + tdLine_(t) + '</small></div><div class="sl-btns">' + (cleanWaPhone(t.phone) ? '<a class="sl-b call" href="tel:' + E(trTel_(t.phone)) + '">📞 Call</a>' : "") + (id === cur ? '<span class="sl-in">Current tutor</span>' : '<button type="button" class="sl-b as' + (tdBlocked_(t, l.assignedTutorId) ? " lk" : "") + '" data-as="' + E(id) + '">🎯 Assign</button>') + "</div></div>"; }).join("") + (a.length > 8 ? '<p class="lp-n">' + (a.length - 8) + " more. Type more of the name.</p>" : a.length ? "" : '<p class="lp-n">No teacher found for “' + E(q) + "”.</p>");
   }
-  var KEYS = ["notes", "time", "fee", "pfb", "rep", "src", "hist", "flag"]; // 29 Dec 2026: daily work first
+  var KEYS = ["notes", "time", "fee", "pfb", "rep", "src", "hist", "flag"], DAY = ["notes", "time", "fee", "pfb"]; // 29 Dec 2026: daily work first; 30 Dec: in two groups
   function leadSort() {
     var M = $("leadModal"); if (!M || !M.__pg || !M.classList.contains("open")) return; var l = activeLeadModalData || {}, st = $("lmStatus").value, has = !!$("lmTutor").value, td = crmTodayIso_(), dd = $("lmDemoDate").value, conf = /Tuition Confirmed|Payment Pending/.test(st), done = conf || /Completed|Hold|Declined/.test(st) || (st === "Demo Scheduled" && !!dd && dd <= td);
     if ($("lmShortBox") && $("lmShortBox").parentNode !== $("lpTut")) $("lpTut").appendChild($("lmShortBox"));
     $("lpDemo").classList.toggle("pg-off", !has && !dd); // the demo comes after a teacher is chosen
-    var out = { fee: conf || has, pfb: done || !!(l.parentFeedback || l.parentDemoVerdict), rep: done || hasTutorReport(l) }, more = $("lpMore"), at = $("lpDemo"), next = function (d) { if (at.nextElementSibling !== d) at.after(d); at = d; }; next($("lmcDr_wa"));
-    KEYS.forEach(function (k) { var d = $("lmcDr_" + k); if (d && (out[k] || d.classList.contains("lmc-need"))) next(d); });
-    var last = null; KEYS.forEach(function (k) { var d = $("lmcDr_" + k), I = inn(more); if (!d || out[k] || d.classList.contains("lmc-need")) return; if (d.parentNode !== I || d.previousElementSibling !== last) { if (last) last.after(d); else I.prepend(d); } last = d; });
-    $("lpMoreS").textContent = KEYS.filter(function (k) { return $("lmcDr_" + k) && $("lmcDr_" + k).parentNode === inn(more); }).map(function (k) { return { fee: "Fee", pfb: "Feedback", rep: "Tutor report", notes: "Notes", time: "Timing", src: "Source", hist: "History", flag: "Flag" }[k]; }).slice(0, 4).join(", ");
+    var out = { fee: conf || has, pfb: done || !!(l.parentFeedback || l.parentDemoVerdict), rep: done || hasTutorReport(l), flag: hasActiveFlag(l) }, more = $("lpMore"), at = $("lpDemo"), next = function (d) { if (at.nextElementSibling !== d) at.after(d); at = d; }; if (out.flag && $("lmcDr_flag")) next($("lmcDr_flag")); next($("lmcDr_wa"));
+    KEYS.forEach(function (k) { var d = $("lmcDr_" + k); if (d && k !== "flag" && (out[k] || d.classList.contains("lmc-need"))) next(d); });
+    if (!$("lpDay")) inn(more).insertAdjacentHTML("afterbegin", '<h5 class="mo-h">Daily work</h5><div id="lpDay"></div><h5 class="mo-h">Records</h5><div id="lpRec"></div>');
+    var last = {}; KEYS.forEach(function (k) { var d = $("lmcDr_" + k), g = DAY.indexOf(k) > -1 ? "lpDay" : "lpRec", I = $(g); if (!d || out[k] || d.classList.contains("lmc-need")) return; if (d.parentNode !== I || d.previousElementSibling !== (last[g] || null)) { if (last[g]) last[g].after(d); else I.prepend(d); } last[g] = d; });
+    ["lpDay", "lpRec"].forEach(function (g) { $(g).previousElementSibling.hidden = !$(g).children.length; });
+    $("lpMoreS").textContent = KEYS.filter(function (k) { return $("lmcDr_" + k) && more.contains($("lmcDr_" + k)); }).map(function (k) { return { fee: "Fee", pfb: "Feedback", rep: "Tutor report", notes: "Notes", time: "Timing", src: "Source", hist: "History", flag: "Flag" }[k]; }).slice(0, 4).join(", ");
     $("lpDir").classList.toggle("pg-off", !dir());
   }
   window.lpSort_ = leadSort;
@@ -15877,7 +15886,7 @@ body:has(#view-crm.active>#crmLoginBox:not([style*="display: none"])) #view-crm>
     if (!currentUser) return; var d = keep = keep && keep.who === currentUser.name ? keep : { who: currentUser.name, text: "", pics: [], cid: Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8) }; d.page = where(); d.info = phone();
     var dir = currentUser.role === "director", r = staffPolicyCache || {}, n = ((r.flags || []).find(function (f) { return f.kind === "issue"; }) || {}).title;
     var sh = crmSheet_("Report a problem", '<p class="ir-w">Page: <b>' + E(d.page) + "</b><br>From: <b>" + E(currentUser.name) + '</b></p><label for="irT" style="display:block;margin:0 0 6px;font-weight:700;font-size:14.5px">What went wrong?</label><textarea id="irT" class="input" maxlength="1500" placeholder="Write in Hindi or English. Two lines are enough."></textarea><div class="ir-p" id="irP"></div><input type="file" id="irF" accept="image/*" multiple hidden><button type="button" class="ir-a" id="irA"><svg class="nv" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.500"/><circle cx="9" cy="10.500" r="1.700"/><path d="M4 17.500l5-4 3.500 2.500 3.500-3.500 4.500 4"/></svg><span></span></button><button type="button" class="stp-ok" id="irGo">Send report</button><button type="button" class="ir-l" id="irL">' + (dir ? "All reports" + (n ? " (" + E(n) + ")" : "") : "My reports") + "</button>");
-    var T = sh.querySelector("#irT"), F = sh.querySelector("#irF"), go = sh.querySelector("#irGo"); T.value = d.text; T.oninput = function () { d.text = T.value; };
+    var T = sh.querySelector("#irT"), F = sh.querySelector("#irF"), go = sh.querySelector("#irGo"); T.value = d.text; var grow = function () { if (window.CSS && CSS.supports && CSS.supports("field-sizing", "content")) return; T.style.height = "auto"; T.style.height = Math.max(104, T.scrollHeight + T.offsetHeight - T.clientHeight) + "px"; }; T.oninput = function () { d.text = T.value; grow(); }; grow();
     var draw = function () { sh.querySelector("#irP").innerHTML = d.pics.map(function (p, i) { return '<div><img alt="Screenshot ' + (i + 1) + '" src="data:' + p.type + ";base64," + p.data + '"><button type="button" data-rm="' + i + '" aria-label="Remove screenshot ' + (i + 1) + '">✕</button></div>'; }).join(""); sh.querySelector("#irA span").textContent = d.pics.length ? "Add another screenshot" : "Add screenshot"; sh.querySelector("#irA").hidden = d.pics.length >= 3; sh.querySelector("#irA").style.display = d.pics.length >= 3 ? "none" : ""; }; draw();
     F.onchange = async function () { var f = [].slice.call(F.files || []), bad = 0; F.value = ""; for (var i = 0; i < f.length && d.pics.length < 3; i++) { var x = /^image\//.test(f[i].type) || !f[i].type ? await policyCompressImage_(f[i]) : null; if (x && x.data) d.pics.push(x); else bad++; } draw(); if (bad) toast("⚠ This picture could not be read. Try another one."); };
     sh.onchange = null; sh.onclick = async function (e) {
@@ -15905,6 +15914,60 @@ body:has(#view-crm.active>#crmLoginBox:not([style*="display: none"])) #view-crm>
 </script>
 <style id="r108">#crmMyBar .mc-l{margin:0;border:0;border-radius:0;background:none;padding:10px 14px}#crmMyBar .mny-l+.mc-l{border-top:1px solid #e2e8f0}.mc-l.ok{color:#14532d}#mkB h5{margin:22px 0 6px;font-size:16px;color:#14296b}#mkB .te-old{margin:0 0 12px!important;padding:0!important;background:none!important;font-size:14px;line-height:1.5}#mkB .mk-d{margin:12px 0 0;padding:11px 14px;border-radius:14px;background:#e5f6eb;color:#14532d;font-size:14.5px;font-weight:600}#mkB .mk-o{margin:12px 0 0;font-size:14px;font-weight:600;color:#92400e}.mk-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 12px;align-items:center;margin:0 0 10px;padding:12px 14px;border:1px solid #dfe6f1;border-radius:16px;background:#fff}.mk-g b{font-size:15.5px;color:#0f172a}.mk-g small{display:block;margin-top:2px;font-size:13.5px;color:#52617a}.mk-g .input{min-height:48px;font-size:17px;font-weight:700}#mkB .mk-r{grid-column:1/-1;margin:4px 0 0;font-size:14px;font-weight:600;color:#52617a}.mk-r:empty{display:none}#mkB .mk-r.ok{color:#166534}#mkB .mk-r.bad{color:#b45309}
 .mk-s{margin:0 0 10px;border:1px solid #dfe6f1;border-radius:16px;background:#fff}.mk-s summary{display:flex;align-items:center;justify-content:space-between;min-height:54px;padding:8px 16px;font-size:15px;cursor:pointer;list-style:none}.mk-s summary::-webkit-details-marker{display:none}.mk-s summary span{font-size:14px;color:#1d4ed8;font-weight:600}.mk-s .bk-r{margin:0;padding:0 10px 10px}.mk-s label.on{border-color:#86d3a2;background:#eefaf2}.mk-s .mk-id{display:block;overflow-wrap:anywhere;font-size:12.5px;color:#64748b}.bk-r span small{display:block}#mkB .mk-n{margin:0 0 10px;font-size:14px;color:#52617a}#mkNW{margin:14px 0}#mkNW[hidden]{display:none}#mkNW label{display:block;margin:0 0 6px;font-weight:700;font-size:14.5px}#mkN{width:100%;font-size:16px}#mkGo:disabled{opacity:.55}</style>
-<script>window.__crmWhole = 1; window.__crmVer = "5d6cd0f1c2e3";</script>
+<style id="r113">#crRepB{width:44px;height:44px;gap:0}#crRepB .nv{width:18px;height:18px}#crRepB small{font-size:11px;letter-spacing:-.1px}#crmDashboard .crm-hero>div{padding-right:112px}#crmDashboard[data-tab="leads"] .crm-hero>div,#crmDashboard[data-tab="tutors"] .crm-hero>div{padding-right:56px}#crmDashboard.co-ui .crm-hero>div{padding-right:160px}#crmDashboard.co-ui[data-tab="leads"] .crm-hero>div,#crmDashboard.co-ui[data-tab="tutors"] .crm-hero>div{padding-right:108px}
+#irT{display:block;resize:none!important;field-sizing:content;max-height:45vh}.ir-l{display:flex;align-items:center;justify-content:center;min-height:48px;margin:10px 0 0;border:1px solid #c7d2e5;border-radius:14px;background:#f3f6fb;color:#14296b;font-weight:700;font-size:15px;text-decoration:none}</style>
+<style id="r114">textarea.input{display:block;resize:none!important;width:100%!important;max-width:100%;box-sizing:border-box;min-height:92px;max-height:50vh;overflow-y:auto;line-height:1.45;field-sizing:content}</style>
+<script id="r114-js">/* browsers without field-sizing: the box takes the height of its text whenever it comes on the screen or is typed in */
+(function () { if (window.CSS && CSS.supports && CSS.supports("field-sizing", "content")) return;
+  function g(e) { if (!e.offsetHeight) return; var y = e.scrollTop; e.style.height = "auto"; e.style.height = e.scrollHeight + e.offsetHeight - e.clientHeight + "px"; e.scrollTop = y; }
+  function all() { [].forEach.call(document.querySelectorAll("textarea.input"), g); }
+  document.addEventListener("input", function (e) { if (e.target.matches && e.target.matches("textarea.input")) g(e.target); }, true); document.addEventListener("focusin", function (e) { if (e.target.matches && e.target.matches("textarea.input")) g(e.target); });
+  document.addEventListener("click", function () { setTimeout(all, 150); }, true); document.addEventListener("toggle", function () { setTimeout(all, 0); }, true); window.addEventListener("resize", all);
+})();</script>
+<style id="r115">#lmTitle::after{content:"Assign / Update";display:block;margin-top:1px;font-size:13px;font-weight:500;line-height:1.3;color:#52617a}
+.lb-n{display:inline;margin-left:5px;font-size:12.5px;font-weight:500;color:#64748b}.lb-h{margin:7px 0 0!important;font-size:13px;line-height:1.45;color:#52617a}.lb-h:empty{display:none}
+.lb-m>summary{display:inline-flex;align-items:center;gap:4px;min-height:40px;font-size:13.5px;font-weight:600;color:#1d4ed8;cursor:pointer;list-style:none}.lb-m>summary::-webkit-details-marker{display:none}.lb-m>summary::after{content:"›";font-size:17px;transition:transform .15s}.lb-m[open]>summary::after{transform:rotate(90deg)}.lb-m>div{font-size:13.5px;line-height:1.55;color:#334155}
+#leadModal.pgx .mo-h{margin:2px 4px 9px;font-size:13.5px;font-weight:700;color:#52617a}#leadModal.pgx .mo-h[hidden]{display:none}#lpDay+.mo-h{margin-top:14px!important}
+#lpDay .dr-i{position:relative;background:var(--c)!important;color:#fff!important}:is(#lmcDr_time,#lmcDr_fee)>summary .dr-i{position:relative}:is(#lmcDr_time,#lmcDr_fee)>summary .dr-i::after{position:absolute;top:-5px;right:-5px;display:flex;align-items:center;justify-content:center;width:19px;height:19px;border:2px solid #fff;border-radius:50%;color:#fff;font-size:11.5px;font-weight:700;line-height:1}
+.st-ok>summary .dr-i::after{content:"✓";background:#15803d}.st-no>summary .dr-i::after{content:"!";background:#c2570c}#leadModal.pgx details.st-no>summary>.lmc-sum{color:#9a3f06!important;font-weight:600!important}
+#lpRec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;grid-auto-flow:dense;align-items:stretch;margin:0 0 10px}#leadModal.pgx #lpRec details.lmc-dr{margin:0!important}#leadModal.pgx #lpRec details.lmc-dr[open]{grid-column:1/-1}
+#leadModal.pgx #lpRec details.lmc-dr:not([open]){display:flex}#leadModal.pgx #lpRec details.lmc-dr:not([open])::details-content{display:none}#leadModal.pgx #lpRec details.lmc-dr:not([open])>summary{flex:1;grid-template-columns:34px minmax(0,1fr) 22px;grid-template-rows:34px auto auto;align-content:start;min-height:0!important;padding:11px 12px!important}#leadModal.pgx #lpRec details:not([open])>summary .dr-i{grid-row:1;width:34px;height:34px;border-radius:11px}#leadModal.pgx #lpRec details:not([open]) .dr-i .nv{width:19px;height:19px}#leadModal.pgx #lpRec details:not([open])>summary .dr-t{grid-column:1/-1;grid-row:2;margin-top:8px;font-size:14.5px;line-height:1.25}#leadModal.pgx #lpRec details:not([open])>summary>.lmc-sum{grid-column:1/-1;grid-row:3;font-size:13px!important}#leadModal.pgx #lpRec details:not([open])>summary::after{grid-row:1;width:22px;height:22px;background-size:15px}
+#leadModal.pgx #lmcDr_flag.fl-on{border-color:#b91c1c!important;background:#fff5f5!important}#leadModal.pgx #lmcDr_flag.fl-on>summary .dr-i{background:#b91c1c;color:#fff}#leadModal.pgx #lmcDr_flag.fl-on>summary>.lmc-sum{color:#991b1b!important;font-weight:600!important}
+#leadModal.pgx :is(#lmParentFeedbackBox,#lmTutorReportBox,#lmHistoryBox,.flag-section-box,#lmFeeBox){margin:0!important;padding:0!important;border:0!important;background:none!important;border-radius:0!important}#leadModal.pgx :is(#lmParentFeedbackBox>div:first-child,#lmTutorReportBox>div:first-child){display:none!important}
+#leadModal.pgx :is(#lmParentFeedbackSummary,#lmTutorReportSummary){margin:0 0 12px!important;padding:11px 13px!important;border:1px solid #dfe6f1!important;border-radius:13px!important;background:#f6f8fc!important;font-size:14.5px!important;line-height:1.5;color:#1e293b!important}
+#leadModal.pgx label[for="lmParentFbSeen"]{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 13px;border:1px solid #cbd5e1!important;border-radius:13px;font-size:14.5px;font-weight:600}#leadModal.pgx label[for="lmParentFbSeen"][hidden]{display:none!important}#lmParentFbSeen{width:22px;height:22px}
+.lb-b{width:100%;min-height:48px;border:1px solid #c7d2e5;border-radius:14px;background:#f3f6fb;color:#14296b;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer}.lb-b[hidden],#trF[hidden],#leadModal .field[hidden],#lmHeardName[hidden]{display:none!important}
+#lmFeeInfo{margin:0 0 14px!important;font-size:14px!important;line-height:1.5;color:#334155!important}.fe-t{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.fe-t b{font-size:26px;font-weight:700;line-height:1.15;color:#0f172a}.fe-t small{font-size:14px;font-weight:500;color:#52617a}.fe-p{padding:6px 12px;border-radius:999px;background:#fef0dd;color:#92400e;font-size:13.5px;font-weight:700}.fe-p.ok{background:#e0f4e7;color:#14532d}.fe-2{display:grid;grid-template-columns:1fr 1fr;margin:12px 0 0;border-radius:13px;background:#f3f6fb}.fe-2 span{padding:10px 13px;font-size:13.5px;color:#52617a}.fe-2 span+span{border-left:1px solid #dfe6f1}.fe-2 b{display:block;font-size:17px;color:#0f172a}#leadModal .fe-ok,#leadModal .fe-w{margin:11px 0 0;font-size:14px;font-weight:600}.fe-ok{color:#166534}.fe-w{color:#92400e}
+#leadModal.pgx #lmFeeConfirmBtn{min-height:50px;margin:0 0 14px;border-radius:14px;font-size:15px}#leadModal.pgx .fe-d{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;align-items:end}#leadModal.pgx .fe-d .field{min-width:0}#leadModal.pgx .fe-d .input{padding-left:10px!important;padding-right:6px!important;font-size:15px!important}
+.hs-n{margin:0 0 10px;font-size:13.5px;color:#52617a}.hs-c{margin:0 0 10px;padding:12px 14px;border:1px solid #dfe6f1;border-radius:15px;background:#fff}.hs-c.hid{opacity:.7}.hs-c>div{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.hs-c>div b{font-size:15.5px;color:#0f172a;overflow-wrap:anywhere}.hs-c time{flex:none;font-size:13px;color:#52617a}.hs-r{display:inline-block;margin:6px 6px 0 0;padding:4px 10px;border-radius:999px;background:#eaf0fb;color:#1e3a8a;font-size:13px;font-weight:600}.hs-r.bad{background:#fdecec;color:#991b1b}.hs-c p{margin:7px 0 0;font-size:14px;line-height:1.45;color:#334155}.hs-m .history-item{margin:0!important;padding:10px 0 0!important;border:0!important;border-top:1px solid #e2e8f0!important;border-radius:0!important;background:none!important;font-size:13.5px}.hs-m .history-item>div:first-child{display:none!important}
+.pg-r{width:44px;height:44px;gap:0}.pg-r .nv{width:18px;height:18px}.pg-r small{font-size:11px}
+@media(max-width:380px){#leadModal.pgx .fe-d .input{padding-left:8px!important;font-size:14px!important;letter-spacing:-.2px}}
+@media(max-width:339px){#lpRec{grid-template-columns:1fr}}
+</style>
+<script id="r115-js">
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, fld = function (i) { var e = $(i); return e && e.closest(".field"); };
+  function once() { // moves the boxes into their new order, once; the boxes themselves are the old ones
+    var F = $("lmFeeBox"); if (!F || F.__in || !$("lmcDr_fee")) return; F.__in = 1; var I = $("lmcDr_fee").querySelector(".lmc-in");
+    var fee = fld("lmMonthlyFee"), al = fld("lmAssignedDate"), cf = fld("lmConfirmedDate"); I.prepend(F); F.prepend($("lmFeeInfo")); $("lmFeeInfo").after(fee);
+    var g = document.createElement("div"); g.className = "fe-d"; F.after(g); var olds = [al, cf].map(function (x) { return x && x.parentNode; }); if (al) g.appendChild(al); if (cf) g.appendChild(cf); olds.forEach(function (o) { if (o && o !== g && !o.children.length) o.style.display = "none"; });
+    $("lmMonthlyFee").addEventListener("input", function () { leadFeeBtn_(); });
+    var S = $("lmTutorReportSummary"), w = document.createElement("div"), b = document.createElement("button"); w.id = "trF"; while (S.nextSibling) w.appendChild(S.nextSibling); b.type = "button"; b.id = "trB"; b.className = "lb-b"; b.textContent = "Fill after calling the parent"; b.onclick = function () { w.hidden = false; b.hidden = true; }; S.after(b); b.after(w);
+    var H = $("lmHistoryBox"), hd = H.children[0], tx = H.children[1], m = document.createElement("details"); m.className = "lb-m"; m.innerHTML = '<summary>More options</summary><div></div>'; hd.querySelector("b").hidden = true; tx.textContent = "The old teacher and coordinator are kept here by themselves whenever they change."; tx.style.cssText = "margin-top:6px"; m.lastChild.appendChild(hd); m.lastChild.appendChild(tx); H.appendChild(m);
+    var fs = $("lmFormSaid"), d = document.createElement("details"); d.className = "lb-m"; d.id = "srM"; d.innerHTML = "<summary>More details</summary>"; fs.before(d); d.appendChild(fs);
+    $("lmHeard").addEventListener("change", more); $("lmFlag").addEventListener("change", more);
+  }
+  function more() {
+    $("lmHeardName").hidden = !$("lmHeard").value; var f = $("lmFlag").value, n = $("lmFlagLockNote"), r = fld("lmFlagReason"); r.hidden = !f || f === "None"; if (n && n.parentNode === r) r.after(n);
+    $("srM").style.display = $("lmFormSaid").style.display === "none" ? "none" : "";
+  }
+  window.leadInner_ = function (l) {
+    once(); more(); leadFeeBtn_(l); var no = !(l.parentFeedback || l.parentDemoVerdict || l.parentPaymentStatus); document.querySelector('label[for="lmParentFbSeen"]').hidden = no;
+    var empty = !hasTutorReport(l) && !String(l.tutorReportVerifyNote || "").trim() && /^(|Not Applicable)$/.test(String(l.tutorReportVerified || "").trim()); $("trF").hidden = empty; $("trB").hidden = !empty;
+    [].forEach.call(document.querySelectorAll("#leadModal .lb-m"), function (d) { d.open = d.id === "srM" && $("lmFormSaid").textContent.indexOf("⚠") > -1; }); // a warning about the source is never folded away
+  };
+})();
+</script>
+<script>window.__crmWhole = 1; window.__crmVer = "5df1a087e940";</script>
 </body>
 </html>
