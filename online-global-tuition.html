@@ -1788,7 +1788,7 @@ details.faq-fold>summary:focus-visible{outline:3px solid #2563eb;outline-offset:
 </div>
           <label class="consent-box" for="tAgree">
             <input type="checkbox" id="tAgree" required />
-            <span>I have read and agree to Alenn Tuition Bureau's Tutor Terms &amp; Conditions: <b>₹400 strictly non-refundable registration fee</b> (1-year validity starting from payment date), <b>₹400 non-refundable annual renewal charge</b>, <b>50% first-month tuition commission</b> (30% if the parent stops within 30 days; 50% if the teacher leaves or causes it), and <b>immediate service termination without refund upon 3 consecutive demo rejections</b>, and the <b>anti-bypass rule</b> (a direct deal with a parent met through the bureau means paying the bureau its full commission and getting no further leads). <b>Ticking this box means I agree to all the Tutor Terms.</b></span>
+            <span>I have read and agree to Alenn Tuition Bureau's Tutor Terms &amp; Conditions: <b>₹400 strictly non-refundable registration fee</b> (1-year validity starting from payment date), <b>₹400 non-refundable annual renewal charge</b>, <b>50% first-month tuition commission</b> (30% if the parent stops within 30 days; 50% if the teacher leaves or causes it; if the monthly fee is under ₹2,000, the teacher always keeps at least ₹1,000 of the first month), and <b>immediate service termination without refund upon 3 consecutive demo rejections</b>, and the <b>anti-bypass rule</b> (a direct deal with a parent met through the bureau means paying the bureau its full commission and getting no further leads). <b>Ticking this box means I agree to all the Tutor Terms.</b></span>
           </label>
 <label for="tWaConsent" style="display:flex;align-items:flex-start;gap:10px;margin:12px 0;font-size:13px;line-height:1.5;text-align:left;cursor:pointer"><input type="checkbox" id="tWaConsent" style="width:18px;height:18px;margin-top:2px;flex:none" /><span><b>(Optional)</b> I agree to receive new tuition details on WhatsApp from Alenn Tuition Bureau. I can reply STOP anytime.</span></label>
 <div class="form-error" id="tError" role="alert"></div>
@@ -3999,7 +3999,8 @@ form[data-sf] .sf-goals .chip,form[data-sf] .sf-est .chip{min-height:38px;margin
     var f3 = document.createElement("ul"); f3.className = "tt-3";
     f3.innerHTML = "<li><b>₹400 registration</b>, valid for 1 year. Non-refundable.<small>₹400 रजिस्ट्रेशन, 1 साल के लिए। वापस नहीं होता।</small></li>" +
       "<li><b>50% of the first month's fee</b>, only once per tuition.<small>हर ट्यूशन में सिर्फ़ एक बार, पहले महीने की फीस का 50%।</small></li>" +
-      "<li><b>30%</b> if the parent stops within 30 days.<small>पेरेंट 30 दिन के अंदर बंद करें, तो 30%।</small></li>";
+      "<li><b>30%</b> if the parent stops within 30 days.<small>पेरेंट 30 दिन के अंदर बंद करें, तो 30%।</small></li>" +
+      "<li><b>Fee under ₹2,000:</b> you keep at least ₹1,000.<small>फ़ीस ₹2,000 से कम हो, तो कम से कम ₹1,000 आपके।</small></li>";
     box.parentNode.insertBefore(f3, box);
     span.innerHTML = '<span class="tt-t">I agree to the Tutor Terms</span>';
     var more = document.createElement("button"); more.type = "button"; more.className = "tt-more"; more.textContent = "Read full terms ▾"; more.setAttribute("aria-expanded", "false");

@@ -7851,6 +7851,25 @@ function askPayPhone_(onDone, pp) {
 
 initGoogleSignIn();
 
+/* 30 Dec 2026: PDF payment receipts. The file is asked for only when the button is tapped. */
+async function alennReceipt_(data, b) {
+  const old = b.innerHTML, te = document.getElementById("toast"); if (b.disabled) return; if (te) { te.style.zIndex = 100001; te.style.setProperty("visibility", "visible", "important"); } b.disabled = true; b.textContent = "Getting your receipt…"; let r = null;
+  try { r = await postToBackend({ action: "receiptPdf", data: { order: data.order || "", id: data.id || "" } }); } catch (e) {}
+  b.disabled = false; b.innerHTML = old;
+  if (!r || r.status !== "ok" || !r.pdf) { toast("⚠ " + (r && r.status !== "offline_queued" && r.message || "Please check the internet and try again.")); return; }
+  const raw = atob(r.pdf), u8 = new Uint8Array(raw.length); for (let i = 0; i < raw.length; i++) u8[i] = raw.charCodeAt(i);
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([u8], { type: "application/pdf" })); a.download = r.name || "receipt.pdf"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  toast("✅ Receipt downloaded: " + a.download);
+}
+async function alennReceipts_(b) { // one receipt: downloads at once; more than one: a short list opens
+  const box = b.nextElementSibling, old = b.innerHTML; if (box.childNodes.length) { box.textContent = ""; return; } if (b.disabled) return; b.disabled = true; b.textContent = "Please wait…"; let r = null;
+  try { r = await postToBackend({ action: "receiptList", data: {} }); } catch (e) {}
+  b.disabled = false; b.innerHTML = old;
+  if (!r || r.status !== "ok" || !r.list) { toast("⚠ " + (r && r.status !== "offline_queued" && r.message || "Please check the internet and try again.")); return; }
+  if (r.list.length === 1) return alennReceipt_({ id: r.list[0].id }, b);
+  if (!r.list.length) { box.innerHTML = '<p style="margin:8px 0 0;font-size:13px;color:#475569">No PDF receipt here yet. For an older payment, please send us a WhatsApp message.</p>'; return; }
+  r.list.forEach(function (x) { const y = document.createElement("button"); y.type = "button"; y.style.cssText = "display:flex;justify-content:space-between;gap:10px;width:100%;min-height:48px;align-items:center;margin-top:8px;padding:8px 12px;border:1px solid #cbd5e1;border-radius:12px;background:#fff;color:#0f172a;font:inherit;font-size:14px;text-align:left;cursor:pointer"; y.innerHTML = "<span>" + esc(x.what) + "<br><small style=\"color:#64748b\">" + esc(String(x.date).split("-").reverse().join("-")) + "</small></span><b>₹" + Number(x.amount).toLocaleString("en-IN") + " ⬇</b>"; y.onclick = function () { alennReceipt_({ id: x.id }, y); }; box.appendChild(y); });
+}
 /* ---------- 🟣 After PhonePe sends the payer back: a dedicated "Payment Status" page (no home-page flash) ---------- */
 (function () {
   var m = /[?&]ppo=([A-Za-z0-9_-]{6,63})/.exec(location.search);
@@ -7905,7 +7924,7 @@ initGoogleSignIn();
     var btn = function (attr, bg, fg, label, border) { return '<button type="button" ' + attr + ' style="width:100%;padding:12px;border:' + (border || "0") + ';background:' + bg + ';color:' + fg + ';border-radius:10px;font-size:14.5px;font-weight:800;cursor:pointer;margin-top:8px;">' + label + "</button>"; };
     var actions = "";
     if (state === "COMPLETED") {
-      actions = (isCustom ? "" : isFee ? btn("data-pp-parent", "#5f259f", "#fff", "🏡 Open Parent Portal") : btn("data-pp-docs", "#5f259f", "#fff", "📧 Email My 4 Documents")) + btn("data-pp-home", "#fff", "#0f172a", "Go to Home Page", "1px solid #cbd5e1");
+      actions = (r && r.receipt ? btn("data-pp-rc", "#15803d", "#fff", "🧾 Download Receipt (PDF)") : "") + (isCustom ? "" : isFee ? btn("data-pp-parent", "#5f259f", "#fff", "🏡 Open Parent Portal") : btn("data-pp-docs", "#5f259f", "#fff", "📧 Email My 4 Documents")) + btn("data-pp-home", "#fff", "#0f172a", "Go to Home Page", "1px solid #cbd5e1");
     } else if (state === "FAILED") {
       actions = btn("data-pp-again", "#5f259f", "#fff", "🔁 Try Again") + btn("data-pp-home", "#fff", "#0f172a", "Go to Home Page", "1px solid #cbd5e1");
     } else if (state === "SLOW") {
@@ -7923,6 +7942,7 @@ initGoogleSignIn();
       '<p style="text-align:center;font-size:11.5px;color:#94a3b8;margin-top:14px;">🔒 Payments are processed securely by PhonePe. Need help? Call / WhatsApp +91 99199 91185</p></div>';
     var q = function (sel, fn) { var el = pg.querySelector(sel); if (el) el.onclick = fn; };
     q("[data-pp-home]", function () { closePage(false); });
+    q("[data-pp-rc]", function () { alennReceipt_({ order: order }, this); });
     q("[data-pp-parent]", function () { closePage(true); });
     q("[data-pp-docs]", function () { location.href = "mailto:hometuition34@gmail.com?subject=" + encodeURIComponent("Tutor Verification Documents"); });
     q("[data-pp-again]", function () { if (isFee) { closePage(true); } else if (isCustom) { closePage(false); try { customPhonePePay(); } catch (e) {} } else { closePage(false); try { tutorPhonePePay(); } catch (e) {} } });
@@ -10004,7 +10024,7 @@ details.tpx-pg>summary h3{display:flex;align-items:center;gap:10px;margin:0!impo
     var got = (paid || isPartPaidTutor(t) ? ['<div class="tpx-du"><b>' + (paid ? "₹400 registration" : rs(tutorRegGot(t)) + " of ₹400 registration") + "</b>" + (t.paidDate ? "<br>" + d8(t.paidDate) : "") + "</div>"] : []).concat(cs.filter(function (c) { return c.c === "Collected"; }).map(function (c) { return '<div class="tpx-du"><b>' + (c.amt ? rs(c.amt) + ", " : "") + "50% share</b><br>" + title(c.l) + ", " + E(c.l.area) + "</div>"; }), past.map(function (x) { return '<div class="tpx-du"><b>50% share</b><br>' + title(x) + ", " + E(x.area) + "</div>"; }));
     return '<div class="tpx-c"><h3>₹400 registration, one year</h3><div class="tpx-a"><b>' + (r ? rs(r.amt) + " to pay" : "Paid") + '</b><span class="' + (vm.state === "Expired" ? "r" : vm.state === "Active" ? "g" : "") + '">' + (paid && vm.date ? (vm.state === "Expired" ? "Ended " : "Valid till ") + d8(vm.date) + (vm.days > 0 ? "<br>" + vm.days + (vm.days === 1 ? " day left" : " days left") : "") : "Starts when you pay") + "</span></div>" + (r ? '<div class="tpx-pay"><button type="button" class="tpx-b w" data-pay="reg">Pay ' + rs(r.amt) + ' by PhonePe</button><button type="button" class="tpx-l" data-pay="reg2">Other ways to pay</button></div>' : "") + "</div>" +
       '<div class="tpx-c" id="tpxComm"><h3>First-month commission</h3>' + (op.length ? '<div class="tpx-a"><b>' + (sum ? rs(sum) : "Fee not set yet") + '</b><span class="' + (op[0].days < 0 ? "r" : "") + '">' + (op[0].days < 0 ? "Last date was " : "Pay by ") + d8(op[0].due) + "</span></div>" + op.map(function (c) { return '<div class="tpx-du"><b>' + (c.amt ? rs(c.amt) : "50%") + "</b> for " + title(c.l) + ", " + E(c.l.name) + "<br>" + (c.l.monthlyFee ? (c.amt < Math.round(Number(c.l.monthlyFee) * (c.l.oneMonth ? 0.3 : 0.5)) ? "Fee " + rs(c.l.monthlyFee) + ": you keep " + rs(Number(c.l.monthlyFee) - c.amt) + ". " : (c.l.oneMonth ? "30% of " : "Half of ") + rs(c.l.monthlyFee) + ". ") : "") + (c.part ? "A part is received, ask the office for the balance. " : "") + (c.days < 0 ? "Last date was " : "Pay by ") + d8(c.due) + "</div>"; }).join("") + '<div class="tpx-pay"><button type="button" class="tpx-b w" data-pay="fee" data-amt="' + (op.some(function (c) { return c.part || !c.amt; }) ? "" : sum) + '">Pay by PhonePe</button><button type="button" class="tpx-l" data-pay="fee2">Other ways to pay</button></div>' : '<p class="tpx-m">Nothing to pay now.</p>') + "</div>" +
-      '<div class="tpx-c"><h3>Payments received</h3>' + (got.join("") || '<p class="tpx-m">No payment yet.</p>') + '<a class="tpx-b o w" style="margin-top:10px" target="_blank" rel="noopener" href="' + wa("Hello Alenn Tuition Bureau, I am " + (t.name || "") + " (" + (t.id || "") + "). I am sending my payment screenshot. Please send me the receipt.") + '">💬 Send screenshot, get receipt</a></div>' +
+      '<div class="tpx-c"><h3>Payments received</h3>' + (got.join("") || '<p class="tpx-m">No payment yet.</p>') + (got.length || cs.some(function (c) { return c.part; }) ? '<button type="button" class="tpx-b w" style="margin-top:10px" onclick="alennReceipts_(this)">🧾 Download receipt (PDF)</button><div></div>' : "") + '<a class="tpx-b o w" style="margin-top:10px" target="_blank" rel="noopener" href="' + wa("Hello Alenn Tuition Bureau, I am " + (t.name || "") + " (" + (t.id || "") + "). I am sending my payment screenshot. Please send me the receipt.") + '">💬 Send screenshot, get receipt</a></div>' +
       rulesHtml(t);
   }
   function rulesHtml(t) {
@@ -10998,7 +11018,7 @@ body.in-app .tpx-c{border-radius:20px;padding-left:16px;padding-right:16px}body.
   function pay(box, l, key, ok, paid) {
     var amt = document.createElement("div"); amt.className = "ppx-fee"; amt.innerHTML = "<small></small><b></b>"; amt.firstChild.textContent = ok ? "First-month fee to pay" : "First-month fee"; amt.lastChild.textContent = Number(l.monthlyFee) >= 100 ? "₹" + Number(l.monthlyFee).toLocaleString("en-IN") : "Not fixed yet"; if (paid) amt.firstChild.textContent = "First-month fee, paid";
     var pp = $("ppPayPp-" + key), rest = document.createElement("div"), tab = parentPortalPayTab[l.id] || "phonepe";
-    [].slice.call(box.children).forEach(function (x, i) { if (x !== pp && i) rest.appendChild(x); }); box.firstElementChild.style.display = "none"; box.appendChild(amt); if (pp) box.appendChild(pp); box.appendChild(rest);
+    [].slice.call(box.children).forEach(function (x, i) { if (x !== pp && i) rest.appendChild(x); }); box.firstElementChild.style.display = "none"; box.appendChild(amt); if (pp) box.appendChild(pp); if (paid) { var rb = document.createElement("button"), rl = document.createElement("div"); rb.type = "button"; rb.className = "btn btn-outline ppx-rc"; rb.style.cssText = "width:100%;margin-top:10px"; rb.textContent = "🧾 Download receipt (PDF)"; rb.onclick = function () { alennReceipts_(rb); }; box.appendChild(rb); box.appendChild(rl); } box.appendChild(rest);
     fold(rest, "💳", "Other ways to pay", "Razorpay, Paytm, GPay, or fee already paid", tab !== "phonepe");
   }
   function ask_(c, l, st, hasT, key) { // from the demo day until the classes start
