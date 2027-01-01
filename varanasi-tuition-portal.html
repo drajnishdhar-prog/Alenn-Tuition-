@@ -1123,7 +1123,7 @@ details.faq-fold .faq-ans{margin-top:8px}
 <ul>
 <li><b>Documents (4):</b> Aadhaar front and back, a recent selfie, your highest degree or marksheet, and a Varanasi address proof. Send them to hometuition34@gmail.com after registering.</li>
 <li><b>Registration:</b> a non-refundable ₹400 fee gives 365 days of active membership from the day payment is confirmed.</li>
-<li><b>Commission:</b> the bureau charges 50% of the first month's fee on a confirmed tuition and nothing on the months after that. If the parent stops the tuition within the first month (30 days), the commission is 30%. If the teacher leaves, or it stops because of the teacher, it stays 50%. If the monthly fee is under ₹2,000, the teacher always keeps at least ₹1,000 of the first month. पेरेंट की तरफ़ से ट्यूशन पहले महीने (30 दिन) में बंद हो तो कमीशन 30%; टीचर ख़ुद छोड़े या टीचर की वजह से छूटे तो 50% ही रहेगा।</li>
+<li><b>Commission:</b> the bureau charges 50% of the first month's fee on a confirmed tuition and nothing on the months after that. If the tuition stops before 30 days, the commission is only on the days taught: half if the teacher leaves or it stops because of the teacher, 30% if the parent stops it. If the monthly fee is under ₹2,000, the teacher always keeps at least ₹1,000 of the first month. 30 दिन से पहले ट्यूशन रुके तो कमीशन सिर्फ़ पढ़ाए हुए दिनों पर: टीचर ख़ुद छोड़े या टीचर की वजह से छूटे तो आधा, पेरेंट रोके तो 30%।</li>
 <li><b>Week 1:</b> complete your profile with subjects, classes and areas you can reach.</li>
 <li><b>Weeks 2–4:</b> request matching tuitions from the Tutor Portal, take the free demo class, and send a short demo report to your coordinator.</li>
 </ul>
@@ -1238,7 +1238,7 @@ details.faq-fold .faq-ans{margin-top:8px}
           </div>
           <div class="policy-pill">
             <b>3. 50% First-Month Commission Only</b>
-            Applicable <b>only on confirmed tuitions</b> (50% of 1st month's fee). From the <b>2nd month onwards, 100% of the fee belongs to you</b>. If the parent stops the tuition within the first month (30 days), the commission is 30%. If the teacher leaves, or it stops because of the teacher, it stays 50%. If the monthly fee is under ₹2,000, the teacher always keeps at least ₹1,000 of the first month. पेरेंट की तरफ़ से ट्यूशन पहले महीने (30 दिन) में बंद हो तो कमीशन 30%; टीचर ख़ुद छोड़े या टीचर की वजह से छूटे तो 50% ही रहेगा।
+            Applicable <b>only on confirmed tuitions</b> (50% of 1st month's fee). From the <b>2nd month onwards, 100% of the fee belongs to you</b>. If the tuition stops before 30 days, the commission is only on the days taught: half if the teacher leaves or it stops because of the teacher, 30% if the parent stops it. If the monthly fee is under ₹2,000, the teacher always keeps at least ₹1,000 of the first month. 30 दिन से पहले ट्यूशन रुके तो कमीशन सिर्फ़ पढ़ाए हुए दिनों पर: टीचर ख़ुद छोड़े या टीचर की वजह से छूटे तो आधा, पेरेंट रोके तो 30%।
           </div>
           <div class="policy-pill" style="border-color:#fecaca;background:var(--danger-soft);">
             <b style="color:var(--danger);">4. ⛔ 3-Rejection Termination Rule</b>
@@ -2471,7 +2471,7 @@ stayIn: (function () { var g = function (i) { return ((document.getElementById(i
 vehicle: t.vehicle,
 waConsent: document.getElementById('tutWaConsent').checked ? 'Yes' : '',
 spokeWith: alennHeardTutor('tutSrc'),
-policyAccepted: 'Yes (₹400 Non-Refundable Reg/Renew + 50% 1st Month Comm; 30% if parent stops within 30 days; 50% if teacher leaves or causes it + 3-Rejection Termination; terms 25-12-2026, ticked ' + new Date().toLocaleString("en-GB", { timeZone: "Asia/Kolkata", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }).replace(/\//g, "-") + ')'
+policyAccepted: 'Yes (₹400 Non-Refundable Reg/Renew + 50% 1st Month Comm; 30% if parent stops within 30 days; 50% if teacher leaves or causes it; before 30 days only on the days taught + 3-Rejection Termination; terms 01-01-2027, ticked ' + new Date().toLocaleString("en-GB", { timeZone: "Asia/Kolkata", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }).replace(/\//g, "-") + ')'
 }).then(res => {
 const el = document.getElementById('tutorSuccessText');
 if (!el) return;

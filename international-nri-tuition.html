@@ -984,7 +984,7 @@ details.faq-fold>summary:focus-visible{outline:3px solid #2563eb;outline-offset:
               <li>• <b>₹400 registration fee</b> — strictly non-refundable; 1-year (365-day) validity starts from the date your fee is paid and verified.</li>
               <li>• <b>₹400 annual renewal</b> — non-refundable.</li>
               <li>• <b>3 consecutive rejections rule:</b> if parents/students reject or do not confirm your demo class 3 consecutive times, services may be terminated without refund.</li>
-              <li>• <b>50% first-month commission &amp; anti-bypass:</b> 50% of the first month's tuition fee is payable on each confirmed assignment. If a parent and tutor who met through the bureau make a direct deal without telling the bureau, the tutor must pay the bureau its full commission and will get no further leads. If the parent stops the tuition within the first month (30 days), the commission is 30%. If the teacher leaves, or it stops because of the teacher, it stays 50%. If the monthly fee is under ₹2,000, the teacher always keeps at least ₹1,000 of the first month. पेरेंट की तरफ़ से ट्यूशन पहले महीने (30 दिन) में बंद हो तो कमीशन 30%; टीचर ख़ुद छोड़े या टीचर की वजह से छूटे तो 50% ही रहेगा।</li>
+              <li>• <b>50% first-month commission &amp; anti-bypass:</b> 50% of the first month's tuition fee is payable on each confirmed assignment. If a parent and tutor who met through the bureau make a direct deal without telling the bureau, the tutor must pay the bureau its full commission and will get no further leads. If the tuition stops before 30 days, the commission is only on the days taught: half if the teacher leaves or it stops because of the teacher, 30% if the parent stops it. If the monthly fee is under ₹2,000, the teacher always keeps at least ₹1,000 of the first month. 30 दिन से पहले ट्यूशन रुके तो कमीशन सिर्फ़ पढ़ाए हुए दिनों पर: टीचर ख़ुद छोड़े या टीचर की वजह से छूटे तो आधा, पेरेंट रोके तो 30%।</li>
             </ul>
           </details>
           <label class="consent-box" for="tAgree">
@@ -1773,7 +1773,7 @@ details.faq-fold>summary:focus-visible{outline:3px solid #2563eb;outline-offset:
               subjects: subjects,
               qualification: qualification,
               classes: classes,
-              policyAccepted: "Yes (₹400 Non-Refundable Reg/Renew + 50% 1st Month Comm; 30% if parent stops within 30 days; 50% if teacher leaves or causes it + 3-Rejection Termination; terms 25-12-2026, ticked " + new Date().toLocaleString("en-GB", { timeZone: "Asia/Kolkata", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }).replace(/\//g, "-") + ")", waConsent: $("tWaConsent").checked ? "Yes" : "",
+              policyAccepted: "Yes (₹400 Non-Refundable Reg/Renew + 50% 1st Month Comm; 30% if parent stops within 30 days; 50% if teacher leaves or causes it; before 30 days only on the days taught + 3-Rejection Termination; terms 01-01-2027, ticked " + new Date().toLocaleString("en-GB", { timeZone: "Asia/Kolkata", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }).replace(/\//g, "-") + ")", waConsent: $("tWaConsent").checked ? "Yes" : "",
               spokeWith: alennHeardTutor("t"),
               area: "Online (India & Global) — via " + pageSource
             }
